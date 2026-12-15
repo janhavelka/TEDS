@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "standard": "IEEE 1451.4-2004",
+  "source": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf",
+  "source_scope": "Public tutorial and original field-count research, not normative TDL",
+  "all_codecs_status": "planned",
+  "templates": [
+    {
+      "id": 25,
+      "name": "IEPE acceleration and force",
+      "kind": "sensor",
+      "public_summary_max_bits": 194,
+      "review_focus": "Accelerometer/force branches, gain, sensitivity and transfer function",
+      "status": "planned"
+    },
+    {
+      "id": 26,
+      "name": "Charge amplifier with accelerometer",
+      "kind": "sensor",
+      "public_summary_max_bits": null,
+      "review_focus": "Annex A definition required",
+      "status": "planned"
+    },
+    {
+      "id": 27,
+      "name": "Microphone with built-in preamplifier",
+      "kind": "sensor",
+      "public_summary_max_bits": 193,
+      "review_focus": "Gain, microphone and response options",
+      "status": "planned"
+    },
+    {
+      "id": 28,
+      "name": "Microphone preamplifier with microphone",
+      "kind": "sensor",
+      "public_summary_max_bits": null,
+      "review_focus": "Annex A definition required",
+      "status": "planned"
+    },
+    {
+      "id": 29,
+      "name": "Capacitive microphone",
+      "kind": "sensor",
+      "public_summary_max_bits": null,
+      "review_focus": "Annex A definition required",
+      "status": "planned"
+    },
+    {
+      "id": 30,
+      "name": "Voltage output",
+      "kind": "sensor",
+      "public_summary_max_bits": 253,
+      "review_focus": "Electrical and physical range, precision alternatives",
+      "status": "planned"
+    },
+    {
+      "id": 31,
+      "name": "Current-loop output",
+      "kind": "sensor",
+      "public_summary_max_bits": 238,
+      "review_focus": "Current/range and calibration properties",
+      "status": "planned"
+    },
+    {
+      "id": 32,
+      "name": "Resistance output",
+      "kind": "sensor",
+      "public_summary_max_bits": 222,
+      "review_focus": "Resistance ranges and representation",
+      "status": "planned"
+    },
+    {
+      "id": 33,
+      "name": "Bridge sensor",
+      "kind": "sensor",
+      "public_summary_max_bits": 251,
+      "review_focus": "Bridge configuration, excitation, electrical/physical limits",
+      "status": "planned"
+    },
+    {
+      "id": 34,
+      "name": "LVDT/RVDT",
+      "kind": "sensor",
+      "public_summary_max_bits": 259,
+      "review_focus": "Linear/rotary differential transformer properties",
+      "status": "planned"
+    },
+    {
+      "id": 35,
+      "name": "Strain gauge",
+      "kind": "sensor",
+      "public_summary_max_bits": 237,
+      "review_focus": "Gauge and compensation characteristics",
+      "status": "planned"
+    },
+    {
+      "id": 36,
+      "name": "Thermocouple",
+      "kind": "sensor",
+      "public_summary_max_bits": 121,
+      "review_focus": "Thermocouple types and temperature range",
+      "status": "planned"
+    },
+    {
+      "id": 37,
+      "name": "Resistance temperature detector",
+      "kind": "sensor",
+      "public_summary_max_bits": 251,
+      "review_focus": "RTD types and range",
+      "status": "planned"
+    },
+    {
+      "id": 38,
+      "name": "Thermistor",
+      "kind": "sensor",
+      "public_summary_max_bits": 263,
+      "review_focus": "Temperature/resistance characterization",
+      "status": "planned"
+    },
+    {
+      "id": 39,
+      "name": "Potentiometric divider",
+      "kind": "sensor",
+      "public_summary_max_bits": 220,
+      "review_focus": "Divider output and excitation",
+      "status": "planned"
+    },
+    {
+      "id": 40,
+      "name": "Calibration table",
+      "kind": "calibration",
+      "public_summary_max_bits": null,
+      "review_focus": "Public count 1–127; size model 16 + 37*n bits",
+      "status": "planned"
+    },
+    {
+      "id": 41,
+      "name": "Polynomial calibration curve",
+      "kind": "calibration",
+      "public_summary_max_bits": null,
+      "review_focus": "Public count bounds 255 segments and 127 terms per segment; combined maxima not normatively verified",
+      "status": "planned"
+    },
+    {
+      "id": 42,
+      "name": "Frequency response table",
+      "kind": "calibration",
+      "public_summary_max_bits": null,
+      "review_focus": "Public count 1–127; size model 15 + 36*n bits",
+      "status": "planned"
+    },
+    {
+      "id": 43,
+      "name": "Charge amplifier with force transducer",
+      "kind": "sensor",
+      "public_summary_max_bits": null,
+      "review_focus": "Annex A definition required",
+      "status": "planned"
+    }
+  ]
+}

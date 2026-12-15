@@ -1,0 +1,39 @@
+# References and acquisition
+
+The [source register](sources.json) imports the 85 entries from the
+[public OneWireEEPROM research baseline](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/references/sources.json)
+with its source IDs and provenance retained. Chip-specific references remain
+useful for physical storage adapters; detailed chip commands are maintained in
+[OneWireEEPROM's protocol reference](https://github.com/janhavelka/OneWireEEPROM/blob/main/docs/device-protocol-reference.md).
+This repository owns TEDS format and standards work.
+
+## Primary sources and access
+
+| Source | Access / use |
+| --- | --- |
+| [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) | Official catalogue; full text requires authorized access |
+| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | Current ISO catalogue edition, confirmed 2022; obtain licensed text |
+| [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active common-function edition; full text and schema rights/revision needed |
+| [Mixed-mode interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf) | Public bit map, page checksum and single DS2430A layout |
+| [Template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf) | Public template inventory, field-size research; not complete Annex A |
+| [TDL tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf) | Informative syntax, not the full normative grammar |
+| [MMF storage guide](https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf) | Concrete physical mapping examples |
+| [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Independent vendor template and size guidance |
+| [IEEE manufacturer-ID guidance](https://standards.ieee.org/products-programs/regauth/manid/) | Registration and production identity |
+| [Official 1451.0 schema project](https://opensource.ieee.org/1451/1451.0-schema/) | Linked by IEEE; exact contents/revision/license still to review |
+
+The [standards catalogue](../teds-standards-catalog.md) contains the wider IEEE/ISO
+family inventory, companions and projects. The [template index](../../data/templates-1451-4-2004.json)
+and [memory budgets](../teds-memory-budget.md) document what the public research
+supports and where it stops. Catalogue status of the three main standards was
+rechecked 2026-12-15; not every inherited external URL was re-opened.
+
+## Publication policy
+
+Keep licensed standards, restricted supplemental downloads and third-party
+template collections out of this public tree unless redistribution rights are
+verified. Public downloadability does not imply MIT rights. Record authorized
+edition/access, required references, file hashes when acquired, license and
+actual review. A local ignored reference cache is not a repository dependency.
+Do not copy private consumer firmware. Original project notes and implementation
+are MIT; outside references retain their own terms.

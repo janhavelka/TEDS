@@ -1,0 +1,48 @@
+{
+  "name": "TEDS",
+  "version": "0.1.0-dev.1",
+  "description": "Portable TEDS data-format foundation: packed bits, raw identity, storage checksums and capacity planning",
+  "keywords": [
+    "TEDS",
+    "IEEE1451",
+    "transducer",
+    "calibration"
+  ],
+  "authors": [
+    {
+      "name": "THYMOS Solution s.r.o.",
+      "url": "https://www.thymos.cz",
+      "email": "info@thymos.cz"
+    },
+    {
+      "name": "Jan Havelka",
+      "url": "https://www.thymos.cz",
+      "maintainer": true
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/janhavelka/TEDS.git"
+  },
+  "homepage": "https://github.com/janhavelka/TEDS",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "headers": [
+    "TEDS/TEDS.h"
+  ],
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  },
+  "export": {
+    "exclude": [
+      ".git*",
+      ".github",
+      "build*/**",
+      ".pio/**",
+      ".reference-cache/**",
+      "**/__pycache__/**"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+version: "0.1.0-dev.1"
+description: "Portable TEDS foundation; hardware-independent bit, identity and storage helpers"
+url: "https://github.com/janhavelka/TEDS"
+license: "MIT"

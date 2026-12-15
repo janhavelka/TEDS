@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: MIT
+#include "TEDS/StorageImage.h"
+#include <algorithm>
+#include <limits>
+
+namespace teds {
+namespace ieee1451_4 {
+namespace {
+std::uint8_t addBytes(const std::uint8_t* data, std::size_t size,
+                      std::uint8_t sum = 0) noexcept {
+    for (std::size_t i = 0; i < size; ++i)
+        sum = static_cast<std::uint8_t>(sum + data[i]);
+    return sum;
+}
+std::uint8_t negate(std::uint8_t sum) noexcept {
+    return static_cast<std::uint8_t>(0u - static_cast<unsigned>(sum));
+}
+} // namespace
+
+Status checksum8(const std::uint8_t* data, std::size_t size,
+                 std::uint8_t& result) noexcept {
+    if (data == nullptr && size != 0u) return Status::InvalidArgument;
+    result = negate(addBytes(data, size));
+    return Status::Ok;
+}
+
+Status checksum8Valid(const std::uint8_t* data, std::size_t size,
+                      bool& valid) noexcept {
+    if (data == nullptr && size != 0u) return Status::InvalidArgument;
+    valid = addBytes(data, size) == 0u;
+    return Status::Ok;
+}
+
+void encodePage(const Payload31& payload, Page32& page) noexcept {
+    page[0] = negate(addBytes(payload.data(), payload.size()));
+    std::copy(payload.begin(), payload.end(), page.begin() + 1);
+}
+
+Status decodePage(const Page32& page, Payload31& payload) noexcept {
+    if (addBytes(page.data(), page.size()) != 0u) return Status::ChecksumMismatch;
+    std::copy(page.begin() + 1, page.end(), payload.begin());
+    return Status::Ok;
+}
+
+void encodeLegacyPage(const Application8& app, const Payload31& payload,
+                      Page32& page) noexcept {
+    page[0] = negate(addBytes(payload.data(), payload.size(),
+                             addBytes(app.data(), app.size())));
+    std::copy(payload.begin(), payload.end(), page.begin() + 1);
+}
+
+Status decodeLegacyImage(const Application8& app, const Page32& page,
+                         Logical39& logical) noexcept {
+    if (addBytes(page.data(), page.size(), addBytes(app.data(), app.size())) != 0u)
+        return Status::ChecksumMismatch;
+    std::copy(app.begin(), app.end(), logical.begin());
+    std::copy(page.begin() + 1, page.end(), logical.begin() + 8);
+    return Status::Ok;
+}
+
+Status planPagedStorage(std::size_t logicalBits, std::size_t pageCount,
+                        CapacityPlan& result) noexcept {
+    if (pageCount > std::numeric_limits<std::size_t>::max() / 32u)
+        return Status::OutOfRange;
+    const auto rounded = logicalBits / 8u + (logicalBits % 8u != 0u ? 1u : 0u);
+    const auto available = pageCount * 31u;
+    const auto pages = rounded / 31u + (rounded % 31u != 0u ? 1u : 0u);
+    const bool fits = rounded <= available;
+    result = CapacityPlan{rounded, available, pages,
+                          fits ? available - rounded : 0u, fits};
+    return Status::Ok;
+}
+} // namespace ieee1451_4
+} // namespace teds

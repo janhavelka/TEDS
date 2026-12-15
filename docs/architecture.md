@@ -1,0 +1,61 @@
+# Architecture
+
+Status: portable foundation plus accepted dependency boundaries.
+
+```mermaid
+flowchart TD
+  FW["Consumer firmware / PC application"] --> T["TEDS format codec"]
+  T --> S["Bounded storage interface"]
+  S --> M["Image/file adapter"]
+  S --> A["Optional OneWireEEPROM adapter"]
+  A --> E["OneWireEEPROM exact chip profile"]
+  E --> B["Caller-owned 1-Wire transport and programming power"]
+```
+
+## Boundaries
+
+| Component | Owns |
+| --- | --- |
+| Core bit/byte utilities | Bounded reads, writes, status, arithmetic and integrity helpers |
+| Edition-specific codecs | Field types, layout, selectors, validation, templates and semantic interpretation |
+| TEDS physical mapping | Page checksums, node list and legacy OTP placement; logical-to-physical transformation |
+| Optional memory adapter | Translation of region requests to chip-library operations; capacity and result mapping |
+| Consumer | Resource owner, exact board/chip selection, identity association, authorization, calibration policy and safe effective boundaries |
+
+The codec consumes an explicit edition and an immutable logical image or a
+caller-provided storage interface. Raw physical images are a distinct type.
+For 1451.4, strip or verify physical checksum bytes using the selected mapping
+before decoding. A legacy application register can contribute Basic TEDS to
+the stream and to the checksum; it is not ordinary writable memory.
+
+## Planned format engine
+
+- Bit reader/writer and error statuses, raw identity (implemented).
+- Format registry using static version identifiers; no dynamic plugin registry.
+- Typed scalar values, units and calibration data; explicit conversion/rounding
+  rules and reserved codes from each reviewed edition.
+- Bounded compiled template descriptors, selector dispatch and array validation.
+- Partial decode with raw spans and stop reason. If a length is unknown, stop
+  rather than scan for a plausible next template. Preserve exact original bytes.
+- Capacity estimation and validated encoding; no physical write as a codec side
+  effect. Separate virtual-file containers from raw logical and chip images.
+
+The 1451.0 family will use its own byte-oriented record framing, type/length/value
+structures, checksum and edition rules. Do not reuse the 1451.4 bit grammar by
+assumption. Generic utilities may be shared only when their semantics match.
+
+## Embedded and host use
+
+C++17 core with caller-owned storage, explicit limits and no required allocator,
+tasks, global driver, GPIO, logging or exceptions. Host tools may allocate
+outside the core and provide file I/O. Embedded products select codecs statically.
+A host TDL compiler can prepare bounded descriptors; the runtime must not execute
+unreviewed arbitrary code. All lengths, nested counts, bit offsets and output
+capacities must be checked before processing.
+
+The optional adapter can be a separately selected target in this repository.
+It depends on both public interfaces; neither core imports the other. The
+concrete storage contract and adapter build are deferred until the first
+memory driver provides reviewed region and uncertain-write semantics.
+
+See [consumer integration](consumer-integration.md) and [format baseline](format-baseline.md).
