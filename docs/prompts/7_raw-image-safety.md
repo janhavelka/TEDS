@@ -1,0 +1,51 @@
+# 7 — Preserve raw images and prove physical capacity arithmetic
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Offline foundation**. Type: **software**.
+Prerequisites: [4](4_audit-foundations.md).
+Produces: `raw-image-safety`.
+Consumes: `audit-foundations`.
+
+## Objective and boundaries
+
+Make unmodified export and simple page construction reliable before any template semantics are
+available.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R017, TEDS-R021, TEDS-R023
+
+## Source audit
+
+Audit src/StorageImage.cpp, tests/test_boundaries.cpp, docs/format-baseline.md and
+docs/teds-memory-budget.md. Use caller-supplied page windows.
+
+## Complete implementation work
+
+- Bring raw-image handling, exact bit budgets and overlap checks under systematic tests.
+  Preserve every unknown byte, residual bit, page checksum and unused region when passing
+  through a captured image.
+- Exercise four-page and sixteen-page captures and arbitrary selected subsets. Separate
+  logical payload and physical footprint and reject guessed padding or assumed full-chip
+  allocation.
+
+## Verification and exit criteria
+
+Flip every byte in each selected physical page and check outputs are untouched on failure.
+Sweep 0–32 pages, overflow values, adjacent and overlapping spans in both directions. Require
+identical unchanged export and explicit capacity shortfall.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_7.md` with the tested revision, source references,
+delivered `raw-image-safety` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

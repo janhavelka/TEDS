@@ -1,0 +1,53 @@
+# 19 — Implement calibration table template 40
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Sensor and calibration templates**. Type: **software**.
+Prerequisites: [14](14_audit-mixed-mode-core.md).
+Produces: `calibration-table-40`.
+Consumes: `audit-mixed-mode-core`.
+
+## Objective and boundaries
+
+Decode and encode calibration point metadata with explicit counts, units, domain and
+precision. Keep application of the calibration outside the codec.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R002, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R015
+
+## Source audit
+
+Read docs/ieee1451-4.md, docs/templates.md and docs/teds-memory-budget.md. Require the
+authoritative template 40 scale, endpoint and count rules. Resolve the published interval
+mismatch before encoding. Keep disputed fields pending until the relevant normative definition
+and permitted use are confirmed.
+
+## Complete implementation work
+
+- Check point count, remaining bits, workspace and destination capacity before indexing.
+  Retain the original point codes, physical interpretation, ordering and direction.
+- Enforce documented constraints on the table and on its association with the preceding
+  section. Keep application-specific suitability decisions with the caller.
+- Report exact required storage for the actual point count and preserve the original codes
+  through a no-change export.
+
+## Verification and exit criteria
+
+Use independent minimum, interior and maximum examples. Test disputed scale endpoints, missing
+trailing points, invalid counts, non-finite requests, a short destination and a record that
+exceeds one selected page.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_19.md` with the tested revision, source references,
+delivered `calibration-table-40` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

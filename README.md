@@ -18,6 +18,12 @@ ESP-IDF and PlatformIO examples.
 | Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
 
+## Implementation plan
+
+[Start or resume](docs/prompts/START_HERE.md) · [Ordered prompts](docs/prompts/README.md) · [Progress](docs/prompts/PROGRESS.md) · [Requirement coverage](docs/prompts/FULL_COVERAGE.md)
+
+Run `python3 scripts/check_promptset.py --next` to validate the plan and find the next candidate.
+
 ## Architecture
 
 TEDS handles data interpretation. [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM)

@@ -1,0 +1,1160 @@
+{
+  "version": 2,
+  "scope": "Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual images and optional storage",
+  "execution_order": "Use array order among eligible stages. Check dependencies and actual evidence. Keep blocked work open and resume independent stages.",
+  "state": "See PROGRESS.md for stage status. This sequence extends the existing foundation.",
+  "prompts": [
+    {
+      "id": 1,
+      "file": "1_ecosystem-core-audit.md",
+      "title": "Compare codec APIs and consumer boundaries",
+      "phase": "Ecosystem and evidence",
+      "kind": "software",
+      "depends_on": [],
+      "produces": [
+        "ecosystem-core-audit"
+      ],
+      "consumes": []
+    },
+    {
+      "id": 2,
+      "file": "2_tooling-peer-audit.md",
+      "title": "Reproduce existing builds and package checks",
+      "phase": "Ecosystem and evidence",
+      "kind": "software",
+      "depends_on": [
+        1
+      ],
+      "produces": [
+        "tooling-peer-audit"
+      ],
+      "consumes": [
+        "ecosystem-core-audit"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "3_evidence-register.md",
+      "title": "Build a clause and independent fixture register",
+      "phase": "Ecosystem and evidence",
+      "kind": "software",
+      "depends_on": [
+        1
+      ],
+      "produces": [
+        "evidence-register"
+      ],
+      "consumes": [
+        "ecosystem-core-audit"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "4_audit-foundations.md",
+      "title": "Audit the existing foundation and evidence boundaries",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        1,
+        2,
+        3
+      ],
+      "produces": [
+        "audit-foundations"
+      ],
+      "consumes": [
+        "ecosystem-core-audit",
+        "tooling-peer-audit",
+        "evidence-register"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "5_primitive-boundaries.md",
+      "title": "Harden the bit stream and partial reader",
+      "phase": "Offline foundation",
+      "kind": "software",
+      "depends_on": [
+        4
+      ],
+      "produces": [
+        "primitive-boundaries"
+      ],
+      "consumes": [
+        "audit-foundations"
+      ]
+    },
+    {
+      "id": 6,
+      "file": "6_snapshot-safety.md",
+      "title": "Test source lifetime and replacement throughout capture",
+      "phase": "Offline foundation",
+      "kind": "software",
+      "depends_on": [
+        4
+      ],
+      "produces": [
+        "snapshot-safety"
+      ],
+      "consumes": [
+        "audit-foundations"
+      ]
+    },
+    {
+      "id": 7,
+      "file": "7_raw-image-safety.md",
+      "title": "Preserve raw images and prove physical capacity arithmetic",
+      "phase": "Offline foundation",
+      "kind": "software",
+      "depends_on": [
+        4
+      ],
+      "produces": [
+        "raw-image-safety"
+      ],
+      "consumes": [
+        "audit-foundations"
+      ]
+    },
+    {
+      "id": 8,
+      "file": "8_audit-raw-foundation.md",
+      "title": "Review offline robustness and fault coverage",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        5,
+        6,
+        7
+      ],
+      "produces": [
+        "audit-raw-foundation"
+      ],
+      "consumes": [
+        "primitive-boundaries",
+        "snapshot-safety",
+        "raw-image-safety"
+      ]
+    },
+    {
+      "id": 9,
+      "file": "9_mixed-mode-evidence.md",
+      "title": "Resolve the shared IEEE 1451.4-2004 grammar",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "mixed-mode-evidence"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 10,
+      "file": "10_basic-identity.md",
+      "title": "Validate Basic TEDS identity and Chr5",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        9
+      ],
+      "produces": [
+        "basic-identity"
+      ],
+      "consumes": [
+        "mixed-mode-evidence"
+      ]
+    },
+    {
+      "id": 11,
+      "file": "11_scalar-codecs.md",
+      "title": "Implement exact scalar encodings and units",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        9
+      ],
+      "produces": [
+        "scalar-codecs"
+      ],
+      "consumes": [
+        "mixed-mode-evidence"
+      ]
+    },
+    {
+      "id": 12,
+      "file": "12_section-grammar.md",
+      "title": "Traverse selectors and terminate records safely",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        9,
+        10
+      ],
+      "produces": [
+        "section-grammar"
+      ],
+      "consumes": [
+        "mixed-mode-evidence",
+        "basic-identity"
+      ]
+    },
+    {
+      "id": 13,
+      "file": "13_descriptor-runtime.md",
+      "title": "Build a bounded template descriptor runtime",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        11,
+        12
+      ],
+      "produces": [
+        "descriptor-runtime"
+      ],
+      "consumes": [
+        "scalar-codecs",
+        "section-grammar"
+      ]
+    },
+    {
+      "id": 14,
+      "file": "14_audit-mixed-mode-core.md",
+      "title": "Audit the mixed-mode grammar and runtime",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "produces": [
+        "audit-mixed-mode-core"
+      ],
+      "consumes": [
+        "basic-identity",
+        "scalar-codecs",
+        "section-grammar",
+        "descriptor-runtime"
+      ]
+    },
+    {
+      "id": 15,
+      "file": "15_bridge-33.md",
+      "title": "Implement bridge sensor template 33",
+      "phase": "Sensor and calibration templates",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "bridge-33"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 16,
+      "file": "16_current-loop-31.md",
+      "title": "Implement current-loop sensor template 31",
+      "phase": "Sensor and calibration templates",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "current-loop-31"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 17,
+      "file": "17_voltage-30.md",
+      "title": "Implement voltage-output sensor template 30",
+      "phase": "Sensor and calibration templates",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "voltage-30"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 18,
+      "file": "18_audit-first-sensors.md",
+      "title": "Audit the first three sensor codecs",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        15,
+        16,
+        17
+      ],
+      "produces": [
+        "audit-first-sensors"
+      ],
+      "consumes": [
+        "bridge-33",
+        "current-loop-31",
+        "voltage-30"
+      ]
+    },
+    {
+      "id": 19,
+      "file": "19_calibration-table-40.md",
+      "title": "Implement calibration table template 40",
+      "phase": "Sensor and calibration templates",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "calibration-table-40"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 20,
+      "file": "20_polynomial-41.md",
+      "title": "Implement polynomial calibration template 41",
+      "phase": "Sensor and calibration templates",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "polynomial-41"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 21,
+      "file": "21_frequency-response-42.md",
+      "title": "Implement frequency response template 42",
+      "phase": "Sensor and calibration templates",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "frequency-response-42"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 22,
+      "file": "22_audit-calibration.md",
+      "title": "Audit calibration sections and storage limits",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        19,
+        20,
+        21
+      ],
+      "produces": [
+        "audit-calibration"
+      ],
+      "consumes": [
+        "calibration-table-40",
+        "polynomial-41",
+        "frequency-response-42"
+      ]
+    },
+    {
+      "id": 23,
+      "file": "23_tdl-parser.md",
+      "title": "Parse and validate Template Description Language on the host",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        9
+      ],
+      "produces": [
+        "tdl-parser"
+      ],
+      "consumes": [
+        "mixed-mode-evidence"
+      ]
+    },
+    {
+      "id": 24,
+      "file": "24_tdl-compiler.md",
+      "title": "Compile reviewed TDL into bounded descriptors",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        13,
+        23
+      ],
+      "produces": [
+        "tdl-compiler"
+      ],
+      "consumes": [
+        "descriptor-runtime",
+        "tdl-parser"
+      ]
+    },
+    {
+      "id": 25,
+      "file": "25_resistance-divider-32-39.md",
+      "title": "Implement resistance and divider templates 32 and 39",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "resistance-divider-32-39"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 26,
+      "file": "26_displacement-strain-34-35.md",
+      "title": "Implement displacement and strain templates 34 and 35",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "displacement-strain-34-35"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 27,
+      "file": "27_temperature-36-38.md",
+      "title": "Implement temperature sensor templates 36 through 38",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "temperature-36-38"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 28,
+      "file": "28_dynamic-force-25-26-43.md",
+      "title": "Implement acceleration and force templates 25, 26 and 43",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "dynamic-force-25-26-43"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 29,
+      "file": "29_acoustic-27-29.md",
+      "title": "Implement microphone templates 27 through 29",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "acoustic-27-29"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 30,
+      "file": "30_audit-template-catalogue.md",
+      "title": "Audit template coverage and the TDL compiler",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        18,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "produces": [
+        "audit-template-catalogue"
+      ],
+      "consumes": [
+        "audit-first-sensors",
+        "audit-calibration",
+        "tdl-compiler",
+        "resistance-divider-32-39",
+        "displacement-strain-34-35",
+        "temperature-36-38",
+        "dynamic-force-25-26-43",
+        "acoustic-27-29"
+      ]
+    },
+    {
+      "id": 31,
+      "file": "31_extensions-user-data.md",
+      "title": "Handle registered extensions, manufacturer sections and user data",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14
+      ],
+      "produces": [
+        "extensions-user-data"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core"
+      ]
+    },
+    {
+      "id": 32,
+      "file": "32_exact-record-sizing.md",
+      "title": "Measure complete logical records before encoding",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        14,
+        15
+      ],
+      "produces": [
+        "exact-record-sizing"
+      ],
+      "consumes": [
+        "audit-mixed-mode-core",
+        "bridge-33"
+      ]
+    },
+    {
+      "id": 33,
+      "file": "33_lossless-record-editor.md",
+      "title": "Edit and re-encode complete logical records offline",
+      "phase": "TDL and record editing",
+      "kind": "software",
+      "depends_on": [
+        32
+      ],
+      "produces": [
+        "lossless-record-editor"
+      ],
+      "consumes": [
+        "exact-record-sizing"
+      ]
+    },
+    {
+      "id": 34,
+      "file": "34_audit-2004-codec.md",
+      "title": "Audit the complete IEEE 1451.4-2004 logical codec",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        30,
+        31,
+        33
+      ],
+      "produces": [
+        "audit-2004-codec"
+      ],
+      "consumes": [
+        "audit-template-catalogue",
+        "extensions-user-data",
+        "lossless-record-editor"
+      ]
+    },
+    {
+      "id": 35,
+      "file": "35_virtual-containers.md",
+      "title": "Implement host files and explicit virtual TEDS formats",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "virtual-containers"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 36,
+      "file": "36_legacy-storage.md",
+      "title": "Complete DS2430A mapping and legacy record dispatch",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "legacy-storage"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 37,
+      "file": "37_multi-node-mapping.md",
+      "title": "Implement bounded node lists and selected region mapping",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "multi-node-mapping"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 38,
+      "file": "38_iso-mixed-mode.md",
+      "title": "Review and implement ISO/IEC/IEEE 21451-4:2010",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "iso-mixed-mode"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 39,
+      "file": "39_storage-contract.md",
+      "title": "Define the optional region adapter using a fake owner",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "storage-contract"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 40,
+      "file": "40_onewire-read.md",
+      "title": "Connect an optional OneWireEEPROM read adapter",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        39
+      ],
+      "produces": [
+        "onewire-read"
+      ],
+      "consumes": [
+        "storage-contract"
+      ]
+    },
+    {
+      "id": 41,
+      "file": "41_maintenance-plan.md",
+      "title": "Plan a bounded maintenance edit with backup",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        33,
+        39
+      ],
+      "produces": [
+        "maintenance-plan"
+      ],
+      "consumes": [
+        "lossless-record-editor",
+        "storage-contract"
+      ]
+    },
+    {
+      "id": 42,
+      "file": "42_onewire-write.md",
+      "title": "Execute and verify authorized ordinary-memory updates",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        40,
+        41
+      ],
+      "produces": [
+        "onewire-write"
+      ],
+      "consumes": [
+        "onewire-read",
+        "maintenance-plan"
+      ]
+    },
+    {
+      "id": 43,
+      "file": "43_host-inspector.md",
+      "title": "Deliver an offline inspector and bounded export tool",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "host-inspector"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 44,
+      "file": "44_audit-storage.md",
+      "title": "Review physical mappings and optional dependency isolation",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        39,
+        43
+      ],
+      "produces": [
+        "audit-storage"
+      ],
+      "consumes": [
+        "storage-contract",
+        "host-inspector"
+      ]
+    },
+    {
+      "id": 45,
+      "file": "45_common-2024-framing.md",
+      "title": "Implement IEEE 1451.0-2024 record framing and module topology",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "common-2024-framing"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 46,
+      "file": "46_common-2024-calibration.md",
+      "title": "Implement 2024 calibration, response and transfer records",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        45
+      ],
+      "produces": [
+        "common-2024-calibration"
+      ],
+      "consumes": [
+        "common-2024-framing"
+      ]
+    },
+    {
+      "id": 47,
+      "file": "47_common-2024-extensions.md",
+      "title": "Complete the 2024 text, interface and extension inventory",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        45
+      ],
+      "produces": [
+        "common-2024-extensions"
+      ],
+      "consumes": [
+        "common-2024-framing"
+      ]
+    },
+    {
+      "id": 48,
+      "file": "48_common-2007.md",
+      "title": "Build the independent IEEE 1451.0-2007 codec",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "common-2007"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 49,
+      "file": "49_common-iso-21450.md",
+      "title": "Qualify the ISO 21450 common-function edition independently",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "common-iso-21450"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 50,
+      "file": "50_digital-blocks.md",
+      "title": "Implement legacy digital module and channel blocks by edition",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "digital-blocks"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 51,
+      "file": "51_multidrop-2003.md",
+      "title": "Implement historical IEEE 1451.3-2003 multidrop records",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "multidrop-2003"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 52,
+      "file": "52_wireless-2007.md",
+      "title": "Implement IEEE 1451.5-2007 physical interface records",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "wireless-2007"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 53,
+      "file": "53_rfid-records.md",
+      "title": "Implement RFID sensor and actuator data by publication",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "rfid-records"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 54,
+      "file": "54_record-projection.md",
+      "title": "Project records into read-only views with source provenance",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "record-projection"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 55,
+      "file": "55_audit-editions.md",
+      "title": "Audit edition isolation and evidence for the available codecs",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        54
+      ],
+      "produces": [
+        "audit-editions"
+      ],
+      "consumes": [
+        "record-projection"
+      ]
+    },
+    {
+      "id": 56,
+      "file": "56_consumer-packaging.md",
+      "title": "Verify distribution and selectable codec builds",
+      "phase": "Distribution and consumer evidence",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "consumer-packaging"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 57,
+      "file": "57_embedded-examples.md",
+      "title": "Exercise bounded firmware consumers and measure resources",
+      "phase": "Distribution and consumer evidence",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "embedded-examples"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 58,
+      "file": "58_editor-evidence.md",
+      "title": "Verify bridge interoperability using independent editors",
+      "phase": "Distribution and consumer evidence",
+      "kind": "software",
+      "depends_on": [
+        15,
+        33
+      ],
+      "produces": [
+        "editor-evidence"
+      ],
+      "consumes": [
+        "bridge-33",
+        "lossless-record-editor"
+      ]
+    },
+    {
+      "id": 59,
+      "file": "59_editor-matrix.md",
+      "title": "Extend independent verification to every claimed template",
+      "phase": "Distribution and consumer evidence",
+      "kind": "software",
+      "depends_on": [
+        58
+      ],
+      "produces": [
+        "editor-matrix"
+      ],
+      "consumes": [
+        "editor-evidence"
+      ]
+    },
+    {
+      "id": 60,
+      "file": "60_descriptor-handoff.md",
+      "title": "Prepare the descriptor handoff for firmware owners",
+      "phase": "Distribution and consumer evidence",
+      "kind": "software",
+      "depends_on": [
+        8,
+        43
+      ],
+      "produces": [
+        "descriptor-handoff"
+      ],
+      "consumes": [
+        "audit-raw-foundation",
+        "host-inspector"
+      ]
+    },
+    {
+      "id": 61,
+      "file": "61_ci-foundation.md",
+      "title": "Verify integrated offline and optional consumer jobs",
+      "phase": "Continuous integration",
+      "kind": "ci",
+      "depends_on": [
+        44,
+        55,
+        56,
+        60
+      ],
+      "produces": [
+        "ci-foundation"
+      ],
+      "consumes": [
+        "audit-storage",
+        "audit-editions",
+        "consumer-packaging",
+        "descriptor-handoff"
+      ]
+    },
+    {
+      "id": 62,
+      "file": "62_hil-class-two.md",
+      "title": "Qualify Class 2 reading on a separate memory line",
+      "phase": "Hardware qualification",
+      "kind": "physical",
+      "depends_on": [
+        15,
+        40,
+        58
+      ],
+      "produces": [
+        "hil-class-two"
+      ],
+      "consumes": [
+        "bridge-33",
+        "onewire-read",
+        "editor-evidence"
+      ]
+    },
+    {
+      "id": 63,
+      "file": "63_hil-maintenance.md",
+      "title": "Qualify authorized maintenance on a test transducer",
+      "phase": "Hardware qualification",
+      "kind": "physical",
+      "depends_on": [
+        42,
+        62
+      ],
+      "produces": [
+        "hil-maintenance"
+      ],
+      "consumes": [
+        "onewire-write",
+        "hil-class-two"
+      ]
+    },
+    {
+      "id": 64,
+      "file": "64_hil-class-one.md",
+      "title": "Qualify Class 1 switching and identity isolation",
+      "phase": "Hardware qualification",
+      "kind": "physical",
+      "depends_on": [
+        15,
+        40,
+        58
+      ],
+      "produces": [
+        "hil-class-one"
+      ],
+      "consumes": [
+        "bridge-33",
+        "onewire-read",
+        "editor-evidence"
+      ]
+    },
+    {
+      "id": 65,
+      "file": "65_hil-multi-node.md",
+      "title": "Verify multi-node placement with an independent reader",
+      "phase": "Hardware qualification",
+      "kind": "physical",
+      "depends_on": [
+        15,
+        37,
+        40
+      ],
+      "produces": [
+        "hil-multi-node"
+      ],
+      "consumes": [
+        "bridge-33",
+        "multi-node-mapping",
+        "onewire-read"
+      ]
+    },
+    {
+      "id": 66,
+      "file": "66_audit-hardware.md",
+      "title": "Review reader evidence and firmware readiness",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        62
+      ],
+      "produces": [
+        "audit-hardware"
+      ],
+      "consumes": [
+        "hil-class-two"
+      ]
+    },
+    {
+      "id": 67,
+      "file": "67_final-independent-audit.md",
+      "title": "Audit delivered coverage and release readiness",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        44,
+        55,
+        60,
+        61
+      ],
+      "produces": [
+        "final-independent-audit"
+      ],
+      "consumes": [
+        "audit-storage",
+        "audit-editions",
+        "descriptor-handoff",
+        "ci-foundation"
+      ]
+    }
+  ]
+}

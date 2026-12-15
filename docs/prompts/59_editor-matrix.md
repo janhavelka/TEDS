@@ -1,0 +1,51 @@
+# 59 — Extend independent verification to every claimed template
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Distribution and consumer evidence**. Type: **software**.
+Prerequisites: [58](58_editor-evidence.md).
+Produces: `editor-matrix`.
+Consumes: `editor-evidence`.
+
+## Objective and boundaries
+
+Apply the same interoperability criteria to each additional supported template and calibration
+branch.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R010, TEDS-R015
+
+## Source audit
+
+Compare the actual release feature list against data/templates-1451-4-2004.json,
+data/coverage.json, the fixture register and the consumer evidence requirements.
+
+## Complete implementation work
+
+- For each listed implementation obtain permitted images from at least two named independent
+  editors. Test raw import, decoded semantics, re-encoding, controlled change and external
+  re-import. Track unsupported branches, units, rounding and exceptional codes explicitly.
+- Include virtual formats and optional vendor extensions only in scope. Refresh the matrix
+  whenever the release feature list changes. Preserve unverified inventory as planned or
+  partial.
+
+## Verification and exit criteria
+
+Check a second reviewer can reproduce the comparison using the recorded versions and evidence.
+Reject missing tool independence, duplicate fixtures, hidden normalization or self-generated
+data labelled as external.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_59.md` with the tested revision, source references,
+delivered `editor-matrix` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

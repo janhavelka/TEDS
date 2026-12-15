@@ -1,0 +1,49 @@
+# 44 — Review physical mappings and optional dependency isolation
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
+Prerequisites: [39](39_storage-contract.md), [43](43_host-inspector.md).
+Produces: `audit-storage`.
+Consumes: `storage-contract`, `host-inspector`.
+
+## Objective and boundaries
+
+Audit available storage features without tying offline progress to a physical driver release.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R011, TEDS-R012, TEDS-R016, TEDS-R022, TEDS-R024
+
+## Source audit
+
+Re-read stages 35–43 and their actual reports. Review separately enabled consumers and exact
+provider configuration.
+
+## Complete implementation work
+
+- Validate raw exports, capacity plans, source checks and all delivered adapters against
+  independent fixtures. Check for accidental SDK or OneWireEEPROM includes, double linking and
+  mutation paths reachable from read-only entry points.
+- Where a dependent stage remains blocked, record its missing evidence. Revisit this review
+  after every newly enabled mapper or adapter and repeat its failure campaign.
+
+## Verification and exit criteria
+
+Build the driver-free inspector and run the fake owner failure suite. When available, run the
+real-driver simulation for both geometries and prove no interrupted operation returns a
+complete descriptor.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Use independent reviewers to check original evidence and integrated behavior. Reproduce
+findings before fixing them. Rerun the affected stage checks and record unresolved claims
+separately.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_44.md` with the tested revision, source references,
+delivered `audit-storage` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

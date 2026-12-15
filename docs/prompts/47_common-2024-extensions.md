@@ -1,0 +1,52 @@
+# 47 — Complete the 2024 text, interface and extension inventory
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
+Prerequisites: [45](45_common-2024-framing.md).
+Produces: `common-2024-extensions`.
+Consumes: `common-2024-framing`.
+
+## Objective and boundaries
+
+Support the remaining reviewed 2024 record types with explicit limits on text, schema and
+interface interpretation.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R014, TEDS-R015, TEDS-R019
+
+## Source audit
+
+Trace `data/records-1451-0-2024.json` through the authorized edition and referenced interface
+documents. Check revision and reuse terms before adopting any external schema. Record
+additional normative types beyond the 19 research topics.
+
+## Complete implementation work
+
+- Implement bounded codecs for name, text, meta-id, channel-id, calibration-id, location and
+  units. Preserve language, coordinate system, quantity qualifiers and identity. Disable
+  network and external entity resolution.
+- Handle application, manufacturer, PHY, security and time metadata by exact owner and
+  version. Retain opaque bytes for unsupported profiles. Keep live trust, clock quality and
+  radio operation outside the codec.
+
+## Verification and exit criteria
+
+Test independent multilingual records, malformed text, excess nesting, renaming without
+identity changes, conflicting interface references and unknown vendor bytes. Reconcile all
+topic statuses with actual evidence, including work still open in stage 46.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_47.md` with the tested revision, source references,
+delivered `common-2024-extensions` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

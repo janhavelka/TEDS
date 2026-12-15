@@ -1,0 +1,53 @@
+# 23 — Parse and validate Template Description Language on the host
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **TDL and record editing**. Type: **software**.
+Prerequisites: [9](9_mixed-mode-evidence.md).
+Produces: `tdl-parser`.
+Consumes: `mixed-mode-evidence`.
+
+## Objective and boundaries
+
+Build an offline host parser for authorized 2004 Template Description Language definitions.
+Keep executable input, implicit downloads and parser dependencies out of the embedded runtime.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R006, TEDS-R007, TEDS-R009, TEDS-R010, TEDS-R015
+
+## Source audit
+
+Read docs/architecture.md, docs/ieee1451-4.md and docs/references/sources.json. Require the
+reviewed Clause 7 grammar, applicable annexes, corrections and file usage rights before
+assigning semantics. Keep disputed fields pending until the relevant normative definition and
+permitted use are confirmed.
+
+## Complete implementation work
+
+- Implement the documented lexical and grammatical forms with source locations and bounded
+  diagnostics. Limit input bytes, tokens, declarations, symbols and nesting.
+- Resolve identities, references, units, properties, control flow, constants, arrays and
+  access rules. Reject ambiguous references, cycles and unsupported constructs explicitly.
+- Keep template-file integrity checks separate from storage checksums. Emit a versioned
+  intermediate representation only after whole-file validation.
+
+## Verification and exit criteria
+
+Use independently reviewed permitted definitions and original malformed files. Exercise
+duplicate symbols, recursion, oversized literals, missing references, bad checksums and
+exhausted parser limits. Confirm failed imports publish nothing.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_23.md` with the tested revision, source references,
+delivered `tdl-parser` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

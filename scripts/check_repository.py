@@ -7,6 +7,8 @@ import sys
 from urllib.parse import unquote, urlsplit
 from check_budgets import check_budgets
 
+from check_promptset import validate as validate_promptset
+
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", ".pio", ".venv", ".reference-cache", "__pycache__"}
 REQUIRED = ["README.md", "AGENTS.md", "LICENSE", "CMakeLists.txt",
@@ -40,6 +42,10 @@ def no_duplicates(pairs):
 
 def main():
     errors = []
+    try:
+        validate_promptset(ROOT)
+    except (OSError, ValueError) as error:
+        errors.append(f"promptset: {error}")
     docs = {}
     links = 0
     for name in REQUIRED:

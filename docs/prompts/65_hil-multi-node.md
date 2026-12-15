@@ -1,0 +1,50 @@
+# 65 — Verify multi-node placement with an independent reader
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
+Prerequisites: [15](15_bridge-33.md), [37](37_multi-node-mapping.md), [40](40_onewire-read.md).
+Produces: `hil-multi-node`.
+Consumes: `bridge-33`, `multi-node-mapping`, `onewire-read`.
+
+## Objective and boundaries
+
+Confirm the actual node list and captures correspond to the intended record and source
+generations.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R013, TEDS-R015, TEDS-R022
+
+## Source audit
+
+Use a supported bridge record for the initial test. Inspect the tested multi-node
+implementation and require a permitted topology, trusted independent image and a suitable
+external reader.
+
+## Complete implementation work
+
+- Read a complete multi-node fixture through the real optional adapter. Compare physical
+  region ordering and checksums to the external capture. Verify addressing identity,
+  continuity and consumer ownership at every transfer.
+- Validate missing and replaced node cases with safe detachable fixtures or separately
+  labelled replay. Prevent fallback to a plausible shorter record on incomplete capture.
+
+## Verification and exit criteria
+
+Require reproducible decoding of the complete supported record, distinct loss and integrity
+diagnostics and evidence tied to exact reader and firmware revisions. Record unsupported
+configurations separately.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Confirm fixture, action, scope and prior authorization before touching hardware. Record tool,
+board and firmware revisions. Keep simulated observations separate from measured evidence.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_65.md` with the tested revision, source references,
+delivered `hil-multi-node` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

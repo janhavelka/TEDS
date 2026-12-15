@@ -1,0 +1,50 @@
+# 67 — Audit delivered coverage and release readiness
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
+Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [60](60_descriptor-handoff.md), [61](61_ci-foundation.md).
+Produces: `final-independent-audit`.
+Consumes: `audit-storage`, `audit-editions`, `descriptor-handoff`, `ci-foundation`.
+
+## Objective and boundaries
+
+Determine which exact features can be claimed and which still require evidence.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R002, TEDS-R003, TEDS-R004, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R010, TEDS-R011, TEDS-R012, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R016, TEDS-R017, TEDS-R018, TEDS-R019, TEDS-R020, TEDS-R021, TEDS-R022, TEDS-R023, TEDS-R024
+
+## Source audit
+
+Re-read every active prompt, TEDS requirement, publication, template, adapter and product
+handoff. Review all available build, independent editor and physical reports.
+
+## Complete implementation work
+
+- Compare declared and delivered features. Audit claims per edition, field, branch, direction,
+  storage type and physical interface. Reproduce key tests independently. Correct real
+  regressions and repeat stage 61 when its inputs change.
+- Update public examples, change log and exclusions. Retain the sequence, open work, and
+  outstanding evidence with precise resumption instructions. Do not publish, tag or modify
+  consumers.
+
+## Verification and exit criteria
+
+Require an accurate release matrix and terminal CI evidence for the reviewed scope. The audit
+can conclude with a partial verdict. Reopen whenever new blocked work lands. Never infer
+blanket conformance from this report.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Use independent reviewers to check original evidence and integrated behavior. Reproduce
+findings before fixing them. Rerun the affected stage checks and record unresolved claims
+separately.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_67.md` with the tested revision, source references,
+delivered `final-independent-audit` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

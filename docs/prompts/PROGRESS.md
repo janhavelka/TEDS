@@ -1,0 +1,75 @@
+# TEDS progress
+
+The table tracks execution of this sequence. The [existing foundation](../../README.md)
+predates these stages. Record evidence and the exact missing input for any stop
+in the third column after the status word. Follow [COMMON.md](COMMON.md).
+
+| Stage | Objective | Current state and evidence |
+| --- | --- | --- |
+| [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | NOT_STARTED |
+| [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | NOT_STARTED |
+| [3](3_evidence-register.md) | Build a clause and independent fixture register | NOT_STARTED |
+| [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | NOT_STARTED |
+| [5](5_primitive-boundaries.md) | Harden the bit stream and partial reader | NOT_STARTED |
+| [6](6_snapshot-safety.md) | Test source lifetime and replacement throughout capture | NOT_STARTED |
+| [7](7_raw-image-safety.md) | Preserve raw images and prove physical capacity arithmetic | NOT_STARTED |
+| [8](8_audit-raw-foundation.md) | Review offline robustness and fault coverage | NOT_STARTED |
+| [9](9_mixed-mode-evidence.md) | Resolve the shared IEEE 1451.4-2004 grammar | NOT_STARTED |
+| [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | NOT_STARTED |
+| [11](11_scalar-codecs.md) | Implement exact scalar encodings and units | NOT_STARTED |
+| [12](12_section-grammar.md) | Traverse selectors and terminate records safely | NOT_STARTED |
+| [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | NOT_STARTED |
+| [14](14_audit-mixed-mode-core.md) | Audit the mixed-mode grammar and runtime | NOT_STARTED |
+| [15](15_bridge-33.md) | Implement bridge sensor template 33 | NOT_STARTED |
+| [16](16_current-loop-31.md) | Implement current-loop sensor template 31 | NOT_STARTED |
+| [17](17_voltage-30.md) | Implement voltage-output sensor template 30 | NOT_STARTED |
+| [18](18_audit-first-sensors.md) | Audit the first three sensor codecs | NOT_STARTED |
+| [19](19_calibration-table-40.md) | Implement calibration table template 40 | NOT_STARTED |
+| [20](20_polynomial-41.md) | Implement polynomial calibration template 41 | NOT_STARTED |
+| [21](21_frequency-response-42.md) | Implement frequency response template 42 | NOT_STARTED |
+| [22](22_audit-calibration.md) | Audit calibration sections and storage limits | NOT_STARTED |
+| [23](23_tdl-parser.md) | Parse and validate Template Description Language on the host | NOT_STARTED |
+| [24](24_tdl-compiler.md) | Compile reviewed TDL into bounded descriptors | NOT_STARTED |
+| [25](25_resistance-divider-32-39.md) | Implement resistance and divider templates 32 and 39 | NOT_STARTED |
+| [26](26_displacement-strain-34-35.md) | Implement displacement and strain templates 34 and 35 | NOT_STARTED |
+| [27](27_temperature-36-38.md) | Implement temperature sensor templates 36 through 38 | NOT_STARTED |
+| [28](28_dynamic-force-25-26-43.md) | Implement acceleration and force templates 25, 26 and 43 | NOT_STARTED |
+| [29](29_acoustic-27-29.md) | Implement microphone templates 27 through 29 | NOT_STARTED |
+| [30](30_audit-template-catalogue.md) | Audit template coverage and the TDL compiler | NOT_STARTED |
+| [31](31_extensions-user-data.md) | Handle registered extensions, manufacturer sections and user data | NOT_STARTED |
+| [32](32_exact-record-sizing.md) | Measure complete logical records before encoding | NOT_STARTED |
+| [33](33_lossless-record-editor.md) | Edit and re-encode complete logical records offline | NOT_STARTED |
+| [34](34_audit-2004-codec.md) | Audit the complete IEEE 1451.4-2004 logical codec | NOT_STARTED |
+| [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | NOT_STARTED |
+| [36](36_legacy-storage.md) | Complete DS2430A mapping and legacy record dispatch | NOT_STARTED |
+| [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
+| [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
+| [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | NOT_STARTED |
+| [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | NOT_STARTED |
+| [41](41_maintenance-plan.md) | Plan a bounded maintenance edit with backup | NOT_STARTED |
+| [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
+| [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | NOT_STARTED |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | NOT_STARTED |
+| [45](45_common-2024-framing.md) | Implement IEEE 1451.0-2024 record framing and module topology | NOT_STARTED |
+| [46](46_common-2024-calibration.md) | Implement 2024 calibration, response and transfer records | NOT_STARTED |
+| [47](47_common-2024-extensions.md) | Complete the 2024 text, interface and extension inventory | NOT_STARTED |
+| [48](48_common-2007.md) | Build the independent IEEE 1451.0-2007 codec | NOT_STARTED |
+| [49](49_common-iso-21450.md) | Qualify the ISO 21450 common-function edition independently | NOT_STARTED |
+| [50](50_digital-blocks.md) | Implement legacy digital module and channel blocks by edition | NOT_STARTED |
+| [51](51_multidrop-2003.md) | Implement historical IEEE 1451.3-2003 multidrop records | NOT_STARTED |
+| [52](52_wireless-2007.md) | Implement IEEE 1451.5-2007 physical interface records | NOT_STARTED |
+| [53](53_rfid-records.md) | Implement RFID sensor and actuator data by publication | NOT_STARTED |
+| [54](54_record-projection.md) | Project records into read-only views with source provenance | NOT_STARTED |
+| [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | NOT_STARTED |
+| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | NOT_STARTED |
+| [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | NOT_STARTED |
+| [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
+| [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
+| [60](60_descriptor-handoff.md) | Prepare the descriptor handoff for firmware owners | NOT_STARTED |
+| [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
+| [62](62_hil-class-two.md) | Qualify Class 2 reading on a separate memory line | NOT_STARTED |
+| [63](63_hil-maintenance.md) | Qualify authorized maintenance on a test transducer | NOT_STARTED |
+| [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
+| [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
+| [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
+| [67](67_final-independent-audit.md) | Audit delivered coverage and release readiness | NOT_STARTED |

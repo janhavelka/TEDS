@@ -1,0 +1,51 @@
+# 50 — Implement legacy digital module and channel blocks by edition
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
+Prerequisites: [8](8_audit-raw-foundation.md).
+Produces: `digital-blocks`.
+Consumes: `audit-raw-foundation`.
+
+## Objective and boundaries
+
+Support IEEE 1451.2-1997 and ISO/IEC/IEEE 21451-2:2010 as separate digital block formats. Keep
+transducer access and addressing in consumers.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R011, TEDS-R015
+
+## Source audit
+
+Inspect `docs/standards-map.md` and `docs/teds-standards-catalog.md`. Verify each authorized
+publication and its block definitions independently. Treat the historical NIST diagram as
+inventory guidance.
+
+## Complete implementation work
+
+- Build separate dispatch and requirement rows for each edition. Implement reviewed block
+  boundaries, integrity rules, channel identifiers, calibration, text identification,
+  application-specific data and extensions in both directions.
+- Preserve opaque blocks and their order. Stop at an unproven boundary. If one edition lacks
+  evidence, keep only its work open and continue the other.
+
+## Verification and exit criteria
+
+Use independently captured blocks per edition. Test a missing channel, duplicate identity,
+malformed text length, unknown extension, truncated final block and failed edits. Confirm that
+shared names never select a common-function parser.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_50.md` with the tested revision, source references,
+delivered `digital-blocks` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

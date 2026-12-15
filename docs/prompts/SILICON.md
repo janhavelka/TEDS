@@ -1,0 +1,18 @@
+# Storage and physical interface boundaries
+
+The shared prompt format names this file SILICON. Its role here is to define
+the limits between a codec, a memory driver and a board owner.
+
+| Input | Evidence to retain |
+| --- | --- |
+| Logical bytes or a file | Edition, bit boundary, immutable original, origin and integrity evidence |
+| Simple paged mapping | Selected pages, payload and checksum positions, spare bits and excluded regions |
+| Legacy DS2430A | Separate application-register and ordinary bytes with cross-region integrity |
+| Multiple devices | Node order, links, identities, mapping, generation and per-region integrity |
+| Class 2 or Class 1 | Separate fixture, electrical behavior, switching ownership and reader results |
+
+Use 128 and 512 bytes as initial DS2431 and original DS24B33 test cases.
+Never infer format or allocation from raw capacity. A TEDS page and a programming
+unit serve different purposes. The [memory budgets](../teds-memory-budget.md)
+are working calculations. Check every normative branch independently.
+Keep chip drivers in [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM).

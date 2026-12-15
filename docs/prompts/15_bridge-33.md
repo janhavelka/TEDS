@@ -1,0 +1,55 @@
+# 15 — Implement bridge sensor template 33
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Sensor and calibration templates**. Type: **software**.
+Prerequisites: [14](14_audit-mixed-mode-core.md).
+Produces: `bridge-33`.
+Consumes: `audit-mixed-mode-core`.
+
+## Objective and boundaries
+
+Deliver the first complete sensor path for a bridge load cell. Handle every documented branch
+of template 33 independently of other sensor and calibration definitions.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R002, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R009, TEDS-R014, TEDS-R015
+
+## Source audit
+
+Read docs/templates.md, docs/teds-memory-budget.md and data/templates-1451-4-2004.json. Obtain
+the authorized 2004 bridge definition and independent branch examples. Treat published bit
+budgets as estimates. Keep disputed fields pending until the relevant normative definition and
+permitted use are confirmed.
+
+## Complete implementation work
+
+- Implement bidirectional descriptors for bridge configuration, physical range, electrical
+  output, impedance, excitation limits, units and optional fields as defined. Track constants
+  and access categories.
+- Expose representability, required bits and exact consumed extent. Preserve the original
+  precision and distinguish absent, reserved and explicit zero values.
+- Provide a complete offline Basic-to-termination example. Report excitation without
+  configuring equipment. Adapt the summary corruption test in tests/test_repository.py when
+  catalogue status first changes.
+
+## Verification and exit criteria
+
+Compare every branch with independently prepared bytes and values. Test unaligned starts,
+invalid choices, bad ranges, truncated tails, a one-bit shortage and unchanged outputs on
+failure.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_15.md` with the tested revision, source references,
+delivered `bridge-33` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

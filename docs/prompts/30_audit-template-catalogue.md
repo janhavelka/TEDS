@@ -1,0 +1,53 @@
+# 30 — Audit template coverage and the TDL compiler
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
+Prerequisites: [18](18_audit-first-sensors.md), [22](22_audit-calibration.md), [24](24_tdl-compiler.md), [25](25_resistance-divider-32-39.md), [26](26_displacement-strain-34-35.md), [27](27_temperature-36-38.md), [28](28_dynamic-force-25-26-43.md), [29](29_acoustic-27-29.md).
+Produces: `audit-template-catalogue`.
+Consumes: `audit-first-sensors`, `audit-calibration`, `tdl-compiler`, `resistance-divider-32-39`, `displacement-strain-34-35`, `temperature-36-38`, `dynamic-force-25-26-43`, `acoustic-27-29`.
+
+## Objective and boundaries
+
+Reconcile the 16 sensor and three calibration entries against independent branch evidence and
+the reviewed TDL language coverage.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R010, TEDS-R015, TEDS-R019, TEDS-R024
+
+## Source audit
+
+Compare docs/templates.md, data/templates-1451-4-2004.json, data/coverage.json,
+scripts/check_repository.py and tests/test_repository.py with actual compiled behavior. Review
+each definition at its recorded revision.
+
+## Complete implementation work
+
+- Cross-check every ID from 25 through 43 for selection, decoding, encoding, exact sizing,
+  access roles, malformed examples and provenance. Keep additional registrations separate.
+- Compare generated descriptors with independently calculated expectations. Test a reduced
+  static build and the complete selected set. Check the full grammar against the construct
+  inventory.
+- Fix unsupported claims and defects. Preserve distinct planned, partial and implemented
+  states and meaningful corruption tests when summary values change.
+
+## Verification and exit criteria
+
+Produce an auditable per-branch result with no inferred support. Verify disabled definitions
+stay opaque, all evidence links resolve and each deliberate metadata conflict still fails
+validation.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Use independent reviewers to check original evidence and integrated behavior. Reproduce
+findings before fixing them. Rerun the affected stage checks and record unresolved claims
+separately.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_30.md` with the tested revision, source references,
+delivered `audit-template-catalogue` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

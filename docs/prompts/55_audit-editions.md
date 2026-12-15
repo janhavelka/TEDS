@@ -1,0 +1,51 @@
+# 55 — Audit edition isolation and evidence for the available codecs
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
+Prerequisites: [54](54_record-projection.md).
+Produces: `audit-editions`.
+Consumes: `record-projection`.
+
+## Objective and boundaries
+
+Independently audit stages 45–54 against their original instructions. Keep a separate verdict
+for each publication and every incomplete branch.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019
+
+## Source audit
+
+Reconcile `data/standards.json`, `data/coverage.json`, `data/records-1451-0-2024.json`,
+`include/TEDS/Image.h`, applicable source records and the exact implementation revisions.
+Identify evidence gaps before evaluating claims.
+
+## Complete implementation work
+
+- Check all 19 topic keys and additional normative fields. Compare claimed behavior with
+  permitted independent images. Confirm unavailable editions return an explicit unsupported
+  outcome without fallback.
+- Repeat the review whenever another edition or projection binding lands. Preserve blocked
+  work under its original owner. Fix confirmed defects and reconcile public scope.
+
+## Verification and exit criteria
+
+Run enabled and disabled codec builds, cross-edition negative cases, truncation and
+excessive-length tests, unknown-content export and source-lifetime checks. A successful subset
+audit establishes only the tested scope. Flag missing sources and unverified interoperability.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Use independent reviewers to check original evidence and integrated behavior. Reproduce
+findings before fixing them. Rerun the affected stage checks and record unresolved claims
+separately.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_55.md` with the tested revision, source references,
+delivered `audit-editions` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

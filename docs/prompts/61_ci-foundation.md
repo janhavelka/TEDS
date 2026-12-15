@@ -1,0 +1,48 @@
+# 61 — Verify integrated offline and optional consumer jobs
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Continuous integration**. Type: **ci**.
+Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [60](60_descriptor-handoff.md).
+Produces: `ci-foundation`.
+Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `descriptor-handoff`.
+
+## Objective and boundaries
+
+Make every currently supported subset reproducible on the exact candidate revision.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R011, TEDS-R015, TEDS-R019, TEDS-R024
+
+## Source audit
+
+Review existing CI jobs and the implemented coverage register. Include the latest target
+evidence where present.
+
+## Complete implementation work
+
+- Preserve current native, sanitizer, metadata, distribution and target checks. Register the
+  new fixture and negative tests with explicit inputs. Keep licensed data, proprietary editors
+  and hardware out of unattended public jobs.
+- Run appropriate checks for every enabled provider, verify exact job versions and record
+  failures. Keep restricted fixture jobs reproducible by authorized maintainers separately.
+
+## Verification and exit criteria
+
+Verify terminal results for the exact SHA. Introduce a broken metadata link in an isolated
+test and prove it is detected. No skipped test, old build or hypothetical target qualifies a
+new feature.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Record the candidate SHA and terminal job outcomes. Preserve workflow triggers and checks.
+Keep implementation, evidence review and Git ownership separate.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_61.md` with the tested revision, source references,
+delivered `ci-foundation` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

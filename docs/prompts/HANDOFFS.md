@@ -1,0 +1,76 @@
+# TEDS handoffs
+
+Each ID names the producing stage's integrated work, tests and report.
+Record the concrete paths, revisions and limitations in that report. A successor
+must verify the artifacts it consumes. External prerequisites in the prompt
+remain in force even when the dependency rows are complete.
+
+| Stage | Produced IDs | Usable output and boundary |
+| --- | --- | --- |
+| 1 | `ecosystem-core-audit` | Preserve the working offline API while identifying exactly what a complete transducer record must supply. |
+| 2 | `tooling-peer-audit` | Establish a repeatable baseline for adding files and optional features. |
+| 3 | `evidence-register` | Organize the evidence already available and name precisely what is missing per feature. |
+| 4 | `audit-foundations` | Check the current capabilities against source and actual builds before extending them. |
+| 5 | `primitive-boundaries` | Strengthen the current primitive implementations without assigning unreviewed field semantics. |
+| 6 | `snapshot-safety` | Prevent an interrupted read from publishing a stale or mixed-generation image. |
+| 7 | `raw-image-safety` | Make unmodified export and simple page construction reliable before any template semantics are available. |
+| 8 | `audit-raw-foundation` | Establish an independently reviewed raw-image baseline for all codec families. |
+| 9 | `mixed-mode-evidence` | Define the exact 2004 logical record rules needed by the first mixed-mode reader and writer. Keep template-specific questions independently actionable. |
+| 10 | `basic-identity` | Add semantic identity decoding and encoding beside the existing lossless raw interface. Preserve the distinction between ordinary, special, reserved and unresolved identities. |
+| 11 | `scalar-codecs` | Provide reusable field readers and writers for the reviewed 2004 scalar representations. Keep raw codes available whenever engineering units lose precision. |
+| 12 | `section-grammar` | Build a bounded section parser and framing writer for logical 2004 records while preserving the deliberately partial prefix API. |
+| 13 | `descriptor-runtime` | Use one checked descriptor traversal to validate, measure, decode and encode template bodies. Begin with synthetic test definitions that carry no registered identity. |
+| 14 | `audit-mixed-mode-core` | Reconstruct the first complete logical traversal independently of the implementation. Limit this audit to the common grammar, identity, scalars and descriptor runtime. |
+| 15 | `bridge-33` | Deliver the first complete sensor path for a bridge load cell. Handle every documented branch of template 33 independently of other sensor and calibration definitions. |
+| 16 | `current-loop-31` | Implement bidirectional template 31 for current-output transducers. Preserve the distinction between electrical current and the physical quantity it represents. |
+| 17 | `voltage-30` | Add template 30 encoding and decoding with explicit precision choices and independent electrical and physical ranges. |
+| 18 | `audit-first-sensors` | Verify the complete bridge, current-loop and voltage record paths with an independent reading of each branch table. |
+| 19 | `calibration-table-40` | Decode and encode calibration point metadata with explicit counts, units, domain and precision. Keep application of the calibration outside the codec. |
+| 20 | `polynomial-41` | Support segmented polynomial calibration metadata with independently bounded segments and terms. Retain coefficient representation, domain and ordering. |
+| 21 | `frequency-response-42` | Represent frequency response tables without losing axis, magnitude or phase conventions. Keep signal correction and interpolation in the consuming application. |
+| 22 | `audit-calibration` | Verify all three calibration templates as logical metadata. Test how each interacts with a preceding sensor whenever its reviewed definition permits that combination. |
+| 23 | `tdl-parser` | Build an offline host parser for authorized 2004 Template Description Language definitions. Keep executable input, implicit downloads and parser dependencies out of the embedded runtime. |
+| 24 | `tdl-compiler` | Generate deterministic static descriptors for the portable runtime from validated definitions. Keep the host compiler optional for ordinary library builds. |
+| 25 | `resistance-divider-32-39` | Add separate bidirectional definitions for resistance-output sensors and potentiometric dividers. Keep each template independently selectable. |
+| 26 | `displacement-strain-34-35` | Encode and decode linear and rotary differential transformer metadata and strain gauge metadata as separate template definitions. |
+| 27 | `temperature-36-38` | Provide separate bidirectional definitions for thermocouples, resistance temperature detectors and thermistors. Preserve the identity and interpretation of each temperature technology. |
+| 28 | `dynamic-force-25-26-43` | Support IEPE acceleration and force sensors, charge amplifiers with accelerometers and charge amplifiers with force transducers as separately identified definitions. |
+| 29 | `acoustic-27-29` | Support a microphone with built-in preamplifier, a preamplifier with microphone and a capacitive microphone as three distinct sensor arrangements. |
+| 30 | `audit-template-catalogue` | Reconcile the 16 sensor and three calibration entries against independent branch evidence and the reviewed TDL language coverage. |
+| 31 | `extensions-user-data` | Extend section handling to user content and separately identified template definitions. Keep unknown data recoverable even when semantic interpretation must stop. |
+| 32 | `exact-record-sizing` | Compute exact sizes for selected 2004 records and expose the difference between logical data, rounded bytes and the physical space needed for a chosen simple mapping. |
+| 33 | `lossless-record-editor` | Add a bounded offline editor that changes selected fields only when their identity, access role, representation and section extent are known. |
+| 34 | `audit-2004-codec` | Verify the complete logical record path from explicit edition selection to safe re-encoding. State exactly which 2004 features the evidence supports. |
+| 35 | `virtual-containers` | Use physical captures and logical bytes offline, including on hosts with no chip library installed. |
+| 36 | `legacy-storage` | Handle the legacy application register and main region without exposing either as an ordinary flat writable area. |
+| 37 | `multi-node-mapping` | Make a logical capture spanning nodes trustworthy and reproducible. |
+| 38 | `iso-mixed-mode` | Give the ISO mixed-mode edition an explicit implementation and independent evidence trail. |
+| 39 | `storage-contract` | Develop a reusable storage contract before the physical memory library is ready. |
+| 40 | `onewire-read` | Read exact physical regions from a reviewed OneWireEEPROM implementation through the optional adapter. |
+| 41 | `maintenance-plan` | Produce an exact reviewable update without issuing a hardware command. |
+| 42 | `onewire-write` | Connect verified update plans to the driver's exact write outcomes using host simulation first. |
+| 43 | `host-inspector` | Give developers a usable command-line tool for current capabilities and later codecs. |
+| 44 | `audit-storage` | Audit available storage features without tying offline progress to a physical driver release. |
+| 45 | `common-2024-framing` | Decode and encode offline common-function records under `Ieee1451_0_2024`. Keep record integrity separate from module consistency. |
+| 46 | `common-2024-calibration` | Represent channel conversion metadata without applying calibration or triggering a device command. |
+| 47 | `common-2024-extensions` | Support the remaining reviewed 2024 record types with explicit limits on text, schema and interface interpretation. |
+| 48 | `common-2007` | Support explicitly identified 2007 common-function captures without upgrading their records to the 2024 model. |
+| 49 | `common-iso-21450` | Expose `Iso21450_2010` under its own dispatch and evidence, retaining the edition selected by the caller. |
+| 50 | `digital-blocks` | Support IEEE 1451.2-1997 and ISO/IEC/IEEE 21451-2:2010 as separate digital block formats. Keep transducer access and addressing in consumers. |
+| 51 | `multidrop-2003` | Preserve endpoint and channel association in explicit historical captures. Scope this stage to offline records. |
+| 52 | `wireless-2007` | Decode and encode captured wireless interface metadata without linking a radio stack or changing live settings. |
+| 53 | `rfid-records` | Handle RFID data from IEEE 1451.7-2010 and ISO/IEC/IEEE 21451-7:2011 under separate edition tags, with explicit tag-region evidence. |
+| 54 | `record-projection` | Offer a common inspection view while preserving enough information to export every original capture exactly. |
+| 55 | `audit-editions` | Independently audit stages 45–54 against their original instructions. Keep a separate verdict for each publication and every incomplete branch. |
+| 56 | `consumer-packaging` | Make each delivered feature consumable in a clean project, including a core-only build. |
+| 57 | `embedded-examples` | Demonstrate the codec inside a target application with no mandatory physical memory. |
+| 58 | `editor-evidence` | Establish an independently reproducible read and export path for the first supported sensor type. |
+| 59 | `editor-matrix` | Apply the same interoperability criteria to each additional supported template and calibration branch. |
+| 60 | `descriptor-handoff` | Expose the facts a consumer needs without importing any product-specific policy. |
+| 61 | `ci-foundation` | Make every currently supported subset reproducible on the exact candidate revision. |
+| 62 | `hil-class-two` | Prove a captured descriptor belongs to the attached sensor on a selected Class 2 port. |
+| 63 | `hil-maintenance` | Verify the full plan, program and re-read cycle on an approved scratch fixture. |
+| 64 | `hil-class-one` | Evaluate a Class 1 binding separately from the Class 2 port and the portable format library. |
+| 65 | `hil-multi-node` | Confirm the actual node list and captures correspond to the intended record and source generations. |
+| 66 | `audit-hardware` | Check the initial port and each further delivered physical setup independently. |
+| 67 | `final-independent-audit` | Determine which exact features can be claimed and which still require evidence. |

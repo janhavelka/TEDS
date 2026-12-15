@@ -1,0 +1,48 @@
+# 66 — Review reader evidence and firmware readiness
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
+Prerequisites: [62](62_hil-class-two.md).
+Produces: `audit-hardware`.
+Consumes: `hil-class-two`.
+
+## Objective and boundaries
+
+Check the initial port and each further delivered physical setup independently.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R012, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R022
+
+## Source audit
+
+Reopen original captures, the editor matrix, ownership example and all available stages 62–65.
+Check device, reader and firmware revisions against the evidence.
+
+## Complete implementation work
+
+- Reconstruct the bytes presented to the decoder and reproduce reported field values. Verify
+  that programming, if tested, touched only approved data and preserved unaffected regions.
+  Audit replacement and cancellation paths independently.
+- List any unresolved Class 1, multi-node, maintenance, registration or external reader
+  evidence. Update only the supported rows. Revisit when another configuration qualifies.
+
+## Verification and exit criteria
+
+Require traceable results from original inputs and an explicit consumer readiness verdict.
+Distinguish linking, controlled bench use and adoption by a specific product.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Use independent reviewers to check original evidence and integrated behavior. Reproduce
+findings before fixing them. Rerun the affected stage checks and record unresolved claims
+separately.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_66.md` with the tested revision, source references,
+delivered `audit-hardware` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

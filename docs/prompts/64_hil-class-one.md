@@ -1,0 +1,47 @@
+# 64 — Qualify Class 1 switching and identity isolation
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
+Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md), [58](58_editor-evidence.md).
+Produces: `hil-class-one`.
+Consumes: `bridge-33`, `onewire-read`, `editor-evidence`.
+
+## Objective and boundaries
+
+Evaluate a Class 1 binding separately from the Class 2 port and the portable format library.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R011, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R022
+
+## Source audit
+
+Require a reviewed board-specific analog and digital switching design, documented operating
+limits and an approved fixture. Inspect the selected edition's Class 1 requirements.
+
+## Complete implementation work
+
+- Keep switching, timing, power and analog settling with the port owner. Observe entry to
+  digital mode, read the expected identity and verify return to the documented measurement
+  state. Capture interrupted-operation cleanup using approved methods.
+- Record electrical evidence independently from the decoder output. Use simulated failure
+  injection when real equipment would be at risk.
+
+## Verification and exit criteria
+
+Compare against an independent reader and confirm stale results never cross a switch or
+reconnection. Missing electrical observations leave the specific binding unqualified.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Confirm fixture, action, scope and prior authorization before touching hardware. Record tool,
+board and firmware revisions. Keep simulated observations separate from measured evidence.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_64.md` with the tested revision, source references,
+delivered `hil-class-one` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

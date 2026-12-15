@@ -1,0 +1,49 @@
+# 37 — Implement bounded node lists and selected region mapping
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Storage and host tools**. Type: **software**.
+Prerequisites: [8](8_audit-raw-foundation.md).
+Produces: `multi-node-mapping`.
+Consumes: `audit-raw-foundation`.
+
+## Objective and boundaries
+
+Make a logical capture spanning nodes trustworthy and reproducible.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R013, TEDS-R017, TEDS-R022, TEDS-R023
+
+## Source audit
+
+Use docs/ieee1451-4.md as a source map. Require the exact authorized node-list and termination
+rules for the selected edition and an independently assembled multi-node fixture. Check the
+current page primitive.
+
+## Complete implementation work
+
+- Implement topology validation, mapping and exact capacity calculation before copying data.
+  Carry the original node order, source generations, region identities and integrity evidence.
+- Cap node count and traversal length. Detect a missing or duplicate device, loops, overlap,
+  out-of-range links and replacement. Validate the entire selected set before publishing or
+  planning edits.
+
+## Verification and exit criteria
+
+Test valid discontiguous pages, a bad final checksum, stale node, missing terminator, overflow
+and insufficient capacity. Prove the failed capture cannot appear as a single-node descriptor.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_37.md` with the tested revision, source references,
+delivered `multi-node-mapping` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

@@ -1,0 +1,50 @@
+# 49 — Qualify the ISO 21450 common-function edition independently
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
+Prerequisites: [8](8_audit-raw-foundation.md).
+Produces: `common-iso-21450`.
+Consumes: `audit-raw-foundation`.
+
+## Objective and boundaries
+
+Expose `Iso21450_2010` under its own dispatch and evidence, retaining the edition selected by
+the caller.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019
+
+## Source audit
+
+Read `data/standards.json` and `docs/standards-and-conformance.md`. Trace the authorized
+ISO/IEC/IEEE 21450:2010 text and corrections. Compare IEEE 1451.0-2007 where available and
+mark unverified equivalence explicitly.
+
+## Complete implementation work
+
+- Inventory applicable framing, identifiers, lengths, checksums, units, optional records and
+  reference rules. Record differences at field level, including referenced editions.
+- Implement the reviewed ISO readers and writers. Reuse stage 48 code only for proven
+  identical semantics. Keep ISO-specific work independent of missing IEEE evidence.
+
+## Verification and exit criteria
+
+Verify ISO-labelled external vectors, malformed nested records, unsupported versions and an
+input accepted under more than one layout. Require explicit selection and stable ISO
+provenance even when the bytes coincide.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_49.md` with the tested revision, source references,
+delivered `common-iso-21450` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

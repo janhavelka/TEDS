@@ -1,0 +1,50 @@
+# 62 — Qualify Class 2 reading on a separate memory line
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
+Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md), [58](58_editor-evidence.md).
+Produces: `hil-class-two`.
+Consumes: `bridge-33`, `onewire-read`, `editor-evidence`.
+
+## Objective and boundaries
+
+Prove a captured descriptor belongs to the attached sensor on a selected Class 2 port.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R011, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R022
+
+## Source audit
+
+Require an identified, authorized fixture, exact driver and codec revisions, reviewed
+electrical setup and independent bridge image. Check docs/verification.md and the actual
+reader interface.
+
+## Complete implementation work
+
+- Record board and reader versions, memory profile, cable, supply and generation. Read both
+  first-choice geometries where available. Compare the physical data, logical image and
+  decoded fields with an independently prepared expectation.
+- Exercise disconnect and replacement on a suitable bench. Confirm observation sends no
+  programming command and never changes calibration or excitation. Use redacted public
+  records.
+
+## Verification and exit criteria
+
+Demonstrate detection of wrong profile, corrupt page and replacement using safe fixture data
+or separate simulations. Report each combination independently and retain any missing physical
+coverage.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Confirm fixture, action, scope and prior authorization before touching hardware. Record tool,
+board and firmware revisions. Keep simulated observations separate from measured evidence.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_62.md` with the tested revision, source references,
+delivered `hil-class-two` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

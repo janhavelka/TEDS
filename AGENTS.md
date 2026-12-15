@@ -32,3 +32,10 @@ take precedence. Record significant design choices with stable decision IDs.
 - Inspect branch/upstream before edits, preserve concurrent work, commit scoped
   changes and sync when authorized. Never force-push or tag/publish releases
   without explicit authorization. Credit human contributors; omit AI trailers.
+
+## Numbered implementation work
+
+Use [START_HERE.md](docs/prompts/START_HERE.md) and [COMMON.md](docs/prompts/COMMON.md)
+for numbered stages. Check real evidence before resuming. Run
+`python3 scripts/check_promptset.py` and `python3 scripts/test_check_promptset.py`
+when changing the plan. Review or preparation alone does not start implementation.
