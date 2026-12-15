@@ -10,6 +10,7 @@ operates a bus, writes storage, approves calibration or changes excitation.
 | Available data | Start here | Preserve |
 | --- | --- | --- |
 | Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 layout | Complete logical input, edition and origin |
+| Logical input ending inside a byte | `inspectPrefixBits(image, validBits, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
 | Single DS2430A application register and page | `decodeLegacyImage`, then inspect its 39 bytes | Both original regions independently |
 | Local device, file or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
@@ -22,7 +23,8 @@ The example below expects a source already bound to one region. The caller
 owns the two buffers and keeps them separate. The checked-in
 [reader tests](../tests/test_reader.cpp) run this path with two capacities,
 nonzero offsets and injected transport faults. The [minimal consumer](../examples/consumer/src/InspectExample.h)
-shows direct logical input for a resistance thermometer.
+reads a simulated page, checks source generation and checksum, then inspects
+a resistance thermometer prefix.
 
 ```cpp
 #include <TEDS/TEDS.h>
@@ -69,15 +71,26 @@ inspection yields partial data only.
   The callback must cap every access to the supplied buffer, enforce cancellation
   and check source stability. Return `SourceChanged` on replacement. Reject
   results that became stale before publication, including after the last read.
-- A reported short transfer stops immediately. Other failure statuses propagate.
-  A reported count above the request is a transport error. On error the
-  snapshot view is unchanged. No atomic snapshot across concurrent mutations
-  is implied. The owner must serialize access or detect change.
+- Set the optional trailing `ReadSource::check` callback to test a connection
+  generation, deadline or cancellation using the same context. It runs once
+  before the first transfer and after every successful full transfer, including
+  the last. A non-`Ok` result stops the read. Without this callback the owner
+  still handles source stability. Serialize access or detect mutation and
+  recheck freshness at admission. This API cannot make a changing source atomic.
+- A non-`Ok` transfer status takes precedence over its byte count. For `Ok`,
+  a short count returns `ShortRead` and an excess returns `TransportError`.
+  On any failure the snapshot view remains unchanged.
 - `decodePagedImage` needs complete selected pages with the simple checksum
   mapping. It verifies every page before copying any payload. Both destination
   and view remain unchanged on error. Per page budget 32 raw and 31 logical
   bytes when retaining both. A single-page reader may use `decodePage`.
   Unused, register, foreign or unselected pages must stay outside the input.
+- For an offline inverse, `encodePagedImage` accepts a nonempty multiple of 31
+  bytes and writes 32 bytes per block into a separate buffer. Preserve unknown
+  tails yourself. There is no implicit fill. Both transforms reject overlapping
+  input and written output ranges with `InvalidArgument`. Adjacent ranges work.
+  Empty checksum verification also returns `InvalidArgument` and leaves the
+  boolean unchanged. An empty sum can still generate a checksum of zero.
 - `inspectPrefix` rejects every edition except `Ieee1451_4_2004`. That tag is an
   assertion by the caller. A wrongly labelled dump can still look plausible.
   On failure ignore any previous output. For eight logical bytes it reports
@@ -93,8 +106,13 @@ inspection yields partial data only.
 | OtherSelector | 66 | Selector is available. Additional bits remain opaque. |
 | StandardTemplate | 74 | Selector zero and raw ID are available. The body is unparsed, even for known IDs. |
 
-`Uninspected` is the initial state. For selector zero with only nine bytes
-the result is `Truncated`. The original tail starts at bit `consumedBits`,
+`Uninspected` is the initial state. Use `inspectPrefixBits` when the last
+byte contains padding. A count outside the buffer or below 64 bits returns
+`Truncated`. Special manufacturer patterns stop at bit 64. For an ordinary ID,
+64 bits yields `BasicOnly`, 65 is truncated and 66 suffices for a nonzero
+selector. Selector zero needs 74 bits. A nine-byte input only provides 72.
+An incomplete field never borrows bits from padding. On error the previous
+result stays unchanged. The original tail starts at bit `consumedBits`,
 often inside a byte. Never byte-align it, search for another ID or re-encode
 from the partial result. An all-zero page passes the additive checksum and
 still has a special manufacturer pattern.
@@ -102,5 +120,5 @@ still has a special manufacturer pattern.
 The [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf)
 on printed pages 8–10 and the [template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 on pages 1–2 motivate these limited operations. The interface tutorial points
-to section 6.4 for descriptor selectors. The underlying normative clause,
-complete grammar and independent images remain unverified.
+to section 6.4 for descriptor selectors. See the [clause map](ieee1451-4.md) for evidence, open questions and the
+limits of the vendor comparison.

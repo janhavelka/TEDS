@@ -10,7 +10,9 @@ This repository owns TEDS format and standards work.
 The 2026-12-15 audit adds six references for digital records, common functions
 and the Playground's channel, name and PHY examples. The [publication index](../../data/standards.json)
 and [2024 review topics](../../data/records-1451-0-2024.json) link back to
-the register by source ID. The register now has 91 entries.
+the register by source ID. Two further entries cover template registration and the
+mixed-mode publication preview used in the [clause map](../ieee1451-4.md).
+The register now has 93 entries.
 
 ## Primary sources and access
 
@@ -21,7 +23,7 @@ the register by source ID. The register now has 91 entries.
 | [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active common-function edition; full text and schema rights/revision needed |
 | [Mixed-mode interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf) | Public bit map, page checksum and single DS2430A layout |
 | [Template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf) | Public template inventory, field-size research; not complete Annex A |
-| [TDL tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf) | Informative syntax, not the full normative grammar |
+| [TDL tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf) | Informative syntax. Review Clause 7 and applicable normative definitions. |
 | [MMF storage guide](https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf) | Concrete physical mapping examples |
 | [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Independent vendor template and size guidance |
 | [IEEE manufacturer-ID guidance](https://standards.ieee.org/products-programs/regauth/manid/) | Registration and production identity |

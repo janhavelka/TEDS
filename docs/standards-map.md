@@ -53,6 +53,8 @@ and separate handling. A project authorization alone creates no stable codec tag
 
 ## Mixed-mode coverage
 
+The [mixed-mode clause map](ieee1451-4.md) links the interface, storage,
+language and service requirements to current evidence and unresolved issues.
 The [template inventory](templates.md) gives individual IDs, branch research and
 source gaps. These groups describe the scope of the catalogue, independent of
 implementation order.

@@ -3,13 +3,26 @@
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-memory-budget.md).
 
 Research baseline: 2026-12-14. These are storage calculations from public primary
-sources, not results from an implemented TEDS encoder. The TEDS foundation implements raw bit access, Basic TEDS fields, page checksum helpers and capacity planning; full encoding and physical storage qualification remain pending. see [scope](teds-scope.md) and
+sources. Full record encoding and physical qualification remain pending.
+See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 
-**For a bridge sensor using the largest published Template 33 branch, the standard
+**For a bridge sensor using the largest Template 33 branch summarized in the tutorial, the standard
 identification and sensor fields occupy 40 logical bytes. A DS2431 then has 84
 payload bytes left; a DS24B33 has 456.** These figures include the TEDS page
 checksums in the chip budget and exclude additional calibration tables and text.
+
+## Reading the capacity result
+
+`planPagedStorage(logicalBits, pageCount, plan)` rounds the record up to
+`logicalBytes`. Each selected page contributes 31 bytes to `payloadBytes`.
+`pagesRequired` rounds the record up to whole payload blocks and
+`physicalBytesRequired` counts those pages including checksum bytes.
+Check `fits` first. Only a fitting record has usable free space, given by
+`freeWholeBytes` plus `freePartialBits` additional bits. Both fields are zero
+on a non-fit. For example, 3964 and 3968 bits each require 512 physical bytes.
+On 16 pages they leave four and zero bits respectively. These are arithmetic
+limits. Record grammar determines whether spare bits can actually be used.
 
 ## 1. Physical capacity and usable payload
 
@@ -94,7 +107,7 @@ tutorial, for one sensor template with no additional calibration template.
 | 38 | Thermistor | 263 | 332 / 42 | 82 / 454 |
 | 39 | Potentiometric divider | 220 | 289 / 37 | 87 / 459 |
 
-These are twelve of the sixteen published sensor templates. The tutorial directs
+These are twelve of the sixteen sensor templates in Table 2. The tutorial directs
 **26, 28, 29 and 43** to normative Annex A without giving their field tables.
 Their maxima remain unverified here. Consequently **42 B is the largest record in
 this checked subset, not a maximum for every IEEE 1451.4 sensor template**.

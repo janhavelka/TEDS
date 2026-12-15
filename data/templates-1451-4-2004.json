@@ -2,7 +2,7 @@
   "schema_version": 1,
   "standard": "IEEE 1451.4-2004",
   "source": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf",
-  "source_scope": "Public tutorial and original field-count research, not normative TDL",
+  "source_scope": "IEEE tutorial Table 2 baseline and original field-count research. Other registrations and normative TDL require separate review.",
   "all_codecs_status": "planned",
   "templates": [
     {

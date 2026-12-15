@@ -11,10 +11,10 @@ ESP-IDF and PlatformIO examples.
 
 | Task | Current capability |
 | --- | --- |
-| Read a selected region | Bounded read-only callback with precise errors and caller-owned scratch |
-| Map a captured image | Checked single and multiple simple pages, legacy single DS2430A image and capacity calculations |
-| Inspect IEEE 1451.4-2004 logical bytes | Raw identity, first selector and first standard template number. The body remains opaque. |
-| Edit buffers | Bit operations, raw Basic encoding and page primitives only |
+| Read a selected region | Bounded reads with optional source, deadline and cancellation checks |
+| Map a captured image | Verify selected pages or a single legacy DS2430A image. Calculate the exact spare bits and full pages required. |
+| Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
+| Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
 | Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
 
@@ -34,14 +34,15 @@ physical port, lifetime, access policy and calibration decision.
 - [Format baseline and actual APIs](docs/format-baseline.md) · [Template catalogue](docs/templates.md)
 - [Memory sizing and calibration budgets](docs/teds-memory-budget.md)
 - [Standards catalogue](docs/teds-standards-catalog.md) · [Conformance process](docs/standards-and-conformance.md)
+- [Mixed-mode clauses, tests and open issues](docs/ieee1451-4.md)
 - [IEEE 1451.0 development scope](docs/ieee1451-0.md) · [Consumer integration](docs/consumer-integration.md)
 - [Roadmap and implementation work orders](docs/roadmap.md) · [Verification](docs/verification.md)
 - [Reference catalogue and acquisition gaps](docs/references/README.md) · [Machine-readable sources](docs/references/sources.json)
 
-All 19 published 1451.4 template identifiers (16 sensor and three calibration
-templates) are indexed in [data/templates-1451-4-2004.json](data/templates-1451-4-2004.json).
-The index is research and planning data, not a normative TDL definition or
-implemented support list. The [coverage register](data/coverage.json) separates
+The [template inventory](data/templates-1451-4-2004.json) indexes the 16 sensor
+and three calibration IDs in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
+Additional registrations and manufacturer templates require separate review.
+These entries describe planned codecs. The [coverage register](data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 
 ## Native build
@@ -51,6 +52,7 @@ cmake -S . -B build -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON
 cmake --build build
 ctest --test-dir build --output-on-failure
 python3 scripts/check_repository.py
+python3 tests/test_repository.py
 git diff --check
 ```
 

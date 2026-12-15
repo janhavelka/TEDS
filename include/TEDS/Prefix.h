@@ -21,5 +21,10 @@ struct Prefix {
 // never that the record is valid or complete. Preserve the entire input.
 // No output change on unsupported edition, invalid or truncated input.
 [[nodiscard]] Status inspectPrefix(LogicalImage image, Prefix& result) noexcept;
+
+// Limit inspection to the known meaningful bits of a byte-aligned image.
+// Padding in the final byte cannot complete a truncated selector or ID.
+[[nodiscard]] Status inspectPrefixBits(LogicalImage image, std::size_t validBits,
+                                       Prefix& result) noexcept;
 } // namespace ieee1451_4
 } // namespace teds

@@ -33,9 +33,13 @@ if(TEDS_BUILD_TESTS)
     add_executable(teds_reader_tests tests/test_reader.cpp)
     target_link_libraries(teds_reader_tests PRIVATE TEDS::teds)
     add_test(NAME teds_reader COMMAND teds_reader_tests)
+    add_executable(teds_boundary_tests tests/test_boundaries.cpp)
+    target_link_libraries(teds_boundary_tests PRIVATE TEDS::teds)
+    add_test(NAME teds_boundaries COMMAND teds_boundary_tests)
     if(NOT CMAKE_CROSSCOMPILING)
         add_test(NAME teds_consumers COMMAND "${CMAKE_COMMAND}"
             "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/consumers"
+            "-DFLAGS=${CMAKE_CXX_FLAGS}"
             "-DGENERATOR=${CMAKE_GENERATOR}" "-DCOMPILER=${CMAKE_CXX_COMPILER}"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/consumers.cmake")
     endif()

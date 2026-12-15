@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
+from check_budgets import check_budgets
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", ".pio", ".venv", ".reference-cache", "__pycache__"}
@@ -17,8 +18,25 @@ REQUIRED = ["README.md", "AGENTS.md", "LICENSE", "CMakeLists.txt",
             "data/templates-1451-4-2004.json", "data/coverage.json",
             "data/standards.json", "data/records-1451-0-2024.json",
             "docs/standards-map.md", "docs/reader-api.md", "docs/ieee1451-0.md",
+            "docs/ieee1451-4.md", "scripts/check_budgets.py", "tests/test_boundaries.cpp",
             "cmake/TEDSSources.cmake", "examples/consumer/platformio.ini",
             "examples/esp-idf/CMakeLists.txt", "tests/consumers.cmake"]
+
+def valid_reference(path):
+    if not isinstance(path, str) or not path or Path(path).is_absolute() or ".." in Path(path).parts:
+        return False
+    target = (ROOT / path).resolve()
+    return target.is_relative_to(ROOT) and target.is_file()
+
+
+def no_duplicates(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key}")
+        result[key] = value
+    return result
+
 
 def main():
     errors = []
@@ -38,7 +56,7 @@ def main():
             errors.append(f"{relative}: newline or whitespace")
         if path.suffix == ".json":
             try:
-                docs[relative.as_posix()] = json.loads(text)
+                docs[relative.as_posix()] = json.loads(text, object_pairs_hook=no_duplicates)
             except ValueError as exc:
                 errors.append(f"{relative}: {exc}")
         if path.suffix == ".md":
@@ -55,11 +73,25 @@ def main():
         if relative.parts[0] in {"include", "src"} and re.search(
                 r'#\s*include\s*[<"](?:Arduino|esp_|freertos/|OneWireEEPROM/)', text):
             errors.append(f"{relative}: forbidden core dependency")
+    if errors:
+        for error in errors:
+            print("ERROR: " + error, file=sys.stderr)
+        return 1
     package = docs.get("library.json", {})
     if package.get("name") != "TEDS" or package.get("license") != "MIT":
         errors.append("package identity/license mismatch")
     if package.get("build") != {"includeDir": "include", "srcDir": "src"}:
         errors.append("package source layout mismatch")
+    version = package.get("version")
+    component = (ROOT / "idf_component.yml").read_text(encoding="utf-8")
+    if (not version or f'version: "{version}"' not in component or
+            'license: "MIT"' not in component or
+            version not in (ROOT / "README.md").read_text(encoding="utf-8")):
+        errors.append("version or license differs across package manifests and README")
+    exported = package.get("export", {}).get("include", [])
+    if not exported or len(set(exported)) != len(exported) or any(
+            not valid_reference(path) for path in exported):
+        errors.append("missing, unsafe or duplicate PlatformIO export")
     manifest = docs.get("data/templates-1451-4-2004.json", {})
     entries = manifest.get("templates", [])
     ids = [row.get("id") for row in entries]
@@ -69,24 +101,36 @@ def main():
         expected = "calibration" if row.get("id") in {40, 41, 42} else "sensor"
         if row.get("kind") != expected or row.get("status") not in {"planned", "partial", "implemented"}:
             errors.append("template kind or status mismatch")
-        if row.get("status") != "planned" and not (ROOT / row.get("evidence", "")).is_file():
+        if row.get("status") != "planned" and not valid_reference(row.get("evidence")):
             errors.append("non-planned template needs evidence")
-    if manifest.get("all_codecs_status") == "planned" and any(
-            row.get("status") != "planned" for row in entries):
+    states = {row.get("status") for row in entries}
+    summary = "planned" if states == {"planned"} else (
+        "implemented" if states == {"implemented"} else "partial")
+    if manifest.get("all_codecs_status") != summary:
         errors.append("template summary disagrees with entries")
+    if not errors:
+        check_budgets(ROOT, entries, errors)
     sources = docs.get("docs/references/sources.json", {}).get("sources", [])
     source_ids = [row.get("id") for row in sources]
-    if not sources or len(set(source_ids)) != len(source_ids):
+    if not sources or not all(source_ids) or len(set(source_ids)) != len(source_ids):
         errors.append("missing or duplicate source IDs")
     if any(not row.get("url", "").startswith("https://") for row in sources):
         errors.append("invalid source URL")
     coverage = docs.get("data/coverage.json", {}).get("entries", [])
     coverage_ids = [row.get("id") for row in coverage]
-    if not coverage or len(set(coverage_ids)) != len(coverage_ids):
+    if not coverage or not all(coverage_ids) or len(set(coverage_ids)) != len(coverage_ids):
         errors.append("missing or duplicate coverage IDs")
     for item in coverage:
+        status = item.get("status", "")
+        if status not in {"implemented", "implemented_primitive", "implemented_raw_only",
+                          "implemented_image_primitive", "planned", "planned_normative_access_required",
+                          "planned_normative_comparison_required", "planned_normative_review_required",
+                          "not_qualified", "not_verified", "compiled_examples_only"}:
+            errors.append(f"unknown coverage status: {item['id']}")
+        if status.startswith(("implemented", "compiled")) and not valid_reference(item.get("test")):
+            errors.append(f"implementation lacks test: {item['id']}")
         for field in ("test", "inventory", "evidence"):
-            if field in item and not (ROOT / item[field]).is_file():
+            if field in item and not valid_reference(item[field]):
                 errors.append(f"coverage target missing: {item[field]}")
     # Published formats get exact edition tags. Companions get no wire decoder.
     publications = docs.get("data/standards.json", {}).get("entries", [])
@@ -99,7 +143,7 @@ def main():
         errors.append("publication index differs from published catalogue tables")
     for item in publications:
         source = by_source.get(item["source"], {})
-        if source.get("title") != item["publication"] or source.get("url", "#missing") not in published:
+        if source.get("title") != item["publication"] or f"[{item['publication']}]({source.get('url')})" not in published:
             errors.append("unresolved publication: " + item["publication"])
         tag, feature = item["edition_tag"], item["full_codec"]
         if item["role"] in {"information-model", "transport", "recommended-practice"}:
@@ -109,6 +153,10 @@ def main():
             errors.append("invalid edition or missing coverage: " + item["publication"])
         else:
             tags.add(tag)
+            number = item["publication"].split()[-1].replace(".", "-").replace(":", "-")
+            expected_tag = ("Iso" if item["publication"].startswith("ISO") else "Ieee") + number.replace("-", "_")
+            if tag != expected_tag or feature.removesuffix("-full") != number:
+                errors.append(f"edition or coverage points at a different publication: {tag}")
     header = (ROOT / "include/TEDS/Image.h").read_text(encoding="utf-8")
     enum = re.search(r"enum class Edition\s*\{([^}]*)\}", header)
     if not enum or {t.strip() for t in enum[1].split(",")} != tags | {"Unspecified"}:
@@ -118,10 +166,14 @@ def main():
     keys = {row["id"] for row in topics}
     if (common.get("edition_tag") != "Ieee1451_0_2024" or len(keys) != len(topics) or
             not {"framing", "meta", "channel", "name", "phy", "calibration",
-                 "time", "security", "manufacturer", "application"} <= keys):
+                 "frequency", "transfer", "commands", "text", "meta-id", "channel-id",
+                 "calibration-id", "location", "units", "time", "security", "manufacturer",
+                 "application"} <= keys):
         errors.append("incomplete or duplicate common-function review topics")
     for row in topics:
-        if row["source"] not in by_source or not row.get("review") or not row.get("status"):
+        reviewed = row.get("status") == "reviewed" and valid_reference(row.get("evidence"))
+        if (row["source"] not in by_source or not row.get("review") or
+                (row.get("status") != "unverified" and not reviewed)):
             errors.append("unresolved common-function topic: " + row["id"])
     cmake = (ROOT / "cmake/TEDSSources.cmake").read_text(encoding="utf-8")
     listed = re.findall(r"/\.\./(src/[^\" ]+\.cpp)", cmake)
@@ -140,4 +192,8 @@ def main():
     return int(bool(errors))
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, StopIteration, IndexError) as err:
+        print(f"ERROR: invalid repository data: {err}", file=sys.stderr)
+        raise SystemExit(1) from None

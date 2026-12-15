@@ -50,13 +50,13 @@ modules. Their fields and validity rules must not be inferred from the compact
 The intended scope extends beyond load cells. The
 [IEEE TEDS tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 describes Basic TEDS, sensor templates, calibration templates and user data.
-Implementation should cover the published template collection and all its
+Implementation should cover the IEEE tutorial’s Table 2 collection and all its
 defined alternatives, rather than only common defaults.
 
 | Area | Planned coverage |
 | --- | --- |
 | Identity and representation | Basic TEDS, packed data primitives, selectors, range checks and version-specific encoding |
-| Sensor templates | Published templates 25–39 and 43, including acoustic, acceleration/force, voltage, current, resistance, bridge, displacement, strain and temperature applications |
+| Sensor templates | Table 2 templates 25–39 and 43, including acoustic, acceleration/force, voltage, current, resistance, bridge, displacement, strain and temperature applications |
 | Calibration | Templates 40–42: tables, polynomial curves and frequency response |
 | Extensibility | User data, manufacturer templates, template identity/versioning and controlled TDL support |
 | Compatibility | Explicitly selected legacy draft formats with independent evidence |
@@ -123,7 +123,7 @@ support for every standard.
 
 1. Complete offline format primitives and independent image fixtures. Develop exact DS2431 and original DS24B33 chip access in OneWireEEPROM in parallel; offline codec development does not wait for chip I/O.
 2. Obtain normative sources and create the edition/requirement/test inventory.
-3. Implement independent 1451.4 image handling and all published template families.
+3. Implement independent 1451.4 image handling and the baseline template families and reviewed extensions.
 4. Add physical storage mappings, offline tooling and the optional driver adapter.
 5. Qualify Class 2, additional memory arrangements and then Class 1 hardware.
 6. Extend the standards catalogue with separate common-function and other codecs.

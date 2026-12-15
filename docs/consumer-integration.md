@@ -74,6 +74,19 @@ is available today. None of these examples binds a physical memory.
 | FieldCore | Select the library in the product dependency manifest, regenerate PlatformIO configuration and keep the adapter inside the product. | Pin an exact reviewed revision and verify both enabled and omitted products. Keep discovery out of periodic acquisition. |
 | PC tools and other embedded projects | Link `TEDS::teds` from a subdirectory or installed package. The public header is `<TEDS/TEDS.h>`. A logical byte view requires no driver. | Identify the container and edition, preserve raw bytes, report uncertainty and apply application-specific limits. |
 
+### Adoption status
+
+SensorCore requires a reviewed release tag, exact normative edition and
+images from at least two named independent editors for every template
+listed as supported by that release. A product can enable a subset.
+The broader research catalogue remains separate from the release support list. No firmware pin follows from
+a successful standalone build.
+
+Use `ReadSource::check` to test the captured connection and configuration
+generations during acquisition. Recheck both before publishing a descriptor.
+A remote service may carry a descriptor without exposing raw storage. The
+owner remains responsible for integrity, provenance and freshness in either case.
+
 ### Reviewed-source component
 
 For a project importing a reviewed snapshot under `vendor/TEDS`, retain

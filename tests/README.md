@@ -42,3 +42,24 @@ These vectors exercise prefix extraction only. They are not complete sensors.
 using a subdirectory, direct reviewed sources, an installed package and a
 disabled product with an absent library path. The
 [example commands](../examples/README.md) cover PlatformIO and ESP-IDF.
+
+## Boundary and independent checks
+
+[Boundary tests](test_boundaries.cpp) derive the first 74 bits of a worked
+example from [MMF AN11E](https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf#page=6),
+pages 1 and 6–7. The fields are manufacturer 61, model 70, raw version code 1,
+revision 2, serial 514, selector 0 and template 25. The six remaining bits
+in the test buffer are artificial ones. This read-only diagnostic fixture
+checks field placement and truncated inputs. It grants no manufacturer ID
+and provides no evidence about the rest of the template.
+
+The same suite covers 69,632 combinations of offset, width and buffer length,
+the first invalid value for each Basic field, multi-page overlap and adjacency,
+zero-length checksum verification, a 19-page transform, capacities from 0 to
+32 pages and arithmetic near the size limit. Reader tests check cancellation,
+deadlines, inconsistent transfer counts and replacement on the final check.
+
+[Repository tests](test_repository.py) alter a disposable copy to verify
+that malformed inventory and sizing data fail validation. The separate
+[distribution test](test_distribution.py) checks for unexpected files and
+builds the archived package. See [consumer commands](../examples/README.md).

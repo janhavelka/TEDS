@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #ifdef READER_DISABLED
-int main() { return 0; } // This product has no TEDS include paths or library.
+int main() { return 0; }
 #else
 #include "InspectExample.h"
 #if defined(ARDUINO)

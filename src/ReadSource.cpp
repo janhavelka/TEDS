@@ -10,6 +10,10 @@ ReadStatus readSnapshot(ReadSource source, std::size_t offset, std::size_t count
     if (offset > source.capacity || count > source.capacity - offset)
         return ReadStatus::OutOfRange;
     if (count > scratch.size) return ReadStatus::BufferTooSmall;
+    if (source.check) {
+        const auto state = source.check(source.context);
+        if (state != ReadStatus::Ok) return state;
+    }
     std::size_t done = 0;
     while (done < count) {
         const auto size = std::min(count - done, source.maxTransfer);
@@ -17,6 +21,10 @@ ReadStatus readSnapshot(ReadSource source, std::size_t offset, std::size_t count
         if (reply.status != ReadStatus::Ok) return reply.status;
         if (reply.transferred < size) return ReadStatus::ShortRead;
         if (reply.transferred > size) return ReadStatus::TransportError;
+        if (source.check) {
+            const auto state = source.check(source.context);
+            if (state != ReadStatus::Ok) return state;
+        }
         done += size;
     }
     snapshot = {scratch.data, count};

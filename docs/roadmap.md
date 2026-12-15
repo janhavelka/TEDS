@@ -6,7 +6,7 @@ Do not count design documents or host fixtures as physical results.
 | Stage | Work | Exit evidence |
 | --- | --- | --- |
 | TEDS-00 Foundation | Source register, architecture, Basic raw fields, bounded bits, checksums and capacity | Native build, independent layout vectors, source and metadata checks |
-| TEDS-01 Normative closure | Obtain exact editions, Annex A/TDL, referenced standards and permitted fixtures | Clause/feature matrix, edition comparison and rights ledger |
+| TEDS-01 Normative closure | Review the [clause map](ieee1451-4.md), exact editions, registration, TDL, Transducer Block roles and permitted fixtures | Clause/feature matrix, edition comparison and rights ledger |
 | TEDS-02 Mixed-mode format core | Scalar types, Chr5, selector and termination rules, structural parsing and lossless raw handling | Normative vectors, invalid/truncated/reserved cases and bounded parsing |
 | TEDS-03 Template engine | Bounded schema descriptors and full 33, 31, 30; all branches | Independent encoded images, precision/range and capacity checks |
 | TEDS-04 Calibration | 40, 41, 42 including count boundaries, segments and frequency response | Independent records, overflow/malformed arrays and semantic checks |
@@ -20,21 +20,23 @@ Do not count design documents or host fixtures as physical results.
 The [standards map](standards-map.md) defines scope independently of the
 first product sequence. Common-function and other format research can proceed
 in parallel with mixed-mode hardware work. The [reader](reader-api.md) covers
-bounded capture, selected pages and a partial prefix. This is progress toward
+bounded capture, selected pages in both directions and a bit-limited prefix.
+D013 and D020 have [standalone build evidence](verification.md). Firmware
+adoption remains separate. This is progress toward
 TEDS-02 and TEDS-06. It does not complete either milestone.
 
 ## Initial implementation work orders
 
 **01 — Acquire sources.** Obtain the normative texts from their official
-access routes. Identify applicable amendments, Annex A definitions, TDL grammar,
+access routes. Identify applicable amendments, Annex A definitions, Clause 7 language rules,
 reserved values, manufacturer allocation rules and fixture redistribution terms.
 Record each clause/requirement, expected behavior, test and unresolved ambiguity.
 Do not commit restricted files to the public repository.
 
-**02 — Extend primitive tests.** Verify the current raw bit and checksum helpers
-against independent reader images, fuzz bounded offsets and malformed inputs,
-build the portable target on the selected ESP-IDF/PlatformIO toolchain and
-document exact revision and evidence. Preserve output-on-error contracts.
+**02 — Extend primitive tests.** Extend the fixed boundary sweeps and
+vendor prefix check with independent full images and malformed-input fuzzing.
+Repeat the standalone builds for each selected product configuration and
+record exact revisions and results. Preserve output-on-error contracts.
 
 **03 — Implement mixed-mode codec.** Once normative definitions are available,
 add explicit edition selection, complete semantic Basic TEDS, scalar codecs,

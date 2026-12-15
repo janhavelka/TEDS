@@ -4,7 +4,11 @@ This is an implementation inventory from the public
 [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 (Table 2 and subsequent summary tables) and the [memory-budget research](teds-memory-budget.md).
 The names below are concise descriptive labels. No template codec or normative
-TDL definition is included. All 19 IDs are planned.
+TDL definition is included. The 19 Table 2 IDs are planned. This baseline does not close the registry.
+[IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
+and manufacturer-specific definitions need separate identity, version and
+rights checks. Preserve unresolved data. See the [clause map](ieee1451-4.md)
+before using descriptive ranges as encoding rules.
 
 | ID | Application | Public summary max template bits (includes template ID) | Review focus |
 | --- | --- | ---: | --- |

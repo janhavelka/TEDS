@@ -2,7 +2,7 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/standards-and-conformance.md).
 
-Review date: 2026-12-14.
+Review date: 2026-12-15.
 
 The expanded [TEDS standards catalogue](teds-standards-catalog.md) records the
 published family, ISO adoptions, companion standards, active projects and source
@@ -51,7 +51,9 @@ chip commands do not establish complete transducer compliance. The
 [IEEE registration FAQ](https://standards.ieee.org/faqs/regauth/) explicitly
 separates its development tools from certification.
 
-Create a requirement matrix before implementing each format. Record the edition,
+Start with the [mixed-mode clause map](ieee1451-4.md) and the separate
+[common-function inventory](ieee1451-0.md). Extend each into a full requirement
+matrix after reviewing the exact edition. Record the edition,
 clause or table reference, original interpretation, relevant code, independent
 fixture and verification result. Leave missing evidence visible. Do not invent
 clause numbers from tutorials.

@@ -24,8 +24,9 @@ flowchart TD
 
 The codec consumes an explicit edition and an immutable logical image or a
 caller-provided storage interface. Only logical bytes enter the tagged prefix API. Physical mapping is explicit.
-For 1451.4, strip or verify physical checksum bytes using the selected mapping
-before decoding. A legacy application register can contribute Basic TEDS to
+For a simple paged capture, verify all selected physical pages before
+extracting the payload. Pass already extracted logical bytes directly to
+the codec and retain the original integrity evidence. A legacy application register can contribute Basic TEDS to
 the stream and to the checksum; it is not ordinary writable memory.
 
 ## Planned format engine
@@ -37,8 +38,9 @@ the stream and to the checksum; it is not ordinary writable memory.
 - Bounded compiled template descriptors, selector dispatch and array validation.
 - The [partial prefix](reader-api.md) reports a bit boundary and stop reason.
   Keep the original bytes and stop at any unknown-length template.
-- Capacity estimation and validated encoding; no physical write as a codec side
-  effect. Separate virtual-file containers from raw logical and chip images.
+- Capacity planning and offline construction from complete logical blocks are
+  implemented. Full record encoding and virtual-file containers remain open.
+  A codec operation never programs a device.
 
 The 1451.0 family will use its own byte-oriented record framing, type/length/value
 structures, checksum and edition rules. Do not reuse the 1451.4 bit grammar by

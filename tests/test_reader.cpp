@@ -75,6 +75,34 @@ void testRead() {
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::TransportError &&
           device.calls == 1 && view.data == &marker, "over-report rejected");
 
+    device.calls = 0;
+    device.fault = {ReadStatus::Timeout, 14};
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Timeout &&
+          device.calls == 1 && view.data == &marker, "explicit error takes precedence");
+    device.calls = 0;
+    device.faultOn = 10;
+    device.fault = {ReadStatus::Ok, 10};
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::ShortRead &&
+          device.calls == 10 && view.data == &marker, "short final chunk");
+    device.calls = 0;
+    device.faultOn = 0;
+    source.check = [](void*) noexcept { return ReadStatus::Cancelled; };
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Cancelled &&
+          device.calls == 0 && view.data == &marker, "cancel before first read");
+    source.check = [](void* ctx) noexcept {
+        return static_cast<Device*>(ctx)->calls == 10 ? ReadStatus::SourceChanged : ReadStatus::Ok;
+    };
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::SourceChanged &&
+          device.calls == 10 && view.data == &marker && view.size == 1,
+          "replacement during last transfer blocks publication");
+    device.calls = 0;
+    source.check = [](void* ctx) noexcept {
+        return static_cast<Device*>(ctx)->calls == 2 ? ReadStatus::Timeout : ReadStatus::Ok;
+    };
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Timeout &&
+          device.calls == 2 && view.data == &marker, "owner deadline between chunks");
+    source.check = nullptr;
+
     // Four offset bytes outside the selected region. Synthetic first page
     // checksum = -(1200 + 132 + 188) mod 256 = 16. Template 33.
     constexpr std::uint8_t fixed[]{0x10,0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0x84,0xBC};

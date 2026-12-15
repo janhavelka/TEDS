@@ -775,6 +775,22 @@
       "edition": "2025-01",
       "url": "https://www.nist.gov/news-events/news/2025/01/nist-researcher-receives-ieee-standards-medallion-award",
       "use": "UUID, security and time synchronization scope"
+    },
+    {
+      "id": "IEEE-TDL-REGISTRATION",
+      "type": "registration_authority",
+      "title": "IEEE template registration",
+      "edition": "Registration service",
+      "url": "https://standards.ieee.org/products-programs/regauth/tdl/",
+      "use": "Additional template registration beyond the tutorial baseline"
+    },
+    {
+      "id": "ISO-21451-4-PREVIEW",
+      "type": "public_preview",
+      "title": "ISO/IEC/IEEE 21451-4:2010 public preview",
+      "edition": "2010",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/90d284c9-0dc1-4525-ab45-cb956290f1d2/iso-iec-ieee-21451-4-2010",
+      "use": "Clause navigation and annex status only. Full edition comparison remains open."
     }
   ],
   "source_distribution": "External links and original analysis only; public availability does not establish redistribution permission.",

@@ -30,11 +30,12 @@
     {
       "id": "paged-capacity",
       "status": "implemented_primitive",
-      "test": "tests/test_foundation.cpp"
+      "test": "tests/test_boundaries.cpp"
     },
     {
       "id": "1451-4-2004-full",
-      "status": "planned_normative_access_required"
+      "status": "planned_normative_access_required",
+      "inventory": "docs/ieee1451-4.md"
     },
     {
       "id": "21451-4-2010",
@@ -133,8 +134,28 @@
     {
       "id": "standalone-embedded-builds",
       "status": "compiled_examples_only",
-      "test": ".github/workflows/ci.yml",
+      "test": "examples/esp-idf/main/main.cpp",
       "evidence": "docs/verification.md"
+    },
+    {
+      "id": "paged-image-encode",
+      "status": "implemented_primitive",
+      "test": "tests/test_boundaries.cpp"
+    },
+    {
+      "id": "bit-limited-prefix",
+      "status": "implemented_primitive",
+      "test": "tests/test_boundaries.cpp"
+    },
+    {
+      "id": "snapshot-owner-check",
+      "status": "implemented_primitive",
+      "test": "tests/test_reader.cpp"
+    },
+    {
+      "id": "distribution-build",
+      "status": "implemented",
+      "test": "tests/test_distribution.py"
     }
   ]
 }
