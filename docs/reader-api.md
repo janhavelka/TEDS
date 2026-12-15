@@ -21,7 +21,7 @@ operates a bus, writes storage, approves calibration or changes excitation.
 The example below expects a source already bound to one region. The caller
 owns the two buffers and keeps them separate. The checked-in
 [reader tests](../tests/test_reader.cpp) run this path with two capacities,
-nonzero offsets and injected transport faults. The [minimal consumer](../examples/consumer/src/main.cpp)
+nonzero offsets and injected transport faults. The [minimal consumer](../examples/consumer/src/InspectExample.h)
 shows direct logical input for a resistance thermometer.
 
 ```cpp

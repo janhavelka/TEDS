@@ -35,7 +35,7 @@ read failures. Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
 Every first template number from 0 to 255, other selectors, early truncation,
 special manufacturer patterns and all nonmatching edition tags are tested.
-The [consumer](../examples/consumer/src/main.cpp) uses 0x94 for template 37.
+The [consumer](../examples/consumer/src/InspectExample.h) uses 0x94 for template 37.
 These vectors exercise prefix extraction only. They are not complete sensors.
 
 [Consumer builds](consumers.cmake) compile and run separate host projects

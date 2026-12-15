@@ -85,7 +85,7 @@ def main():
     if not coverage or len(set(coverage_ids)) != len(coverage_ids):
         errors.append("missing or duplicate coverage IDs")
     for item in coverage:
-        for field in ("test", "inventory"):
+        for field in ("test", "inventory", "evidence"):
             if field in item and not (ROOT / item[field]).is_file():
                 errors.append(f"coverage target missing: {item[field]}")
     # Published formats get exact edition tags. Companions get no wire decoder.

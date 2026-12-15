@@ -129,6 +129,12 @@
       "id": "native-consumer-builds",
       "status": "implemented",
       "test": "tests/consumers.cmake"
+    },
+    {
+      "id": "standalone-embedded-builds",
+      "status": "compiled_examples_only",
+      "test": ".github/workflows/ci.yml",
+      "evidence": "docs/verification.md"
     }
   ]
 }

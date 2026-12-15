@@ -3,7 +3,8 @@
 The [basic example](host/basic.cpp) decodes synthetic fields and budgets a
 bridge image. The [consumer](consumer/src/main.cpp) inspects a synthetic
 temperature-sensor prefix using only the public header. It stops before the
-RTD template body. The same source has native, Arduino and ESP-IDF entry points.
+RTD template body. The [shared inspection](consumer/src/InspectExample.h) runs through native,
+Arduino and [ESP-IDF](esp-idf/main/main.cpp) entry points.
 All examples are offline. Run these commands from the repository root.
 
 ## External CMake project

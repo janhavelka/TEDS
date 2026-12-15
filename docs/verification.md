@@ -36,3 +36,19 @@ The standalone examples exercise build integration only. A passing example
 does not establish an actual firmware build, physical sensor or reader,
 complete template codec, standards compliance or hardware qualification.
 No version has been released. See [conformance process](standards-and-conformance.md).
+
+## Standalone build evidence
+
+[Revision 0ceb56d](https://github.com/janhavelka/TEDS/commit/0ceb56dc9c02d286f821dc557d34d5e10bb957fa)
+passed the following [workflow](https://github.com/janhavelka/TEDS/actions/runs/49574253467).
+Use the current revision's workflow for current results.
+
+| Job | Evidence | Exclusions |
+| --- | --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/49574253467/job/152647831356) | Repository check, foundation, reader, four external CMake configurations and offline example | No embedded runtime |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/49574253467/job/152647830802) | Native application ran and Arduino ESP32-S3 binary linked with Core 6.1.19 | Standalone development board configuration only |
+| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/49574253467/job/152647831104) | ESP-IDF 6.1.1 linked ESP32-S3 and ESP32-P4 binaries | The first run warned that the main component compiled another directory's source. A dedicated main entry point now includes only the shared inspection helper. |
+
+No board was flashed. The firmware-level coverage entry remains open until an
+actual product selects and qualifies the dependency. The host examples use
+synthetic inputs with known first IDs and incomplete bodies.
