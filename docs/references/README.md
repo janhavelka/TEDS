@@ -7,6 +7,11 @@ useful for physical storage adapters; detailed chip commands are maintained in
 [OneWireEEPROM's protocol reference](https://github.com/janhavelka/OneWireEEPROM/blob/main/docs/device-protocol-reference.md).
 This repository owns TEDS format and standards work.
 
+The 2026-12-15 audit adds six references for digital records, common functions
+and the Playground's channel, name and PHY examples. The [publication index](../../data/standards.json)
+and [2024 review topics](../../data/records-1451-0-2024.json) link back to
+the register by source ID. The register now has 91 entries.
+
 ## Primary sources and access
 
 | Source | Access / use |

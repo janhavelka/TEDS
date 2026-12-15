@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "TEDS/Status.h"
+#include "TEDS/Image.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -21,6 +22,12 @@ Status checksum8Valid(const std::uint8_t* data, std::size_t size,
 // Explicit single-page mapping; checksum at byte 0. No hardware access.
 void encodePage(const Payload31& payload, Page32& page) noexcept;
 Status decodePage(const Page32& page, Payload31& payload) noexcept;
+
+// All supplied pages must be complete, contiguous and selected by the caller.
+// Check every page before copying. The output borrows destination. Use separate
+// physical, destination and result storage. Both outputs are unchanged on error.
+[[nodiscard]] Status decodePagedImage(Bytes physical, Buffer destination,
+                                      Bytes& logical) noexcept;
 
 // Legacy single DS2430A mapping: checksum covers application register and
 // data page. This only constructs a page image, not an OTP/program operation.

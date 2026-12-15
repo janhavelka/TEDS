@@ -13,6 +13,9 @@ a frozen release contract.
 
 | API | Behavior |
 | --- | --- |
+| readSnapshot | Read one selected region through a bounded synchronous callback. The result view changes only on success. Scratch may contain partial data on failure. |
+| decodePagedImage | Check all selected 32-byte pages, then extract 31 bytes per page, preserving input and unparsed content. |
+| inspectPrefix | Explicit 2004-layout selection, raw identity and the first selector or standard ID when available. See [stop reasons](reader-api.md). |
 | readUnsigned / writeUnsigned | 1–64 bits, LSB-first within bytes and field. Explicit byte count and bit offset. Reject invalid width, overflowing offset, short buffer and unrepresentable writes before changing output. |
 | decodeBasicRaw / encodeBasicRaw | Pack/unpack the fixed eight logical bytes; keep raw five-bit version-letter code and reserved manufacturer patterns. No implicit character table or normative validity claim. |
 | isOrdinaryManufacturerId | Numeric range helper (17 through 16381); not proof of registration or identity. |
@@ -21,7 +24,7 @@ a frozen release contract.
 | encodeLegacyPage / decodeLegacyImage | Single DS2430A arrangement, separate 8-byte application register plus 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs OTP. |
 | planPagedStorage | Calculate logical rounded bytes, available payload, required pages and fit under the simple 32/31 mapping. Does not determine record grammar, node-list overhead or partitions. |
 
-All output arguments remain unchanged on reported failure. Raw buffer pointers
+Result arguments remain unchanged on failure. Read scratch is temporary and may change. Raw buffer pointers
 must address the declared number of bytes; no portable API can check the actual
 size of a caller's allocation.
 

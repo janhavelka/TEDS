@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-15",
+  "scope": "Published baselines and companions in the catalogue. Tags are project identifiers. The coverage ID refers to a full codec, never inferred from prefix support.",
+  "entries": [
+    {
+      "publication": "IEEE 1451.0-2007",
+      "source": "TEDS-REF-B46A6629BD",
+      "role": "common",
+      "edition_tag": "Ieee1451_0_2007",
+      "full_codec": "1451-0-2007",
+      "scope": "TIM records and command boundary"
+    },
+    {
+      "publication": "IEEE 1451.0-2024",
+      "source": "IEEE1451-0",
+      "role": "common",
+      "edition_tag": "Ieee1451_0_2024",
+      "full_codec": "1451-0-2024",
+      "scope": "Versioned records for modules, channels and interfaces"
+    },
+    {
+      "publication": "ISO/IEC/IEEE 21450:2010",
+      "source": "TEDS-REF-4656957033",
+      "role": "common",
+      "edition_tag": "Iso21450_2010",
+      "full_codec": "21450-2010",
+      "scope": "Compare with the 2007 edition"
+    },
+    {
+      "publication": "IEEE 1451.2-1997",
+      "source": "TEDS-REF-38370E30CE",
+      "role": "digital",
+      "edition_tag": "Ieee1451_2_1997",
+      "full_codec": "1451-2-1997",
+      "scope": "Legacy module, channel and identification blocks"
+    },
+    {
+      "publication": "ISO/IEC/IEEE 21451-2:2010",
+      "source": "TEDS-REF-71A933412D",
+      "role": "digital",
+      "edition_tag": "Iso21451_2_2010",
+      "full_codec": "21451-2-2010",
+      "scope": "Review digital block layout and access independently"
+    },
+    {
+      "publication": "IEEE 1451.3-2003",
+      "source": "TEDS-REF-6750B5652F",
+      "role": "multidrop",
+      "edition_tag": "Ieee1451_3_2003",
+      "full_codec": "1451-3-2003",
+      "scope": "Historical multidrop records and channel addressing"
+    },
+    {
+      "publication": "IEEE 1451.4-2004",
+      "source": "IEEE1451-4",
+      "role": "mixed-mode",
+      "edition_tag": "Ieee1451_4_2004",
+      "full_codec": "1451-4-2004-full",
+      "scope": "Packed Basic, template chains, user area and storage mappings"
+    },
+    {
+      "publication": "ISO/IEC/IEEE 21451-4:2010",
+      "source": "ISO21451-4",
+      "role": "mixed-mode",
+      "edition_tag": "Iso21451_4_2010",
+      "full_codec": "21451-4-2010",
+      "scope": "Compare mixed-mode clauses and annexes"
+    },
+    {
+      "publication": "IEEE 1451.5-2007",
+      "source": "TEDS-REF-9CB1C0FF97",
+      "role": "wireless",
+      "edition_tag": "Ieee1451_5_2007",
+      "full_codec": "1451-5-2007",
+      "scope": "PHY and radio-specific records"
+    },
+    {
+      "publication": "IEEE 1451.7-2010",
+      "source": "TEDS-REF-1DB2F490EC",
+      "role": "rfid",
+      "edition_tag": "Ieee1451_7_2010",
+      "full_codec": "1451-7-2010",
+      "scope": "Historical RFID tag records"
+    },
+    {
+      "publication": "ISO/IEC/IEEE 21451-7:2011",
+      "source": "TEDS-REF-50241E2D6C",
+      "role": "rfid",
+      "edition_tag": "Iso21451_7_2011",
+      "full_codec": "21451-7-2011",
+      "scope": "RFID tag formats and command boundary"
+    },
+    {
+      "publication": "IEEE 1451.1-1999",
+      "source": "TEDS-REF-B89A27D2C2",
+      "role": "information-model",
+      "edition_tag": null,
+      "full_codec": null,
+      "scope": "Processor object model"
+    },
+    {
+      "publication": "ISO/IEC/IEEE 21451-1:2010",
+      "source": "TEDS-REF-88969160F8",
+      "role": "information-model",
+      "edition_tag": null,
+      "full_codec": null,
+      "scope": "Processor model adoption"
+    },
+    {
+      "publication": "IEEE 1451.1.6-2025",
+      "source": "TEDS-REF-BBC0F686E6",
+      "role": "transport",
+      "edition_tag": null,
+      "full_codec": null,
+      "scope": "MQTT message carriers"
+    },
+    {
+      "publication": "IEEE 21451-001-2017",
+      "source": "TEDS-REF-F9AD082D91",
+      "role": "recommended-practice",
+      "edition_tag": null,
+      "full_codec": null,
+      "scope": "Signal treatment"
+    }
+  ]
+}

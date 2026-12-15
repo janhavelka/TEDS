@@ -38,3 +38,51 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Offline example
         run: ./build/teds_basic_example
+
+  platformio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PLATFORMIO_SETTING_ENABLE_TELEMETRY: "no"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install PlatformIO Core
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pio"
+          "$RUNNER_TEMP/pio/bin/python" -m pip install platformio==6.1.19
+          echo "$RUNNER_TEMP/pio/bin" >> "$GITHUB_PATH"
+      - name: Build and run native consumer
+        working-directory: examples/consumer
+        run: |
+          pio run -e native
+          .pio/build/native/program
+      - name: Compile Arduino ESP32-S3 consumer
+        working-directory: examples/consumer
+        run: pio run -e esp32s3
+
+  esp-idf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: TEDS
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: espressif/esp-idf
+          ref: 051e4c4eb20346e043cdd47bc388fde75ff8af63 # v6.1.1
+          path: esp-idf
+          submodules: recursive
+          persist-credentials: false
+      - name: Install selected ESP-IDF toolchains
+        run: ./esp-idf/install.sh esp32s3,esp32p4
+      - name: Compile Xtensa and RISC-V consumers
+        run: |
+          . ./esp-idf/export.sh
+          cd TEDS/examples/esp-idf
+          for target in esp32s3 esp32p4; do
+            idf.py -B "build-$target" -D "SDKCONFIG=$PWD/sdkconfig.$target" -D "IDF_TARGET=$target" build
+          done

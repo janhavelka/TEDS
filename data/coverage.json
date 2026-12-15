@@ -59,14 +59,11 @@
     },
     {
       "id": "1451-0-2024",
-      "status": "planned"
+      "status": "planned",
+      "inventory": "data/records-1451-0-2024.json"
     },
     {
       "id": "21450-2010",
-      "status": "planned"
-    },
-    {
-      "id": "other-published-dialects",
       "status": "planned"
     },
     {
@@ -88,6 +85,50 @@
     {
       "id": "consumer-target-builds",
       "status": "not_verified"
+    },
+    {
+      "id": "1451-2-1997",
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "21451-2-2010",
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "1451-3-2003",
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "1451-5-2007",
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "1451-7-2010",
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "21451-7-2011",
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "bounded-read-snapshot",
+      "status": "implemented_primitive",
+      "test": "tests/test_reader.cpp"
+    },
+    {
+      "id": "selected-page-series",
+      "status": "implemented_primitive",
+      "test": "tests/test_reader.cpp"
+    },
+    {
+      "id": "1451-4-2004-prefix",
+      "status": "implemented_primitive",
+      "test": "tests/test_reader.cpp"
+    },
+    {
+      "id": "native-consumer-builds",
+      "status": "implemented",
+      "test": "tests/consumers.cmake"
     }
   ]
 }

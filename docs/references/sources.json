@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_date": "2026-12-14",
+  "review_date": "2026-12-15",
   "normative_teds_full_text_available": false,
   "sources": [
     {
@@ -727,6 +727,54 @@
       "url": "https://iml.ubi.pt/playground/docs/ieee1451/teds/optional-teds/",
       "use": "Supporting evidence linked from docs/teds-memory-budget.md; public guidance does not replace normative text",
       "catalogue": "docs/teds-memory-budget.md"
+    },
+    {
+      "id": "IML-CHANNEL",
+      "type": "informative_tool_documentation",
+      "title": "IEEE 1451 Playground transducer channel",
+      "edition": "accessed 2026-12-15",
+      "url": "https://iml.ubi.pt/playground/docs/ieee1451/teds/transducer-channel-teds/",
+      "use": "Unit, range, sample, channel and actuator topics"
+    },
+    {
+      "id": "IML-NAME",
+      "type": "informative_tool_documentation",
+      "title": "IEEE 1451 Playground user name",
+      "edition": "accessed 2026-12-15",
+      "url": "https://iml.ubi.pt/playground/docs/ieee1451/teds/users-transducer-name-teds/",
+      "use": "User-assigned label and encoding review"
+    },
+    {
+      "id": "IML-PHY",
+      "type": "informative_tool_documentation",
+      "title": "IEEE 1451 Playground PHY",
+      "edition": "accessed 2026-12-15",
+      "url": "https://iml.ubi.pt/playground/docs/ieee1451/teds/phy-teds/",
+      "use": "Interface dependency on the wireless edition"
+    },
+    {
+      "id": "NIST-1451-2-BLOCKS",
+      "type": "workshop_proceedings",
+      "title": "Second workshop on wireless sensing",
+      "edition": "2001 workshop",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6930.pdf#page=42",
+      "use": "Legacy 1451.2 record groups"
+    },
+    {
+      "id": "NIST-1451-0-2007",
+      "type": "conference_paper",
+      "title": "IEEE 1451.0 and proposed 1451.2 interface architecture",
+      "edition": "I2MTC 2008",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=824642",
+      "use": "Distinguish common functions, interface-specific PHY and earlier digital interface"
+    },
+    {
+      "id": "NIST-1451-0-2024",
+      "type": "institutional_summary",
+      "title": "NIST summary of IEEE 1451.0-2024",
+      "edition": "2025-01",
+      "url": "https://www.nist.gov/news-events/news/2025/01/nist-researcher-receives-ieee-standards-medallion-award",
+      "use": "UUID, security and time synchronization scope"
     }
   ],
   "source_distribution": "External links and original analysis only; public availability does not establish redistribution permission.",

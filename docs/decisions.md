@@ -21,5 +21,9 @@ Preserve decision IDs and explicitly refine them when needed.
 | TEDS-D014 | Adopted convention | Use MIT for original project code and notes, consistent with OneWireEEPROM. Keep external documents and normative material under their original terms. |
 | TEDS-D015 | Accepted | Require independently produced images and named reader versions; separate source review, host tests, embedded builds, physical qualification and standard conformance. |
 | TEDS-D016 | Proposed | Begin template work with bridge (33), current loop (31), voltage (30), then calibration (40–42) and all remaining templates. Do not limit the final library to that consumer subset. |
+| TEDS-D017 | Accepted | Use the publication map as the scope baseline. Give each format edition its own project tag. Keep companion services, proposals and product selection out of the byte parser. |
+| TEDS-D018 | Accepted | Add a synchronous read-only source for a single bounded region. Separate transfer errors from mapping and interpretation. A source change aborts the capture. The owner enforces consistency. |
+| TEDS-D019 | Accepted | Accept a partial raw prefix for diagnostic inspection. Stop at special IDs, unresolved selectors or the first template ID. Never derive calibration or record completeness from that prefix. |
+| TEDS-D020 | Accepted | Refine D013 with one CMake source list and four tested host consumer configurations. Keep component registration, PlatformIO and installation optional and independently verifiable. |
 
 See [requirements](requirements.md), [roadmap](roadmap.md), [coverage register](../data/coverage.json) and [standards process](standards-and-conformance.md).

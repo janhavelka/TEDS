@@ -1,0 +1,172 @@
+// SPDX-License-Identifier: MIT
+#include <TEDS/TEDS.h>
+#include <algorithm>
+#include <array>
+#include <cstdio>
+#include <limits>
+
+namespace {
+using namespace teds;
+using namespace teds::ieee1451_4;
+
+int failures{};
+void check(bool condition, const char* message) {
+    if (!condition) {
+        std::fprintf(stderr, "FAIL: %s\n", message);
+        ++failures;
+    }
+}
+
+struct Device {
+    std::array<std::uint8_t, 516> bytes{};
+    std::size_t calls{};
+    std::size_t faultOn{};
+    ReadResult fault{};
+};
+
+ReadResult read(void* ctx, std::size_t offset, Buffer out) noexcept {
+    auto& d = *static_cast<Device*>(ctx);
+    ++d.calls;
+    if (d.calls == d.faultOn) return d.fault;
+    if (out.size > 13 || offset > d.bytes.size() || out.size > d.bytes.size() - offset)
+        return {ReadStatus::OutOfRange, 0};
+    std::copy_n(d.bytes.data() + offset, out.size, out.data);
+    return {ReadStatus::Ok, out.size};
+}
+
+void testRead() {
+    Device device{};
+    ReadSource source{&device, read, device.bytes.size(), 13};
+    std::array<std::uint8_t, 512> scratch{};
+    Buffer space{scratch.data(), scratch.size()};
+    const std::uint8_t marker = 0xFE;
+    Bytes view{&marker, 1};
+    check(readSnapshot(source, 5, 512, space, view) == ReadStatus::OutOfRange, "cross region");
+    check(readSnapshot(source, 0, 513, space, view) == ReadStatus::BufferTooSmall, "small scratch");
+    check(readSnapshot(source, 0, 0, space, view) == ReadStatus::InvalidArgument, "empty request");
+    check(readSnapshot(source, 0, 1, {}, view) == ReadStatus::InvalidArgument, "null scratch");
+    check(readSnapshot({}, 0, 1, space, view) == ReadStatus::InvalidArgument, "null callback");
+    auto bad = source;
+    bad.maxTransfer = 0;
+    check(readSnapshot(bad, 0, 1, space, view) == ReadStatus::InvalidArgument, "zero transfer");
+    bad = source;
+    bad.capacity = std::numeric_limits<std::size_t>::max();
+    check(readSnapshot(bad, bad.capacity - 2, 4, space, view) == ReadStatus::OutOfRange,
+          "offset overflow");
+    check(device.calls == 0 && view.data == &marker && view.size == 1, "reject before I/O");
+
+    for (auto error : {ReadStatus::Timeout, ReadStatus::Cancelled, ReadStatus::NoDevice,
+                       ReadStatus::SourceChanged, ReadStatus::UnsupportedProfile,
+                       ReadStatus::TransportError, ReadStatus::IntegrityError}) {
+        device.calls = 0;
+        device.faultOn = 2;
+        device.fault = {error, 3};
+        check(readSnapshot(source, 4, 512, space, view) == error &&
+              device.calls == 2 && view.data == &marker && view.size == 1,
+              "stop on exact failure without publishing or retry");
+    }
+    device.calls = 0;
+    device.faultOn = 1;
+    device.fault = {ReadStatus::Ok, 12};
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::ShortRead &&
+          device.calls == 1 && view.data == &marker, "short success rejected");
+    device.calls = 0;
+    device.fault = {ReadStatus::Ok, 14};
+    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::TransportError &&
+          device.calls == 1 && view.data == &marker, "over-report rejected");
+
+    // Four offset bytes outside the selected region. Synthetic first page
+    // checksum = -(1200 + 132 + 188) mod 256 = 16. Template 33.
+    constexpr std::uint8_t fixed[]{0x10,0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0x84,0xBC};
+    std::copy_n(fixed, sizeof(fixed), device.bytes.data() + 4);
+    for (std::size_t i = 1; i < 16; ++i) {
+        device.bytes[4 + i * 32] = static_cast<std::uint8_t>(256u - i);
+        device.bytes[4 + i * 32 + 31] = static_cast<std::uint8_t>(i);
+    }
+    device.faultOn = 0;
+    for (std::size_t size : {128u, 512u}) {
+        device.calls = 0;
+        check(readSnapshot(source, 4, size, space, view) == ReadStatus::Ok &&
+              view.data == scratch.data() && view.size == size &&
+              device.calls == (size + 12) / 13, "bounded read at offset with short last chunk");
+        const auto backup = scratch;
+        std::array<std::uint8_t, 497> dest{};
+        dest.fill(0xCD);
+        Buffer output{dest.data(), dest.size()};
+        Bytes logical{&marker, 1};
+        const auto before = dest;
+        const auto count = size / 32u * 31u;
+        check(decodePagedImage({scratch.data(),size-1}, output, logical) == Status::Truncated,
+              "reject partial page");
+        check(decodePagedImage(view, {dest.data(),count-1}, logical) == Status::BufferTooSmall,
+              "reject short destination");
+        check(decodePagedImage({}, output, logical) == Status::InvalidArgument &&
+              dest == before && logical.data == &marker, "reject empty mapping");
+        for (std::size_t i = 0; i < size; ++i) {
+            scratch[i] ^= 1u;
+            check(decodePagedImage(view, output, logical) == Status::ChecksumMismatch &&
+                  dest == before && logical.data == &marker && logical.size == 1,
+                  "no partial payload even on final checksum failure");
+            scratch[i] ^= 1u;
+        }
+        check(decodePagedImage(view, output, logical) == Status::Ok &&
+              logical.data == dest.data() && logical.size == count && dest[count] == 0xCD,
+              "unpack all selected pages");
+        for (std::size_t i=0; i<count; ++i)
+            check(dest[i] == backup[i + i/31 + 1], "checksum positions removed");
+        Prefix result{};
+        check(inspectPrefix({Edition::Ieee1451_4_2004, logical}, result) == Status::Ok &&
+              result.stop == PrefixStop::StandardTemplate && result.templateId == 33 &&
+              result.basic.serialNumber == 0xABCDEF && result.consumedBits == 74 &&
+              scratch == backup, "end-to-end prefix with original dump intact");
+    }
+}
+
+void testPrefix() {
+    constexpr auto edition = Edition::Ieee1451_4_2004;
+    std::uint8_t raw[]{0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0xFC,0xFF,0x84,0};
+    Prefix p{};
+    p.templateId = 99;
+    for (const auto other : {Edition::Unspecified, Edition::Ieee1451_0_2024,
+             Edition::Ieee1451_0_2007, Edition::Iso21450_2010, Edition::Ieee1451_2_1997,
+             Edition::Iso21451_2_2010, Edition::Ieee1451_3_2003, Edition::Iso21451_4_2010,
+             Edition::Ieee1451_5_2007, Edition::Ieee1451_7_2010, Edition::Iso21451_7_2011}) {
+        check(inspectPrefix({other, {raw, sizeof(raw)}}, p) == Status::UnsupportedEdition &&
+              p.templateId == 99, "no edition fallback");
+    }
+    check(inspectPrefix({edition, {}}, p) == Status::InvalidArgument, "null prefix");
+    for (std::size_t length = 0; length < 8; ++length)
+        check(inspectPrefix({edition,{raw,length}}, p) == Status::Truncated &&
+              p.templateId == 99, "short Basic");
+    check(inspectPrefix({edition,{raw,9}}, p) == Status::Truncated &&
+          p.templateId == 99 && p.stop == PrefixStop::Uninspected, "short template ID");
+    check(inspectPrefix({edition,{raw,8}}, p) == Status::Ok && p.stop == PrefixStop::BasicOnly &&
+          p.consumedBits == 64 && p.templateId == 0, "Basic only clears old template");
+    check(inspectPrefix({edition,{raw,sizeof(raw)}}, p) == Status::Ok &&
+          p.stop == PrefixStop::StandardTemplate && p.templateId == 255 &&
+          p.consumedBits == 74, "unknown template followed by apparent header remains opaque");
+    for (unsigned id = 0; id < 256; ++id) {
+        raw[8] = static_cast<std::uint8_t>(id * 4);
+        raw[9] = static_cast<std::uint8_t>(0xFCu | (id / 64));
+        check(inspectPrefix({edition,{raw,10}}, p) == Status::Ok &&
+              p.stop == PrefixStop::StandardTemplate && p.templateId == id &&
+              p.selector == 0 && p.consumedBits == 74, "all first template IDs");
+    }
+    for (std::uint8_t ds : {std::uint8_t{1}, std::uint8_t{2}, std::uint8_t{3}}) {
+        raw[8] = ds;
+        check(inspectPrefix({edition,{raw,9}},p) == Status::Ok &&
+              p.stop == PrefixStop::OtherSelector && p.selector == ds &&
+              p.templateId == 0 && p.consumedBits == 66, "opaque selector");
+    }
+    raw[0] = raw[1] = raw[8] = 0;
+    check(inspectPrefix({edition,{raw,9}},p) == Status::Ok &&
+          p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 64,
+          "reserved manufacturer blocks ordinary template path");
+}
+} // namespace
+
+int main() {
+    testRead();
+    testPrefix();
+    return failures == 0 ? 0 : 1;
+}

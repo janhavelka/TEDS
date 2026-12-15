@@ -28,6 +28,11 @@ numeric precision, unsupported units, malformed input, lossless preservation
 and cross-edition rejection. An encoder/decoder round trip alone can hide a
 common mistake.
 
-No embedded SDK build, physical sensor/reader, complete template codec,
-normative standards compliance or hardware qualification is established.
+[Reader tests](../tests/test_reader.cpp) cover selected pages, injected
+read failures, cross-edition refusal and raw first IDs. The
+[external host builds](../tests/consumers.cmake) use four dependency modes.
+Check each [workflow job](../.github/workflows/ci.yml) at the exact revision.
+The standalone examples exercise build integration only. A passing example
+does not establish an actual firmware build, physical sensor or reader,
+complete template codec, standards compliance or hardware qualification.
 No version has been released. See [conformance process](standards-and-conformance.md).

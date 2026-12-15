@@ -6,6 +6,11 @@ Research review: **2026-12-14**; IEEE 1451.4, IEEE 1451.0-2024 and ISO/IEC/IEEE 
 
 TEDS is the independent format library; its codecs operate on caller-owned images. Optional storage adapters connect to OneWireEEPROM and other systems. See [the layer boundary](teds-scope.md) and [consumer integration](consumer-integration.md).
 
+Use the [standards map](standards-map.md) to relate these publications to
+records and applications. The [publication index](../data/standards.json)
+links the published rows to the evidence register. The
+[common-function inventory](ieee1451-0.md) covers additional record families.
+
 ## Reading the inventory
 
 IEEE 1451 covers several interfaces and data formats. The

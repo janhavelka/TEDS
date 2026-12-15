@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "edition_tag": "Ieee1451_0_2024",
+  "scope": "Public-source review topics, including containers and subtypes. Not a normative enumeration, access-code table or implementation.",
+  "topics": [
+    {
+      "id": "framing",
+      "name": "Envelope and TEDS ID",
+      "group": "shared",
+      "source": "TEDS-REF-CAD375A2A0",
+      "review": "Size, identifier, tuple widths, integrity and unknown content",
+      "status": "unverified"
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "group": "module",
+      "source": "TEDS-REF-3B9F255735",
+      "review": "UUID, timing, groups and channel inventory",
+      "status": "unverified"
+    },
+    {
+      "id": "channel",
+      "name": "TransducerChannel",
+      "group": "channel",
+      "source": "IML-CHANNEL",
+      "review": "Input or output, units, range, uncertainty, sample representation and timing",
+      "status": "unverified"
+    },
+    {
+      "id": "name",
+      "name": "User transducer name",
+      "group": "label",
+      "source": "IML-NAME",
+      "review": "Text representation and access scope",
+      "status": "unverified"
+    },
+    {
+      "id": "phy",
+      "name": "Physical interface",
+      "group": "interface",
+      "source": "IML-PHY",
+      "review": "Resolve the interface edition and PHY profile before interpreting",
+      "status": "unverified"
+    },
+    {
+      "id": "calibration",
+      "name": "Calibration",
+      "group": "channel",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Transform direction, dependencies, counts and validity domain",
+      "status": "unverified"
+    },
+    {
+      "id": "frequency",
+      "name": "Frequency response",
+      "group": "channel",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Point order, scale, phase, frequency units and bounds",
+      "status": "unverified"
+    },
+    {
+      "id": "transfer",
+      "name": "Transfer function",
+      "group": "channel",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Resolve exact semantics separately from commands",
+      "status": "unverified"
+    },
+    {
+      "id": "commands",
+      "name": "Commands",
+      "group": "extension",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Resolve command schema and access code, never execute embedded data",
+      "status": "unverified"
+    },
+    {
+      "id": "text",
+      "name": "Text-based records",
+      "group": "container",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Language directory, encoding, block sizes and schema revision",
+      "status": "unverified"
+    },
+    {
+      "id": "meta-id",
+      "name": "Meta identification",
+      "group": "text",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Module identification text",
+      "status": "unverified"
+    },
+    {
+      "id": "channel-id",
+      "name": "Channel identification",
+      "group": "text",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Channel identification text",
+      "status": "unverified"
+    },
+    {
+      "id": "calibration-id",
+      "name": "Calibration identification",
+      "group": "text",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Calibration provenance text",
+      "status": "unverified"
+    },
+    {
+      "id": "location",
+      "name": "Geographic location",
+      "group": "text",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Coordinate reference system, precision and permissions",
+      "status": "unverified"
+    },
+    {
+      "id": "units",
+      "name": "Units extension",
+      "group": "text",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Link unit context to channel dimensions and measurand",
+      "status": "unverified"
+    },
+    {
+      "id": "application",
+      "name": "End user application",
+      "group": "extension",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Opaque data, exact extent, owner and access policy",
+      "status": "unverified"
+    },
+    {
+      "id": "manufacturer",
+      "name": "Manufacturer-defined",
+      "group": "extension",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Vendor, schema version, opaque fallback and permissions",
+      "status": "unverified"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "group": "interface",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Algorithm and version metadata, distinct from authenticated state",
+      "status": "unverified"
+    },
+    {
+      "id": "time",
+      "name": "Time synchronization",
+      "group": "interface",
+      "source": "TEDS-REF-F2899E7AE9",
+      "review": "Protocol and version metadata, distinct from measured clock state",
+      "status": "unverified"
+    }
+  ]
+}

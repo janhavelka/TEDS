@@ -19,3 +19,26 @@ Capacity cases are calculated from four or sixteen pages of 31 payload
 bytes. Bit tests cover explicit expected bytes, invalid widths, overflow,
 truncation, 64-bit operations and unchanged outputs. These are primitive
 tests, not an external reader interoperability or a complete TEDS codec.
+
+## Read-only integration cases
+
+[Reader tests](test_reader.cpp) use independent arithmetic and synthetic
+input. The first page contains the eight example bytes followed by 0x84
+and 0xBC. The first two bits are zero and the next eight are 33. The sum
+is 1520 before the 0x10 checksum. The next six bits remain unparsed.
+Each subsequent page uses a last byte equal to its page index and the
+corresponding additive inverse at the start.
+
+The fake source returns at most 13 bytes per call with a four-byte offset.
+It injects a short success, an impossible count, a source change and distinct
+read failures. Both 128-byte and 512-byte captures are corrupted one byte at
+a time. The mapping must leave the entire destination unchanged on failure.
+Every first template number from 0 to 255, other selectors, early truncation,
+special manufacturer patterns and all nonmatching edition tags are tested.
+The [consumer](../examples/consumer/src/main.cpp) uses 0x94 for template 37.
+These vectors exercise prefix extraction only. They are not complete sensors.
+
+[Consumer builds](consumers.cmake) compile and run separate host projects
+using a subdirectory, direct reviewed sources, an installed package and a
+disabled product with an absent library path. The
+[example commands](../examples/README.md) cover PlatformIO and ESP-IDF.

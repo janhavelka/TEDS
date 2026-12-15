@@ -1,24 +1,34 @@
 # TEDS
 
-Portable C++17 library for Transducer Electronic Data Sheet formats, templates,
-validation, capacity planning and storage mappings.
+A portable C++17 library for Transducer Electronic Data Sheets. Use it with
+a captured image, a bounded read callback or a host application. The core
+requires no heap allocation, chip driver, firmware framework or network stack.
 
-**Status: development foundation (0.1.0-dev.1).** Implemented: bounded LSB-first
-bit access, raw 64-bit Basic TEDS field packing/unpacking, additive checksum
-primitives, 32-byte page and single-node DS2430A image helpers, and capacity
-planning. Full template codecs, TDL, other IEEE 1451 editions, real sensor I/O,
-and independent reader qualification are planned. This is not a standards
-conformance or certification claim.
+**Development foundation, 0.1.0-dev.1.** Start with the [standards map](docs/standards-map.md)
+to identify the publication and the [reader guide](docs/reader-api.md) for
+the current API. See [consumer builds](examples/README.md) for native CMake,
+ESP-IDF and PlatformIO examples.
+
+| Task | Current capability |
+| --- | --- |
+| Read a selected region | Bounded read-only callback with precise errors and caller-owned scratch |
+| Map a captured image | Checked single and multiple simple pages, legacy single DS2430A image and capacity calculations |
+| Inspect IEEE 1451.4-2004 logical bytes | Raw identity, first selector and first standard template number. The body remains opaque. |
+| Edit buffers | Bit operations, raw Basic encoding and page primitives only |
+| Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
+| Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
 
 ## Architecture
 
-TEDS owns data interpretation, not the physical bus. [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM)
+TEDS handles data interpretation. [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM)
 owns chip-specific discovery, commands, memory regions and verified programming.
-An optional adapter will connect the two; the TEDS core can work entirely with
-a caller-owned image. No mandatory MCU, SDK, ADC or memory-library dependency.
+An optional adapter will connect the two. A firmware or application owns the
+physical port, lifetime, access policy and calibration decision.
 
 ## Documentation
 
+- [Standards and record map](docs/standards-map.md) · [Publication index](data/standards.json)
+- [Read-only integration](docs/reader-api.md) · [Standalone builds](examples/README.md)
 - [Scope and library boundary](docs/teds-scope.md) · [Architecture](docs/architecture.md)
 - [Decisions](docs/decisions.md) · [Requirements](docs/requirements.md) · [Open questions](docs/open-questions.md)
 - [Format baseline and actual APIs](docs/format-baseline.md) · [Template catalogue](docs/templates.md)

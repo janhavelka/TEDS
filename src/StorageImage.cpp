@@ -42,6 +42,22 @@ Status decodePage(const Page32& page, Payload31& payload) noexcept {
     return Status::Ok;
 }
 
+Status decodePagedImage(Bytes physical, Buffer destination, Bytes& logical) noexcept {
+    if (!physical.data || !destination.data || !physical.size)
+        return Status::InvalidArgument;
+    if (physical.size % 32u != 0u) return Status::Truncated;
+    const auto count = physical.size / 32u;
+    if (count * 31u > destination.size) return Status::BufferTooSmall;
+    for (std::size_t p = 0; p < count; ++p) {
+        if (addBytes(physical.data + p * 32u, 32u) != 0u)
+            return Status::ChecksumMismatch;
+    }
+    for (std::size_t p = 0; p < count; ++p)
+        std::copy_n(physical.data + p * 32u + 1u, 31u, destination.data + p * 31u);
+    logical = {destination.data, count * 31u};
+    return Status::Ok;
+}
+
 void encodeLegacyPage(const Application8& app, const Payload31& payload,
                       Page32& page) noexcept {
     page[0] = negate(addBytes(payload.data(), payload.size(),

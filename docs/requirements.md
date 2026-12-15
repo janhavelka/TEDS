@@ -17,7 +17,11 @@
 | TEDS-R013 | Class 1, Class 2 and multi-node configurations have separate reader, board and electrical evidence. | Named independent reader, exact memory, cable and physical interface tests. |
 | TEDS-R014 | Manufacturer ID assignment, identity, calibration and permission are handled separately; no invented production IDs. | Consumer admission review and registration evidence. |
 | TEDS-R015 | Public claims state edition, exact supported feature set, exclusions and evidence. | Conformance matrix; no blanket compliance from round trips. |
+| TEDS-R016 | A bounded read rejects invalid intervals before I/O, propagates errors and publishes a view only on complete transfer. | Fake region, short and excess counts, cancellation, replacement and no retry. |
+| TEDS-R017 | Check every selected simple page before modifying any output payload. | Corruption at every byte in four and sixteen pages. |
+| TEDS-R018 | Partial inspections specify a stop reason and bit boundary without scanning beyond an unknown body. | All possible first raw IDs, reserved manufacturer, selector, short ID and cross-edition tests. |
+| TEDS-R019 | Keep the reusable format inventory independent of applications and packaging. | Check publication tags, source IDs, topic lists, coverage entries and enabled and disabled consumer builds. |
 
-The initial implementation establishes part of R001–R005 at the primitive level.
-It is not a complete codec, target build, physical reader or standards
-qualification. See [verification](verification.md).
+[Foundation tests](../tests/test_foundation.cpp) and [reader tests](../tests/test_reader.cpp)
+exercise primitives and bounded read paths. [Consumer tests](../tests/consumers.cmake)
+exercise host packaging. See [verification](verification.md) for remaining evidence.

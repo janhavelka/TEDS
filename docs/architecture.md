@@ -23,7 +23,7 @@ flowchart TD
 | Consumer | Resource owner, exact board/chip selection, identity association, authorization, calibration policy and safe effective boundaries |
 
 The codec consumes an explicit edition and an immutable logical image or a
-caller-provided storage interface. Raw physical images are a distinct type.
+caller-provided storage interface. Only logical bytes enter the tagged prefix API. Physical mapping is explicit.
 For 1451.4, strip or verify physical checksum bytes using the selected mapping
 before decoding. A legacy application register can contribute Basic TEDS to
 the stream and to the checksum; it is not ordinary writable memory.
@@ -31,12 +31,12 @@ the stream and to the checksum; it is not ordinary writable memory.
 ## Planned format engine
 
 - Bit reader/writer and error statuses, raw identity (implemented).
-- Format registry using static version identifiers; no dynamic plugin registry.
+- Static [edition tags](../include/TEDS/Image.h) and an explicit prefix check are implemented. Additional codecs remain planned.
 - Typed scalar values, units and calibration data; explicit conversion/rounding
   rules and reserved codes from each reviewed edition.
 - Bounded compiled template descriptors, selector dispatch and array validation.
-- Partial decode with raw spans and stop reason. If a length is unknown, stop
-  rather than scan for a plausible next template. Preserve exact original bytes.
+- The [partial prefix](reader-api.md) reports a bit boundary and stop reason.
+  Keep the original bytes and stop at any unknown-length template.
 - Capacity estimation and validated encoding; no physical write as a codec side
   effect. Separate virtual-file containers from raw logical and chip images.
 
@@ -55,7 +55,7 @@ capacities must be checked before processing.
 
 The optional adapter can be a separately selected target in this repository.
 It depends on both public interfaces; neither core imports the other. The
-concrete storage contract and adapter build are deferred until the first
-memory driver provides reviewed region and uncertain-write semantics.
+[read-only source](reader-api.md) operates on one bound region today. The
+chip adapter and programming contract await reviewed driver semantics.
 
 See [consumer integration](consumer-integration.md) and [format baseline](format-baseline.md).

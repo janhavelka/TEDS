@@ -58,3 +58,64 @@ machine-control deadlines.
 
 No physical port, chip driver, firmware binding or complete TEDS codec is
 qualified by the current primitive implementation.
+
+## Build and ownership audit
+
+The build interfaces operate on the same core sources. Choose one provider
+per final image. The [consumer examples](../examples/README.md) exercise
+these paths independently of product code. The [read-only API](reader-api.md)
+is available today. None of these examples binds a physical memory.
+
+| Consumer | Integration path | Application duties |
+| --- | --- | --- |
+| SensorCore | Select a single descriptor component for host and ESP-IDF. Compile [the source list](../cmake/TEDSSources.cmake) once from a reviewed import, or register the root component once. Select memory hardware separately. | Bind a physical port to one or more channels. Carry acquisition source, identity state, configuration and connection generations. Invalidate affected associations on replacement. |
+| MachineCore with local transducers | Use the same library in a local service. Share immutable observations rather than a mutable reader instance. | Capture outside control deadlines. Recheck generations, capability limits and calibration at application time. |
+| MachineCore with remote channels | Use the remote owner's result contract. Receiving a descriptor requires neither local chip access nor a TEDS parser. | Keep module, port and channel identities separate. Record sequence, freshness, health, calibration revision and source. Reject stale or incomplete updates. |
+| FieldCore | Select the library in the product dependency manifest, regenerate PlatformIO configuration and keep the adapter inside the product. | Pin an exact reviewed revision and verify both enabled and omitted products. Keep discovery out of periodic acquisition. |
+| PC tools and other embedded projects | Link `TEDS::teds` from a subdirectory or installed package. The public header is `<TEDS/TEDS.h>`. A logical byte view requires no driver. | Identify the container and edition, preserve raw bytes, report uncertainty and apply application-specific limits. |
+
+### Reviewed-source component
+
+For a project importing a reviewed snapshot under `vendor/TEDS`, retain
+`cmake/TEDSSources.cmake`, `src`, `include`, the license and provenance. The
+following fragment runs inside a selected component. Do not register an
+additional TEDS component for that same snapshot.
+
+```cmake
+include("${CMAKE_CURRENT_LIST_DIR}/vendor/TEDS/cmake/TEDSSources.cmake")
+if(COMMAND idf_component_register)
+    idf_component_register(SRCS ${TEDS_SOURCES} INCLUDE_DIRS "${TEDS_INCLUDE_DIR}")
+    target_compile_features(${COMPONENT_LIB} PUBLIC cxx_std_17)
+else()
+    add_library(descriptor STATIC ${TEDS_SOURCES})
+    target_include_directories(descriptor PUBLIC "${TEDS_INCLUDE_DIR}")
+    target_compile_features(descriptor PUBLIC cxx_std_17)
+endif()
+```
+
+### Data admission
+
+A manual profile is a declaration and bypasses the parser. A file import
+is also declared, even if its checksum passes. Physical read integrity,
+device authentication, valid syntax, complete template interpretation and
+usable calibration are separate facts. A prefix can provide diagnostic
+fields only. Keep an unsupported template or reserved layout distinct from a
+missing chip, a failed transfer and bad calibration.
+
+Bind each observation to a stable endpoint and a single connection and
+configuration generation. Carry a copy of the interpreted data or retain
+immutable backing storage. Never reuse a previous sample's validity on a
+new identity. One failed port must not invalidate unrelated channels.
+
+### Adoption checklist
+
+1. Review the release, exact edition, redistribution rights, supported template
+   branches, malformed inputs and independent editor images. A product can
+   select a subset while the public catalogue retains the wider scope.
+2. Build the actual product with and without TEDS. Inspect linked components
+   and the final link map for duplicate code and unwanted hardware drivers.
+3. For physical use, qualify the separate adapter, exact chip, power, timing,
+   replacement behavior and fault recovery. Keep discovery read-only.
+4. Admit calibration or excitation only through the application's normal
+   authorization and configuration process. A successful read never grants
+   provisioning rights.

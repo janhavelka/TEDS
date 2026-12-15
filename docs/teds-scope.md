@@ -22,7 +22,7 @@ require the other. A caller-owned buffer or file adapter must be sufficient for
 offline TEDS work. SensorCore, FieldCore and MachineCore consume these contracts
 without introducing a dependency on another complete firmware application.
 
-The repository/package is `TEDS`, namespace `teds`, entry header `TEDS/TEDS.h` and CMake target `TEDS::teds`. The adapter API is not yet implemented. Keep the optional OneWireEEPROM
+The repository/package is `TEDS`, namespace `teds`, entry header `TEDS/TEDS.h` and CMake target `TEDS::teds`. The [read-only source](reader-api.md) is available. The chip adapter remains planned. Keep the optional OneWireEEPROM
 adapter in an independently selectable target within TEDS. A third repository is
 not needed merely to connect the two libraries.
 

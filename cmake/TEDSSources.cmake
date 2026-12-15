@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# For a parent that compiles a reviewed source snapshot into its own target.
+# No target or package registration and no dependency downloads.
+set(TEDS_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/../include")
+set(TEDS_SOURCES
+    "${CMAKE_CURRENT_LIST_DIR}/../src/BitStream.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/BasicTEDS.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/StorageImage.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/ReadSource.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Prefix.cpp")

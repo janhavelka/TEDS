@@ -10,12 +10,18 @@ Do not count design documents or host fixtures as physical results.
 | TEDS-02 Mixed-mode format core | Scalar types, Chr5, selector and termination rules, structural parsing and lossless raw handling | Normative vectors, invalid/truncated/reserved cases and bounded parsing |
 | TEDS-03 Template engine | Bounded schema descriptors and full 33, 31, 30; all branches | Independent encoded images, precision/range and capacity checks |
 | TEDS-04 Calibration | 40, 41, 42 including count boundaries, segments and frequency response | Independent records, overflow/malformed arrays and semantic checks |
-| TEDS-05 Complete 1451.4 | Remaining 16 sensor template inventory, manufacturer/user data, TDL and legacy formats | Every applicable branch traced and verified; no unknown normative gaps in claimed subset |
+| TEDS-05 Complete 1451.4 | Remaining 13 of the 16 sensor templates, manufacturer/user data, TDL and legacy formats | Every applicable branch traced and verified; no unknown normative gaps in claimed subset |
 | TEDS-06 Storage | Offline/virtual image formats, page mappings, DS2430A and multi-node rules | Independent physical/logical images and exact checksums; raw preservation |
 | TEDS-07 Adapter | Optional OneWireEEPROM storage adapter with read and verified maintenance write | Exact pinned revision, backup and fault/replacement tests; no mandatory dependency |
 | TEDS-08 Physical/consumer | Class 2 first, then Class 1 and multi-node; SensorCore, FieldCore, MachineCore selected products | Measured electrical/reader interoperability, target builds and scheduling evidence |
 | TEDS-09 Common formats | Separate IEEE 1451.0-2007/2024 and relevant ISO adoption codecs | Normative matrix and independent fixtures for each edition |
 | TEDS-10 Further dialects | Legacy digital, wireless, RFID and future published formats; optional service mappings | Per-dialect conformance evidence and separately scoped service integrations |
+
+The [standards map](standards-map.md) defines scope independently of the
+first product sequence. Common-function and other format research can proceed
+in parallel with mixed-mode hardware work. The [reader](reader-api.md) covers
+bounded capture, selected pages and a partial prefix. This is progress toward
+TEDS-02 and TEDS-06. It does not complete either milestone.
 
 ## Initial implementation work orders
 
