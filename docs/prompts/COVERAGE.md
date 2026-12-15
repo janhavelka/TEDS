@@ -19,3 +19,18 @@ The first bridge edit follows 14 → 15 → 32 → 33. A real memory read needs 
 reviewed driver under 40. An editor or bench delay cannot hold up an unrelated
 codec. The [coverage register](../../data/coverage.json) describes delivered
 features. [Full coverage](FULL_COVERAGE.md) maps planned work to requirements.
+
+## Additional prompts in execution order
+
+| ID | Boundary |
+| --- | --- |
+| 73 | Historical draft evidence, independent of DS2430A |
+| 68 | Host-tested multi-node adapter and coherent snapshot |
+| 72 | DS2430A status and application-register provenance through a real driver |
+| 69 | Owner-backed recovery and interrupted extension updates |
+| 70 | Independent review of delivered adapters |
+| 71 | Real PlatformIO package verification after native archive checks |
+
+Stage 32 can begin with any supported sensor template. Stages 58 and 59
+record editor evidence separately from physical setup. Qualifying one port
+permits its own review in 66. A local review in 67 cannot substitute for CI.

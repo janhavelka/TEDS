@@ -23,6 +23,9 @@ provider configuration.
   mutation paths reachable from read-only entry points.
 - Where a dependent stage remains blocked, record its missing evidence. Revisit this review
   after every newly enabled mapper or adapter and repeat its failure campaign.
+- Review available multi-node, transaction and legacy paths from 68, 69, 72 and 73. Keep
+  unavailable inputs open. Stage 70 adds a separate integrated audit when a real driver
+  revision is present.
 
 ## Verification and exit criteria
 

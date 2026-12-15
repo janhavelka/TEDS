@@ -1,9 +1,9 @@
 # 65 — Verify multi-node placement with an independent reader
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [15](15_bridge-33.md), [37](37_multi-node-mapping.md), [40](40_onewire-read.md).
+Prerequisites: [15](15_bridge-33.md), [68](68_multi-node-adapter.md).
 Produces: `hil-multi-node`.
-Consumes: `bridge-33`, `multi-node-mapping`, `onewire-read`.
+Consumes: `bridge-33`, `multi-node-adapter`.
 
 ## Objective and boundaries
 
@@ -25,6 +25,9 @@ external reader.
   continuity and consumer ownership at every transfer.
 - Validate missing and replaced node cases with safe detachable fixtures or separately
   labelled replay. Prevent fallback to a plausible shorter record on incomplete capture.
+- Use the stage 68 adapter with stable generations for the entire selected topology. A
+  separate set of independent sensors on one wire is not a multi-node record. Capture both
+  cases and prove the owner cannot accidentally join them.
 
 ## Verification and exit criteria
 

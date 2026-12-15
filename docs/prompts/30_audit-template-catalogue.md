@@ -27,12 +27,21 @@ each definition at its recorded revision.
   inventory.
 - Fix unsupported claims and defects. Preserve distinct planned, partial and implemented
   states and meaningful corruption tests when summary values change.
+- Record a minimum and a worst-case legal bit count for each reviewed branch. Identify which
+  field bounds can coexist. Include selector, identifier and constant accounting, nested
+  counts, precision choices and constraints. For a missing bound, state whether the source is
+  unresolved, the format is variable without a finite limit, or the limit is imposed by the
+  caller.
 
 ## Verification and exit criteria
 
 Produce an auditable per-branch result with no inferred support. Verify disabled definitions
 stay opaque, all evidence links resolve and each deliberate metadata conflict still fails
 validation.
+
+Compare the inventory and runtime size for independent branch fixtures, including maxima where
+available. Record exact exclusions for every unverified bound in TEDS-Q010. Do not equate
+public summary widths or a product memory size with a normative maximum.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

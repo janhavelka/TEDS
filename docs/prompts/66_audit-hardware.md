@@ -1,9 +1,10 @@
 # 66 — Review reader evidence and firmware readiness
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
-Prerequisites: [62](62_hil-class-two.md).
+Prerequisites: [40](40_onewire-read.md).
+One of: [62](62_hil-class-two.md), [63](63_hil-maintenance.md), [64](64_hil-class-one.md), [65](65_hil-multi-node.md).
 Produces: `audit-hardware`.
-Consumes: `hil-class-two`.
+Consumes: `onewire-read`.
 
 ## Objective and boundaries
 
@@ -23,6 +24,9 @@ Check device, reader and firmware revisions against the evidence.
   Audit replacement and cancellation paths independently.
 - List any unresolved Class 1, multi-node, maintenance, registration or external reader
   evidence. Update only the supported rows. Revisit when another configuration qualifies.
+- Begin with any completed campaign from 62–65, including an independently verified Class 1 or
+  multi-node setup. Revisit as each new setup becomes available. Check electrical conformance
+  separately from reader and editor results.
 
 ## Verification and exit criteria
 

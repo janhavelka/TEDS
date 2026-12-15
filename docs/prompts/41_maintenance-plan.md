@@ -13,23 +13,36 @@ Produce an exact reviewable update without issuing a hardware command.
 
 ## Source audit
 
-Use the reviewed record editor, docs/consumer-integration.md, the selected storage-mapping
-specification and an independent supported bridge image.
+Use the reviewed record editor, [consumer integration](../consumer-integration.md), the
+selected storage-mapping specification and an independent image for a supported sensor.
+Prefer bridge template 33 when available. Read the current profile region and authorization
+contracts. Use a fake owner for this stage.
 
 ## Complete implementation work
 
-- Validate identity, edition, ownership, permission, supported template branches and exact
-  size before creating an immutable plan. Include original bytes and checksum evidence,
-  permitted regions, changed data and the source generation.
-- Refuse unsafe unknown lengths, immutable bits, oversized recovery data, stale snapshots and
-  accidental changes outside the selected area. Keep authorization external. Model the
-  recovery state without promising multi-unit atomicity.
+- Construct a plan from an immutable complete backup of the ordinary image. Bind the plan
+  to the port, ROM, exact profile, both generations, source contents, edition and explicit
+  writable extent. Keep original, working and intended images in distinct caller-owned
+  storage. Validate lifetimes, sizes, policy inputs and overlap before modifying outputs.
+- Compute an exact logical bit mask for the approved change. Merge only those bits into
+  the original payload, preserving neighboring bits, unselected pages, padding and opaque
+  tails. Refuse ambiguous boundaries or shifts across unknown content. Recompute the
+  applicable checksum for each changed page, verify the expected complete image and show
+  the resulting physical diff, including checksum bytes.
+- Check the entire affected physical extent against the declared allocation, protection
+  and owner permission, including checksum bytes and units the driver would rewrite.
+  Exclude control, reserved and OTP regions. Leave splitting and merging at the actual
+  programming unit to the driver. Return an explicit no-op for unchanged data.
+- Account for required working space and backup capacity separately from on-device bytes.
+  The caller owns authorization and recovery. Stage 69 adds the first-party extension
+  transaction. Ordinary multi-unit writes provide no atomicity guarantee.
 
 ## Verification and exit criteria
 
-Run 128-byte and 512-byte scenarios with exact fit, a one-bit excess, untouched neighbor
-pages, unexpected padding, unknown extension and replaced source. Verify no driver programming
-takes place.
+Run 128-byte and 512-byte cases with exact fit, a one-bit excess, a nonzero page origin,
+an edit crossing a page boundary, protected checksum, unknown extension, nonzero padding,
+stale generation and insufficient backup. Check bit-for-bit preservation outside the mask
+and allowed checksums. Assert zero bus activity, including on rejected plans.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

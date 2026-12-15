@@ -25,7 +25,7 @@ and exact edition evidence.
 - Build with a single selected codec and all three. Check unknown IDs, disabled branches,
   wrong editions and precision errors. Repair defects with focused regression tests.
 - Verify template status, summary and evidence links. Keep the metadata corruption tests
-  effective when the catalogue first changes from planned to partial.
+  effective for all valid catalogue states, including delivery in a different order.
 
 ## Verification and exit criteria
 

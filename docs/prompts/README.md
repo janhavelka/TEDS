@@ -2,7 +2,7 @@
 
 Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual images and optional storage.
 
-Begin with [START_HERE.md](START_HERE.md). The 67 prompts follow the
+Begin with [START_HERE.md](START_HERE.md). The 73 prompts follow the
 `prompts` array in [SEQUENCE.json](SEQUENCE.json). IDs are stable. Use the
 first eligible unfinished stage, preserving open evidence requirements.
 The table is a work plan. See [progress](PROGRESS.md) for execution status.
@@ -28,6 +28,12 @@ The table is a work plan. See [progress](PROGRESS.md) for execution status.
 | [DELEGATION.md](DELEGATION.md) | Ownership and independent review |
 
 ## Ordered prompts
+
+Use array order, including inserted IDs. The Requires column lists mandatory
+predecessors. A “one of” group needs one completed alternative **in addition**
+to the mandatory entries. Check the actual selected capability, evidence and
+external conditions in the prompt. See the [audit record](AUDIT.md).
+
 
 | # | Complete task | Requires | Type |
 | ---: | --- | --- | --- |
@@ -62,19 +68,24 @@ The table is a work plan. See [progress](PROGRESS.md) for execution status.
 | 29 | [Implement microphone templates 27 through 29](29_acoustic-27-29.md) | 14 | software |
 | 30 | [Audit template coverage and the TDL compiler](30_audit-template-catalogue.md) | 18, 22, 24, 25, 26, 27, 28, 29 | audit |
 | 31 | [Handle registered extensions, manufacturer sections and user data](31_extensions-user-data.md) | 14 | software |
-| 32 | [Measure complete logical records before encoding](32_exact-record-sizing.md) | 14, 15 | software |
+| 32 | [Measure complete logical records before encoding](32_exact-record-sizing.md) | 14 + one of 15, 16, 17, 25, 26, 27, 28, 29 | software |
 | 33 | [Edit and re-encode complete logical records offline](33_lossless-record-editor.md) | 32 | software |
 | 34 | [Audit the complete IEEE 1451.4-2004 logical codec](34_audit-2004-codec.md) | 30, 31, 33 | audit |
 | 35 | [Implement host files and explicit virtual TEDS formats](35_virtual-containers.md) | 8 | software |
 | 36 | [Complete DS2430A mapping and legacy record dispatch](36_legacy-storage.md) | 8 | software |
+| 73 | [Resolve and test explicitly selected historical draft records](73_legacy-draft.md) | 8 | software |
 | 37 | [Implement bounded node lists and selected region mapping](37_multi-node-mapping.md) | 8 | software |
 | 38 | [Review and implement ISO/IEC/IEEE 21451-4:2010](38_iso-mixed-mode.md) | 8 | software |
 | 39 | [Define the optional region adapter using a fake owner](39_storage-contract.md) | 8 | software |
 | 40 | [Connect an optional OneWireEEPROM read adapter](40_onewire-read.md) | 39 | software |
+| 68 | [Capture multiple regions through one serialized owner](68_multi-node-adapter.md) | 37, 40 | software |
+| 72 | [Preserve DS2430A register provenance through the adapter](72_legacy-register-adapter.md) | 36, 40 | software |
 | 41 | [Plan a bounded maintenance edit with backup](41_maintenance-plan.md) | 33, 39 | software |
 | 42 | [Execute and verify authorized ordinary-memory updates](42_onewire-write.md) | 40, 41 | software |
+| 69 | [Exercise interrupted updates and explicit recovery](69_extension-recovery.md) | 31, 42 | software |
 | 43 | [Deliver an offline inspector and bounded export tool](43_host-inspector.md) | 8 | software |
 | 44 | [Review physical mappings and optional dependency isolation](44_audit-storage.md) | 39, 43 | audit |
+| 70 | [Audit optional bindings and interruption recovery](70_audit-adapters.md) | 44 + one of 40, 42, 68, 69, 72 | audit |
 | 45 | [Implement IEEE 1451.0-2024 record framing and module topology](45_common-2024-framing.md) | 8 | software |
 | 46 | [Implement 2024 calibration, response and transfer records](46_common-2024-calibration.md) | 45 | software |
 | 47 | [Complete the 2024 text, interface and extension inventory](47_common-2024-extensions.md) | 45 | software |
@@ -87,14 +98,15 @@ The table is a work plan. See [progress](PROGRESS.md) for execution status.
 | 54 | [Project records into read-only views with source provenance](54_record-projection.md) | 8 | software |
 | 55 | [Audit edition isolation and evidence for the available codecs](55_audit-editions.md) | 54 | audit |
 | 56 | [Verify distribution and selectable codec builds](56_consumer-packaging.md) | 8 | software |
+| 71 | [Verify the shipped PlatformIO archive and consumer](71_platformio-distribution.md) | 56 | software |
 | 57 | [Exercise bounded firmware consumers and measure resources](57_embedded-examples.md) | 8 | software |
 | 58 | [Verify bridge interoperability using independent editors](58_editor-evidence.md) | 15, 33 | software |
-| 59 | [Extend independent verification to every claimed template](59_editor-matrix.md) | 58 | software |
+| 59 | [Extend independent verification to every claimed template](59_editor-matrix.md) | 3 + one of 15, 16, 17, 19, 20, 21, 25, 26, 27, 28, 29 | software |
 | 60 | [Prepare the descriptor handoff for firmware owners](60_descriptor-handoff.md) | 8, 43 | software |
 | 61 | [Verify integrated offline and optional consumer jobs](61_ci-foundation.md) | 44, 55, 56, 60 | ci |
-| 62 | [Qualify Class 2 reading on a separate memory line](62_hil-class-two.md) | 15, 40, 58 | physical |
+| 62 | [Qualify Class 2 reading on a separate memory line](62_hil-class-two.md) | 15, 40 | physical |
 | 63 | [Qualify authorized maintenance on a test transducer](63_hil-maintenance.md) | 42, 62 | physical |
-| 64 | [Qualify Class 1 switching and identity isolation](64_hil-class-one.md) | 15, 40, 58 | physical |
-| 65 | [Verify multi-node placement with an independent reader](65_hil-multi-node.md) | 15, 37, 40 | physical |
-| 66 | [Review reader evidence and firmware readiness](66_audit-hardware.md) | 62 | audit |
-| 67 | [Audit delivered coverage and release readiness](67_final-independent-audit.md) | 44, 55, 60, 61 | audit |
+| 64 | [Qualify Class 1 switching and identity isolation](64_hil-class-one.md) | 15, 40 | physical |
+| 65 | [Verify multi-node placement with an independent reader](65_hil-multi-node.md) | 15, 68 | physical |
+| 66 | [Review reader evidence and firmware readiness](66_audit-hardware.md) | 40 + one of 62, 63, 64, 65 | audit |
+| 67 | [Audit delivered coverage and release readiness](67_final-independent-audit.md) | 44, 55, 56, 60 | audit |

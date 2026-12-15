@@ -24,6 +24,14 @@ current page primitive.
 - Cap node count and traversal length. Detect a missing or duplicate device, loops, overlap,
   out-of-range links and replacement. Validate the entire selected set before publishing or
   planning edits.
+- Define a bounded assembly plan for an owner-supplied set of immutable region captures. Bind
+  each span to its node identity, physical offset and length, generation, logical order and
+  checksum scope. Validate list overhead and excluded regions. Keep ordinary multidrop
+  discovery separate from the topology of one logical transducer.
+- Provide independent fixture tests using this plan without the hardware driver. Include a
+  crossed ROM association, overlapping metadata, a duplicate logical extent and two unrelated
+  sensors sharing a bus. Distinguish identical numeric offsets in different node regions from
+  actual overlap.
 
 ## Verification and exit criteria
 

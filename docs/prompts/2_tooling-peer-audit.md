@@ -23,6 +23,9 @@ tests/test_distribution.py and the current CI jobs. Compare sibling tooling in S
   example. Identify available target tools and explicit gaps.
 - Document how a new source, data entry, prompt, report or fixture enters the archive and how
   an adapter stays optional. Separate SDK links and actual firmware deployment.
+- Plan a single reproducible host test entry point with suite registration, nonzero test
+  counts and failure propagation. Verify version and license parity, public API documentation
+  and compiled examples at each package change.
 
 ## Verification and exit criteria
 

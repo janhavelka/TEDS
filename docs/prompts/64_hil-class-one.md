@@ -1,9 +1,9 @@
 # 64 — Qualify Class 1 switching and identity isolation
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md), [58](58_editor-evidence.md).
+Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md).
 Produces: `hil-class-one`.
-Consumes: `bridge-33`, `onewire-read`, `editor-evidence`.
+Consumes: `bridge-33`, `onewire-read`.
 
 ## Objective and boundaries
 
@@ -23,6 +23,9 @@ limits and an approved fixture. Inspect the selected edition's Class 1 requireme
   state. Capture interrupted-operation cleanup using approved methods.
 - Record electrical evidence independently from the decoder output. Use simulated failure
   injection when real equipment would be at risk.
+- Use a named reader and independently known bridge fixture. State the applicable electrical
+  clauses and measure each transition against their limits. Label unqualified experimental
+  bindings explicitly. Keep the two-editor product gate separate.
 
 ## Verification and exit criteria
 

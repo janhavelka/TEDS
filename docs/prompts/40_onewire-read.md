@@ -14,22 +14,34 @@ adapter.
 
 ## Source audit
 
-Require the usable read API and reviewed exact revision from OneWireEEPROM stages 26 and 35 or
-equivalent evidence. Inspect its actual tests, license and failure semantics.
+Inspect the [OneWireEEPROM plan](https://github.com/janhavelka/OneWireEEPROM/tree/main/docs/prompts),
+public headers, test transport and license. Require a reviewed exact commit with the portable
+read contract and tests for DS2431 and original DS24B33 from its stage 26 or equivalent.
+Reconcile the stage 35 consumer handoff when available. Neither an SDK nor a production
+tag is needed for host simulation. Record the revision and rerun if the interface changes.
 
 ## Complete implementation work
 
-- Implement a separately selected target outside src and include. Accept a bound driver and
-  explicit region, enforce the owner generation and translate deadlines and actual counts.
-  Select exactly one driver provider without automatic downloads.
-- Decode only the selected logical view after validated capture. Preserve transport errors and
-  raw evidence. Demonstrate real driver code against a fake bus on both initial profiles.
+- Add an optional target outside the core `src/` and `include/`. Share the caller's single
+  reviewed driver provider. Reject conflicting revisions or duplicate providers at build
+  time. Use the same revision's fake transport only in tests. No automatic downloads.
+- Run callbacks in the port owner's serialized context or through its bounded interface.
+  Do not bypass the owner, recursively acquire its lease, block on its own queue or extend
+  the deadline. Bind one exact ordinary region and carry both generations from stage 39.
+  Propagate actual counts, ROM or transport errors and the driver's original diagnostics.
+- Capture selected pages, validate the entire mapping and decode only supported logical
+  content. Test raw extraction independently of template availability. Retain complete
+  unsupported images. Keep the adapter read-only in this stage. Stage 68 owns integration
+  of multiple nodes.
 
 ## Verification and exit criteria
 
-Build with the dependency absent and with the exact pin. Test a read at the final page, wrong
-profile, corrupt page, disappearing part, stale generation and cancellation before the last
-check. Assert zero program commands.
+Exercise the real driver over the fake bus on both geometries. Test the final page, wrong
+profile, absence, corruption, short read, failed cleanup, cancellation, unplug, same-ROM
+reattachment and a configuration change after the last read. Interleave two ports and
+verify that failure on one leaves the other valid. Assert zero mutation commands. Build
+with no driver, with the exact provider, and with a deliberately conflicting second pin.
+Only the conflicting build must fail.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -1,0 +1,53 @@
+# 72 — Preserve DS2430A register provenance through the adapter
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Storage and host tools**. Type: **software**.
+Prerequisites: [36](36_legacy-storage.md), [40](40_onewire-read.md).
+Produces: `legacy-register-adapter`.
+Consumes: `legacy-storage`, `onewire-read`.
+
+## Objective and boundaries
+
+Connect the legacy two-region mapper to an exact driver profile while keeping irreversible
+register writes inaccessible.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R003, TEDS-R004, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R014, TEDS-R016, TEDS-R022
+
+## Source audit
+
+Require the reviewed DS2430A status and application-register path from OneWireEEPROM stage 40
+or equivalent. Confirm lock and validation behavior in the source linked by stage 36.
+
+## Complete implementation work
+
+- Use the owner to capture status, the application bytes and ordinary page for one ROM in a
+  coherent read. Recheck status and both generations before accepting the source. Keep each
+  raw region and its provenance separately available.
+- Propagate unlocked scratchpad, confirmed locked persistent data, unknown status, wrong key
+  and failed transfer as distinct outcomes. Never promote volatile contents to verified
+  persistent identity. Do not infer the record edition from a device type.
+- Exercise the deployed driver with the test transport. Keep all lock, copy and write routes
+  absent. A reader must never program a register to make an image valid.
+
+## Verification and exit criteria
+
+Test identical bytes under different lock states, a status change between regions, power
+interruption, mixed ROMs and a checksum collision. Confirm opaque export and no trusted
+descriptor on ambiguous input. Verify the default build still needs no driver.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_72.md` with the tested revision, source references,
+delivered `legacy-register-adapter` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

@@ -13,24 +13,34 @@ Verify the full plan, program and re-read cycle on an approved scratch fixture.
 
 ## Source audit
 
-Check original permission, target, region, programming power, wear budget and backup. Confirm
-applicable identity registration before production provisioning. Keep this experiment separate
-from production deployment.
+Require an identified, authorized scratch fixture with a reviewed read path, exact driver and
+codec revisions, approved ordinary region, tested programming power, cycle budget and backup.
+Review OneWireEEPROM stage 57 evidence or equivalent for the selected setup. A generic
+maintenance test does not require the first-party extension. Only add an extension campaign
+after stage 69, with its own authorization, reviewed layout and applicable registration.
 
 ## Complete implementation work
 
-- Use a permitted editable fixture image. Save the original, record predicted changes and
-  independently confirm identity immediately before writing. Capture driver progress and
-  re-read bytes and decoded values. Restore authorized scratch content only after a known
-  successful outcome.
-- Stop on any unexpected identity or uncertain write. Keep deliberate power-loss cases in
-  simulation unless expressly approved for sacrificial hardware.
+- Use a permitted editable test image. Save the complete original externally and verify
+  it can be recovered. Check the proposed data and checksum changes, touched physical
+  units and worst-case cycle count including restoration. Restrict changes to the agreed
+  extent. Exclude controls, locks, OTP and third-party provisioning.
+- Recheck port, ROM, profile and both generations before each mutation through the stage 42
+  path. Capture actual attempts, verified progress, power handoff, hold, voltage at the
+  memory and cleanup. Read back the entire image and compare it with the plan. Validate
+  the updated descriptor independently.
+- Restore the original only after a known successful test, within the authorized scope and
+  remaining wear budget. Verify the full restored bytes and account for restoration attempts.
+  Stop on any mismatch, target change or uncertain outcome. Preserve the backup for
+  explicit recovery. Use simulation for deliberate interruptions unless approved separately
+  on sacrificial hardware.
 
 ## Verification and exit criteria
 
-Compare external editor results, unchanged regions, measured electrical evidence and restored
-image. Prove the write count remains within scope. Treat any uncertain result as unresolved
-and never retry automatically.
+Check before, intended, observed and restored images byte for byte, including untouched pages
+and padding. Record electrical margins for the measured setup, results from an independent
+reader and separate editor coverage where available. Never retry an uncertain copy. Report
+any stage 69 extension evidence separately from generic scratch maintenance.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

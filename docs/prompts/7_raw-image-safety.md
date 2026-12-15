@@ -25,6 +25,9 @@ docs/teds-memory-budget.md. Use caller-supplied page windows.
 - Exercise four-page and sixteen-page captures and arbitrary selected subsets. Separate
   logical payload and physical footprint and reject guessed padding or assumed full-chip
   allocation.
+- Test paired corruptions whose additive changes cancel. Separate checksum validity from
+  structural, semantic and identity evidence. Recompute examples with a nonzero page origin,
+  spare bytes that are not zero and explicitly unselected foreign pages.
 
 ## Verification and exit criteria
 

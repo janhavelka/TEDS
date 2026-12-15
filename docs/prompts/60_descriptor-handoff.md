@@ -13,22 +13,44 @@ Expose the facts a consumer needs without importing any product-specific policy.
 
 ## Source audit
 
-Read docs/consumer-integration.md, the tested codec interfaces and SensorCore requirements
-142–145 when accessible. Use only public inputs for the example.
+Read [consumer integration](../consumer-integration.md), [reader API](../reader-api.md)
+and the tested interfaces. Compare SensorCore requirements 142–145 and the MachineCore
+and FieldCore ownership rules when accessible. Use public inputs and synthetic fixtures
+for this example. Keep private code and product policy out of the library.
 
 ## Complete implementation work
 
-- Deliver a standalone example representing raw identity, declared virtual data, measured
-  ranges, units, calibration metadata and precise validity. Keep absent, unsupported, corrupt
-  and stale states distinguishable. Use only actually implemented features.
-- Document when a reviewed tag, two-editor fixtures, optional adapter and exact driver pin
-  become necessary. Map local and remote firmware ownership, replacement and cancellation. Do
-  not copy private code or assign a manufacturer ID.
+- Deliver a standalone host example with an immutable descriptor per sensor port. Carry
+  raw evidence, provenance, explicit edition, meaningful length, ROM, Basic identity,
+  connection and configuration generations. Keep channel keys separate. A manual profile
+  bypasses the parser. A virtual import remains declared even with a valid checksum.
+- Show supported fields with units, electrical and physical ranges, excitation limits,
+  bridge settings and calibration metadata when present. Distinguish no memory, unsupported
+  profile, edition or template, partial decode, transfer failure, integrity failure,
+  invalid calibration, replacement and valid data. Preserve unknown bytes. A verified
+  physical read alone grants neither authentication nor calibration admission.
+- Model two independent ports, one feeding multiple channels. Recheck both generations
+  before publication and at use. Demonstrate rejection of stale results after unplug,
+  same-device reconnection, a changed ROM or Basic identity and changed declarations.
+  Leave unrelated channels valid. The application owns invalidation and re-admission.
+- Show a local owner operating outside acquisition and control deadlines. A remote client
+  uses an immutable descriptor, sequence, freshness, health and calibration revision from
+  the remote owner. It links neither local driver nor parser and cannot access remote
+  memory. Record missing codec or adapter cases for rerun as features land.
+- Produce a readiness matrix, without editing a consuming repository. For SensorCore
+  distinguish 142 (reviewed tagged codec, edition and two independent editors per
+  supported template), 143 (reviewed tagged driver, selected board and read-only binding),
+  144 (tagged read adapter with the same driver revision and descriptor retests) and
+  145 (registered identity, reviewed extension, verified writes and recovery). Mark
+  unmet requirements explicitly. For FieldCore document exact source-manifest pins,
+  regeneration and enabled versus omitted builds. Never hand-edit generated files.
 
 ## Verification and exit criteria
 
-Test manual, absent, opaque and valid examples as available. Prove a prefix alone cannot admit
-calibration, energize a bridge or authorize a write. Revisit as each consumer feature lands.
+Run manual, absent, raw and opaque cases without a board, production tag or private checkout.
+Include a valid full decode when supported. Confirm a stale remote update and a partial
+prefix cannot become trusted control feedback, apply calibration, enable excitation or
+authorize writes. Keep product acceptance and physical evidence separate from this example.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -25,12 +25,27 @@ docs/references/sources.json. Verify official publication metadata and correctio
 - Add validation against duplicate keys, invalid coverage links and unsupported conformance
   claims. Distinguish an informative tutorial, authorized text, editor export, measured
   capture and self-roundtrip.
+- Give each claim a stable key for edition, role, direction, feature and branch. Cross-link
+  data/coverage.json, the template and record inventories, source IDs, tests and expected
+  values. Check normative references recursively, including corrections and excluded
+  obligations. Record unresolved references without claiming closure.
+- Replace status-dependent string substitutions in tests/test_repository.py with structured
+  mutations on disposable copies. Derive an inconsistent template summary and an unsupported
+  topic promotion from the current state. Preserve each original negative check as well as a
+  positive control for every valid inventory state.
+- Keep the 19 tutorial IDs separate from later registrations. Link the 19 common-function
+  research topics to reviewed records without assuming a one-to-one mapping. Keep service-only
+  publications out of codec dispatch.
 
 ## Verification and exit criteria
 
 Test the validator with a false promotion and a mismatched edition. The catalogue is complete
 when every target has an evidence route or an explicit gap. Missing publications block only
 dependent implementation work.
+
+Exercise planned, mixed and complete synthetic inventories. Try a first implementation other
+than template 33 and a catalogue with no unreviewed topics. Reject stale or missing evidence,
+unsupported edition-wide claims and wrong reference identities in each applicable state.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

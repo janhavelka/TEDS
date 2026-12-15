@@ -1,7 +1,7 @@
 {
   "version": 2,
   "scope": "Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual images and optional storage",
-  "execution_order": "Use array order among eligible stages. Check dependencies and actual evidence. Keep blocked work open and resume independent stages.",
+  "execution_order": "Use array order. Require every depends_on ID plus at least one requires_any ID if present. Verify matching evidence. Keep blocked work open and continue independent stages.",
   "state": "See PROGRESS.md for stage status. This sequence extends the existing foundation.",
   "prompts": [
     {
@@ -545,15 +545,23 @@
       "phase": "TDL and record editing",
       "kind": "software",
       "depends_on": [
-        14,
-        15
+        14
       ],
       "produces": [
         "exact-record-sizing"
       ],
       "consumes": [
-        "audit-mixed-mode-core",
-        "bridge-33"
+        "audit-mixed-mode-core"
+      ],
+      "requires_any": [
+        15,
+        16,
+        17,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -625,6 +633,22 @@
       ]
     },
     {
+      "id": 73,
+      "file": "73_legacy-draft.md",
+      "title": "Resolve and test explicitly selected historical draft records",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "legacy-draft"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
       "id": 37,
       "file": "37_multi-node-mapping.md",
       "title": "Implement bounded node lists and selected region mapping",
@@ -689,6 +713,42 @@
       ]
     },
     {
+      "id": 68,
+      "file": "68_multi-node-adapter.md",
+      "title": "Capture multiple regions through one serialized owner",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        37,
+        40
+      ],
+      "produces": [
+        "multi-node-adapter"
+      ],
+      "consumes": [
+        "multi-node-mapping",
+        "onewire-read"
+      ]
+    },
+    {
+      "id": 72,
+      "file": "72_legacy-register-adapter.md",
+      "title": "Preserve DS2430A register provenance through the adapter",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        36,
+        40
+      ],
+      "produces": [
+        "legacy-register-adapter"
+      ],
+      "consumes": [
+        "legacy-storage",
+        "onewire-read"
+      ]
+    },
+    {
       "id": 41,
       "file": "41_maintenance-plan.md",
       "title": "Plan a bounded maintenance edit with backup",
@@ -725,6 +785,24 @@
       ]
     },
     {
+      "id": 69,
+      "file": "69_extension-recovery.md",
+      "title": "Exercise interrupted updates and explicit recovery",
+      "phase": "Storage and host tools",
+      "kind": "software",
+      "depends_on": [
+        31,
+        42
+      ],
+      "produces": [
+        "extension-recovery"
+      ],
+      "consumes": [
+        "extensions-user-data",
+        "onewire-write"
+      ]
+    },
+    {
       "id": 43,
       "file": "43_host-inspector.md",
       "title": "Deliver an offline inspector and bounded export tool",
@@ -756,6 +834,29 @@
       "consumes": [
         "storage-contract",
         "host-inspector"
+      ]
+    },
+    {
+      "id": 70,
+      "file": "70_audit-adapters.md",
+      "title": "Audit optional bindings and interruption recovery",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        44
+      ],
+      "produces": [
+        "audit-adapters"
+      ],
+      "consumes": [
+        "audit-storage"
+      ],
+      "requires_any": [
+        40,
+        42,
+        68,
+        69,
+        72
       ]
     },
     {
@@ -951,6 +1052,22 @@
       ]
     },
     {
+      "id": 71,
+      "file": "71_platformio-distribution.md",
+      "title": "Verify the shipped PlatformIO archive and consumer",
+      "phase": "Distribution and consumer evidence",
+      "kind": "software",
+      "depends_on": [
+        56
+      ],
+      "produces": [
+        "platformio-distribution"
+      ],
+      "consumes": [
+        "consumer-packaging"
+      ]
+    },
+    {
       "id": 57,
       "file": "57_embedded-examples.md",
       "title": "Exercise bounded firmware consumers and measure resources",
@@ -991,13 +1108,26 @@
       "phase": "Distribution and consumer evidence",
       "kind": "software",
       "depends_on": [
-        58
+        3
       ],
       "produces": [
         "editor-matrix"
       ],
       "consumes": [
-        "editor-evidence"
+        "evidence-register"
+      ],
+      "requires_any": [
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -1048,16 +1178,14 @@
       "kind": "physical",
       "depends_on": [
         15,
-        40,
-        58
+        40
       ],
       "produces": [
         "hil-class-two"
       ],
       "consumes": [
         "bridge-33",
-        "onewire-read",
-        "editor-evidence"
+        "onewire-read"
       ]
     },
     {
@@ -1086,16 +1214,14 @@
       "kind": "physical",
       "depends_on": [
         15,
-        40,
-        58
+        40
       ],
       "produces": [
         "hil-class-one"
       ],
       "consumes": [
         "bridge-33",
-        "onewire-read",
-        "editor-evidence"
+        "onewire-read"
       ]
     },
     {
@@ -1106,16 +1232,14 @@
       "kind": "physical",
       "depends_on": [
         15,
-        37,
-        40
+        68
       ],
       "produces": [
         "hil-multi-node"
       ],
       "consumes": [
         "bridge-33",
-        "multi-node-mapping",
-        "onewire-read"
+        "multi-node-adapter"
       ]
     },
     {
@@ -1125,13 +1249,19 @@
       "phase": "Independent review",
       "kind": "audit",
       "depends_on": [
-        62
+        40
       ],
       "produces": [
         "audit-hardware"
       ],
       "consumes": [
-        "hil-class-two"
+        "onewire-read"
+      ],
+      "requires_any": [
+        62,
+        63,
+        64,
+        65
       ]
     },
     {
@@ -1143,8 +1273,8 @@
       "depends_on": [
         44,
         55,
-        60,
-        61
+        56,
+        60
       ],
       "produces": [
         "final-independent-audit"
@@ -1152,8 +1282,8 @@
       "consumes": [
         "audit-storage",
         "audit-editions",
-        "descriptor-handoff",
-        "ci-foundation"
+        "consumer-packaging",
+        "descriptor-handoff"
       ]
     }
   ]

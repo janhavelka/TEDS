@@ -13,23 +13,32 @@ Develop a reusable storage contract before the physical memory library is ready.
 
 ## Source audit
 
-Inspect docs/architecture.md, docs/consumer-integration.md and the OneWireEEPROM profile and
-result contracts. Keep public file and RAM paths independent.
+Read `include/TEDS/ReadSource.h`, `src/ReadSource.cpp`, [reader API](../reader-api.md)
+and [consumer integration](../consumer-integration.md). Compare the public OneWireEEPROM
+profile and result contracts. Use a host fake here without requiring a driver release.
 
 ## Complete implementation work
 
-- Build an external adapter test harness with a fake owner, exact regions and separate source
-  generation, cancellation and ownership checks. Provide a failure map for stale bindings,
-  unverified data, uncertain programming and failed cleanup.
-- Model physical-to-logical mapping in TEDS while leaving row sizes, commands, timing and
-  power to the driver. Document borrowed storage and replacement behavior. Compile with the
-  adapter completely omitted.
+- Define a bounded region binding with one serialized caller, stable port, ROM, exact
+  profile, region limits, connection generation and configuration generation. Keep the
+  existing synchronous `ReadSource` contract. Bind one address space per source. A legacy
+  application register needs a separate read-only binding.
+- Build a fake owner with a clock, cancellation, terminal callbacks and a trace. Use one
+  absolute deadline across chunks. Check both generations before I/O, between transfers,
+  after the last callback and again before publication. Detect mutation within a generation
+  by holding a stable snapshot or checking a content revision.
+- Map absent device, unsupported profile, transport, integrity, stale source and cancellation
+  outcomes separately. Retain the underlying cause, transferred count and cleanup result.
+  Model partial and uncertain programming separately from read outcomes. TEDS maps layout
+  and checksums. The driver owns command timing, power and row geometry.
 
 ## Verification and exit criteria
 
-Inject short and excess reads, bad checksum, changing ROM, caller timeout and an uncertain
-region. Confirm the raw result survives with correct validity and no physical access is
-claimed.
+Test invalid intervals without callbacks, short and excess counts, callback errors with
+misleading counts, expiration, cancellation, reentry and independent source changes at every
+boundary. A failed transfer leaves the output view unchanged. Discard dirty scratch and never
+publish an older view as current. A complete capture with a bad page checksum stays available
+as raw evidence without a decoded payload. Run file and RAM cases with no adapter linked.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

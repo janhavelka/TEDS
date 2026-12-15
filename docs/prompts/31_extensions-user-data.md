@@ -28,6 +28,10 @@ definition and permitted use are confirmed.
   rules, termination and padding. Preserve original bytes for unsupported sections.
 - Permit traversal beyond opaque content only when the reviewed framing independently proves
   the next boundary. Keep lookup offline.
+- Record the registration authority, identifier, URN where applicable, publisher, version,
+  associated edition, TDL revision, checksum or digest and use rights. Separate registered
+  definitions from manufacturer-local definitions. Recheck the versioned registry when adding
+  a template and require independent branch fixtures for each enabled revision.
 
 ## Verification and exit criteria
 

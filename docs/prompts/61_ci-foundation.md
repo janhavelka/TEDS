@@ -23,6 +23,10 @@ evidence where present.
   and hardware out of unattended public jobs.
 - Run appropriate checks for every enabled provider, verify exact job versions and record
   failures. Keep restricted fixture jobs reproducible by authorized maintainers separately.
+- Include the host test entry point, prompt regressions, archive isolation and generated
+  documentation checks. Confirm the stage 71 package test for the exact build and identify
+  disabled or unavailable variants. A local archive alone cannot establish PlatformIO
+  compatibility.
 
 ## Verification and exit criteria
 

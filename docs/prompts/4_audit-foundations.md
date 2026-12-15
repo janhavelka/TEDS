@@ -23,6 +23,12 @@ data/coverage.json. Review the current public headers and actual tests.
   record parser.
 - Correct misleading status, missing acceptance cases and accidental dependencies. Preserve
   currently supported builds and public field types.
+- Audit the new register against the source documents available for each role. Confirm that a
+  missing branch stays visible and a working prefix, a single passing template or a linked
+  example cannot promote an entire edition.
+- Run metadata regressions with a non-bridge template delivered first. Change a fixture or
+  source revision while keeping the same filename. Require affected claims to become stale
+  until reviewed, without invalidating unrelated features.
 
 ## Verification and exit criteria
 

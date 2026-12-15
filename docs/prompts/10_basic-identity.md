@@ -27,6 +27,10 @@ permitted use are confirmed.
   optional and offline. Leave special layouts outside the ordinary sensor path.
 - Validate the full request before generating identity bytes. Keep raw APIs available for
   diagnostics and forensic export.
+- Enumerate special layout dispatch separately from ordinary identity validation. Distinguish
+  defined alternate layouts, unassigned values and unreviewed cases. Require independent
+  fixtures per supported layout, otherwise stop and retain all raw bits. Never use a ROM
+  serial or local example as a registered transducer identity.
 
 ## Verification and exit criteria
 

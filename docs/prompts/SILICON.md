@@ -16,3 +16,14 @@ Never infer format or allocation from raw capacity. A TEDS page and a programmin
 unit serve different purposes. The [memory budgets](../teds-memory-budget.md)
 are working calculations. Check every normative branch independently.
 Keep chip drivers in [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM).
+
+A DS2430A application-register read can return volatile scratchpad data before
+lock. Preserve observed lock status, both generations and region provenance
+through the optional binding. Refer to [the register mapping](36_legacy-storage.md)
+and [its adapter](72_legacy-register-adapter.md). A checksum alone cannot
+establish persistence.
+
+For multiple ROMs distinguish independent sensors from one logical record
+mapped across devices. A bus-wide presence indication gives no assurance that
+a selected source remained attached. Check the owner at admission and before
+publication, including the first member after the final transfer.

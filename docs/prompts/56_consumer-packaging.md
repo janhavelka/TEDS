@@ -13,22 +13,41 @@ Make each delivered feature consumable in a clean project, including a core-only
 
 ## Source audit
 
-Read tests/consumers.cmake, tests/test_distribution.py, cmake/TEDSSources.cmake and
-library.json. Check optional target boundaries and current exports.
+Read `tests/consumers.cmake`, `tests/test_distribution.py`, `cmake/TEDSSources.cmake`,
+`library.json` and [consumer integration](../consumer-integration.md). Check the current
+export list and optional target boundaries. This stage uses native tools only. Stage 71
+owns actual PlatformIO packing and consumer verification.
 
 ## Complete implementation work
 
-- Exercise all four external provider modes and the unpacked PlatformIO package. Test minimal,
-  selected mixed-mode and all currently available codecs. Keep the optional chip adapter
-  outside the portable sources and omit dependencies when disabled.
-- Verify generated descriptors are reproducible and redistribution is allowed for each file.
-  Include only exact intended files. Maintain the negative metadata tests as coverage changes.
+- Add a host-only archive test using the explicit distribution inventory and a disposable
+  dirty checkout. Independently compare selected paths with the intended tracked, non-hidden
+  distribution files. Reject missing, duplicate, unsafe or extra paths and byte differences.
+  Exclude untracked sources, private inputs and build outputs. Retain all existing PlatformIO
+  checks and negative metadata tests.
+- Build and run an external CMake client from the unpacked archive. Exercise subdirectory,
+  reviewed source list, installed package and disabled modes. Isolate the client from
+  the original checkout and system package fallbacks. Check the installed headers,
+  license and relocatable target with the build tree out of reach.
+- Test minimal and available feature selections. Rebuild any generated descriptors for
+  reproducibility and confirm permitted redistribution. Include the optional adapter only
+  when delivered. Verify its consumer uses exactly one supplied driver revision, reusing
+  the OneWireEEPROM stage 35 example when available.
+- Inspect link maps for disabled, codec-only and integrated clients. A driver-only owner
+  must omit TEDS. A remote descriptor consumer must need neither library. Keep the test
+  transport outside production targets. Record unavailable optional combinations and
+  rerun this matrix when each becomes available.
+- Verify that the public headers, generated reference documentation, examples and manifests
+  agree on versions, licensing, feature flags, ownership and errors. Reject stale generated
+  files or undocumented public changes. Include programmatic checks in the host entry point
+  and review their CI registration.
 
 ## Verification and exit criteria
 
-Deliberately omit a required file and inject an untracked source in disposable copies. Verify
-archive contents byte for byte and prove the installed client links without a checkout
-fallback. Repeat when selection changes.
+Remove a required header, alter an archive member and inject a source outside the export
+list in separate disposable cases. Require detection of omissions and tampering, exclusion
+of the untracked source and successful execution of the clean independent client. Record
+native archive results separately from stage 71 and firmware adoption.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

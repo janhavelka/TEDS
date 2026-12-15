@@ -21,15 +21,19 @@ tests/test_reader.cpp. Confirm the documented scratch-buffer validity rules.
 - Implement a scripted region source with short and excess transfers, cancellation, timeout,
   invalid intervals and replacement at every callback boundary. Check the last ownership test
   even when the final block was complete.
-- Verify the public view and private scratch bytes separately. Preserve the actual error,
-  invalidate stale results and avoid implicit retries. Document how callers keep a snapshot
-  stable through inspection.
+- Seed the output view with distinct live storage. On every failure, including a failed
+  final owner check, preserve the original pointer and size. Discard dirty scratch and never
+  expose it as a new snapshot. The owner invalidates admission of stale observations and
+  rechecks both connection and configuration generations before using the result.
+- Verify callback errors take precedence over a contradictory transfer count. On success
+  check the exact count and owner checks before returning the new view. Never retry
+  implicitly.
 
 ## Verification and exit criteria
 
-Assert no I/O before rejecting invalid intervals, no usable view after partial transfer and no
-old view revived by source replacement. Test missing optional callbacks, zero length and exact
-last-byte reads.
+Assert no I/O on invalid intervals, no newly published view after partial transfer and no
+old observation admitted after replacement. Test missing optional checks, zero length and
+exact last-byte reads. Check callback order and the documented maximum number of reads.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -34,6 +34,11 @@ Compare unaligned fields to independent byte vectors. Exercise ties, adjacent re
 values, minimum and maximum dates, reserved codes, non-finite inputs, and truncation at every
 bit.
 
+Compare exact output bytes from native and available embedded builds for signed extremes,
+negative zero, special floating-point patterns, invalid character codes and scale ties.
+Specify deterministic behavior or report a target limitation. Preserve raw codes on unchanged
+export.
+
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.
 

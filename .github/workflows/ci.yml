@@ -25,6 +25,7 @@ jobs:
       - name: Check documentation and metadata
         run: |
           python3 scripts/check_repository.py
+          python3 scripts/test_check_promptset.py
           git show --check --format=oneline HEAD
           python3 tests/test_repository.py
       - name: Configure

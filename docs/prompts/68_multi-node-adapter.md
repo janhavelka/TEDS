@@ -1,0 +1,56 @@
+# 68 — Capture multiple regions through one serialized owner
+
+Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Storage and host tools**. Type: **software**.
+Prerequisites: [37](37_multi-node-mapping.md), [40](40_onewire-read.md).
+Produces: `multi-node-adapter`.
+Consumes: `multi-node-mapping`, `onewire-read`.
+
+## Objective and boundaries
+
+Build the host-tested adapter path for one TEDS record spanning multiple nodes. Keep
+independent sensors on one wire distinct from a single multi-node record.
+
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R011, TEDS-R013, TEDS-R016, TEDS-R017, TEDS-R022
+
+## Source audit
+
+Inspect the reviewed node rules, read adapter, actual driver fake and connection contract. Use
+an independently sourced multi-node fixture for the chosen edition.
+
+## Complete implementation work
+
+- Define a bounded plan mapping each logical extent to the owner, port, ROM, exact profile,
+  region, offset and expected source and configuration generations. Reject missing or
+  duplicate bindings, cycles, aliases and illegal page ranges before publishing any result.
+- Run in the existing owner context. Use one absolute time budget, bounded locks in a
+  documented order and no recursive acquisition. Keep one stable capture of each region.
+  Recheck all generations including the first after the last transfer. Require a coherent
+  snapshot or return an explicit failure.
+- Validate placement, order and checksums before publishing one immutable logical result. Fan
+  out to sibling channels only after admission. Preserve complete raw captures separately from
+  failed scratch data. Keep writes disabled for unsupported topologies.
+
+## Verification and exit criteria
+
+Alternate two separate sensors and a split record. Change node one during the last read.
+Inject a bad final page, reused ROM on another port, exhausted budget and reconfiguration.
+Prove no partial publication, escaped lease, traffic on the wrong bus or program command. Feed
+the verified result to stage 65.
+
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
+## Documentation and delegation
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+
+## Checkpoint and report
+
+Write `docs/reports/prompt_68.md` with the tested revision, source references,
+delivered `multi-node-adapter` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

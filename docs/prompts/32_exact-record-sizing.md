@@ -1,9 +1,10 @@
 # 32 — Measure complete logical records before encoding
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **TDL and record editing**. Type: **software**.
-Prerequisites: [14](14_audit-mixed-mode-core.md), [15](15_bridge-33.md).
+Prerequisites: [14](14_audit-mixed-mode-core.md).
+One of: [15](15_bridge-33.md), [16](16_current-loop-31.md), [17](17_voltage-30.md), [25](25_resistance-divider-32-39.md), [26](26_displacement-strain-34-35.md), [27](27_temperature-36-38.md), [28](28_dynamic-force-25-26-43.md), [29](29_acoustic-27-29.md).
 Produces: `exact-record-sizing`.
-Consumes: `audit-mixed-mode-core`, `bridge-33`.
+Consumes: `audit-mixed-mode-core`.
 
 ## Objective and boundaries
 
@@ -16,8 +17,9 @@ rounded bytes and the physical space needed for a chosen simple mapping.
 
 Check include/TEDS/StorageImage.h, docs/teds-memory-budget.md, scripts/check_budgets.py and
 tests/test_boundaries.cpp. Use reviewed branch definitions and retain the provisional
-arithmetic examples as separate evidence. Keep disputed fields pending until the relevant
-normative definition and permitted use are confirmed.
+arithmetic examples as separate evidence. Require one implemented sensor definition with
+independent fixtures. Prefer bridge template 33 when available. Record the actual template
+and producing stage used. Keep disputed fields pending until confirmed.
 
 ## Complete implementation work
 
@@ -28,12 +30,24 @@ normative definition and permitted use are confirmed.
   before writing.
 - Support arbitrary caller capacity and statically selected subsets. Add cases for further
   templates as they become available.
+- Report minimum and maximum legal sizes for the verified subset, including mutually exclusive
+  branches, per-segment limits and allowed combinations. Distinguish an exact instance size
+  from an unresolved maximum, unrestricted additional content and a caller budget. Update the
+  branch register as individual definitions arrive, independently of the full audit in stage
+  30.
 
 ## Verification and exit criteria
 
-Compare independent bridge calculations and actual output at exact fit, one bit short, page
-crossings and size limits. Exercise 128-byte and 512-byte examples without imposing either as
-a codec ceiling.
+Compare independent calculations and actual output for the selected sensor at exact fit,
+one bit short, page crossings and size limits. Exercise 128-byte and 512-byte examples
+without imposing either as a codec ceiling. Test offsets and capacities on both sides of
+31-byte payload boundaries and records ending mid-byte. Compare independently derived bit
+sums against measured traversal and physical occupancy.
+
+Use bounded synthetic lengths for large-record arithmetic without requiring another codec.
+When the relevant definitions land, add complete chained sections, a bridge record if still
+missing and an oversized calibration record where permitted. Keep these follow-ups with the
+corresponding producer stages.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

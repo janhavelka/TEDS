@@ -19,12 +19,14 @@ docs/open-questions.md and the current consumer contract.
 ## Complete implementation work
 
 - Extend the existing ESP-IDF and PlatformIO examples to consume a caller-owned image, report
-  stop reason and bound buffers, arrays and descriptor workspace. Record enabled feature
-  subsets and actual tool versions for S3, P4 and other active targets including S31 where
-  supported.
+  stop reason and bound buffers. Exercise arrays and descriptor workspace when implemented. Record enabled feature
+  subsets and actual tool versions separately for S2, S3, P4 and S31 where supported.
 - Measure linked code and static memory for enabled versus omitted features. Report measured
   or bounded stack separately from heap and external memory. Avoid placing framework types
   into public headers.
+- Keep a raw-only target demonstration independent of normative access. Run optional
+  descriptor, template and driver paths on delivery. A missing SDK leaves its own target proof
+  open without erasing successful builds for other targets.
 
 ## Verification and exit criteria
 

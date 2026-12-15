@@ -15,22 +15,37 @@ first.
 ## Source audit
 
 Require a reviewed driver revision with powered, verified writes for both original chips.
-Reconcile this pin with the read adapter and compare fault traces.
+Use one exact revision for the binding, read adapter, write adapter and fake transport.
+If the pin changes, repeat stage 40 before accepting the write results.
 
 ## Complete implementation work
 
-- Revalidate identity and preconditions immediately before mutation. Keep the backup until
-  fresh readback and independent format validation succeed. Propagate progress, uncertainty,
-  cleanup and cancellation while the driver finishes any admitted powered interval.
-- Prohibit implicit recovery writes, controls and third-party provisioning. Separate an
-  authorized recovery plan from normal operation. Include replacement after a verified prefix
-  and before a later unit.
+- Accept only a separately enabled, owner-authorized maintenance operation. Reject expired
+  permissions, invalid masks, insufficient power or time, unsupported regions, missing
+  backup and stale plans before bus traffic when detectable from the supplied inputs.
+  Exclude third-party provisioning, controls, OTP, locks and secrets.
+- Under the serialized owner, compare a fresh complete image with the immutable preimage.
+  Refuse any discrepancy, even with an unchanged ROM. Recheck port, ROM, profile,
+  connection and configuration generations, permission and remaining budget before each
+  unit through the driver or owner callback. Do not insert reads into the driver's
+  scratchpad authorization sequence.
+- Use verified driver operations. On cancellation stop new work and let the driver retain
+  power and exclusive access through an admitted copy. Track physical attempts, verified
+  progress, uncertain ranges, primary failure and cleanup status separately.
+- Read back the entire ordinary image in the same generation. Require exact equality with
+  the planned bytes, integrity and independent format checks before allowing the caller
+  to retire the backup. Otherwise retain recovery evidence. Never retry a possible copy,
+  restore automatically or report an uncertain write as successful. Keep stage 69's
+  durable extension protocol separate from this generic path. Only that explicit
+  recovery path may restore a verified blank backup. It cannot publish a descriptor.
 
 ## Verification and exit criteria
 
-Inject failure before staging, during copy, on verification and at final decode. Compare
-unchanged neighboring bits and rejected writes. Prove no automatic replay and no false
-verified result after a lost response.
+Inject faults at each unit before staging, during copy, at release, during verification and
+at final decode. Include no-op, content change after planning, replacement between units,
+configuration-only changes, cancellation during hold and a lost response after copy. Make
+one unexpected neighboring byte change while preserving a valid checksum. Prove the final
+comparison rejects it. Check exact traces, backup retention and zero automatic replay.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

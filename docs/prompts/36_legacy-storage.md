@@ -14,22 +14,34 @@ flat writable area.
 
 ## Source audit
 
-Read docs/format-baseline.md and docs/ieee1451-4.md. Verify the selected storage rules, legacy
-version evidence and independent captures before extending existing primitives.
+Review docs/format-baseline.md, docs/ieee1451-4.md and the
+[DS2430A datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS2430A.pdf)
+for application-register and status semantics. Verify the DS2430A mapping against independent
+captures and the selected storage rules. Leave draft interpretation to its own stage.
 
 ## Complete implementation work
 
 - Carry separate read-only application and data spans, preserve originals and verify checksum
-  contributions across the correct regions. Explicitly classify supported legacy editions and
-  implement only confirmed record layouts.
-- Keep unverified draft 0.9 images opaque until the conflicting widths, serial range and bit
-  alignment are resolved. Reject editing OTP through ordinary output construction.
+  contributions across the correct regions. Reject editing the application register through
+  ordinary output construction. Leave draft 0.9 images opaque in this stage.
+- Keep the eight application bytes and 32-byte data page separate with one coherent device and
+  capture generation. Preserve the original status evidence. Before lock, the application read
+  returns volatile register scratchpad bytes. Only confirmed locked state supports a
+  persistent-register claim. Keep absent, contradictory or unknown status explicit even on a
+  valid checksum. Leave commands and lock decisions to the storage owner.
+- Track draft revision and container provenance separately from the published Edition tags.
+  Never infer a draft from DS2430A geometry or retry a failed current-format parse as a draft.
+  Preserve unknown bytes even when no semantic view can be published.
 
 ## Verification and exit criteria
 
 Cross-pair two unrelated registers and data captures. Test corruption of either region, wrong
-lengths, an unsupported legacy edition and unchanged opaque export. Demonstrate that an
-unresolved draft cannot be misread as 2004.
+lengths, an explicitly labelled draft and unchanged opaque export. Show that draft metadata
+never triggers automatic 2004 dispatch.
+
+Compare identical byte captures with locked, unlocked and unknown status. Reject mixed-source
+assembly even when the additive checksum collides. Check the 39-byte logical image
+independently. Never issue or require an irreversible lock operation for these tests.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

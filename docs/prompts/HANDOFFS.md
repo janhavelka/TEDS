@@ -5,6 +5,10 @@ Record the concrete paths, revisions and limitations in that report. A successor
 must verify the artifacts it consumes. External prerequisites in the prompt
 remain in force even when the dependency rows are complete.
 
+For a “one of” group, verify the selected producer and record its actual output
+and revision in the report. The unconditional Consumes list excludes alternatives.
+Reopen affected consumers if their selected evidence changes.
+
 | Stage | Produced IDs | Usable output and boundary |
 | --- | --- | --- |
 | 1 | `ecosystem-core-audit` | Preserve the working offline API while identifying exactly what a complete transducer record must supply. |
@@ -43,14 +47,19 @@ remain in force even when the dependency rows are complete.
 | 34 | `audit-2004-codec` | Verify the complete logical record path from explicit edition selection to safe re-encoding. State exactly which 2004 features the evidence supports. |
 | 35 | `virtual-containers` | Use physical captures and logical bytes offline, including on hosts with no chip library installed. |
 | 36 | `legacy-storage` | Handle the legacy application register and main region without exposing either as an ordinary flat writable area. |
+| 73 | `legacy-draft` | Handle a historical draft only under its own provenance and reviewed layout. Keep this optional path independent of current mixed-mode and legacy memory mapping. |
 | 37 | `multi-node-mapping` | Make a logical capture spanning nodes trustworthy and reproducible. |
 | 38 | `iso-mixed-mode` | Give the ISO mixed-mode edition an explicit implementation and independent evidence trail. |
 | 39 | `storage-contract` | Develop a reusable storage contract before the physical memory library is ready. |
 | 40 | `onewire-read` | Read exact physical regions from a reviewed OneWireEEPROM implementation through the optional adapter. |
+| 68 | `multi-node-adapter` | Build the host-tested adapter path for one TEDS record spanning multiple nodes. Keep independent sensors on one wire distinct from a single multi-node record. |
+| 72 | `legacy-register-adapter` | Connect the legacy two-region mapper to an exact driver profile while keeping irreversible register writes inaccessible. |
 | 41 | `maintenance-plan` | Produce an exact reviewable update without issuing a hardware command. |
 | 42 | `onewire-write` | Connect verified update plans to the driver's exact write outcomes using host simulation first. |
+| 69 | `extension-recovery` | Provide an optional transaction protocol for an owner-supplied extension. Test the integration using synthetic fixtures. Registration, durable storage and admission belong to the caller. |
 | 43 | `host-inspector` | Give developers a usable command-line tool for current capabilities and later codecs. |
 | 44 | `audit-storage` | Audit available storage features without tying offline progress to a physical driver release. |
+| 70 | `audit-adapters` | Independently verify every available storage integration using its real public contracts. Retain the exact gaps for absent features. |
 | 45 | `common-2024-framing` | Decode and encode offline common-function records under `Ieee1451_0_2024`. Keep record integrity separate from module consistency. |
 | 46 | `common-2024-calibration` | Represent channel conversion metadata without applying calibration or triggering a device command. |
 | 47 | `common-2024-extensions` | Support the remaining reviewed 2024 record types with explicit limits on text, schema and interface interpretation. |
@@ -63,12 +72,13 @@ remain in force even when the dependency rows are complete.
 | 54 | `record-projection` | Offer a common inspection view while preserving enough information to export every original capture exactly. |
 | 55 | `audit-editions` | Independently audit stages 45–54 against their original instructions. Keep a separate verdict for each publication and every incomplete branch. |
 | 56 | `consumer-packaging` | Make each delivered feature consumable in a clean project, including a core-only build. |
+| 71 | `platformio-distribution` | Exercise the actual package manager separately from host-only checks. Missing PlatformIO leaves this proof open while native work continues. |
 | 57 | `embedded-examples` | Demonstrate the codec inside a target application with no mandatory physical memory. |
 | 58 | `editor-evidence` | Establish an independently reproducible read and export path for the first supported sensor type. |
 | 59 | `editor-matrix` | Apply the same interoperability criteria to each additional supported template and calibration branch. |
 | 60 | `descriptor-handoff` | Expose the facts a consumer needs without importing any product-specific policy. |
 | 61 | `ci-foundation` | Make every currently supported subset reproducible on the exact candidate revision. |
-| 62 | `hil-class-two` | Prove a captured descriptor belongs to the attached sensor on a selected Class 2 port. |
+| 62 | `hil-class-two` | Compare the selected separate-line fixture with an independently known bridge record. Assess Class 2 electrical requirements separately from device and record identity. |
 | 63 | `hil-maintenance` | Verify the full plan, program and re-read cycle on an approved scratch fixture. |
 | 64 | `hil-class-one` | Evaluate a Class 1 binding separately from the Class 2 port and the portable format library. |
 | 65 | `hil-multi-node` | Confirm the actual node list and captures correspond to the intended record and source generations. |

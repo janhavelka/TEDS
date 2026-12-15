@@ -1,13 +1,14 @@
 # 62 — Qualify Class 2 reading on a separate memory line
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md), [58](58_editor-evidence.md).
+Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md).
 Produces: `hil-class-two`.
-Consumes: `bridge-33`, `onewire-read`, `editor-evidence`.
+Consumes: `bridge-33`, `onewire-read`.
 
 ## Objective and boundaries
 
-Prove a captured descriptor belongs to the attached sensor on a selected Class 2 port.
+Compare the selected separate-line fixture with an independently known bridge record. Assess
+Class 2 electrical requirements separately from device and record identity.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R011, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R022
 
@@ -25,6 +26,11 @@ reader interface.
 - Exercise disconnect and replacement on a suitable bench. Confirm observation sends no
   programming command and never changes calibration or excitation. Use redacted public
   records.
+- Use one permitted, independently known fixture and a named reference reader. Check
+  association against independent bench records. Include swapped sensors and duplicated
+  identities in replay. A matching ROM, CRC and checksum cannot prove authenticity or grant
+  calibration admission. Require reviewed normative electrical clauses and measurements for
+  Class 2 claims. Leave the two-editor product gate with 58–59.
 
 ## Verification and exit criteria
 

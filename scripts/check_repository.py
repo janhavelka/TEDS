@@ -7,7 +7,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 from check_budgets import check_budgets
 
-from check_promptset import validate as validate_promptset
+from check_promptset import validate as validate_promptset, validate_exports
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", ".pio", ".venv", ".reference-cache", "__pycache__"}
@@ -84,6 +84,10 @@ def main():
             print("ERROR: " + error, file=sys.stderr)
         return 1
     package = docs.get("library.json", {})
+    try:
+        validate_exports(ROOT, package)
+    except (OSError, ValueError) as error:
+        errors.append(f"package: {error}")
     if package.get("name") != "TEDS" or package.get("license") != "MIT":
         errors.append("package identity/license mismatch")
     if package.get("build") != {"includeDir": "include", "srcDir": "src"}:
@@ -94,10 +98,6 @@ def main():
             'license: "MIT"' not in component or
             version not in (ROOT / "README.md").read_text(encoding="utf-8")):
         errors.append("version or license differs across package manifests and README")
-    exported = package.get("export", {}).get("include", [])
-    if not exported or len(set(exported)) != len(exported) or any(
-            not valid_reference(path) for path in exported):
-        errors.append("missing, unsafe or duplicate PlatformIO export")
     manifest = docs.get("data/templates-1451-4-2004.json", {})
     entries = manifest.get("templates", [])
     ids = [row.get("id") for row in entries]

@@ -25,12 +25,20 @@ Identify evidence gaps before evaluating claims.
   outcome without fallback.
 - Repeat the review whenever another edition or projection binding lands. Preserve blocked
   work under its original owner. Fix confirmed defects and reconcile public scope.
+- Reconcile one row per edition, profile, direction and verified feature. Check whether each
+  inherited definition was validated against its actual referenced edition. Audit missing
+  cases beyond the public topic lists. Require explicit treatment of identical bytes accepted
+  under multiple published layouts.
 
 ## Verification and exit criteria
 
 Run enabled and disabled codec builds, cross-edition negative cases, truncation and
 excessive-length tests, unknown-content export and source-lifetime checks. A successful subset
 audit establishes only the tested scope. Flag missing sources and unverified interoperability.
+
+Compare a valid overlapping representation with a genuine edition-specific violation. The
+former retains the selected provenance, while the latter fails under that selection. Never
+require automatic identification based on plausible shared bytes.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

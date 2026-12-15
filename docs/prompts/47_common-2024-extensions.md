@@ -26,6 +26,10 @@ additional normative types beyond the 19 research topics.
 - Handle application, manufacturer, PHY, security and time metadata by exact owner and
   version. Retain opaque bytes for unsupported profiles. Keep live trust, clock quality and
   radio operation outside the codec.
+- Verify language directories, encodings, aliases, byte extents and schema versions
+  independently. Bound the total text budget across nested content. Preserve unrecognized
+  language blocks and original text bytes. Check schema provenance, generator permissions and
+  redistribution terms before importing definitions or derived artifacts.
 
 ## Verification and exit criteria
 

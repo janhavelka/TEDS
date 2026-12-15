@@ -28,6 +28,13 @@ permitted use are confirmed.
   for each source.
 - Establish independent expected bit offsets for a complete minimal record, a reserved pattern
   and a truncated selector. Keep restricted material outside the repository.
+- Extend the role matrix in stage 3 using docs/ieee1451-4.md as a navigation aid. Trace the
+  referenced editions, corrections, annex status and applicable compliance conditions for a
+  byte reader, writer, device and gateway. Identify which obligations belong to each role.
+- Review applicability of the interface and service provisions in Clauses 8–9 and the
+  registration, identity and object material in Annexes H, J, K and L. Name the external owner
+  and evidence required for each applicable integration. Never infer service support from
+  parsing a stored record.
 
 ## Verification and exit criteria
 

@@ -24,12 +24,20 @@ stages delivered so far and the virtual format adapter if available.
 - Export to a separate destination, preserve original data on error and support diff and
   dry-run modes when the record editor is present. Document features that remain unsupported.
   Refresh commands as additional codecs land.
+- Keep the raw file path usable with no complete codec. Reject conflicting arguments, overlong
+  input, invalid bit limits and source/destination aliases. Preserve the original on short
+  reads, interrupted writes and unsupported edits.
 
 ## Verification and exit criteria
 
-Use reference images in positive and malformed CLI tests. Compare output and exit statuses for
-partial prefix, wrong edition, corrupt data and a valid supported template. Build with no
-GPIO, chip library or network.
+Run the unconditional suite on the stage 8 raw foundation alone. Compare output and exit
+statuses for a supported raw prefix, a truncated prefix, an unsupported edition, a corrupt
+page and an unknown body. Check exact opaque export, including padding. Build without GPIO,
+a chip library, network access, licensed definitions or virtual-container support.
+
+When a complete codec, container or editor becomes available, add a valid independent record
+and its error cases to the appropriate command tests. Rerun the CLI check for every newly
+enabled capability. Leave missing feature tests with their producer stage.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

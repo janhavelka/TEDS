@@ -15,9 +15,9 @@ role, representation and section extent are known.
 ## Source audit
 
 Review docs/reader-api.md, docs/consumer-integration.md, include/TEDS/Image.h and
-docs/architecture.md. Apply the reviewed access and edit rules of the selected definition.
-Keep disputed fields pending until the relevant normative definition and permitted use are
-confirmed.
+docs/architecture.md. Use a supported sensor from stage 32, prioritizing template 33 where
+available. Apply the exact access rules of that definition. Keep disputed fields pending
+until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
@@ -31,9 +31,11 @@ confirmed.
 
 ## Verification and exit criteria
 
-Compare before and after bit masks for a single bridge edit. Check length-changing
-alternatives, read-only fields, unknown tails, cancellation where available and one-bit
-shortages. Verify unchanged failures and exact no-op export.
+Compare before and after bit masks for a permitted single-field edit. Check read-only
+fields, unknown tails, cancellation where available and one-bit shortages. Test changes
+of length with a reviewed branch or an explicitly synthetic descriptor if the current
+sensor has no such alternatives. Verify unchanged failures and exact no-op export.
+Repeat with a bridge record when its codec lands if a different sensor was used first.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

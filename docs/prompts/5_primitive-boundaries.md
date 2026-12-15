@@ -23,6 +23,9 @@ Use independently calculated byte and bit boundaries.
   partial prefixes.
 - Add a bounded fuzz harness outside the core, retain minimized seeds and fix discovered
   failures. Exercise explicit meaningful bit counts separately from backing-byte length.
+- Use distinct examples for the same bytes presented with different meaningful bit limits.
+  Check all raw manufacturer patterns and first-template IDs. Include empty data, all-zero
+  data with a valid checksum and a selector-like pattern beyond the supplied boundary.
 
 ## Verification and exit criteria
 

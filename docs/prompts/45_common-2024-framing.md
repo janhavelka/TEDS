@@ -26,6 +26,10 @@ before using its examples as comparisons.
 - Resolve module UUID, channel groups, directions, ranges, uncertainty, sample representation
   and timing in one capture. Expose unresolved links. Preflight all output lengths without
   assuming an EEPROM size.
+- Inventory mandatory, conditional and optional records from the actual publication.
+  Cross-reference the 19 research topics and any additional record classes. Verify the
+  identifier table against the selected edition. Preserve unknown tuple headers, order and
+  values. Keep physical page transforms and common record integrity separate.
 
 ## Verification and exit criteria
 

@@ -25,6 +25,9 @@ unsupported editions independently blocked.
 - Implement reviewed readers and offline writers with preflight sizing. Separate tag identity
   from transducer identity. Represent command and access metadata without invoking reader
   actions or writing tags.
+- Inspect the applicable supplementary material and its access terms in
+  docs/teds-standards-catalog.md. Establish the role of each artifact separately for each
+  edition. Keep restricted downloads and unlicensed generated data out of distribution.
 
 ## Verification and exit criteria
 

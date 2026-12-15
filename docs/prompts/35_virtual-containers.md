@@ -23,8 +23,11 @@ and independent sample for each named virtual container.
   Preserve origin, bit limit, checksum evidence, edition and unknown metadata. Use a host-only
   file boundary and bounded core representation.
 - Implement confirmed formats individually. Keep unsupported wrappers opaque, require explicit
-  interpretation and refuse lossful edits. Keep the raw path useful even if a vendor
+  interpretation and refuse lossy edits. Keep the raw path useful even if a vendor
   specification is missing.
+- Test raw dump and logical import independently of each named container. If no named format
+  can be verified, keep that portion open while the stage 43 inspector uses the existing raw
+  foundation. Never label an arbitrary file as a standard virtual format.
 
 ## Verification and exit criteria
 

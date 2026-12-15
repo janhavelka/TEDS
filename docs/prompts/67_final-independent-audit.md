@@ -1,9 +1,9 @@
 # 67 — Audit delivered coverage and release readiness
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
-Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [60](60_descriptor-handoff.md), [61](61_ci-foundation.md).
+Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [60](60_descriptor-handoff.md).
 Produces: `final-independent-audit`.
-Consumes: `audit-storage`, `audit-editions`, `descriptor-handoff`, `ci-foundation`.
+Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `descriptor-handoff`.
 
 ## Objective and boundaries
 
@@ -24,11 +24,15 @@ handoff. Review all available build, independent editor and physical reports.
 - Update public examples, change log and exclusions. Retain the sequence, open work, and
   outstanding evidence with precise resumption instructions. Do not publish, tag or modify
   consumers.
+- Include stages 68–73 wherever delivered. Check optional reviews, physical campaigns and
+  independent editors explicitly. Require a reviewed candidate pin, real package test,
+  applicable target results and separate physical evidence for each advertised capability. A
+  completed audit alone grants no release or downstream approval.
 
 ## Verification and exit criteria
 
-Require an accurate release matrix and terminal CI evidence for the reviewed scope. The audit
-can conclude with a partial verdict. Reopen whenever new blocked work lands. Never infer
+Reproduce the local baseline and give an accurate release matrix. Terminal CI evidence is
+required for release readiness. If unavailable, keep 61 blocked and issue a local verdict. Reopen whenever new blocked work lands. Never infer
 blanket conformance from this report.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

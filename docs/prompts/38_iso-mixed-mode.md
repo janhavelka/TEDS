@@ -26,9 +26,11 @@ sections and annexes with IEEE 1451.4-2004 wherever both texts are available.
 
 ## Verification and exit criteria
 
-Run independent ISO vectors and rejection of wrongly tagged input when semantics differ. Prove
-identical bytes still retain their selected edition. Do not claim cross-edition equivalence
-without direct review.
+Run independent ISO vectors. Reject objectively invalid fields or conflicting explicit
+metadata under the selected edition. When the same bytes are legal in both editions, retain
+the caller’s selection, apply only its semantics and record the original provenance. Do not
+promise automatic detection of a wrong label or retry with another edition. Keep equivalence
+unverified until a direct comparison is available.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

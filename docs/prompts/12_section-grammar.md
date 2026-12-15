@@ -27,6 +27,9 @@ definition and permitted use are confirmed.
   Stop at an unresolved boundary without searching later bytes for a plausible identifier.
 - Distinguish a valid end, partial prefix, missing terminator, malformed sequence and
   unsupported section. Validate ordering on output.
+- Test framing independently of template delivery with bounded mock body handlers. Specify
+  which layer consumes each selector and identifier. Check the reviewed end and user-data
+  rules, including a valid end exactly on the bit boundary and legal or forbidden repeats.
 
 ## Verification and exit criteria
 

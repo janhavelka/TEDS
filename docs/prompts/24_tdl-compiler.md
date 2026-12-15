@@ -28,12 +28,20 @@ confirmed.
   paths, invalid identifiers or unbounded expansion. Treat source strings as data.
 - Compare generated behavior with independently derived branch vectors. Track each supported
   and missing language construct explicitly.
+- Bind generated tables to the input TDL version, target edition, template registration
+  identity and a compatible runtime schema. Escape generated identifiers and string data. Keep
+  restricted generated artifacts local unless their redistribution terms explicitly permit
+  inclusion.
 
 ## Verification and exit criteria
 
 Compile the same inputs twice in clean locations and compare output. Build generated
 descriptors with the portable core. Test invalid references, unsupported language features,
 impossible sizes and static subset selection.
+
+Verify a stale descriptor, unsupported runtime schema and mismatched template identity cannot
+silently select another definition. Compare human-reviewed literal branch vectors to both host
+and compiled paths.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

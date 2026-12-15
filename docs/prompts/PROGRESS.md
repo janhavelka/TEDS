@@ -1,8 +1,9 @@
 # TEDS progress
 
-The table tracks execution of this sequence. The [existing foundation](../../README.md)
-predates these stages. Record evidence and the exact missing input for any stop
-in the third column after the status word. Follow [COMMON.md](COMMON.md).
+This ledger tracks numbered work only. The existing foundation and
+[promptset review](AUDIT.md) are separate. Use the exact
+[report format](../reports/index.md) when a stage starts. The stage ID is
+stable even where a later addition appears earlier in the sequence.
 
 | Stage | Objective | Current state and evidence |
 | --- | --- | --- |
@@ -42,14 +43,19 @@ in the third column after the status word. Follow [COMMON.md](COMMON.md).
 | [34](34_audit-2004-codec.md) | Audit the complete IEEE 1451.4-2004 logical codec | NOT_STARTED |
 | [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | NOT_STARTED |
 | [36](36_legacy-storage.md) | Complete DS2430A mapping and legacy record dispatch | NOT_STARTED |
+| [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | NOT_STARTED |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
 | [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | NOT_STARTED |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | NOT_STARTED |
+| [68](68_multi-node-adapter.md) | Capture multiple regions through one serialized owner | NOT_STARTED |
+| [72](72_legacy-register-adapter.md) | Preserve DS2430A register provenance through the adapter | NOT_STARTED |
 | [41](41_maintenance-plan.md) | Plan a bounded maintenance edit with backup | NOT_STARTED |
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
+| [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | NOT_STARTED |
 | [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | NOT_STARTED |
+| [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-2024-framing.md) | Implement IEEE 1451.0-2024 record framing and module topology | NOT_STARTED |
 | [46](46_common-2024-calibration.md) | Implement 2024 calibration, response and transfer records | NOT_STARTED |
 | [47](47_common-2024-extensions.md) | Complete the 2024 text, interface and extension inventory | NOT_STARTED |
@@ -62,6 +68,7 @@ in the third column after the status word. Follow [COMMON.md](COMMON.md).
 | [54](54_record-projection.md) | Project records into read-only views with source provenance | NOT_STARTED |
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | NOT_STARTED |
 | [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | NOT_STARTED |
+| [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | NOT_STARTED |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |

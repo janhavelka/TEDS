@@ -1,9 +1,10 @@
 # 59 — Extend independent verification to every claimed template
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Distribution and consumer evidence**. Type: **software**.
-Prerequisites: [58](58_editor-evidence.md).
+Prerequisites: [3](3_evidence-register.md).
+One of: [15](15_bridge-33.md), [16](16_current-loop-31.md), [17](17_voltage-30.md), [19](19_calibration-table-40.md), [20](20_polynomial-41.md), [21](21_frequency-response-42.md), [25](25_resistance-divider-32-39.md), [26](26_displacement-strain-34-35.md), [27](27_temperature-36-38.md), [28](28_dynamic-force-25-26-43.md), [29](29_acoustic-27-29.md).
 Produces: `editor-matrix`.
-Consumes: `editor-evidence`.
+Consumes: `evidence-register`.
 
 ## Objective and boundaries
 
@@ -25,6 +26,10 @@ data/coverage.json, the fixture register and the consumer evidence requirements.
 - Include virtual formats and optional vendor extensions only in scope. Refresh the matrix
   whenever the release feature list changes. Preserve unverified inventory as planned or
   partial.
+- Start from any independently implemented template. Import the stage 58 results for bridge 33
+  when available. Run each editor campaign independently. Record per-template read, export and
+  edited re-import verdicts. A missing tool leaves the affected evidence open while other
+  templates proceed.
 
 ## Verification and exit criteria
 

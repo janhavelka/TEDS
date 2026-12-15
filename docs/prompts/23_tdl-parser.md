@@ -27,12 +27,20 @@ permitted use are confirmed.
   access rules. Reject ambiguous references, cycles and unsupported constructs explicitly.
 - Keep template-file integrity checks separate from storage checksums. Emit a versioned
   intermediate representation only after whole-file validation.
+- Select the declared TDL version and check the exact grammar and definition controls against
+  the applicable clauses and annexes. Track normative constructs and informative examples
+  separately. Resolve imports only within explicitly supplied, reviewed inputs, with cycle,
+  byte and depth budgets across the entire graph.
 
 ## Verification and exit criteria
 
 Use independently reviewed permitted definitions and original malformed files. Exercise
 duplicate symbols, recursion, oversized literals, missing references, bad checksums and
 exhausted parser limits. Confirm failed imports publish nothing.
+
+Reject unsupported language versions, duplicate definitions from separate inputs and
+conflicting units. Preserve both the source location and the failing construct in bounded
+diagnostics.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -26,6 +26,11 @@ normative limits.
   admission nor numerical signal processing enters the format layer.
 - Fix mismatches and add minimal examples for every failure. Preserve checks for disputed and
   reserved endpoints.
+- Use independent sensor prefixes and complete fixtures for association tests when the
+  matching sensor codec is pending. Recheck full dispatch with every delivered compatible
+  sensor. Cover valid and invalid calibration order, duplicate sections, units and direction
+  under the selected grammar. Never route around an unknown body to reach a calibration
+  section.
 
 ## Verification and exit criteria
 

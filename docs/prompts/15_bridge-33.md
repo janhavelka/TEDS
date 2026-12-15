@@ -27,8 +27,8 @@ permitted use are confirmed.
 - Expose representability, required bits and exact consumed extent. Preserve the original
   precision and distinguish absent, reserved and explicit zero values.
 - Provide a complete offline Basic-to-termination example. Report excitation without
-  configuring equipment. Adapt the summary corruption test in tests/test_repository.py when
-  catalogue status first changes.
+  configuring equipment. Run the status-independent tests/test_repository.py cases from
+  stage 3 whether this is the first delivered template or a later addition.
 
 ## Verification and exit criteria
 

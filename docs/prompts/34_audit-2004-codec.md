@@ -28,6 +28,10 @@ distribution inventories.
 - Reconcile requirements, implementation, fixture provenance and outstanding source gaps.
   Separate logical codec results from ISO equivalence, physical mappings, product
   qualification and reader interoperability.
+- Reconcile each reader and editor obligation with the role matrix from stages 3 and 9. Verify
+  reference closure for the claimed profile. Keep external device, gateway, service,
+  registration and electrical obligations visible with their own evidence. Reject a
+  full-coverage verdict if any applicable branch lacks review or independent tests.
 
 ## Verification and exit criteria
 

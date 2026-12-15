@@ -35,6 +35,10 @@ Use hand-calculated nested examples. Inject cycles, invalid indices, excessive c
 exhausted scratch and short outputs. Confirm all successful size predictions equal actual bit
 advancement.
 
+Mutate an early branch after a successful sizing pass and verify that the final encoder checks
+its actual input again. Test aliasing between workspace and destination and allow no committed
+partial output on failure.
+
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.
 
