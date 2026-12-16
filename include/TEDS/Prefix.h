@@ -6,11 +6,15 @@
 namespace teds {
 namespace ieee1451_4 {
 // Every outcome is partial. No interpretation of the body or termination.
+// SpecialManufacturer: the first 14 bits hold a special use value outside
+// 17-16381 (IEEE 1451.4-2004, 6.3.1, Table 4), such as a Node-List (1),
+// free-form TEDS (2), continued memory (4), a user-defined template (16382)
+// or skip this node (16383). The following bits are not Basic TEDS fields.
 enum class PrefixStop {
     Uninspected, BasicOnly, SpecialManufacturer, OtherSelector, StandardTemplate
 };
 struct Prefix {
-    BasicRaw basic{};
+    BasicRaw basic{};          // SpecialManufacturer sets only manufacturerId.
     PrefixStop stop{PrefixStop::Uninspected};
     std::size_t consumedBits{};
     std::uint8_t selector{};   // Only for OtherSelector or StandardTemplate.

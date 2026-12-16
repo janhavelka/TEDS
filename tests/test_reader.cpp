@@ -188,8 +188,33 @@ void testPrefix() {
     }
     raw[0] = raw[1] = raw[8] = 0;
     check(inspectPrefix({edition,{raw,9}},p) == Status::Ok &&
-          p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 64,
+          p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14,
           "reserved manufacturer blocks ordinary template path");
+    // IEEE 1451.4-2004, Table 4: every value outside 17-16381 is a special
+    // use selector. The bits after it are not model, version or serial.
+    std::uint8_t node[]{0,0,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};
+    for (unsigned value = 0; value < 16384; ++value) {
+        if (value == 17) value = 16382;
+        node[0] = static_cast<std::uint8_t>(value);
+        node[1] = static_cast<std::uint8_t>(0xC0u | (value >> 8));
+        p = Prefix{};
+        p.templateId = 99;
+        check(inspectPrefixBits({edition,{node,sizeof(node)}}, 13, p) == Status::Truncated &&
+              p.templateId == 99, "thirteen bits cannot classify the first value");
+        check(inspectPrefix({edition,{node,2}}, p) == Status::Ok &&
+              p.stop == PrefixStop::SpecialManufacturer && p.basic.manufacturerId == value &&
+              p.basic.modelNumber == 0 && p.basic.versionLetterCode == 0 &&
+              p.basic.versionNumber == 0 && p.basic.serialNumber == 0 &&
+              p.selector == 0 && p.templateId == 0 && p.consumedBits == 14,
+              "special value publishes no Basic fields");
+        check(inspectPrefix({edition,{node,sizeof(node)}}, p) == Status::Ok &&
+              p.consumedBits == 14 && p.basic.serialNumber == 0,
+              "special value ignores following bits");
+    }
+    node[0] = 17;
+    node[1] = 0xC0;
+    check(inspectPrefix({edition,{node,2}}, p) == Status::Truncated,
+          "ordinary manufacturer still needs 64 bits");
 }
 } // namespace
 

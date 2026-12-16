@@ -16,17 +16,28 @@ Status inspectPrefixBits(LogicalImage image, std::size_t validBits, Prefix& resu
     Prefix next{};
     const auto bytes = image.bytes;
     if (!bytes.data) return Status::InvalidArgument;
-    if (validBits < 64u || (validBits - 1u) / 8u >= bytes.size) return Status::Truncated;
-    auto status = decodeBasicRaw(bytes.data, bytes.size, next.basic);
+    if (validBits < 14u || (validBits - 1u) / 8u >= bytes.size) return Status::Truncated;
+    // IEEE 1451.4-2004, 6.3.1 and Table 4: the first 14 bits select the
+    // manufacturer or a special use. Only a manufacturer value is followed by
+    // the rest of the Basic TEDS (6.5), so stop after a special value.
+    std::uint64_t field{};
+    auto status = readUnsigned(bytes.data, bytes.size, 0, 14, field);
+    if (status != Status::Ok) return status;
+    if (!isOrdinaryManufacturerId(static_cast<std::uint16_t>(field))) {
+        next.basic.manufacturerId = static_cast<std::uint16_t>(field);
+        next.stop = PrefixStop::SpecialManufacturer;
+        next.consumedBits = 14;
+        result = next;
+        return Status::Ok;
+    }
+    if (validBits < 64u) return Status::Truncated;
+    status = decodeBasicRaw(bytes.data, bytes.size, next.basic);
     if (status != Status::Ok) return status;
     next.consumedBits = 64;
-    if (!isOrdinaryManufacturerId(next.basic.manufacturerId)) {
-        next.stop = PrefixStop::SpecialManufacturer;
-    } else if (validBits == 64u) {
+    if (validBits == 64u) {
         next.stop = PrefixStop::BasicOnly;
     } else {
         if (validBits < 66u) return Status::Truncated;
-        std::uint64_t field{};
         status = readUnsigned(bytes.data, bytes.size, 64, 2, field);
         if (status != Status::Ok) return status;
         next.selector = static_cast<std::uint8_t>(field);

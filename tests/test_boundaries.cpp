@@ -43,7 +43,10 @@ void prefixes() {
           p.stop == PrefixStop::OtherSelector, "two available selector bits");
     raw[0] = 0;
     check(inspectPrefixBits(image, 65, p) == Status::Ok &&
-          p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 64, "stop before selector");
+          p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14 &&
+          p.basic.modelNumber == 0 && p.basic.serialNumber == 0, "stop after special selector");
+    check(inspectPrefixBits(image, 14, p) == Status::Ok && p.consumedBits == 14,
+          "fourteen bits classify a special value");
     check(inspectPrefixBits({Edition::Ieee1451_0_2024, image.bytes}, 74, p)
           == Status::UnsupportedEdition, "explicit bit limit never implies edition");
 }

@@ -29,5 +29,6 @@ Preserve decision IDs and explicitly refine them when needed.
 | TEDS-D022 | Accepted | Allow an explicit bit boundary. Preserve padding, unknown fields and the original dump. Reject overlapping multi-page transformations. |
 | TEDS-D023 | Accepted | Offer an optional source check before reading and after each complete transfer. The owner still verifies freshness at admission. |
 | TEDS-D024 | Accepted | Count free bytes, residual bits and required physical bytes separately. Construct offline pages from whole blocks without a fill or programming policy. |
+| TEDS-D025 | Accepted | Refine D019: read the first 14 bits as the manufacturer or special use selector (IEEE 1451.4-2004, 6.3.1, Table 4). Outside 17–16381, stop at bit 14 and publish only that value. Treat 16382 the same way until its layout is reviewed. |
 
 See [requirements](requirements.md), [roadmap](roadmap.md), [coverage register](../data/coverage.json) and [standards process](standards-and-conformance.md).

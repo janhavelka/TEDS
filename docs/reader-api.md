@@ -101,24 +101,32 @@ inspection yields partial data only.
 
 | Stop | Consumed bits | Interpretation |
 | --- | ---: | --- |
-| SpecialManufacturer | 64 | Raw reserved identity pattern. Do not follow the ordinary template path. |
+| SpecialManufacturer | 14 | The first 14 bits hold a special use value, not a manufacturer (IEEE 1451.4-2004, 6.3.1, Table 4). Only `basic.manufacturerId` is set. The following bits are not Basic TEDS fields. |
 | BasicOnly | 64 | Only the eight raw bytes are present. Completeness is unknown. |
 | OtherSelector | 66 | Selector is available. Additional bits remain opaque. |
 | StandardTemplate | 74 | Selector zero and raw ID are available. The body is unparsed, even for known IDs. |
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
 byte contains padding. After the edition and data pointer checks, a count
-outside the buffer or below 64 bits returns `Truncated`. Special manufacturer patterns stop at bit 64. For an ordinary ID,
-64 bits yields `BasicOnly`, 65 is truncated and 66 suffices for a nonzero
-selector. Selector zero needs 74 bits. A nine-byte input only provides 72.
+outside the buffer or below 14 bits returns `Truncated`. A value outside
+17–16381 stops at bit 14: 1 starts a Node-List, 2 free-form TEDS, 4 memory
+continued from the previous node, 16382 a user-defined template and 16383
+means skip the rest of this node. 10 and 14 are reserved by the beta format;
+the other values are reserved for future use. Use `decodeBasicRaw` when the
+raw 64-bit pattern is needed for diagnostics. For an ordinary ID, fewer than
+64 bits is truncated, 64 bits yields `BasicOnly`, 65 is truncated and 66
+suffices for a nonzero selector. Selector zero needs 74 bits. A nine-byte input only provides 72.
 An incomplete field never borrows bits from padding. On error the previous
 result stays unchanged. The original tail starts at bit `consumedBits`,
 often inside a byte. Never byte-align it, search for another ID or re-encode
 from the partial result. An all-zero page passes the additive checksum and
-still has a special manufacturer pattern.
+has the future-use value 0.
 
 The [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf)
 on printed pages 8–10 and the [template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
-on pages 1–2 motivate these limited operations. The interface tutorial points
-to section 6.4 for descriptor selectors. See the [clause map](ieee1451-4.md) for evidence, open questions and the
+on pages 1–2 motivate these limited operations. IEEE 1451.4-2004 defines the
+selector of descriptor in 6.5.1 and Figure 7; the tutorial's reference to 6.4
+uses older numbering. An ID after selector 0 is reported as read. Only 25–43
+are IEEE templates in the 2004 edition (Table A.1); the tutorial attributes
+lower IDs to draft 0.9. See the [clause map](ieee1451-4.md) for evidence, open questions and the
 limits of the vendor comparison.
