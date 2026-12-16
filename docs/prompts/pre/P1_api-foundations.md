@@ -14,45 +14,61 @@ changing every codec, test and consumer example.
 
 The public headers in [include/TEDS](../../../include/TEDS), the
 [reader guide](../../reader-api.md), the [baseline](../../format-baseline.md),
-[CONVENTIONS](../CONVENTIONS.md), decisions TEDS-D018 and TEDS-D022, and the
-status and version handling in OneWireEEPROM and TMP11x through the
-[source map](../SOURCE_MAP.md). Siblings are read-only.
+[CONVENTIONS](../CONVENTIONS.md), decisions TEDS-D018, TEDS-D022 and those
+below, and the status and version handling in OneWireEEPROM and TMP11x
+through the [source map](../SOURCE_MAP.md). Siblings are read-only.
 
-## Decide
+## Decisions
 
-1. **Status model.** `teds::Status` covers interpretation and
-   `teds::ReadStatus` covers transfer. Both are plain enums. Decide whether a
-   failed codec operation reports where it failed.
-   Recommendation: keep the two enums, because TEDS-D018 separates transfer
-   from interpretation. Add one small fixed-size result for operations that
-   can fail inside a record, carrying the status, the bit offset and a field
-   or record index. No strings and no heap in the core. The adapter owns the
-   translation to the driver's error type (see [P4](P4_storage-write-contract.md)).
-2. **Short output.** Choose one code for an output buffer that is too small.
-   Recommendation: `BufferTooSmall` for caller capacity; `Truncated` only for
-   input that ends before the format requires. Apply it to `encodeBasicRaw`,
-   `writeUnsigned` and every later encoder.
-3. **Edition selection.** Recommendation: the runtime `Edition` value is the
-   only selector at an API boundary. Namespaces group code by standard
-   family and select nothing. Every edition-dependent entry point takes or
-   carries the tag and returns `UnsupportedEdition` for any other value.
-   Accept an ISO adoption tag for a feature only after stage 38 records that
-   the feature is identical in that edition.
-4. **Buffer convention.** Recommendation: `Bytes` and `Buffer` views at every
-   public boundary, plus one bit view (bytes and valid bit count) for codecs.
-   Keep fixed arrays only where the size is normative. Make each single-page
-   function a thin wrapper over the multi-page one, or remove it.
-5. **Version header.** Generate `include/TEDS/Version.h` from
+The owner accepted these decisions. Implement them; a contrary finding needs
+a new decision under the [rules](README.md).
+
+1. **Status model (TEDS-D049).** Keep `teds::Status` for interpretation and
+   `teds::ReadStatus` for transfer, as TEDS-D018 separates them. Add one
+   fixed-size result for operations that can fail inside a record, carrying
+   the status, the bit offset and a field or record index. No strings and
+   no heap in the core. The adapter translates driver errors (TEDS-D054,
+   [P4](P4_storage-write-contract.md)).
+2. **Short output (TEDS-D049).** `BufferTooSmall` means caller capacity;
+   `Truncated` means input that ends before the format requires. Apply it
+   to `encodeBasicRaw`, `writeUnsigned` and every later encoder.
+3. **Edition selection (TEDS-D050).** The runtime `Edition` tag is the only
+   selector at an API boundary. Namespaces group code by standard family
+   and select nothing. Every edition-dependent entry point takes or carries
+   the tag and returns `UnsupportedEdition` for any other value. The tag of
+   an ISO reprint shares the IEEE codec and is accepted on the same code
+   path once a test shows identical results under both tags (TEDS-D039).
+4. **Buffer convention (TEDS-D050).** `Bytes` and `Buffer` views at every
+   public boundary, plus one bit view (bytes and valid bit count) for
+   codecs. Keep fixed arrays only where the size is normative. Each
+   single-page function wraps the multi-page one.
+5. **Version header (TEDS-D051).** Generate `include/TEDS/Version.h` from
    [library.json](../../../library.json) and compare it in the repository
    checker, as TMP11x does.
-6. **API comments.** State for every public declaration the units, the
-   validity of each output after a failure, truncation and precision loss.
+6. **API comments (TEDS-D051).** Every public declaration carries a Doxygen
+   comment stating units, the validity of each output after a failure,
+   truncation and precision loss.
+7. **Application-register names (TEDS-D037).** Rename `encodeLegacyPage`,
+   `decodeLegacyImage` and their tests and documents to application-register
+   names (TEDS-S004). Keep “legacy” for pre-2004 drafts. The lock rules of
+   the same decision belong to [P4](P4_storage-write-contract.md).
+8. **Template ID range (TEDS-D041).** After selector 0 the prefix keeps
+   reporting the raw template ID and adds a flag when it is outside 25–43
+   (TEDS-S003). It is a flag, not a new stop reason. Draft 0.9 IDs are
+   interpreted only on the draft path with positive draft evidence.
+9. **1451.0 image model (TEDS-D043).** A 1451.0 logical image runs from the
+   first length octet to the checksum (TEDS-S048). Access code, channel,
+   text attribute and reported size travel beside it in a caller-filled
+   structure. Missing metadata is reported, never inferred. State this
+   model in the `LogicalImage` comment and CONVENTIONS; add the structure
+   with the first 1451.0 entry point that needs it.
 
 ## Change
 
-- Apply the accepted decisions to the headers, sources, tests and both
-  examples in one change. Keep behaviour that no decision changes.
-- Add a test for every status path that changes and for the new result type.
+- Apply the decisions to the headers, sources, tests and both examples in
+  one change. Keep behaviour that no decision changes.
+- Add a test for every status path that changes, for the new result type
+  and for template IDs 24, 25, 43 and 44 after selector 0.
 - Update [CONVENTIONS](../CONVENTIONS.md), the reader guide, the baseline,
   the change log and any requirement whose evidence target moved.
 - Adjust prompts that name a changed function or status. Do not change their
@@ -65,6 +81,7 @@ status and version handling in OneWireEEPROM and TMP11x through the
 - Build the ESP-IDF and PlatformIO examples locally where the toolchain is
   available. This is a public API change, so request remote CI on the final
   commit when pushing is authorized.
-- Exit when each decision is in the register, one status code describes a
-  short output, every edition-dependent function checks the tag, and no
-  public declaration lacks its comment.
+- Exit when the tree follows each decision above: one status code describes
+  a short output, every edition-dependent function checks the tag, no
+  public name calls the application register legacy, the prefix flags IDs
+  outside 25–43, and no public declaration lacks its comment.

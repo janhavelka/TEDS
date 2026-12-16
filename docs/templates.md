@@ -41,15 +41,20 @@ Bit counts include the 8-bit template ID and exclude Basic TEDS and
 selectors. The min–max column is evaluated from the A.5 listings and agrees
 with the printed totals of the summary tables except for Template 28:
 Table A.5 prints 116 to 350 bits, while the listing's 5-bit String5 length
-allows 31 Chr5 characters and 355 bits. Budgets use 355. Phase correction
+allows 31 Chr5 characters and 355 bits. The listing governs its summary
+table, so the library and budgets use 355 (TEDS-D026). Phase correction
 occurs only in Templates 25, 26 and 43.
 
 Tables A.18–A.20 state the counts as 1 to 127, 1 to 255 and 1 to 127. Their
 printed minima of 16, 17 and 15 bits correspond to a count of zero, and
-StructArray (7.3.4) reads whatever count is stored. Whether a zero count is
-valid needs a decision. Several SelectCase fields leave codes without a case,
-for example physical measurand codes above 45 in a 6-bit field; 7.3.3 does
-not say what a reader does with them.
+StructArray (7.3.4) reads whatever count is stored. A zero count decodes as
+structurally valid and is flagged as an empty table that must not be
+applied; encoders require a count of at least 1 (TEDS-D033). Several
+SelectCase fields leave codes without a case, for example physical measurand
+codes above 45 in a 6-bit field; 7.3.3 does not say what a reader does with
+them. An undefined code fails that template with an explicit status, which
+invalidates it and later templates while earlier ones stay valid (7.2.4).
+The raw bits are preserved, and writers reject the code (TEDS-D032).
 
 The 2004 IEEE 1451.4 TDL startup kit's Annex A file adds a 15-bit field to
 Template 28 that neither edition has; its other templates match the A.5
@@ -58,9 +63,10 @@ disclaimer.
 
 The machine-readable [template index](../data/templates-1451-4-2004.json)
 is a planning catalogue, not an input grammar. Implement 33, 31, 30 and
-40–42 first, then all remaining entries. For every template, record edition,
-Annex A table and listing, template ID, selector tree, field encoding,
-units, access category, physical range, constant fields, array counts,
-validity constraints and golden fixtures. Test every branch and ensure that
-unknown content can be exported unchanged. Never encode a partial definition
-as if it were the full standard.
+40–42 first, then all remaining entries, in the order of the
+[stage sequence](prompts/SEQUENCE.json) (TEDS-D052). For every template,
+record edition, Annex A table and listing, template ID, selector tree, field
+encoding, units, access category, physical range, constant fields, array
+counts, validity constraints and golden fixtures. Test every branch and
+ensure that unknown content can be exported unchanged. Never encode a
+partial definition as if it were the full standard.

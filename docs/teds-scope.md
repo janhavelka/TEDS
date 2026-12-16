@@ -23,7 +23,8 @@ offline TEDS work. SensorCore, FieldCore and MachineCore consume these contracts
 without introducing a dependency on another complete firmware application.
 
 The repository/package is `TEDS`, namespace `teds`, entry header `TEDS/TEDS.h` and CMake target `TEDS::teds`. The [read-only source](reader-api.md) is available. The chip adapter remains planned. Keep the optional OneWireEEPROM
-adapter in an independently selectable target within TEDS. A third repository is
+adapter in an independently selectable target within TEDS: `TEDS::onewire` in
+`adapters/onewire`, off by default (TEDS-D054). A third repository is
 not needed merely to connect the two libraries.
 
 The TEDS layer must not treat a 32-byte memory page as a universal write unit.
@@ -42,10 +43,13 @@ on EEPROM size or ROM family code.
 The initial complete-format target is IEEE 1451.4-2004 and the corresponding
 ISO/IEC/IEEE 21451-4:2010 scope. The ISO edition is a fast-track reprint of the
 IEEE text with the same printed pages; the known deltas are listed in the
-[standards catalogue](teds-standards-catalog.md). Common-function
-formats such as IEEE 1451.0-2007 and IEEE 1451.0-2024 require separate versioned
-modules. Their fields and validity rules must not be inferred from the compact
-1451.4 format. See [standards and conformance](standards-and-conformance.md).
+[standards catalogue](teds-standards-catalog.md). Both share one codec; the
+ISO tag stays distinct as provenance and is accepted on the same code path
+once a test shows identical results under both tags (TEDS-D039).
+Common-function formats such as IEEE 1451.0-2007 and IEEE 1451.0-2024 require
+separate versioned modules. Their fields and validity rules must not be
+inferred from the compact 1451.4 format. See
+[standards and conformance](standards-and-conformance.md).
 
 ## Complete mixed-mode TEDS target
 
@@ -138,6 +142,10 @@ The [standards catalogue](teds-standards-catalog.md) separates published edition
 legacy formats, interface extensions and unfinished projects. Codec completeness
 must be claimed per edition and feature; the repository name does not assert
 support for every standard.
+
+The steps below group the work by subject. The
+[stage sequence](prompts/SEQUENCE.json) is the only execution order
+(TEDS-D052).
 
 1. Complete offline format primitives and independent image fixtures. Develop exact DS2431 and original DS24B33 chip access in OneWireEEPROM in parallel; offline codec development does not wait for chip I/O.
 2. Create the edition/requirement/test inventory from the normative sources.

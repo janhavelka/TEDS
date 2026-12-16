@@ -18,8 +18,9 @@ Use `docs/teds-standards-catalog.md` and `data/standards.json`. Verify each auth
 edition, relevant tag profiles, region layout, identifier semantics and corrections. Keep
 unsupported editions independently blocked. ISO/IEC/IEEE 21451-7:2011 is a redraft of IEEE
 1451.7-2010 with moved clauses and stale cross-references, not a reprint, so each edition
-needs its own evidence (TEDS-S065). Both use bit-packed records, not the 1451.0 TLV
-framing (TEDS-S041).
+needs its own evidence (TEDS-S065) and 21451-7 keeps its own codec (TEDS-D039). Both use
+bit-packed records, not the 1451.0 TLV framing (TEDS-S041), and neither uses the 1451.0
+envelope module (TEDS-D042).
 
 ## Complete implementation work
 

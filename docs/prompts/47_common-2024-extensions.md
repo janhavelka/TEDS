@@ -22,6 +22,9 @@ codes 1–17 and manufacturer codes 128–255; the topics lack the Location and 
 Geographic Location TEDS text-based, yet Table 47 gives a binary layout without a
 coordinate system (TEDS-S045). The Security and TimeSync TEDS have binary layouts in 6.14
 and 6.16, filled in by member standards; the informative annexes show XML (TEDS-S046).
+Codes 14, 16 and 17 are decoded as text or binary according to the text attribute from
+Query TEDS or the caller, and without it the decoder refuses; writers emit the binary
+layouts of 6.14–6.16 (TEDS-D045).
 
 ## Complete implementation work
 

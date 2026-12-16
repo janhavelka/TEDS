@@ -20,11 +20,13 @@ the Basic manufacturer from that manufacturer's description file. Selector 2 is 
 a new 14-bit manufacturer or special use selector and that owner's template; for 16382 the
 user TEDS includes a validation code for its description file. Selector 3 is followed by a
 1-bit extended selector: 1 gives 7-bit ASCII user data in the remaining bits (Figure 7); 0
-is “free-form” in 6.5.1 but an Embedded Template (7.4.11) in 6.5 and Figure 7. User data
-after extended selector 1 has no length or terminator and fills the remaining memory (6.5,
-7.4.12.1; TEDS-S012). Require applicable registration evidence, revision and rights for
-each additional supported definition. Keep disputed fields pending until the relevant
-normative definition and permitted use are confirmed.
+is “free-form” in 6.5.1 but an Embedded Template (7.4.11) in 6.5 and Figure 7. A reader
+stops at extended selector 0 with a distinct status and keeps the remaining bits raw;
+writers never emit it (TEDS-D028). User data after extended selector 1 has no length or
+terminator and fills the remaining memory (6.5, 7.4.12.1; TEDS-S012). Require applicable
+registration evidence, revision and rights for each additional supported definition. Keep
+disputed fields pending until the relevant normative definition and permitted use are
+confirmed.
 
 ## Complete implementation work
 
@@ -32,8 +34,11 @@ normative definition and permitted use are confirmed.
   identifiers, owner and revision. Reject ambiguity and conflicting registrations. Never
   allocate a purported IEEE identity locally.
 - Decode and encode reviewed manufacturer and user sections with the lengths the framing
-  defines, access rules, termination and padding. Treat bits after extended selector 1 as
-  user data, not padding. Preserve original bytes for unsupported sections.
+  defines, access rules, termination and padding. Writers end every record with selector 3
+  and extended selector 1 and fill the rest of the TEDS memory with zero bits. A reader
+  takes the remaining bits as 7-bit user text, drops trailing zero characters and a final
+  zero group shorter than 7 bits, and reports any other remainder as user data
+  (TEDS-D029). Preserve original bytes for unsupported sections.
 - Permit traversal beyond opaque content only when the reviewed framing independently proves
   the next boundary. Keep lookup offline.
 - Record the registration authority, identifier, publisher, version, associated edition,

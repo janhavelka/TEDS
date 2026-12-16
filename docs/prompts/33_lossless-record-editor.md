@@ -28,10 +28,14 @@ until the relevant normative definition and permitted use are confirmed.
   programming outside this API.
 - Write to a distinct destination only after complete validation. Return the final extent and
   explicit diagnostics when a change cannot be represented.
+- Apply each edit to a copy, re-encode the complete record and decode it again with the full
+  validator. Return the new image only when every section is valid and every bit outside the
+  edited fields is unchanged; otherwise leave the caller's image untouched (TEDS-D057).
 
 ## Verification and exit criteria
 
-Compare before and after bit masks for a permitted single-field edit. Check read-only
+Compare before and after bit masks for a permitted single-field edit. Reject an edit that is
+valid in its own section and breaks a dependent one. Check read-only
 fields, unknown tails, cancellation where available and one-bit shortages. Test changes
 of length with a reviewed branch or an explicitly synthetic descriptor if the current
 sensor has no such alternatives. Verify unchanged failures and exact no-op export.

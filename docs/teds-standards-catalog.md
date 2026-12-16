@@ -37,9 +37,11 @@ revision. ISO/IEC/IEEE 21450, 21451-1, 21451-2 and 21451-4 were prepared as
 the IEEE editions and adopted by ISO/IEC JTC 1/SC 31 under the fast-track
 procedure (each Foreword). Their bodies reprint the IEEE pages; the known
 deltas are in the rows below. ISO/IEC/IEEE 21451-7 was prepared by JTC 1/SC 31
-with IEEE TC-9 and is a redraft of IEEE 1451.7-2010, not a reprint. Whether a
-reprint needs its own codec is a project decision (TEDS-S060). Errata and
-corrigenda were not checked.
+with IEEE TC-9 and is a redraft of IEEE 1451.7-2010, not a reprint (TEDS-S060).
+A reprint shares the codec of the IEEE edition it reprints; its tag stays
+distinct as provenance and joins the same code path once a test shows
+identical results under both tags. 21451-7 keeps its own codec (TEDS-D039).
+Errata and corrigenda were not checked.
 
 ## Published format and interface baselines
 
@@ -54,7 +56,7 @@ IEEE 1451.4-2004 is not printed in the document.
 | Publication | Verified status or date | Relevance to the planned TEDS library |
 | --- | --- | --- |
 | [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) | Approved 2004-03-25; published 2004-12-14; Inactive-Reserved since 2021-03-25 | Initial mixed-mode target: compact TEDS, templates and the relationship between digital memory and an analog transducer. Separate image processing from physical-interface qualification. Clause 2 lists the normative references (gate 2 below). |
-| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | Current ISO edition; first edition 2010-05-15; confirmed 2022-12-15 | Corresponding mixed-mode baseline. Fast-track reprint of IEEE 1451.4-2004 with the same printed page numbers. Deltas: ISO/IEC 10646-1 is cited as 2000 instead of 2002, and an informative participants annex (Annex N) is added. Whether both identifiers share one codec remains open. |
+| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | Current ISO edition; first edition 2010-05-15; confirmed 2022-12-15 | Corresponding mixed-mode baseline. Fast-track reprint of IEEE 1451.4-2004 with the same printed page numbers. Deltas: ISO/IEC 10646-1 is cited as 2000 instead of 2002, and an informative participants annex (Annex N) is added. Both identifiers share one codec under distinct tags (TEDS-D039). |
 | [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active; published 2024-06-26; supersedes 2007 | Current common-function TEDS, service and communication framework. Create a separate 2024 codec and separately scoped service integration. |
 | [IEEE 1451.0-2007](https://standards.ieee.org/ieee/1451.0/3441/) | Published 2007-09-21; catalogue says Inactive-Reserved and superseded by 2024 | Explicit legacy common-function format. Do not silently reinterpret its images as the 2024 edition. |
 | [ISO/IEC/IEEE 21450:2010](https://www.iso.org/standard/54356.html) | Current ISO edition; first edition 2010-05-15; confirmed 2022-12-15 | Adoption of the 2007 common-function baseline, as identified by the [IEEE adoption record](https://standards.ieee.org/ieee/21450/4883/). Its identifier is 21450, without a part-zero suffix. Fast-track reprint of the IEEE 1451.0-2007 pages. Deltas: Clause 2 cites ISO 19136 instead of ISO/DIS 19136, the bibliography cites ISO/IEC 7498-1, and an informative participants annex (Annex P) is added. |
@@ -81,19 +83,19 @@ of an offline TEDS parser.
 | --- | --- | --- |
 | [IEEE 1451.1-1999](https://standards.ieee.org/ieee/1451.1/2164/) | Published 2000-04-18; Inactive-Reserved since 2021-03-25 | The network-capable application processor (NCAP) information/object model. Review for legacy services and common application views. |
 | [ISO/IEC/IEEE 21451-1:2010](https://www.iso.org/standard/54357.html) | Current ISO edition; first edition 2010-05-15; confirmed 2025-11-11 | Corresponding NCAP model. The [IEEE adoption record](https://standards.ieee.org/ieee/21451-1/4884/) identifies the 1999 source. Fast-track reprint of IEEE 1451.1-1999; it updates some character-set reference titles and adds an informative participants annex (Annex J). |
-| [IEEE 1451.1.6-2025](https://standards.ieee.org/ieee/1451.1.6/11619/) | Active; approved 2025-06-19; published 2026-02-06 | IEEE 1451 messages over MQTT, including three message-carrier formats and related extensions. This is now a published standard, not merely a pending MQTT project. Add an optional message/service binding when required. It carries IEEE 1451.0-2024 TEDS as raw blocks or text TEDS (7.3.5, 7.4). D-OP may use simplified XML or JSON-like TEDS without the 1451.0-2024 header and checksum (8.2.4); that text is not a TEDS image. For C-OP text TEDS, 6.4.10 omits the header and checksum while 7.3.5 requires them. |
-| [IEEE 21451-001-2017](https://standards.ieee.org/ieee/21451-001/7007/) | Active recommended practice; published 2017-12-20 | Signal treatment for smart transducers. Review relevant metadata and service requirements if signal-processing functionality is added. Do not rename this publication to a presumed IEEE 1451-001 edition. Its transducer algorithm data sheet (TADS, Clause 15) complements a TEDS and is not a TEDS. Clause 2 cites the draft IEEE P1451.2/D32 (April 2016) serial point-to-point interface. |
+| [IEEE 1451.1.6-2025](https://standards.ieee.org/ieee/1451.1.6/11619/) | Active; approved 2025-06-19; published 2026-02-06 | IEEE 1451 messages over MQTT, including three message-carrier formats and related extensions. This is now a published standard, not merely a pending MQTT project. Add an optional message/service binding when required. It carries IEEE 1451.0-2024 TEDS as raw blocks or text TEDS (7.3.5, 7.4). D-OP may use simplified XML or JSON-like TEDS without the 1451.0-2024 header and checksum (8.2.4); that text is not a TEDS image and is out of scope (TEDS-D048). For C-OP text TEDS, 6.4.10 omits the header and checksum while 7.3.5 requires them; C-OP text TEDS follow 7.3.5 and the 6.4.10 form is treated like D-OP (TEDS-D048). |
+| [IEEE 21451-001-2017](https://standards.ieee.org/ieee/21451-001/7007/) | Active recommended practice; published 2017-12-20 | Signal treatment for smart transducers. Review relevant metadata and service requirements if signal-processing functionality is added. Do not rename this publication to a presumed IEEE 1451-001 edition. Its transducer algorithm data sheet (TADS, Clause 15) complements a TEDS, is not a TEDS and is out of scope (TEDS-D048). Clause 2 cites the draft IEEE P1451.2/D32 (April 2016) serial point-to-point interface. |
 
 ## Revision and project watchlist
 
-Drafts and PARs must not be marketed as published-standard support. A project
-branch, if useful for experimentation, needs an exact draft identifier and must
-remain separate from stable edition identifiers.
+Drafts and PARs must not be marketed as published-standard support. Draft and
+project documents stay on this watchlist with no codec work until they are
+published (TEDS-D048).
 
 | Project | Evidence at review date | Consequence |
 | --- | --- | --- |
 | P1451.4 | A revision PAR was approved [2025-05-28](https://standards.ieee.org/about/sasb/sba/28may2025/). An earlier PAR was withdrawn in the [February 2025 board record](https://standards.ieee.org/about/sasb/sba/12feb2025/). | Track the newer revision project. Neither event publishes a replacement for the 2004 edition. |
-| P1451.2 | IEEE 21451-001-2017 (Clause 2; 5.5–5.7) cites the draft IEEE P1451.2/D32 (April 2016), a serial point-to-point interface | A draft cited by a published recommended practice is not a published edition. Keep it separate from IEEE 1451.2-1997. Its current project status was not established. |
+| P1451.2 | IEEE 21451-001-2017 (Clause 2; 5.5–5.7) cites the draft IEEE P1451.2/D32 (April 2016), a serial point-to-point interface | A draft cited by a published recommended practice is not a published edition. Keep it separate from IEEE 1451.2-1997. Its current project status was not established. It stays on this watchlist with no codec work until published (TEDS-D048). |
 | [P1451.7](https://standards.ieee.org/ieee/1451.7/11450/) | Active PAR approved 2023-11-08, revising the RFID baseline | Monitor future RFID format and service changes. |
 | [P1451.5.5](https://standards.ieee.org/ieee/1451.5.5/10611/) | Active PAR approved 2021-05-21; LoRa interface project | Potential future wireless TEDS/service module. |
 | [P1451.5.6](https://standards.ieee.org/ieee/1451.5.6/10612/) | Active PAR approved 2021-05-21; Sigfox interface project | Potential future wireless TEDS/service module. |

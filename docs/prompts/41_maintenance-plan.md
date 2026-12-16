@@ -19,7 +19,8 @@ Prefer bridge template 33 when available. Read the current profile region and au
 contracts. Use a fake owner for this stage. IEEE 1451.4-2004 starts the TEDS at the first
 byte of a node's data memory, checksums all data memory in 32-byte pages and assigns the
 remainder to the TEDS (5.1.2, 6.2.2, 6.3.1). A nonzero page origin or partial allocation
-is a project profile, not a 1451.4 image; label such cases (TEDS-S030).
+belongs to a separate, explicitly selected profile, not a 1451.4 image; label such cases
+(TEDS-S030, TEDS-D036).
 
 ## Complete implementation work
 
@@ -27,18 +28,25 @@ is a project profile, not a 1451.4 image; label such cases (TEDS-S030).
   to the port, ROM, exact profile, both generations, source contents, edition and explicit
   writable extent. Keep original, working and intended images in distinct caller-owned
   storage. Validate lifetimes, sizes, policy inputs and overlap before modifying outputs.
+  The approved image is an immutable copy compared byte for byte at verification
+  (TEDS-D054).
 - Compute an exact logical bit mask for the approved change. Merge only those bits into
   the original payload, preserving neighboring bits, unselected pages, padding and opaque
   tails. Refuse ambiguous boundaries or shifts across unknown content. Recompute the
   applicable checksum for each changed page, verify the expected complete image and show
   the resulting physical diff, including checksum bytes.
-- Check the entire affected physical extent against the declared allocation, protection
-  and owner permission, including checksum bytes and units the driver would rewrite.
-  Exclude control, reserved and OTP regions. Leave splitting and merging at the actual
-  programming unit to the driver. Return an explicit no-op for unchanged data.
+- Check the entire affected physical extent against the stage 39 region capabilities,
+  declared allocation, protection and owner permission, including checksum bytes and units
+  the driver would rewrite. Exclude control, reserved and OTP regions. Leave splitting and
+  merging at the actual programming unit to the driver. Return an explicit no-op for
+  unchanged data.
 - Account for required working space and backup capacity separately from on-device bytes.
   The caller owns authorization and recovery. Stage 69 adds the first-party extension
-  transaction. Ordinary multi-unit writes provide no atomicity guarantee.
+  transaction. Ordinary multi-unit writes provide no atomicity guarantee. There is no
+  on-media commit marker; the owner keeps a copy of the complete prior image. Plan a change
+  of more than one page as page 0 with an invalid checksum first, then the other pages,
+  then the final page 0, each written and verified; a single-page change writes and
+  verifies that page (TEDS-D038).
 
 ## Verification and exit criteria
 

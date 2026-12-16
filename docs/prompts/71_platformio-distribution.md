@@ -20,8 +20,8 @@ workflow pins. Record the managed tool version, package identity and license ter
 ## Complete implementation work
 
 - Run the dirty-copy distribution test through the pinned PlatformIO Core. Compare each
-  archive member and content against the intended tracked inventory. Exclude local references,
-  credentials, scratch evidence, build files and untracked source.
+  archive member and content against the intended tracked inventory (TEDS-D055). Exclude
+  local references, credentials, scratch evidence, build files and untracked source.
 - Build and run an external native client with only the unpacked dependency, including a moved
   package and isolated cache. Exercise a synthetic manifest-selected client with the library
   enabled, omitted and, if available, using exactly one reviewed driver. Generate

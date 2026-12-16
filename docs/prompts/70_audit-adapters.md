@@ -26,9 +26,9 @@ evidence. Use the actual pinned driver, including the test transport, for suppor
 - Independently reproduce an interrupted read and, where available, a partial write and
   same-ROM replacement. Compare observed effects against the original preimage and per-unit
   journal. Verify generation, lease and permission checks during cleanup.
-- Audit multi-node and legacy paths independently when available. Run isolated provider and
-  disabled builds. Resolve defects at the responsible stage and repeat affected checks. Reopen
-  this audit for newly delivered paths.
+- Audit multi-node, application-register and draft paths independently when available.
+  Run isolated provider and disabled builds. Resolve defects at the responsible stage and
+  repeat affected checks. Reopen this audit for newly delivered paths.
 
 ## Verification and exit criteria
 

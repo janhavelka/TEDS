@@ -11,6 +11,15 @@ the limits between a codec, a memory driver and a board owner.
 | Multiple devices | Node order, links, identities, mapping, generation and per-region integrity |
 | Class 2 or Class 1 | Separate fixture, electrical behavior, switching ownership and reader results |
 
+The 1451.4 storage profile is the whole data memory from address 0 with
+every 32-byte page checksummed; a page subset, partition or nonzero origin is
+a separate, explicitly selected profile that is not 1451.4 (TEDS-D036). The
+library builds register images and plans only. Neither the core nor the adapter locks; locking is an explicit,
+irreversible OneWireEEPROM command that the owner issues after verifying
+the image, and the adapter only reports lock state.
+Tests never lock (TEDS-D037). Physical tests use a constant-current node for
+Class 1 and the bridge node for Class 2 (TEDS-D040).
+
 Use 128 and 512 bytes as initial DS2431 and original DS24B33 test cases.
 Never infer format or allocation from raw capacity. A TEDS page and a programming
 unit serve different purposes. The [memory budgets](../teds-memory-budget.md)

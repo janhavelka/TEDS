@@ -20,7 +20,8 @@ Class 1 carries the analog signal and TEDS data sequentially on one connection, 
 Digital Mode by reversing the supply polarity, uses inverted logic (0 V = 0, −5 V = 1) with
 a current-limited supply and has three topologies: shared signal, shared power and shared
 return wire (Figures 10–12). The standard's bridge example is Class 2, not Class 1
-(Figure 14; TEDS-S034).
+(Figure 14; TEDS-S034). The bench firmware lives in TEDS examples, uses the optional
+adapter and pins a OneWireEEPROM tag (TEDS-D056).
 
 ## Complete implementation work
 
@@ -29,10 +30,10 @@ return wire (Figures 10–12). The standard's bridge example is Class 2, not Cla
   state. Capture interrupted-operation cleanup using approved methods.
 - Record electrical evidence independently from the decoder output. Use simulated failure
   injection when real equipment would be at risk.
-- Use a named reader and independently known bridge fixture, and state which Class 1
-  topology it uses. State the applicable electrical clauses and measure each transition
-  against their limits. Label unqualified experimental bindings explicitly. Keep the
-  two-editor product gate separate.
+- Use a named reader and an independently known constant-current node (Figure 10) as the
+  Class 1 fixture, and state the topology it uses (TEDS-D040). State the applicable
+  electrical clauses and measure each transition against their limits. Label unqualified
+  experimental bindings explicitly. Keep the two-editor product gate separate.
 
 ## Verification and exit criteria
 

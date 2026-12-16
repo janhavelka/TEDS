@@ -16,7 +16,8 @@ generations.
 
 Use a supported bridge record for the initial test. Inspect the tested multi-node
 implementation and require a permitted topology, trusted independent image and a suitable
-external reader.
+external reader. The bench firmware lives in TEDS examples, uses the optional adapter and
+pins a OneWireEEPROM tag (TEDS-D056).
 
 ## Complete implementation work
 
@@ -28,6 +29,8 @@ external reader.
 - Use the stage 68 adapter with stable generations for the entire selected topology. A
   separate set of independent sensors on one wire is not a multi-node record. Capture both
   cases and prove the owner cannot accidentally join them.
+- Record the line topology, cable length, supply or pull-up, node count, node order and
+  each ROM identity, and claim only that configuration (TEDS-D040).
 
 ## Verification and exit criteria
 

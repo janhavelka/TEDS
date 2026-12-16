@@ -18,28 +18,31 @@ only in prose.
 [report format](../../reports/index.md), decision TEDS-D015 and the
 [promptset review](../AUDIT.md) row on stage 67.
 
-## Decide
+## Decisions
 
-1. **External inputs.** Add `external_inputs` to each stage that needs
-   something outside the repository: a named normative text, an independent
-   editor, a bench setup. Use a closed list of identifiers. Decide where the
-   owner records which inputs are available. Recommendation: one table in
-   PROGRESS, read by the checker. `--next` skips a stage with a missing input
-   and prints the input.
-2. **Audit scope.** Add `audits` to each audit stage, listing the stages it
-   reviews. Recommendation: an audit cannot be `COMPLETE` while a listed
+The owner accepted TEDS-D053. Implement it; a contrary finding needs a new
+decision under the [rules](README.md).
+
+1. **External inputs (TEDS-D053).** Add `external_inputs` to each stage
+   that needs something outside the repository: a named normative text, an
+   independent editor, a bench setup. Use a closed list of identifiers. One
+   availability table in PROGRESS records which inputs the owner has, and
+   the checker reads it. `--next` skips a stage with a missing input and
+   prints the input.
+2. **Audit scope (TEDS-D053).** Add `audits` to each audit stage, listing
+   the stages it reviews. An audit cannot be `COMPLETE` while a listed
    stage is not, unless its progress row names the reviewed subset. When a
    listed stage outside that subset becomes `COMPLETE`, the checker rejects
    the audit's `COMPLETE` status until it is reviewed again.
-3. **Stage 67.** The earlier review let 67 assess the tested subset without
-   remote CI. Keep that review, name it so it cannot be read as a release
-   decision, and add a release gate that depends on 34, 61, 70 and 71. A
-   hardware claim also needs 66.
-4. **Evidence class.** Record in each report which classes from TEDS-D015 it
-   delivers: source review, host test, target build, physical test,
-   independent interoperability. The checker validates the values.
-5. **CI checkpoints.** Mark the stages whose completion needs a remote run
-   under the policy in [AGENTS.md](../../../AGENTS.md).
+3. **Stage 67 (TEDS-D053).** Stage 67 becomes a review of the tested subset,
+   as the earlier review allowed without remote CI. Name it so it cannot be
+   read as a release decision. Add a release gate that depends on 34, 61,
+   70 and 71, and on 66 for any hardware claim.
+4. **Evidence class (TEDS-D053).** Each report records which classes from
+   TEDS-D015 it delivers: source review, host test, target build, physical
+   test, independent interoperability. The checker validates the values.
+5. **CI checkpoints (TEDS-D053).** Mark the stages whose completion needs a
+   remote run under the policy in [AGENTS.md](../../../AGENTS.md).
 
 ## Change
 

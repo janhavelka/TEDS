@@ -21,8 +21,11 @@ profile and result contracts. Use a host fake here without requiring a driver re
 
 - Define a bounded region binding with one serialized caller, stable port, ROM, exact
   profile, region limits, connection generation and configuration generation. Keep the
-  existing synchronous `ReadSource` contract. Bind one address space per source. A legacy
+  existing synchronous `ReadSource` contract. Bind one address space per source. An
   application register needs a separate read-only binding.
+- This stage defines the region capability interface that stage 41 consumes (TEDS-D054):
+  page size, write granularity, the bytes one write physically changes, erased value,
+  one-time-programmable and lock state.
 - Build a fake owner with a clock, cancellation, terminal callbacks and a trace. Use one
   absolute deadline across chunks. Check both generations before I/O, between transfers,
   after the last callback and again before publication. Detect mutation within a generation

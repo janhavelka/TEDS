@@ -21,9 +21,14 @@ linearly from the start value in steps of the tolerance; ConRelRes is geometric 
 1 + 2 × tolerance; Single is the IEEE 754 single format. Date counts days from 1 January
 1998 as day 0; its note understates the 14-bit range. StringN reads a b-bit character
 count, then that many Chr5, ASCII or Unicode characters (7.4.5.2.8). Bit_Digit uses two
-bits per digit for 0, 1, x and comma (Table 8). Encoder rounding is not specified; this
-stage still assigns and documents it. Keep disputed fields pending until the relevant
-normative definition and permitted use are confirmed.
+bits per digit for 0, 1, x and comma (Table 8). Encoder rounding is not specified.
+Encoders round to the nearest code, ties to even, and report the quantization error; a
+value outside the range or one that needs the all-ones code returns `OutOfRange`, and
+nothing is clamped. NaN or not used is written only on explicit request; decoders report
+all-ones as not used or NaN, never as a value (TEDS-D031). TEDS-D052 splits stages 11–13
+into a mechanism that depends on stage 8 and a normative binding that depends on stage 9;
+the [sequence](SEQUENCE.json) owns the dependencies. Keep disputed fields pending until the
+relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

@@ -1,7 +1,9 @@
 # Implementation roadmap
 
-Execute independent milestones when their prerequisites are satisfied.
-Do not count design documents or host fixtures as physical results.
+The [stage sequence](prompts/SEQUENCE.json) is the only execution order
+(TEDS-D052). The milestones and work orders below group its work by subject;
+they set no order. Do not count design documents or host fixtures as
+physical results.
 
 | Stage | Work | Exit evidence |
 | --- | --- | --- |
@@ -18,8 +20,8 @@ Do not count design documents or host fixtures as physical results.
 | TEDS-10 Further dialects | Legacy digital, wireless, RFID and future published formats; optional service mappings | Per-dialect conformance evidence and separately scoped service integrations |
 
 The [standards map](standards-map.md) defines scope independently of the
-first product sequence. Common-function and other format research can proceed
-in parallel with mixed-mode hardware work. The [reader](reader-api.md) covers
+first product sequence. Common-function and other format work runs where the
+stage sequence places it. The [reader](reader-api.md) covers
 bounded capture, selected pages in both directions and a bit-limited prefix.
 D013 and D020 have [standalone build evidence](verification.md). Firmware
 adoption remains separate. This is progress toward

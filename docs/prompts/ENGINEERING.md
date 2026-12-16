@@ -17,10 +17,14 @@
    provenance, registration, authentication and calibration admission. The codec
    cannot apply calibration or change a sensor’s excitation.
 5. Keep IEEE 1451.4 packed templates separate from 1451.0 tuple framing.
-   Select an exact edition. Verify each ISO adoption independently. Keep companion
+   Select an exact edition. ISO reprints share the codec of their IEEE
+   edition under a distinct tag once a test shows identical results under
+   both tags; 21451-7 keeps its own codec (TEDS-D039). Keep companion
    network services outside byte parsing. Host TDL processing emits reviewed,
    bounded descriptors for the embedded reader.
-6. Keep the optional memory adapter outside `include/` and `src/`. Use one
+6. Keep the optional memory adapter outside `include/` and `src/`: target
+   `TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`, option
+   `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054). Use one
    reviewed driver revision shared with the caller. Run inside the single bus
    owner's serialized context or its bounded interface. Avoid recursive leases,
    waiting on the same executor and hidden retries. One deadline covers the
@@ -34,6 +38,11 @@
    retire a verified blank preimage as restored blank. Never admit it as TEDS.
    Preserve failed, partial and uncertain outcomes without automatic replay.
    The owner supplies authorization, durable recovery and application policy.
+   The approved image is an immutable copy compared byte for byte at
+   verification (TEDS-D054). There is no on-media commit marker: the owner
+   keeps a copy of the complete prior image, and a change of more than one
+   page writes page 0 with an invalid checksum first, then writes and
+   verifies the other pages, then the final page 0 (TEDS-D038).
 
 See [reader API](../reader-api.md), [format baseline](../format-baseline.md)
 and [consumer boundaries](../consumer-integration.md).

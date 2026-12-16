@@ -17,9 +17,10 @@ Keep the host compiler optional for ordinary library builds.
 Inspect docs/architecture.md, docs/ieee1451-4.md and cmake/TEDSSources.cmake. Require reviewed
 construct semantics and redistribution terms for each input and generated artifact. The 2004
 TDL startup kit has no licence beyond a disclaimer, and its Template 28 adds a 15-bit field
-that neither edition has (TEDS-S026); it is not a source of verified descriptors. Keep
-disputed fields pending until the relevant normative definition and permitted use are
-confirmed.
+that neither edition has (TEDS-S026); it is not a source of verified descriptors.
+Hand-written and compiled descriptors share one schema with one entry per edition, owner
+and template ID and its provenance; a duplicate key fails (TEDS-D052). Keep disputed
+fields pending until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

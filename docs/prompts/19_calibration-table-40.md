@@ -19,9 +19,10 @@ defined in IEEE 1451.4-2004 Table A.18 (p. 165) and its Annex A listing. The lis
 the domain point step as 0.00153 %; the summary table rounds it to 0.0015. With the all-ones
 NaN code, domain codes 0–65534 reach 100.267 %, which resolves the published interval
 mismatch (TEDS-S021). The tables say “1 to N” points but print minima for a count of 0, and
-StructArray reads any count (7.3.4); record the count rule applied (TEDS-S024). Keep
-disputed fields pending until the relevant normative definition and permitted use are
-confirmed.
+StructArray reads any count (7.3.4; TEDS-S024). A count of 0 decodes as structurally valid
+and is flagged as an empty table that must not be applied; encoders require a count of at
+least 1 (TEDS-D033). Keep disputed fields pending until the relevant normative definition
+and permitted use are confirmed.
 
 ## Complete implementation work
 

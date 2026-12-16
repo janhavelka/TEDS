@@ -7,8 +7,8 @@ Consumes: `legacy-storage`, `onewire-read`.
 
 ## Objective and boundaries
 
-Connect the legacy two-region mapper to an exact driver profile while keeping irreversible
-register writes inaccessible.
+Connect the application-register mapper to an exact driver profile while keeping
+irreversible register writes inaccessible.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R003, TEDS-R004, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R014, TEDS-R016, TEDS-R022
 
@@ -18,8 +18,12 @@ Require the reviewed DS2430A status and application-register path from OneWireEE
 or equivalent. Confirm lock and validation behavior in the source linked by stage 36. The
 register rule is normative: Basic TEDS shall occupy the one-time-programmable register, and
 an unlocked register means not 1451.4 Basic TEDS (IEEE 1451.4-2004 5.1.2; TEDS-S004). A
-conforming image in such a node therefore needs the irreversible lock (TEDS-S033).
-Provisioning scope stays with the [pre-promptset](pre/README.md) P4 decision.
+conforming image in such a node therefore needs the irreversible lock (TEDS-S033). The
+library builds images and plans only. Neither the core nor the adapter locks; the owner
+issues the irreversible OneWireEEPROM lock command after verifying the image, the adapter
+only reports lock state, tests never lock, and an unlocked register is reported as data
+that is not 1451.4. The register API uses application-register names;
+“legacy” stays for pre-2004 drafts (TEDS-D037).
 
 ## Complete implementation work
 

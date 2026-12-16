@@ -19,9 +19,10 @@ Review include/TEDS/BasicTEDS.h, src/BasicTEDS.cpp and docs/format-baseline.md. 
 bit ranges; follow its field labels and the Table 2 widths. Chr5 is defined in 7.4.5.2.5
 and Table 9 (p. 35): 32 codes, space, A–Z, comma, period, slash, underscore and at sign
 (TEDS-S013). Table 2 limits the version letter to A–Z while the Annex J example uses a
-space; record the rule applied. IEEE maintains the manufacturer list (6.3.1, Annex J);
-require its reviewed revision. Keep disputed fields pending until the relevant normative
-definition and permitted use are confirmed.
+space. The raw API keeps any Chr5 code; semantic decoding reports a letter outside A–Z as a
+warning, not a failure, and semantic encoding accepts A–Z only (TEDS-D030). IEEE maintains
+the manufacturer list (6.3.1, Annex J); require its reviewed revision. Keep disputed fields
+pending until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
@@ -41,7 +42,10 @@ definition and permitted use are confirmed.
   format; 0, 3, 5–9, 11–13 and 15–16 are future use. Only a manufacturer value 17–16381 is
   followed by the 50-bit Basic remainder (6.5, p. 20). Writing 1, 2, 4 or 16383 creates a
   special node, not an identity (TEDS-S005). 16382 marks a user-defined template; the text
-  does not say where the manufacturer's Basic TEDS then is (TEDS-S002).
+  does not say where the manufacturer's Basic TEDS then is (TEDS-S002). A reader stops at
+  16382 and keeps the node raw, decoding it only with a caller-supplied user description
+  file and its validation code; writers emit 16382 only through an explicit user-template
+  path (TEDS-D027).
 
 ## Verification and exit criteria
 

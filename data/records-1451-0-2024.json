@@ -8,7 +8,7 @@
       "name": "Envelope and TEDS ID",
       "group": "shared",
       "source": "IEEE1451-0",
-      "review": "6.1-6.3, pp. 80-83: UInt32 length of data block plus checksum; UInt16 ones' complement of the 16-bit octet sum from the first length octet; most significant octet first; 5-octet identifier (Table 11) whose tuple-length octet sets every other tuple length field. 2007 uses 4 octets (8.3, Table 41). Errata not checked.",
+      "review": "6.1-6.3, pp. 80-83: UInt32 length of data block plus checksum; UInt16 ones' complement of the 16-bit octet sum from the first length octet; most significant octet first; 5-octet identifier (Table 11) whose tuple-length octet sets every other tuple length field. 2007 uses 4 octets (8.3, Table 41). One envelope module handles both identifier shapes, selected by the caller's edition (TEDS-D042). The logical image runs from the first length octet to the checksum (TEDS-D043). Errata not checked.",
       "status": "reviewed",
       "evidence": "docs/audit-2026-12-16-standards.md"
     },
@@ -17,7 +17,7 @@
       "name": "Meta",
       "group": "module",
       "source": "IEEE1451-0",
-      "review": "Access code 1, binary, required (6.4, 5.6). UUID type 4 is 16 octets (6.4.2.2, 7.2; 10 in 2007). Check time-outs, channel count, groups and proxies; Table 14 lists the UInt16 channel number as 1 octet.",
+      "review": "Access code 1, binary, required (6.4, 5.6). UUID type 4 is 16 octets (6.4.2.2, 7.2; 10 in 2007). Check time-outs, channel count, groups and proxies; Table 14 lists the UInt16 channel number as 1 octet. Write the subclause width, read either by tuple length (TEDS-D046).",
       "status": "unverified"
     },
     {
@@ -25,7 +25,7 @@
       "name": "TransducerChannel",
       "group": "channel",
       "source": "IEEE1451-0",
-      "review": "Access code 3, binary, required (6.5, 5.6). Input or output, units, range, uncertainty, sample representation and timing. Table 19 lists series units as 11 octets; 6.5.2.31 gives 10.",
+      "review": "Access code 3, binary, required (6.5, 5.6). Input or output, units, range, uncertainty, sample representation and timing. Table 19 lists series units as 11 octets; 6.5.2.31 gives 10. Write the subclause width, read either by tuple length (TEDS-D046).",
       "status": "unverified"
     },
     {
@@ -33,7 +33,7 @@
       "name": "User transducer name",
       "group": "label",
       "source": "IEEE1451-0",
-      "review": "Access code 12, required (6.11, 5.6). Format 0 is user-defined, 1 is the 6.9 text structure (Table 45). Table 44 gives field types 4 and 5, 6.11.2 gives 10 and 11; Annexes O.4 and Q.4 store the name untagged.",
+      "review": "Access code 12, required (6.11, 5.6). Format 0 is user-defined, 1 is the 6.9 text structure (Table 45). Table 44 gives field types 4 and 5, 6.11.2 gives 10 and 11; write the Table 44 types, read either set (TEDS-D046). Annexes O.4 and Q.4 store the name untagged.",
       "status": "unverified"
     },
     {
@@ -49,7 +49,7 @@
       "name": "Calibration",
       "group": "channel",
       "source": "IEEE1451-0",
-      "review": "Access code 5, binary (6.6). LstCalDt is a 10-octet TimeInstance; CalInrvl an 8-octet TimeDuration in nanoseconds times 2^16 (6.6.3.2-6.6.3.3, 4.11). A 2007 interval has the same width and another encoding. Table 34 lists UInt16 element and channel numbers as 1 octet.",
+      "review": "Access code 5, binary (6.6). LstCalDt is a 10-octet TimeInstance; CalInrvl an 8-octet TimeDuration in nanoseconds times 2^16 (6.6.3.2-6.6.3.3, 4.11). A 2007 interval has the same width and another encoding. Table 34 lists UInt16 element and channel numbers as 1 octet. Write the subclause width, read either by tuple length (TEDS-D046).",
       "status": "unverified"
     },
     {
@@ -81,7 +81,7 @@
       "name": "Text-based records",
       "group": "container",
       "source": "IEEE1451-0",
-      "review": "Structure of codes 2, 4, 6, 10, 11 and 14 (6.9.2, Table 40, p. 151): TLV language directory, SubSum, then untagged XML blocks located by offset, each with a UInt16 sum. SubSum type 12 or 14 and the offset base need a decision.",
+      "review": "Structure of codes 2, 4, 6, 10, 11 and 14 (6.9.2, Table 40, p. 151): TLV language directory, SubSum, then untagged XML blocks located by offset, each with a UInt16 sum. Table 40 gives SubSum type 12, 6.9.2.8 gives 14: write 12, read 14 only when 12 is absent and report it; offsets count from the first length octet (TEDS-D046).",
       "status": "unverified"
     },
     {
@@ -121,7 +121,7 @@
       "name": "Geographic location",
       "group": "text",
       "source": "IEEE1451-0",
-      "review": "Access code 14. 5.6.2.7 requires a GML point with srsName; 6.15 Table 47 gives binary dimension, latitude, longitude and elevation without a coordinate system. 2007 has the text form only. The form needs a decision.",
+      "review": "Access code 14. 5.6.2.7 requires a GML point with srsName; 6.15 Table 47 gives binary dimension, latitude, longitude and elevation without a coordinate system. 2007 has the text form only. The text attribute from Query TEDS or the caller selects text or binary decoding; without it the decoder refuses. Writers emit the binary layout (TEDS-D045).",
       "status": "unverified"
     },
     {
@@ -137,7 +137,7 @@
       "name": "End user application",
       "group": "extension",
       "source": "IEEE1451-0",
-      "review": "Access code 7 (6.10, Table 43): user-defined EndUserData. Table 72 marks it required; 5.6 and 6.10 call it optional.",
+      "review": "Access code 7 (6.10, Table 43): user-defined EndUserData. Table 72 marks it required; 5.6 and 6.10 call it optional. A missing one is reported, not fatal (TEDS-D044).",
       "status": "unverified"
     },
     {
@@ -153,7 +153,7 @@
       "name": "Security",
       "group": "interface",
       "source": "IEEE1451-0",
-      "review": "Access code 16, new in 2024 (6.14, Table 46): level octet, standard count, name and version octets. Member standards own the codes; the Annex K XML is informative. Distinct from authenticated state.",
+      "review": "Access code 16, new in 2024 (6.14, Table 46): level octet, standard count, name and version octets. Member standards own the codes; the Annex K XML is informative. Text or binary by the text attribute; writers emit the binary layout (TEDS-D045). Distinct from authenticated state.",
       "status": "unverified"
     },
     {
@@ -161,7 +161,7 @@
       "name": "Time synchronization",
       "group": "interface",
       "source": "IEEE1451-0",
-      "review": "Access code 17, new in 2024 (6.16, Table 48): name and version octets. Member standards own the codes; the Annex L XML is informative. Distinct from measured clock state.",
+      "review": "Access code 17, new in 2024 (6.16, Table 48): name and version octets. Member standards own the codes; the Annex L XML is informative. Text or binary by the text attribute; writers emit the binary layout (TEDS-D045). Distinct from measured clock state.",
       "status": "unverified"
     }
   ]

@@ -53,7 +53,7 @@ Reopen affected consumers if their selected evidence changes.
 | 39 | `storage-contract` | Develop a reusable storage contract before the physical memory library is ready. |
 | 40 | `onewire-read` | Read exact physical regions from a reviewed OneWireEEPROM implementation through the optional adapter. |
 | 68 | `multi-node-adapter` | Build the host-tested adapter path for one TEDS record spanning multiple nodes. Keep independent sensors on one wire distinct from a single multi-node record. |
-| 72 | `legacy-register-adapter` | Connect the legacy two-region mapper to an exact driver profile while keeping irreversible register writes inaccessible. |
+| 72 | `legacy-register-adapter` | Connect the application-register mapper to an exact driver profile while keeping irreversible register writes inaccessible. |
 | 41 | `maintenance-plan` | Produce an exact reviewable update without issuing a hardware command. |
 | 42 | `onewire-write` | Connect verified update plans to the driver's exact write outcomes using host simulation first. |
 | 69 | `extension-recovery` | Provide an optional transaction protocol for an owner-supplied extension. Test the integration using synthetic fixtures. Registration, durable storage and admission belong to the caller. |
@@ -65,7 +65,7 @@ Reopen affected consumers if their selected evidence changes.
 | 47 | `common-2024-extensions` | Support the remaining reviewed 2024 record types with explicit limits on text, schema and interface interpretation. |
 | 48 | `common-2007` | Support explicitly identified 2007 common-function captures without upgrading their records to the 2024 model. |
 | 49 | `common-iso-21450` | Expose `Iso21450_2010` under its own dispatch and evidence, retaining the edition selected by the caller. |
-| 50 | `digital-blocks` | Support IEEE 1451.2-1997 and ISO/IEC/IEEE 21451-2:2010 as separate digital block formats. Keep transducer access and addressing in consumers. |
+| 50 | `digital-blocks` | Support the IEEE 1451.2-1997 digital block formats, with the ISO/IEC/IEEE 21451-2:2010 tag on the same codec. Keep transducer access and addressing in consumers. |
 | 51 | `multidrop-2003` | Preserve endpoint and channel association in explicit historical captures. Scope this stage to offline records. |
 | 52 | `wireless-2007` | Decode and encode captured wireless interface metadata without linking a radio stack or changing live settings. |
 | 53 | `rfid-records` | Handle RFID data from IEEE 1451.7-2010 and ISO/IEC/IEEE 21451-7:2011 under separate edition tags, with explicit tag-region evidence. |

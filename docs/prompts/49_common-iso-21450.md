@@ -18,14 +18,16 @@ Read `data/standards.json` and `docs/standards-and-conformance.md`. Trace the au
 ISO/IEC/IEEE 21450:2010 text and corrections. A direct comparison now exists (TEDS-S060):
 21450 was prepared as IEEE 1451.0-2007 and adopted by fast track; its body reproduces the
 IEEE pages and adds a participants annex. Corrigenda were not checked. Cite this text
-comparison as equivalence evidence; it does not replace ISO-labelled vectors.
+comparison as equivalence evidence; it does not replace ISO-labelled vectors. 21450 shares
+the IEEE 1451.0-2007 codec; its tag stays distinct as provenance and is accepted on the
+same code path once a test shows identical results under both tags (TEDS-D039).
 
 ## Complete implementation work
 
 - Inventory applicable framing, identifiers, lengths, checksums, units, optional records and
   reference rules. Record differences at field level, including referenced editions.
-- Implement the reviewed ISO readers and writers. Reuse stage 48 code only for proven
-  identical semantics. Keep ISO-specific work independent of missing IEEE evidence.
+- Route the ISO tag to the stage 48 readers and writers. Reuse stage 48 code only for
+  proven identical semantics. Keep ISO-specific work independent of missing IEEE evidence.
 
 ## Verification and exit criteria
 

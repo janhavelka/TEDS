@@ -31,14 +31,18 @@ one-time-programmable application register, the Basic TEDS shall occupy that
 register, and the first page checksum covers the register and the first page
 (IEEE 1451.4-2004, 5.1.2 and 6.2.2, normative). A locked register indicates
 1451.4 Basic TEDS; an unlocked one does not. The register is not ordinary
-writable memory.
+writable memory. The codec builds images and plans only. Neither the core nor the adapter locks; locking is an explicit,
+irreversible OneWireEEPROM command that the owner issues after verifying
+the image, and the adapter only reports lock state
+(TEDS-D037).
 
 ## Planned format engine
 
 - Bit reader/writer and error statuses, raw identity (implemented).
 - Static [edition tags](../include/TEDS/Image.h) and an explicit prefix check are implemented. Additional codecs remain planned.
 - Typed scalar values, units and calibration data; explicit conversion/rounding
-  rules and reserved codes from each reviewed edition.
+  rules and reserved codes from each reviewed edition. 1451.4 encoders round
+  to the nearest code, ties to even, and never clamp (TEDS-D031).
 - Bounded compiled template descriptors, selector dispatch and array validation.
 - The [partial prefix](reader-api.md) reports a bit boundary and stop reason.
   Keep the original bytes and stop at any unknown-length template.
@@ -52,7 +56,9 @@ assumption. Generic utilities may be shared only when their semantics match.
 The length and checksum envelope is common to 1451.0-2007, 1451.0-2024 and
 1451.5-2007, but the TEDS identifier has 4 octets in 2007 and 5 in 2024, and
 text-based TEDS hold a directory with untagged blocks rather than a flat
-tuple run ([1451.0 notes](ieee1451-0.md)).
+tuple run ([1451.0 notes](ieee1451-0.md)). One envelope module handles
+length, checksum, tuple iteration and both identifier shapes, selected by the
+caller's edition; each TEDS class keeps its own grammar (TEDS-D042).
 
 ## Embedded and host use
 
@@ -63,9 +69,11 @@ A host TDL compiler can prepare bounded descriptors; the runtime must not execut
 unreviewed arbitrary code. All lengths, nested counts, bit offsets and output
 capacities must be checked before processing.
 
-The optional adapter can be a separately selected target in this repository.
-It depends on both public interfaces; neither core imports the other. The
-[read-only source](reader-api.md) operates on one bound region today. The
-chip adapter and programming contract await reviewed driver semantics.
+The optional adapter will be target `TEDS::onewire` in `adapters/onewire`,
+namespace `teds::onewire`, built only with `TEDS_BUILD_ONEWIRE_ADAPTER`, which
+is off by default (TEDS-D054). It depends on both public interfaces; neither
+core imports the other. The [read-only source](reader-api.md) operates on one
+bound region today. The chip adapter and programming contract await reviewed
+driver semantics.
 
 See [consumer integration](consumer-integration.md) and [format baseline](format-baseline.md).

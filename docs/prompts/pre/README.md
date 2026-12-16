@@ -2,10 +2,10 @@
 
 Six packages that close the [audit findings](../../audit-2026-12-16.md) too
 large for a direct fix. Run them before [stage 1](../1_ecosystem-core-audit.md).
-They change decisions, the public API, the plan and its checker. They do not
-execute a numbered stage and leave stage progress untouched. Read the
-[standards fact audit](../../audit-2026-12-16-standards.md) first: it
-answers several items and adds findings for each package.
+They implement accepted decisions in the public API, the plan and its
+checker. They do not execute a numbered stage and leave stage progress
+untouched. Read the [standards fact audit](../../audit-2026-12-16-standards.md)
+first: it settles several items as facts and adds findings for each package.
 
 ## Packages
 
@@ -18,6 +18,9 @@ answers several items and adds findings for each package.
 | [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | NOT_STARTED |
 | [P6](P6_evidence-cross-repo.md) | Evidence corrections and OneWireEEPROM alignment | — | NOT_STARTED |
 
+The decisions of every package are recorded and accepted. No package has
+started its implementation.
+
 P3 and P5 both edit `scripts/check_promptset.py`. Run them one after the
 other. P6 has two parts; its second part needs the owner's permission to
 change OneWireEEPROM.
@@ -25,11 +28,14 @@ change OneWireEEPROM.
 ## Rules
 
 - Follow [AGENTS.md](../../../AGENTS.md). Work on the existing branch.
-- Each package names decisions for the owner. Record each one in the
-  [decision register](../../decisions.md) from TEDS-D025 with the next free
-  ID. Record it as Proposed with the recommendation. Implement it after the
-  owner accepts it, or when the request that starts the package delegates
-  the choice.
+- The owner accepted the decisions each package lists, TEDS-D026 to
+  TEDS-D057 in the [decision register](../../decisions.md). A package
+  implements them and does not reopen them. A recorded decision is not an
+  implementation, a test or a conformance claim.
+- When the work or a normative source contradicts an accepted decision,
+  record a new decision with the next free ID that names the one it refines
+  or replaces. Record it as Proposed and implement it after the owner
+  accepts it. Never reuse or silently change an accepted ID.
 - Verify every finding against the current tree before acting on it. Drop a
   finding that no longer applies and say so in the status table.
 - Keep stage IDs stable. Add new stages with new IDs from 74 and place them
@@ -51,6 +57,7 @@ change OneWireEEPROM.
 ~~~text
 Work in TEDS. Read AGENTS.md, docs/audit-2026-12-16.md and
 docs/prompts/pre/README.md. Execute only package P<n>. Verify its findings
-against the current tree, record the decisions, make the changes, run the
-listed checks and update the status table. Do not start a numbered stage.
+against the current tree, implement its accepted decisions, make the
+changes, run the listed checks and update the status table. Do not start a
+numbered stage.
 ~~~

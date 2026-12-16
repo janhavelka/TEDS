@@ -15,9 +15,14 @@ exact memory operations and returns precise errors. The chip driver owns
 programming row geometry; the TEDS codec owns format placement and checksums.
 A file/RAM adapter uses the same logical interface without hardware.
 
-The optional OneWireEEPROM adapter is not implemented yet; it will be an
-explicit target here, requiring both reviewed interfaces. Do not invent a
-dependency pin before a usable reviewed revision exists.
+The optional OneWireEEPROM adapter is not implemented yet; it will be target
+`TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`, selected by
+`TEDS_BUILD_ONEWIRE_ADAPTER` and off by default (TEDS-D054). It requires
+both reviewed interfaces. Do not invent a dependency pin before a usable
+reviewed revision exists. TEDS owns the format documents and the source
+register; OneWireEEPROM links to a pinned TEDS revision and keeps only chip
+facts. Bench firmware for stages 62–66 lives in the TEDS examples, uses the
+optional adapter and pins a OneWireEEPROM tag (TEDS-D056).
 
 ## SensorCore, FieldCore and MachineCore
 
@@ -47,7 +52,14 @@ distinct. Bind results to the connection/configuration generation and reject
 stale results after replacement.
 
 Validate encoded size, layout, permissions and target identity before an
-authorized maintenance write; preserve raw backup and recovery status.
+authorized maintenance write; preserve raw backup and recovery status. There
+is no on-media commit marker. The owner keeps a copy of the complete prior
+image. A change of more than one page first writes page 0 with an invalid
+checksum, then writes and verifies the other pages, then the final page 0;
+an interruption leaves an image every reader rejects (TEDS-D038). Locking an
+application register is an explicit, irreversible OneWireEEPROM command
+that the owner issues after verifying the image; neither the core nor the
+adapter locks, and the adapter only reports lock state (TEDS-D037).
 Do not write third-party sensors during discovery. Chip-specific programming
 and readback are handled by OneWireEEPROM. Once programming starts, a caller
 timeout or cancellation must not prematurely release programming power or

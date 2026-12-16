@@ -7,8 +7,8 @@ Consumes: `audit-raw-foundation`.
 
 ## Objective and boundaries
 
-Support IEEE 1451.2-1997 and ISO/IEC/IEEE 21451-2:2010 as separate digital block formats. Keep
-transducer access and addressing in consumers.
+Support the IEEE 1451.2-1997 digital block formats, with the ISO/IEC/IEEE 21451-2:2010 tag on
+the same codec. Keep transducer access and addressing in consumers.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R011, TEDS-R015
 
@@ -18,15 +18,17 @@ Inspect `docs/standards-map.md` and `docs/teds-standards-catalog.md`. Verify eac
 publication and its block definitions independently. Treat the historical NIST diagram as
 inventory guidance. ISO/IEC/IEEE 21451-2:2010 was prepared as IEEE 1451.2-1997 and adopted
 by fast track; its body reproduces the IEEE pages (TEDS-S060). Cite this text comparison
-as equivalence evidence; it does not replace per-edition captures.
+as equivalence evidence; it does not replace per-edition captures. 21451-2 shares the IEEE
+1451.2-1997 codec; its tag stays distinct as provenance and is accepted on the same code
+path once a test shows identical results under both tags (TEDS-D039).
 
 ## Complete implementation work
 
-- Build separate dispatch and requirement rows for each edition. Implement reviewed block
+- Keep a requirement row and a tag for each edition on one codec. Implement reviewed block
   boundaries, integrity rules, channel identifiers, calibration, text identification,
   application-specific data and extensions in both directions.
 - Preserve opaque blocks and their order. Stop at an unproven boundary. If one edition lacks
-  evidence, keep only its work open and continue the other.
+  evidence, keep only its tag open and continue the other.
 
 ## Verification and exit criteria
 

@@ -19,26 +19,32 @@ in [check_promptset.py](../../../scripts/check_promptset.py), the CI workflow,
 requirement TEDS-R024, decisions TEDS-D013 and TEDS-D020, and the TMP11x
 package manifest and scripts through the [source map](../SOURCE_MAP.md).
 
-## Decide
+## Decisions
 
-1. **Package contents.** Today the archive must equal the tracked files and
-   the checker requires the promptset in the package. Find the recorded
-   reason before reversing it. Recommendation: ship the headers, sources,
-   CMake files, manifests, licence, README, change log and examples. Exclude
-   agent instructions, prompts, reports, tests and scripts. The distribution
-   test then compares the archive with the declared list and fails when an
-   excluded class appears.
-2. **Component filter.** Give `idf_component.yml` the matching file rules.
-3. **Package version.** Install a CMake package version file. Choose the
-   compatibility rule for 0.x releases; recommendation: same minor version.
-4. **32-bit run.** Choose how CI executes the boundary tests with a 32-bit
-   `size_t`: a 32-bit host build, or an emulated target.
-5. **Second compiler.** Add Clang, and MSVC if the Windows consumers need it.
+The owner accepted TEDS-D055. Implement it; a contrary finding needs a new
+decision under the [rules](README.md).
+
+1. **Package contents (TEDS-D055).** Ship the headers, sources, CMake
+   files, manifests, licence, README, change log and examples. Exclude
+   agent instructions, prompts, reports, tests and scripts. Today the
+   archive must equal the tracked files and the checker requires the
+   promptset in the package; keep an excluded class only if you find a
+   recorded reason for it. The distribution test then compares the archive
+   with the declared list and fails when an excluded class appears.
+2. **Component filter (TEDS-D055).** `idf_component.yml` uses the same file
+   rules.
+3. **Package version (TEDS-D055).** Install a CMake package version file
+   that accepts the same minor version during 0.x.
+4. **32-bit run (TEDS-D055).** CI runs the boundary tests in a 32-bit host
+   build.
+5. **Second compiler (TEDS-D055).** CI adds Clang. MSVC is not a CI target
+   until a Windows consumer needs it.
 
 ## Change
 
 - Update `validate_exports`, the distribution test, the repository test
   fixtures and TEDS-R024 in one change so no check is weakened in between.
+- Add the 32-bit host build and the Clang job to CI.
 - Add a CI job that builds the API comments with warnings as errors.
 - Assert the requested offset and length in the snapshot reader tests.
 - If local PlatformIO checks are added, reuse the TMP11x wrapper pattern so
@@ -53,5 +59,5 @@ package manifest and scripts through the [source map](../SOURCE_MAP.md).
 - This changes workflows and packaging, so verify the final commit in remote
   CI when pushing is authorized.
 - Exit when the archive holds no agent instruction, prompt, report, test or
-  script, an installed consumer can request a version, and one CI job runs
-  the overflow tests with a 32-bit `size_t`.
+  script, an installed consumer can request a version, one CI job runs the
+  overflow tests in a 32-bit host build and another builds with Clang.

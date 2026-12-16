@@ -14,8 +14,9 @@ the ISO comparison, 1451.0, the family catalogue and storage. The lead
 rechecked every high-severity item against the text. The OpenAI auditor
 was not used: it refuses ignored files that hold licensed material, and
 that setting was left in place. The corrections were applied in a
-separate change; [Status](#status) lists what remains open. The open items
-feed the [pre-promptset](prompts/pre/README.md).
+separate change. [Status](#status) maps every open item to a decision, and
+the [pre-promptset](prompts/pre/README.md) and the numbered stages implement
+them.
 
 ## Summary
 
@@ -153,13 +154,15 @@ source evidence, not an implemented codec or a passing test.
 | --- | --- |
 | Fixed in code | S001: special first values stop at bit 14 (TEDS-D025) |
 | Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S034–S037, S040, S042, S043, S047, S049, S061–S065, S067, S068 |
-| Fact recorded, decision open | S002 where Basic TEDS sits after 16382; S004 rename of the `Legacy` API (P1); S011 extended selector 0 conflict; S014 encoder rounding; S024 zero calibration count; S030 and S033 storage profile and provisioning (P4); S031 on-media marker (P4); S032 Node-List count and list node data; S041 shared framer (P2); S044 required EUAS; S045 location layout; S046 XML or binary Security and TimeSync; S048 1451.0 image model (P1); S050 SubSum type and offset base; S060 shared ISO codec (P2); S066 P1451.2 status |
+| Decided, implementation pending | S002 (TEDS-D027); S004 (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038); S032 (D035); S033 (D037); S034 fixture (D040); S003 flag (D041); S041 (D042); S044 (D044); S045, S046 (D045); S048 (D043); S047 (D047); S050 (D046); S060 (D039); S066–S068 (D048) |
 
 Found while applying the corrections: Table A.5 prints 350 bits as the
-Template 28 maximum, while its listing allows 355; the 1451.0 Name TEDS
-field types differ between Table 44 and 6.11.2; 1451.1.6 contradicts itself
-on headers in C-OP text TEDS (6.4.10 and 7.3.5). Each is recorded where it
-applies.
+Template 28 maximum, while its listing allows 355 (the listing governs,
+TEDS-D026); the 1451.0 Name TEDS field types differ between Table 44 and
+6.11.2 (TEDS-D046); 1451.1.6 contradicts itself on headers in C-OP text
+TEDS (6.4.10 and 7.3.5; out of scope, TEDS-D048). The decisions TEDS-D026
+to D057 are engineering defaults chosen at the owner's request; the
+pre-promptset and the numbered stages implement them.
 
 ## Confirmed
 

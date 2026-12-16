@@ -15,8 +15,11 @@ Make each delivered feature consumable in a clean project, including a core-only
 
 Read `tests/consumers.cmake`, `tests/test_distribution.py`, `cmake/TEDSSources.cmake`,
 `library.json` and [consumer integration](../consumer-integration.md). Check the current
-export list and optional target boundaries. This stage uses native tools only. Stage 71
-owns actual PlatformIO packing and consumer verification.
+export list and optional target boundaries. The package ships headers, sources, CMake
+files, manifests, licence, README, change log and examples, and excludes agent
+instructions, prompts, reports, tests and scripts unless P5 recorded a reason to keep one;
+the ESP-IDF component uses the same filter (TEDS-D055). This stage uses native tools only.
+Stage 71 owns actual PlatformIO packing and consumer verification.
 
 ## Complete implementation work
 

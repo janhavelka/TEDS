@@ -24,7 +24,8 @@ one-time-programmable application register, Basic TEDS shall occupy that registe
 first page checksum covers the register and the first page, and the status register tells
 a locked register (1451.4 Basic TEDS) from an unlocked one (not 1451.4) (IEEE 1451.4-2004
 5.1.2 and 6.2.2, pp. 11 and 16). 9.2.7 and the informative Annex E list main memory before
-the register; keep the register first (TEDS-S037).
+the register; keep the register first (TEDS-S037, TEDS-D037). The register API uses
+application-register names; “legacy” stays for pre-2004 drafts (TEDS-D037).
 
 ## Complete implementation work
 
@@ -35,8 +36,10 @@ the register; keep the register first (TEDS-S037).
   capture generation. Preserve the original status evidence. Before lock, the application read
   returns volatile register scratchpad bytes. Only confirmed locked state supports a
   persistent-register claim and a 1451.4 Basic TEDS claim (5.1.2). Keep absent,
-  contradictory or unknown status explicit even on a valid checksum. Leave commands and
-  lock decisions to the storage owner.
+  contradictory or unknown status explicit even on a valid checksum. Leave commands to the
+  storage owner. This stage builds images and plans only. Neither the core nor the adapter
+  locks; the owner issues the irreversible OneWireEEPROM lock command after verifying the
+  image, and an unlocked register is reported as data that is not 1451.4 (TEDS-D037).
 - Track draft revision and container provenance separately from the published Edition tags.
   Never infer a draft from DS2430A geometry or retry a failed current-format parse as a draft.
   Preserve unknown bytes even when no semantic view can be published.

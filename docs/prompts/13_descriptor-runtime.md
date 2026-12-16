@@ -20,8 +20,13 @@ scalar and selector contracts. Keep host compiler dependencies outside the core.
 template (7.2.4, p. 24); a tag repeated within one template forms an ordered array, while
 equal tags in concatenated templates stay separate and bound to their template (7.4.13,
 p. 55). StructArray repeats its properties as many times as its count field holds (7.3.4).
-Keep disputed fields pending until the relevant normative definition and permitted use are
-confirmed.
+An undefined select code fails its template with an explicit status; that template and
+later ones are invalid, earlier ones stay valid, raw bits are preserved and writers reject
+undefined codes (TEDS-D032). Descriptors use one schema with one entry per edition, owner
+and template ID and its provenance; a duplicate key fails (TEDS-D052). The same decision
+splits stages 11–13 into a mechanism that depends on stage 8 and a normative binding that
+depends on stage 9; the [sequence](SEQUENCE.json) owns the dependencies. Keep disputed
+fields pending until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

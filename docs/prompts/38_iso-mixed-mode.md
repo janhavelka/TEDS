@@ -18,13 +18,14 @@ comparison now exists (TEDS-S060): ISO/IEC/IEEE 21451-4:2010 was prepared as IEE
 1451.4-2004 and adopted by fast track, and its body reproduces the IEEE pages with the same
 printed page numbers. It only redates the ISO/IEC 10646-1 reference (2002 to 2000) and adds
 a participants annex. Corrigenda were not checked. Record feature identity from this
-comparison. Whether ISO dispatch shares the IEEE code stays a
-[pre-promptset](pre/README.md) decision (P1, P2).
+comparison. 21451-4 shares the IEEE 1451.4-2004 codec; its tag stays distinct as
+provenance and is accepted on the same code path once a test shows identical results under
+both tags (TEDS-D039).
 
 ## Complete implementation work
 
-- Map obligations to raw layout, templates, storage and interface roles. Implement the
-  supported ISO decoder and encoder using an explicit edition dispatch. Share verified
+- Map obligations to raw layout, templates, storage and interface roles. Route the ISO tag
+  through an explicit edition dispatch to the shared decoder and encoder. Share verified
   identical operations only.
 - Capture the clause differences above and permitted templates. Carry unsupported regions
   unchanged and track each missing definition as an open obligation.

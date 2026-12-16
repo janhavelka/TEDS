@@ -19,6 +19,10 @@ publication status, adoptions, drafts and historical gaps.
 [Indexed publications](../data/standards.json) link each published entry to a
 [source](references/sources.json) and each format to its [coverage](../data/coverage.json).
 ISO editions have their own tags even where a corresponding IEEE edition exists.
+The reprints 21451-4, 21450, 21451-1 and 21451-2 share the codec of the IEEE
+edition they reprint; their tags record provenance and join the same code
+path once a test shows identical results. The redraft 21451-7 keeps its own
+codec (TEDS-D039).
 
 | Publication or family | Unit to interpret | Implementation boundary and useful test |
 | --- | --- | --- |

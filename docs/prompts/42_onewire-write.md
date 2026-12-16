@@ -32,12 +32,15 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - Use verified driver operations. On cancellation stop new work and let the driver retain
   power and exclusive access through an admitted copy. Track physical attempts, verified
   progress, uncertain ranges, primary failure and cleanup status separately.
-- Read back the entire ordinary image in the same generation. Require exact equality with
-  the planned bytes, integrity and independent format checks before allowing the caller
-  to retire the backup. Otherwise retain recovery evidence. Never retry a possible copy,
-  restore automatically or report an uncertain write as successful. Keep stage 69's
-  durable extension protocol separate from this generic path. Only that explicit
-  recovery path may restore a verified blank backup. It cannot publish a descriptor.
+- Write in the planned order: for a change of more than one page, page 0 with an invalid
+  checksum first and the final page 0 last, verifying each page (TEDS-D038).
+- Read back the entire ordinary image in the same generation. Require byte-for-byte
+  equality with the approved immutable copy (TEDS-D054), integrity and independent format
+  checks before allowing the caller to retire the backup. Otherwise retain recovery
+  evidence. Never retry a possible copy, restore automatically or report an uncertain
+  write as successful. Keep stage 69's durable extension protocol separate from this
+  generic path. Only that explicit recovery path may restore a verified blank backup. It
+  cannot publish a descriptor.
 
 ## Verification and exit criteria
 

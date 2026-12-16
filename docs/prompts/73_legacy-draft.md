@@ -31,7 +31,8 @@ implementing field semantics.
   Preserve unresolved bytes and return unsupported when evidence is missing.
 - Implement only confirmed layouts, original precision and validated extents. Support lossless
   reading and re-encoding where documented. Do not auto-detect a draft by failure of a
-  published format, device family or byte length.
+  published format, device family or byte length. Interpret draft 0.9 template IDs only on
+  this path with positive draft evidence (TEDS-D041).
 
 ## Verification and exit criteria
 

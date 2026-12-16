@@ -128,5 +128,8 @@ on pages 1–2 motivate these limited operations. IEEE 1451.4-2004 defines the
 selector of descriptor in 6.5.1 and Figure 7; the tutorial's reference to 6.4
 uses older numbering. An ID after selector 0 is reported as read. Only 25–43
 are IEEE templates in the 2004 edition (Table A.1); the tutorial attributes
-lower IDs to draft 0.9. See the [clause map](ieee1451-4.md) for evidence, open questions and the
-limits of the vendor comparison.
+lower IDs to draft 0.9. The prefix keeps the raw ID and is to add a flag
+outside 25–43; draft 0.9 IDs are interpreted only on the draft path with
+positive draft evidence (TEDS-D041). See the [clause map](ieee1451-4.md) for
+evidence, open points with their decisions and the limits of the vendor
+comparison.

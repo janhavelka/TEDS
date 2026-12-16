@@ -19,9 +19,10 @@ defined in IEEE 1451.4-2004 Table A.19 and its Annex A listing. The listing give
 segment start from 0 in steps of 0.0123 % and a 7-bit power from −32 to +31 in steps of
 0.5 (TEDS-S022). The Annex B example prints a different tolerance and is not
 authoritative. The tables say “1 to N” for segment and term counts but print minima for a
-count of 0, and StructArray reads any count (7.3.4); record the count rule applied
-(TEDS-S024). Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+count of 0, and StructArray reads any count (7.3.4; TEDS-S024). A count of 0 decodes as
+structurally valid and is flagged as an empty table that must not be applied; encoders
+require a count of at least 1 (TEDS-D033). Keep disputed fields pending until the relevant
+normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

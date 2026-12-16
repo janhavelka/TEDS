@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record engineering defaults TEDS-D026 to D057 for every choice the
+  standards or the audits left open. They are decisions, not implementations.
 - Stop prefix inspection at bit 14 for a special first value (TEDS-D025).
   It no longer reports the following bits as model, version and serial.
 - Record a [standards fact audit](docs/audit-2026-12-16-standards.md)

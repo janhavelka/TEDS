@@ -19,7 +19,9 @@ electrical setup and independent bridge image. Check docs/verification.md and th
 reader interface. IEEE 1451.4-2004 defines Class 2 in 8.1.2.2, 8.3.2 and 8.4.2: a
 separate data connection that may share a return, positive logic (0 V = 0, +5 V = 1), a
 current-limited logic supply and the Class 1 timing (8.5, Tables 18–20). Figure 14 shows
-the resistive bridge sensor as the Class 2 example (TEDS-S034).
+the resistive bridge sensor as the Class 2 example (TEDS-S034), and the bridge node is the
+Class 2 fixture (TEDS-D040). The bench firmware lives in TEDS examples, uses the optional
+adapter and pins a OneWireEEPROM tag (TEDS-D056).
 
 ## Complete implementation work
 

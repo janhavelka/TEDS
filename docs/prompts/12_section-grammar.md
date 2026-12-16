@@ -22,10 +22,16 @@ follows the Basic TEDS and every template (6.5, 6.5.1, p. 21): 0 an IEEE templat
 template of the Basic manufacturer, 2 a new 14-bit selector and that owner's template, 3 a
 1-bit extended selector. Extended 1 is 7-bit ASCII user data in the remaining bits
 (Figure 7). Extended 0 is “free-form” in 6.5.1 but an Embedded Template in 6.5 and
-Figure 7; record that conflict. A.2 (p. 127) makes the closing selector and extended
-selector a required minimum: T + 69 bits for a template body of T bits. There is no other
-terminator. Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+Figure 7; a reader stops there with a distinct status and keeps the remaining bits raw,
+and writers never emit it (TEDS-D028). A.2 (p. 127) makes the closing selector and
+extended selector a required minimum: T + 69 bits for a template body of T bits. There is
+no other terminator. Writers end every record with selector 3 and extended selector 1 and
+fill the rest of the TEDS memory with zero bits. A reader takes the remaining bits as 7-bit
+user text, drops trailing zero characters and a final zero group shorter than 7 bits, and
+reports any other remainder as user data (TEDS-D029). TEDS-D052 splits stages 11–13 into a
+mechanism that depends on stage 8 and a normative binding that depends on stage 9; the
+[sequence](SEQUENCE.json) owns the dependencies. Keep disputed fields pending until the
+relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

@@ -28,7 +28,9 @@ on a non-fit. For example, 3964 and 3968 bits each require 512 physical bytes.
 On 16 pages they leave four and zero bits respectively. These are arithmetic
 limits. In a 1451.4 record that ends with extended selector 1, a reader
 decodes every remaining bit as user data (Figure 7), so spare bits are not
-free for a reader.
+free for a reader. Writers fill them with zero bits, which a reader drops as
+trailing zero characters or a final zero group shorter than 7 bits
+(TEDS-D029).
 
 ## 1. Physical capacity and usable payload
 
@@ -64,7 +66,10 @@ The DS24B33 column applies the IEEE per-page rule to its sixteen pages. It is a
 single-node planning profile, not a verified image from a DS24B33 reader. Both
 columns assume one sensor and no node list. 1451.4 assigns the whole data
 memory of a node to its TEDS (5.1.2, 6.2.2, 6.3.1); an application-specific
-partition is a project profile outside the standard. Multi-node arrangements
+partition is a project profile outside the standard. The 1451.4 profile
+checksums every page from address 0 and fills unused pages with zero payload
+and valid checksums; a partition is a separate, explicitly selected profile
+(TEDS-D036). Multi-node arrangements
 need their own node-list budget. The standard defines no per-page link byte,
 and this mapping assumes none.
 
@@ -73,8 +78,8 @@ requires Basic TEDS in that register, and 6.2.2 lets the first page checksum
 cover the register and the page; the DS2430A is the example device. Its
 32-byte EEPROM contributes 31 payload bytes after its checksum, so its logical
 stream is **39 B**, not 31 B or 40 B. This arrangement is normative even
-though the helper names call it legacy. It must not be applied to DS2431 or
-DS24B33.
+though the helper names call it legacy; TEDS-D037 renames them to
+application-register names. It must not be applied to DS2431 or DS24B33.
 
 ## 2. Sensor records and selector branches
 
@@ -94,6 +99,8 @@ selector 1, the rest of the memory is 7-bit ASCII user data without a length
 or terminator (6.5, Figure 7, 7.4.12.1). Fit counts below need no bits after
 the extended selector, but any spare bits that remain belong to that user
 data: a reader decodes them, and the standard does not say how to fill them.
+Writers fill them with zero bits, and a reader drops trailing zero
+characters and a final zero group shorter than 7 bits (TEDS-D029).
 In particular, the 98-point DS24B33 case below has only four spare bits and is
 not a qualified production image. The practical examples with five or ten
 points leave room for deliberate user data.
@@ -145,6 +152,7 @@ Template 28 is variable-length. Its String5 field gives the location of an
 Appended TEDS in up to 31 Chr5 characters, and its branches embed a 64-bit
 identity of the attached microphone or system. Table A.5 prints a maximum of
 350 bits, which allows only 30 characters; the listing allows 31 and 355 bits.
+The listing governs its summary table (TEDS-D026).
 **The largest single-sensor IEEE record is therefore Template 28: 424 bits,
 53 bytes.** The 42 B of Template 38 is the largest in the tutorial subset
 only.
@@ -190,12 +198,13 @@ the same.
 
 The tables state counts from 1, but their printed minima of 16, 17 and 15 bits
 correspond to a count of zero, and StructArray (7.3.4) reads any stored count.
-A zero count is representable; whether it is valid needs a decision. Template
-41 uses 13 segment-start bits, 7 term-count bits, and 39 bits per
-power/coefficient pair. Its large maximum, which Table A.19 also prints, is a
-representation bound with every segment and term count at its maximum, not a
-useful record. Sparse polynomials store their specified terms; a polynomial's
-degree alone does not determine its encoded size.
+A zero count decodes as structurally valid and is flagged as an empty table
+that must not be applied; encoders require a count of at least 1
+(TEDS-D033). Template 41 uses 13 segment-start bits, 7 term-count bits, and
+39 bits per power/coefficient pair. Its large maximum, which Table A.19 also
+prints, is a representation bound with every segment and term count at its
+maximum, not a useful record. Sparse polynomials store their specified
+terms; a polynomial's degree alone does not determine its encoded size.
 
 Adding one calibration template to the largest bridge record costs another
 2-bit selector. Therefore:

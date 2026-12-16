@@ -21,11 +21,15 @@ Reconcile the stage 35 consumer handoff when available. Neither an SDK nor a pro
 tag is needed for host simulation. Record the revision and rerun if the interface changes.
 IEEE 1451.4-2004 starts the TEDS at the first byte of a node's data memory, checksums all
 data memory in 32-byte pages and assigns the remainder to the TEDS (5.1.2, 6.2.2, 6.3.1).
-A page selection or partition is a project profile, not 1451.4 (TEDS-S030).
+Page subsets, partitions and nonzero origins form a separate, explicitly selected profile
+that is not 1451.4 (TEDS-S030, TEDS-D036).
 
 ## Complete implementation work
 
-- Add an optional target outside the core `src/` and `include/`. Share the caller's single
+- Add the optional target `TEDS::onewire` in `adapters/onewire`, namespace
+  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default. It owns driver
+  error translation, an 8-byte ROM identity type, repeated-read comparison and the
+  blank-device definition per chip profile (TEDS-D054). Share the caller's single
   reviewed driver provider. Reject conflicting revisions or duplicate providers at build
   time. Use the same revision's fake transport only in tests. No automatic downloads.
 - Run callbacks in the port owner's serialized context or through its bounded interface.

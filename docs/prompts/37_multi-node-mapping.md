@@ -19,8 +19,11 @@ node; the list holds the 64-bit URNs of the other nodes, one fewer than the node
 first listed node is the next TEDS node and listed memory is contiguous in list order. A
 first value of 4 continues the previous node without its selector; 16383 skips the rest of
 a node. There is no terminator: reading ends with the Node-List node. The count field and
-the position of the list node's own data are ambiguous; record the interpretation applied.
-Require an independently assembled multi-node fixture. Check the current page primitive.
+the position of the list node's own data are ambiguous. The count is the number of listed
+URNs, excluding the list node (4.2.2), and a mismatch fails; data after the list in the
+list node is preserved and not assembled, and writers put no TEDS data in the list node
+(TEDS-D035). Require an independently assembled multi-node fixture. Check the current page
+primitive.
 
 ## Complete implementation work
 

@@ -17,9 +17,10 @@ changing live settings.
 Check the PHY topic in `docs/ieee1451-0.md` and published profiles in the authorized 2007
 edition. Verify each referenced common-function edition. Separate draft radio profiles using
 `docs/teds-standards-catalog.md`. IEEE 1451.5-2007 depends on IEEE 1451.0-2007 framing and
-its 4-octet TEDS identifier; IEEE 1451.0-2024 6.13 expects 5 octets (TEDS-S049). It
-defines four radio sub-specifications: IEEE 802.11 (Clause 6), Bluetooth (Clause 7),
-ZigBee (Clause 8) and 6LoWPAN (Clause 9) (TEDS-S063).
+its 4-octet TEDS identifier; IEEE 1451.0-2024 6.13 expects 5 octets (TEDS-S049). This
+stage uses the 1451.0 envelope module of stage 45 with the 4-octet identifier shape
+(TEDS-D042). IEEE 1451.5 defines four radio sub-specifications: IEEE 802.11 (Clause 6),
+Bluetooth (Clause 7), ZigBee (Clause 8) and 6LoWPAN (Clause 9) (TEDS-S063).
 
 ## Complete implementation work
 

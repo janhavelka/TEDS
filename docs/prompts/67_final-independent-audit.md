@@ -14,7 +14,9 @@ Determine which exact features can be claimed and which still require evidence.
 ## Source audit
 
 Re-read every active prompt, TEDS requirement, publication, template, adapter and product
-handoff. Review all available build, independent editor and physical reports.
+handoff. Review all available build, independent editor and physical reports. This stage
+is a tested-subset review; a release gate depends on stages 34, 61, 70 and 71, and on 66
+for any hardware claim (TEDS-D053).
 
 ## Complete implementation work
 

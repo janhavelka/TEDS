@@ -47,7 +47,7 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 116,
       "annex_a_max_bits": 355,
-      "review_focus": "Three TEDS selections including a preamplifier-only branch; String5 location of an Appended TEDS; embedded 64-bit microphone or system identity; Table A.5 prints 350 bits, the listing allows 355",
+      "review_focus": "Three TEDS selections including a preamplifier-only branch; String5 location of an Appended TEDS; embedded 64-bit microphone or system identity; Table A.5 prints 350 bits, the listing allows 355 and governs (TEDS-D026)",
       "status": "planned"
     },
     {
@@ -179,7 +179,7 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 16,
       "annex_a_max_bits": 4715,
-      "review_focus": "7-bit point count, stated as 1 to 127 although 0 decodes; 16 + 37*n bits; domain step 0.00153 %",
+      "review_focus": "7-bit point count, stated as 1 to 127 although 0 decodes; a zero count is an empty table that must not be applied, encoders require 1 or more (TEDS-D033); 16 + 37*n bits; domain step 0.00153 %",
       "status": "planned"
     },
     {
@@ -190,7 +190,7 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 17,
       "annex_a_max_bits": 1268132,
-      "review_focus": "8-bit segment count and 7-bit term count per segment, stated from 1 although 0 decodes; 17 + sum(20 + 39*m_i) bits",
+      "review_focus": "8-bit segment count and 7-bit term count per segment, stated from 1 although 0 decodes; a zero count is flagged as empty and must not be applied, encoders require 1 or more (TEDS-D033); 17 + sum(20 + 39*m_i) bits",
       "status": "planned"
     },
     {
@@ -201,7 +201,7 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 15,
       "annex_a_max_bits": 4587,
-      "review_focus": "7-bit point count, stated as 1 to 127 although 0 decodes; frequency and amplitude only, no phase; 15 + 36*n bits",
+      "review_focus": "7-bit point count, stated as 1 to 127 although 0 decodes; a zero count is an empty table that must not be applied, encoders require 1 or more (TEDS-D033); frequency and amplitude only, no phase; 15 + 36*n bits",
       "status": "planned"
     },
     {
