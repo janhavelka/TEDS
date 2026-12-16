@@ -14,10 +14,14 @@ Preserve the distinction between ordinary, special, reserved and unresolved iden
 
 ## Source audit
 
-Review include/TEDS/BasicTEDS.h, src/BasicTEDS.cpp and docs/format-baseline.md. Require
-authorized Basic field definitions, the complete character table and the manufacturer
-assignment rules. Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+Review include/TEDS/BasicTEDS.h, src/BasicTEDS.cpp and docs/format-baseline.md. IEEE
+1451.4-2004 defines the Basic fields in 5.1.1 and Tables 2–3. Table 3 misprints two serial
+bit ranges; follow its field labels and the Table 2 widths. Chr5 is defined in 7.4.5.2.5
+and Table 9 (p. 35): 32 codes, space, A–Z, comma, period, slash, underscore and at sign
+(TEDS-S013). Table 2 limits the version letter to A–Z while the Annex J example uses a
+space; record the rule applied. IEEE maintains the manufacturer list (6.3.1, Annex J);
+require its reviewed revision. Keep disputed fields pending until the relevant normative
+definition and permitted use are confirmed.
 
 ## Complete implementation work
 
@@ -31,6 +35,13 @@ permitted use are confirmed.
   defined alternate layouts, unassigned values and unreviewed cases. Require independent
   fixtures per supported layout, otherwise stop and retain all raw bits. Never use a ROM
   serial or local example as a registered transducer identity.
+- The first 14 bits are a manufacturer or special use selector (6.3.1, Table 4,
+  pp. 18–19). 1 starts a Node-List, 2 free-form TEDS, 4 memory continued from the
+  previous node and 16383 skips the rest of the node; 10 and 14 are reserved by the beta
+  format; 0, 3, 5–9, 11–13 and 15–16 are future use. Only a manufacturer value 17–16381 is
+  followed by the 50-bit Basic remainder (6.5, p. 20). Writing 1, 2, 4 or 16383 creates a
+  special node, not an identity (TEDS-S005). 16382 marks a user-defined template; the text
+  does not say where the manufacturer's Basic TEDS then is (TEDS-S002).
 
 ## Verification and exit criteria
 

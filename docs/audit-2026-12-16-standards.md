@@ -13,8 +13,9 @@ Six parallel reviews covered the 1451.4 record format, Annex A templates,
 the ISO comparison, 1451.0, the family catalogue and storage. The lead
 rechecked every high-severity item against the text. The OpenAI auditor
 was not used: it refuses ignored files that hold licensed material, and
-that setting was left in place. No repository fact was changed by this
-audit. The open items feed the [pre-promptset](prompts/pre/README.md).
+that setting was left in place. The corrections were applied in a
+separate change; [Status](#status) lists what remains open. The open items
+feed the [pre-promptset](prompts/pre/README.md).
 
 ## Summary
 
@@ -38,7 +39,7 @@ Severity: **high** produces wrong bytes, wrong behaviour or a wrong
 normative claim; **medium** is an unsupported or misleading claim or a
 missing constraint; **low** is wording or a locator. Owner names the
 [pre-promptset](prompts/pre/README.md) package or stage that should act.
-Every finding is open.
+[Status](#status) gives the result after the corrections.
 
 ### Code and existing behaviour
 
@@ -141,6 +142,24 @@ The repository and tutorial values match for every template they cover.
 | TEDS-S066 | low | Only 1451.2-1997 listed. | IEEE 21451-001 cites draft P1451.2 serial point-to-point work. | P6 |
 | TEDS-S067 | low | 1451.1.6 carries TEDS; 21451-001 is signal treatment. | 1451.1.6 carries 1451.0-2024 TEDS, but its D-OP form is not a TEDS image. 21451-001 defines a TADS that is not a TEDS. | P6 |
 | TEDS-S068 | low | Projects in the history table. | 1451.0-2024 calls several projects “IEEE Std”; that is not evidence of publication. | P6 |
+
+## Status
+
+Fixed means the code follows the standard, or the documents and stage
+prompts now state the normative fact with its locator. A recorded fact is
+source evidence, not an implemented codec or a passing test.
+
+| Status | Findings |
+| --- | --- |
+| Fixed in code | S001: special first values stop at bit 14 (TEDS-D025) |
+| Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S034–S037, S040, S042, S043, S047, S049, S061–S065, S067, S068 |
+| Fact recorded, decision open | S002 where Basic TEDS sits after 16382; S004 rename of the `Legacy` API (P1); S011 extended selector 0 conflict; S014 encoder rounding; S024 zero calibration count; S030 and S033 storage profile and provisioning (P4); S031 on-media marker (P4); S032 Node-List count and list node data; S041 shared framer (P2); S044 required EUAS; S045 location layout; S046 XML or binary Security and TimeSync; S048 1451.0 image model (P1); S050 SubSum type and offset base; S060 shared ISO codec (P2); S066 P1451.2 status |
+
+Found while applying the corrections: Table A.5 prints 350 bits as the
+Template 28 maximum, while its listing allows 355; the 1451.0 Name TEDS
+field types differ between Table 44 and 6.11.2; 1451.1.6 contradicts itself
+on headers in C-OP text TEDS (6.4.10 and 7.3.5). Each is recorded where it
+applies.
 
 ## Confirmed
 

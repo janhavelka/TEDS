@@ -14,10 +14,15 @@ of template 33 independently of other sensor and calibration definitions.
 
 ## Source audit
 
-Read docs/templates.md, docs/teds-memory-budget.md and data/templates-1451-4-2004.json. Obtain
-the authorized 2004 bridge definition and independent branch examples. Treat published bit
-budgets as estimates. Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+Read docs/templates.md, docs/teds-memory-budget.md and data/templates-1451-4-2004.json.
+Template 33 is defined in IEEE 1451.4-2004 Table A.10 (p. 153) and its Annex A listing;
+21451-4:2010 is identical. Electrical precision Case 0 is an 11-bit ConRes from −1 in steps
+of 0.001 V/V, reaching 1.046 V/V: FUTEK matches, the public tutorial is wrong by 10³
+(TEDS-S020). The audit evaluates 209–251 body bits, including the 8-bit ID, from the
+listing. The A.2 worked example matches no template; do not use it. The 6-bit physical
+measurand defines codes 0–45 only (TEDS-S028). Obtain independent branch examples. Keep
+disputed fields pending until the relevant normative definition and permitted use are
+confirmed.
 
 ## Complete implementation work
 

@@ -14,15 +14,19 @@ terms. Retain coefficient representation, domain and ordering.
 
 ## Source audit
 
-Review docs/ieee1451-4.md, docs/templates.md and docs/teds-memory-budget.md. Require
-authoritative template 41 definitions for coordinate scales, power encoding, exceptional
-values, term counts and segment boundaries. Keep disputed fields pending until the relevant
-normative definition and permitted use are confirmed.
+Review docs/ieee1451-4.md, docs/templates.md and docs/teds-memory-budget.md. Template 41 is
+defined in IEEE 1451.4-2004 Table A.19 and its Annex A listing. The listing gives a 13-bit
+segment start from 0 in steps of 0.0123 % and a 7-bit power from −32 to +31 in steps of
+0.5 (TEDS-S022). The Annex B example prints a different tolerance and is not
+authoritative. The tables say “1 to N” for segment and term counts but print minima for a
+count of 0, and StructArray reads any count (7.3.4); record the count rule applied
+(TEDS-S024). Keep disputed fields pending until the relevant normative definition and
+permitted use are confirmed.
 
 ## Complete implementation work
 
-- Resolve the documented bit-width conflicts before implementing affected fields. Record
-  independent limit cases and the applicable rule for each.
+- Implement the listing widths and ranges, not the Annex B example. Record independent
+  limit cases and the applicable rule for each.
 - Validate each nested count using the remaining bits and caller limits. Accumulate total size
   with checked arithmetic. Preserve coefficients, powers and intervals without evaluating a
   sensor correction.

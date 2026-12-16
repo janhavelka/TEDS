@@ -16,7 +16,9 @@ transducer access and addressing in consumers.
 
 Inspect `docs/standards-map.md` and `docs/teds-standards-catalog.md`. Verify each authorized
 publication and its block definitions independently. Treat the historical NIST diagram as
-inventory guidance.
+inventory guidance. ISO/IEC/IEEE 21451-2:2010 was prepared as IEEE 1451.2-1997 and adopted
+by fast track; its body reproduces the IEEE pages (TEDS-S060). Cite this text comparison
+as equivalence evidence; it does not replace per-edition captures.
 
 ## Complete implementation work
 

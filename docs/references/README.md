@@ -18,14 +18,14 @@ The register now has 93 entries.
 
 | Source | Access / use |
 | --- | --- |
-| [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) | Official catalogue; full text requires authorized access |
-| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | Current ISO catalogue edition, confirmed 2022; obtain licensed text |
-| [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active common-function edition; full text and schema rights/revision needed |
-| [Mixed-mode interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf) | Public bit map, page checksum and single DS2430A layout |
-| [Template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf) | Public template inventory, field-size research; not complete Annex A |
+| [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) | Official catalogue; licensed copy held by the owner outside the repository |
+| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | Current ISO catalogue edition, confirmed 2022; fast-track reprint of IEEE 1451.4-2004 (deltas in the catalogue); licensed copy held outside the repository |
+| [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active common-function edition; licensed copy held outside the repository; schema rights and revision still to review |
+| [Mixed-mode interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf) | Public bit map, page checksum and single DS2430A layout; the normative rules are IEEE 1451.4-2004, 5.1.2 and 6.2.2 |
+| [Template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf) | Public template inventory, field-size research; not complete Annex A. Its Template 33 Case 0 range is 10³ smaller than IEEE 1451.4-2004, Table A.10. |
 | [TDL tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf) | Informative syntax. Review Clause 7 and applicable normative definitions. |
 | [MMF storage guide](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf) | Concrete physical mapping examples |
-| [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Vendor transcription of the ISO/IEC/IEEE 21451-4:2010 template tables; not an independent derivation |
+| [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Vendor transcription of the ISO/IEC/IEEE 21451-4:2010 template tables; not an independent derivation. Its Template 33 Case 0 range matches IEEE 1451.4-2004, Table A.10. |
 | [IEEE manufacturer-ID guidance](https://standards.ieee.org/products-programs/regauth/manid/) | Registration and production identity |
 | [Official 1451.0 schema project](https://opensource.ieee.org/1451/1451.0-schema/) | Linked by IEEE; exact contents/revision/license still to review |
 
@@ -33,7 +33,17 @@ The [standards catalogue](../teds-standards-catalog.md) contains the wider IEEE/
 family inventory, companions and projects. The [template index](../../data/templates-1451-4-2004.json)
 and [memory budgets](../teds-memory-budget.md) document what the public research
 supports and where it stops. Catalogue status of the three main standards was
-rechecked 2026-12-15; not every inherited external URL was re-opened.
+rechecked 2026-12-15; not every inherited external URL was re-opened. On
+2026-12-16 the facts were checked against licensed copies held by the owner
+and kept outside the repository; see the
+[standards audit](../audit-2026-12-16-standards.md).
+
+The 2004 IEEE 1451.4 TDL startup kit has no stable public https address in
+this register, so it has no source entry. Its `Annex A Templates.tdl` adds a
+15-bit field to Template 28 that neither IEEE 1451.4-2004 nor
+ISO/IEC/IEEE 21451-4:2010 has: 131–370 bits instead of 116–355. Its other
+templates match the 2004 listings. The kit carries only a disclaimer, no
+license. Annex A (normative) governs.
 
 ## Publication policy
 

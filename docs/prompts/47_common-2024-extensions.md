@@ -16,7 +16,12 @@ interface interpretation.
 
 Trace `data/records-1451-0-2024.json` through the authorized edition and referenced interface
 documents. Check revision and reuse terms before adopting any external schema. Record
-additional normative types beyond the 19 research topics.
+additional normative types beyond the 20 research topics. Table 72 (p. 239) defines access
+codes 1–17 and manufacturer codes 128–255; the topics lack the Location and Title TEDS
+(code 11), and the Commands TEDS (code 10) is text-based (TEDS-S042). 5.6 and 6.15 call the
+Geographic Location TEDS text-based, yet Table 47 gives a binary layout without a
+coordinate system (TEDS-S045). The Security and TimeSync TEDS have binary layouts in 6.14
+and 6.16, filled in by member standards; the informative annexes show XML (TEDS-S046).
 
 ## Complete implementation work
 
@@ -24,8 +29,9 @@ additional normative types beyond the 19 research topics.
   units. Preserve language, coordinate system, quantity qualifiers and identity. Disable
   network and external entity resolution.
 - Handle application, manufacturer, PHY, security and time metadata by exact owner and
-  version. Retain opaque bytes for unsupported profiles. Keep live trust, clock quality and
-  radio operation outside the codec.
+  version. Retain opaque bytes for unsupported profiles. A generic system shall not parse a
+  manufacturer-defined TEDS (6.12). Keep live trust, clock quality and radio operation
+  outside the codec.
 - Verify language directories, encodings, aliases, byte extents and schema versions
   independently. Bound the total text budget across nested content. Preserve unrecognized
   language blocks and original text bytes. Check schema provenance, generator permissions and

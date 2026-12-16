@@ -14,10 +14,15 @@ capacitive microphone as three distinct sensor arrangements.
 
 ## Source audit
 
-Inspect docs/templates.md, docs/ieee1451-4.md and data/templates-1451-4-2004.json. Require
-each authorized definition, especially complete Annex A material for 28 and 29. Confirm
-permitted use of fixtures. Keep disputed fields pending until the relevant normative
-definition and permitted use are confirmed.
+Inspect docs/templates.md, docs/ieee1451-4.md and data/templates-1451-4-2004.json. IEEE
+1451.4-2004 Annex A defines all three IDs in Tables A.4, A.5 and A.6 and their listings
+(TEDS-S023). Template 28 selects one of three arrangements with a 2-bit field, including a
+preamplifier-only branch with an optional appended microphone identity (TEDS-S027). It is
+variable-length: a String5 field and embedded 64-bit identities give 116–355 body bits.
+Template 27 spans 104–193 bits and Template 29 is a fixed 122 bits. The TDL startup kit
+adds a 15-bit field to Template 28 that neither edition has (TEDS-S026). Confirm permitted
+use of fixtures. Keep disputed fields pending until the relevant normative definition and
+permitted use are confirmed.
 
 ## Complete implementation work
 

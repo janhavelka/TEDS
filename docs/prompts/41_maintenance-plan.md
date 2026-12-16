@@ -16,7 +16,10 @@ Produce an exact reviewable update without issuing a hardware command.
 Use the reviewed record editor, [consumer integration](../consumer-integration.md), the
 selected storage-mapping specification and an independent image for a supported sensor.
 Prefer bridge template 33 when available. Read the current profile region and authorization
-contracts. Use a fake owner for this stage.
+contracts. Use a fake owner for this stage. IEEE 1451.4-2004 starts the TEDS at the first
+byte of a node's data memory, checksums all data memory in 32-byte pages and assigns the
+remainder to the TEDS (5.1.2, 6.2.2, 6.3.1). A nonzero page origin or partial allocation
+is a project profile, not a 1451.4 image; label such cases (TEDS-S030).
 
 ## Complete implementation work
 

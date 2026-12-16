@@ -15,7 +15,10 @@ independent sensors on one wire distinct from a single multi-node record.
 ## Source audit
 
 Inspect the reviewed node rules, read adapter, actual driver fake and connection contract. Use
-an independently sourced multi-node fixture for the chosen edition.
+an independently sourced multi-node fixture for the chosen edition. IEEE 1451.4-2004 defines
+the node rules in 4.2.2, 6.3–6.4 and Figures 5–6 (TEDS-S032): there is no terminator,
+reading ends with the Node-List node, and first values 4 and 16383 mark continued and
+skipped node memory. Stage 37 records the interpretation of the ambiguous count field.
 
 ## Complete implementation work
 

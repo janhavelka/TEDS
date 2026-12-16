@@ -16,8 +16,11 @@ Keep executable input, implicit downloads and parser dependencies out of the emb
 
 Read docs/architecture.md, docs/ieee1451-4.md and docs/references/sources.json. Require the
 reviewed Clause 7 grammar, applicable annexes, corrections and file usage rights before
-assigning semantics. Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+assigning semantics. Annex C gives the formal TDL grammar but is informative. The 2004 TDL
+startup kit's `Annex A Templates.tdl` matches the 2004 listings except Template 28, where it
+adds a 15-bit calibration-initials field that neither edition has; the kit carries no
+licence beyond a disclaimer (TEDS-S026). Keep disputed fields pending until the relevant
+normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
@@ -27,10 +30,11 @@ permitted use are confirmed.
   access rules. Reject ambiguous references, cycles and unsupported constructs explicitly.
 - Keep template-file integrity checks separate from storage checksums. Emit a versioned
   intermediate representation only after whole-file validation.
-- Select the declared TDL version and check the exact grammar and definition controls against
-  the applicable clauses and annexes. Track normative constructs and informative examples
-  separately. Resolve imports only within explicitly supplied, reviewed inputs, with cycle,
-  byte and depth budgets across the entire graph.
+- Select the declared TDL version (7.2.6, Table 5: 0 beta, 1 draft 0.9, 2 the 2004 edition)
+  and check the exact grammar and definition controls against the applicable clauses and
+  annexes. Track normative constructs and informative examples separately. Resolve imports
+  only within explicitly supplied, reviewed inputs, with cycle, byte and depth budgets
+  across the entire graph.
 
 ## Verification and exit criteria
 

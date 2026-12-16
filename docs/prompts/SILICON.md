@@ -7,7 +7,7 @@ the limits between a codec, a memory driver and a board owner.
 | --- | --- |
 | Logical bytes or a file | Edition, bit boundary, immutable original, origin and integrity evidence |
 | Simple paged mapping | Selected pages, payload and checksum positions, spare bits and excluded regions |
-| Legacy DS2430A | Separate application-register and ordinary bytes with cross-region integrity |
+| Application register (DS2430A) | Locked one-time-programmable register before the data page, one checksum over both (IEEE 1451.4-2004, 5.1.2, 6.2.2) |
 | Multiple devices | Node order, links, identities, mapping, generation and per-region integrity |
 | Class 2 or Class 1 | Separate fixture, electrical behavior, switching ownership and reader results |
 

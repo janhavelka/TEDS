@@ -1,158 +1,167 @@
 {
   "schema_version": 1,
   "edition_tag": "Ieee1451_0_2024",
-  "scope": "Public-source review topics, including containers and subtypes. Not a normative enumeration, access-code table or implementation.",
+  "scope": "Project review topics for IEEE 1451.0-2024 TEDS, including one container topic. Review text gives the Table 72 access code and clause locators. Not a copy of Table 72, a field inventory or an implementation.",
   "topics": [
     {
       "id": "framing",
       "name": "Envelope and TEDS ID",
       "group": "shared",
-      "source": "TEDS-REF-CAD375A2A0",
-      "review": "Size, identifier, tuple widths, integrity and unknown content",
-      "status": "unverified"
+      "source": "IEEE1451-0",
+      "review": "6.1-6.3, pp. 80-83: UInt32 length of data block plus checksum; UInt16 ones' complement of the 16-bit octet sum from the first length octet; most significant octet first; 5-octet identifier (Table 11) whose tuple-length octet sets every other tuple length field. 2007 uses 4 octets (8.3, Table 41). Errata not checked.",
+      "status": "reviewed",
+      "evidence": "docs/audit-2026-12-16-standards.md"
     },
     {
       "id": "meta",
       "name": "Meta",
       "group": "module",
-      "source": "TEDS-REF-3B9F255735",
-      "review": "UUID, timing, groups and channel inventory",
+      "source": "IEEE1451-0",
+      "review": "Access code 1, binary, required (6.4, 5.6). UUID type 4 is 16 octets (6.4.2.2, 7.2; 10 in 2007). Check time-outs, channel count, groups and proxies; Table 14 lists the UInt16 channel number as 1 octet.",
       "status": "unverified"
     },
     {
       "id": "channel",
       "name": "TransducerChannel",
       "group": "channel",
-      "source": "IML-CHANNEL",
-      "review": "Input or output, units, range, uncertainty, sample representation and timing",
+      "source": "IEEE1451-0",
+      "review": "Access code 3, binary, required (6.5, 5.6). Input or output, units, range, uncertainty, sample representation and timing. Table 19 lists series units as 11 octets; 6.5.2.31 gives 10.",
       "status": "unverified"
     },
     {
       "id": "name",
       "name": "User transducer name",
       "group": "label",
-      "source": "IML-NAME",
-      "review": "Text representation and access scope",
+      "source": "IEEE1451-0",
+      "review": "Access code 12, required (6.11, 5.6). Format 0 is user-defined, 1 is the 6.9 text structure (Table 45). Table 44 gives field types 4 and 5, 6.11.2 gives 10 and 11; Annexes O.4 and Q.4 store the name untagged.",
       "status": "unverified"
     },
     {
       "id": "phy",
       "name": "Physical interface",
       "group": "interface",
-      "source": "IML-PHY",
-      "review": "Resolve the interface edition and PHY profile before interpreting",
+      "source": "IEEE1451-0",
+      "review": "Access code 13, required (6.13, 5.6). The member standard owns the layout. 1451.5-2007 uses a 4-octet identifier (5.3.1, Table 3); 6.13.2.1 expects the 5-octet form of 6.3.",
       "status": "unverified"
     },
     {
       "id": "calibration",
       "name": "Calibration",
       "group": "channel",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Transform direction, dependencies, counts and validity domain",
+      "source": "IEEE1451-0",
+      "review": "Access code 5, binary (6.6). LstCalDt is a 10-octet TimeInstance; CalInrvl an 8-octet TimeDuration in nanoseconds times 2^16 (6.6.3.2-6.6.3.3, 4.11). A 2007 interval has the same width and another encoding. Table 34 lists UInt16 element and channel numbers as 1 octet.",
       "status": "unverified"
     },
     {
       "id": "frequency",
       "name": "Frequency response",
       "group": "channel",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Point order, scale, phase, frequency units and bounds",
+      "source": "IEEE1451-0",
+      "review": "Access code 8, binary (6.7). Point order, scale, phase, frequency units and bounds.",
       "status": "unverified"
     },
     {
       "id": "transfer",
       "name": "Transfer function",
       "group": "channel",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Resolve exact semantics separately from commands",
+      "source": "IEEE1451-0",
+      "review": "Access code 9, binary (6.8). Keep separate from the Commands TEDS.",
       "status": "unverified"
     },
     {
       "id": "commands",
       "name": "Commands",
       "group": "extension",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Resolve command schema and access code, never execute embedded data",
+      "source": "IEEE1451-0",
+      "review": "Access code 10, text-based (Table 72, 5.6.2.5, 6.9). The Annex H example is informative. Never execute embedded data.",
       "status": "unverified"
     },
     {
       "id": "text",
       "name": "Text-based records",
       "group": "container",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Language directory, encoding, block sizes and schema revision",
+      "source": "IEEE1451-0",
+      "review": "Structure of codes 2, 4, 6, 10, 11 and 14 (6.9.2, Table 40, p. 151): TLV language directory, SubSum, then untagged XML blocks located by offset, each with a UInt16 sum. SubSum type 12 or 14 and the offset base need a decision.",
       "status": "unverified"
     },
     {
       "id": "meta-id",
       "name": "Meta identification",
       "group": "text",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Module identification text",
+      "source": "IEEE1451-0",
+      "review": "Access code 2, text-based (Table 72, 5.6.2.6, 6.9). Module identification text; the Annex E example is informative.",
       "status": "unverified"
     },
     {
       "id": "channel-id",
       "name": "Channel identification",
       "group": "text",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Channel identification text",
+      "source": "IEEE1451-0",
+      "review": "Access code 4, text-based (Table 72, 5.6.2.6, 6.9). Channel identification text; the Annex F example is informative.",
       "status": "unverified"
     },
     {
       "id": "calibration-id",
       "name": "Calibration identification",
       "group": "text",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Calibration provenance text",
+      "source": "IEEE1451-0",
+      "review": "Access code 6, text-based (Table 72, 5.6.2.6, 6.9). Calibration provenance text; the Annex G example is informative.",
+      "status": "unverified"
+    },
+    {
+      "id": "location-title",
+      "name": "Location and title",
+      "group": "text",
+      "source": "IEEE1451-0",
+      "review": "Access code 11, text-based (Table 72, 6.9); TitleTEDS in 2007 Table 17. The Annex I example is informative.",
       "status": "unverified"
     },
     {
       "id": "location",
       "name": "Geographic location",
       "group": "text",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Coordinate reference system, precision and permissions",
+      "source": "IEEE1451-0",
+      "review": "Access code 14. 5.6.2.7 requires a GML point with srsName; 6.15 Table 47 gives binary dimension, latitude, longitude and elevation without a coordinate system. 2007 has the text form only. The form needs a decision.",
       "status": "unverified"
     },
     {
       "id": "units",
       "name": "Units extension",
       "group": "text",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Link unit context to channel dimensions and measurand",
+      "source": "IEEE1451-0",
+      "review": "Access code 15, text-based (Table 72, 5.6.2.8). TransducerChannel field type 60 names the extension's access code (6.5.2.17). Link unit context to channel dimensions and measurand.",
       "status": "unverified"
     },
     {
       "id": "application",
       "name": "End user application",
       "group": "extension",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Opaque data, exact extent, owner and access policy",
+      "source": "IEEE1451-0",
+      "review": "Access code 7 (6.10, Table 43): user-defined EndUserData. Table 72 marks it required; 5.6 and 6.10 call it optional.",
       "status": "unverified"
     },
     {
       "id": "manufacturer",
       "name": "Manufacturer-defined",
       "group": "extension",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Vendor, schema version, opaque fallback and permissions",
+      "source": "IEEE1451-0",
+      "review": "Access codes 128-255 (Table 72, 6.12). A generic system shall not parse them unless the Query TEDS text attribute (Table 74) admits the 6.9 structure. Preserve the bytes.",
       "status": "unverified"
     },
     {
       "id": "security",
       "name": "Security",
       "group": "interface",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Algorithm and version metadata, distinct from authenticated state",
+      "source": "IEEE1451-0",
+      "review": "Access code 16, new in 2024 (6.14, Table 46): level octet, standard count, name and version octets. Member standards own the codes; the Annex K XML is informative. Distinct from authenticated state.",
       "status": "unverified"
     },
     {
       "id": "time",
       "name": "Time synchronization",
       "group": "interface",
-      "source": "TEDS-REF-F2899E7AE9",
-      "review": "Protocol and version metadata, distinct from measured clock state",
+      "source": "IEEE1451-0",
+      "review": "Access code 17, new in 2024 (6.16, Table 48): name and version octets. Member standards own the codes; the Annex L XML is informative. Distinct from measured clock state.",
       "status": "unverified"
     }
   ]

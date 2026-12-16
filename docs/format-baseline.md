@@ -1,10 +1,14 @@
 # Mixed-mode TEDS: format baseline
 
-Source evidence: [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf),
-printed pages 8–10 (figures 5 and 6), and [template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf),
-pages 1–3. These are public explanatory sources, not the complete normative
-edition. IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010 require normative
-comparison and independent images before a conformance claim.
+Normative source: IEEE 1451.4-2004, checked against the licensed text in the
+[standards fact audit](audit-2026-12-16-standards.md). ISO/IEC/IEEE
+21451-4:2010 reprints that text with the same page numbers. Locators below
+name the IEEE edition. The [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf),
+printed pages 8–10 (figures 5 and 6), and the [template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf),
+pages 1–3, remain public explanations; where they differ, the standard
+governs. A recorded clause fact is source evidence, not implemented
+behaviour, a passing test or a conformance claim. A conformance claim still
+needs independent images.
 
 ## Implemented primitives
 
@@ -19,10 +23,10 @@ a frozen release contract.
 | inspectPrefix / inspectPrefixBits | Explicit byte or bit limit and 2004-layout selection, raw identity and the first selector or standard ID when available. See [stop reasons](reader-api.md). |
 | readUnsigned / writeUnsigned | 1–64 bits, LSB-first within bytes and field. Explicit byte count and bit offset. Reject invalid width, overflowing offset, short buffer and unrepresentable writes before changing output. |
 | decodeBasicRaw / encodeBasicRaw | Pack/unpack the fixed eight logical bytes; keep raw five-bit version-letter code and reserved manufacturer patterns. No implicit character table or normative validity claim. |
-| isOrdinaryManufacturerId | Numeric range helper (17 through 16381); not proof of registration or identity. |
-| checksum8 / checksum8Valid | Additive two's-complement checksum. Generation on empty input returns zero. Verification requires at least one byte. |
+| isOrdinaryManufacturerId | Numeric range helper (17 through 16381, Table 2 and 6.3.1); not proof of registration or identity. |
+| checksum8 / checksum8Valid | Additive two's-complement checksum (6.2.2). Generation on empty input returns zero. Verification requires at least one byte. |
 | encodePage / decodePage | Explicit selected 32-byte image mapping; checksum at byte zero, 31 logical bytes. Reject bad checksum before modifying payload. |
-| encodeLegacyPage / decodeLegacyImage | Single DS2430A arrangement, separate 8-byte application register plus 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs OTP. |
+| encodeLegacyPage / decodeLegacyImage | Application-register arrangement of 5.1.2 and 6.2.2, as on the DS2430A: separate 8-byte register plus one 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs or locks the OTP register. The `Legacy` names predate the normative review. |
 | planPagedStorage | Calculate logical rounded bytes, available payload, required physical bytes and pages, fit and exact spare capacity under the simple 32/31 mapping. Does not determine record grammar, node-list overhead or partitions. |
 
 Result arguments remain unchanged on failure. Read scratch is temporary and may change. Raw buffer pointers
@@ -30,6 +34,9 @@ must address the declared number of bytes; no portable API can check the actual
 size of a caller's allocation.
 
 ## Basic identity bit map
+
+Source: 5.1.1, Tables 2 and 3 (pp. 10–12). Basic TEDS and all other TEDS
+data are written and read lsb first.
 
 | Offset from logical stream start | Width | Meaning |
 | ---: | ---: | --- |
@@ -39,39 +46,123 @@ size of a caller's allocation.
 | 34 | 6 | Version number |
 | 40 | 24 | Transducer serial number |
 
-Bit offset zero is the least significant bit of the first logical byte. Reserved
-manufacturer values are not ordinary transducer IDs and may have special
-format meaning. Decode raw values without claiming a valid sensor. The
-Chr5 character mapping, reserved cases and normative semantic validation are
-deliberately pending; preserve the five-bit code. Do not confuse the Basic TEDS
-serial with a 1-Wire ROM or firmware board identity.
+Bit offset zero is the least significant bit of the first logical byte. Do
+not confuse the Basic TEDS serial with a 1-Wire ROM or firmware board
+identity.
 
-## Next sections and scalar types
+The first 14 bits are the manufacturer or special use selector (6.3.1,
+Table 4, pp. 18–19). Values 17–16381 name a manufacturer from the IEEE list;
+only then do the other 50 Basic TEDS bits follow (6.5, p. 20). The special
+values are:
 
-The public tutorial describes a two-bit descriptor selector, an eight-bit
-standard-template identifier when the selector denotes an IEEE template, and
-an extended final selector for user data. Complete selector, termination and
-unknown-section handling require the normative edition. A template's constants
-may consume no bits. Stored fields can cross byte boundaries.
+- 1: this node holds the Node-List.
+- 2: the rest of the memory is free-form TEDS outside this standard.
+- 4: the rest of the memory continues the previous node's memory; the
+  selector itself is not appended.
+- 16382: a user-defined template added to a transducer that has a
+  manufacturer's Basic TEDS. The manufacturer test of Figure 7 also admits
+  it, but the text does not say where that Basic TEDS is.
+- 16383: do not read the rest of this node; continue with the next node in
+  the Node-List.
+- 10 and 14 were used by the beta format and shall not be used. 0, 3, 5–9,
+  11–13 and 15–16 are reserved for future use.
 
-The standard-template research identifies unsigned integers, Chr5, ASCII,
-date (days from 1998-01-01), single-precision values, linear and logarithmic
-compressed resolution encodings, and enumerations. Do not implement guessed
-rounding, saturation, invalid values or range endpoint behavior. Record each
-type's normative mapping, unit interpretation and tests. The
-[template catalogue](templates.md) lists the tutorial’s Table 2 identifiers. See the [clause map](ieee1451-4.md) for conflicting ranges and registration limits.
+Chr5 (7.4.5.2.5, Table 9, p. 35) defines all 32 codes: 0 is a space, 1–26
+are A–Z and 27–31 are five punctuation characters. Table 2 limits the Basic
+TEDS version letter to A–Z, but the J.2 example uses a space. The current
+API keeps the raw five-bit code; no character conversion or validity rule is
+implemented.
+
+## Record structure
+
+After the Basic TEDS, a 2-bit selector of descriptor comes before each
+template, and a new one shall follow after every template (6.5 and Figure 7,
+pp. 20–21). Its values (6.5.1, pp. 21–22):
+
+- 0: an IEEE template follows. Its template ID has 8 bits (7.2.2 and the
+  A.5 listings). The 2004 edition defines IDs 25–43 (Table A.1, p. 126); no
+  2004 text assigns 0–24. The template tutorial attributes lower IDs to
+  draft 0.9 templates.
+- 1: a template of the manufacturer named by the Basic TEDS follows. That
+  manufacturer's description file defines the ID width (7.2.2).
+- 2: a new 14-bit manufacturer or special use selector follows, then a
+  template of that owner. With 16382 the user defined the template, and the
+  user-defined TEDS shall include a validation code for its description file.
+- 3: a 1-bit extended selector follows. Value 1 means 7-bit ASCII user data
+  in all remaining bits (Figure 7). Value 0 is called a free-form TEDS in
+  6.5.1 but an Embedded Template in 6.5 and Figure 7; the text conflicts, and
+  it gives that section no length.
+
+A.2 (p. 127) makes the Basic TEDS, the selector before the template, the
+template ID, the selector after it and the extended selector a required
+minimum. There is no other terminator. User data after extended selector 1
+has no length field and runs to the end of the memory (Figure 7, 7.4.12.1).
+The standard calls a sequence of templates template concatenation (7.2.3),
+for example an IEEE template, then a manufacturer template, then a user
+template. A parsing error invalidates that template and all later ones;
+earlier templates stay valid (7.2.4). Equally tagged properties in different
+concatenated templates stay separate (7.4.13).
+
+A property with an assigned value reads no bits, whatever its bit count
+(7.4.8). Stored fields can cross byte boundaries. SelectCase reads its width
+and runs the matching case (7.3.3). Some Annex A selectors leave codes
+without a case, and 7.3.3 does not say what a reader does with them.
+
+## Scalar types
+
+Clause 7.4.5 and Table 7 (pp. 32–38) define the data types:
+
+- UnInt is an unsigned integer. Date counts days from 1998-01-01, which is
+  day 0. For both, all ones means the property is not used. The note on the
+  14-bit Date range understates it; do not copy it into fixtures.
+- Bit_Digit is a 2-bit code for 0, 1, x or comma (Table 8); BitBin is an
+  array of them. ASCII uses 7 bits per character and Unicode 16.
+- String5, String7 and String16 read a length field of the stated width,
+  then that many Chr5, ASCII or Unicode characters (7.4.5.2.8).
+- ConRes is start + step × code, linear over codes 0 to 2^b − 2
+  (7.4.5.3.3). ConRelRes is start × (1 + 2 × tolerance)^code over the same
+  codes (7.4.5.3.4). Single is the IEEE 754 single-precision value
+  (7.4.5.3.5). For all three, all ones means NaN, and the property shall not
+  be used (7.4.5.3).
+- An enumeration stores the zero-based position in its Enumerate list
+  (7.4.5.4).
+
+The standard does not specify how an encoder rounds a physical value to a
+code, or what it does with an out-of-range value. Record a decision before
+encoding; do not guess. None of these type mappings is implemented yet. The
+[template catalogue](templates.md) lists the Annex A templates. The
+[clause map](ieee1451-4.md) records corrected tutorial ranges and the open
+points in the text.
 
 ## Physical image rules
 
 A simple single-node page contains one checksum and 31 logical bytes. The
-checksum makes the sum of the 32 bytes zero modulo 256. The single DS2430A
-application register is logically prepended, and its eight bytes also
-participate in the data-page checksum. These are distinct from the 1-Wire
-device's bus CRC. A valid checksum is not a valid or authenticated TEDS record.
+checksum makes the sum of the 32 bytes zero modulo 256 (6.2.2, p. 16). In
+1451.4 the TEDS starts at the first byte of the node's data memory, the whole
+data memory is split into checksummed 32-byte pages, and the first 14 logical
+bits are the selector (5.1.2, 6.2.2, 6.3.1). Selecting a subset of pages, a
+partition or a nonzero start page is a project profile, not 1451.4.
+
+When a node has a one-time-programmable application register, Basic TEDS
+shall occupy it, and the first page checksum covers the register and the
+first page (5.1.2, 6.2.2, pp. 11 and 16). The DS2430A is the example device
+5.1.2 names. The register comes first in the logical stream. 9.2.7 and the
+informative Annex E list main memory before the register; follow 5.1.2. A
+locked register means 1451.4 Basic TEDS and an unlocked one means data that
+is not 1451.4 (5.1.2), so a conforming image needs the irreversible lock.
+These checksums are distinct from the CRC of the node's 64-bit URN (5.4). A
+valid checksum is not a valid or authenticated TEDS record.
 
 The 32-byte page helper transforms exactly one page; it does not choose which
 pages are TEDS pages or identify a node. It does not strip unknown metadata,
-fill memory, change protection or authorize a write. Multi-node arrangements
-must be implemented separately with reviewed node-list semantics. The
-[capacity note](teds-memory-budget.md) records planning assumptions and
-the difference between logical and physical images.
+fill memory, change protection or authorize a write.
+
+A transducer with more than one node has exactly one Node-List, in the node
+whose selector is 1; it lists the 64-bit URNs of the other nodes, whose
+memory counts as contiguous in list order (4.1, 4.2.2, 6.3, Figure 5).
+Assembly appends each listed node's memory, uses selectors 4 and 16383, and
+ends after the last listed node; there is no terminator (6.4, Figure 6). The
+Node-List count field and the position of the list node's own TEDS data are
+ambiguous in the text. Multi-node assembly is not implemented. The
+[capacity note](teds-memory-budget.md) records the planning budget and the
+difference between logical and physical images.

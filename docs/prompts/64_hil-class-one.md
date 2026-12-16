@@ -14,7 +14,13 @@ Evaluate a Class 1 binding separately from the Class 2 port and the portable for
 ## Source audit
 
 Require a reviewed board-specific analog and digital switching design, documented operating
-limits and an approved fixture. Inspect the selected edition's Class 1 requirements.
+limits and an approved fixture. Inspect the selected edition's Class 1 requirements. IEEE
+1451.4-2004 defines them in 8.1.2.1, 8.2.1, 8.3.1 and 8.4.1 with Tables 17, 19 and 20.
+Class 1 carries the analog signal and TEDS data sequentially on one connection, enters
+Digital Mode by reversing the supply polarity, uses inverted logic (0 V = 0, −5 V = 1) with
+a current-limited supply and has three topologies: shared signal, shared power and shared
+return wire (Figures 10–12). The standard's bridge example is Class 2, not Class 1
+(Figure 14; TEDS-S034).
 
 ## Complete implementation work
 
@@ -23,9 +29,10 @@ limits and an approved fixture. Inspect the selected edition's Class 1 requireme
   state. Capture interrupted-operation cleanup using approved methods.
 - Record electrical evidence independently from the decoder output. Use simulated failure
   injection when real equipment would be at risk.
-- Use a named reader and independently known bridge fixture. State the applicable electrical
-  clauses and measure each transition against their limits. Label unqualified experimental
-  bindings explicitly. Keep the two-editor product gate separate.
+- Use a named reader and independently known bridge fixture, and state which Class 1
+  topology it uses. State the applicable electrical clauses and measure each transition
+  against their limits. Label unqualified experimental bindings explicitly. Keep the
+  two-editor product gate separate.
 
 ## Verification and exit criteria
 

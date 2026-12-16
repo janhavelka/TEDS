@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "scope": "Published baselines and companions in the catalogue. Tags are project identifiers. The coverage ID refers to a full codec, never inferred from prefix support.",
   "entries": [
     {
@@ -25,7 +25,7 @@
       "role": "common",
       "edition_tag": "Iso21450_2010",
       "full_codec": "21450-2010",
-      "scope": "Compare with the 2007 edition"
+      "scope": "Fast-track reprint of the 2007 edition with reference updates"
     },
     {
       "publication": "IEEE 1451.2-1997",
@@ -41,7 +41,7 @@
       "role": "digital",
       "edition_tag": "Iso21451_2_2010",
       "full_codec": "21451-2-2010",
-      "scope": "Review digital block layout and access independently"
+      "scope": "Fast-track reprint of the 1997 edition; review block layout and access"
     },
     {
       "publication": "IEEE 1451.3-2003",
@@ -57,7 +57,7 @@
       "role": "mixed-mode",
       "edition_tag": "Ieee1451_4_2004",
       "full_codec": "1451-4-2004-full",
-      "scope": "Packed Basic, template chains, user area and storage mappings"
+      "scope": "Packed Basic, template concatenation, user data and storage mappings"
     },
     {
       "publication": "ISO/IEC/IEEE 21451-4:2010",
@@ -65,7 +65,7 @@
       "role": "mixed-mode",
       "edition_tag": "Iso21451_4_2010",
       "full_codec": "21451-4-2010",
-      "scope": "Compare mixed-mode clauses and annexes"
+      "scope": "Fast-track reprint of the 2004 edition; codec sharing open"
     },
     {
       "publication": "IEEE 1451.5-2007",
@@ -73,7 +73,7 @@
       "role": "wireless",
       "edition_tag": "Ieee1451_5_2007",
       "full_codec": "1451-5-2007",
-      "scope": "PHY and radio-specific records"
+      "scope": "PHY and radio-specific records on 1451.0-2007 TEDS framing"
     },
     {
       "publication": "IEEE 1451.7-2010",
@@ -89,7 +89,7 @@
       "role": "rfid",
       "edition_tag": "Iso21451_7_2011",
       "full_codec": "21451-7-2011",
-      "scope": "RFID tag formats and command boundary"
+      "scope": "Redraft of the 2010 RFID tag formats and command boundary"
     },
     {
       "publication": "IEEE 1451.1-1999",
@@ -105,7 +105,7 @@
       "role": "information-model",
       "edition_tag": null,
       "full_codec": null,
-      "scope": "Processor model adoption"
+      "scope": "Fast-track reprint of the 1999 processor model"
     },
     {
       "publication": "IEEE 1451.1.6-2025",
@@ -113,7 +113,7 @@
       "role": "transport",
       "edition_tag": null,
       "full_codec": null,
-      "scope": "MQTT message carriers"
+      "scope": "MQTT message carriers for 1451.0-2024 messages and TEDS"
     },
     {
       "publication": "IEEE 21451-001-2017",
@@ -121,7 +121,7 @@
       "role": "recommended-practice",
       "edition_tag": null,
       "full_codec": null,
-      "scope": "Signal treatment"
+      "scope": "Signal treatment; its TADS is not a TEDS"
     }
   ]
 }

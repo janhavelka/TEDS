@@ -15,8 +15,13 @@ Begin with synthetic test definitions that carry no registered identity.
 ## Source audit
 
 Read docs/architecture.md, docs/requirements.md and include/TEDS/Image.h. Reuse the reviewed
-scalar and selector contracts. Keep host compiler dependencies outside the core. Keep disputed
-fields pending until the relevant normative definition and permitted use are confirmed.
+scalar and selector contracts. Keep host compiler dependencies outside the core. IEEE
+1451.4-2004 fixes the traversal rules (TEDS-S015): the validation point is the end of a
+template (7.2.4, p. 24); a tag repeated within one template forms an ordered array, while
+equal tags in concatenated templates stay separate and bound to their template (7.4.13,
+p. 55). StructArray repeats its properties as many times as its count field holds (7.3.4).
+Keep disputed fields pending until the relevant normative definition and permitted use are
+confirmed.
 
 ## Complete implementation work
 

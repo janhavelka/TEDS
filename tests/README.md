@@ -7,11 +7,13 @@ manufacturer identity. The raw fields 0x1234, 0x2345, 0x12, 0x2A, 0xABCDEF
 produce bytes 34 52 D1 48 AA EF CD AB by direct field placement, independent
 of the driver functions. This tests the raw layout, not Chr5 or semantic
 validity. Raw all-ones identity is retained but is not an ordinary sensor.
+The same layout is normative in IEEE 1451.4-2004, 5.1.1, Tables 2 and 3.
 
 For the page fixture, payload bytes 0–30 sum to 465, whose low byte is 209,
 so the checksum is 47 (0x2F). The eight synthetic application bytes sum to
-1200; adding 465 gives low byte 129, so the legacy checksum is 127 (0x7F).
-The legacy test holds that page and its 39 logical bytes as literals. It
+1200; adding 465 gives low byte 129, so the register checksum is 127 (0x7F).
+IEEE 1451.4-2004, 6.2.2 defines both checksums. The register test holds that
+page and its 39 logical bytes as literals. It
 compares the encoder with them, decodes them and flips one bit in each of
 the 40 input bytes. The image is hand-calculated, not from another editor.
 The tests also inject a single-bit change at every byte in the physical page
@@ -37,7 +39,8 @@ It injects a short success, an impossible count, a source change and distinct
 read failures. Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
 Every first template number from 0 to 255, other selectors, early truncation,
-special manufacturer patterns and all nonmatching edition tags are tested.
+every special first value with 13 and 14 bits and all nonmatching edition
+tags are tested. A special value stops at bit 14 (IEEE 1451.4-2004, Table 4).
 The [consumer](../examples/consumer/src/InspectExample.h) uses 0x94 for template 37.
 These vectors exercise prefix extraction only. They are not complete sensors.
 

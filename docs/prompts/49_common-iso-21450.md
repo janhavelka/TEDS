@@ -15,8 +15,10 @@ the caller.
 ## Source audit
 
 Read `data/standards.json` and `docs/standards-and-conformance.md`. Trace the authorized
-ISO/IEC/IEEE 21450:2010 text and corrections. Compare IEEE 1451.0-2007 where available and
-mark unverified equivalence explicitly.
+ISO/IEC/IEEE 21450:2010 text and corrections. A direct comparison now exists (TEDS-S060):
+21450 was prepared as IEEE 1451.0-2007 and adopted by fast track; its body reproduces the
+IEEE pages and adds a participants annex. Corrigenda were not checked. Cite this text
+comparison as equivalence evidence; it does not replace ISO-labelled vectors.
 
 ## Complete implementation work
 

@@ -18,6 +18,15 @@ Review the edition-specific extension rules, exact physical layout, write plan, 
 outcomes and consumer contract. Record whether each selected profile can represent the
 complete recovery scheme. Use only a permitted synthetic definition for host tests.
 
+No IEEE 1451.4-2004 clause permits data outside the template grammar. The TEDS occupies the
+whole data memory (5.1.2, 6.2.2, 6.3.1), and a 1451.4 reader detects invalid data only by a
+page checksum or a first value of 16383 (TEDS-S030, TEDS-S031). An on-media recovery
+marker is therefore TEDS data to every other reader. The known options are no on-media
+marker, with the owner holding all recovery state; a marker inside a manufacturer or user
+template section; or a deliberately failing page checksum or 16383 selector while a
+transaction is open. The [pre-promptset](pre/README.md) P4 decision selects one; implement
+only the accepted option.
+
 ## Complete implementation work
 
 - Separate a genuinely blank target from a recognized committed image. Require a full verified

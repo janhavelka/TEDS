@@ -15,8 +15,11 @@ command.
 ## Source audit
 
 Resolve calibration, frequency, transfer and commands in `data/records-1451-0-2024.json`
-against IEEE 1451.0-2024. Investigate the public transfer-function and command heading
-conflict in `docs/ieee1451-0.md` before assigning identifiers.
+against IEEE 1451.0-2024. Table 72 (p. 239) settles the identifiers behind the public
+heading conflict in `docs/ieee1451-0.md`: Calibration 5, Frequency response 8 and Transfer
+function 9 are binary TEDS; Commands 10 is text-based (TEDS-S042). 2024 changes the
+TimeDuration encoding at the same 8 octets, so a 2007 calibration interval is misread
+under 2024 without a length error (TEDS-S043).
 
 ## Complete implementation work
 

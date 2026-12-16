@@ -19,15 +19,23 @@ Check include/TEDS/StorageImage.h, docs/teds-memory-budget.md, scripts/check_bud
 tests/test_boundaries.cpp. Use reviewed branch definitions and retain the provisional
 arithmetic examples as separate evidence. Require one implemented sensor definition with
 independent fixtures. Prefer bridge template 33 when available. Record the actual template
-and producing stage used. Keep disputed fields pending until confirmed.
+and producing stage used. IEEE 1451.4-2004 A.2 (p. 127) makes the Basic TEDS, both
+selectors of descriptor and the extended selector a required minimum: T + 69 bits for a
+template body of T bits, plus checksum bytes (TEDS-S010). After extended selector 1, user
+data fills the remaining memory with no length or terminator, so spare bits are not free
+for a reader (Figure 7, 6.5, 7.4.12.1; TEDS-S012). The
+[standards audit](../audit-2026-12-16-standards.md) lists body lengths for every template;
+the largest single-sensor record is Template 28 at 424 bits, 53 bytes (TEDS-S023). Under
+1451.4 the whole data memory belongs to the TEDS; partitions and reservations are
+project-profile inputs (TEDS-S030). Keep disputed fields pending until confirmed.
 
 ## Complete implementation work
 
 - Count Basic identity, selectors, identifiers, dynamic properties, arrays, extensions and
   termination exactly once. Reuse the same bounded traversal for sizing and writing.
-- Report consumed bits, residual bits, rounded bytes and required pages. Respect explicit
-  partitions, unused space and recovery reservations. Reject overflow or an unresolved extent
-  before writing.
+- Report consumed bits, residual bits, rounded bytes and required pages. Never report bits
+  after extended selector 1 as free. Respect explicit partitions, unused space and recovery
+  reservations. Reject overflow or an unresolved extent before writing.
 - Support arbitrary caller capacity and statically selected subsets. Add cases for further
   templates as they become available.
 - Report minimum and maximum legal sizes for the verified subset, including mutually exclusive
@@ -45,7 +53,7 @@ without imposing either as a codec ceiling. Test offsets and capacities on both 
 sums against measured traversal and physical occupancy.
 
 Use bounded synthetic lengths for large-record arithmetic without requiring another codec.
-When the relevant definitions land, add complete chained sections, a bridge record if still
+When the relevant definitions land, add complete concatenated templates, a bridge record if still
 missing and an oversized calibration record where permitted. Keep these follow-ups with the
 corresponding producer stages.
 

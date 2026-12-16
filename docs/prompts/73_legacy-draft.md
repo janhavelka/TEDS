@@ -14,13 +14,20 @@ optional path independent of current mixed-mode and legacy memory mapping.
 
 ## Source audit
 
-Check the draft conflicts in docs/ieee1451-4.md. Require an authorized exact revision and
-independent known-answer samples before implementing field semantics.
+Check the draft conflicts in docs/ieee1451-4.md. IEEE 1451.4-2004 Annex I (informative,
+p. 378) gives the draft 0.9 Basic layout as a 12-bit manufacturer, 16-bit model, 5-bit
+letter, 6-bit version and 25-bit serial, 64 bits in all; the tutorial's 24-bit serial is
+wrong (TEDS-S016). Annex I also shows the beta layout. Beta and draft 0.9 data are preceded
+by 64 ones or sit in an unlocked application register. TDL_Version_Number 0 marks beta, 1
+draft 0.9 and 2 the 2004 edition (7.2.6, Table 5, which points to Annex J instead of I).
+Require the exact draft revision of each sample and independent known-answer samples before
+implementing field semantics.
 
 ## Complete implementation work
 
 - Keep a separate historical-format selector outside the list of published edition tags.
-  Resolve the 63-bit width total and conflicting serial limit against the selected material.
+  Apply the Annex I widths, which total 64 bits; the 63-bit total and 24-bit serial come
+  from the tutorial.
   Preserve unresolved bytes and return unsupported when evidence is missing.
 - Implement only confirmed layouts, original precision and validated extents. Support lossless
   reading and re-encoding where documented. Do not auto-detect a draft by failure of a

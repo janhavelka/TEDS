@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "review_date": "2026-12-15",
-  "normative_teds_full_text_available": false,
+  "review_date": "2026-12-16",
+  "normative_teds_full_text_available": true,
   "sources": [
     {
       "id": "ADI-CRC",
@@ -33,7 +33,7 @@
       "title": "IEEE 1451.4-2004",
       "edition": "2004",
       "url": "https://standards.ieee.org/ieee/1451.4/2168/",
-      "use": "Published mixed-mode standard scope and status, not full normative text"
+      "use": "Catalogue record and status. The document prints approval 2004-03-25 and publication 2004-12-14; the licensed copy is held by the owner outside the repository"
     },
     {
       "id": "ISO21451-4",
@@ -41,7 +41,7 @@
       "title": "ISO/IEC/IEEE 21451-4:2010",
       "edition": "2010",
       "url": "https://www.iso.org/standard/54368.html",
-      "use": "Corresponding ISO edition/status, not clause-equivalence evidence"
+      "use": "Catalogue record and status. The edition is a fast-track reprint of IEEE 1451.4-2004 with the same printed pages; it cites ISO/IEC 10646-1:2000 instead of 2002 and adds an informative participants annex"
     },
     {
       "id": "IEEE1451-0",
@@ -57,7 +57,7 @@
       "title": "IEEE 1451.4 TEDS tutorial",
       "edition": "Public tutorial; not normative",
       "url": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf",
-      "use": "Published template coverage planning"
+      "use": "Published template coverage planning. Its Template 33 Case 0 range is 10^3 smaller than IEEE 1451.4-2004, Table A.10"
     },
     {
       "id": "IEEE-RA",
@@ -89,7 +89,7 @@
       "title": "DS2430A",
       "edition": "Revision March 2026",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS2430A.pdf",
-      "use": "EEPROM, application-register and status protocols; whole-scratchpad copy; lifetime"
+      "use": "EEPROM, application-register and status protocols; whole-scratchpad copy; lifetime. IEEE 1451.4-2004, 5.1.2, cites it as an example node with an OTP application register"
     },
     {
       "id": "DS2433",
@@ -129,7 +129,7 @@
       "title": "DS28E05",
       "edition": "Rev 3, February 2017",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS28E05.pdf",
-      "use": "112-byte profile, overdrive-only interface and two-byte writes"
+      "use": "112-byte profile, overdrive-only interface and two-byte writes. IEEE 1451.4-2004, 8.5.1.3 and Table 20, define standard-speed MMI timing only, so this part does not meet the MMI timing"
     },
     {
       "id": "DS2432",
@@ -307,7 +307,7 @@
       "title": "What is 1451.4, what are its uses and how does it work?",
       "edition": "Public tutorial; not normative",
       "url": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf",
-      "use": "MMI modes, Basic TEDS and one checksum per 256-bit storage section"
+      "use": "MMI modes, Basic TEDS and one checksum per 256-bit storage section; the normative rules are IEEE 1451.4-2004, 5.1.2 and 6.2.2"
     },
     {
       "id": "NI-TEMPLATES",
@@ -372,25 +372,25 @@
       "id": "TEDS-REF-4656957033",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21450:2010",
-      "edition": "Current ISO edition, published 2010-05; confirmed 2022-12-15",
+      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2022-12-15",
       "url": "https://www.iso.org/standard/54356.html",
-      "use": "Adoption of the 2007 common-function baseline, as identified by the IEEE adoption record. Its identifier is 21450, without a part-zero suffix.",
+      "use": "Adoption of the 2007 common-function baseline, as identified by the IEEE adoption record. Its identifier is 21450, without a part-zero suffix. Fast-track reprint of the IEEE 1451.0-2007 pages with reference updates and a participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
       "id": "TEDS-REF-D36ABDDA7D",
       "type": "standards_catalogue_or_project",
       "title": "IEEE adoption record",
-      "edition": "Current ISO edition, published 2010-05; confirmed 2022-12-15",
+      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2022-12-15",
       "url": "https://standards.ieee.org/ieee/21450/4883/",
-      "use": "Adoption of the 2007 common-function baseline, as identified by the IEEE adoption record. Its identifier is 21450, without a part-zero suffix.",
+      "use": "Adoption of the 2007 common-function baseline, as identified by the IEEE adoption record. Its identifier is 21450, without a part-zero suffix. Fast-track reprint of the IEEE 1451.0-2007 pages with reference updates and a participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
       "id": "TEDS-REF-38370E30CE",
       "type": "standards_catalogue_or_project",
       "title": "IEEE 1451.2-1997",
-      "edition": "Published 1998-09-25; Inactive-Reserved since 2021-03-25",
+      "edition": "Approved 1997-09-16; the document prints the year 1998, the catalogue 1998-09-25; Inactive-Reserved since 2021-03-25",
       "url": "https://standards.ieee.org/ieee/1451.2/2165/",
       "use": "Legacy digital transducer-to-processor interface, TEDS and access protocol. Its format needs independent review and fixtures.",
       "catalogue": "docs/teds-standards-catalog.md"
@@ -399,9 +399,9 @@
       "id": "TEDS-REF-71A933412D",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21451-2:2010",
-      "edition": "Current ISO edition, published 2010-05; confirmed 2025-11-11",
+      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2025-11-11",
       "url": "https://www.iso.org/standard/54367.html",
-      "use": "Corresponding transducer-to-processor baseline. Include it in the legacy format requirement matrix.",
+      "use": "Corresponding transducer-to-processor baseline. Include it in the legacy format requirement matrix. Fast-track reprint of IEEE 1451.2-1997 with an added participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -419,7 +419,7 @@
       "title": "IEEE 1451.5-2007",
       "edition": "Published 2007-10-05; Inactive-Reserved since 2021-03-25",
       "url": "https://standards.ieee.org/ieee/1451.5/3299/",
-      "use": "Wireless transducer interfaces and radio-specific TEDS. Parsing these records is distinct from implementing a radio stack.",
+      "use": "Wireless transducer interfaces and radio-specific TEDS. Parsing these records is distinct from implementing a radio stack. Its PHY TEDS use the IEEE 1451.0-2007 TEDS structure; four radio sub-specifications: IEEE 802.11, Bluetooth, ZigBee and 6LoWPAN.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -428,25 +428,25 @@
       "title": "IEEE 1451.7-2010",
       "edition": "Published 2010-06-26; Superseded by ISO/IEC/IEEE 21451-7-2011",
       "url": "https://standards.ieee.org/ieee/1451.7/4582/",
-      "use": "Historical RFID transducer formats and commands. Retain the edition for explicit legacy input when justified by fixtures.",
+      "use": "Historical RFID transducer formats and commands. Retain the edition for explicit legacy input when justified by fixtures. 21451-7 is a redraft, not a reprint.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
       "id": "TEDS-REF-50241E2D6C",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21451-7:2011",
-      "edition": "Current ISO edition, dated 2011-12; confirmed in 2022. The IEEE record reports publication on 2012-02-10 and Inactive-Reserved since 2022-03-24",
+      "edition": "Current ISO edition; first edition 2011-12-15; confirmed in 2022. The IEEE record reports publication on 2012-02-10 and Inactive-Reserved since 2022-03-24",
       "url": "https://www.iso.org/standard/55511.html",
-      "use": "RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses.",
+      "use": "RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses. Redraft of IEEE 1451.7-2010 by ISO/IEC JTC 1/SC 31 with renumbered clauses.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
       "id": "TEDS-REF-CE14EA2D1E",
       "type": "standards_catalogue_or_project",
       "title": "IEEE record",
-      "edition": "Current ISO edition, dated 2011-12; confirmed in 2022. The IEEE record reports publication on 2012-02-10 and Inactive-Reserved since 2022-03-24",
+      "edition": "Current ISO edition; first edition 2011-12-15; confirmed in 2022. The IEEE record reports publication on 2012-02-10 and Inactive-Reserved since 2022-03-24",
       "url": "https://standards.ieee.org/ieee/21451-7/5236/",
-      "use": "RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses.",
+      "use": "RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses. Redraft of IEEE 1451.7-2010 by ISO/IEC JTC 1/SC 31 with renumbered clauses.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -462,18 +462,18 @@
       "id": "TEDS-REF-88969160F8",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21451-1:2010",
-      "edition": "Current ISO edition, published 2010-05; confirmed 2025-11-11",
+      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2025-11-11",
       "url": "https://www.iso.org/standard/54357.html",
-      "use": "Corresponding NCAP model. The IEEE adoption record identifies the 1999 source.",
+      "use": "Corresponding NCAP model. The IEEE adoption record identifies the 1999 source. Fast-track reprint of IEEE 1451.1-1999 with updated reference titles and a participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
       "id": "TEDS-REF-AF8BBF2A95",
       "type": "standards_catalogue_or_project",
       "title": "IEEE adoption record",
-      "edition": "Current ISO edition, published 2010-05; confirmed 2025-11-11",
+      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2025-11-11",
       "url": "https://standards.ieee.org/ieee/21451-1/4884/",
-      "use": "Corresponding NCAP model. The IEEE adoption record identifies the 1999 source.",
+      "use": "Corresponding NCAP model. The IEEE adoption record identifies the 1999 source. Fast-track reprint of IEEE 1451.1-1999 with updated reference titles and a participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -482,7 +482,7 @@
       "title": "IEEE 1451.1.6-2025",
       "edition": "Active; approved 2025-06-19; published 2026-02-06",
       "url": "https://standards.ieee.org/ieee/1451.1.6/11619/",
-      "use": "IEEE 1451 messages over MQTT, including three message-carrier formats and related extensions. This is now a published standard, not merely a pending MQTT project. Add an optional message/service binding when required.",
+      "use": "IEEE 1451 messages over MQTT, including three message-carrier formats and related extensions. This is now a published standard, not merely a pending MQTT project. Add an optional message/service binding when required. It carries IEEE 1451.0-2024 TEDS; simplified D-OP TEDS text without the header and checksum (8.2.4) is not a TEDS image.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -491,7 +491,7 @@
       "title": "IEEE 21451-001-2017",
       "edition": "Active recommended practice; published 2017-12-20",
       "url": "https://standards.ieee.org/ieee/21451-001/7007/",
-      "use": "Signal treatment for smart transducers. Review relevant metadata and service requirements if signal-processing functionality is added. Do not rename this publication to a presumed IEEE 1451-001 edition.",
+      "use": "Signal treatment for smart transducers. Review relevant metadata and service requirements if signal-processing functionality is added. Do not rename this publication to a presumed IEEE 1451-001 edition. Its TADS (Clause 15) is not a TEDS. Clause 2 cites the draft IEEE P1451.2/D32 (April 2016).",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -635,7 +635,7 @@
       "title": "IEEE TDL tutorial",
       "edition": "Public reference reviewed 2026-12-14; exact edition stated in the linked catalogue entry",
       "url": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf",
-      "use": "Public explanation of template syntax, bit mappings, selectors and arrays. It explicitly does not cover every command. A complete TDL implementation needs the normative grammar and semantic rules.",
+      "use": "Public explanation of template syntax, bit mappings, selectors and arrays. It explicitly does not cover every command. A complete TDL implementation needs the normative Clause 7 rules; the Annex C formal grammar is informative.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -653,7 +653,7 @@
       "title": "URN explanation",
       "edition": "Public reference reviewed 2026-12-14; exact edition stated in the linked catalogue entry",
       "url": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/urn.pdf",
-      "use": "Identity guidance. Transducer manufacturer/model/serial fields and the memory node's unique identity are separate concepts.",
+      "use": "Identity guidance. Transducer manufacturer/model/serial fields and the memory node's unique identity are separate concepts. The URN is the 64-bit node identity (IEEE 1451.4-2004, 3.1.43 and 5.4), not a template identifier.",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -698,7 +698,7 @@
       "title": "FUTEK's programming guide",
       "edition": "Public reference reviewed 2026-12-14; exact edition stated in the linked catalogue entry",
       "url": "https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf",
-      "use": "Vendor transcription of ISO/IEC/IEEE 21451-4:2010 template tables linked from docs/teds-memory-budget.md; not an independent derivation and no substitute for normative text",
+      "use": "Vendor transcription of ISO/IEC/IEEE 21451-4:2010 template tables linked from docs/teds-memory-budget.md; not an independent derivation and no substitute for normative text. Its Template 33 Case 0 range matches IEEE 1451.4-2004, Table A.10",
       "catalogue": "docs/teds-memory-budget.md"
     },
     {
@@ -790,11 +790,11 @@
       "title": "ISO/IEC/IEEE 21451-4:2010 public preview",
       "edition": "2010",
       "url": "https://standards.iteh.ai/catalog/standards/iso/90d284c9-0dc1-4525-ab45-cb956290f1d2/iso-iec-ieee-21451-4-2010",
-      "use": "Clause navigation and annex status only. Full edition comparison remains open."
+      "use": "Clause navigation and annex status only. The licensed editions were compared on 2026-12-16; see docs/teds-standards-catalog.md."
     }
   ],
   "source_distribution": "External links and original analysis only; public availability does not establish redistribution permission.",
   "imported_from": "https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/references/sources.json",
   "imported_on": "2026-12-15",
-  "note": "Inherited public research catalogue: chip-specific sources are retained for storage interoperability; the chip implementation remains in OneWireEEPROM. Full normative texts and redistribution rights remain separate."
+  "note": "Inherited public research catalogue: chip-specific sources are retained for storage interoperability; the chip implementation remains in OneWireEEPROM. Licensed copies of the normative texts are held by the owner and kept outside the repository; redistribution rights remain separate."
 }

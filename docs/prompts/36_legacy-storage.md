@@ -7,8 +7,8 @@ Consumes: `audit-raw-foundation`.
 
 ## Objective and boundaries
 
-Handle the legacy application register and main region without exposing either as an ordinary
-flat writable area.
+Handle the one-time-programmable application register and main region without exposing
+either as an ordinary flat writable area.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R003, TEDS-R004, TEDS-R007, TEDS-R009, TEDS-R012
 
@@ -19,6 +19,13 @@ Review docs/format-baseline.md, docs/ieee1451-4.md and the
 for application-register and status semantics. Verify the DS2430A mapping against independent
 captures and the selected storage rules. Leave draft interpretation to its own stage.
 
+The register rule is normative, not a tutorial convention (TEDS-S004). In a node with a
+one-time-programmable application register, Basic TEDS shall occupy that register, the
+first page checksum covers the register and the first page, and the status register tells
+a locked register (1451.4 Basic TEDS) from an unlocked one (not 1451.4) (IEEE 1451.4-2004
+5.1.2 and 6.2.2, pp. 11 and 16). 9.2.7 and the informative Annex E list main memory before
+the register; keep the register first (TEDS-S037).
+
 ## Complete implementation work
 
 - Carry separate read-only application and data spans, preserve originals and verify checksum
@@ -27,8 +34,9 @@ captures and the selected storage rules. Leave draft interpretation to its own s
 - Keep the eight application bytes and 32-byte data page separate with one coherent device and
   capture generation. Preserve the original status evidence. Before lock, the application read
   returns volatile register scratchpad bytes. Only confirmed locked state supports a
-  persistent-register claim. Keep absent, contradictory or unknown status explicit even on a
-  valid checksum. Leave commands and lock decisions to the storage owner.
+  persistent-register claim and a 1451.4 Basic TEDS claim (5.1.2). Keep absent,
+  contradictory or unknown status explicit even on a valid checksum. Leave commands and
+  lock decisions to the storage owner.
 - Track draft revision and container provenance separately from the published Edition tags.
   Never infer a draft from DS2430A geometry or retry a failed current-format parse as a draft.
   Preserve unknown bytes even when no semantic view can be published.

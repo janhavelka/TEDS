@@ -19,6 +19,9 @@ public headers, test transport and license. Require a reviewed exact commit with
 read contract and tests for DS2431 and original DS24B33 from its stage 26 or equivalent.
 Reconcile the stage 35 consumer handoff when available. Neither an SDK nor a production
 tag is needed for host simulation. Record the revision and rerun if the interface changes.
+IEEE 1451.4-2004 starts the TEDS at the first byte of a node's data memory, checksums all
+data memory in 32-byte pages and assigns the remainder to the TEDS (5.1.2, 6.2.2, 6.3.1).
+A page selection or partition is a project profile, not 1451.4 (TEDS-S030).
 
 ## Complete implementation work
 

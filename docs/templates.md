@@ -1,47 +1,65 @@
 # IEEE 1451.4 template inventory
 
-This is an implementation inventory from the public
-[IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
-(Table 2 and subsequent summary tables) and the [memory-budget research](teds-memory-budget.md).
-The names below are concise descriptive labels. No template codec or normative
-TDL definition is included. The 19 Table 2 IDs are planned. This baseline does not close the registry.
+This is an implementation inventory of the IEEE templates of IEEE 1451.4-2004,
+Annex A (normative), checked in the
+[standards fact audit](audit-2026-12-16-standards.md). ISO/IEC/IEEE
+21451-4:2010 has the same templates. Table A.1 (p. 126) defines IDs 25–43,
+Tables A.2–A.21 summarize each template and A.5 lists each one in TDL. The
+public [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
+(Table 2 and the following summary tables) prints the same maxima for the
+twelve sensor templates it covers. The names below follow Table A.1 with
+abbreviations expanded. No template codec is included; all 19 IDs are
+planned. This baseline does not close the registry.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
-and manufacturer-specific definitions need separate identity, version and
-rights checks. Preserve unresolved data. See the [clause map](ieee1451-4.md)
-before using descriptive ranges as encoding rules.
+(Annex H) and manufacturer-specific definitions need separate identity,
+version and rights checks. Preserve unresolved data. See the
+[clause map](ieee1451-4.md) for corrected tutorial ranges.
 
-| ID | Application | Public summary max template bits (includes template ID) | Review focus |
-| --- | --- | ---: | --- |
-| 25 | IEPE acceleration and force | 194 | Accelerometer/force branches, gain, sensitivity and transfer function |
-| 26 | Charge amplifier with accelerometer | — | Annex A definition required |
-| 27 | Microphone with built-in preamplifier | 193 | Gain, microphone and response options |
-| 28 | Microphone preamplifier with microphone | — | Annex A definition required |
-| 29 | Capacitive microphone | — | Annex A definition required |
-| 30 | Voltage output | 253 | Electrical and physical range, precision alternatives |
-| 31 | Current-loop output | 238 | Current/range and calibration properties |
-| 32 | Resistance output | 222 | Resistance ranges and representation |
-| 33 | Bridge sensor | 251 | Bridge configuration, excitation, electrical/physical limits |
-| 34 | LVDT/RVDT | 259 | Linear/rotary differential transformer properties |
-| 35 | Strain gauge | 237 | Gauge and compensation characteristics |
-| 36 | Thermocouple | 121 | Thermocouple types and temperature range |
-| 37 | Resistance temperature detector | 251 | RTD types and range |
-| 38 | Thermistor | 263 | Temperature/resistance characterization |
-| 39 | Potentiometric divider | 220 | Divider output and excitation |
-| 40 | Calibration table | — | Public count 1–127; size model 16 + 37*n bits |
-| 41 | Polynomial calibration curve | — | Public count bounds 255 segments and 127 terms per segment; combined maxima not normatively verified |
-| 42 | Frequency response table | — | Public count 1–127; size model 15 + 36*n bits |
-| 43 | Charge amplifier with force transducer | — | Annex A definition required |
+| ID | Template (Table A.1) | Public summary max template bits (includes template ID) | Annex A min–max bits | Summary table | Review focus |
+| --- | --- | ---: | ---: | --- | --- |
+| 25 | Accelerometer/force transducer with constant-current amplifier | 194 | 111–194 | A.2 | Accelerometer/force branches, gain, sensitivity, transfer function and phase correction |
+| 26 | Charge amplifier including attached accelerometer | — | 112–240 | A.3 | Amplifier-only and attached-accelerometer branches, programmable gain or sensitivity, phase correction |
+| 27 | Microphone with built-in preamplifier | 193 | 104–193 | A.4 | Gain, microphone and response options |
+| 28 | Microphone preamplifier with attached microphone or system | — | 116–355 | A.5 | Three TEDS selections including a preamplifier-only branch; String5 location of an Appended TEDS; embedded 64-bit microphone or system identity |
+| 29 | Capacitive microphone | — | 122 | A.6 | One fixed layout |
+| 30 | High-level voltage output sensor | 253 | 154–253 | A.7 | Electrical and physical range, precision alternatives |
+| 31 | Current loop output sensor | 238 | 158–238 | A.8 | The 4–20 mA branch assigns its limits in mA; the full-precision branch stores Single values in A |
+| 32 | Resistance sensor | 222 | 172–222 | A.9 | Resistance ranges and representation |
+| 33 | Bridge sensor | 251 | 209–251 | A.10 | Bridge configuration, excitation, electrical/physical limits; Case 0 limits are 11-bit ConRes from −1 in 0.001 V/V steps |
+| 34 | AC linear/rotary variable differential transformer (LVDT/RVDT) sensor | 259 | 217–259 | A.11 | Linear/rotary differential transformer properties |
+| 35 | Strain gage | 237 | 237 | A.12 | Gauge and compensation characteristics |
+| 36 | Thermocouple | 121 | 121 | A.13 | Thermocouple types and temperature range |
+| 37 | Resistance temperature detector (RTD) | 251 | 135–251 | A.14, A.15 | RTD types and range |
+| 38 | Thermistor | 263 | 263 | A.16 | Temperature/resistance characterization |
+| 39 | Potentiometric voltage divider | 220 | 180–220 | A.17 | Divider output and excitation |
+| 40 | Calibration table | — | 16–4715 | A.18 | 7-bit point count; 16 + 37*n bits; domain step 0.00153 % |
+| 41 | Calibration curve (polynomial) | — | 17–1268132 | A.19 | 8-bit segment count, 7-bit term count per segment; 17 + sum(20 + 39*m_i) bits |
+| 42 | Frequency response table | — | 15–4587 | A.20 | 7-bit point count; frequency and amplitude only, no phase; 15 + 36*n bits |
+| 43 | Charge amplifier including attached force transducer | — | 111–252 | A.21 | Amplifier-only and attached-force-transducer branches, programmable gain or sensitivity, phase correction |
 
-The fixed-size figures are calculated upper bounds for the publicly summarized
-branches, not verified normative maxima. The four sensor templates 26, 28, 29
-and 43 lack complete field definitions in that summary. The calibration
-templates have variable lengths; formulas, assumptions and computed capacity
-bounds are in the [memory budget](teds-memory-budget.md).
+Bit counts include the 8-bit template ID and exclude Basic TEDS and
+selectors. The min–max column is evaluated from the A.5 listings and agrees
+with the printed totals of the summary tables except for Template 28:
+Table A.5 prints 116 to 350 bits, while the listing's 5-bit String5 length
+allows 31 Chr5 characters and 355 bits. Budgets use 355. Phase correction
+occurs only in Templates 25, 26 and 43.
+
+Tables A.18–A.20 state the counts as 1 to 127, 1 to 255 and 1 to 127. Their
+printed minima of 16, 17 and 15 bits correspond to a count of zero, and
+StructArray (7.3.4) reads whatever count is stored. Whether a zero count is
+valid needs a decision. Several SelectCase fields leave codes without a case,
+for example physical measurand codes above 45 in a 6-bit field; 7.3.3 does
+not say what a reader does with them.
+
+The 2004 IEEE 1451.4 TDL startup kit's Annex A file adds a 15-bit field to
+Template 28 that neither edition has; its other templates match the A.5
+listings. Use the standard's listing. The kit carries no licence beyond a
+disclaimer.
 
 The machine-readable [template index](../data/templates-1451-4-2004.json)
 is a planning catalogue, not an input grammar. Implement 33, 31, 30 and
 40–42 first, then all remaining entries. For every template, record edition,
-normative definition access, template ID, selector tree, field encoding,
+Annex A table and listing, template ID, selector tree, field encoding,
 units, access category, physical range, constant fields, array counts,
 validity constraints and golden fixtures. Test every branch and ensure that
 unknown content can be exported unchanged. Never encode a partial definition

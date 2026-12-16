@@ -40,7 +40,9 @@ edition in APIs, fixtures and support reports. Avoid format detection based only
 on EEPROM size or ROM family code.
 
 The initial complete-format target is IEEE 1451.4-2004 and the corresponding
-ISO/IEC/IEEE 21451-4:2010 scope, subject to normative review. Common-function
+ISO/IEC/IEEE 21451-4:2010 scope. The ISO edition is a fast-track reprint of the
+IEEE text with the same printed pages; the known deltas are listed in the
+[standards catalogue](teds-standards-catalog.md). Common-function
 formats such as IEEE 1451.0-2007 and IEEE 1451.0-2024 require separate versioned
 modules. Their fields and validity rules must not be inferred from the compact
 1451.4 format. See [standards and conformance](standards-and-conformance.md).
@@ -50,16 +52,19 @@ modules. Their fields and validity rules must not be inferred from the compact
 The intended scope extends beyond load cells. The
 [IEEE TEDS tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 describes Basic TEDS, sensor templates, calibration templates and user data.
-Implementation should cover the IEEE tutorial’s Table 2 collection and all its
-defined alternatives, rather than only common defaults.
+Annex A (normative) of IEEE 1451.4-2004 defines the IEEE templates 25–43
+(Table A.1, p. 126); the tutorial's Table 2 lists the same collection.
+Implementation should cover that collection and all its defined alternatives,
+rather than only common defaults. Where the tutorial and Annex A differ,
+Annex A governs.
 
 | Area | Planned coverage |
 | --- | --- |
 | Identity and representation | Basic TEDS, packed data primitives, selectors, range checks and version-specific encoding |
-| Sensor templates | Table 2 templates 25–39 and 43, including acoustic, acceleration/force, voltage, current, resistance, bridge, displacement, strain and temperature applications |
+| Sensor templates | Annex A templates 25–39 and 43, including acoustic, acceleration/force, voltage, current, resistance, bridge, displacement, strain and temperature applications |
 | Calibration | Templates 40–42: tables, polynomial curves and frequency response |
 | Extensibility | User data, manufacturer templates, template identity/versioning and controlled TDL support |
-| Compatibility | Explicitly selected legacy draft formats with independent evidence |
+| Compatibility | Explicitly selected legacy draft formats (IEEE 1451.4-2004, Annex I, informative) with independent evidence |
 | Image handling | Decode, validate, encode, capacity planning, raw backup and preservation of unknown content |
 
 Template Description Language (TDL) support should have a bounded embedded
@@ -71,7 +76,10 @@ versions it implements and reject unsupported ones explicitly.
 [NI's template overview](https://www.ni.com/en/support/documentation/supplemental/06/ieee-1451-4-sensor-templates-overview.html)
 notes that legacy draft Basic TEDS differs from the published format and that
 EEPROM representations include checksums absent from the illustrated virtual
-representation. File containers and physical memory images therefore need
+representation. The standard confirms both: the 5.1.1 note and Annex I describe
+the draft format, and 6.2.2 stores a checksum in the first byte of each 32-byte
+page of node memory. A TEDS not stored on the transducer is an Appended TEDS
+(3.1.4, 7.4.10.2). File containers and physical memory images therefore need
 separate, documented import/export handling.
 
 Unknown templates must remain recoverable as original data. Their lengths must
@@ -81,18 +89,28 @@ image must require enough information to preserve every affected field.
 ## Supported setups as separate qualification targets
 
 - **Class 2:** separate digital memory connection; first physical target.
-- **Class 1:** shared analog/digital connection, through a qualified electrical
-  frontend and firmware-controlled mode switching.
+  Signal and TEDS data are available simultaneously, with positive logic
+  (0 V = 0, +5 V = 1) and an optional common return (IEEE 1451.4-2004, 8.1.2.2,
+  8.3.2, Table 18). The standard's Class 2 examples are a 4–20 mA actuator and
+  a resistive bridge sensor (Figures 13 and 14).
+- **Class 1:** one connection shared sequentially by the analog signal and TEDS
+  data, through a qualified electrical frontend and firmware-controlled mode
+  switching. The supply polarity selects the mode; digital levels are 0 V = 0
+  and −5 V = 1. Three typical topologies share the signal wire, the power wire
+  or the return (8.1.2.1, 8.2.1, 8.3.1, Table 17, Figures 10–12). Diode
+  steering needs a terminating pulldown resistor (8.3.1).
 - **Multiple devices:** independent ports, multidrop discovery and standard-defined
-  multi-node storage arrangements, with explicit device/channel association.
+  multi-node storage arrangements (Node-List, 6.3), with explicit device/channel
+  association.
 - **Offline and virtual TEDS:** raw images, documented file formats and caller-owned
   buffers, usable without a GPIO driver or physical EEPROM.
 
 ADI's [mixed-mode interface description](https://www.analog.com/en/resources/technical-articles/ieee-14514-class-1-mmi-smart-transducer-digital-driver-circuit.html)
 distinguishes ordinary positive-voltage Class 2 access from the more complex
-Class 1 interface. Class 1 support requires hardware qualification; it is not a
-parser option. The memory family code also does not by itself establish TEDS
-compatibility.
+Class 1 interface. Both classes use the same standard-speed timing (8.5,
+Table 20) and parasitically powered open-drain nodes (8.5.3). Class 1 support
+requires hardware qualification; it is not a parser option. The memory family
+code also does not by itself establish TEDS compatibility.
 
 ## Expansion beyond 1451.4
 
@@ -122,7 +140,8 @@ must be claimed per edition and feature; the repository name does not assert
 support for every standard.
 
 1. Complete offline format primitives and independent image fixtures. Develop exact DS2431 and original DS24B33 chip access in OneWireEEPROM in parallel; offline codec development does not wait for chip I/O.
-2. Obtain normative sources and create the edition/requirement/test inventory.
+2. Create the edition/requirement/test inventory from the normative sources.
+   Licensed copies are held by the owner and kept outside the repository.
 3. Implement independent 1451.4 image handling and the baseline template families and reviewed extensions.
 4. Add physical storage mappings, offline tooling and the optional driver adapter.
 5. Qualify Class 2, additional memory arrangements and then Class 1 hardware.

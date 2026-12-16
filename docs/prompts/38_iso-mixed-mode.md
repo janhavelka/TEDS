@@ -13,24 +13,29 @@ Give the ISO mixed-mode edition an explicit implementation and independent evide
 
 ## Source audit
 
-Check data/standards.json and the authorized ISO publication with corrections. Compare common
-sections and annexes with IEEE 1451.4-2004 wherever both texts are available.
+Check data/standards.json and the authorized ISO publication with corrections. A direct
+comparison now exists (TEDS-S060): ISO/IEC/IEEE 21451-4:2010 was prepared as IEEE
+1451.4-2004 and adopted by fast track, and its body reproduces the IEEE pages with the same
+printed page numbers. It only redates the ISO/IEC 10646-1 reference (2002 to 2000) and adds
+a participants annex. Corrigenda were not checked. Record feature identity from this
+comparison. Whether ISO dispatch shares the IEEE code stays a
+[pre-promptset](pre/README.md) decision (P1, P2).
 
 ## Complete implementation work
 
 - Map obligations to raw layout, templates, storage and interface roles. Implement the
   supported ISO decoder and encoder using an explicit edition dispatch. Share verified
   identical operations only.
-- Capture clause differences, permitted templates and unresolved equivalence. Carry
-  unsupported regions unchanged and track each missing definition as an open obligation.
+- Capture the clause differences above and permitted templates. Carry unsupported regions
+  unchanged and track each missing definition as an open obligation.
 
 ## Verification and exit criteria
 
 Run independent ISO vectors. Reject objectively invalid fields or conflicting explicit
 metadata under the selected edition. When the same bytes are legal in both editions, retain
 the caller’s selection, apply only its semantics and record the original provenance. Do not
-promise automatic detection of a wrong label or retry with another edition. Keep equivalence
-unverified until a direct comparison is available.
+promise automatic detection of a wrong label or retry with another edition. Cite the
+TEDS-S060 text comparison as equivalence evidence; it does not replace ISO vectors.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

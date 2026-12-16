@@ -14,24 +14,33 @@ unknown data recoverable even when semantic interpretation must stop.
 
 ## Source audit
 
-Read docs/ieee1451-4.md, docs/standards-map.md and docs/open-questions.md. Require the exact
-2004 extension rules and applicable registration evidence, revision and rights for each
-additional supported definition. Keep disputed fields pending until the relevant normative
-definition and permitted use are confirmed.
+Read docs/ieee1451-4.md, docs/standards-map.md and docs/open-questions.md. IEEE 1451.4-2004
+6.5.1 (p. 21) defines the extension selectors (TEDS-S011). Selector 1 picks a template of
+the Basic manufacturer from that manufacturer's description file. Selector 2 is followed by
+a new 14-bit manufacturer or special use selector and that owner's template; for 16382 the
+user TEDS includes a validation code for its description file. Selector 3 is followed by a
+1-bit extended selector: 1 gives 7-bit ASCII user data in the remaining bits (Figure 7); 0
+is “free-form” in 6.5.1 but an Embedded Template (7.4.11) in 6.5 and Figure 7. User data
+after extended selector 1 has no length or terminator and fills the remaining memory (6.5,
+7.4.12.1; TEDS-S012). Require applicable registration evidence, revision and rights for
+each additional supported definition. Keep disputed fields pending until the relevant
+normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
 - Resolve definitions through a bounded caller-selected catalogue using the documented
   identifiers, owner and revision. Reject ambiguity and conflicting registrations. Never
   allocate a purported IEEE identity locally.
-- Decode and encode reviewed manufacturer and user sections with explicit lengths, access
-  rules, termination and padding. Preserve original bytes for unsupported sections.
+- Decode and encode reviewed manufacturer and user sections with the lengths the framing
+  defines, access rules, termination and padding. Treat bits after extended selector 1 as
+  user data, not padding. Preserve original bytes for unsupported sections.
 - Permit traversal beyond opaque content only when the reviewed framing independently proves
   the next boundary. Keep lookup offline.
-- Record the registration authority, identifier, URN where applicable, publisher, version,
-  associated edition, TDL revision, checksum or digest and use rights. Separate registered
-  definitions from manufacturer-local definitions. Recheck the versioned registry when adding
-  a template and require independent branch fixtures for each enabled revision.
+- Record the registration authority, identifier, publisher, version, associated edition,
+  TDL revision, checksum or digest and use rights. The URN (Unique Registration Number) is
+  the 64-bit node identity (3.1.43, 5.4), not a template identifier. Separate registered
+  definitions from manufacturer-local definitions. Recheck the versioned registry when
+  adding a template and require independent branch fixtures for each enabled revision.
 
 ## Verification and exit criteria
 

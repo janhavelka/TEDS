@@ -14,9 +14,16 @@ raw codes available whenever engineering units lose precision.
 
 ## Source audit
 
-Inspect include/TEDS/BitStream.h, src/BitStream.cpp and docs/ieee1451-4.md. Require authorized
-type rules before assigning any code or rounding behavior. Keep disputed fields pending until
-the relevant normative definition and permitted use are confirmed.
+Inspect include/TEDS/BitStream.h, src/BitStream.cpp and docs/ieee1451-4.md. IEEE 1451.4-2004
+7.4.5 (pp. 32–38) defines the type rules (TEDS-S014). All ones means “property not used”
+for UnInt and Date and NaN for ConRes, ConRelRes and Single. ConRes maps codes 0 to 2^b−2
+linearly from the start value in steps of the tolerance; ConRelRes is geometric with ratio
+1 + 2 × tolerance; Single is the IEEE 754 single format. Date counts days from 1 January
+1998 as day 0; its note understates the 14-bit range. StringN reads a b-bit character
+count, then that many Chr5, ASCII or Unicode characters (7.4.5.2.8). Bit_Digit uses two
+bits per digit for 0, 1, x and comma (Table 8). Encoder rounding is not specified; this
+stage still assigns and documents it. Keep disputed fields pending until the relevant
+normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

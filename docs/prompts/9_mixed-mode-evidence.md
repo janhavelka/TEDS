@@ -14,10 +14,13 @@ Keep template-specific questions independently actionable.
 
 ## Source audit
 
-Start with docs/ieee1451-4.md, docs/references/sources.json and docs/open-questions.md.
-Require the authorized 2004 text, applicable corrections and referenced definitions for the
-shared grammar. Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+Start with docs/ieee1451-4.md, docs/references/sources.json, docs/open-questions.md and the
+[standards audit](../audit-2026-12-16-standards.md). The 2004 text settles the shared
+grammar: Basic TEDS in 5.1.1 and Tables 2–3, selectors in 6.3.1, Table 4 and 6.5.1, the
+closing selectors in 6.5 and A.2, template validity in 7.2.4, data types in 7.4.5 and
+access levels in 7.4.4, Table 6. Clause 2 lists the normative references. Applicable
+corrections remain unchecked. Keep disputed fields pending until the relevant normative
+definition and permitted use are confirmed.
 
 ## Complete implementation work
 
@@ -31,6 +34,9 @@ permitted use are confirmed.
 - Extend the role matrix in stage 3 using docs/ieee1451-4.md as a navigation aid. Trace the
   referenced editions, corrections, annex status and applicable compliance conditions for a
   byte reader, writer, device and gateway. Identify which obligations belong to each role.
+  IEEE 1451.4-2004 4.3 and Table 1 define Tier 1 (Basic TEDS), Tier 2 (templates without
+  multinode and Extended Functionality) and Tier 3 (with both), and the designations
+  “Uses Appended TEDS” and “Uses IEEE 1451.4 formatted data” (4.3.4; TEDS-S017).
 - Review applicability of the interface and service provisions in Clauses 8–9 and the
   registration, identity and object material in Annexes H, J, K and L. Name the external owner
   and evidence required for each applicable integration. Never infer service support from

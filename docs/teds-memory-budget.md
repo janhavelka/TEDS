@@ -2,15 +2,19 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-memory-budget.md).
 
-Research baseline: 2026-12-14. These are storage calculations from public explanatory
-sources, not from the normative editions. Full record encoding and physical qualification remain pending.
+Research baseline: 2026-12-14. Template sizes, record framing and page
+checksums were checked against IEEE 1451.4-2004 on 2026-12-16 in the
+[standards fact audit](audit-2026-12-16-standards.md); ISO/IEC/IEEE
+21451-4:2010 is identical. These are planning calculations, not encoder
+output. Full record encoding and physical qualification remain pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 
-**For a bridge sensor using the largest Template 33 branch summarized in the tutorial, the standard
-identification and sensor fields occupy 40 logical bytes. A DS2431 then has 84
-payload bytes left; a DS24B33 has 456.** These figures include the TEDS page
-checksums in the chip budget and exclude additional calibration tables and text.
+**For a bridge sensor using the largest Template 33 branch (Table A.10), the
+standard identification and sensor fields occupy 40 logical bytes. A DS2431
+then has 84 payload bytes left; a DS24B33 has 456.** These figures include
+the TEDS page checksums in the chip budget and exclude additional calibration
+tables and text.
 
 ## Reading the capacity result
 
@@ -22,7 +26,9 @@ Check `fits` first. Only a fitting record has usable free space, given by
 `freeWholeBytes` plus `freePartialBits` additional bits. Both fields are zero
 on a non-fit. For example, 3964 and 3968 bits each require 512 physical bytes.
 On 16 pages they leave four and zero bits respectively. These are arithmetic
-limits. Record grammar determines whether spare bits can actually be used.
+limits. In a 1451.4 record that ends with extended selector 1, a reader
+decodes every remaining bit as user data (Figure 7), so spare bits are not
+free for a reader.
 
 ## 1. Physical capacity and usable payload
 
@@ -34,9 +40,12 @@ specifies sixteen. ROM identification, scratchpad and control registers are
 separate resources. Do not subtract them from user capacity or count them as
 additional TEDS storage.
 
-The [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf)
-(pages 7–10) describes an 8-bit checksum for each 256-bit memory section and
-removes those checksums when assembling the logical bitstream.
+IEEE 1451.4-2004, 6.2.2 (p. 16) splits a node's data memory into 32-byte
+pages, each with an 8-bit checksum in byte 0, and 6.2 removes the checksums
+before further processing. The TEDS starts at the first byte of that memory
+(5.1.2, 6.3.1). The
+[IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf)
+(pages 7–10) explains the same rule.
 [MMF AN11E](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf)
 (page 8) gives a concrete DS2431 mapping: byte 0 of each page is its checksum;
 bytes 1–8 of the first page hold Basic TEDS; subsequent payload continues through
@@ -53,32 +62,44 @@ the remaining page bytes.
 
 The DS24B33 column applies the IEEE per-page rule to its sixteen pages. It is a
 single-node planning profile, not a verified image from a DS24B33 reader. Both
-columns assume one sensor, all user pages available, and no application-specific
-partition or node list. Multi-node arrangements need their own node-list budget.
-No additional per-page link byte is assumed by this mapping.
+columns assume one sensor and no node list. 1451.4 assigns the whole data
+memory of a node to its TEDS (5.1.2, 6.2.2, 6.3.1); an application-specific
+partition is a project profile outside the standard. Multi-node arrangements
+need their own node-list budget. The standard defines no per-page link byte,
+and this mapping assumes none.
 
-The legacy DS2430A differs: its separate 8-byte application register holds Basic
-TEDS, while its 32-byte EEPROM contributes 31 payload bytes after its checksum.
-Its logical stream is therefore **39 B**, not 31 B or 40 B. That exception must
-not be applied to DS2431 or DS24B33.
+A node with a one-time-programmable application register differs. 5.1.2
+requires Basic TEDS in that register, and 6.2.2 lets the first page checksum
+cover the register and the page; the DS2430A is the example device. Its
+32-byte EEPROM contributes 31 payload bytes after its checksum, so its logical
+stream is **39 B**, not 31 B or 40 B. This arrangement is normative even
+though the helper names call it legacy. It must not be applied to DS2431 or
+DS24B33.
 
 ## 2. Sensor records and selector branches
 
-The [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
-provides public field widths. Its Figure 1 uses 64 Basic bits, a 2-bit selector
-before each IEEE template, and a final 2-bit selector followed by a 1-bit
-extended end selector for the open user area. Tables below reserve those three
-closing bits but allocate no user characters. Treating them as mandatory in a
-record without user data is an assumption taken from that figure.
+IEEE 1451.4-2004, A.2 (p. 127) states what the TEDS memory shall hold at a
+minimum besides the template's fields: the 64-bit Basic TEDS, a 2-bit
+selector of descriptor before the template, the 8-bit template ID, a 2-bit
+selector of descriptor after the template and a 1-bit extended selector. 6.5
+requires a new 2-bit selector after every template. The three closing bits
+are therefore normative, not an assumption. The worked example in A.2 matches
+no template; do not copy it. The public
+[IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
+shows the same layout in its Figure 1. Tables below reserve the three closing
+bits and allocate no user characters.
 
-These are budgets for the listed fields and selectors. Fit counts assume that
-an empty user area requires no additional bits. Any required text termination,
-padding or other framing must be added after normative review. In particular,
-the 98-point DS24B33 case below has only four spare bits and is not a qualified
-production image. The practical examples with five or ten points have ample
-room for such framing.
+These are budgets for the listed fields and selectors. With extended
+selector 1, the rest of the memory is 7-bit ASCII user data without a length
+or terminator (6.5, Figure 7, 7.4.12.1). Fit counts below need no bits after
+the extended selector, but any spare bits that remain belong to that user
+data: a reader decodes them, and the standard does not say how to fill them.
+In particular, the 98-point DS24B33 case below has only four spare bits and is
+not a qualified production image. The practical examples with five or ten
+points leave room for deliberate user data.
 
-For one sensor template containing `T` bits **including its 8-bit template ID**:
+For one sensor template containing `T` bits **including its 8-bit template
+ID**, the normative minimum (A.2, 6.5) is:
 
 ```text
 record_bits = 64 + 2 + T + (2 + 1) = T + 69
@@ -87,42 +108,55 @@ free_whole_bytes = floor((payload_capacity_bits - record_bits) / 8)
 ```
 
 Fields pack continuously; rounding happens after the complete record, not after
-each field or template. An assigned constant consumes zero stored bits. A selector
-stores one chosen branch, so mutually exclusive branches must not be added
-together.
+each field or template. An assigned constant consumes zero stored bits (7.4.8).
+A selector stores one chosen branch, so mutually exclusive branches must not be
+added together.
 
-The following are calculated maxima of the branches shown in that public
-tutorial, for one sensor template with no additional calibration template.
+The following are maxima evaluated from the Annex A listings, for one sensor
+template with no additional calibration template. Their summary tables and the
+template tutorial print the same maxima for these twelve.
 
 | Template | Sensor | Template maximum, bits | Fields + selectors, bits / rounded B | Free whole B: DS2431 / DS24B33 |
 | --- | --- | ---: | ---: | ---: |
-| 25 | IEPE acceleration/force | 194 | 263 / 33 | 91 / 463 |
+| 25 | Accelerometer/force, constant-current amplifier | 194 | 263 / 33 | 91 / 463 |
 | 27 | Microphone with preamplifier | 193 | 262 / 33 | 91 / 463 |
-| 30 | Voltage output | 253 | 322 / 41 | 83 / 455 |
+| 30 | High-level voltage output | 253 | 322 / 41 | 83 / 455 |
 | 31 | Current loop | 238 | 307 / 39 | 85 / 457 |
 | 32 | Resistance | 222 | 291 / 37 | 87 / 459 |
 | 33 | Bridge | 251 | 320 / 40 | 84 / 456 |
 | 34 | LVDT/RVDT | 259 | 328 / 41 | 83 / 455 |
-| 35 | Strain gauge | 237 | 306 / 39 | 85 / 457 |
+| 35 | Strain gage | 237 | 306 / 39 | 85 / 457 |
 | 36 | Thermocouple | 121 | 190 / 24 | 100 / 472 |
 | 37 | RTD | 251 | 320 / 40 | 84 / 456 |
 | 38 | Thermistor | 263 | 332 / 42 | 82 / 454 |
-| 39 | Potentiometric divider | 220 | 289 / 37 | 87 / 459 |
+| 39 | Potentiometric voltage divider | 220 | 289 / 37 | 87 / 459 |
 
-These are twelve of the sixteen sensor templates in Table 2. The tutorial directs
-**26, 28, 29 and 43** to normative Annex A without giving their field tables.
-Their maxima remain unverified here. Consequently **42 B is the largest record in
-this checked subset, not a maximum for every IEEE 1451.4 sensor template**.
-No licensed complete normative edition or authoritative complete TDL collection
-was available for this calculation.
+These are twelve of the sixteen sensor templates in Table A.1. The tutorial
+gives no field tables for **26, 28, 29 and 43**; Annex A defines them:
+
+| Template | Annex A table | Template min–max, bits | Fields + selectors at max, bits / rounded B | Free whole B: DS2431 / DS24B33 |
+| --- | --- | ---: | ---: | ---: |
+| 26: charge amplifier, accelerometer | A.3 | 112–240 | 309 / 39 | 85 / 457 |
+| 28: microphone preamplifier | A.5 | 116–355 | **424 / 53** | 71 / 443 |
+| 29: capacitive microphone | A.6 | 122 | 191 / 24 | 100 / 472 |
+| 43: charge amplifier, force transducer | A.21 | 111–252 | 321 / 41 | 83 / 455 |
+
+Template 28 is variable-length. Its String5 field gives the location of an
+Appended TEDS in up to 31 Chr5 characters, and its branches embed a 64-bit
+identity of the attached microphone or system. Table A.5 prints a maximum of
+350 bits, which allows only 30 characters; the listing allows 31 and 355 bits.
+**The largest single-sensor IEEE record is therefore Template 28: 424 bits,
+53 bytes.** The 42 B of Template 38 is the largest in the tutorial subset
+only.
 
 ### Bridge example
 
 [FUTEK's programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf)
 (pages 10–13) transcribes the template tables of ISO/IEC/IEEE 21451-4:2010 and
-gives Template 30 as 154–253 bits and Template 33 as 209–251 bits. It is a
-vendor copy of those tables, not an independent derivation, and its Case 0
-range differs from the tutorial; see the [numerical discrepancies](ieee1451-4.md).
+gives Template 30 as 154–253 bits and Template 33 as 209–251 bits, as
+Tables A.7 and A.10 (p. 153) do. It is a vendor copy of those tables, not an
+independent derivation. Its Case 0 range agrees with Table A.10 and the
+tutorial's does not; see the [numerical discrepancies](ieee1451-4.md).
 For Template 33, the three electrical precision branches use
 22, 38 or 64 bits for the pair of electrical limits. The other fields total
 187 bits, including the template ID:
@@ -140,24 +174,28 @@ available page. Raw subtraction of 40 from 128 or 512 overstates reusable payloa
 
 ## 3. Calibration tables and curves
 
-The public tutorial's Tables 16–18 give bounded array counts. Let `n` be the
-number of stored points, `s` the number of segments, and `m_i` the number of
-power/coefficient pairs in segment `i`. All formulas include each template ID.
+Tables A.18–A.20 (pp. 165–166) and the A.5 listings define the array counts;
+the tutorial's Tables 16–18 summarize them. Let `n` be the number of stored
+points, `s` the number of segments, and `m_i` the number of power/coefficient
+pairs in segment `i`. All formulas include each template ID.
 [NI's calibration explanation](https://www.ni.com/en/support/documentation/supplemental/06/sensor-calibration-with-teds-technology.html)
-states that each polynomial segment has its own starting value.
+states that each polynomial segment has its own starting value; Annex B says
+the same.
 
-| Calibration template | Public count limits | Template size, bits | Calculated maximum, rounded B |
+| Calibration template | Count fields | Template size, bits | Calculated maximum, rounded B |
 | --- | --- | --- | ---: |
-| 40: calibration points | `1 <= n <= 127` | `16 + 37*n` | 590 |
-| 41: polynomial segments | `1 <= s <= 255`; `1 <= m_i <= 127` | `17 + sum(20 + 39*m_i)` | 158,517 |
-| 42: frequency response | `1 <= n <= 127` | `15 + 36*n` | 574 |
+| 40: calibration points | 7-bit `n`, stated 1 to 127 | `16 + 37*n`; 16–4715 | 590 |
+| 41: polynomial segments | 8-bit `s`, stated 1 to 255; 7-bit `m_i`, stated 1 to 127 | `17 + sum(20 + 39*m_i)`; 17–1,268,132 | 158,517 |
+| 42: frequency response | 7-bit `n`, stated 1 to 127 | `15 + 36*n`; 15–4587 | 574 |
 
-Template 41 uses 13 segment-start bits, 7 term-count bits, and 39 bits per
-power/coefficient pair. Its large maximum is the **field-count bound implied by
-the public summary**, with every segment and term count set to its stated maximum.
-It is not a verified valid all-maxima record under the full normative standard.
-Sparse polynomials store their specified terms; a polynomial's degree alone does
-not determine its encoded size.
+The tables state counts from 1, but their printed minima of 16, 17 and 15 bits
+correspond to a count of zero, and StructArray (7.3.4) reads any stored count.
+A zero count is representable; whether it is valid needs a decision. Template
+41 uses 13 segment-start bits, 7 term-count bits, and 39 bits per
+power/coefficient pair. Its large maximum, which Table A.19 also prints, is a
+representation bound with every segment and term count at its maximum, not a
+useful record. Sparse polynomials store their specified terms; a polynomial's
+degree alone does not determine its encoded size.
 
 Adding one calibration template to the largest bridge record costs another
 2-bit selector. Therefore:
@@ -170,8 +208,9 @@ bridge_plus_42_bits = 337 + 36*n
 
 ### Concrete bridge configurations
 
-Free space below means additional whole payload bytes. Partial spare bits remain
-available to a bit-level encoder but are not counted as whole bytes.
+Free space below means additional whole payload bytes. Partial spare bits are
+not counted as whole bytes. All spare bits after extended selector 1, whole or
+partial, are user data to a reader (Figure 7).
 
 | Configuration | Total bits / rounded B | DS2431 free B | DS24B33 free B |
 | --- | ---: | ---: | ---: |
@@ -187,8 +226,8 @@ available to a bit-level encoder but are not counted as whole bytes.
 | Plus one quadratic segment, 3 terms | 476 / 60 | 64 | 436 |
 | Plus one cubic segment, 4 terms | 515 / 65 | 59 | 431 |
 
-Under the stated mapping and empty-user-area assumptions, the maximum counts
-that fit the calculated field budget are:
+Under the stated mapping with no user characters, the maximum counts that fit
+the calculated field budget are:
 
 | Bridge plus one calibration template | DS2431 | DS24B33 |
 | --- | ---: | ---: |
@@ -196,7 +235,7 @@ that fit the calculated field budget are:
 | Template 42 | **18 points**, 7 spare bits | **100 points**, 31 spare bits |
 | Template 41, one segment | **16 terms**, 9 spare bits | **92 terms**, 21 spare bits |
 
-At the public count maxima, complete bridge records require **630 B** with
+At the count maxima, complete bridge records require **630 B** with
 Template 40, **614 B** with Template 42, or a calculated **158,557 B** with
 Template 41. None fits either chip. One occurrence of all three at those maxima
 would calculate to **159,720 logical bytes**. This last number is an illustrative
@@ -204,8 +243,10 @@ sum, not a universal TEDS limit or a validated encoder output.
 
 ## 4. What has no single fixed maximum
 
-The IEEE interface tutorial permits successive templates while memory remains.
-User text, manufacturer templates and multi-node storage change the total.
+IEEE 1451.4-2004 allows template concatenation (7.2.3) while memory remains,
+and memory continued across the nodes of a Node-List (Table 4). User text,
+manufacturer templates and multi-node storage change the total; the standard
+bounds manufacturer and user templates only through their description files.
 Consequently the chip's capacity and the chosen record contents are separate
 limits. The codec calculates the complete image and its required bits. The
 optional storage adapter supplies the available mapped bits from the exact chip
@@ -226,8 +267,11 @@ length semantics, reserved values, individual tuple constraints, required conten
 and implementation limits still matter. The
 [IEEE standard page](https://standards.ieee.org/ieee/1451.0/11001/)
 links an [official schema project](https://opensource.ieee.org/1451/1451.0-schema/),
-whose contents were not accessible during this review. A full normative 2024
-record-size audit remains open.
+whose contents were not accessible during this review. The
+[standards fact audit](audit-2026-12-16-standards.md) confirmed the 4-byte
+length and 2-byte checksum in IEEE 1451.0-2007 and -2024 and found no maximum
+record size in either; not every data block is a flat type/length/value run
+(TEDS-S040).
 
 Do not apply the 8-byte Basic TEDS or the 40-byte bridge example to 1451.0.
 Nor should 1451.4 page checksums be added automatically to a 1451.0 file or
@@ -242,7 +286,8 @@ tables, user data or additional templates; even it cannot hold every maximum-siz
 standard configuration. Preserve an offline/file path and independently bounded
 record processing instead of making 128 B or 512 B a universal codec limit.
 
-Before a conformance claim, validate the selected edition's normative field
-definitions, every supported selector branch, count semantics, final user-area
-encoding, checksum mapping and independent-reader fixtures. These calculations
-establish a useful engineering budget; they do not complete that verification.
+The field definitions, closing bits and page checksums now come from IEEE
+1451.4-2004. Before a conformance claim, implement and test every supported
+selector branch, the count rules, the user-area content, the checksum mapping
+and independent-reader fixtures. These calculations establish a useful
+engineering budget; they do not complete that verification.

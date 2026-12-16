@@ -18,7 +18,7 @@ flowchart TD
 | --- | --- |
 | Core bit/byte utilities | Bounded reads, writes, status, arithmetic and integrity helpers |
 | Edition-specific codecs | Field types, layout, selectors, validation, templates and semantic interpretation |
-| TEDS physical mapping | Page checksums, node list and legacy OTP placement; logical-to-physical transformation |
+| TEDS physical mapping | Page checksums, node list and OTP application-register placement (IEEE 1451.4-2004, 5.1.2 and 6.2.2); logical-to-physical transformation |
 | Optional memory adapter | Translation of region requests to chip-library operations; capacity and result mapping |
 | Consumer | Resource owner, exact board/chip selection, identity association, authorization, calibration policy and safe effective boundaries |
 
@@ -26,8 +26,12 @@ The codec consumes an explicit edition and an immutable logical image or a
 caller-provided storage interface. Only logical bytes enter the tagged prefix API. Physical mapping is explicit.
 For a simple paged capture, verify all selected physical pages before
 extracting the payload. Pass already extracted logical bytes directly to
-the codec and retain the original integrity evidence. A legacy application register can contribute Basic TEDS to
-the stream and to the checksum; it is not ordinary writable memory.
+the codec and retain the original integrity evidence. In a node with a
+one-time-programmable application register, the Basic TEDS shall occupy that
+register, and the first page checksum covers the register and the first page
+(IEEE 1451.4-2004, 5.1.2 and 6.2.2, normative). A locked register indicates
+1451.4 Basic TEDS; an unlocked one does not. The register is not ordinary
+writable memory.
 
 ## Planned format engine
 
@@ -45,6 +49,10 @@ the stream and to the checksum; it is not ordinary writable memory.
 The 1451.0 family will use its own byte-oriented record framing, type/length/value
 structures, checksum and edition rules. Do not reuse the 1451.4 bit grammar by
 assumption. Generic utilities may be shared only when their semantics match.
+The length and checksum envelope is common to 1451.0-2007, 1451.0-2024 and
+1451.5-2007, but the TEDS identifier has 4 octets in 2007 and 5 in 2024, and
+text-based TEDS hold a directory with untagged blocks rather than a flat
+tuple run ([1451.0 notes](ieee1451-0.md)).
 
 ## Embedded and host use
 

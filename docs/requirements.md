@@ -5,7 +5,7 @@
 | TEDS-R001 | The portable core compiles without hardware dependencies, exceptions or required allocation. | Native and selected target builds; public header review. |
 | TEDS-R002 | Packed bit access is bounded, LSB-first where selected, and fails before modifying outputs on bad arguments. | Fixed vectors, cross-byte and 64-bit operations, overflow and truncation tests. |
 | TEDS-R003 | Raw Basic TEDS 64-bit fields are losslessly available, including special/reserved bit patterns. Ordinary sensor validation is separate. | Fixed independent byte layout, reserved ID cases, malformed input, range checks. |
-| TEDS-R004 | Explicit storage mappings handle logical data separately from page checksum positions, OTP, and chip geometry. | Independent physical images, corrupt-page tests and legacy DS2430A cross-region checksum. |
+| TEDS-R004 | Explicit storage mappings handle logical data separately from page checksum positions, OTP, and chip geometry. | Independent physical images, corrupt-page tests and the application-register cross-region checksum (IEEE 1451.4-2004, 6.2.2). |
 | TEDS-R005 | Plan exact bit capacity and reject overflow before writes; never assume all data pages are allocated to TEDS. | 1-kbit/4-kbit boundaries, overflow, multi-node and recovery budget tests. |
 | TEDS-R006 | Every supported template implements all reviewed selector branches, field types, units, reserved ranges, access roles and array limits. | Normative clause matrix and independent fixtures per branch. |
 | TEDS-R007 | Unknown content is preserved; unknown lengths, unsupported templates and truncated data remain distinguishable. | Partial parse, unchanged export, reject unsafe edits, malicious input tests. |

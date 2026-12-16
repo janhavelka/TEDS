@@ -20,8 +20,9 @@ normative limits.
 
 ## Complete implementation work
 
-- Reconstruct field counts, rounding boundaries, terminators and total sizes with independent
-  calculations. Challenge nested lengths and truncated tables under tight caller budgets.
+- Reconstruct field counts, rounding boundaries, closing selectors and total sizes with
+  independent calculations. Challenge nested lengths and truncated tables under tight caller
+  budgets.
 - Trace every accepted code to its raw representation. Verify that neither calibration
   admission nor numerical signal processing enters the format layer.
 - Fix mismatches and add minimal examples for every failure. Preserve checks for disputed and

@@ -5,7 +5,8 @@
 - Stop prefix inspection at bit 14 for a special first value (TEDS-D025).
   It no longer reports the following bits as model, version and serial.
 - Record a [standards fact audit](docs/audit-2026-12-16-standards.md)
-  against the licensed normative texts. No fact is changed yet.
+  against the licensed normative texts and correct the format, template,
+  storage, common-function and catalogue statements it found.
 - Record the [repository audit](docs/audit-2026-12-16.md) and add a
   [pre-promptset](docs/prompts/pre/README.md) for the findings that need
   decisions or plan changes.

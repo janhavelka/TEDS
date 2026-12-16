@@ -36,8 +36,12 @@ void encodePage(const Payload31& payload, Page32& page) noexcept;
 [[nodiscard]] Status encodePagedImage(Bytes logical, Buffer destination,
                                       Bytes& physical) noexcept;
 
-// Legacy single DS2430A mapping: checksum covers application register and
-// data page. This only constructs a page image, not an OTP/program operation.
+// One-time-programmable application register followed by one data page, as
+// on the DS2430A. IEEE 1451.4-2004 5.1.2 and 6.2.2 place Basic TEDS in a
+// locked register and let the first page checksum cover register and page.
+// The caller must confirm the lock; an unlocked register is not 1451.4 data.
+// The "Legacy" names predate that review. This only constructs a page image,
+// not an OTP/program operation.
 void encodeLegacyPage(const Application8& app, const Payload31& payload,
                       Page32& page) noexcept;
 [[nodiscard]] Status decodeLegacyImage(const Application8& app, const Page32& page,

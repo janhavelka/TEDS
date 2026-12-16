@@ -18,18 +18,33 @@ Read `docs/ieee1451-0.md` and `data/records-1451-0-2024.json`. Confirm framing, 
 channel rules against authorized 2024 clauses and corrections. Check the Playground version
 before using its examples as comparisons.
 
+IEEE 1451.0-2024 settles the framing facts. An image starts at the 4-octet length field and
+ends with a 2-octet checksum; the channel number and the text flag of a manufacturer TEDS
+come from the access, not the bytes (TEDS-S048). The TEDS identifier is 5 octets (6.3,
+Table 11), against 4 in 2007 (TEDS-S041). Text-based TEDS hold a language directory and
+untagged blocks located by offset (6.9.2, Table 40); the User's Transducer Name TEDS can
+hold raw text (6.11.2); a generic system shall not parse a manufacturer-defined TEDS (6.12)
+(TEDS-S040). Meta, TransducerChannel, User's Transducer Name and PHY TEDS are required
+(5.6); the tables also mark the EUAS TEDS required while its clause calls it optional
+(TEDS-S044). Where table and subclause widths differ, follow the subclause types; the
+SubSum type and offset base need a decision (TEDS-S050). The Annex Q images mix 2007 fields
+and cannot count as a 2024 pass (TEDS-S047).
+
 ## Complete implementation work
 
-- Implement a bounded type-length-value cursor. Check identifier, version, byte order, extent,
-  tuple length width, nesting, counts and checksum before publishing fields. Preserve ordered
-  unknown tuples with known extents.
+- Implement a bounded type-length-value cursor for binary TEDS; frame text-based TEDS by
+  their directory and offsets and pass manufacturer-defined TEDS through unparsed. Check
+  identifier, version, byte order, extent, tuple length width, nesting, counts and checksum
+  before publishing fields. Preserve ordered unknown tuples with known extents.
 - Resolve module UUID, channel groups, directions, ranges, uncertainty, sample representation
   and timing in one capture. Expose unresolved links. Preflight all output lengths without
   assuming an EEPROM size.
 - Inventory mandatory, conditional and optional records from the actual publication.
-  Cross-reference the 19 research topics and any additional record classes. Verify the
-  identifier table against the selected edition. Preserve unknown tuple headers, order and
-  values. Keep physical page transforms and common record integrity separate.
+  Cross-reference the 20 research topics and any additional record classes. Table 72
+  (p. 239) defines access codes 1–17 and manufacturer codes 128–255; the topics lack the
+  Location and Title TEDS, code 11 (TEDS-S042). Verify the identifier table against the
+  selected edition. Preserve unknown tuple headers, order and values. Keep physical page
+  transforms and common record integrity separate.
 
 ## Verification and exit criteria
 

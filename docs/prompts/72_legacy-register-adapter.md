@@ -15,7 +15,11 @@ register writes inaccessible.
 ## Source audit
 
 Require the reviewed DS2430A status and application-register path from OneWireEEPROM stage 40
-or equivalent. Confirm lock and validation behavior in the source linked by stage 36.
+or equivalent. Confirm lock and validation behavior in the source linked by stage 36. The
+register rule is normative: Basic TEDS shall occupy the one-time-programmable register, and
+an unlocked register means not 1451.4 Basic TEDS (IEEE 1451.4-2004 5.1.2; TEDS-S004). A
+conforming image in such a node therefore needs the irreversible lock (TEDS-S033).
+Provisioning scope stays with the [pre-promptset](pre/README.md) P4 decision.
 
 ## Complete implementation work
 

@@ -7,17 +7,20 @@ Consumes: `audit-mixed-mode-core`.
 
 ## Objective and boundaries
 
-Represent frequency response tables without losing axis, magnitude or phase conventions. Keep
+Represent frequency response tables without losing frequency or amplitude conventions. Keep
 signal correction and interpolation in the consuming application.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R002, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R015
 
 ## Source audit
 
-Check docs/templates.md, docs/teds-memory-budget.md and docs/ieee1451-4.md. Require the
-authoritative template 42 point layout, valid counts, scales, units and response conventions
-before coding. Keep disputed fields pending until the relevant normative definition and
-permitted use are confirmed.
+Check docs/templates.md, docs/teds-memory-budget.md and docs/ieee1451-4.md. Template 42 is
+defined in IEEE 1451.4-2004 Table A.20 and its Annex A listing. Each point holds frequency
+and amplitude only; there is no phase field. Phase correction exists only in Templates 25,
+26 and 43 (TEDS-S025). The tables say “1 to N” points but print minima for a count of 0,
+and StructArray reads any count (7.3.4); record the count rule applied (TEDS-S024). Keep
+disputed fields pending until the relevant normative definition and permitted use are
+confirmed.
 
 ## Complete implementation work
 

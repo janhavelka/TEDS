@@ -13,9 +13,14 @@ Make a logical capture spanning nodes trustworthy and reproducible.
 
 ## Source audit
 
-Use docs/ieee1451-4.md as a source map. Require the exact authorized node-list and termination
-rules for the selected edition and an independently assembled multi-node fixture. Check the
-current page primitive.
+Use docs/ieee1451-4.md as a source map. IEEE 1451.4-2004 defines the node rules in 4.1,
+4.2.2, 6.2–6.4 and Figures 5–6 (TEDS-S032). A first value of 1 marks the one Node-List
+node; the list holds the 64-bit URNs of the other nodes, one fewer than the node count. The
+first listed node is the next TEDS node and listed memory is contiguous in list order. A
+first value of 4 continues the previous node without its selector; 16383 skips the rest of
+a node. There is no terminator: reading ends with the Node-List node. The count field and
+the position of the list node's own data are ambiguous; record the interpretation applied.
+Require an independently assembled multi-node fixture. Check the current page primitive.
 
 ## Complete implementation work
 
@@ -35,7 +40,7 @@ current page primitive.
 
 ## Verification and exit criteria
 
-Test valid discontiguous pages, a bad final checksum, stale node, missing terminator, overflow
+Test valid discontiguous pages, a bad final checksum, stale node, truncated Node-List, overflow
 and insufficient capacity. Prove the failed capture cannot appear as a single-node descriptor.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

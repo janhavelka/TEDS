@@ -12,7 +12,7 @@ ESP-IDF and PlatformIO examples.
 | Task | Current capability |
 | --- | --- |
 | Read a selected region | Bounded reads with optional source, deadline and cancellation checks |
-| Map a captured image | Verify selected pages or a single legacy DS2430A image. Calculate the exact spare bits and full pages required. |
+| Map a captured image | Verify selected pages or one application register with its data page (IEEE 1451.4-2004 5.1.2). Calculate the exact spare bits and full pages required. |
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
 | Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
@@ -46,7 +46,7 @@ physical port, lifetime, access policy and calibration decision.
 - [Reference catalogue and acquisition gaps](docs/references/README.md) · [Machine-readable sources](docs/references/sources.json)
 
 The [template inventory](data/templates-1451-4-2004.json) indexes the 16 sensor
-and three calibration IDs in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
+and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
 Additional registrations and manufacturer templates require separate review.
 These entries describe planned codecs. The [coverage register](data/coverage.json) separates
 implemented primitives from future codecs and qualification.

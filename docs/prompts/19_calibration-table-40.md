@@ -14,10 +14,14 @@ precision. Keep application of the calibration outside the codec.
 
 ## Source audit
 
-Read docs/ieee1451-4.md, docs/templates.md and docs/teds-memory-budget.md. Require the
-authoritative template 40 scale, endpoint and count rules. Resolve the published interval
-mismatch before encoding. Keep disputed fields pending until the relevant normative definition
-and permitted use are confirmed.
+Read docs/ieee1451-4.md, docs/templates.md and docs/teds-memory-budget.md. Template 40 is
+defined in IEEE 1451.4-2004 Table A.18 (p. 165) and its Annex A listing. The listing gives
+the domain point step as 0.00153 %; the summary table rounds it to 0.0015. With the all-ones
+NaN code, domain codes 0–65534 reach 100.267 %, which resolves the published interval
+mismatch (TEDS-S021). The tables say “1 to N” points but print minima for a count of 0, and
+StructArray reads any count (7.3.4); record the count rule applied (TEDS-S024). Keep
+disputed fields pending until the relevant normative definition and permitted use are
+confirmed.
 
 ## Complete implementation work
 

@@ -31,7 +31,7 @@ Reopen affected consumers if their selected evidence changes.
 | 18 | `audit-first-sensors` | Verify the complete bridge, current-loop and voltage record paths with an independent reading of each branch table. |
 | 19 | `calibration-table-40` | Decode and encode calibration point metadata with explicit counts, units, domain and precision. Keep application of the calibration outside the codec. |
 | 20 | `polynomial-41` | Support segmented polynomial calibration metadata with independently bounded segments and terms. Retain coefficient representation, domain and ordering. |
-| 21 | `frequency-response-42` | Represent frequency response tables without losing axis, magnitude or phase conventions. Keep signal correction and interpolation in the consuming application. |
+| 21 | `frequency-response-42` | Represent frequency response tables without losing frequency or amplitude conventions. Keep signal correction and interpolation in the consuming application. |
 | 22 | `audit-calibration` | Verify all three calibration templates as logical metadata. Test how each interacts with a preceding sensor whenever its reviewed definition permits that combination. |
 | 23 | `tdl-parser` | Build an offline host parser for authorized 2004 Template Description Language definitions. Keep executable input, implicit downloads and parser dependencies out of the embedded runtime. |
 | 24 | `tdl-compiler` | Generate deterministic static descriptors for the portable runtime from validated definitions. Keep the host compiler optional for ordinary library builds. |
@@ -46,7 +46,7 @@ Reopen affected consumers if their selected evidence changes.
 | 33 | `lossless-record-editor` | Add a bounded offline editor that changes selected fields only when their identity, access role, representation and section extent are known. |
 | 34 | `audit-2004-codec` | Verify the complete logical record path from explicit edition selection to safe re-encoding. State exactly which 2004 features the evidence supports. |
 | 35 | `virtual-containers` | Use physical captures and logical bytes offline, including on hosts with no chip library installed. |
-| 36 | `legacy-storage` | Handle the legacy application register and main region without exposing either as an ordinary flat writable area. |
+| 36 | `legacy-storage` | Handle the one-time-programmable application register and main region without exposing either as an ordinary flat writable area. |
 | 73 | `legacy-draft` | Handle a historical draft only under its own provenance and reviewed layout. Keep this optional path independent of current mixed-mode and legacy memory mapping. |
 | 37 | `multi-node-mapping` | Make a logical capture spanning nodes trustworthy and reproducible. |
 | 38 | `iso-mixed-mode` | Give the ISO mixed-mode edition an explicit implementation and independent evidence trail. |
