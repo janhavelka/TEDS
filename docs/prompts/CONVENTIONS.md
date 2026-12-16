@@ -1,8 +1,10 @@
 # Codec conventions
 
-Keep the existing `teds` namespace, `TEDS/TEDS.h`, `TEDS::teds` target and
-`teds::Status` API source compatible. Apply the portable library conventions for
-explicit statuses, concise Doxygen, deterministic resource limits, examples and
+Keep the existing `teds` namespace, `TEDS/TEDS.h` and `TEDS::teds` target. The
+development API, including `teds::Status`, is not frozen before the first
+release. Change it only through a recorded decision, and update the change log
+and every consumer example in the same change. Apply the portable library
+conventions for explicit statuses, concise Doxygen, deterministic resource limits, examples and
 clean consumers. Do not create a device lifecycle inside a stateless parser.
 
 - Use scoped edition tags, distinct byte and bit counts, explicit span lifetimes

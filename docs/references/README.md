@@ -24,8 +24,8 @@ The register now has 93 entries.
 | [Mixed-mode interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf) | Public bit map, page checksum and single DS2430A layout |
 | [Template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf) | Public template inventory, field-size research; not complete Annex A |
 | [TDL tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf) | Informative syntax. Review Clause 7 and applicable normative definitions. |
-| [MMF storage guide](https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf) | Concrete physical mapping examples |
-| [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Independent vendor template and size guidance |
+| [MMF storage guide](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf) | Concrete physical mapping examples |
+| [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Vendor transcription of the ISO/IEC/IEEE 21451-4:2010 template tables; not an independent derivation |
 | [IEEE manufacturer-ID guidance](https://standards.ieee.org/products-programs/regauth/manid/) | Registration and production identity |
 | [Official 1451.0 schema project](https://opensource.ieee.org/1451/1451.0-schema/) | Linked by IEEE; exact contents/revision/license still to review |
 

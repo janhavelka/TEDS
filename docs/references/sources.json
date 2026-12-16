@@ -315,7 +315,7 @@
       "title": "IEEE 1451.4 TEDS Sensor Templates Overview",
       "edition": "Web article updated August 19, 2026",
       "url": "https://www.ni.com/en/support/documentation/supplemental/06/ieee-1451-4-sensor-templates-overview.html",
-      "use": "Template scope and logical/physical representation distinction"
+      "use": "Template scope and logical/physical representation distinction. Same text and tables as IEEE-TEMPLATES; not a second independent source"
     },
     {
       "id": "NI-CALIBRATION",
@@ -330,7 +330,7 @@
       "type": "manufacturer_application_note",
       "title": "AN11E TEDS Basics of Data Storage",
       "edition": "PDF marked December 19",
-      "url": "https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf",
+      "url": "https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf",
       "use": "Actual DS2431 page/checksum/Basic TEDS placement and DS2430A differences"
     },
     {
@@ -698,7 +698,7 @@
       "title": "FUTEK's programming guide",
       "edition": "Public reference reviewed 2026-12-14; exact edition stated in the linked catalogue entry",
       "url": "https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf",
-      "use": "Supporting evidence linked from docs/teds-memory-budget.md; public guidance does not replace normative text",
+      "use": "Vendor transcription of ISO/IEC/IEEE 21451-4:2010 template tables linked from docs/teds-memory-budget.md; not an independent derivation and no substitute for normative text",
       "catalogue": "docs/teds-memory-budget.md"
     },
     {

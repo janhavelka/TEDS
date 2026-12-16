@@ -107,8 +107,8 @@ inspection yields partial data only.
 | StandardTemplate | 74 | Selector zero and raw ID are available. The body is unparsed, even for known IDs. |
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
-byte contains padding. A count outside the buffer or below 64 bits returns
-`Truncated`. Special manufacturer patterns stop at bit 64. For an ordinary ID,
+byte contains padding. After the edition and data pointer checks, a count
+outside the buffer or below 64 bits returns `Truncated`. Special manufacturer patterns stop at bit 64. For an ordinary ID,
 64 bits yields `BasicOnly`, 65 is truncated and 66 suffices for a nonzero
 selector. Selector zero needs 74 bits. A nine-byte input only provides 72.
 An incomplete field never borrows bits from padding. On error the previous

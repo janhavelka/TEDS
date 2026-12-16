@@ -2,8 +2,8 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-memory-budget.md).
 
-Research baseline: 2026-12-14. These are storage calculations from public primary
-sources. Full record encoding and physical qualification remain pending.
+Research baseline: 2026-12-14. These are storage calculations from public explanatory
+sources, not from the normative editions. Full record encoding and physical qualification remain pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 
@@ -37,7 +37,7 @@ additional TEDS storage.
 The [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf)
 (pages 7–10) describes an 8-bit checksum for each 256-bit memory section and
 removes those checksums when assembling the logical bitstream.
-[MMF AN11E](https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf)
+[MMF AN11E](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf)
 (page 8) gives a concrete DS2431 mapping: byte 0 of each page is its checksum;
 bytes 1–8 of the first page hold Basic TEDS; subsequent payload continues through
 the remaining page bytes.
@@ -66,8 +66,10 @@ not be applied to DS2431 or DS24B33.
 
 The [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 provides public field widths. Its Figure 1 uses 64 Basic bits, a 2-bit selector
-before each IEEE template, and a final 3-bit selector for the open user area.
-Tables below reserve that final selector but allocate no user characters.
+before each IEEE template, and a final 2-bit selector followed by a 1-bit
+extended end selector for the open user area. Tables below reserve those three
+closing bits but allocate no user characters. Treating them as mandatory in a
+record without user data is an assumption taken from that figure.
 
 These are budgets for the listed fields and selectors. Fit counts assume that
 an empty user area requires no additional bits. Any required text termination,
@@ -79,7 +81,7 @@ room for such framing.
 For one sensor template containing `T` bits **including its 8-bit template ID**:
 
 ```text
-record_bits = 64 + 2 + T + 3 = T + 69
+record_bits = 64 + 2 + T + (2 + 1) = T + 69
 record_bytes = ceil(record_bits / 8)
 free_whole_bytes = floor((payload_capacity_bits - record_bits) / 8)
 ```
@@ -117,8 +119,11 @@ was available for this calculation.
 ### Bridge example
 
 [FUTEK's programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf)
-(pages 11–13) independently gives Template 30 as 154–253 bits and Template 33 as
-209–251 bits. For Template 33, the three electrical precision branches use
+(pages 10–13) transcribes the template tables of ISO/IEC/IEEE 21451-4:2010 and
+gives Template 30 as 154–253 bits and Template 33 as 209–251 bits. It is a
+vendor copy of those tables, not an independent derivation, and its Case 0
+range differs from the tutorial; see the [numerical discrepancies](ieee1451-4.md).
+For Template 33, the three electrical precision branches use
 22, 38 or 64 bits for the pair of electrical limits. The other fields total
 187 bits, including the template ID:
 
@@ -139,7 +144,7 @@ The public tutorial's Tables 16–18 give bounded array counts. Let `n` be the
 number of stored points, `s` the number of segments, and `m_i` the number of
 power/coefficient pairs in segment `i`. All formulas include each template ID.
 [NI's calibration explanation](https://www.ni.com/en/support/documentation/supplemental/06/sensor-calibration-with-teds-technology.html)
-confirms that each polynomial segment has its own starting value.
+states that each polynomial segment has its own starting value.
 
 | Calibration template | Public count limits | Template size, bits | Calculated maximum, rounded B |
 | --- | --- | --- | ---: |
@@ -202,8 +207,9 @@ sum, not a universal TEDS limit or a validated encoder output.
 The IEEE interface tutorial permits successive templates while memory remains.
 User text, manufacturer templates and multi-node storage change the total.
 Consequently the chip's capacity and the chosen record contents are separate
-limits. The optional storage adapter must calculate the complete image before
-programming and report the required bits and available mapped bits.
+limits. The codec calculates the complete image and its required bits. The
+optional storage adapter supplies the available mapped bits from the exact chip
+profile and compares the two before programming.
 
 IEEE 1451.0 uses a different record format. The
 [IEEE 1451 Playground general-format documentation](https://iml.ubi.pt/playground/docs/ieee1451/teds/gereral-teds/)
