@@ -99,6 +99,24 @@ int main() {
     const auto priorLogical=logical;
     check(decodeLegacyImage(badApp,page,logical)==Status::ChecksumMismatch &&
           logical==priorLogical, "legacy application corruption");
+    // Fixed synthetic image written out by hand, not produced by the encoder.
+    // 1200 + 465 = 1665, low byte 129, so byte 0 is 127. See tests/README.md.
+    const Page32 fixedPage{{0x7F,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,
+                            20,21,22,23,24,25,26,27,28,29,30}};
+    const Logical39 fixedLogical{{0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,
+                                  0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,
+                                  20,21,22,23,24,25,26,27,28,29,30}};
+    check(page==fixedPage, "legacy encoder matches the fixed page");
+    logical.fill(0xCCu);
+    check(decodeLegacyImage(expected,fixedPage,logical)==Status::Ok &&
+          logical==fixedLogical, "legacy fixed image decodes to all 39 bytes");
+    for (std::size_t i=0;i<expected.size()+fixedPage.size();++i) {
+        auto app=expected; auto damaged=fixedPage;
+        if (i<app.size()) app[i]^=1u; else damaged[i-app.size()]^=1u;
+        logical.fill(0xCCu); const auto untouched=logical;
+        check(decodeLegacyImage(app,damaged,logical)==Status::ChecksumMismatch &&
+              logical==untouched, "legacy corruption in either region preserves output");
+    }
 
     CapacityPlan plan{};
     check(planPagedStorage(320,4,plan)==Status::Ok && plan.fits &&

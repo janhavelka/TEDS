@@ -24,5 +24,6 @@ foreach(provider subdirectory sources package disabled)
     endif()
     run("${CMAKE_COMMAND}" -S "${ROOT}/examples/consumer" -B "${dir}" ${settings} ${options})
     run("${CMAKE_COMMAND}" --build "${dir}" --config Release)
-    run("${CMAKE_COMMAND}" -E chdir "${dir}" "${CMAKE_CTEST_COMMAND}" -C Release --output-on-failure)
+    run("${CMAKE_COMMAND}" -E chdir "${dir}" "${CMAKE_CTEST_COMMAND}" -C Release --output-on-failure
+        --no-tests=error)
 endforeach()

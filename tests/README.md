@@ -11,6 +11,9 @@ validity. Raw all-ones identity is retained but is not an ordinary sensor.
 For the page fixture, payload bytes 0–30 sum to 465, whose low byte is 209,
 so the checksum is 47 (0x2F). The eight synthetic application bytes sum to
 1200; adding 465 gives low byte 129, so the legacy checksum is 127 (0x7F).
+The legacy test holds that page and its 39 logical bytes as literals. It
+compares the encoder with them, decodes them and flips one bit in each of
+the 40 input bytes. The image is hand-calculated, not from another editor.
 The tests also inject a single-bit change at every byte in the physical page
 and check output preservation on failure. Additive checksums have limited
 error-detection capability; no authentication is implied.
@@ -46,7 +49,7 @@ disabled product with an absent library path. The
 ## Boundary and independent checks
 
 [Boundary tests](test_boundaries.cpp) derive the first 74 bits of a worked
-example from [MMF AN11E](https://mmf.de/wp-content/uploads/2023/08/an11e-teds.pdf#page=6),
+example from [MMF AN11E](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf#page=6),
 pages 1 and 6–7. The fields are manufacturer 61, model 70, raw version code 1,
 revision 2, serial 514, selector 0 and template 25. The six remaining bits
 in the test buffer are artificial ones. This read-only diagnostic fixture
