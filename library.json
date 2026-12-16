@@ -51,6 +51,7 @@
       "data/standards.json",
       "data/templates-1451-4-2004.json",
       "docs/architecture.md",
+      "docs/audit-2026-12-16-standards.md",
       "docs/audit-2026-12-16.md",
       "docs/consumer-integration.md",
       "docs/decisions.md",

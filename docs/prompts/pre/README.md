@@ -3,7 +3,9 @@
 Six packages that close the [audit findings](../../audit-2026-12-16.md) too
 large for a direct fix. Run them before [stage 1](../1_ecosystem-core-audit.md).
 They change decisions, the public API, the plan and its checker. They do not
-execute a numbered stage and leave stage progress untouched.
+execute a numbered stage and leave stage progress untouched. Read the
+[standards fact audit](../../audit-2026-12-16-standards.md) first: it
+answers several items and adds findings for each package.
 
 ## Packages
 

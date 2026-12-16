@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record a [standards fact audit](docs/audit-2026-12-16-standards.md)
+  against the licensed normative texts. No fact is changed yet.
 - Record the [repository audit](docs/audit-2026-12-16.md) and add a
   [pre-promptset](docs/prompts/pre/README.md) for the findings that need
   decisions or plan changes.
