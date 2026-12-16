@@ -49,11 +49,12 @@ Table 44 and both annex examples do and read either set (TEDS-D046). The Annex Q
   and timing in one capture. Expose unresolved links. Preflight all output lengths without
   assuming an EEPROM size.
 - Inventory mandatory, conditional and optional records from the actual publication.
-  Cross-reference the 20 research topics and any additional record classes. Table 72
-  (p. 239) defines access codes 1–17 and manufacturer codes 128–255; the topics lack the
-  Location and Title TEDS, code 11 (TEDS-S042). Verify the identifier table against the
-  selected edition. Preserve unknown tuple headers, order and values. Keep physical page
-  transforms and common record integrity separate.
+  Cross-reference the [topic inventory](../../data/records-1451-0-2024.json) and any
+  additional record classes. Table 72 (p. 239) defines access codes 1–17 and manufacturer
+  codes 128–255. Map code 11 to `location-title` separately from geographic `location`
+  (TEDS-S042). Verify the identifier table against the selected edition. Preserve unknown
+  tuple headers, order and values. Keep physical page transforms and common record
+  integrity separate.
 
 ## Verification and exit criteria
 

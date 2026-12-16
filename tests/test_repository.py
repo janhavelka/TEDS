@@ -40,6 +40,7 @@ def main():
                "duplicate JSON key")
         reject("data/standards.json", '"1451-0-2007"', '"1451-0-2024"', "different publication")
         reject("data/records-1451-0-2024.json", '"commands"', '"misc"', "incomplete or duplicate")
+        reject("data/records-1451-0-2024.json", '"location-title"', '"other"', "incomplete or duplicate")
         reject("docs/teds-memory-budget.md", "320 / 40 | 84 / 456", "320 / 40 | 85 / 456",
                "sensor budget mismatch")
         reject("docs/teds-memory-budget.md", "98 points**, 4 spare", "98 points**, 0 spare",
@@ -51,7 +52,7 @@ def main():
                "| 33 | Wrong width | 252 | Test |\n| 33 | Bridge sensor", "duplicate template sizing")
         reject("data/records-1451-0-2024.json", '"status": "unverified"',
                '"status": "reviewed"', "unresolved common-function topic")
-        print("Rejected all eleven invalid inventory and budget fixtures.")
+        print("Rejected all twelve invalid inventory and budget fixtures.")
 
 
 if __name__ == "__main__":

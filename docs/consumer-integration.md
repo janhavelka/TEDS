@@ -51,13 +51,27 @@ descriptor. ROM ID, TEDS identity, port identity and channel identity remain
 distinct. Bind results to the connection/configuration generation and reject
 stale results after replacement.
 
-Validate encoded size, layout, permissions and target identity before an
-authorized maintenance write; preserve raw backup and recovery status. There
-is no on-media commit marker. The owner keeps a copy of the complete prior
-image. A change of more than one page first writes page 0 with an invalid
-checksum, then writes and verifies the other pages, then the final page 0;
-an interruption leaves an image every reader rejects (TEDS-D038). Locking an
-application register is an explicit, irreversible OneWireEEPROM command
+Before an authorized maintenance write, validate the size, layout, identity,
+permissions, protection and budget for every physical operation. For a
+multi-page change, write and verify page 0 with a deliberately invalid
+checksum, then each other changed page, then the approved page 0. Include
+both page 0 writes even when its final bytes are unchanged. A single-page
+change writes and verifies just that page. There is no on-media commit
+marker. A torn page can pass its checksum and the last acknowledgement can
+be lost after a successful copy (TEDS-D038, TEDS-D058).
+
+For ordinary and extension writes, the owner persists the complete original
+and approved images, port, ROM, profile, connection and configuration
+generations and pending state before mutation. Record each possible attempt
+before issuing it and preserve unresolved driver effects across restart.
+While pending, withhold normal admission even if the image decodes. After
+interruption require fresh authorization, revalidation of the binding and
+full readback in one stable generation. Resolve driver uncertainty separately.
+Close only on the exact approved or original image with the applicable
+format and integrity checks. Any restoration needs separate authorization.
+Never replay automatically. Independent readers may see an intermediate image.
+
+Locking an application register is an explicit, irreversible OneWireEEPROM command
 that the owner issues after verifying the image; neither the core nor the
 adapter locks, and the adapter only reports lock state (TEDS-D037).
 Do not write third-party sensors during discovery. Chip-specific programming

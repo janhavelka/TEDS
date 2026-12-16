@@ -18,11 +18,11 @@ Each row identifies a separate review target. The
 publication status, adoptions, drafts and historical gaps.
 [Indexed publications](../data/standards.json) link each published entry to a
 [source](references/sources.json) and each format to its [coverage](../data/coverage.json).
-ISO editions have their own tags even where a corresponding IEEE edition exists.
-The reprints 21451-4, 21450, 21451-1 and 21451-2 share the codec of the IEEE
-edition they reprint; their tags record provenance and join the same code
-path once a test shows identical results. The redraft 21451-7 keeps its own
-codec (TEDS-D039).
+The reprints 21451-4, 21450 and 21451-2 retain distinct edition tags.
+Each can use the corresponding IEEE codec after tests show identical
+results under both tags. 21451-1 and 1451.1 describe an information model
+without codec IDs or tags. The redraft 21451-7 keeps its own codec
+(TEDS-D039, TEDS-D059).
 
 | Publication or family | Unit to interpret | Implementation boundary and useful test |
 | --- | --- | --- |

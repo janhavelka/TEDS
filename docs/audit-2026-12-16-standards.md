@@ -150,6 +150,11 @@ Fixed means the code follows the standard, or the documents and stage
 prompts now state the normative fact with its locator. A recorded fact is
 source evidence, not an implemented codec or a passing test.
 
+The [pre-promptset recheck](audit-2026-12-16.md#recheck-of-the-pre-promptset)
+refines S031 with D058 and S060 with D059. A checksum cannot prove transaction
+completion, and 21451-1 has no codec. For S042 the [2024 inventory](../data/records-1451-0-2024.json)
+and checker now distinguish Location and Title from Geographic Location.
+
 | Status | Findings |
 | --- | --- |
 | Fixed in code | S001: special first values stop at bit 14 (TEDS-D025) |

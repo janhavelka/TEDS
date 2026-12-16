@@ -34,8 +34,8 @@ Stage 71 owns actual PlatformIO packing and consumer verification.
   license and relocatable target with the build tree out of reach.
 - Test minimal and available feature selections. Rebuild any generated descriptors for
   reproducibility and confirm permitted redistribution. Include the optional adapter only
-  when delivered. Verify its consumer uses exactly one supplied driver revision, reusing
-  the OneWireEEPROM stage 35 example when available.
+  when delivered. Verify its consumer uses exactly one supplied driver revision. Record
+  the reviewed commit and any OneWireEEPROM consumer example used from that revision.
 - Inspect link maps for disabled, codec-only and integrated clients. A driver-only owner
   must omit TEDS. A remote descriptor consumer must need neither library. Keep the test
   transport outside production targets. Record unavailable optional combinations and

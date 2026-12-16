@@ -33,9 +33,9 @@ docs/references/sources.json. Verify official publication metadata and correctio
   mutations on disposable copies. Derive an inconsistent template summary and an unsupported
   topic promotion from the current state. Preserve each original negative check as well as a
   positive control for every valid inventory state.
-- Keep the 19 tutorial IDs separate from later registrations. Link the 19 common-function
-  research topics to reviewed records without assuming a one-to-one mapping. Keep service-only
-  publications out of codec dispatch.
+- Keep the 19 mixed-mode template IDs separate from later registrations. Link every
+  [2024 topic](../../data/records-1451-0-2024.json) to reviewed records without
+  assuming a one-to-one mapping. Keep service-only publications out of codec dispatch.
 
 ## Verification and exit criteria
 

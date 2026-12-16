@@ -18,18 +18,22 @@ first: it settles several items as facts and adds findings for each package.
 | [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | NOT_STARTED |
 | [P6](P6_evidence-cross-repo.md) | Evidence corrections and OneWireEEPROM alignment | — | NOT_STARTED |
 
-The decisions of every package are recorded and accepted. No package has
-started its implementation.
+The [audit recheck](../../audit-2026-12-16.md#recheck-of-the-pre-promptset)
+records the corrections already in the baseline. Package status tracks
+execution of the remaining work and its exit checks.
 
-P3 and P5 both edit `scripts/check_promptset.py`. Run them one after the
-other. P6 has two parts; its second part needs the owner's permission to
-change OneWireEEPROM.
+P2, P3 and P5 edit the same checker and regression tests. Run those changes
+one at a time. P2 delivers working template eligibility before P3 adds
+audit scope. Preserve the current export checks until P5 replaces the policy.
+The P6 status covers TEDS only. Record the separately authorized
+OneWireEEPROM follow-up in P6. It does not gate stage 1.
 
 ## Rules
 
 - Follow [AGENTS.md](../../../AGENTS.md). Work on the existing branch.
-- The owner accepted the decisions each package lists, TEDS-D026 to
-  TEDS-D057 in the [decision register](../../decisions.md). A package
+- Follow the accepted decisions in the [decision register](../../decisions.md).
+  Packages reference TEDS-D026 through TEDS-D059. Apply the
+  refinements in D058 and D059 when reading D038 and D039. A package
   implements them and does not reopen them. A recorded decision is not an
   implementation, a test or a conformance claim.
 - When the work or a normative source contradicts an accepted decision,

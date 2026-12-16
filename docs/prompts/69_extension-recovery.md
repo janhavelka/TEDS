@@ -19,14 +19,11 @@ outcomes and consumer contract. Record whether each selected profile can represe
 complete recovery scheme. Use only a permitted synthetic definition for host tests.
 
 No IEEE 1451.4-2004 clause permits data outside the template grammar. The TEDS occupies the
-whole data memory (5.1.2, 6.2.2, 6.3.1), and a 1451.4 reader detects invalid data only by a
-page checksum or a first value of 16383 (TEDS-S030, TEDS-S031). An on-media recovery
-marker is therefore TEDS data to every other reader. There is no on-media commit marker;
-the owner keeps a copy of the complete prior image. A change of more than one page first
-writes page 0 with an invalid checksum, then writes and verifies the other pages, then
-writes and verifies the final page 0; a single-page change writes and verifies that page.
-An interruption leaves an image every reader rejects, and the copy restores it
-(TEDS-D038).
+whole data memory (5.1.2, 6.2.2, 6.3.1, TEDS-S030, TEDS-S031). Reserve no on-media
+commit marker. Use the [stage 42](42_onewire-write.md) order and durable owner record
+for single- and multi-page updates. Page checksums cannot establish whether a transaction
+completed. Independent readers have no access to the owner's pending state
+(TEDS-D038, TEDS-D058).
 
 ## Complete implementation work
 
@@ -37,12 +34,11 @@ An interruption leaves an image every reader rejects, and the copy restores it
   paths.
 - Require durable owner acknowledgment of the exact backup and the owner-held recovery
   record before the first write. Bind both to port, ROM, profile, connection and
-  configuration. Include physical checksums and the extra page 0 write in 128-byte and
-  512-byte plans. A layout that cannot guarantee the transition order must reject the
-  transaction.
-- Write page 0 with an invalid checksum in the first admitted programming unit. Keep it
-  invalid through every intervening change, including checksum updates. Write the final
-  page 0 last. Validate the entire physical postimage and logical record in the same
+  configuration. Include physical checksums and both page 0 operations for multi-page
+  changes in 128-byte and 512-byte plans. Reject unsupported transition orders.
+- For multi-page changes verify the planned invalid page 0 before the other pages and
+  write the final page 0 last. A torn copy can restore a valid checksum prematurely.
+  Validate the entire physical postimage and logical record in the same
   generation before allowing the owner to retire either artifact. Expose actual per-unit
   attempts, including uncertain or restorative writes.
 - Model an explicit, authorized recovery route that revalidates the original target and
@@ -69,10 +65,16 @@ An interruption leaves an image every reader rejects, and the copy restores it
 
 Interrupt before, during and after each programming unit, state change, checksum and cleanup.
 Reboot, reconnect, move or swap the part. Test failed backup persistence, a torn page 0
-write, hidden data changes and failed restoration. Ensure every reader rejects an
-interrupted multi-page image. Document that older or independent readers may ignore the
-extension. Real provisioning still requires a reviewed layout, registered identity,
-authorization and independent interoperability evidence.
+write, hidden data changes and failed restoration. Require the owner to withhold
+admission while pending, even after the last copy completes without acknowledgement.
+Real provisioning still requires a reviewed layout, registered identity, authorization
+and independent interoperability evidence.
+
+Exercise a synthetic checksum collision. Start a zero-filled 32-byte page with
+decimal bytes 239 and 17 at offsets 0 and 1. Set byte 0 to 238 to invalidate it.
+Setting byte 8 to 1 now restores a zero sum modulo 256, although the intended page
+has byte 0 equal to 237 and bytes 8 and 16 both equal to 1. Check all four sums.
+This tests the checksum limit without assuming a particular chip's programming order.
 
 Test a valid-looking last unit with an open owner record, a verified blank restoration,
 an absent target returning erased-looking bytes, and an uncertain copy with matching

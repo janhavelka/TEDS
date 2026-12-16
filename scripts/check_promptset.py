@@ -245,8 +245,10 @@ def validate_exports(root, package):
                 and not any(ch in name for ch in "*?[]\\:")
                 and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
                 and path.is_file(), f"unsafe or missing export: {name}")
-    required = {"library.json", "scripts/check_repository.py", "scripts/check_promptset.py",
-                "scripts/test_check_promptset.py", "AGENTS.md", "START_HERE.md", "CLAUDE.md"}
+    required = {"library.json", "include/TEDS/TEDS.h", "scripts/check_repository.py",
+                "scripts/check_promptset.py", "scripts/test_check_promptset.py",
+                "AGENTS.md", "START_HERE.md", "CLAUDE.md"}
+    required.update(p.relative_to(root).as_posix() for p in (root / "include" / "TEDS").rglob("*.h"))
     required.update(f"docs/prompts/{key}.md" for key in SHARED)
     required.update({"docs/prompts/SEQUENCE.json", "docs/prompts/AUDIT.md", "docs/reports/index.md"})
     required.update(p.relative_to(root).as_posix()

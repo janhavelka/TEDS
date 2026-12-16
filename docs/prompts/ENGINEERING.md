@@ -17,9 +17,9 @@
    provenance, registration, authentication and calibration admission. The codec
    cannot apply calibration or change a sensor’s excitation.
 5. Keep IEEE 1451.4 packed templates separate from 1451.0 tuple framing.
-   Select an exact edition. ISO reprints share the codec of their IEEE
-   edition under a distinct tag once a test shows identical results under
-   both tags; 21451-7 keeps its own codec (TEDS-D039). Keep companion
+   Select an exact edition. Test paired codec tags for 21451-4, 21450 and
+   21451-2 against their IEEE editions before sharing code. 21451-1 has no
+   codec and 21451-7 keeps its own (TEDS-D039, TEDS-D059). Keep companion
    network services outside byte parsing. Host TDL processing emits reviewed,
    bounded descriptors for the embedded reader.
 6. Keep the optional memory adapter outside `include/` and `src/`: target
@@ -39,10 +39,10 @@
    Preserve failed, partial and uncertain outcomes without automatic replay.
    The owner supplies authorization, durable recovery and application policy.
    The approved image is an immutable copy compared byte for byte at
-   verification (TEDS-D054). There is no on-media commit marker: the owner
-   keeps a copy of the complete prior image, and a change of more than one
-   page writes page 0 with an invalid checksum first, then writes and
-   verifies the other pages, then the final page 0 (TEDS-D038).
+   verification (TEDS-D054). Follow the [owner recovery contract](../consumer-integration.md#identity-and-write-safety)
+   for every write (TEDS-D038, TEDS-D058). Preflight both temporary and
+   final operations. An open transaction blocks admission even when every
+   checksum passes. Never infer completion from a valid page.
 
 See [reader API](../reader-api.md), [format baseline](../format-baseline.md)
 and [consumer boundaries](../consumer-integration.md).

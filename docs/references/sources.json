@@ -25,7 +25,7 @@
       "title": "DS24B33 and DS24B33A",
       "edition": "Rev 6, September 2024",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS24B33.pdf",
-      "use": "Original chip baseline and separate A-variant constraints"
+      "use": "Pages 1–4 and 6. Sixteen 32-byte pages. Check electrical limits separately for the original chip and the A variant."
     },
     {
       "id": "IEEE1451-4",
@@ -81,7 +81,7 @@
       "title": "IEEE 1451.4 Class 1 MMI smart transducer digital driver circuit",
       "edition": "Public article",
       "url": "https://www.analog.com/en/resources/technical-articles/ieee-14514-class-1-mmi-smart-transducer-digital-driver-circuit.html",
-      "use": "Class 1 electrical boundary and family-code scope"
+      "use": "Abstract and discussion by Figure 4. Class 1 shared wire, Class 2 separate pair and absence of a single required memory family code. Explanatory circuit example."
     },
     {
       "id": "DS2430A",
@@ -97,7 +97,7 @@
       "title": "DS2433",
       "edition": "October 2010; official PDF marked preliminary and not recommended for new designs",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS2433.pdf",
-      "use": "Legacy 512-byte profile and migration baseline"
+      "use": "Pages 1–2. Sixteen 32-byte pages for the older 512-byte profile. Migration comparison only."
     },
     {
       "id": "DS28E07",
@@ -331,7 +331,7 @@
       "title": "AN11E TEDS Basics of Data Storage",
       "edition": "PDF marked December 19",
       "url": "https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf",
-      "use": "Actual DS2431 page/checksum/Basic TEDS placement and DS2430A differences"
+      "use": "Page 8 for DS2431 placement. Pages 6–7 for the DS2430A register and 74-bit logical prefix. The printed byte columns disagree and neither reconstruction passes the page checksum."
     },
     {
       "id": "PCB-TEDS-TRANSFER",

@@ -6,9 +6,11 @@ the structure part of TEDS-A008 and TEDS-A090 (TEDS-D057).
 
 ## Why
 
-Most of the plan waits for stage 9, which needs a text the repository does
-not hold. The stages that remain eligible fix consumer-facing shapes before
-any codec exists. Two template mechanisms compete without an authority.
+In the original 73-stage sequence, 33 stages require 9 transitively and
+59 and 66 lose every alternative without it. The owner has the texts outside
+Git. A contributor without access should still be able to test reusable
+mechanisms. Stages 13 and 24 already agree on descriptor identity. Define
+the schema, decoded result and consumers that make that agreement testable.
 
 ## Read first
 
@@ -28,9 +30,14 @@ a new decision under the [rules](README.md).
    mechanism that depends on stage 8 and a normative binding that depends
    on stage 9. Test the mechanism with synthetic descriptors labelled as
    non-normative. The mechanism keeps each existing ID; the binding takes
-   a new ID.
+   a new ID from 74. Preserve dependencies among mechanisms and make each
+   binding consume its mechanism and any earlier bindings it needs. Keep
+   Basic and selector semantics behind the source gate. Update stage 14
+   to audit the bindings before real template work.
 2. **One descriptor schema (TEDS-D052).** Define the bounded runtime
-   descriptor in the stage 13 mechanism and express Basic TEDS in it. The
+   descriptor and its version in the stage 13 mechanism. Exercise it with
+   synthetic data. Express Basic TEDS in the reviewed binding without
+   inventing a registered template ID for the Basic layout. The
    registry holds one entry per edition, owner and template ID with its
    provenance: a reviewed transcription or a compiled TDL definition. A
    second entry for the same key fails a test. Stage 24 emits this schema
@@ -39,13 +46,25 @@ a new decision under the [rules](README.md).
    stage 15: field identity, raw value, physical value with unit, selected
    branches, enumerations and retained unknown bits. Stages 54 and 60 and
    the template-dependent parts of 43 consume this model. Raw inspection in
-   43 stays eligible from stage 8.
+   43, 54, 57 and 60 stays eligible without a template implementation.
+   Give each optional decoded path a named producer and handoff.
 4. **Template groups (TEDS-D052).** Keep the grouped prompts 25–29 and use
    the per-template status in
    [the template manifest](../../../data/templates-1451-4-2004.json).
-   Stages 30, 32 and 34 take the groups as alternatives and audit the
-   implemented subset the manifest records. [P3](P3_gates-audit-scope.md)
-   reopens the audit when that subset grows.
+   Record the selected template ID, branch, direction, producer, revision
+   and fixture or test evidence in a checked handoff. Cross-check it with
+   the manifest and producer report. A `PARTIAL` group can supply a verified
+   member only to consumers that request that member. Add a separate
+   per-template eligibility check for those consumers. Keep ordinary
+   dependencies and `requires_any` alternatives subject to `COMPLETE`.
+
+   Stage 32 sizes records and already has alternatives. Require a supported
+   sensor and fixtures. Stage 59 can start an independent campaign for
+   any supported sensor or calibration branch. Let 30 review a delivered
+   subset without waiting for all five groups. Preserve 34's dependency on
+   the scoped 30 review and its other inputs. Inventory all IDs, name gaps
+   and reserve full coverage for complete evidence. [P3](P3_gates-audit-scope.md)
+   uses the same handoff to invalidate stale reviews.
 5. **Ordering authority (TEDS-D052).** The sequence is the only order.
    Reduce the roadmap to product milestones that cite stage ranges and fold
    the work orders into it. TEDS-D016 is accepted as the sequence
@@ -56,11 +75,11 @@ a new decision under the [rules](README.md).
    edition selects the shape; content never does. Stages 48, 49 and 52 use
    it. Each TEDS class keeps its own grammar (TEDS-S040). 1451.7 and
    21451-7 do not use it.
-7. **ISO reprints (TEDS-D039).** 21451-4, 21450, 21451-1 and 21451-2 share
-   the codec of the IEEE edition they reprint (TEDS-S060). Their tags stay
-   distinct as provenance and are accepted on the same code path once a
-   test shows identical results under both tags. 21451-7 is a redraft and
-   keeps its own codec.
+7. **ISO reprints (TEDS-D039, TEDS-D059).** Test parity for 21451-4 with
+   1451.4-2004, 21450 with 1451.0-2007 and 21451-2 with 1451.2-1997 before
+   sharing each codec under distinct tags (TEDS-S060). Keep 21451-1 and
+   1451.1 in the publication index without codec IDs or tags. Stage 53
+   keeps 21451-7 separate.
 8. **Editor revalidation (TEDS-D057).** Stage 33 applies an edit to a
    copy, re-encodes the complete record and decodes it again with the full
    validator. It returns the new image only when every section is valid
@@ -68,30 +87,47 @@ a new decision under the [rules](README.md).
 
 ## Change
 
-- Add the dependencies in TEDS-A007 after checking each against the prompt
-  text: 24 on 14, 37 on 9 and 12, 38 on 34, 49 on 48, 59 on 33, 61 on 71.
-- Make 48, 49 and 52 depend on 45 and consume its envelope instead of
-  building their own framer (TEDS-D042).
-- Rewrite stages 38, 49 and 50 so each ISO tag reuses the IEEE codec and a
-  test compares the results under both tags (TEDS-D039). Keep stage 53
-  separate for 21451-7.
-- Give the evidence register a path, a format and an owner stage.
+- Resolve TEDS-A007 by naming the consumed output for each edge. Record
+  why a proposed edge is unnecessary when the consumer stays independent.
+
+  | Consumer | Required evidence or dependency |
+  | --- | --- |
+  | 24 | Keep 13 and 23. Require 14 if the compiler consumes the reviewed runtime verdict. |
+  | 37 | Consume the reviewed selector binding. Require 9 directly for any separate source evidence. Generic 12 alone cannot supply reviewed rules. |
+  | 38 | Gate each ISO feature on the corresponding IEEE implementation and parity evidence. Require 34 for a claim that uses its full review. |
+  | 48, 49, 52 | Consume the stage 45 envelope. Make it available independently of 2024-specific topology and captures. Split that work if necessary. |
+  | 49 | Consume the 2007 implementation from 48 and retain separate ISO evidence. |
+  | 59 | Require 33 for edited re-import. Keep independent read and export campaigns available separately. |
+  | 61 | Consume the exact package run from 71. |
+  | 64 | Keep 40. Replace the unconditional bridge-33 input from 15 with independent identity and capture evidence for the constant-current fixture (TEDS-D040). Require a matching implementation for any decoded claim. Never infer a template from the wiring. |
+
+- Align stages 38, 49 and 50 with the paired tests in TEDS-D059.
+- Give the stage 3 evidence register a path and serialization format.
 - Define “descriptor” once in [CONVENTIONS](../CONVENTIONS.md) and rename
   the other use.
-- Add a requirement for each of stages 45–53, the CLI, the projection and
-  the handoff, or record why an existing one covers it.
-- Assign the host test entry point and the API comments that later stages
-  consume to a producing stage.
-- Check that stage 33 states TEDS-D057 (TEDS-A090).
-- Check the prerequisite of stage 64 on stage 15: its Class 1 fixture is a
-  constant-current node (TEDS-D040), not a bridge record.
-- Update the stage count wherever it is written.
+- Review the scope and evidence targets of existing requirement references
+  for 43, 45–54 and 60. Add requirements only for uncovered obligations.
+- Stage 2 plans the host test entry point. Name the stage that delivers it
+  before its first use. P1 provides the initial API comments.
+- Preserve stage 33's dependent-section rejection test (TEDS-A090).
+  Reject length changes that move or alter bits outside the authorized
+  fields. Keep unchanged opaque export independent of edit validation.
+- Update active counts, stage headers, manifest version, handoffs, index,
+  progress, coverage, exports, checker and fixtures together. Keep dated
+  audit counts historical. Redirect active references to normative work in
+  11–13 to the new binding IDs. Leave every numbered stage unexecuted.
 
 ## Verify and exit
 
 - Promptset checker and its tests, repository checker and repository tests.
 - Run `python scripts/check_promptset.py --next` and confirm the first
   candidate is still stage 1.
+- Replace the fixture expecting 35 immediately after 1–8 and blocked 9.
+  Prove the mechanisms can run, the bindings cannot and raw work remains
+  available. Test an implemented template 32 with 39 still open in group
+  25. With other inputs present, stages 32 and 59 can use 32. Reject claims
+  for 39, a bare `PARTIAL`, missing fixtures or a mismatched producer.
+  These tests must pass before P3 starts.
 - Exit when a mechanism stage is eligible without the 2004 text, one schema
   and one decoded-result model are named as the only template interface,
   stage 45 owns the envelope that 48, 49 and 52 consume, no stage consumes

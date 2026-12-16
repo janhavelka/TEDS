@@ -51,8 +51,9 @@ def main():
         client = base / "client"
         shutil.copytree(copy / "examples/consumer/src", client / "src")
         ini = (copy / "examples/consumer/platformio.ini").read_text(encoding="utf-8")
+        # PlatformIO strips file:// literally. A Windows file URI would leave /C:/...
         (client / "platformio.ini").write_text(
-            ini.replace("symlink://../..", archive.as_uri()), encoding="utf-8")
+            ini.replace("symlink://../..", f"file://../{archive.name}"), encoding="utf-8")
         run("pio", "run", "-e", "native", cwd=client)
         run(str(client / ".pio/build/native/program"), cwd=client)
 

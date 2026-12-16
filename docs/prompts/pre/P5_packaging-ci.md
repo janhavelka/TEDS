@@ -5,10 +5,11 @@ Resolves: TEDS-A027, TEDS-A083 and the build part of TEDS-A026.
 
 ## Why
 
-The PlatformIO package ships every tracked file. A consumer's coding agent
-can load this repository's instructions from its dependency folder, and each
-stage report changes the shipped artifact. The targets have a 32-bit
-`size_t`, but no overflow test runs with one.
+The current PlatformIO test expects every tracked path outside root
+dotfiles and dot directories. A local pack included both agent instruction
+files, prompts, reports, tests and scripts. The archive cannot establish
+which instructions a client loads. CI builds embedded examples but runs
+the native boundary tests only on a 64-bit GCC host.
 
 ## Read first
 
@@ -26,27 +27,41 @@ decision under the [rules](README.md).
 
 1. **Package contents (TEDS-D055).** Ship the headers, sources, CMake
    files, manifests, licence, README, change log and examples. Exclude
-   agent instructions, prompts, reports, tests and scripts. Today the
-   archive must equal the tracked files and the checker requires the
-   promptset in the package; keep an excluded class only if you find a
-   recorded reason for it. The distribution test then compares the archive
-   with the declared list and fails when an excluded class appears.
+   agent instructions, prompts, reports, tests and scripts. Keep an
+   excluded class only for a recorded reason. Derive the expected files
+   independently from the permitted tracked paths and mandatory files.
+   Compare both the declared exports and the packed paths and bytes to
+   that inventory. A manifest and archive can omit the same header.
 2. **Component filter (TEDS-D055).** `idf_component.yml` uses the same file
-   rules.
+   rules. Inspect the actual packed component and document any required
+   tool metadata. Build clients from the unpacked artifacts in isolation.
 3. **Package version (TEDS-D055).** Install a CMake package version file
-   that accepts the same minor version during 0.x.
+   that accepts compatible versions in the same minor during 0.x. Align
+   numeric CMake requests with P1's exact prerelease string. Specify and
+   test older, newer, different-minor and exact requests. Never present
+   `0.1.0-dev.1` as a released `0.1.0`.
 4. **32-bit run (TEDS-D055).** CI runs the boundary tests in a 32-bit host
-   build.
+   build. Assert `sizeof(std::size_t) == 4` in that job and run the tests.
 5. **Second compiler (TEDS-D055).** CI adds Clang. MSVC is not a CI target
    until a Windows consumer needs it.
 
 ## Change
 
-- Update `validate_exports`, the distribution test, the repository test
-  fixtures and TEDS-R024 in one change so no check is weakened in between.
+- Update `validate_exports`, the distribution test, both checker test
+  suites and TEDS-R024 together. Build source test fixtures independently
+  of the package list. Run the repository checker in the full checkout.
+  Remove the invocation that expects excluded scripts inside the archive.
+- Replace the required promptset export case with a forbidden prompt test.
+  Test missing public headers, missing sources, unsafe paths, duplicates,
+  wildcards, altered bytes and untracked sentinels. Exercise an omitted
+  file in both manifest and archive and an excluded tracked file in both.
+- Update the export rules in [COMMON](../COMMON.md), [stage 2](../2_tooling-peer-audit.md),
+  the [report instructions](../../reports/index.md) and the pre-promptset
+  rules. Keep source validation of prompts and reports.
 - Add the 32-bit host build and the Clang job to CI.
 - Add a CI job that builds the API comments with warnings as errors.
-- Assert the requested offset and length in the snapshot reader tests.
+- Assert the exact sequence of requested offsets and lengths in snapshot
+  tests, including the final short chunk and no requests after failure.
 - If local PlatformIO checks are added, reuse the TMP11x wrapper pattern so
   the isolated toolchain rules in the shared project instructions hold.
 - Update the README, the examples guide and [VERIFICATION](../VERIFICATION.md).

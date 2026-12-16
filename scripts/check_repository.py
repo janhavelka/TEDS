@@ -173,8 +173,8 @@ def main():
     if (common.get("edition_tag") != "Ieee1451_0_2024" or len(keys) != len(topics) or
             not {"framing", "meta", "channel", "name", "phy", "calibration",
                  "frequency", "transfer", "commands", "text", "meta-id", "channel-id",
-                 "calibration-id", "location", "units", "time", "security", "manufacturer",
-                 "application"} <= keys):
+                 "calibration-id", "location-title", "location", "units", "time",
+                 "security", "manufacturer", "application"} <= keys):
         errors.append("incomplete or duplicate common-function review topics")
     for row in topics:
         reviewed = row.get("status") == "reviewed" and valid_reference(row.get("evidence"))

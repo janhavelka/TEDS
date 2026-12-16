@@ -49,7 +49,9 @@ def check_exports():
     validate_exports(ROOT, package)
     paths = package["export"]["include"]
     for change in (paths + paths[:1], paths + ["docs/**"], paths + ["../README.md"],
-                   [p for p in paths if p != "docs/prompts/SEQUENCE.json"]):
+                   [p for p in paths if p != "docs/prompts/SEQUENCE.json"],
+                   [p for p in paths if p != "include/TEDS/TEDS.h"],
+                   [p for p in paths if p != "include/TEDS/BasicTEDS.h"]):
         try:
             validate_exports(ROOT, {"export": {"include": change}})
         except ValueError:
@@ -64,7 +66,8 @@ def main():
         base = Path(tmp)
         folder = base / "docs" / "prompts"
         shutil.copytree(ROOT / "docs" / "prompts", folder)
-        shutil.copyfile(ROOT / "docs" / "requirements.md", base / "docs" / "requirements.md")
+        requirements = base / "docs" / "requirements.md"
+        shutil.copyfile(ROOT / "docs" / "requirements.md", requirements)
         reports = base / "docs" / "reports"
         reports.mkdir()
         index = reports / "index.md"
@@ -143,6 +146,9 @@ def main():
         reject(handoffs, f"`{first['produces'][0]}`", "`wrong-handoff`", "handoff ID")
         coverage = folder / "FULL_COVERAGE.md"
         reject(coverage, "R001 | ", "R001 | 999, ", "invalid owners")
+        register = requirements.read_text(encoding="utf-8")
+        reject(requirements, register, register + "\n| TEDS-R999 | Unclaimed feature | Test |\n",
+               "registered requirement without a prompt or coverage row")
         for path, key in ((handoffs, str(first["id"])), (coverage, r"[A-Z]+-R001")):
             line = next(s for s in path.read_text(encoding="utf-8").splitlines()
                         if re.match(rf"^\| {key} \|", s))

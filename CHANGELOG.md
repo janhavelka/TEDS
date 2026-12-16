@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Correct the pre-promptset's recovery, audit, template and evidence checks.
+  TEDS-D058 and D059 refine interrupted writes and paired codec scope.
+  Reject omitted public headers in the export list and a missing Location
+  and Title entry in the 2024 inventory. Fix Windows archive resolution
+  in the isolated PlatformIO consumer test.
 - Record engineering defaults TEDS-D026 to D057 for every choice the
   standards or the audits left open. They are decisions, not implementations.
 - Stop prefix inspection at bit 14 for a special first value (TEDS-D025).

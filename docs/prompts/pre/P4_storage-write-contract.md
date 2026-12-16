@@ -1,4 +1,4 @@
-# P4 — Name the adapter and close the write contract
+# P4 — Verify the adapter and close the write contract
 
 Apply the [pre-promptset rules](README.md). Requires: [P1](P1_api-foundations.md)
 and [P3](P3_gates-audit-scope.md).
@@ -7,9 +7,10 @@ TEDS-A091 (TEDS-D040).
 
 ## Why
 
-A wrong write can destroy the only calibration record of a sensor. The plan
-asks stage 41 to check things stage 39 never defines, and leaves recovery
-after a restart open. The adapter that carries all of this has no name.
+The architecture already names the adapter. Stage 39 describes write
+footprints, stage 41 requires an immutable approved image and stage 69
+excludes an on-media marker. Check that the entire plan preserves these
+contracts, including temporary writes and recovery after restart.
 
 ## Read first
 
@@ -40,13 +41,15 @@ a new decision under the [rules](README.md).
    Writers fill unused pages with zero payload and valid checksums. Page
    subsets, partitions and nonzero origins form a separate, explicitly
    selected profile that is not 1451.4.
-5. **Recovery (TEDS-D038).** No on-media commit marker (TEDS-S031). The
-   owner keeps a copy of the complete prior image; that copy is the state
-   that survives a restart. For a change of more than one page, first write
-   page 0 with an invalid checksum, then write and verify the other pages,
-   then write and verify the final page 0. An interruption leaves an image
-   every reader rejects, and the copy restores it. A single-page change
-   writes and verifies that page.
+5. **Recovery (TEDS-D038, TEDS-D058).** No on-media commit marker
+   (TEDS-S031). For ordinary and extension writes require the [owner record](../../consumer-integration.md#identity-and-write-safety)
+   before mutation. Keep the target, original and approved bytes and
+   possible driver effects across restarts. On multi-page changes write
+   and confirm the planned invalid page 0 before other pages, then write
+   and verify the other changed pages and finally the approved page 0. A single-page
+   change skips invalidation. An interrupted write can pass its checksum.
+   Block admission until explicit reconciliation under fresh authorization.
+   Never assume matching bytes resolve driver uncertainty or replay a write.
 6. **Application register (TEDS-D037).** A conforming image needs a locked
    register (TEDS-S033). The library builds images and plans only. Neither
    the core nor the adapter locks: locking is an explicit, irreversible
@@ -69,15 +72,21 @@ a new decision under the [rules](README.md).
 - Update prompts 36, 39–42 and 68–72 to these decisions, and check that
   [ENGINEERING](../ENGINEERING.md), [SILICON](../SILICON.md), the
   architecture and the integration guide state them.
-- Rewrite stage 69 to TEDS-D038 and remove its on-media marker and the
-  options it lists. Keep the format rules there; reference chip-specific
-  recovery from the driver.
+- Trace planning, execution and recovery through 41, 42, 63, 69 and 70.
+  Include both page 0 operations in the permission, protection, power, time
+  and wear checks even for a change limited to pages 2 and 3. Reject an
+  unavailable page 0 or unsupported order before mutation. Cover stage 69's
+  checksum collision, failure to persist, loss of the final acknowledgement
+  and uncertain single-page copies. Keep chip recovery with the driver.
+- Keep stage 72 read-only. Verify that neither the adapter nor core exposes
+  a lock operation and that no test locks a device.
 - Mark page subsets, partitions and nonzero origins as the separate profile
   in prompts 32 and 39–41 (TEDS-D036). The numbered stages implement the
   zero fill.
 - Reflect the capacity split already documented: the codec computes the
   required bits, the adapter supplies the available bits and compares.
-- Check that stage 65 states the TEDS-D040 test record (TEDS-A091).
+- Check that stages 65 and 66 distinguish the TEDS-D040 setup record from
+  measured electrical evidence against applicable limits (TEDS-A091).
 - Add no adapter code here. The numbered stages build it.
 
 ## Verify and exit
@@ -85,5 +94,5 @@ a new decision under the [rules](README.md).
 - Promptset checker and its tests, repository checker and repository tests.
 - Exit when stage 41 consumes only what stage 39 defines, the approved image
   is an immutable copy by contract, every recovery state has an owner,
-  stage 69 follows TEDS-D038 without a marker and the adapter has one name
-  in every document.
+  stages 42 and 69 enforce TEDS-D058 in their acceptance criteria and the
+  adapter has one name in every document.

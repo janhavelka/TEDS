@@ -6,9 +6,10 @@ comment part of TEDS-A026.
 
 ## Why
 
-About 535 lines of library code exist today. Every codec stage will copy the
-status, edition and buffer conventions it finds. Changing them later means
-changing every codec, test and consumer example.
+Both status types are already scoped enums. `ReadResult` reports a transfer
+count. Missing pieces include codec error locations and consistent short-output
+handling. `encodeBasicRaw` and `writeUnsigned` return `Truncated` for short
+output while `encodePagedImage` returns `BufferTooSmall`.
 
 ## Read first
 
@@ -16,7 +17,9 @@ The public headers in [include/TEDS](../../../include/TEDS), the
 [reader guide](../../reader-api.md), the [baseline](../../format-baseline.md),
 [CONVENTIONS](../CONVENTIONS.md), decisions TEDS-D018, TEDS-D022 and those
 below, and the status and version handling in OneWireEEPROM and TMP11x
-through the [source map](../SOURCE_MAP.md). Siblings are read-only.
+through the [source map](../SOURCE_MAP.md). Siblings are read-only. The
+OneWireEEPROM comparison pin exposes ROM and CRC helpers. Defer concrete
+error mappings to a reviewed driver API in the adapter stages.
 
 ## Decisions
 
@@ -27,7 +30,9 @@ a new decision under the [rules](README.md).
    `teds::ReadStatus` for transfer, as TEDS-D018 separates them. Add one
    fixed-size result for operations that can fail inside a record, carrying
    the status, the bit offset and a field or record index. No strings and
-   no heap in the core. The adapter translates driver errors (TEDS-D054,
+   no heap in the core. Define offset origin, absent location and output
+   validity on failure. Preserve transfer counts and partial-read diagnostics.
+   The adapter translates driver errors (TEDS-D054,
    [P4](P4_storage-write-contract.md)).
 2. **Short output (TEDS-D049).** `BufferTooSmall` means caller capacity;
    `Truncated` means input that ends before the format requires. Apply it
@@ -35,16 +40,21 @@ a new decision under the [rules](README.md).
 3. **Edition selection (TEDS-D050).** The runtime `Edition` tag is the only
    selector at an API boundary. Namespaces group code by standard family
    and select nothing. Every edition-dependent entry point takes or carries
-   the tag and returns `UnsupportedEdition` for any other value. The tag of
-   an ISO reprint shares the IEEE codec and is accepted on the same code
-   path once a test shows identical results under both tags (TEDS-D039).
+   the tag and returns `UnsupportedEdition` for unsupported values. Both
+   prefix inspectors already check the tag. Review the untagged fixed
+   Basic layout explicitly. Keep
+   generic bit operations independent of edition. Only enable paired tags
+   after parity tests for the relevant codec (TEDS-D039, TEDS-D059).
 4. **Buffer convention (TEDS-D050).** `Bytes` and `Buffer` views at every
    public boundary, plus one bit view (bytes and valid bit count) for
    codecs. Keep fixed arrays only where the size is normative. Each
-   single-page function wraps the multi-page one.
+   ordinary single-page function wraps the multi-page one. Preserve the
+   distinct register-plus-page checksum scope and test both mappings.
 5. **Version header (TEDS-D051).** Generate `include/TEDS/Version.h` from
    [library.json](../../../library.json) and compare it in the repository
-   checker, as TMP11x does.
+   checker. The pinned TMP11x generator accepts numeric X.Y.Z only. Preserve
+   the entire TEDS version, including the `-dev.1` suffix in `0.1.0-dev.1`.
+   Test stale, missing and malformed versions and pass the version rules to P5.
 6. **API comments (TEDS-D051).** Every public declaration carries a Doxygen
    comment stating units, the validity of each output after a failure,
    truncation and precision loss.
@@ -54,7 +64,7 @@ a new decision under the [rules](README.md).
    the same decision belong to [P4](P4_storage-write-contract.md).
 8. **Template ID range (TEDS-D041).** After selector 0 the prefix keeps
    reporting the raw template ID and adds a flag when it is outside 25–43
-   (TEDS-S003). It is a flag, not a new stop reason. Draft 0.9 IDs are
+   (TEDS-S003). Preserve the current stop reason. Draft 0.9 IDs are
    interpreted only on the draft path with positive draft evidence.
 9. **1451.0 image model (TEDS-D043).** A 1451.0 logical image runs from the
    first length octet to the checksum (TEDS-S048). Access code, channel,
@@ -67,8 +77,10 @@ a new decision under the [rules](README.md).
 
 - Apply the decisions to the headers, sources, tests and both examples in
   one change. Keep behaviour that no decision changes.
-- Add a test for every status path that changes, for the new result type
-  and for template IDs 24, 25, 43 and 44 after selector 0.
+- Test short reads and short writes separately, including untouched output
+  on rejection. Retain the bit-boundary sweep. Test the new result type and
+  both prefix APIs. Keep the sweep of all 256 IDs after selector 0, checking
+  the raw value, unchanged stop reason and flag, especially 24, 25, 43 and 44.
 - Update [CONVENTIONS](../CONVENTIONS.md), the reader guide, the baseline,
   the change log and any requirement whose evidence target moved.
 - Adjust prompts that name a changed function or status. Do not change their

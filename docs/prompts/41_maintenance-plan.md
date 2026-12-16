@@ -43,17 +43,22 @@ belongs to a separate, explicitly selected profile, not a 1451.4 image; label su
 - Account for required working space and backup capacity separately from on-device bytes.
   The caller owns authorization and recovery. Stage 69 adds the first-party extension
   transaction. Ordinary multi-unit writes provide no atomicity guarantee. There is no
-  on-media commit marker; the owner keeps a copy of the complete prior image. Plan a change
-  of more than one page as page 0 with an invalid checksum first, then the other pages,
-  then the final page 0, each written and verified; a single-page change writes and
-  verifies that page (TEDS-D038).
+  on-media commit marker. For a single-page change plan just that page. For multiple
+  pages plan a deliberately invalid page 0, each other changed page, then the approved
+  page 0, each with readback. Compute invalidation against the original payload.
+  Show the transient operations separately from the final diff. Check permissions,
+  protection, physical footprints, time, power and wear for both page 0 writes even
+  when the final diff excludes page 0. Reject an unsupported order or an inaccessible
+  page 0 before mutation (TEDS-D038, TEDS-D058).
 
 ## Verification and exit criteria
 
 Run 128-byte and 512-byte cases with exact fit, a one-bit excess, a nonzero page origin,
 an edit crossing a page boundary, protected checksum, unknown extension, nonzero padding,
 stale generation and insufficient backup. Check bit-for-bit preservation outside the mask
-and allowed checksums. Assert zero bus activity, including on rejected plans.
+and allowed checksums. Change only pages 2 and 3. Require both page 0 operations
+and reject protected, out-of-allocation or underbudgeted page 0. Assert zero bus
+activity, including on rejected plans.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

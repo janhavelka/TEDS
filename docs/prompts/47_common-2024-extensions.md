@@ -16,21 +16,22 @@ interface interpretation.
 
 Trace `data/records-1451-0-2024.json` through the authorized edition and referenced interface
 documents. Check revision and reuse terms before adopting any external schema. Record
-additional normative types beyond the 20 research topics. Table 72 (p. 239) defines access
-codes 1–17 and manufacturer codes 128–255; the topics lack the Location and Title TEDS
-(code 11), and the Commands TEDS (code 10) is text-based (TEDS-S042). 5.6 and 6.15 call the
-Geographic Location TEDS text-based, yet Table 47 gives a binary layout without a
-coordinate system (TEDS-S045). The Security and TimeSync TEDS have binary layouts in 6.14
-and 6.16, filled in by member standards; the informative annexes show XML (TEDS-S046).
+additional normative types beyond the [topic inventory](../../data/records-1451-0-2024.json).
+Table 72 (p. 239) defines access codes 1–17 and manufacturer codes 128–255. Code 11
+is Location and Title (`location-title`). Commands (code 10) is text-based (TEDS-S042).
+Clauses 5.6 and 6.15 call the Geographic Location TEDS text-based, yet Table 47
+gives a binary layout without a coordinate system (TEDS-S045). The Security and TimeSync
+TEDS have binary layouts in 6.14 and 6.16, filled in by member standards. The informative
+annexes show XML (TEDS-S046).
 Codes 14, 16 and 17 are decoded as text or binary according to the text attribute from
 Query TEDS or the caller, and without it the decoder refuses; writers emit the binary
 layouts of 6.14–6.16 (TEDS-D045).
 
 ## Complete implementation work
 
-- Implement bounded codecs for name, text, meta-id, channel-id, calibration-id, location and
-  units. Preserve language, coordinate system, quantity qualifiers and identity. Disable
-  network and external entity resolution.
+- Implement bounded codecs for name, text, meta-id, channel-id, calibration-id,
+  location-title, location and units. Preserve language, coordinate system, quantity
+  qualifiers and identity. Disable network and external entity resolution.
 - Handle application, manufacturer, PHY, security and time metadata by exact owner and
   version. Retain opaque bytes for unsupported profiles. A generic system shall not parse a
   manufacturer-defined TEDS (6.12). Keep live trust, clock quality and radio operation

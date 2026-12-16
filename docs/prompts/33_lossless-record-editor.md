@@ -38,7 +38,9 @@ Compare before and after bit masks for a permitted single-field edit. Reject an 
 valid in its own section and breaks a dependent one. Check read-only
 fields, unknown tails, cancellation where available and one-bit shortages. Test changes
 of length with a reviewed branch or an explicitly synthetic descriptor if the current
-sensor has no such alternatives. Verify unchanged failures and exact no-op export.
+sensor has no such alternatives. Reject changes that shift or alter any bit outside the
+authorized fields, even if the resulting record decodes. Verify unchanged failures and
+exact no-op export, including opaque data.
 Repeat with a bridge record when its codec lands if a different sensor was used first.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

@@ -14,11 +14,11 @@ adapter.
 
 ## Source audit
 
-Inspect the [OneWireEEPROM plan](https://github.com/janhavelka/OneWireEEPROM/tree/main/docs/prompts),
-public headers, test transport and license. Require a reviewed exact commit with the portable
-read contract and tests for DS2431 and original DS24B33 from its stage 26 or equivalent.
-Reconcile the stage 35 consumer handoff when available. Neither an SDK nor a production
-tag is needed for host simulation. Record the revision and rerun if the interface changes.
+Inspect the OneWireEEPROM public headers, test transport, consumer handoff and license
+at a reviewed commit. Record its full hash and tests proving portable reads for DS2431
+and original DS24B33. The [comparison snapshot](SOURCE_MAP.md) lacks chip access.
+If the required revision is missing, record the gap. Host simulation needs neither an
+SDK nor a production tag. Rerun the tests if the driver revision changes.
 IEEE 1451.4-2004 starts the TEDS at the first byte of a node's data memory, checksums all
 data memory in 32-byte pages and assigns the remainder to the TEDS (5.1.2, 6.2.2, 6.3.1).
 Page subsets, partitions and nonzero origins form a separate, explicitly selected profile

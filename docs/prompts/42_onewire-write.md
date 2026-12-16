@@ -32,15 +32,20 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - Use verified driver operations. On cancellation stop new work and let the driver retain
   power and exclusive access through an admitted copy. Track physical attempts, verified
   progress, uncertain ranges, primary failure and cleanup status separately.
-- Write in the planned order: for a change of more than one page, page 0 with an invalid
-  checksum first and the final page 0 last, verifying each page (TEDS-D038).
+- Require durable owner acknowledgement of the [pending operation and both images](../consumer-integration.md#identity-and-write-safety)
+  before mutation. Record a possible attempt before issuing each unit. If persistence
+  fails, stop new work and retain any pending state. For multiple pages compare the
+  complete temporary page 0 with the plan and confirm its checksum fails before
+  touching other pages. Verify each other changed page, then the final page 0.
+  Skip invalidation for a single page (TEDS-D038, TEDS-D058).
 - Read back the entire ordinary image in the same generation. Require byte-for-byte
   equality with the approved immutable copy (TEDS-D054), integrity and independent format
   checks before allowing the caller to retire the backup. Otherwise retain recovery
   evidence. Never retry a possible copy, restore automatically or report an uncertain
-  write as successful. Keep stage 69's durable extension protocol separate from this
-  generic path. Only that explicit recovery path may restore a verified blank backup. It
-  cannot publish a descriptor.
+  write as successful. After restart keep admission blocked until fresh authorization,
+  target revalidation, resolution of driver effects and verification of the exact
+  original or approved image. Stage 69 adds extension-specific recovery. Only that
+  explicit path may restore a verified blank backup. It cannot publish a descriptor.
 
 ## Verification and exit criteria
 
@@ -48,7 +53,10 @@ Inject faults at each unit before staging, during copy, at release, during verif
 at final decode. Include no-op, content change after planning, replacement between units,
 configuration-only changes, cancellation during hold and a lost response after copy. Make
 one unexpected neighboring byte change while preserving a valid checksum. Prove the final
-comparison rejects it. Check exact traces, backup retention and zero automatic replay.
+comparison rejects it. Restart after the final copy but before acknowledgement for
+single- and multi-page changes. Test persistence failure, an incorrect temporary
+page and a checksum-valid partial copy. Check exact traces, backup retention and
+zero automatic replay.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

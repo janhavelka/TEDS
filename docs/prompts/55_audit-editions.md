@@ -20,9 +20,10 @@ Identify evidence gaps before evaluating claims.
 
 ## Complete implementation work
 
-- Check all 19 topic keys and additional normative fields. Compare claimed behavior with
-  permitted independent images. Confirm unavailable editions return an explicit unsupported
-  outcome without fallback.
+- Check every [2024 topic key](../../data/records-1451-0-2024.json), including both
+  `location-title` and `location`, and additional normative fields. Compare claimed
+  behavior with permitted independent images. Confirm unavailable editions return
+  an explicit unsupported outcome without fallback.
 - Repeat the review whenever another edition or projection binding lands. Preserve blocked
   work under its original owner. Fix confirmed defects and reconcile public scope.
 - Reconcile one row per edition, profile, direction and verified feature. Check whether each
