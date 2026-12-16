@@ -1,5 +1,11 @@
-/build*/
-/.pio/
+# ESP-IDF and native build output, anywhere in the tree.
+build*/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+sdkconfig.esp32*
+.pio/
 /.venv/
 /.reference-cache/
 __pycache__/
@@ -8,8 +14,3 @@ __pycache__/
 *.obj
 compile_commands.json
 .DS_Store
-/examples/consumer/.pio/
-/examples/esp-idf/build*/
-/examples/esp-idf/sdkconfig*
-/examples/esp-idf/managed_components/
-/examples/esp-idf/dependencies.lock

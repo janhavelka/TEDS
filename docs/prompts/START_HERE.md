@@ -1,9 +1,10 @@
 # Start TEDS development
 
 Read [AGENTS.md](../../AGENTS.md), the [index](README.md) and
-[execution contract](COMMON.md). Run `python3 scripts/check_promptset.py --next`
+[execution contract](COMMON.md). Run `python scripts/check_promptset.py --next`
 from the repository root. The command suggests a stage without executing it.
-Begin at [1](1_ecosystem-core-audit.md) for a fresh sequence.
+Begin at [1](1_ecosystem-core-audit.md) for a fresh sequence, after the
+[pre-promptset](pre/README.md) is complete.
 
 The offline baseline ends at 8. Stage 15 is the first bridge implementation.
 Missing normative text leaves dependent codecs open. Continue independent

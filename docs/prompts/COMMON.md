@@ -11,7 +11,7 @@ Leave physical ownership and calibration decisions with the consumer.
    [requirements](../requirements.md), [architecture](../architecture.md), the
    original stage prompt and its shared contracts. Inspect the branch, HEAD,
    upstream and local changes. Preserve concurrent work. Fast-forward only when safe.
-2. Run `python3 scripts/check_promptset.py --next`. Check [progress](PROGRESS.md)
+2. Run `python scripts/check_promptset.py --next`. Check [progress](PROGRESS.md)
    and the [reports](../reports/index.md). Work in array order among eligible
    stages. Every ID in `depends_on` must be `COMPLETE`. If `requires_any` is
    present, at least one ID from that flat list must also be `COMPLETE`.

@@ -6,6 +6,8 @@ Begin with [START_HERE.md](START_HERE.md). The 73 prompts follow the
 `prompts` array in [SEQUENCE.json](SEQUENCE.json). IDs are stable. Use the
 first eligible unfinished stage, preserving open evidence requirements.
 The table is a work plan. See [progress](PROGRESS.md) for execution status.
+The [pre-promptset](pre/README.md) runs before stage 1 and closes the
+[repository audit](../audit-2026-12-16.md).
 
 ## Shared contracts
 

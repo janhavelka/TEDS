@@ -20,9 +20,9 @@ ESP-IDF and PlatformIO examples.
 
 ## Implementation plan
 
-[Start or resume](docs/prompts/START_HERE.md) · [Ordered prompts](docs/prompts/README.md) · [Progress](docs/prompts/PROGRESS.md) · [Requirement coverage](docs/prompts/FULL_COVERAGE.md)
+[Audit record](docs/audit-2026-12-16.md) · [Pre-promptset](docs/prompts/pre/README.md) · [Start or resume](docs/prompts/START_HERE.md) · [Ordered prompts](docs/prompts/README.md) · [Progress](docs/prompts/PROGRESS.md) · [Requirement coverage](docs/prompts/FULL_COVERAGE.md)
 
-Run `python3 scripts/check_promptset.py --next` to validate the plan and find the next candidate.
+Run `python scripts/check_promptset.py --next` to validate the plan and find the next candidate.
 
 ## Architecture
 
@@ -57,8 +57,8 @@ implemented primitives from future codecs and qualification.
 cmake -S . -B build -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON
 cmake --build build
 ctest --test-dir build --output-on-failure
-python3 scripts/check_repository.py
-python3 tests/test_repository.py
+python scripts/check_repository.py
+python tests/test_repository.py
 git diff --check
 ```
 

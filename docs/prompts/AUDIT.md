@@ -7,6 +7,8 @@ validation. All 19 baseline template IDs and 11 published format tags had
 owners. The gaps concerned evidence, handoffs and execution paths.
 The six new IDs are interleaved in [sequence order](SEQUENCE.json).
 No numbered stage was executed.
+The later [repository audit](../audit-2026-12-16.md) reviews this plan again
+and assigns its open findings to the [pre-promptset](pre/README.md).
 
 ## Corrections and regression cases
 

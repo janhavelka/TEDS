@@ -1,8 +1,90 @@
-# TEDS engineering instructions
+# TEDS repository conventions
 
-Read README.md, docs/decisions.md, docs/requirements.md and the relevant
-format/architecture documents before making changes. Current user instructions
-take precedence. Record significant design choices with stable decision IDs.
+These instructions apply to the whole repository. `AGENTS.md` is the single
+source of project guidance; `CLAUDE.md` imports it. Current user instructions
+take precedence.
+
+## CI and local verification
+
+- Work with CI in mind from the start: inspect the relevant workflows and checks
+  before implementation, reuse their commands, and keep changes compatible with
+  their platforms, pinned dependencies, generated files and test registration.
+- Run focused local checks for each change. Reserve remote CI dispatch and waiting
+  for major changes: substantial behavior/API changes, cross-module integration,
+  persistence/security changes, build/toolchain/dependency/workflow changes, and
+  release or major integration milestones. Judge impact, not just diff size.
+- Small documentation, comment, formatting and low-risk isolated edits need
+  appropriate local verification, not a CI run after every commit or push. Batch
+  related work before requesting CI; do not repeatedly dispatch unchanged suites.
+- For major changes, use existing CI and verify the exact final commit through
+  terminal results; dispatch it if needed. Fix confirmed failures without weakening
+  checks. Report checks not run, blocked or failed honestly; never claim an older
+  green run verifies a new commit. Honor required merge/release checks and existing
+  hooks; do not change workflow triggers or bypass checks to avoid CI.
+- Before tagging a release, check CI for every commit pushed for the release
+  and for the exact commit to tag. Fix each failure at its cause without
+  weakening checks, push the fix and tag only a commit whose complete CI run
+  passed. After pushing the tag, confirm its own CI run passes. If a run fails
+  before the release is published, fix it and move the unpublished tag to the
+  fixed commit. Report each failed run with its cause and fixing commit.
+
+For numbered stages, [VERIFICATION](docs/prompts/VERIFICATION.md) lists the
+commands and the remote CI batching rules.
+
+## Git workflow
+
+- Before editing, inspect status, branch, HEAD, configured remote and upstream.
+  Fetch and check incoming changes; fast-forward only when safe.
+- Keep the whole promptset on its existing branch. Do not create a branch or
+  worktree per prompt or agent unless the user asks.
+- Assume concurrent agents. Preserve unrelated changes; never stash, discard,
+  overwrite or commit them. A dirty worktree alone is not a blocker.
+- After relevant checks pass, stage only your own files or hunks and commit
+  scoped changes. Sync with the upstream when authorized.
+- When using subagents, the lead owns shared contracts, integration and Git
+  mutations. Assign disjoint write scopes or read-only reviews.
+- Never force-push, tag or publish a release without explicit authorization.
+  Report conflicts or unavailable access.
+- Sibling repositories are read-only references. Inspect pinned clean sources;
+  do not fetch into, edit, build, push to or dispatch CI on them. Put any
+  needed separate clone outside this repository.
+
+## Scope and navigation
+
+- Work within the user's requested scope. Review or preparation alone does not
+  start implementation, and one prompt does not authorize the whole sequence.
+- Read README.md, docs/decisions.md, docs/requirements.md and the relevant
+  format and architecture documents before making changes. Record significant
+  design choices with stable decision IDs.
+- Run the [pre-promptset](docs/prompts/pre/README.md) before stage 1. Its
+  [audit record](docs/audit-2026-12-16.md) lists what each package resolves.
+- Use [START_HERE](docs/prompts/START_HERE.md) and [COMMON](docs/prompts/COMMON.md)
+  for numbered stages and [PROGRESS](docs/prompts/PROGRESS.md) for current
+  evidence. The [SEQUENCE](docs/prompts/SEQUENCE.json) `prompts` array defines
+  execution order; stage IDs stay stable. Check real evidence before resuming.
+  A plan is not implemented behavior or a passing test.
+- Run `python scripts/check_promptset.py` and `python scripts/test_check_promptset.py`
+  when changing the plan.
+- Prefer small, direct changes to existing owners. Add an abstraction only for
+  a concrete current caller or test. No speculative frameworks, placeholder
+  codecs or successful no-op implementations.
+- Use short, precise engineering language. Deliver behavior, public API
+  comments, relevant tests and affected documentation together.
+
+## Workspace hygiene
+
+- Keep local build, test and package output in ignored `build*/` directories.
+  Reuse a matching build directory, or use a separate short one when the
+  toolchain or configuration differs. Leave no other generated files in the checkout.
+- Commands are written with `python`. On Windows the `python3` name can be a
+  Store alias that fails; elsewhere use whichever name runs Python 3.
+- Use `C:\esp\idf.cmd <version>` for native ESP-IDF builds on Windows, with the
+  version the CI workflow pins and a short build folder, following the shared
+  project instructions for isolated toolchains.
+- `library.json` owns the version. `idf_component.yml` and README.md repeat it
+  and the repository checker compares them.
+
+## Project guidance
 
 - TEDS is a portable data-format library. Keep memory commands in OneWireEEPROM,
   physical ownership in consumers and application calibration admission outside
@@ -29,13 +111,9 @@ take precedence. Record significant design choices with stable decision IDs.
   distinguish actual checks, target builds, physical tests and independent
   interoperability. Do not create dummy tests or count self-roundtrip as
   independent evidence. No hardware claim from a host build.
-- Inspect branch/upstream before edits, preserve concurrent work, commit scoped
-  changes and sync when authorized. Never force-push or tag/publish releases
-  without explicit authorization. Credit human contributors; omit AI trailers.
 
-## Numbered implementation work
+## Commit and pull request attribution
 
-Use [START_HERE.md](docs/prompts/START_HERE.md) and [COMMON.md](docs/prompts/COMMON.md)
-for numbered stages. Check real evidence before resuming. Run
-`python3 scripts/check_promptset.py` and `python3 scripts/test_check_promptset.py`
-when changing the plan. Review or preparation alone does not start implementation.
+Credit human contributors for their work. Omit AI co-author trailers, AI-generated
+signatures or sign-offs, generated-by footers, session links, and other AI
+attribution from commit messages and pull request titles and descriptions.

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Record the [repository audit](docs/audit-2026-12-16.md) and add a
+  [pre-promptset](docs/prompts/pre/README.md) for the findings that need
+  decisions or plan changes.
+- Correct the final selector width, the capacity and adapter ownership, the
+  source labels and the MMF address. Record the Template 33 range conflict.
+- Keep one Basic TEDS layout for both directions and take page geometry from
+  the page types. No behaviour change.
+- Check the DS2430A mapping against a literal image and fail a consumer run
+  that finds no test.
+- Align the agent instructions and ignore rules with the sibling libraries.
+  Documented commands use `python`.
 - Rebuild all consumers together. `ReadSource` adds an optional trailing
   `check` callback. `CapacityPlan` adds `freePartialBits` and
   `physicalBytesRequired`. Check all status returns marked `[[nodiscard]]`.

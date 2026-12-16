@@ -9,10 +9,10 @@ prevent unrelated local work or an independent review of available evidence.
 ## Plan, documentation and package inventory
 
 ~~~sh
-python3 scripts/check_promptset.py --next
-python3 scripts/test_check_promptset.py
-python3 scripts/check_repository.py
-python3 tests/test_repository.py
+python scripts/check_promptset.py --next
+python scripts/test_check_promptset.py
+python scripts/check_repository.py
+python tests/test_repository.py
 git diff --check
 git diff --cached --check
 ~~~
@@ -42,7 +42,7 @@ and CI as they land. Run the updated suite after additions. A zero-test build
 cannot establish coverage.
 
 Stage 56 checks the host archive and consumer modes without requiring
-PlatformIO. Stage 71 runs `python3 tests/test_distribution.py` with PlatformIO
+PlatformIO. Stage 71 runs `python tests/test_distribution.py` with PlatformIO
 after staging the package files. Require the actual packed distribution and
 external consumer result for that claim. Keep the existing sanitizer, SDK,
 target and metadata checks. External editor evidence is a separate result.

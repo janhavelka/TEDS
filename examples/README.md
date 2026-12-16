@@ -44,7 +44,7 @@ export PLATFORMIO_SETTING_ENABLE_TELEMETRY=no
 pio run -d examples/consumer -e native
 examples/consumer/.pio/build/native/program
 pio run -d examples/consumer -e esp32s3
-python3 tests/test_distribution.py
+python tests/test_distribution.py
 ```
 
 Run the [distribution test](../tests/test_distribution.py) in a Git checkout.
