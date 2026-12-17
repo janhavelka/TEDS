@@ -67,11 +67,6 @@ def main():
             except ValueError as exc:
                 errors.append(f"{relative}: {exc}")
         if path.suffix == ".md":
-            # The AgentCore copies explicitly retain their source links.
-            link_base = path.parent
-            if (relative.parent.as_posix() == "docs/agentcore/pre" and
-                    text.startswith("> AgentCore runs this copy of `docs/prompts/pre/")):
-                link_base = ROOT / "docs/prompts/pre"
             # Current docs use ordinary inline links and fenced code blocks.
             prose = re.sub(r"(?ms)^ {0,3}(?:\x60{3,}|~{3,}).*?^ {0,3}(?:\x60{3,}|~{3,})[ \t]*$", "", text)
             for match in re.finditer(r"\[[^\]\n]+\]\(([^\s)]+)\)", prose):
@@ -79,7 +74,7 @@ def main():
                 if u.scheme or u.netloc or not u.path:
                     continue
                 links += 1
-                target = (link_base / unquote(u.path)).resolve()
+                target = (path.parent / unquote(u.path)).resolve()
                 if not target.is_relative_to(ROOT) or not target.exists():
                     errors.append(f"{relative}: invalid local link {match[1]}")
         if relative.parts[0] in {"include", "src"} and re.search(

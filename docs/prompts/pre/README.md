@@ -7,16 +7,17 @@ checker. They do not execute a numbered stage and leave stage progress
 untouched. Read the [standards fact audit](../../audit-2026-12-16-standards.md)
 first: it settles several items as facts and adds findings for each package.
 
-## Packages
+## Running the packages
 
-| ID | Package | Requires | Status |
-| --- | --- | --- | --- |
-| [P1](P1_api-foundations.md) | Status, edition, buffer and version conventions | — | NOT_STARTED |
-| [P2](P2_plan-structure.md) | Stage structure, descriptor authority and dependencies | P1 | NOT_STARTED |
-| [P3](P3_gates-audit-scope.md) | Machine-readable gates and audit scope | P2 | NOT_STARTED |
-| [P4](P4_storage-write-contract.md) | Adapter identity, write and recovery contract | P1, P3 | NOT_STARTED |
-| [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | NOT_STARTED |
-| [P6](P6_evidence-cross-repo.md) | Evidence corrections and OneWireEEPROM alignment | — | NOT_STARTED |
+Use this folder directly. In AgentCore, select `docs/prompts/pre` and check
+the proposed selection against [package progress](PROGRESS.md). The six
+`P1_` through `P6_` files run in numeric order. For a manual run, open the
+first unfinished package whose prerequisites are complete. Resolve any
+interrupted work before starting the next package.
+
+Keep the six source files here. Relative links use this directory as their
+base. The parent [sequence](../SEQUENCE.json) and its checker cover the
+numbered stages, which start after these packages.
 
 The [audit recheck](../../audit-2026-12-16.md#recheck-of-the-pre-promptset)
 records the corrections already in the baseline. Package status tracks
@@ -51,8 +52,13 @@ OneWireEEPROM follow-up in P6. It does not gate stage 1.
   the native build and tests after a code change.
 - Add every new tracked file to `export.include` in
   [library.json](../../../library.json) until P5 changes that rule.
-- Commit one package at a time. Set its status here to `COMPLETE`, or to
-  `PARTIAL` with the open item. Mark the matching rows in the audit record.
+- Update the [package table](PROGRESS.md) and matching audit rows. Record
+  checks, limitations and any open items in `docs/reports/pre/P<n>.md`.
+  Link the report from the status cell. Use `PARTIAL` for unfinished work.
+- In AgentCore, leave Git operations to the runner. Keep the active prompt
+  files, project instructions and agent settings unchanged. Record any
+  required changes to those inputs for separate review. For a manual run,
+  follow the repository Git workflow and commit one package at a time.
 - A package is complete when its exit conditions hold on the committed tree.
   A recorded decision without the matching change is not complete.
 

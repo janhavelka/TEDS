@@ -45,11 +45,10 @@ def main():
         reject(header, f'"{version}"', '"stale"', "missing or stale")
         reject("README.md", version, version + "0", "version or license")
         reject("idf_component.yml", version, version + "0", "version or license")
-        copy = "docs/agentcore/pre/link-fixture.md"
-        (base / copy).write_text(
-            "> AgentCore runs this copy of `docs/prompts/pre/P1_api-foundations.md`.\n"
-            "[Conventions](../CONVENTIONS.md)\n", encoding="utf-8")
-        reject(copy, "(../CONVENTIONS.md)", "(../missing-conventions.md)", "invalid local link")
+        reject("docs/prompts/pre/README.md", "(../SEQUENCE.json)",
+               "(../missing-sequence.json)", "invalid local link")
+        reject("docs/prompts/pre/PROGRESS.md", "(P1_api-foundations.md)",
+               "(missing-package.md)", "invalid local link")
         reject("include/TEDS/Image.h", "Ieee1451_4_2004", "UnknownTag", "public Edition tags")
         original = (base / header).read_bytes()
         (base / header).unlink()

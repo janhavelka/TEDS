@@ -1,0 +1,21 @@
+# Pre-prompt progress
+
+| ID | Package | Requires | Status |
+| --- | --- | --- | --- |
+| [P1](P1_api-foundations.md) | Status, edition, buffer and version conventions | — | COMPLETE [report](../../reports/pre/P1.md) |
+| [P2](P2_plan-structure.md) | Stage structure, descriptor authority and dependencies | P1 | NOT_STARTED |
+| [P3](P3_gates-audit-scope.md) | Machine-readable gates and audit scope | P2 | NOT_STARTED |
+| [P4](P4_storage-write-contract.md) | Adapter identity, write and recovery contract | P1, P3 | NOT_STARTED |
+| [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | NOT_STARTED |
+| [P6](P6_evidence-cross-repo.md) | Evidence corrections and OneWireEEPROM alignment | — | NOT_STARTED |
+
+## Review history
+
+P1 was committed as `e3026a1` after the runner stopped before the audit.
+The [CI run](https://github.com/janhavelka/TEDS/actions/runs/50000839515)
+passed. The report records the local checks and their limits.
+
+These rows track package work. Only the matching Git trailers establish
+that AgentCore audited and committed a package. Where a run stops, review
+the diff and report before accepting a completion marker. Keep numbered
+[stage progress](../PROGRESS.md) separate.
