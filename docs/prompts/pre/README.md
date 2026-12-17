@@ -43,8 +43,8 @@ OneWireEEPROM follow-up in P6. It does not gate stage 1.
   accepts it. Never reuse or silently change an accepted ID.
 - Verify every finding against the current tree before acting on it. Drop a
   finding that no longer applies and say so in the status table.
-- Keep stage IDs stable. Add new stages with new IDs from 74 and place them
-  in array order in [SEQUENCE.json](../SEQUENCE.json). Update the prompt,
+- Keep stage IDs stable. Assign new IDs above the current maximum. Place new
+  stages in array order in [SEQUENCE.json](../SEQUENCE.json). Update the prompt,
   sequence, index, handoffs, progress, coverage and package list together.
 - Run `python scripts/check_promptset.py --next`,
   `python scripts/test_check_promptset.py`, `python scripts/check_repository.py`

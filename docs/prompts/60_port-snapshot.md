@@ -1,15 +1,15 @@
-# 60 — Prepare the descriptor handoff for firmware owners
+# 60 — Prepare immutable port snapshots for firmware owners
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Distribution and consumer evidence**. Type: **software**.
 Prerequisites: [8](8_audit-raw-foundation.md), [43](43_host-inspector.md).
-Produces: `descriptor-handoff`.
+Produces: `port-snapshot`.
 Consumes: `audit-raw-foundation`, `host-inspector`.
 
 ## Objective and boundaries
 
 Expose the facts a consumer needs without importing any product-specific policy.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R011, TEDS-R014, TEDS-R015, TEDS-R016, TEDS-R022
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R014, TEDS-R015, TEDS-R016, TEDS-R022, TEDS-R028
 
 ## Source audit
 
@@ -20,7 +20,11 @@ for this example. Keep private code and product policy out of the library.
 
 ## Complete implementation work
 
-- Deliver a standalone host example with an immutable descriptor per sensor port. Carry
+- Compare raw results against 43's `host-inspector`. For template fields consume
+  13's `decoded-result-v1` via the verified [decode handoff](HANDOFFS.md#template-evidence).
+  Require the specific calibration member for calibration fields. Keep manual,
+  raw and remote demonstrations independent of those definitions.
+- Deliver a standalone host example with an immutable port snapshot per sensor port. Carry
   raw evidence, provenance, explicit edition, meaningful length, ROM, Basic identity,
   connection and configuration generations. Keep channel keys separate. A manual profile
   bypasses the parser. A virtual import remains declared even with a valid checksum.
@@ -34,13 +38,13 @@ for this example. Keep private code and product policy out of the library.
   same-device reconnection, a changed ROM or Basic identity and changed declarations.
   Leave unrelated channels valid. The application owns invalidation and re-admission.
 - Show a local owner operating outside acquisition and control deadlines. A remote client
-  uses an immutable descriptor, sequence, freshness, health and calibration revision from
+  uses an immutable port snapshot, sequence, freshness, health and calibration revision from
   the remote owner. It links neither local driver nor parser and cannot access remote
   memory. Record missing codec or adapter cases for rerun as features land.
 - Produce a readiness matrix, without editing a consuming repository. For SensorCore
   distinguish 142 (reviewed tagged codec, edition and two independent editors per
   supported template), 143 (reviewed tagged driver, selected board and read-only binding),
-  144 (tagged read adapter with the same driver revision and descriptor retests) and
+  144 (tagged read adapter with the same driver revision and port snapshot retests) and
   145 (registered identity, reviewed extension, verified writes and recovery). Mark
   unmet requirements explicitly. For FieldCore document exact source-manifest pins,
   regeneration and enabled versus omitted builds. Never hand-edit generated files.
@@ -66,6 +70,6 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 ## Checkpoint and report
 
 Write `docs/reports/prompt_60.md` with the tested revision, source references,
-delivered `descriptor-handoff` artifacts, checks and remaining evidence.
+delivered `port-snapshot` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
 Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

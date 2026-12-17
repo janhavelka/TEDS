@@ -7,7 +7,7 @@ Consumes: `ecosystem-core-audit`.
 
 ## Objective and boundaries
 
-Organize the evidence already available and name precisely what is missing per feature.
+Publish the clause and fixture register as versioned UTF-8 JSON in `data/evidence.json`.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R006, TEDS-R008, TEDS-R009, TEDS-R010, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R019
 
@@ -18,6 +18,8 @@ docs/references/sources.json. Verify official publication metadata and correctio
 
 ## Complete implementation work
 
+- Use an object with `schema_version` 1 and a `claims` array. Key rows by edition,
+  role, direction, feature and branch. Validate the register from scripts/check_repository.py.
 - Add a structured register linking edition, feature, normative locator, interpretation,
   permission, source revision, expected vector, independent producer and verification status.
   Keep missing sources as explicit rows. Define permitted local-only fixture inputs and public

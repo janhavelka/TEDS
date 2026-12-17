@@ -15,11 +15,14 @@ stable even where a later addition appears earlier in the sequence.
 | [6](6_snapshot-safety.md) | Test source lifetime and replacement throughout capture | NOT_STARTED |
 | [7](7_raw-image-safety.md) | Preserve raw images and prove physical capacity arithmetic | NOT_STARTED |
 | [8](8_audit-raw-foundation.md) | Review offline robustness and fault coverage | NOT_STARTED |
+| [11](11_scalar-codecs.md) | Build bounded scalar conversion mechanisms | NOT_STARTED |
+| [12](12_section-grammar.md) | Build bounded section traversal mechanisms | NOT_STARTED |
+| [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | NOT_STARTED |
 | [9](9_mixed-mode-evidence.md) | Resolve the shared IEEE 1451.4-2004 grammar | NOT_STARTED |
 | [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | NOT_STARTED |
-| [11](11_scalar-codecs.md) | Implement exact scalar encodings and units | NOT_STARTED |
-| [12](12_section-grammar.md) | Traverse selectors and terminate records safely | NOT_STARTED |
-| [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | NOT_STARTED |
+| [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | NOT_STARTED |
+| [75](75_selector-binding.md) | Bind IEEE 1451.4-2004 selectors and termination | NOT_STARTED |
+| [76](76_runtime-binding.md) | Bind Basic and template traversal to IEEE 1451.4-2004 | NOT_STARTED |
 | [14](14_audit-mixed-mode-core.md) | Audit the mixed-mode grammar and runtime | NOT_STARTED |
 | [15](15_bridge-33.md) | Implement bridge sensor template 33 | NOT_STARTED |
 | [16](16_current-loop-31.md) | Implement current-loop sensor template 31 | NOT_STARTED |
@@ -56,7 +59,8 @@ stable even where a later addition appears earlier in the sequence.
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | NOT_STARTED |
 | [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | NOT_STARTED |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
-| [45](45_common-2024-framing.md) | Implement IEEE 1451.0-2024 record framing and module topology | NOT_STARTED |
+| [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
+| [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
 | [46](46_common-2024-calibration.md) | Implement 2024 calibration, response and transfer records | NOT_STARTED |
 | [47](47_common-2024-extensions.md) | Complete the 2024 text, interface and extension inventory | NOT_STARTED |
 | [48](48_common-2007.md) | Build the independent IEEE 1451.0-2007 codec | NOT_STARTED |
@@ -72,7 +76,7 @@ stable even where a later addition appears earlier in the sequence.
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | NOT_STARTED |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
-| [60](60_descriptor-handoff.md) | Prepare the descriptor handoff for firmware owners | NOT_STARTED |
+| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | NOT_STARTED |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
 | [62](62_hil-class-two.md) | Qualify Class 2 reading on a separate memory line | NOT_STARTED |
 | [63](63_hil-maintenance.md) | Qualify authorized maintenance on a test transducer | NOT_STARTED |

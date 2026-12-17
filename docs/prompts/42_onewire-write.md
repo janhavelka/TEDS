@@ -45,7 +45,7 @@ If the pin changes, repeat stage 40 before accepting the write results.
   write as successful. After restart keep admission blocked until fresh authorization,
   target revalidation, resolution of driver effects and verification of the exact
   original or approved image. Stage 69 adds extension-specific recovery. Only that
-  explicit path may restore a verified blank backup. It cannot publish a descriptor.
+  explicit path may restore a verified blank backup. It cannot publish a port snapshot.
 
 ## Verification and exit criteria
 

@@ -40,7 +40,7 @@ that is not 1451.4. The register API uses application-register names;
 
 Test identical bytes under different lock states, a status change between regions, power
 interruption, mixed ROMs and a checksum collision. Confirm opaque export and no trusted
-descriptor on ambiguous input. Verify the default build still needs no driver.
+port snapshot on ambiguous input. Verify the default build still needs no driver.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

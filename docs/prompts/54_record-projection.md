@@ -10,7 +10,7 @@ Consumes: `audit-raw-foundation`.
 Offer a common inspection view while preserving enough information to export every original
 capture exactly.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R011, TEDS-R014
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R011, TEDS-R014, TEDS-R028
 
 ## Source audit
 
@@ -20,6 +20,10 @@ existing raw foundation alone.
 
 ## Complete implementation work
 
+- Use stage 8 alone for opaque projection. For template fields consume 13's
+  `decoded-result-v1` through a matching [decode handoff](HANDOFFS.md#template-evidence).
+  For other editions use only the delivered class outputs listed in HANDOFFS.md.
+  Keep unavailable fields explicit and defer semantic tests until their producer lands.
 - Retain original bytes, edition, source, record identifiers and valid ranges. Expose missing,
   unknown, ambiguous and lossy properties distinctly. Keep labels separate from identity.
 - Track quantity, units, direction, transform and precision where known. Forbid writing a

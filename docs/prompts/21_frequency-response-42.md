@@ -2,6 +2,7 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Sensor and calibration templates**. Type: **software**.
 Prerequisites: [14](14_audit-mixed-mode-core.md).
+Template IDs: 42.
 Produces: `frequency-response-42`.
 Consumes: `audit-mixed-mode-core`.
 
@@ -25,6 +26,10 @@ definition and permitted use are confirmed.
 
 ## Complete implementation work
 
+- Use only stage 13's `descriptor-schema-v1` and `decoded-result-v1` through the
+  stage 14 reviewed binding. Update each ID in the template manifest and publish
+  verified branch and direction rows under the [handoff rules](HANDOFFS.md#template-evidence).
+  Keep missing cases open and retest enabled consumers as each member lands.
 - Implement all defined alternatives with explicit precision, units and raw point access.
   Apply only the documented ordering, range and validity constraints.
 - Compute array extent and scratch requirements before reading or writing points. Preserve the

@@ -1,16 +1,16 @@
 # 52 — Implement IEEE 1451.5-2007 physical interface records
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
-Prerequisites: [8](8_audit-raw-foundation.md).
+Prerequisites: [45](45_common-envelope.md).
 Produces: `wireless-2007`.
-Consumes: `audit-raw-foundation`.
+Consumes: `common-envelope`.
 
 ## Objective and boundaries
 
 Decode and encode captured wireless interface metadata without linking a radio stack or
 changing live settings.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019, TEDS-R026, TEDS-R027
 
 ## Source audit
 
@@ -24,6 +24,7 @@ Bluetooth (Clause 7), ZigBee (Clause 8) and 6LoWPAN (Clause 9) (TEDS-S063).
 
 ## Complete implementation work
 
+- Use 45's envelope directly. Stage 48's module codec is unnecessary for isolated PHY captures.
 - Implement dispatch using explicit interface and profile identifiers. Verify field widths,
   units, capability flags and optional data for each evidenced layout. Keep unreviewed
   profiles opaque.

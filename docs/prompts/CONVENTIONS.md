@@ -29,6 +29,24 @@ inside a stateless parser.
 - Preserve explicit disabled-feature and absent-driver builds. Keep board-specific
   configuration in applications and test the shipped archive from an external client.
 
+## Template interface
+
+A **descriptor** is an immutable, bounded layout definition used to validate,
+measure, decode and encode one template. Stage 13 owns the sole template
+interface, `Descriptor` v1 and caller-owned `DecodedResult` v1 (TEDS-D052).
+Only a reviewed transcription or stage 24's compiled TDL may supply a
+production definition. The registry admits one entry per edition, owner and
+template ID across both origins. Preserve its revision and digest. Reject
+duplicates and incompatible schema versions. Stage 76 uses the same layout
+machinery for Basic outside the template registry.
+
+A result preserves field and occurrence identity, raw values, physical values
+and units, selected branches, enumeration codes and meanings, precision,
+validity and unknown bit spans. Keep input alive while spans are borrowed.
+The consumer's immutable **port snapshot** adds provenance, generations and
+freshness. Use that term for the firmware handoff in stage 60. The standard's
+phrase “selector of descriptor” retains its original meaning.
+
 ## Public API and diagnostics
 
 - Require `Edition` on Basic fields, manufacturer classification, checksums,

@@ -20,6 +20,10 @@ electrical limit. Keep private captures and licensed source files outside Git.
 
 ## Scope and applicability
 
+Stage 3 owns `data/evidence.json`, a versioned UTF-8 JSON register of claims.
+For template delivery, link its independent expectations to the
+[verified member rows](HANDOFFS.md#template-evidence).
+
 Maintain the [mixed-mode clause map](../ieee1451-4.md) and
 [common-function inventory](../ieee1451-0.md) as starting points. For each
 claim record the supported edition, role, direction, branch, dependencies

@@ -1,9 +1,9 @@
 # 64 — Qualify Class 1 switching and identity isolation
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md).
+Prerequisites: [40](40_onewire-read.md).
 Produces: `hil-class-one`.
-Consumes: `bridge-33`, `onewire-read`.
+Consumes: `onewire-read`.
 
 ## Objective and boundaries
 
@@ -25,6 +25,11 @@ adapter and pins a OneWireEEPROM tag (TEDS-D056).
 
 ## Complete implementation work
 
+- Require stage 40's read binding plus independently established fixture identity,
+  ROM association and reference capture for the constant-current node. Compare raw
+  bytes first. Never infer a template from wiring. Any decoded claim requires the
+  matching implementation and [decode handoff](HANDOFFS.md#template-evidence).
+  The Class 2 bridge codec from 15 is unnecessary for the raw Class 1 campaign.
 - Keep switching, timing, power and analog settling with the port owner. Observe entry to
   digital mode, read the expected identity and verify return to the documented measurement
   state. Capture interrupted-operation cleanup using approved methods.

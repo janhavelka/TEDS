@@ -30,9 +30,10 @@ confirmed.
 
 ## Complete implementation work
 
-- Resolve definitions through a bounded caller-selected catalogue using the documented
-  identifiers, owner and revision. Reject ambiguity and conflicting registrations. Never
-  allocate a purported IEEE identity locally.
+- Use stage 13's Descriptor v1 registry and DecodedResult v1 through the
+  reviewed stage 14 binding. Check the revision after lookup by edition,
+  owner and template ID. Reject ambiguity and conflicting registrations.
+  Never allocate a purported IEEE identity locally.
 - Decode and encode reviewed manufacturer and user sections with the lengths the framing
   defines, access rules, termination and padding. Writers end every record with selector 3
   and extended selector 1 and fill the rest of the TEDS memory with zero bits. A reader

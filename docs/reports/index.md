@@ -80,3 +80,33 @@ Record the owner instruction, date, scope retired and remaining work.
 Retain dated earlier evidence under the relevant sections on resume. Keep a
 single current metadata table. Follow [COMMON](../prompts/COMMON.md) for
 reopening and [verification](../prompts/VERIFICATION.md) for exact CI results.
+
+## Template handoffs
+
+In `## Evidence` use one `~~~template-handoffs` block containing a nonempty
+JSON array for [verified template work](../prompts/HANDOFFS.md#template-evidence).
+Each producer publishes one object per template, branch and direction.
+A consumer copies the exact objects it uses. Omit the block for raw-only work.
+The following shows one row with placeholders. Replace them with actual evidence.
+
+````text
+~~~template-handoffs
+[
+  {"template":32, "branch":"case-0", "direction":"encode", "producer":25,
+   "revision":"SHA", "fixture":"tests/path-to-test", "sha256":"DIGEST"}
+]
+~~~
+````
+
+Use a stable branch key, `decode` or `encode`, the producer report's full
+revision and a nonempty file under `tests/` or `data/fixtures/` with its
+lowercase SHA-256 over the exact bytes. For a restricted fixture reference
+the permitted test or evidence recipe. Document independent provenance and
+actual assertions separately. The manifest's `evidence` is the repository
+path `docs/reports/prompt_N.md` for that producer. A partial group's `PASS`
+covers only the listed members. List unresolved members separately.
+
+Only for edited re-import in stage 59, add `editor_revision` to the selected
+encode object with the completed stage 33 SHA and include the corresponding
+decode object. Record raw import, export and edited re-import verdicts separately.
+Move withdrawn rows to dated prose when reopening a stage.

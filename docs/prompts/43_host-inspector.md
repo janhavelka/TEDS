@@ -9,7 +9,7 @@ Consumes: `audit-raw-foundation`.
 
 Give developers a usable command-line tool for current capabilities and later codecs.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R003, TEDS-R005, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R014, TEDS-R018, TEDS-R023
+[Requirements](FULL_COVERAGE.md) · TEDS-R003, TEDS-R005, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R014, TEDS-R018, TEDS-R023, TEDS-R025
 
 ## Source audit
 
@@ -18,6 +18,9 @@ stages delivered so far and the virtual format adapter if available.
 
 ## Complete implementation work
 
+- For optional template inspection consume 13's `decoded-result-v1` and the exact
+  verified decode [handoff](HANDOFFS.md#template-evidence). Use 35's `virtual-containers`
+  for virtual import and 33's `lossless-record-editor` for edits. Require none for raw files.
 - Accept explicit edition, layout, bit count and source. Report available identity, integrity,
   exact stop offset, unknowns, decoded units and capacity without applying calibration. Keep
   raw and validated outputs distinct.

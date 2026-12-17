@@ -1,14 +1,14 @@
 # 30 — Audit template coverage and the TDL compiler
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
-Prerequisites: [18](18_audit-first-sensors.md), [22](22_audit-calibration.md), [24](24_tdl-compiler.md), [25](25_resistance-divider-32-39.md), [26](26_displacement-strain-34-35.md), [27](27_temperature-36-38.md), [28](28_dynamic-force-25-26-43.md), [29](29_acoustic-27-29.md).
+Prerequisites: [18](18_audit-first-sensors.md), [22](22_audit-calibration.md), [24](24_tdl-compiler.md).
 Produces: `audit-template-catalogue`.
-Consumes: `audit-first-sensors`, `audit-calibration`, `tdl-compiler`, `resistance-divider-32-39`, `displacement-strain-34-35`, `temperature-36-38`, `dynamic-force-25-26-43`, `acoustic-27-29`.
+Consumes: `audit-first-sensors`, `audit-calibration`, `tdl-compiler`.
 
 ## Objective and boundaries
 
-Reconcile the 16 sensor and three calibration entries against independent branch evidence and
-the reviewed TDL language coverage.
+Audit the delivered subset and the TDL compiler. Inventory all 19 IDs and
+record exclusions separately from the verified branches.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R010, TEDS-R015, TEDS-R019, TEDS-R024
 
@@ -20,6 +20,10 @@ each definition at its recorded revision.
 
 ## Complete implementation work
 
+- Start with the verdicts from 18 and 22 and compiler from 24. Include verified
+  [member handoffs](HANDOFFS.md#template-evidence) from 25–29 even when a group
+  remains PARTIAL. Record selected rows, revisions and every gap. Review completion
+  covers only that scope. Reserve full coverage for complete evidence for all IDs.
 - Cross-check every ID from 25 through 43 for selection, decoding, encoding, exact sizing,
   access roles, malformed examples and provenance. Keep additional registrations separate.
 - Compare generated descriptors with independently calculated expectations. Test a reduced

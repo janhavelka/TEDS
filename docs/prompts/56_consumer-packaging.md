@@ -37,7 +37,7 @@ Stage 71 owns actual PlatformIO packing and consumer verification.
   when delivered. Verify its consumer uses exactly one supplied driver revision. Record
   the reviewed commit and any OneWireEEPROM consumer example used from that revision.
 - Inspect link maps for disabled, codec-only and integrated clients. A driver-only owner
-  must omit TEDS. A remote descriptor consumer must need neither library. Keep the test
+  must omit TEDS. A remote port snapshot consumer must need neither library. Keep the test
   transport outside production targets. Record unavailable optional combinations and
   rerun this matrix when each becomes available.
 - Verify that the public headers, generated reference documentation, examples and manifests

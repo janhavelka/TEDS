@@ -2,6 +2,7 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Sensor and calibration templates**. Type: **software**.
 Prerequisites: [14](14_audit-mixed-mode-core.md).
+Template IDs: 33.
 Produces: `bridge-33`.
 Consumes: `audit-mixed-mode-core`.
 
@@ -26,6 +27,10 @@ confirmed.
 
 ## Complete implementation work
 
+- Use only stage 13's `descriptor-schema-v1` and `decoded-result-v1` through the
+  stage 14 reviewed binding. Update each ID in the template manifest and publish
+  verified branch and direction rows under the [handoff rules](HANDOFFS.md#template-evidence).
+  Keep missing cases open and retest enabled consumers as each member lands.
 - Implement bidirectional descriptors for bridge configuration, physical range, electrical
   output, impedance, excitation limits, units and optional fields as defined. Track constants
   and access categories.

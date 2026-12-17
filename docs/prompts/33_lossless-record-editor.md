@@ -21,6 +21,9 @@ until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
+- Keep unchanged opaque export independent of edit admission and full validation.
+  Compare bit positions as well as values outside the authorized source fields.
+  Reject length changes that move even identical neighboring bits.
 - Retain the immutable source, edition and meaningful bit length. Support an unchanged export
   containing every opaque span, unused bit and original encoding choice.
 - Preflight permissions, field validity, precision loss, branch changes, capacity, scratch and

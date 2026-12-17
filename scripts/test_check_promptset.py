@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the prompt checker on disposable plans and synthetic progress records."""
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -13,9 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "0123456789abcdef0123456789abcdef01234567"
 
 
-def report_text(stage, state):
+def report_text(stage, state, records):
     outputs = ", ".join(f"`{item}`" for item in stage["produces"])
     checks = {"COMPLETE": "PASS", "BLOCKED": "BLOCKED", "CLOSED": "NOT RUN"}.get(state, "FAIL")
+    if records and state == "PARTIAL":
+        checks = "PASS"
+    block = f"\n~~~template-handoffs\n{json.dumps(records)}\n~~~\n" if records else ""
     owner = "\n## Owner decision\n\nSynthetic retirement decision for this test.\n" if state == "CLOSED" else ""
     return f"""# Prompt {stage['id']} — {stage['title']}
 
@@ -30,6 +34,7 @@ def report_text(stage, state):
 ## Evidence
 
 Synthetic fixture for {outputs} in a temporary directory.
+{block}
 
 ## Review
 
@@ -50,6 +55,7 @@ def check_exports():
     paths = package["export"]["include"]
     for change in (paths + paths[:1], paths + ["docs/**"], paths + ["../README.md"],
                    [p for p in paths if p != "docs/prompts/SEQUENCE.json"],
+                   [p for p in paths if p != "data/templates-1451-4-2004.json"],
                    [p for p in paths if p != "include/TEDS/TEDS.h"],
                    [p for p in paths if p != "include/TEDS/BasicTEDS.h"]):
         try:
@@ -62,6 +68,8 @@ def check_exports():
 
 def main():
     check_exports()
+    from check_promptset import available, validate
+
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         folder = base / "docs" / "prompts"
@@ -75,6 +83,18 @@ def main():
         manifest = folder / "SEQUENCE.json"
         original = manifest.read_text(encoding="utf-8")
         stages = json.loads(original)["prompts"]
+        by_id = {s["id"]: s for s in stages}
+        catalogue = Path("data/templates-1451-4-2004.json")
+        (base / catalogue).parent.mkdir()
+        fixture = "tests/synthetic.bin"
+        (base / fixture).parent.mkdir()
+        (base / fixture).write_bytes(b"synthetic vector")
+        digest = hashlib.sha256((base / fixture).read_bytes()).hexdigest()
+
+        def member(tid, producer, direction="encode"):
+            return dict(template=tid, producer=producer, branch="case-0", direction=direction,
+                        revision=REVISION, fixture=fixture, sha256=digest)
+
         first, second, third = stages[:3]
         command = [sys.executable, str(ROOT / "scripts" / "check_promptset.py"),
                    "--root", str(base), "--next"]
@@ -103,7 +123,13 @@ def main():
             finally:
                 path.write_text(before, encoding="utf-8")
 
-        def history(states):
+        def history(states, partial=(), selections=None):
+            templates = json.loads((ROOT / catalogue).read_text(encoding="utf-8"))
+            inventory = {t["id"]: t for t in templates["templates"]}
+            for entry in inventory.values():
+                entry["status"] = "planned"
+                entry.pop("evidence", None)
+            delivered = {}
             for path in reports.glob("prompt_*.md"):
                 path.unlink()
             ledger = ["| Stage | Objective | Current state and evidence |", "| --- | --- | --- |"]
@@ -116,8 +142,22 @@ def main():
                     name = f"prompt_{n}.md"
                     cell += f" [report](../reports/{name})"
                     table.append(f"| {n} | [report]({name}) | {REVISION} | {state} |")
-                    (reports / name).write_text(report_text(stage, state), encoding="utf-8")
+                    records = []
+                    for tid in stage.get("template_ids", []):
+                        if state == "COMPLETE" or tid in partial:
+                            inventory[tid].update(status="implemented", evidence=f"docs/reports/{name}")
+                            delivered[tid] = n
+                            records.extend(member(tid, n, d) for d in ("decode", "encode"))
+                    if selections and n in selections:
+                        records = selections[n]
+                    elif state == "COMPLETE" and stage.get("requires_template"):
+                        records = [member(t, producer) for t, producer in delivered.items()
+                                   if inventory[t]["kind"] == "sensor"][:1]
+                    (reports / name).write_text(report_text(stage, state, records), encoding="utf-8")
                 ledger.append(f"| [{n}]({stage['file']}) | {stage['title']} | {cell} |")
+            templates["all_codecs_status"] = ("implemented" if len(delivered) == 19 else
+                                              "partial" if delivered else "planned")
+            (base / catalogue).write_text(json.dumps(templates), encoding="utf-8")
             progress.write_text("\n".join(ledger) + "\n", encoding="utf-8")
             index.write_text("\n".join(table) + "\n", encoding="utf-8")
 
@@ -126,7 +166,13 @@ def main():
 
         history({})
         run("initial state", candidate(first))
-        reject(manifest, '"version":', '"version": 2, "version":', "duplicate JSON key")
+        reject(manifest, '"version":', '"version": 3, "version":', "duplicate JSON key")
+        reject(manifest, '"version": 3', '"version": 2', "obsolete manifest version")
+        reject(manifest, '"requires_template": "sensor"', '"requires_template": "other"',
+               "unknown template gate")
+        reject(folder / by_id[32]["file"], "Requires template: sensor.", "", "missing template gate")
+        reject(folder / by_id[25]["file"], "Template IDs: 32, 39.", "Template IDs: 32.",
+               "inconsistent template ownership")
         for field, value in (("id", first["id"]), ("id", True), ("kind", "invalid"),
                              ("depends_on", [second["id"]]), ("depends_on", [first["id"]] * 2),
                              ("consumes", ["undeclared"]), ("produces", first["produces"]),
@@ -211,23 +257,116 @@ def main():
                 inputs[item["id"]] = "BLOCKED"
         history({**inputs, alternative["id"]: "COMPLETE"})
         run("completion with no qualified alternative")
+        inputs[alternative["requires_any"][0]] = "PARTIAL"
+        history({**inputs, alternative["id"]: "COMPLETE"})
+        run("partial alternative is insufficient")
         inputs[alternative["requires_any"][0]] = "COMPLETE"
         history(inputs)
         run("one alternative suffices", candidate(alternative))
-        if any(s["file"] == "26_audit-core.md" for s in stages):
-            scenario(32, [31, 32], 33)
-            scenario(38, [31, 32, 36, 37, 38], 39)
-            scenario(53, [40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 53], 54)
-            scenario(55, [36, 37, 38], 60)
-            scenario(58, [56, 57], 59)
-            scenario(61, [38, 61], 62)
-        else:
-            scenario(8, [9], 35)
-            scenario(14, [15], 16)
-            scenario(next(i for i, s in enumerate(stages) if s["id"] == 32), [15, 18, 30], 32)
-            scenario(next(i for i, s in enumerate(stages) if s["id"] == 62), [58, 59, 61], 62)
-            scenario(next(i for i, s in enumerate(stages) if s["id"] == 66), [62, 63, 65], 66)
-            scenario(len(stages) - 1, [61], 67)
+        raw = {n: "COMPLETE" for n in range(1, 9)}
+        raw[9] = "BLOCKED"
+        for n in (11, 12, 13, 35):
+            history(raw)
+            run(f"without the 2004 text: {n}", candidate(by_id[n]))
+            raw[n] = "COMPLETE"
+        for n in (10, 74, 75, 76, 14, 37):
+            history({**raw, n: "COMPLETE"})
+            run(f"no normative stage {n} without stage 9")
+        raw_only = {n: "COMPLETE" for n in (*range(1, 9), 39, 40, 43, 54, 57, 60, 64)}
+        history(raw_only)
+        run("raw consumers and Class 1 without bridge", candidate(by_id[11]))
+        history({**raw_only, 45: "COMPLETE", 48: "COMPLETE", 49: "COMPLETE", 52: "COMPLETE"})
+        run("four-octet paths independent of 2024 topology", candidate(by_id[11]))
+        for n in (48, 49, 52, 77):
+            history({**raw_only, n: "COMPLETE"})
+            run(f"{n} requires envelope")
+        history({**raw_only, 45: "COMPLETE", 49: "COMPLETE"})
+        run("21450 requires IEEE 2007 implementation")
+
+        core = {s["id"]: "COMPLETE" for s in stages[:stages.index(by_id[15])]}
+        # A partial producer precedes both consumers in array order. Check eligibility
+        # directly so its own resume suggestion cannot mask either consumer's gate.
+        def eligible_templates(expected):
+            nonlocal count
+            _, status, verified = validate(base)
+            actual = {n for n in (32, 59) if available(by_id[n], status, verified)}
+            if actual != expected:
+                raise RuntimeError(f"eligible template consumers: {actual}, expected {expected}")
+            count += 1
+
+        history({**core, 25: "PARTIAL"}, [32], {25: []})
+        run("implemented template without producer evidence")
+        history({**core, 25: "PARTIAL"}, [32])
+        reject(reports / "prompt_25.md", '"branch": "case-0"', '"branch": "case-1"',
+               "decode and encode evidence on different branches")
+        history({**core, 25: "PARTIAL"})
+        eligible_templates(set())
+        history({**core, 25: "PARTIAL"}, [32])
+        eligible_templates({32, 59})
+        history({**core, 19: "COMPLETE"})
+        eligible_templates({59})
+        history({25: "PARTIAL"}, [32])
+        run("partial group without reviewed runtime")
+        partial = {**core, 25: "PARTIAL", 32: "COMPLETE", 59: "COMPLETE"}
+        chosen = {32: [member(32, 25)], 59: [member(32, 25, "decode")]}
+        history(partial, [32], chosen)
+        run("32 and 59 consume template 32 with 39 still planned", candidate(by_id[15]))
+        producer = reports / "prompt_25.md"
+        reject(producer, '"producer": 25', '"producer": 26', "wrong producer")
+        reject(producer, '"revision": "' + REVISION, '"revision": "' + "f" * 40, "stale producer")
+        reject(producer, "| Checks | PASS", "| Checks | FAIL", "failed member evidence")
+        reject(producer, '"direction": "decode"', '"direction": "encode"', "duplicate row")
+        reject(producer, '"branch": "case-0"', '"branch": ""', "empty producer branch")
+        reject(producer, fixture, "tests/../README.md", "fixture traversal")
+        reject(producer, "~~~template-handoffs", "~~~json", "unrecognized producer block")
+        reject(base / catalogue, '"status": "implemented"', '"status": "partial"', "unverified ID")
+        reject(base / catalogue, "prompt_25.md", "prompt_26.md", "wrong evidence report")
+        for n in (32, 59):
+            path = reports / f"prompt_{n}.md"
+            for key, value in (("template", 39), ("producer", 26), ("branch", "case-1"),
+                               ("revision", "f" * 40), ("direction", "unknown"), ("fixture", "")):
+                reject(path, json.dumps(chosen[n]), json.dumps([dict(chosen[n][0], **{key: value})]),
+                       f"{n}: invalid {key}")
+            reject(path, json.dumps(chosen[n]), "[]", f"{n}: empty handoff")
+        (base / fixture).unlink()
+        run("absent fixture")
+        (base / fixture).write_bytes(b"changed")
+        run("changed fixture")
+        (base / fixture).write_bytes(b"synthetic vector")
+        history(partial, selections=chosen)
+        run("bare partial group cannot supply a template")
+        history(partial, [32], {**chosen, 32: []})
+        run("stage 32 must select a verified member")
+        history(partial, [32], {**chosen, 59: []})
+        run("stage 59 must select a verified member")
+        history(partial, [32], {**chosen, 32: chosen[59]})
+        run("sizing requires encode evidence")
+        edited = {**chosen, 59: chosen[59] + [dict(member(32, 25), editor_revision=REVISION)]}
+        history(partial, [32], edited)
+        run("edited re-import without editor")
+        history({**partial, 33: "COMPLETE"}, [32], edited)
+        run("edited re-import with exact editor", candidate(by_id[15]))
+        reject(reports / "prompt_59.md", '"editor_revision": "' + REVISION,
+               '"editor_revision": "' + "f" * 40, "stale editor revision")
+        history({**partial, 33: "COMPLETE"}, [32], {**chosen, 59: edited[59][1:]})
+        run("edited re-import missing decode")
+        calibration = {**core, 19: "COMPLETE", 59: "COMPLETE"}
+        selection = [member(40, 19)]
+        history(calibration, selections={59: selection})
+        run("calibration export without editor", candidate(by_id[15]))
+        history({**calibration, 32: "COMPLETE"}, selections={59: selection, 32: selection})
+        run("calibration cannot qualify sensor sizing")
+        subset = {s["id"]: "COMPLETE" for s in stages[:stages.index(by_id[25])]}
+        history({**subset, 25: "PARTIAL", 30: "COMPLETE"}, [32], {30: chosen[32]})
+        run("scoped catalogue review", candidate(by_id[25]))
+        history({**subset, 30: "PARTIAL", 31: "COMPLETE", 32: "COMPLETE",
+                 33: "COMPLETE", 34: "COMPLETE"})
+        run("partial review cannot satisfy ordinary dependency")
+        for expected, blocked in ((16, [15]), (32, [15, 18, 30]), (62, [58, 59, 61]),
+                                  (66, [62, 63, 65]), (67, [61])):
+            scenario(stages.index(by_id[expected]), blocked, expected)
+        history({s["id"]: "COMPLETE" for s in stages if s["id"] != 71})
+        run("CI without package evidence")
         history({s["id"]: "COMPLETE" for s in stages})
         run("all finished", "Next candidate: none. All stages complete")
         print(f"PASS: {count} prompt metadata, evidence and resume checks")

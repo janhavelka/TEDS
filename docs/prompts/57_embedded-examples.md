@@ -18,6 +18,9 @@ docs/open-questions.md and the current consumer contract.
 
 ## Complete implementation work
 
+- Use stage 13's `descriptor-runtime` for synthetic workspace tests. A decoded
+  template example also requires `decoded-result-v1` and the matching verified
+  [decode handoff](HANDOFFS.md#template-evidence). Use 40 for optional driver reads.
 - Extend the existing ESP-IDF and PlatformIO examples to consume a caller-owned image, report
   stop reason and bound buffers. Exercise arrays and descriptor workspace when implemented. Record enabled feature
   subsets and actual tool versions separately for S2, S3, P4 and S31 where supported.

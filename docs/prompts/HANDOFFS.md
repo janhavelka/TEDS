@@ -9,21 +9,70 @@ For a “one of” group, verify the selected producer and record its actual out
 and revision in the report. The unconditional Consumes list excludes alternatives.
 Reopen affected consumers if their selected evidence changes.
 
+## Template evidence
+
+The `template_ids` on each producer in [the sequence](SEQUENCE.json) assign
+the 19 IDs once. Use the [report format](../reports/index.md#template-handoffs)
+for the current verified members. Update each [manifest](../../data/templates-1451-4-2004.json)
+entry individually. Only `implemented` with `evidence` pointing to the matching
+producer report can qualify. Pair decode and encode evidence for
+each branch of the same ID. Check independent fixtures and all applicable
+branches before declaring an ID implemented. Every implemented ID needs
+its producer's evidence, even in a partial group.
+A `COMPLETE` producer covers all its IDs. A `PARTIAL` group in 25–29 may
+publish only verified members with passing checks and complete prerequisites.
+A bare status supplies no member. Keep failed or pending cases in the gaps.
+
+The checker evaluates `requires_template` separately from `depends_on` and
+`requires_any`. Both ordinary gates still require `COMPLETE`. For eligibility
+it searches verified rows. For completion it checks the consumer's explicit
+selection against those rows. Stage 32 (`sensor`) needs at least one sensor
+encode row. Stage 59 (`any`) can use a sensor or calibration decode row for
+read or an encode row for export. Edited re-import needs both directions
+for the same branch and a completed stage 33 at the reported revision.
+One verified member never supplies another ID or branch.
+
+## Conditional paths
+
+- Stages 30 and 34 inventory 25–43 and cite the selected rows. Stage 30
+  keeps 18, 22 and 24 as its minimum. Include delivered members of 25–29
+  without waiting for unfinished siblings. Stage 34 retains 30, 31 and 33.
+  A scoped verdict lists exclusions. Full coverage needs complete evidence.
+- Stages 38, 43, 54, 57, 60 and 64 can start from raw evidence. For mixed-mode
+  semantic identity use 10's `basic-identity`. Template decoding additionally
+  needs stage 13's `decoded-result-v1`, 14's reviewed bindings and an exact
+  decode row from 15–17, 19–21 or 25–29. For extensions require 31's
+  `extensions-user-data` and its specific reviewed definition. Retest each
+  enabled consumer when a producer lands or changes.
+- Stage 38 pairs each feature with its IEEE output. A full review claim
+  additionally requires 34's full `audit-2004-codec` verdict. Raw parity
+  alone does not require the full logical implementation. Stage 64 uses the
+  independent constant-current fixture capture and identity alongside 40.
+- For other decoded records 43, 54, 57 and 60 require the matching output
+  from 73, 38, 77, 46–49 or 50–53 below. Stage 45 alone supplies no class
+  decoder. The four-octet paths in 48, 49 and 52 need no 2024 topology.
+  Isolated PHY parsing in 52 consumes no module fields from 48.
+
+## Stage outputs
+
 | Stage | Produced IDs | Usable output and boundary |
 | --- | --- | --- |
 | 1 | `ecosystem-core-audit` | Preserve the working offline API while identifying exactly what a complete transducer record must supply. |
-| 2 | `tooling-peer-audit` | Establish a repeatable baseline for adding files and optional features. |
-| 3 | `evidence-register` | Organize the evidence already available and name precisely what is missing per feature. |
+| 2 | `tooling-peer-audit`, `host-test-entry` | Establish the build baseline and deliver a single host test entry point. |
+| 3 | `evidence-register` | Publish the clause and fixture register as versioned UTF-8 JSON in `data/evidence.json`. |
 | 4 | `audit-foundations` | Check the current capabilities against source and actual builds before extending them. |
 | 5 | `primitive-boundaries` | Strengthen the current primitive implementations without assigning unreviewed field semantics. |
 | 6 | `snapshot-safety` | Prevent an interrupted read from publishing a stale or mixed-generation image. |
 | 7 | `raw-image-safety` | Make unmodified export and simple page construction reliable before any template semantics are available. |
 | 8 | `audit-raw-foundation` | Establish an independently reviewed raw-image baseline for all codec families. |
+| 11 | `scalar-mechanisms` | Provide bounded raw and scaled field operations with synthetic parameters only. |
+| 12 | `section-traversal` | Traverse bounded sections and report stop offsets using caller-supplied test rules. |
+| 13 | `descriptor-runtime`, `descriptor-schema-v1`, `decoded-result-v1` | Deliver Descriptor v1 and DecodedResult v1 as the only template interface. Use one bounded traversal to validate, measure, decode and encode. |
 | 9 | `mixed-mode-evidence` | Define the exact 2004 logical record rules needed by the first mixed-mode reader and writer. Keep template-specific questions independently actionable. |
 | 10 | `basic-identity` | Add semantic identity decoding and encoding beside the existing lossless raw interface. Preserve the distinction between ordinary, special, reserved and unresolved identities. |
-| 11 | `scalar-codecs` | Provide reusable field readers and writers for the reviewed 2004 scalar representations. Keep raw codes available whenever engineering units lose precision. |
-| 12 | `section-grammar` | Build a bounded section parser and framing writer for logical 2004 records while preserving the deliberately partial prefix API. |
-| 13 | `descriptor-runtime` | Use one checked descriptor traversal to validate, measure, decode and encode template bodies. Begin with synthetic test definitions that carry no registered identity. |
+| 74 | `scalar-binding` | Provide reusable field readers and writers for the reviewed 2004 scalar representations. Keep raw codes available whenever engineering units lose precision. |
+| 75 | `selector-binding` | Build a bounded section parser and framing writer for logical 2004 records while preserving the deliberately partial prefix API. |
+| 76 | `runtime-binding` | Bind the stage 13 runtime to reviewed identity, scalar and selector rules. Represent Basic as a separate root layout without any registered template ID. |
 | 14 | `audit-mixed-mode-core` | Reconstruct the first complete logical traversal independently of the implementation. Limit this audit to the common grammar, identity, scalars and descriptor runtime. |
 | 15 | `bridge-33` | Deliver the first complete sensor path for a bridge load cell. Handle every documented branch of template 33 independently of other sensor and calibration definitions. |
 | 16 | `current-loop-31` | Implement bidirectional template 31 for current-output transducers. Preserve the distinction between electrical current and the physical quantity it represents. |
@@ -40,7 +89,7 @@ Reopen affected consumers if their selected evidence changes.
 | 27 | `temperature-36-38` | Provide separate bidirectional definitions for thermocouples, resistance temperature detectors and thermistors. Preserve the identity and interpretation of each temperature technology. |
 | 28 | `dynamic-force-25-26-43` | Support IEPE acceleration and force sensors, charge amplifiers with accelerometers and charge amplifiers with force transducers as separately identified definitions. |
 | 29 | `acoustic-27-29` | Support a microphone with built-in preamplifier, a preamplifier with microphone and a capacitive microphone as three distinct sensor arrangements. |
-| 30 | `audit-template-catalogue` | Reconcile the 16 sensor and three calibration entries against independent branch evidence and the reviewed TDL language coverage. |
+| 30 | `audit-template-catalogue` | Audit the delivered subset and the TDL compiler. Inventory all 19 IDs and record exclusions separately from the verified branches. |
 | 31 | `extensions-user-data` | Extend section handling to user content and separately identified template definitions. Keep unknown data recoverable even when semantic interpretation must stop. |
 | 32 | `exact-record-sizing` | Compute exact sizes for selected 2004 records and expose the difference between logical data, rounded bytes and the physical space needed for a chosen simple mapping. |
 | 33 | `lossless-record-editor` | Add a bounded offline editor that changes selected fields only when their identity, access role, representation and section extent are known. |
@@ -60,7 +109,8 @@ Reopen affected consumers if their selected evidence changes.
 | 43 | `host-inspector` | Give developers a usable command-line tool for current capabilities and later codecs. |
 | 44 | `audit-storage` | Audit available storage features without tying offline progress to a physical driver release. |
 | 70 | `audit-adapters` | Independently verify every available storage integration using its real public contracts. Retain the exact gaps for absent features. |
-| 45 | `common-2024-framing` | Decode and encode offline common-function records under `Ieee1451_0_2024`. Keep record integrity separate from module consistency. |
+| 45 | `common-envelope` | Deliver one bounded envelope module for both IEEE 1451.0 identifier shapes, independent of class grammars, 2024 topology and module captures. |
+| 77 | `common-2024-topology` | Decode and encode offline common-function records under `Ieee1451_0_2024`. Keep record integrity separate from module consistency. |
 | 46 | `common-2024-calibration` | Represent channel conversion metadata without applying calibration or triggering a device command. |
 | 47 | `common-2024-extensions` | Support the remaining reviewed 2024 record types with explicit limits on text, schema and interface interpretation. |
 | 48 | `common-2007` | Support explicitly identified 2007 common-function captures without upgrading their records to the 2024 model. |
@@ -70,13 +120,13 @@ Reopen affected consumers if their selected evidence changes.
 | 52 | `wireless-2007` | Decode and encode captured wireless interface metadata without linking a radio stack or changing live settings. |
 | 53 | `rfid-records` | Handle RFID data from IEEE 1451.7-2010 and ISO/IEC/IEEE 21451-7:2011 under separate edition tags, with explicit tag-region evidence. |
 | 54 | `record-projection` | Offer a common inspection view while preserving enough information to export every original capture exactly. |
-| 55 | `audit-editions` | Independently audit stages 45–54 against their original instructions. Keep a separate verdict for each publication and every incomplete branch. |
+| 55 | `audit-editions` | Independently audit stages 45–54 and 77 against their original instructions. Keep a separate verdict for each publication and every incomplete branch. |
 | 56 | `consumer-packaging` | Make each delivered feature consumable in a clean project, including a core-only build. |
 | 71 | `platformio-distribution` | Exercise the actual package manager separately from host-only checks. Missing PlatformIO leaves this proof open while native work continues. |
 | 57 | `embedded-examples` | Demonstrate the codec inside a target application with no mandatory physical memory. |
 | 58 | `editor-evidence` | Establish an independently reproducible read and export path for the first supported sensor type. |
 | 59 | `editor-matrix` | Apply the same interoperability criteria to each additional supported template and calibration branch. |
-| 60 | `descriptor-handoff` | Expose the facts a consumer needs without importing any product-specific policy. |
+| 60 | `port-snapshot` | Expose the facts a consumer needs without importing any product-specific policy. |
 | 61 | `ci-foundation` | Make every currently supported subset reproducible on the exact candidate revision. |
 | 62 | `hil-class-two` | Compare the selected separate-line fixture with an independently known bridge record. Assess Class 2 electrical requirements separately from device and record identity. |
 | 63 | `hil-maintenance` | Verify the full plan, program and re-read cycle on an approved scratch fixture. |

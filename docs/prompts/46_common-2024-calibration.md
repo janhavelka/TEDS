@@ -1,16 +1,16 @@
 # 46 — Implement 2024 calibration, response and transfer records
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
-Prerequisites: [45](45_common-2024-framing.md).
+Prerequisites: [45](45_common-envelope.md), [77](77_common-2024-topology.md).
 Produces: `common-2024-calibration`.
-Consumes: `common-2024-framing`.
+Consumes: `common-envelope`, `common-2024-topology`.
 
 ## Objective and boundaries
 
 Represent channel conversion metadata without applying calibration or triggering a device
 command.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R014, TEDS-R019
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R014, TEDS-R019, TEDS-R026, TEDS-R027
 
 ## Source audit
 
@@ -23,6 +23,7 @@ under 2024 without a length error (TEDS-S043).
 
 ## Complete implementation work
 
+- Use stage 45's envelope and 77's 2024 class dispatch and channel topology.
 - Implement reviewed record readers and writers for transform direction, domains,
   dependencies, scaling, coefficients, uncertainty, frequency axes, amplitude and phase
   conventions. Check array products before traversal.

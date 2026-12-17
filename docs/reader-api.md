@@ -1,8 +1,8 @@
 # Read-only integration
 
 The caller selects a region, layout and exact edition. A complete dump, an
-extracted logical payload, a file with its own header and a validated sensor
-descriptor are different inputs. Keep the original bytes. This API never
+extracted logical payload, a file with its own header and a validated port
+snapshot are different inputs. Keep the original bytes. This API never
 operates a bus, writes storage, approves calibration or changes excitation.
 
 ## Choose a path
@@ -15,7 +15,7 @@ operates a bus, writes storage, approves calibration or changes excitation.
 | Single DS2430A application register and page | `decodeApplicationRegisterImage`, then inspect its 39 bytes | Both original regions independently |
 | Local device, file or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
 | Unknown edition, virtual file with unresolved container, or multi-node arrangement | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
-| Remote validated descriptor | Consume the owner's descriptor and health directly | Remote source, channel, generation, freshness and validity |
+| Remote validated port snapshot | Consume the owner's port snapshot and health directly | Remote source, channel, generation, freshness and validity |
 
 ## Selected paged example
 

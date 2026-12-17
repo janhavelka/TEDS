@@ -1,16 +1,16 @@
 # 47 — Complete the 2024 text, interface and extension inventory
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
-Prerequisites: [45](45_common-2024-framing.md).
+Prerequisites: [45](45_common-envelope.md), [77](77_common-2024-topology.md).
 Produces: `common-2024-extensions`.
-Consumes: `common-2024-framing`.
+Consumes: `common-envelope`, `common-2024-topology`.
 
 ## Objective and boundaries
 
 Support the remaining reviewed 2024 record types with explicit limits on text, schema and
 interface interpretation.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R014, TEDS-R015, TEDS-R019
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R014, TEDS-R015, TEDS-R019, TEDS-R026, TEDS-R027
 
 ## Source audit
 
@@ -29,6 +29,7 @@ layouts of 6.14–6.16 (TEDS-D045).
 
 ## Complete implementation work
 
+- Use stage 45's envelope and 77's 2024 class dispatch and channel topology.
 - Implement bounded codecs for name, text, meta-id, channel-id, calibration-id,
   location-title, location and units. Preserve language, coordinate system, quantity
   qualifiers and identity. Disable network and external entity resolution.

@@ -1,16 +1,16 @@
 # 49 — Qualify the ISO 21450 common-function edition independently
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
-Prerequisites: [8](8_audit-raw-foundation.md).
+Prerequisites: [45](45_common-envelope.md), [48](48_common-2007.md).
 Produces: `common-iso-21450`.
-Consumes: `audit-raw-foundation`.
+Consumes: `common-envelope`, `common-2007`.
 
 ## Objective and boundaries
 
 Expose `Iso21450_2010` under its own dispatch and evidence, retaining the edition selected by
 the caller.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019, TEDS-R026, TEDS-R027
 
 ## Source audit
 
@@ -20,16 +20,22 @@ ISO/IEC/IEEE 21450:2010 text and corrections. A direct comparison now exists (TE
 IEEE pages and adds a participants annex. Corrigenda were not checked. Cite this text
 comparison as equivalence evidence; it does not replace ISO-labelled vectors. 21450 shares
 the IEEE 1451.0-2007 codec; its tag stays distinct as provenance and is accepted on the
-same code path once a test shows identical results under both tags (TEDS-D039).
+same code path once a test shows identical results under both tags (TEDS-D039, TEDS-D059).
 
 ## Complete implementation work
 
 - Inventory applicable framing, identifiers, lengths, checksums, units, optional records and
   reference rules. Record differences at field level, including referenced editions.
 - Route the ISO tag to the stage 48 readers and writers. Reuse stage 48 code only for
-  proven identical semantics. Keep ISO-specific work independent of missing IEEE evidence.
+  proven identical semantics. Use 45's four-octet envelope.
+  Record ISO-specific sources, corrections and captures separately.
 
 ## Verification and exit criteria
+
+Before sharing each operation, run the same independent positive and malformed
+vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
+statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
+Keep unpaired features disabled under the ISO tag.
 
 Verify ISO-labelled external vectors, malformed nested records, unsupported versions and an
 input accepted under more than one layout. Require explicit selection and stable ISO

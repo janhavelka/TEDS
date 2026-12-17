@@ -2,12 +2,12 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Ecosystem and evidence**. Type: **software**.
 Prerequisites: [1](1_ecosystem-core-audit.md).
-Produces: `tooling-peer-audit`.
+Produces: `tooling-peer-audit`, `host-test-entry`.
 Consumes: `ecosystem-core-audit`.
 
 ## Objective and boundaries
 
-Establish a repeatable baseline for adding files and optional features.
+Establish the build baseline and deliver a single host test entry point.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R011, TEDS-R019, TEDS-R024
 
@@ -23,9 +23,10 @@ tests/test_distribution.py and the current CI jobs. Compare sibling tooling in S
   example. Identify available target tools and explicit gaps.
 - Document how a new source, data entry, prompt, report or fixture enters the archive and how
   an adapter stays optional. Separate SDK links and actual firmware deployment.
-- Plan a single reproducible host test entry point with suite registration, nonzero test
-  counts and failure propagation. Verify version and license parity, public API documentation
-  and compiled examples at each package change.
+- Plan and deliver `python scripts/test_host.py` here. Register the repository,
+  prompt and native suites. Run from outside the checkout, reject zero tests and
+  propagate failures. Stage 4 reviews this entry point before later suites extend it.
+  Verify version and license parity, P1's Doxygen comments and compiled examples.
 
 ## Verification and exit criteria
 
@@ -47,6 +48,6 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 ## Checkpoint and report
 
 Write `docs/reports/prompt_2.md` with the tested revision, source references,
-delivered `tooling-peer-audit` artifacts, checks and remaining evidence.
+delivered `tooling-peer-audit`, `host-test-entry` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
 Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

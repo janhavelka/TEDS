@@ -16,7 +16,9 @@ Leave physical ownership and calibration decisions with the consumer.
    stages. Every ID in `depends_on` must be `COMPLETE`. If `requires_any` is
    present, at least one ID from that flat list must also be `COMPLETE`.
    Record which alternative supplied the evidence. Other alternatives keep
-   their own status and scope.
+   their own status and scope. Check `requires_template` independently using
+   the [member evidence](HANDOFFS.md#template-evidence). Record exactly which
+   branch, direction and revision each template-dependent path uses.
 3. Verify [handoffs](HANDOFFS.md) by opening the producer prompts, reports,
    files and tests at the recorded revisions. Check each consumed artifact
    against the current tree. Record paths and any changes since review.

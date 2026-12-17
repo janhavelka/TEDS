@@ -9,7 +9,7 @@ Consumes: `storage-contract`, `host-inspector`.
 
 Audit available storage features without tying offline progress to a physical driver release.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R011, TEDS-R012, TEDS-R016, TEDS-R022, TEDS-R024
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R011, TEDS-R012, TEDS-R016, TEDS-R022, TEDS-R024, TEDS-R025
 
 ## Source audit
 
@@ -31,7 +31,7 @@ provider configuration.
 
 Build the driver-free inspector and run the fake owner failure suite. When available, run the
 real-driver simulation for both geometries and prove no interrupted operation returns a
-complete descriptor.
+complete port snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

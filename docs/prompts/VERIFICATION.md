@@ -41,6 +41,10 @@ Register new native, CLI, replay and negative tests in the relevant host suite
 and CI as they land. Run the updated suite after additions. A zero-test build
 cannot establish coverage.
 
+Stage 2 delivers `python scripts/test_host.py` and records suite registration
+and failure propagation. Until then use the individual commands above.
+Stage 4 reviews the runner and stage 61 integrates it with CI.
+
 Stage 56 checks the host archive and consumer modes without requiring
 PlatformIO. Stage 71 runs `python tests/test_distribution.py` with PlatformIO
 after staging the package files. Require the actual packed distribution and

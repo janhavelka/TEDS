@@ -10,7 +10,7 @@ Consumes: `audit-raw-foundation`.
 Preserve endpoint and channel association in explicit historical captures. Scope this stage to
 offline records.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019, TEDS-R027
 
 ## Source audit
 

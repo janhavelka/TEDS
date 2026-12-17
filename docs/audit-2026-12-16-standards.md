@@ -57,11 +57,11 @@ missing constraint; **low** is wording or a locator. Owner names the
 | ID | Sev | Repository | Standard | Owner |
 | --- | --- | --- | --- | --- |
 | TEDS-S010 | medium | [Memory budget](teds-memory-budget.md) and TEDS-A063 call the closing 2-bit selector and 1-bit extended selector an assumption. | A.2 (p. 127) makes them a required minimum, and 6.5 requires a 2-bit selector after every template. `T + 69` is normative. | P6 |
-| TEDS-S011 | medium | [Baseline](format-baseline.md): selector values 1, 2 and extended selector 0 are publicly undocumented. | 6.5.1 (p. 21): 1 a template of the Basic manufacturer; 2 a new 14-bit owner selector, then that owner's template ID, with a validation code for user templates; 3 a 1-bit extended selector. Extended 1 is 7-bit ASCII user data in the remaining bits (Figure 7). Extended 0 is “free-form” in 6.5.1 and “Embedded Template” in 6.5 and Figure 7: a conflict in the text. | P6, stage 12 |
+| TEDS-S011 | medium | [Baseline](format-baseline.md): selector values 1, 2 and extended selector 0 are publicly undocumented. | 6.5.1 (p. 21): 1 a template of the Basic manufacturer; 2 a new 14-bit owner selector, then that owner's template ID, with a validation code for user templates; 3 a 1-bit extended selector. Extended 1 is 7-bit ASCII user data in the remaining bits (Figure 7). Extended 0 is “free-form” in 6.5.1 and “Embedded Template” in 6.5 and Figure 7: a conflict in the text. | P6, stage 75 |
 | TEDS-S012 | medium | Budgets report spare bits as free. | After extended selector 1, user data fills the remaining memory with no length or terminator (Figure 7, 6.5; 7.4.12.1). Spare bits are not free for a reader. | Stage 32 |
 | TEDS-S013 | medium | Chr5 mapping pending (TEDS-Q003, Q012). | Table 9 (p. 35) defines 32 codes. Table 2 limits the Basic version letter to A–Z, but the Annex J example uses a space. | Stage 10 |
-| TEDS-S014 | medium | Invalid values and endpoint rules unknown. | 7.4.5: all-ones means “not used” for UnInt and Date and NaN for ConRes, ConRelRes and Single; ConRes codes run to 2^b−2; ConRelRes is geometric; Single is IEEE 754; Date counts days from 1998-01-01; StringN and Bit_Digit are defined. Encoder rounding is not specified. | Stages 9, 11 |
-| TEDS-S015 | medium | No rule for partial validity across templates. | 7.2.4: an error invalidates that template and all later ones; earlier templates stay valid. 7.4.13: equal tags in concatenated templates stay separate. | Stages 12–13 |
+| TEDS-S014 | medium | Invalid values and endpoint rules unknown. | 7.4.5: all-ones means “not used” for UnInt and Date and NaN for ConRes, ConRelRes and Single; ConRes codes run to 2^b−2; ConRelRes is geometric; Single is IEEE 754; Date counts days from 1998-01-01; StringN and Bit_Digit are defined. Encoder rounding is not specified. | Stages 9, 74 |
+| TEDS-S015 | medium | No rule for partial validity across templates. | 7.2.4: an error invalidates that template and all later ones; earlier templates stay valid. 7.4.13: equal tags in concatenated templates stay separate. | Stages 75–76 |
 | TEDS-S016 | medium | Draft 0.9 serial width conflict open; detection only by provenance. | Annex I (informative, p. 378): draft 0.9 uses 12/16/5/6/25-bit fields; the tutorial's 24-bit serial is wrong. Draft and beta data are preceded by 64 ones or sit in an unlocked register; TDL version 0 is beta, 1 is 0.9, 2 is 2004 (Table 5). | Stage 73 |
 | TEDS-S017 | medium | Compliance conditions open. | 4.3 defines three tiers and the designations “Uses Appended TEDS” and “Uses IEEE 1451.4 formatted data”. | Stage 9 |
 | TEDS-S018 | low | “Chaining”, “successive templates”, “extended end selector”. | The standard says template concatenation (7.2.3), selector of descriptor, extended selector (6.5.1) and memory continued across nodes (Table 4). “Appended TEDS” is a TEDS not stored on the transducer (3.1). | P6 |
@@ -118,17 +118,17 @@ The repository and tutorial values match for every template they cover.
 
 | ID | Sev | Repository | Standard | Owner |
 | --- | --- | --- | --- | --- |
-| TEDS-S040 | high | Stage 45: one bounded TLV cursor per record. | Text-based TEDS hold a directory and untagged language blocks located by offset (2024 6.9.2, Table 40; 2007 8.9.2). The Name TEDS can hold raw text. Manufacturer TEDS shall not be parsed. | P2, stage 45 |
+| TEDS-S040 | high | Stage 45: one bounded TLV cursor per record. | Text-based TEDS hold a directory and untagged language blocks located by offset (2024 6.9.2, Table 40; 2007 8.9.2). The Name TEDS can hold raw text. Manufacturer TEDS shall not be parsed. | P2, stages 45 and 77 |
 | TEDS-S041 | high | TEDS-A007 and P2: one shared TLV framer for 45, 48 and 52. | Length, checksum and tuple rules are shared by 2007, 2024 and 1451.5. The TEDS identifier is 4 octets in 2007 (Table 41) and 1451.5, 5 octets in 2024 (Table 11). 1451.7 and 21451-7 are bit-packed. | P2 |
 | TEDS-S042 | medium | 19 topics for 2024. | Table 72 (p. 239) defines access codes 1–17 and manufacturer codes 128–255. The topics lack Location and Title TEDS, code 11; “commands” is text-based. | Stage 47 |
-| TEDS-S043 | medium | Edition differences described in general terms. | 2024 changes the identifier, the UUID (10 to 16 octets), TimeInstance (8 to 10 octets) and the TimeDuration encoding, and adds codes 16–17. A 2007 calibration interval is misread under 2024 without a length error. | Stages 45–48 |
-| TEDS-S044 | medium | Required TEDS inventory left open. | Meta, TransducerChannel, Name and PHY are required (2024 5.6, 2007 5.5). The tables also mark EUAS required, while its clause calls it optional. | Stage 45 |
+| TEDS-S043 | medium | Edition differences described in general terms. | 2024 changes the identifier, the UUID (10 to 16 octets), TimeInstance (8 to 10 octets) and the TimeDuration encoding, and adds codes 16–17. A 2007 calibration interval is misread under 2024 without a length error. | Stages 45, 77, 46–48 |
+| TEDS-S044 | medium | Required TEDS inventory left open. | Meta, TransducerChannel, Name and PHY are required (2024 5.6, 2007 5.5). The tables also mark EUAS required, while its clause calls it optional. | Stage 77 |
 | TEDS-S045 | medium | Location is text with a coordinate system. | 2024 6.15 gives a binary layout without a coordinate system, while 5.6 keeps the text form. | Stage 47 |
 | TEDS-S046 | medium | Security and time-sync metadata opaque. | 2024 6.14 and 6.16 define binary layouts; the informative annexes show XML. | Stage 47 |
-| TEDS-S047 | medium | Independent vectors required. | The 2007 Annex O images are self-consistent, with checksum typos in the prose. The 2024 Annex Q images mix 2007 fields and cannot count as a 2024 pass. | Stages 45, 48 |
+| TEDS-S047 | medium | Independent vectors required. | The 2007 Annex O images are self-consistent, with checksum typos in the prose. The 2024 Annex Q images mix 2007 fields and cannot count as a 2024 pass. | Stages 77, 48 |
 | TEDS-S048 | medium | Logical image = bytes after the container. | A 1451.0 image starts at the length field; channel number and the text flag for manufacturer TEDS come from the access, not the bytes. | P1, stage 45 |
 | TEDS-S049 | medium | Stage 52 checks the common edition. | 1451.5 references only 1451.0-2007 and uses its 4-octet identifier; 2024 6.13 expects 5 octets. | Stage 52 |
-| TEDS-S050 | low | Several table and subclause widths differ. | Follow the subclause types; the 2024 SubSum type and offset base also need a decision. | Stages 45–48 |
+| TEDS-S050 | low | Several table and subclause widths differ. | Follow the subclause types; the 2024 SubSum type and offset base also need a decision. | Stages 45, 77, 46–48 |
 
 ### Editions and catalogue
 
@@ -149,6 +149,10 @@ The repository and tutorial values match for every template they cover.
 Fixed means the code follows the standard, or the documents and stage
 prompts now state the normative fact with its locator. A recorded fact is
 source evidence, not an implemented codec or a passing test.
+
+P2 assigned S040–S041 to the shared envelope in 45 and class-specific
+work starting in 77. Stages 38, 49 and 50 require S060 paired vectors
+under D059. Codec implementations and parity results remain pending.
 
 The [pre-promptset recheck](audit-2026-12-16.md#recheck-of-the-pre-promptset)
 refines S031 with D058 and S060 with D059. A checksum cannot prove transaction

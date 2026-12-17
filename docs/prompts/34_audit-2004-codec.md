@@ -15,11 +15,14 @@ State exactly which 2004 features the evidence supports.
 ## Source audit
 
 Reread docs/ieee1451-4.md, docs/standards-and-conformance.md, docs/verification.md,
-data/coverage.json and all branch evidence from stages 9 through 33. Recheck build and
+data/coverage.json and all branch evidence from stages 9–33 and 74–76. Recheck build and
 distribution inventories.
 
 ## Complete implementation work
 
+- Carry the exact scope of 30 together with 31's extensions and 33's editor.
+  Inventory all 19 IDs, including unverified branches. A scoped review may finish
+  with named gaps. Require complete evidence across all applicable cases for a full claim.
 - Reconstruct independent complete records spanning sensor, calibration, extension and
   terminal combinations. Verify partial reads, reserved identities, bit boundaries, edits and
   exported bytes against external expectations.

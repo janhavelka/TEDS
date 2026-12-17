@@ -20,7 +20,7 @@ OneWireEEPROM contract and public peer paths in SOURCE_MAP.md.
 ## Complete implementation work
 
 - Produce docs/peer-api.md with the current API, ownership, failure semantics and proposed
-  compatibility decisions. Trace raw capture, decoding, descriptor projection, optional
+  compatibility decisions. Trace raw capture, decoding, port snapshot projection, optional
   editing and maintenance write as separate operations.
 - Compare host buffers, virtual input and physical readback. Record the boundaries of observed
   identity, declared identity, transport status and calibration suitability. Map sibling

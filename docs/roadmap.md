@@ -1,61 +1,21 @@
-# Implementation roadmap
+# Product milestones
 
-The [stage sequence](prompts/SEQUENCE.json) is the only execution order
-(TEDS-D052). The milestones and work orders below group its work by subject;
-they set no order. Do not count design documents or host fixtures as
-physical results.
+The [sequence](prompts/SEQUENCE.json) alone orders execution (TEDS-D052).
+The ranges below include inserted stages in array order. Each milestone
+requires its own evidence. See [progress](prompts/PROGRESS.md) for actual
+results and [verification](verification.md) for the existing foundation.
 
-| Stage | Work | Exit evidence |
+| Stages | Milestone | Evidence for the claimed scope |
 | --- | --- | --- |
-| TEDS-00 Foundation | Source register, architecture, Basic raw fields, bounded bits, checksums and capacity | Native build, independent layout vectors, source and metadata checks |
-| TEDS-01 Normative closure | Review the [clause map](ieee1451-4.md), exact editions, registration, TDL, Transducer Block roles and permitted fixtures | Clause/feature matrix, edition comparison and rights ledger |
-| TEDS-02 Mixed-mode format core | Scalar types, Chr5, selector and termination rules, structural parsing and lossless raw handling | Normative vectors, invalid/truncated/reserved cases and bounded parsing |
-| TEDS-03 Template engine | Bounded schema descriptors and full 33, 31, 30; all branches | Independent encoded images, precision/range and capacity checks |
-| TEDS-04 Calibration | 40, 41, 42 including count boundaries, segments and frequency response | Independent records, overflow/malformed arrays and semantic checks |
-| TEDS-05 Complete 1451.4 | Remaining 13 of the 16 sensor templates, manufacturer/user data, TDL and legacy formats | Every applicable branch traced and verified; no unknown normative gaps in claimed subset |
-| TEDS-06 Storage | Offline/virtual image formats, page mappings, DS2430A and multi-node rules | Independent physical/logical images and exact checksums; raw preservation |
-| TEDS-07 Adapter | Optional OneWireEEPROM storage adapter with read and verified maintenance write | Exact pinned revision, backup and fault/replacement tests; no mandatory dependency |
-| TEDS-08 Physical/consumer | Class 2 first, then Class 1 and multi-node; SensorCore, FieldCore, MachineCore selected products | Measured electrical/reader interoperability, target builds and scheduling evidence |
-| TEDS-09 Common formats | Separate IEEE 1451.0-2007/2024 and relevant ISO adoption codecs | Normative matrix and independent fixtures for each edition |
-| TEDS-10 Further dialects | Legacy digital, wireless, RFID and future published formats; optional service mappings | Per-dialect conformance evidence and separately scoped service integrations |
+| 1–8 | Offline foundation and evidence register | Reproducible host tests, consumer builds, independent bit and page vectors, malformed inputs and unchanged outputs. Record source access, amendments, registration and fixture rights without copying restricted material. |
+| 11–13, 9–10, 74–76, 14 | Mixed-mode runtime | Synthetic traversal and conversion tests. Review the [clause map](ieee1451-4.md), role matrix, Basic, scalar, selector and runtime bindings before real templates. |
+| 15–22 | First sensors and calibration | Bridge 33, current loop 31 and voltage 30, then calibration 40–42 (D016). Independent branch, precision, range and nested count tests. |
+| 23–34 | TDL, catalogue and safe editing | Reviewed language constructs, remaining 13 sensors, extensions, exact sizing and whole-record revalidation. List every gap. Full TDL and full template coverage need separate proof. |
+| 35–36, 73, 37–38 | Offline storage and edition support | Virtual containers, application register, historical drafts, node lists and feature-level ISO parity with independent images. |
+| 39–40, 68, 72, 41–42, 69, 43–44, 70 | Optional adapter and host tools | Pinned driver, coherent reads, backup and recovery fault tests. Keep raw inspection and core builds independent of the adapter. |
+| 45, 77, 46–55 | Common functions and additional editions | One envelope, separate class grammars, per-publication captures, paired reprint tests and lossless raw projection. |
+| 56, 71, 57–61 | Distribution and consumers | Archive client, target builds, named independent editors, freshness checks and exact-revision CI. |
+| 62–67 | Physical qualification and review | Class 2, authorized maintenance, Class 1 and multi-node evidence per setup. Keep product acceptance, electrical measurements and reader interoperability separate. |
 
-The [standards map](standards-map.md) defines scope independently of the
-first product sequence. Common-function and other format work runs where the
-stage sequence places it. The [reader](reader-api.md) covers
-bounded capture, selected pages in both directions and a bit-limited prefix.
-D013 and D020 have [standalone build evidence](verification.md). Firmware
-adoption remains separate. This is progress toward
-TEDS-02 and TEDS-06. It does not complete either milestone.
-
-## Initial implementation work orders
-
-**01 — Acquire sources.** Obtain the normative texts from their official
-access routes. Identify applicable amendments, Annex A definitions, Clause 7 language rules,
-reserved values, manufacturer allocation rules and fixture redistribution terms.
-Record each clause/requirement, expected behavior, test and unresolved ambiguity.
-Do not commit restricted files to the public repository.
-
-**02 — Extend primitive tests.** Extend the fixed boundary sweeps and
-vendor prefix check with independent full images and malformed-input fuzzing.
-Repeat the standalone builds for each selected product configuration and
-record exact revisions and results. Preserve output-on-error contracts.
-
-**03 — Implement mixed-mode codec.** Once normative definitions are available,
-add explicit edition selection, complete semantic Basic TEDS, scalar codecs,
-selector traversal, raw preservation and exact capacity validation. Implement
-three first sensor templates with reviewed branch tables. No defaulting or
-skipping unknown fields to obtain an apparently successful parse.
-
-**04 — Extend template and calibration coverage.** Implement all listed
-template IDs, every valid branch, TDL grammar subset and version dispatch.
-Independent test vectors must cover encoded values, ranges, selectors,
-calibration count and malformed input. Full TDL coverage is an explicit
-roadmap objective, not implied by built-in template support.
-
-**05 — Integrate memory and readers.** After a reviewed OneWireEEPROM driver is
-available, connect the optional adapter; qualify image reads/writes separately
-from electrical Class 1/2 setup. Demonstrate independent readers with recorded
-versions. Keep other firmware products unaffected.
-
-The full [standards catalogue](teds-standards-catalog.md) and [template inventory](templates.md)
-remain authoritative for scope. No date or release is promised.
+The [standards catalogue](teds-standards-catalog.md) and [template inventory](templates.md)
+define scope. Firmware adoption and release decisions require separate evidence.

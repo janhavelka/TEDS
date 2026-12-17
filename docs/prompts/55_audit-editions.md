@@ -7,10 +7,10 @@ Consumes: `record-projection`.
 
 ## Objective and boundaries
 
-Independently audit stages 45–54 against their original instructions. Keep a separate verdict
+Independently audit stages 45–54 and 77 against their original instructions. Keep a separate verdict
 for each publication and every incomplete branch.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R019, TEDS-R026, TEDS-R027, TEDS-R028
 
 ## Source audit
 

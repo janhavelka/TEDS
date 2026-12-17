@@ -10,7 +10,7 @@ Consumes: `audit-raw-foundation`.
 Support the IEEE 1451.2-1997 digital block formats, with the ISO/IEC/IEEE 21451-2:2010 tag on
 the same codec. Keep transducer access and addressing in consumers.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R011, TEDS-R015
+[Requirements](FULL_COVERAGE.md) · TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R011, TEDS-R015, TEDS-R027
 
 ## Source audit
 
@@ -20,17 +20,23 @@ inventory guidance. ISO/IEC/IEEE 21451-2:2010 was prepared as IEEE 1451.2-1997 a
 by fast track; its body reproduces the IEEE pages (TEDS-S060). Cite this text comparison
 as equivalence evidence; it does not replace per-edition captures. 21451-2 shares the IEEE
 1451.2-1997 codec; its tag stays distinct as provenance and is accepted on the same code
-path once a test shows identical results under both tags (TEDS-D039).
+path once a test shows identical results under both tags (TEDS-D039, TEDS-D059).
 
 ## Complete implementation work
 
 - Keep a requirement row and a tag for each edition on one codec. Implement reviewed block
   boundaries, integrity rules, channel identifiers, calibration, text identification,
   application-specific data and extensions in both directions.
-- Preserve opaque blocks and their order. Stop at an unproven boundary. If one edition lacks
-  evidence, keep only its tag open and continue the other.
+- Preserve opaque blocks and their order. Stop at an unproven boundary. Implement and verify
+  the IEEE blocks first. Missing ISO evidence leaves the IEEE path independent.
+  Keep 1451.1 and 21451-1 in the publication index only, without codec IDs or tags.
 
 ## Verification and exit criteria
+
+Before sharing each operation, run the same independent positive and malformed
+vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
+statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
+Keep unpaired features disabled under the ISO tag.
 
 Use independently captured blocks per edition. Test a missing channel, duplicate identity,
 malformed text length, unknown extension, truncated final block and failed edits. Confirm that

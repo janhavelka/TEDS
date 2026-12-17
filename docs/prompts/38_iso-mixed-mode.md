@@ -20,10 +20,15 @@ printed page numbers. It only redates the ISO/IEC 10646-1 reference (2002 to 200
 a participants annex. Corrigenda were not checked. Record feature identity from this
 comparison. 21451-4 shares the IEEE 1451.4-2004 codec; its tag stays distinct as
 provenance and is accepted on the same code path once a test shows identical results under
-both tags (TEDS-D039).
+both tags (TEDS-D039, TEDS-D059).
 
 ## Complete implementation work
 
+- Start with stage 8's raw implementation. For each further feature require
+  its matching IEEE output and revision (10, 74–76 and 14 for the reviewed core,
+  the exact template handoff for a body, 24 for compilation, 31–33 for extensions,
+  sizing or editing, 36 or 37 for special mappings). Require 34's `audit-2004-codec`
+  with full coverage before using its full verdict. Keep narrower parity independent.
 - Map obligations to raw layout, templates, storage and interface roles. Route the ISO tag
   through an explicit edition dispatch to the shared decoder and encoder. Share verified
   identical operations only.
@@ -31,6 +36,11 @@ both tags (TEDS-D039).
   unchanged and track each missing definition as an open obligation.
 
 ## Verification and exit criteria
+
+Before sharing each operation, run the same independent positive and malformed
+vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
+statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
+Keep unpaired features disabled under the ISO tag.
 
 Run independent ISO vectors. Reject objectively invalid fields or conflicting explicit
 metadata under the selected edition. When the same bytes are legal in both editions, retain

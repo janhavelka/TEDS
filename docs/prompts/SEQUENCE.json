@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "scope": "Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual images and optional storage",
-  "execution_order": "Use array order. Require every depends_on ID plus at least one requires_any ID if present. Verify matching evidence. Keep blocked work open and continue independent stages.",
+  "execution_order": "Use array order. Require COMPLETE for every depends_on ID and at least one requires_any ID if present. Check requires_template separately against verified member handoffs. Continue independent work past blocked stages.",
   "state": "See PROGRESS.md for stage status. This sequence extends the existing foundation.",
   "prompts": [
     {
@@ -26,7 +26,8 @@
         1
       ],
       "produces": [
-        "tooling-peer-audit"
+        "tooling-peer-audit",
+        "host-test-entry"
       ],
       "consumes": [
         "ecosystem-core-audit"
@@ -65,6 +66,7 @@
       "consumes": [
         "ecosystem-core-audit",
         "tooling-peer-audit",
+        "host-test-entry",
         "evidence-register"
       ]
     },
@@ -137,6 +139,60 @@
       ]
     },
     {
+      "id": 11,
+      "file": "11_scalar-codecs.md",
+      "title": "Build bounded scalar conversion mechanisms",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "scalar-mechanisms"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 12,
+      "file": "12_section-grammar.md",
+      "title": "Build bounded section traversal mechanisms",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        8
+      ],
+      "produces": [
+        "section-traversal"
+      ],
+      "consumes": [
+        "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 13,
+      "file": "13_descriptor-runtime.md",
+      "title": "Build a bounded template descriptor runtime",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        8,
+        11,
+        12
+      ],
+      "produces": [
+        "descriptor-runtime",
+        "descriptor-schema-v1",
+        "decoded-result-v1"
+      ],
+      "consumes": [
+        "audit-raw-foundation",
+        "scalar-mechanisms",
+        "section-traversal"
+      ]
+    },
+    {
       "id": 9,
       "file": "9_mixed-mode-evidence.md",
       "title": "Resolve the shared IEEE 1451.4-2004 grammar",
@@ -169,55 +225,71 @@
       ]
     },
     {
-      "id": 11,
-      "file": "11_scalar-codecs.md",
-      "title": "Implement exact scalar encodings and units",
+      "id": 74,
+      "file": "74_scalar-binding.md",
+      "title": "Bind IEEE 1451.4-2004 scalar encodings and units",
       "phase": "Mixed-mode runtime",
       "kind": "software",
       "depends_on": [
-        9
-      ],
-      "produces": [
-        "scalar-codecs"
-      ],
-      "consumes": [
-        "mixed-mode-evidence"
-      ]
-    },
-    {
-      "id": 12,
-      "file": "12_section-grammar.md",
-      "title": "Traverse selectors and terminate records safely",
-      "phase": "Mixed-mode runtime",
-      "kind": "software",
-      "depends_on": [
+        11,
         9,
         10
       ],
       "produces": [
-        "section-grammar"
+        "scalar-binding"
       ],
       "consumes": [
+        "scalar-mechanisms",
         "mixed-mode-evidence",
         "basic-identity"
       ]
     },
     {
-      "id": 13,
-      "file": "13_descriptor-runtime.md",
-      "title": "Build a bounded template descriptor runtime",
+      "id": 75,
+      "file": "75_selector-binding.md",
+      "title": "Bind IEEE 1451.4-2004 selectors and termination",
       "phase": "Mixed-mode runtime",
       "kind": "software",
       "depends_on": [
-        11,
-        12
+        12,
+        9,
+        10,
+        74
       ],
       "produces": [
-        "descriptor-runtime"
+        "selector-binding"
       ],
       "consumes": [
-        "scalar-codecs",
-        "section-grammar"
+        "section-traversal",
+        "mixed-mode-evidence",
+        "basic-identity",
+        "scalar-binding"
+      ]
+    },
+    {
+      "id": 76,
+      "file": "76_runtime-binding.md",
+      "title": "Bind Basic and template traversal to IEEE 1451.4-2004",
+      "phase": "Mixed-mode runtime",
+      "kind": "software",
+      "depends_on": [
+        13,
+        9,
+        10,
+        74,
+        75
+      ],
+      "produces": [
+        "runtime-binding"
+      ],
+      "consumes": [
+        "descriptor-runtime",
+        "descriptor-schema-v1",
+        "decoded-result-v1",
+        "mixed-mode-evidence",
+        "basic-identity",
+        "scalar-binding",
+        "selector-binding"
       ]
     },
     {
@@ -228,18 +300,22 @@
       "kind": "audit",
       "depends_on": [
         10,
-        11,
-        12,
-        13
+        13,
+        74,
+        75,
+        76
       ],
       "produces": [
         "audit-mixed-mode-core"
       ],
       "consumes": [
         "basic-identity",
-        "scalar-codecs",
-        "section-grammar",
-        "descriptor-runtime"
+        "descriptor-runtime",
+        "descriptor-schema-v1",
+        "decoded-result-v1",
+        "scalar-binding",
+        "selector-binding",
+        "runtime-binding"
       ]
     },
     {
@@ -256,6 +332,9 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        33
       ]
     },
     {
@@ -272,6 +351,9 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        31
       ]
     },
     {
@@ -288,6 +370,9 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        30
       ]
     },
     {
@@ -324,6 +409,9 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        40
       ]
     },
     {
@@ -340,6 +428,9 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        41
       ]
     },
     {
@@ -356,6 +447,9 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        42
       ]
     },
     {
@@ -402,6 +496,7 @@
       "kind": "software",
       "depends_on": [
         13,
+        14,
         23
       ],
       "produces": [
@@ -409,6 +504,9 @@
       ],
       "consumes": [
         "descriptor-runtime",
+        "descriptor-schema-v1",
+        "decoded-result-v1",
+        "audit-mixed-mode-core",
         "tdl-parser"
       ]
     },
@@ -426,6 +524,10 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        32,
+        39
       ]
     },
     {
@@ -442,6 +544,10 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        34,
+        35
       ]
     },
     {
@@ -458,6 +564,11 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        36,
+        37,
+        38
       ]
     },
     {
@@ -474,6 +585,11 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        25,
+        26,
+        43
       ]
     },
     {
@@ -490,6 +606,11 @@
       ],
       "consumes": [
         "audit-mixed-mode-core"
+      ],
+      "template_ids": [
+        27,
+        28,
+        29
       ]
     },
     {
@@ -501,12 +622,7 @@
       "depends_on": [
         18,
         22,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29
+        24
       ],
       "produces": [
         "audit-template-catalogue"
@@ -514,12 +630,7 @@
       "consumes": [
         "audit-first-sensors",
         "audit-calibration",
-        "tdl-compiler",
-        "resistance-divider-32-39",
-        "displacement-strain-34-35",
-        "temperature-36-38",
-        "dynamic-force-25-26-43",
-        "acoustic-27-29"
+        "tdl-compiler"
       ]
     },
     {
@@ -553,16 +664,7 @@
       "consumes": [
         "audit-mixed-mode-core"
       ],
-      "requires_any": [
-        15,
-        16,
-        17,
-        25,
-        26,
-        27,
-        28,
-        29
-      ]
+      "requires_template": "sensor"
     },
     {
       "id": 33,
@@ -655,13 +757,17 @@
       "phase": "Storage and host tools",
       "kind": "software",
       "depends_on": [
-        8
+        8,
+        9,
+        75
       ],
       "produces": [
         "multi-node-mapping"
       ],
       "consumes": [
-        "audit-raw-foundation"
+        "audit-raw-foundation",
+        "mixed-mode-evidence",
+        "selector-binding"
       ]
     },
     {
@@ -861,18 +967,34 @@
     },
     {
       "id": 45,
-      "file": "45_common-2024-framing.md",
-      "title": "Implement IEEE 1451.0-2024 record framing and module topology",
+      "file": "45_common-envelope.md",
+      "title": "Implement the shared IEEE 1451.0 envelope",
       "phase": "Additional editions",
       "kind": "software",
       "depends_on": [
         8
       ],
       "produces": [
-        "common-2024-framing"
+        "common-envelope"
       ],
       "consumes": [
         "audit-raw-foundation"
+      ]
+    },
+    {
+      "id": 77,
+      "file": "77_common-2024-topology.md",
+      "title": "Implement IEEE 1451.0-2024 class framing and module topology",
+      "phase": "Additional editions",
+      "kind": "software",
+      "depends_on": [
+        45
+      ],
+      "produces": [
+        "common-2024-topology"
+      ],
+      "consumes": [
+        "common-envelope"
       ]
     },
     {
@@ -882,13 +1004,15 @@
       "phase": "Additional editions",
       "kind": "software",
       "depends_on": [
-        45
+        45,
+        77
       ],
       "produces": [
         "common-2024-calibration"
       ],
       "consumes": [
-        "common-2024-framing"
+        "common-envelope",
+        "common-2024-topology"
       ]
     },
     {
@@ -898,13 +1022,15 @@
       "phase": "Additional editions",
       "kind": "software",
       "depends_on": [
-        45
+        45,
+        77
       ],
       "produces": [
         "common-2024-extensions"
       ],
       "consumes": [
-        "common-2024-framing"
+        "common-envelope",
+        "common-2024-topology"
       ]
     },
     {
@@ -914,13 +1040,13 @@
       "phase": "Additional editions",
       "kind": "software",
       "depends_on": [
-        8
+        45
       ],
       "produces": [
         "common-2007"
       ],
       "consumes": [
-        "audit-raw-foundation"
+        "common-envelope"
       ]
     },
     {
@@ -930,13 +1056,15 @@
       "phase": "Additional editions",
       "kind": "software",
       "depends_on": [
-        8
+        45,
+        48
       ],
       "produces": [
         "common-iso-21450"
       ],
       "consumes": [
-        "audit-raw-foundation"
+        "common-envelope",
+        "common-2007"
       ]
     },
     {
@@ -978,13 +1106,13 @@
       "phase": "Additional editions",
       "kind": "software",
       "depends_on": [
-        8
+        45
       ],
       "produces": [
         "wireless-2007"
       ],
       "consumes": [
-        "audit-raw-foundation"
+        "common-envelope"
       ]
     },
     {
@@ -1116,24 +1244,12 @@
       "consumes": [
         "evidence-register"
       ],
-      "requires_any": [
-        15,
-        16,
-        17,
-        19,
-        20,
-        21,
-        25,
-        26,
-        27,
-        28,
-        29
-      ]
+      "requires_template": "any"
     },
     {
       "id": 60,
-      "file": "60_descriptor-handoff.md",
-      "title": "Prepare the descriptor handoff for firmware owners",
+      "file": "60_port-snapshot.md",
+      "title": "Prepare immutable port snapshots for firmware owners",
       "phase": "Distribution and consumer evidence",
       "kind": "software",
       "depends_on": [
@@ -1141,7 +1257,7 @@
         43
       ],
       "produces": [
-        "descriptor-handoff"
+        "port-snapshot"
       ],
       "consumes": [
         "audit-raw-foundation",
@@ -1158,6 +1274,7 @@
         44,
         55,
         56,
+        71,
         60
       ],
       "produces": [
@@ -1167,7 +1284,9 @@
         "audit-storage",
         "audit-editions",
         "consumer-packaging",
-        "descriptor-handoff"
+        "platformio-distribution",
+        "port-snapshot",
+        "host-test-entry"
       ]
     },
     {
@@ -1213,14 +1332,12 @@
       "phase": "Hardware qualification",
       "kind": "physical",
       "depends_on": [
-        15,
         40
       ],
       "produces": [
         "hil-class-one"
       ],
       "consumes": [
-        "bridge-33",
         "onewire-read"
       ]
     },
@@ -1283,7 +1400,7 @@
         "audit-storage",
         "audit-editions",
         "consumer-packaging",
-        "descriptor-handoff"
+        "port-snapshot"
       ]
     }
   ]

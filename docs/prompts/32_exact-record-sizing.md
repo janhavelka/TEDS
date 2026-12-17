@@ -2,7 +2,7 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **TDL and record editing**. Type: **software**.
 Prerequisites: [14](14_audit-mixed-mode-core.md).
-One of: [15](15_bridge-33.md), [16](16_current-loop-31.md), [17](17_voltage-30.md), [25](25_resistance-divider-32-39.md), [26](26_displacement-strain-34-35.md), [27](27_temperature-36-38.md), [28](28_dynamic-force-25-26-43.md), [29](29_acoustic-27-29.md).
+Requires template: sensor.
 Produces: `exact-record-sizing`.
 Consumes: `audit-mixed-mode-core`.
 
@@ -35,6 +35,8 @@ confirmed.
 
 ## Complete implementation work
 
+- Select a verified sensor encode [handoff](HANDOFFS.md#template-evidence) and
+  reproduce its independent fixtures. A calibration alone cannot size a sensor record.
 - Count Basic identity, selectors, identifiers, dynamic properties, arrays, extensions and
   termination exactly once. Reuse the same bounded traversal for sizing and writing.
 - Report consumed bits, residual bits, rounded bytes and required pages. Never report bits
@@ -45,8 +47,8 @@ confirmed.
 - Report minimum and maximum legal sizes for the verified subset, including mutually exclusive
   branches, per-segment limits and allowed combinations. Distinguish an exact instance size
   from an unresolved maximum, unrestricted additional content and a caller budget. Update the
-  branch register as individual definitions arrive, independently of the full audit in stage
-  30.
+  branch rows in stage 3's `data/evidence.json` as individual definitions arrive,
+  independently of the catalogue audit in stage 30.
 
 ## Verification and exit criteria
 

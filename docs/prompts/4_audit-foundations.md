@@ -3,7 +3,7 @@
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
 Prerequisites: [1](1_ecosystem-core-audit.md), [2](2_tooling-peer-audit.md), [3](3_evidence-register.md).
 Produces: `audit-foundations`.
-Consumes: `ecosystem-core-audit`, `tooling-peer-audit`, `evidence-register`.
+Consumes: `ecosystem-core-audit`, `tooling-peer-audit`, `host-test-entry`, `evidence-register`.
 
 ## Objective and boundaries
 
@@ -18,6 +18,7 @@ data/coverage.json. Review the current public headers and actual tests.
 
 ## Complete implementation work
 
+- Exercise `host-test-entry` from stage 2 with missing, empty and failing suites.
 - Trace claims back to implementation and fixtures. Review output validity, source generation,
   edition selection and supported packaging paths. Separate prefix inspection from a full
   record parser.

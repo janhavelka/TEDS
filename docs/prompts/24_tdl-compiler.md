@@ -1,9 +1,9 @@
 # 24 — Compile reviewed TDL into bounded descriptors
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **TDL and record editing**. Type: **software**.
-Prerequisites: [13](13_descriptor-runtime.md), [23](23_tdl-parser.md).
+Prerequisites: [13](13_descriptor-runtime.md), [14](14_audit-mixed-mode-core.md), [23](23_tdl-parser.md).
 Produces: `tdl-compiler`.
-Consumes: `descriptor-runtime`, `tdl-parser`.
+Consumes: `descriptor-runtime`, `descriptor-schema-v1`, `decoded-result-v1`, `audit-mixed-mode-core`, `tdl-parser`.
 
 ## Objective and boundaries
 
@@ -24,6 +24,10 @@ fields pending until the relevant normative definition and permitted use are con
 
 ## Complete implementation work
 
+- Consume 23's validated intermediate representation, 13's `descriptor-schema-v1`
+  and 14's reviewed runtime verdict. Emit only Descriptor v1. Use the same
+  registry and DecodedResult v1 as reviewed transcriptions. Reject duplicate
+  keys across origins and compare alternatives in separate builds.
 - Lower branches, constants, identities, units, access restrictions and counted fields into
   checked descriptor data. Record source revision, compiler version, definition digest and
   required runtime capabilities.

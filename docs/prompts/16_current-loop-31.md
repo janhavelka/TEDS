@@ -2,6 +2,7 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Sensor and calibration templates**. Type: **software**.
 Prerequisites: [14](14_audit-mixed-mode-core.md).
+Template IDs: 31.
 Produces: `current-loop-31`.
 Consumes: `audit-mixed-mode-core`.
 
@@ -23,6 +24,10 @@ pending until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
+- Use only stage 13's `descriptor-schema-v1` and `decoded-result-v1` through the
+  stage 14 reviewed binding. Update each ID in the template manifest and publish
+  verified branch and direction rows under the [handoff rules](HANDOFFS.md#template-evidence).
+  Keep missing cases open and retest enabled consumers as each member lands.
 - Define every supported alternative and constant. Associate decoded physical and electrical
   endpoints with their units and access rules. Preserve calibration-related properties without
   evaluating a correction.

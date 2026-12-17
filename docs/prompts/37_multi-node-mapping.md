@@ -1,9 +1,9 @@
 # 37 — Implement bounded node lists and selected region mapping
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Storage and host tools**. Type: **software**.
-Prerequisites: [8](8_audit-raw-foundation.md).
+Prerequisites: [8](8_audit-raw-foundation.md), [9](9_mixed-mode-evidence.md), [75](75_selector-binding.md).
 Produces: `multi-node-mapping`.
-Consumes: `audit-raw-foundation`.
+Consumes: `audit-raw-foundation`, `mixed-mode-evidence`, `selector-binding`.
 
 ## Objective and boundaries
 
@@ -27,6 +27,8 @@ primitive.
 
 ## Complete implementation work
 
+- Use 8's page baseline, 9's source and role matrix for the separate node clauses
+  and 75's reviewed selector dispatch. Stage 12 supplies no selector meanings.
 - Implement topology validation, mapping and exact capacity calculation before copying data.
   Carry the original node order, source generations, region identities and integrity evidence.
 - Cap node count and traversal length. Detect a missing or duplicate device, loops, overlap,
@@ -44,7 +46,7 @@ primitive.
 ## Verification and exit criteria
 
 Test valid discontiguous pages, a bad final checksum, stale node, truncated Node-List, overflow
-and insufficient capacity. Prove the failed capture cannot appear as a single-node descriptor.
+and insufficient capacity. Prove the failed capture cannot appear as a single-node port snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

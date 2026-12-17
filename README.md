@@ -42,7 +42,7 @@ physical port, lifetime, access policy and calibration decision.
 - [Standards catalogue](docs/teds-standards-catalog.md) · [Conformance process](docs/standards-and-conformance.md)
 - [Mixed-mode clauses, tests and open issues](docs/ieee1451-4.md)
 - [IEEE 1451.0 development scope](docs/ieee1451-0.md) · [Consumer integration](docs/consumer-integration.md)
-- [Roadmap and implementation work orders](docs/roadmap.md) · [Verification](docs/verification.md)
+- [Product milestones](docs/roadmap.md) · [Verification](docs/verification.md)
 - [Reference catalogue and acquisition gaps](docs/references/README.md) · [Machine-readable sources](docs/references/sources.json)
 
 The [template inventory](data/templates-1451-4-2004.json) indexes the 16 sensor

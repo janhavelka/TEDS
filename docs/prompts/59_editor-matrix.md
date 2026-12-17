@@ -2,7 +2,7 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Distribution and consumer evidence**. Type: **software**.
 Prerequisites: [3](3_evidence-register.md).
-One of: [15](15_bridge-33.md), [16](16_current-loop-31.md), [17](17_voltage-30.md), [19](19_calibration-table-40.md), [20](20_polynomial-41.md), [21](21_frequency-response-42.md), [25](25_resistance-divider-32-39.md), [26](26_displacement-strain-34-35.md), [27](27_temperature-36-38.md), [28](28_dynamic-force-25-26-43.md), [29](29_acoustic-27-29.md).
+Requires template: any.
 Produces: `editor-matrix`.
 Consumes: `evidence-register`.
 
@@ -20,9 +20,14 @@ data/coverage.json, the fixture register and the consumer evidence requirements.
 
 ## Complete implementation work
 
+- Select a verified sensor or calibration [handoff](HANDOFFS.md#template-evidence).
+  Run read (decode) and export (encode) independently. Only edited re-import
+  requires 33's `lossless-record-editor` and matching decode and encode evidence.
+  Record its tested revision. Leave unrun campaigns open without blocking others.
 - For each listed implementation obtain permitted images from at least two named independent
-  editors. Test raw import, decoded semantics, re-encoding, controlled change and external
-  re-import. Track unsupported branches, units, rounding and exceptional codes explicitly.
+  editors. Test raw import, decoded semantics, re-encoding and, when 33 is ready,
+  controlled change and external re-import. Track unsupported branches, units,
+  rounding and exceptional codes explicitly.
 - Include virtual formats and optional vendor extensions only in scope. Refresh the matrix
   whenever the release feature list changes. Preserve unverified inventory as planned or
   partial.

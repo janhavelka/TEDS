@@ -1,16 +1,16 @@
-# 45 — Implement IEEE 1451.0-2024 record framing and module topology
+# 77 — Implement IEEE 1451.0-2024 class framing and module topology
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Additional editions**. Type: **software**.
-Prerequisites: [8](8_audit-raw-foundation.md).
-Produces: `common-2024-framing`.
-Consumes: `audit-raw-foundation`.
+Prerequisites: [45](45_common-envelope.md).
+Produces: `common-2024-topology`.
+Consumes: `common-envelope`.
 
 ## Objective and boundaries
 
 Decode and encode offline common-function records under `Ieee1451_0_2024`. Keep record
 integrity separate from module consistency.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R019, TEDS-R022
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R007, TEDS-R009, TEDS-R011, TEDS-R019, TEDS-R022, TEDS-R026, TEDS-R027
 
 ## Source audit
 
@@ -23,7 +23,7 @@ ends with a 2-octet checksum; the channel number and the text flag of a manufact
 come from the access, not the bytes (TEDS-S048). The access code, channel, text attribute
 and reported size travel beside the image in a caller-filled structure; missing metadata
 is reported, never inferred (TEDS-D043). The TEDS identifier is 5 octets (6.3, Table 11),
-against 4 in 2007 (TEDS-S041). One 1451.0 envelope module owned by this stage handles
+against 4 in 2007 (TEDS-S041). The envelope module owned by stage 45 handles
 length, checksum, tuple iteration and both identifier shapes; the caller's edition selects
 the shape, never the content, and stages 48, 49 and 52 use it (TEDS-D042). Text-based TEDS
 hold a language directory and untagged blocks located by offset (6.9.2, Table 40); the
@@ -41,7 +41,10 @@ Table 44 and both annex examples do and read either set (TEDS-D046). The Annex Q
 
 ## Complete implementation work
 
-- Implement a bounded type-length-value cursor for binary TEDS; frame text-based TEDS by
+- Use 45's `common-envelope` with the five-octet shape. Supply 2024 class
+  dispatch, binary and text framing, inventory and topology here. Stages 46
+  and 47 extend those classes. Do not fork the cursor or checksum.
+- Use the shared bounded type-length-value cursor for binary TEDS; frame text-based TEDS by
   their directory and offsets and pass manufacturer-defined TEDS through unparsed. Check
   identifier, version, byte order, extent, tuple length width, nesting, counts and checksum
   before publishing fields. Preserve ordered unknown tuples with known extents.
@@ -75,7 +78,7 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_45.md` with the tested revision, source references,
-delivered `common-2024-framing` artifacts, checks and remaining evidence.
+Write `docs/reports/prompt_77.md` with the tested revision, source references,
+delivered `common-2024-topology` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
 Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

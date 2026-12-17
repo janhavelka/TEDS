@@ -2,6 +2,7 @@
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **TDL and record editing**. Type: **software**.
 Prerequisites: [14](14_audit-mixed-mode-core.md).
+Template IDs: 34, 35.
 Produces: `displacement-strain-34-35`.
 Consumes: `audit-mixed-mode-core`.
 
@@ -21,6 +22,10 @@ confirmed.
 
 ## Complete implementation work
 
+- Use only stage 13's `descriptor-schema-v1` and `decoded-result-v1` through the
+  stage 14 reviewed binding. Update each ID in the template manifest and publish
+  verified branch and direction rows under the [handoff rules](HANDOFFS.md#template-evidence).
+  Keep missing cases open and retest enabled consumers as each member lands.
 - Map the linear and rotary alternatives of template 34 with the correct quantity, scale, unit
   and electrical properties. Distinguish angular from linear travel.
 - Map the gauge and compensation properties of template 35. Keep explicit zero, an absent

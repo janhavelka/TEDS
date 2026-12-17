@@ -31,7 +31,7 @@ applicable registration.
 - Recheck port, ROM, profile and both generations before each mutation through the stage 42
   path. Capture actual attempts, verified progress, power handoff, hold, voltage at the
   memory and cleanup. Read back the entire image and compare it with the plan. Validate
-  the updated descriptor independently.
+  the updated port snapshot independently.
 - Restore the original only after a known successful test, within the authorized scope and
   remaining wear budget. Verify the full restored bytes and account for restoration attempts.
   Stop on any mismatch, target change or uncertain outcome. Preserve the backup for

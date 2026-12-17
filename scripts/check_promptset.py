@@ -2,6 +2,7 @@
 """Check prompt metadata and suggest the next stage. No stage is executed."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -18,6 +19,7 @@ SECTIONS = (
 )
 REQUIREMENT = r"(?:OWE|TEDS)-R[0-9]{3}"
 STATES = {"NOT_STARTED", "PARTIAL", "BLOCKED", "COMPLETE", "CLOSED"}
+CALIBRATION_IDS = {40, 41, 42}
 
 
 def require(condition, message):
@@ -73,7 +75,7 @@ def check_report(docs, stage, cell, indexed):
     path = docs / "reports" / filename
     if cell == "NOT_STARTED":
         require(not path.exists() and n not in indexed, f"{n}: unexpected report")
-        return cell
+        return cell, []
     state = cell.split()[0]
     require(state in STATES - {"NOT_STARTED"} and
             cell == f"{state} [report](../reports/{filename})", f"{n}: invalid progress status or link")
@@ -94,22 +96,107 @@ def check_report(docs, stage, cell, indexed):
     sections = ["Evidence", "Review", "Next action"]
     if state == "CLOSED":
         sections.append("Owner decision")
-    nonempty_sections(text, sections, filename)
+    evidence = nonempty_sections(text, sections, filename)["Evidence"]
     require(indexed.get(n) == [str(n), f"[report]({filename})", revision, state],
             f"{n}: report index mismatch")
-    return state
+    blocks = re.findall(r"^~~~template-handoffs\n(.*?)^~~~$", evidence, re.M | re.S)
+    require(len(blocks) == text.count("~~~template-handoffs") <= 1,
+            f"{n}: misplaced, duplicate or incomplete template handoffs")
+    if not blocks:
+        return state, []
+    records = json.loads(blocks[0], object_pairs_hook=unique_keys)
+    require(isinstance(records, list) and records, f"{n}: empty template handoffs")
+    if stage.get("template_ids"):
+        require(checks == "PASS" and (state == "COMPLETE" or
+                (state == "PARTIAL" and len(stage["template_ids"]) > 1)),
+                f"{n}: unverified template producer")
+    return state, records
 
 
-def available(stage, status):
+def template_inventory(root):
+    path = root / "data/templates-1451-4-2004.json"
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    require(isinstance(data, dict) and data.get("standard") == "IEEE 1451.4-2004"
+            and isinstance(data.get("templates"), list), "invalid template manifest")
+    inventory = {}
+    for row in data["templates"]:
+        require(isinstance(row, dict) and type(row.get("id")) is int, "invalid template ID")
+        key = row["id"]
+        kind = "calibration" if key in CALIBRATION_IDS else "sensor"
+        require(key not in inventory and row.get("kind") == kind and
+                row.get("status") in ("planned", "partial", "implemented"),
+                f"duplicate or invalid template {key}")
+        inventory[key] = row
+    require(set(inventory) == set(range(25, 44)), "incomplete template inventory")
+    return inventory
+
+
+def check_fixture(root, row):
+    name = row["fixture"]
+    require(isinstance(name, str) and name.startswith(("tests/", "data/fixtures/"))
+            and not any(c in name for c in "\\:") and ".." not in Path(name).parts
+            and Path(name).as_posix() == name, f"invalid fixture path: {name}")
+    path = root / name
+    require(path.resolve().is_relative_to(root.resolve()) and path.is_file()
+            and path.stat().st_size and hashlib.sha256(path.read_bytes()).hexdigest()
+            == row["sha256"], f"missing or changed fixture: {name}")
+
+
+def check_template_handoffs(root, stage, records, inventory, indexed, verified):
+    """Only a producer can publish evidence. Consumers must select the same rows."""
+    n = stage["id"]
+    selected = {}
+    edits = []
+    for row in records:
+        require(isinstance(row, dict), f"{n}: invalid template handoff")
+        if n == 59 and "editor_revision" in row:
+            require(33 in indexed and indexed[33][3] == "COMPLETE" and
+                    row["editor_revision"] == indexed[33][2] and row.get("direction") == "encode",
+                    "59: edited re-import requires the completed stage 33 revision")
+            edits.append((row.get("template"), row.get("branch"), "decode"))
+            row = {k: v for k, v in row.items() if k != "editor_revision"}
+        require(set(row) == {"template", "branch", "direction", "producer", "revision",
+                             "fixture", "sha256"}, f"{n}: incomplete template handoff")
+        tid, branch, direction = row["template"], row["branch"], row["direction"]
+        require(type(tid) is int and tid in inventory and type(row["producer"]) is int and
+                isinstance(branch, str) and branch.strip() == branch and branch and
+                direction in ("decode", "encode"), f"{n}: invalid template selection")
+        key = (tid, branch, direction)
+        require(key not in selected, f"{n}: duplicate template selection {key}")
+        if "template_ids" in stage:
+            require(tid in stage["template_ids"] and row["producer"] == n and
+                    row["revision"] == indexed[n][2] and inventory[tid]["status"] == "implemented"
+                    and inventory[tid].get("evidence") == f"docs/reports/prompt_{n}.md",
+                    f"{n}: producer or manifest mismatch for template {tid}")
+            check_fixture(root, row)
+        else:
+            require(verified.get(key) == row, f"{n}: no matching template handoff for {key}")
+        selected[key] = row
+    require(all(key in selected for key in edits), "59: edited re-import needs both directions")
+    return selected
+
+
+def template_eligible(stage, handoffs):
+    gate = stage.get("requires_template")
+    if gate == "sensor":
+        return any(tid not in CALIBRATION_IDS and direction == "encode"
+                   for tid, _, direction in handoffs)
+    return gate is None or bool(handoffs)
+
+
+def available(stage, status, handoffs):
     alternatives = stage.get("requires_any", [])
     return (all(status[d] == "COMPLETE" for d in stage["depends_on"]) and
-            (not alternatives or any(status[d] == "COMPLETE" for d in alternatives)))
+            (not alternatives or any(status[d] == "COMPLETE" for d in alternatives)) and
+            template_eligible(stage, handoffs))
 
 
 def requirement_label(stage):
     required = ", ".join(map(str, stage["depends_on"])) or "—"
     if "requires_any" in stage:
         required += " + one of " + ", ".join(map(str, stage["requires_any"]))
+    if "requires_template" in stage:
+        required += f" + template ({stage['requires_template']})"
     return required
 
 
@@ -138,6 +225,11 @@ def check_stage(folder, stage, links):
     alternatives = stage.get("requires_any", [])
     expected = "One of: " + ", ".join(links[d] for d in alternatives) + "."
     require(choices == ([expected] if alternatives else []), f"{name}: alternative prerequisites")
+    for label, value in (("Template IDs", ", ".join(map(str, stage.get("template_ids", [])))),
+                         ("Requires template", stage.get("requires_template"))):
+        declarations = [s for s in lines if s.startswith(label + ":")]
+        require(declarations == ([f"{label}: {value}."] if value else []),
+                f"{name}: {label} differs from manifest")
     parts = nonempty_sections(text, SECTIONS, name)
     objective = parts[SECTIONS[0]].strip()
     description, sep, tokens = objective.partition("[Requirements](FULL_COVERAGE.md) · ")
@@ -156,7 +248,9 @@ def validate(root):
     manifest = json.loads((folder / "SEQUENCE.json").read_text(encoding="utf-8"),
                           object_pairs_hook=unique_keys)
     require(isinstance(manifest, dict) and type(manifest.get("version")) is int
-            and manifest["version"] == 2, "expected SEQUENCE.json version 2")
+            and manifest["version"] == 3, "expected SEQUENCE.json version 3")
+    inventory = template_inventory(root)
+    owners, verified = set(), {}
     for key in ("scope", "execution_order", "state"):
         require(isinstance(manifest.get(key), str) and manifest[key].strip(), f"missing {key}")
     stages = manifest.get("prompts")
@@ -192,6 +286,15 @@ def validate(root):
             require(isinstance(choices, list) and choices and
                     all(type(d) is int and d in links and d not in deps for d in choices)
                     and len(choices) == len(set(choices)), f"{n}: invalid alternatives")
+        if "template_ids" in stage:
+            ids = stage["template_ids"]
+            require(isinstance(ids, list) and ids and
+                    all(type(t) is int and t in inventory and t not in owners for t in ids)
+                    and len(ids) == len(set(ids)), f"{n}: invalid template ownership")
+            owners.update(ids)
+        if "requires_template" in stage:
+            require(stage["requires_template"] in ("sensor", "any") and owners
+                    and "template_ids" not in stage, f"{n}: invalid template prerequisite")
         # Only unconditional predecessors may supply unconditional artifacts.
         ancestors[n] = set(deps).union(*(ancestors[d] for d in deps))
         for field in ("produces", "consumes"):
@@ -217,10 +320,24 @@ def validate(root):
                 and " ".join(handoff[2].split()) == objective, f"{n}: HANDOFFS.md mismatch")
         row = progress[i]
         require(len(row) == 3 and row[:2] == [links[n], title] and row[2], f"{n}: PROGRESS.md mismatch")
-        status[n] = check_report(docs, stage, row[2], indexed)
-        if status[n] == "COMPLETE":
-            require(available(stage, status), f"{n}: incomplete prerequisite")
+        status[n], records = check_report(docs, stage, row[2], indexed)
+        selected = check_template_handoffs(root, stage, records, inventory, indexed, verified)
+        # A partial group must meet its ordinary prerequisites before publishing any row.
+        if status[n] == "COMPLETE" or (records and "template_ids" in stage):
+            require(available(stage, status, selected), f"{n}: incomplete prerequisite")
+        if "template_ids" in stage:
+            delivered = {tid for tid, _, _ in selected}
+            if status[n] == "COMPLETE":
+                require(delivered == set(stage["template_ids"]), f"{n}: missing template member")
+            implemented = {t for t in stage["template_ids"] if inventory[t]["status"] == "implemented"}
+            require(delivered == implemented, f"{n}: implemented template lacks producer evidence")
+            for tid, branch, direction in selected:
+                other = "decode" if direction == "encode" else "encode"
+                require((tid, branch, other) in selected,
+                        f"{n}: missing {other} evidence for template {tid}, branch {branch}")
+            verified.update(selected)
 
+    require(owners == set(inventory), "missing template producer")
     require(list(indexed) == [n for n in links if status[n] != "NOT_STARTED"],
             "report index must follow sequence order")
     actual_reports = {p.name for p in (docs / "reports").glob("prompt_*.md")}
@@ -229,7 +346,7 @@ def validate(root):
     expected_files = {s["file"] for s in stages}
     require(disk == expected_files, f"stage file inventory differs: {sorted(disk ^ expected_files)}")
     check_coverage(docs, shared["FULL_COVERAGE"], claims)
-    return stages, status
+    return stages, status, verified
 
 
 def validate_exports(root, package):
@@ -245,7 +362,8 @@ def validate_exports(root, package):
                 and not any(ch in name for ch in "*?[]\\:")
                 and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
                 and path.is_file(), f"unsafe or missing export: {name}")
-    required = {"library.json", "include/TEDS/TEDS.h", "scripts/check_repository.py",
+    required = {"library.json", "data/templates-1451-4-2004.json", "include/TEDS/TEDS.h",
+                "scripts/check_repository.py",
                 "scripts/check_promptset.py", "scripts/test_check_promptset.py",
                 "AGENTS.md", "START_HERE.md", "CLAUDE.md"}
     required.update(p.relative_to(root).as_posix() for p in (root / "include" / "TEDS").rglob("*.h"))
@@ -264,14 +382,14 @@ def main():
     parser.add_argument("--next", action="store_true", help="suggest the first eligible stage")
     args = parser.parse_args()
     try:
-        stages, status = validate(args.root)
+        stages, status, verified = validate(args.root)
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
     print(f"PASS: {len(stages)} stages, dependencies, handoffs, progress and requirement coverage")
     if args.next:
         for stage in stages:
-            if status[stage["id"]] in {"NOT_STARTED", "PARTIAL"} and available(stage, status):
+            if status[stage["id"]] in {"NOT_STARTED", "PARTIAL"} and available(stage, status, verified):
                 print("Next candidate: docs/prompts/" + stage["file"])
                 break
         else:

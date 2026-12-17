@@ -53,7 +53,7 @@ completed. Independent readers have no access to the owner's pending state
   formatted outcomes. For an explicitly authorized return to a proven blank preimage,
   require the original enrollment and profile-specific erased-state and presence
   evidence over the entire region. Report restored blank separately. Never publish it
-  as a valid descriptor or infer blank state from an idle bus.
+  as a valid port snapshot or infer blank state from an idle bus.
 - Matching bytes cannot resolve an uncertain DS24B33 copy. Follow the pinned driver's
   device-specific recovery procedure under fresh owner authorization. Require a reviewed
   backup, bounded wear budget, fresh staging of the same data at the same location and

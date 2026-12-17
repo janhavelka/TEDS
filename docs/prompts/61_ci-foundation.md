@@ -1,9 +1,9 @@
 # 61 — Verify integrated offline and optional consumer jobs
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Continuous integration**. Type: **ci**.
-Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [60](60_descriptor-handoff.md).
+Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [71](71_platformio-distribution.md), [60](60_port-snapshot.md).
 Produces: `ci-foundation`.
-Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `descriptor-handoff`.
+Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `platformio-distribution`, `port-snapshot`, `host-test-entry`.
 
 ## Objective and boundaries
 
@@ -18,16 +18,18 @@ evidence where present.
 
 ## Complete implementation work
 
+- Run stage 2's `host-test-entry`. Consume stage 71's `platformio-distribution`
+  report, matching the exact revision, archive digest, tool pin and external client run.
+  A different revision or package requires a fresh run.
 - Preserve current native, sanitizer, metadata, distribution and target checks. CI
   includes a 32-bit host build and Clang (TEDS-D055). Register the new fixture and
   negative tests with explicit inputs. Keep licensed data, proprietary editors
   and hardware out of unattended public jobs.
 - Run appropriate checks for every enabled provider, verify exact job versions and record
   failures. Keep restricted fixture jobs reproducible by authorized maintainers separately.
-- Include the host test entry point, prompt regressions, archive isolation and generated
-  documentation checks. Confirm the stage 71 package test for the exact build and identify
-  disabled or unavailable variants. A local archive alone cannot establish PlatformIO
-  compatibility.
+- Include prompt regressions, archive isolation and generated documentation checks.
+  Identify disabled or unavailable variants. A local archive alone cannot establish
+  PlatformIO compatibility.
 
 ## Verification and exit criteria
 

@@ -7,7 +7,8 @@ Begin at [1](1_ecosystem-core-audit.md) for a fresh sequence, after the
 [pre-promptset](pre/README.md) is complete in TEDS. P6 tracks the separately
 authorized OneWireEEPROM follow-up independently.
 
-The offline baseline ends at 8. Stage 15 is the first bridge implementation.
+The offline baseline ends at 8. Stages 11–13 use non-normative synthetic data.
+Stages 9–10 and 74–76 require the reviewed 2004 sources. Stage 15 is the first bridge implementation.
 Missing normative text leaves dependent codecs open. Continue independent
 storage, tooling and consumer work with verified inputs.
 
@@ -19,6 +20,7 @@ COMMON.md, SEQUENCE.json, PROGRESS.md and HANDOFFS.md in docs/prompts.
 Recheck blocked items and the actual predecessor artifacts before resuming.
 Execute every eligible unfinished prompt in array order. Require all depends_on
 entries and at least one requires_any entry when that list is present.
+Check requires_template separately using the selected HANDOFFS.md evidence.
 Use concurrent independent reviewers for audit stages. Reread the full prompt,
 fix confirmed gaps and verify the integrated changes. Update each report,
 index, progress row and package inventory together. Keep the existing branch

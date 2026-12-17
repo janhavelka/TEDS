@@ -1,9 +1,9 @@
 # 14 — Audit the mixed-mode grammar and runtime
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
-Prerequisites: [10](10_basic-identity.md), [11](11_scalar-codecs.md), [12](12_section-grammar.md), [13](13_descriptor-runtime.md).
+Prerequisites: [10](10_basic-identity.md), [13](13_descriptor-runtime.md), [74](74_scalar-binding.md), [75](75_selector-binding.md), [76](76_runtime-binding.md).
 Produces: `audit-mixed-mode-core`.
-Consumes: `basic-identity`, `scalar-codecs`, `section-grammar`, `descriptor-runtime`.
+Consumes: `basic-identity`, `descriptor-runtime`, `descriptor-schema-v1`, `decoded-result-v1`, `scalar-binding`, `selector-binding`, `runtime-binding`.
 
 ## Objective and boundaries
 
@@ -15,10 +15,14 @@ this audit to the common grammar, identity, scalars and descriptor runtime.
 ## Source audit
 
 Reread docs/ieee1451-4.md, docs/format-baseline.md, tests/test_boundaries.cpp and the new
-evidence from stages 9 through 13. Compare actual code paths with the reviewed definitions.
+evidence from 9–13 and bindings 74–76. Compare actual code paths with the reviewed definitions.
 
 ## Complete implementation work
 
+- Audit all three normative bindings against stage 9 and independent vectors.
+  Check Basic outside the registry, descriptor uniqueness, decoded field identity,
+  precision and raw retention. Publish the exact reviewed schema and runtime verdict
+  for stage 24 and every template producer. Reject reliance on synthetic evidence alone.
 - Trace each status and bit offset through malformed and unsupported input. Verify the raw
   prefix remains usable without the template runtime.
 - Challenge arithmetic on 32-bit targets, depth and iteration limits, aliases, output

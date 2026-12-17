@@ -10,7 +10,7 @@
 | TEDS-R006 | Every supported template implements all reviewed selector branches, field types, units, reserved ranges, access roles and array limits. | Normative clause matrix and independent fixtures per branch. |
 | TEDS-R007 | Unknown content is preserved; unknown lengths, unsupported templates and truncated data remain distinguishable. | Partial parse, unchanged export, reject unsafe edits, malicious input tests. |
 | TEDS-R008 | Implement calibration table, polynomial and frequency response metadata with bounded counts and precision-aware conversion. | Independent reference records, boundary counts and non-finite/overflow cases. |
-| TEDS-R009 | Use exact edition/dialect identifiers; do not parse 1451.0 as 1451.4 or infer the edition from memory size. | Cross-edition fixtures, explicit unsupported format result. |
+| TEDS-R009 | Use exact edition/dialect identifiers; do not parse 1451.0 as 1451.4 or infer the edition from memory size. | Cross-edition fixtures, explicit unsupported format result and paired valid and malformed vectors before sharing a reprint codec. |
 | TEDS-R010 | TDL compilation/interpreting is bounded and validates every supported construct, unit and template identity. | Positive and malformed TDL, recursion/array budget tests, mapping to the normative TDL rules. |
 | TEDS-R011 | Offline buffers and files work without any chip library; optional storage adapters preserve region/failure semantics. | Host-only build and adapter contract tests. |
 | TEDS-R012 | A write uses preflight capacity and format validation, backup, chip-specific verified updates, and explicit uncertain outcome. | Consumer/adapter fault injection, power loss and replacement tests. |
@@ -26,6 +26,10 @@
 | TEDS-R022 | Publish a read view only after every requested transfer and owner check succeeds. | Inject source changes, cancellation, timeout, invalid counts and a failing final check. |
 | TEDS-R023 | Report spare bits and full physical bytes without overflowing. | Sweep 0–32 pages and check size limits, exact fits and non-fits. |
 | TEDS-R024 | Distribute only the selected files and verify the installed consumer. | Check the generated header against the full package version, reject missing, stale or malformed versions, compare packed members of a dirty checkout and build a separate archive client. |
+| TEDS-R025 | Bound offline inspection, diff and export. Preserve the source and reject conflicting arguments or aliased destinations. | CLI output and exit codes for truncated, corrupt and unsupported input, alias and interrupted-write tests, exact opaque export. |
+| TEDS-R026 | Use one edition-selected 1451.0 envelope for length, checksum, identifier shape and bounded tuple spans. Keep access metadata separate. | Independent four- and five-octet identifier vectors, missing metadata, overflow, corrupt lengths and checksums, and non-tuple class cases. |
+| TEDS-R027 | Validate each supported class grammar and association within its publication, profile and capture. Keep commands inert. | Independent class vectors and malformed extents per edition, missing or crossed channels, opaque vendor data and disabled actions where applicable. |
+| TEDS-R028 | Preserve provenance, lifetime, ambiguity and loss in read-only projections and port snapshots. Keep freshness and application admission separate. | Exact source export, ambiguous quantities, absent fields, expired views, stale generations and remote updates, no writeback from reduced views. |
 
 [Foundation tests](../tests/test_foundation.cpp) and [reader tests](../tests/test_reader.cpp)
 exercise primitives and bounded read paths. [Consumer tests](../tests/consumers.cmake)

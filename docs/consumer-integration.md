@@ -26,17 +26,17 @@ optional adapter and pins a OneWireEEPROM tag (TEDS-D056).
 
 ## SensorCore, FieldCore and MachineCore
 
-- SensorCore selects a descriptor component and a concrete memory-device
+- SensorCore selects a TEDS component and a concrete memory-device
   binding under its existing bus-owner model, native CMake/ESP-IDF and
   reviewed exact-source dependencies.
 - FieldCore uses the source build-profile manifest and generated PlatformIO
   configuration for exact release/commit pins and selected product wrappers.
 - MachineCore owns local sensor ports; a remote module remains the owner of its
-  physical memory. Consume the module's validated descriptor, identity,
+  physical memory. Consume the module's validated port snapshot, identity,
   calibration generation, channel validity and health instead of treating its
   remote memory as a local device.
 - Products without TEDS omit the corresponding dependencies; offline
-  descriptor decoding may omit OneWireEEPROM entirely.
+  record decoding may omit OneWireEEPROM entirely.
 
 These are planned integrations. The chip library's public
 [consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/main/docs/consumer-integration.md)
@@ -47,7 +47,7 @@ bus work, supplies pins, changes excitation or admits calibration.
 
 Discovery is read-only. Distinguish no device, transport or checksum failure,
 unsupported profile or template, corrupt data, invalid calibration and valid
-descriptor. ROM ID, TEDS identity, port identity and channel identity remain
+port snapshot. ROM ID, TEDS identity, port identity and channel identity remain
 distinct. Bind results to the connection/configuration generation and reject
 stale results after replacement.
 
@@ -78,7 +78,7 @@ Do not write third-party sensors during discovery. Chip-specific programming
 and readback are handled by OneWireEEPROM. Once programming starts, a caller
 timeout or cancellation must not prematurely release programming power or
 bus ownership; uncertain completion is not a verified update. The consumer
-applies a descriptor only at a safe configuration boundary after checking
+applies a port snapshot only at a safe configuration boundary after checking
 the actual measurement path. Keep memory traffic out of acquisition and
 machine-control deadlines.
 
@@ -94,9 +94,9 @@ is available today. None of these examples binds a physical memory.
 
 | Consumer | Integration path | Application duties |
 | --- | --- | --- |
-| SensorCore | Select a single descriptor component for host and ESP-IDF. Compile [the source list](../cmake/TEDSSources.cmake) once from a reviewed import, or register the root component once. Select memory hardware separately. | Bind a physical port to one or more channels. Carry acquisition source, identity state, configuration and connection generations. Invalidate affected associations on replacement. |
+| SensorCore | Select a single TEDS component for host and ESP-IDF. Compile [the source list](../cmake/TEDSSources.cmake) once from a reviewed import, or register the root component once. Select memory hardware separately. | Bind a physical port to one or more channels. Carry acquisition source, identity state, configuration and connection generations. Invalidate affected associations on replacement. |
 | MachineCore with local transducers | Use the same library in a local service. Share immutable observations rather than a mutable reader instance. | Capture outside control deadlines. Recheck generations, capability limits and calibration at application time. |
-| MachineCore with remote channels | Use the remote owner's result contract. Receiving a descriptor requires neither local chip access nor a TEDS parser. | Keep module, port and channel identities separate. Record sequence, freshness, health, calibration revision and source. Reject stale or incomplete updates. |
+| MachineCore with remote channels | Use the remote owner's result contract. Receiving a port snapshot requires neither local chip access nor a TEDS parser. | Keep module, port and channel identities separate. Record sequence, freshness, health, calibration revision and source. Reject stale or incomplete updates. |
 | FieldCore | Select the library in the product dependency manifest, regenerate PlatformIO configuration and keep the product binding (board, port and owner wrapper) inside the product. The memory adapter stays the optional target in this repository. | Pin an exact reviewed revision and verify both enabled and omitted products. Keep discovery out of periodic acquisition. |
 | PC tools and other embedded projects | Link `TEDS::teds` from a subdirectory or installed package. The public header is `<TEDS/TEDS.h>`. A logical byte view requires no driver. | Identify the container and edition, preserve raw bytes, report uncertainty and apply application-specific limits. |
 
@@ -109,8 +109,8 @@ The broader research catalogue remains separate from the release support list. N
 a successful standalone build.
 
 Use `ReadSource::check` to test the captured connection and configuration
-generations during acquisition. Recheck both before publishing a descriptor.
-A remote service may carry a descriptor without exposing raw storage. The
+generations during acquisition. Recheck both before publishing a port snapshot.
+A remote service may carry a port snapshot without exposing raw storage. The
 owner remains responsible for integrity, provenance and freshness in either case.
 
 ### Reviewed-source component
@@ -126,9 +126,9 @@ if(COMMAND idf_component_register)
     idf_component_register(SRCS ${TEDS_SOURCES} INCLUDE_DIRS "${TEDS_INCLUDE_DIR}")
     target_compile_features(${COMPONENT_LIB} PUBLIC cxx_std_17)
 else()
-    add_library(descriptor STATIC ${TEDS_SOURCES})
-    target_include_directories(descriptor PUBLIC "${TEDS_INCLUDE_DIR}")
-    target_compile_features(descriptor PUBLIC cxx_std_17)
+    add_library(teds_codec STATIC ${TEDS_SOURCES})
+    target_include_directories(teds_codec PUBLIC "${TEDS_INCLUDE_DIR}")
+    target_compile_features(teds_codec PUBLIC cxx_std_17)
 endif()
 ```
 

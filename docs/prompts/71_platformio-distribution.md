@@ -19,6 +19,7 @@ workflow pins. Record the managed tool version, package identity and license ter
 
 ## Complete implementation work
 
+- Record the archive digest, exact tested SHA and external run identity for stage 61.
 - Run the dirty-copy distribution test through the pinned PlatformIO Core. Compare each
   archive member and content against the intended tracked inventory (TEDS-D055). Exclude
   local references, credentials, scratch evidence, build files and untracked source.

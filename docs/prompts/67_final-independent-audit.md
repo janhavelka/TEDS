@@ -1,15 +1,15 @@
 # 67 — Audit delivered coverage and release readiness
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
-Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [60](60_descriptor-handoff.md).
+Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [60](60_port-snapshot.md).
 Produces: `final-independent-audit`.
-Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `descriptor-handoff`.
+Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `port-snapshot`.
 
 ## Objective and boundaries
 
 Determine which exact features can be claimed and which still require evidence.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R002, TEDS-R003, TEDS-R004, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R010, TEDS-R011, TEDS-R012, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R016, TEDS-R017, TEDS-R018, TEDS-R019, TEDS-R020, TEDS-R021, TEDS-R022, TEDS-R023, TEDS-R024
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R002, TEDS-R003, TEDS-R004, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R008, TEDS-R009, TEDS-R010, TEDS-R011, TEDS-R012, TEDS-R013, TEDS-R014, TEDS-R015, TEDS-R016, TEDS-R017, TEDS-R018, TEDS-R019, TEDS-R020, TEDS-R021, TEDS-R022, TEDS-R023, TEDS-R024, TEDS-R025, TEDS-R026, TEDS-R027, TEDS-R028
 
 ## Source audit
 
@@ -26,7 +26,7 @@ for any hardware claim (TEDS-D053).
 - Update public examples, change log and exclusions. Retain the sequence, open work, and
   outstanding evidence with precise resumption instructions. Do not publish, tag or modify
   consumers.
-- Include stages 68–73 wherever delivered. Check optional reviews, physical campaigns and
+- Include stages 68–77 wherever delivered. Check optional reviews, physical campaigns and
   independent editors explicitly. Require a reviewed candidate pin, real package test,
   applicable target results and separate physical evidence for each advertised capability. A
   completed audit alone grants no release or downstream approval.

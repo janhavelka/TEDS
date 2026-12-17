@@ -1,38 +1,41 @@
 # 13 — Build a bounded template descriptor runtime
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Mixed-mode runtime**. Type: **software**.
-Prerequisites: [11](11_scalar-codecs.md), [12](12_section-grammar.md).
-Produces: `descriptor-runtime`.
-Consumes: `scalar-codecs`, `section-grammar`.
+Prerequisites: [8](8_audit-raw-foundation.md), [11](11_scalar-codecs.md), [12](12_section-grammar.md).
+Produces: `descriptor-runtime`, `descriptor-schema-v1`, `decoded-result-v1`.
+Consumes: `audit-raw-foundation`, `scalar-mechanisms`, `section-traversal`.
 
 ## Objective and boundaries
 
-Use one checked descriptor traversal to validate, measure, decode and encode template bodies.
-Begin with synthetic test definitions that carry no registered identity.
+Deliver Descriptor v1 and DecodedResult v1 as the only template interface.
+Use one bounded traversal to validate, measure, decode and encode.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R002, TEDS-R005, TEDS-R006, TEDS-R007, TEDS-R010
+[Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R002, TEDS-R005, TEDS-R007, TEDS-R010
 
 ## Source audit
 
-Read docs/architecture.md, docs/requirements.md and include/TEDS/Image.h. Reuse the reviewed
-scalar and selector contracts. Keep host compiler dependencies outside the core. IEEE
-1451.4-2004 fixes the traversal rules (TEDS-S015): the validation point is the end of a
-template (7.2.4, p. 24); a tag repeated within one template forms an ordered array, while
-equal tags in concatenated templates stay separate and bound to their template (7.4.13,
-p. 55). StructArray repeats its properties as many times as its count field holds (7.3.4).
-An undefined select code fails its template with an explicit status; that template and
-later ones are invalid, earlier ones stay valid, raw bits are preserved and writers reject
-undefined codes (TEDS-D032). Descriptors use one schema with one entry per edition, owner
-and template ID and its provenance; a duplicate key fails (TEDS-D052). The same decision
-splits stages 11–13 into a mechanism that depends on stage 8 and a normative binding that
-depends on stage 9; the [sequence](SEQUENCE.json) owns the dependencies. Keep disputed
-fields pending until the relevant normative definition and permitted use are confirmed.
+Use stage 8's limits and the mechanisms from 11 and 12. Follow
+[conventions](CONVENTIONS.md#template-interface) and TEDS-D052. Exercise only
+non-normative synthetic descriptors in an isolated test catalogue. No text,
+registered identity, compiler or actual Basic or selector semantics are needed.
 
 ## Complete implementation work
 
-- Represent immutable fields, units, constants, alternatives, access categories and counted
-  arrays. Bind lookup to explicit edition and definition identity. Support static subsets
-  without global registration.
+- Define `Descriptor` schema version 1 with immutable indexed spans for fields,
+  type and scale parameters, unit and enumeration tables, constants, access,
+  branch targets and count references. Specify field IDs, bounds, workspace,
+  schema compatibility and rejection of unsupported versions before traversal.
+- Key the static registry by edition, owner and template ID. Record exactly one
+  origin (reviewed transcription or compiled TDL), revision and definition digest.
+  Reject a duplicate key even across origins or revisions. Replacements require
+  re-review. Keep synthetic inputs out of the production registry.
+- Define caller-owned `DecodedResult` v1. Identify each field by definition,
+  section occurrence, field ID and array path. Retain raw code or bit span,
+  selected branch path, enumeration code and meaning, physical value and unit,
+  precision and validity, including absent, exceptional and unknown states.
+  Keep ordered opaque bit spans and the original image with explicit lifetimes.
+- Integrate the stage 11 field operations and stage 12 section traversal
+  with synthetic descriptors. Support static subsets without global registration.
 - Validate references, branch targets, widths, counts, recursion and arithmetic before
   indexing. Bound work even for zero-bit constants. Require caller-owned workspace and
   document its lifetime.
@@ -41,6 +44,8 @@ fields pending until the relevant normative definition and permitted use are con
 
 ## Verification and exit criteria
 
+Test duplicate keys across both origins, distinct owners and editions, a bad
+schema version and exact decoded fields, branches, units, enums and opaque spans.
 Use hand-calculated nested examples. Inject cycles, invalid indices, excessive counts,
 exhausted scratch and short outputs. Confirm all successful size predictions equal actual bit
 advancement.
@@ -63,6 +68,6 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 ## Checkpoint and report
 
 Write `docs/reports/prompt_13.md` with the tested revision, source references,
-delivered `descriptor-runtime` artifacts, checks and remaining evidence.
+delivered `descriptor-runtime`, `descriptor-schema-v1`, `decoded-result-v1` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
 Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

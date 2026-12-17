@@ -22,7 +22,7 @@ evidence. Use the actual pinned driver, including the test transport, for suppor
 
 - Trace region permissions and profile selection through each public entry point. Prove
   read-only paths cannot escalate. Check consistency between physical regions, logical
-  records, declared containers and remote descriptors.
+  records, declared containers and remote port snapshots.
 - Independently reproduce an interrupted read and, where available, a partial write and
   same-ROM replacement. Compare observed effects against the original preimage and per-unit
   journal. Verify generation, lease and permission checks during cleanup.
