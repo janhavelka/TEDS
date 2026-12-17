@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include "TEDS/Image.h"
 #include "TEDS/Status.h"
-#include <cstddef>
-#include <cstdint>
 
 namespace teds {
-// LSB-first within bytes and fields. Width 1..64. On error, outputs unchanged.
-// The caller supplies accessible buffers of the declared byte count.
-[[nodiscard]] Status readUnsigned(const std::uint8_t* data, std::size_t bytes,
-                                  std::size_t bitOffset, unsigned width,
+/// Read 1..64 bits exactly, LSB first within bytes and field, from zero-based bitOffset.
+/// Missing input returns Truncated. All failures leave value unchanged.
+[[nodiscard]] Status readUnsigned(Bytes data, std::size_t bitOffset, unsigned width,
                                   std::uint64_t& value) noexcept;
-[[nodiscard]] Status writeUnsigned(std::uint8_t* data, std::size_t bytes,
-                                   std::size_t bitOffset, unsigned width,
+
+/// Write 1..64 bits LSB first from zero-based bitOffset, preserving adjacent bits.
+/// Reject excess value bits without rounding. Short capacity returns BufferTooSmall.
+/// All failures leave the buffer unchanged.
+[[nodiscard]] Status writeUnsigned(Buffer data, std::size_t bitOffset, unsigned width,
                                    std::uint64_t value) noexcept;
 } // namespace teds

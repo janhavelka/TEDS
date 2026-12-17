@@ -10,9 +10,9 @@ operates a bus, writes storage, approves calibration or changes excitation.
 | Available data | Start here | Preserve |
 | --- | --- | --- |
 | Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 layout | Complete logical input, edition and origin |
-| Logical input ending inside a byte | `inspectPrefixBits(image, validBits, result)` | Number of meaningful bits, including the Basic fields |
+| Logical input ending inside a byte | `inspectPrefixBits(edition, {bytes, validBits}, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
-| Single DS2430A application register and page | `decodeLegacyImage`, then inspect its 39 bytes | Both original regions independently |
+| Single DS2430A application register and page | `decodeApplicationRegisterImage`, then inspect its 39 bytes | Both original regions independently |
 | Local device, file or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
 | Unknown edition, virtual file with unresolved container, or multi-node arrangement | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
 | Remote validated descriptor | Consume the owner's descriptor and health directly | Remote source, channel, generation, freshness and validity |
@@ -31,8 +31,8 @@ a resistance thermometer prefix.
 
 struct Observation {
     teds::ReadStatus read{teds::ReadStatus::InvalidArgument};
-    teds::Status mapping{teds::Status::InvalidArgument};
-    teds::Status inspection{teds::Status::InvalidArgument};
+    teds::CodecResult mapping{};
+    teds::CodecResult inspection{};
     teds::ieee1451_4::Prefix prefix{};
 };
 
@@ -41,12 +41,13 @@ Observation inspectSelectedPages(teds::ReadSource source, std::size_t selectedBy
     using namespace teds;
     using namespace teds::ieee1451_4;
     Observation out{};
+    constexpr auto edition = Edition::Ieee1451_4_2004;
     Bytes dump{}, logical{};
     out.read = readSnapshot(source, 0, selectedBytes, raw, dump);
     if (out.read != ReadStatus::Ok) return out;
-    out.mapping = decodePagedImage(dump, payload, logical);
-    if (out.mapping != Status::Ok) return out;
-    out.inspection = inspectPrefix({Edition::Ieee1451_4_2004, logical}, out.prefix);
+    out.mapping = decodePagedImage(edition, dump, payload, logical);
+    if (out.mapping.status != Status::Ok) return out;
+    out.inspection = inspectPrefix({edition, logical}, out.prefix);
     return out;
 }
 ```
@@ -55,6 +56,32 @@ Only inspect the next outcome if the preceding one succeeded. On a read error
 the raw scratch buffer may be incomplete. Discard it. On a mapping error the
 complete physical capture still exists for diagnostics. A successful prefix
 inspection yields partial data only.
+
+## Reading diagnostics
+
+Check `CodecResult::status` for Basic, prefix and page operations. Only
+`Edition::Ieee1451_4_2004` is enabled. The tag also selects manufacturer
+classification, checksum and capacity rules. A namespace cannot select it.
+Use `decodeBasicRaw({edition, bytes}, raw)` for whole bytes or
+`decodeBasicRaw(edition, {bytes, validBits}, raw)` for an exact bit limit.
+Use `encodeBasicRaw(edition, raw, destination)` for an exact eight-byte write.
+
+On a field error, `bitOffset` points to the field start from the low bit
+of logical byte zero. `index` counts Basic fields from 0 to 4, then the
+selector (5) and ID (6). A 72-bit prefix ending inside the ID reports
+`Truncated`, bit 66, index 6. Page decoding locates the failing 32-byte
+physical page. Page encoding locates the incomplete 31-byte logical block. Both count
+blocks from zero. The application-register checksum identifies page zero
+but cannot locate damage within the combined input. A coordinate that
+cannot be represented or does not apply is `CodecResult::absent`. Both
+are absent on success, invalid arguments, unsupported editions and short
+output buffers.
+
+`Truncated` means missing input, including a partial block passed to an
+encoder. `BufferTooSmall` means insufficient output capacity. All codec
+failures preserve the destination and result. Raw fields are exact.
+Generic `readUnsigned` and `writeUnsigned` take a `Bytes` or `Buffer` view,
+bit offset, width in bits and value. They return `Status` directly.
 
 ## Ownership and failure contract
 
@@ -128,8 +155,9 @@ on pages 1–2 motivate these limited operations. IEEE 1451.4-2004 defines the
 selector of descriptor in 6.5.1 and Figure 7; the tutorial's reference to 6.4
 uses older numbering. An ID after selector 0 is reported as read. Only 25–43
 are IEEE templates in the 2004 edition (Table A.1); the tutorial attributes
-lower IDs to draft 0.9. The prefix keeps the raw ID and is to add a flag
-outside 25–43; draft 0.9 IDs are interpreted only on the draft path with
+lower IDs to draft 0.9. Both inspectors set `templateIdOutOfRange` for IDs
+outside 25–43 while preserving `StandardTemplate` and the raw ID. The flag
+is false at other stops. Interpret draft 0.9 IDs only on a draft path with
 positive draft evidence (TEDS-D041). See the [clause map](ieee1451-4.md) for
 evidence, open points with their decisions and the limits of the vendor
 comparison.

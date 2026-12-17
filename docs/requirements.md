@@ -3,9 +3,9 @@
 | ID | Requirement | Evidence target |
 | --- | --- | --- |
 | TEDS-R001 | The portable core compiles without hardware dependencies, exceptions or required allocation. | Native and selected target builds; public header review. |
-| TEDS-R002 | Packed bit access is bounded, LSB-first where selected, and fails before modifying outputs on bad arguments. | Fixed vectors, cross-byte and 64-bit operations, overflow and truncation tests. |
-| TEDS-R003 | Raw Basic TEDS 64-bit fields are losslessly available, including special/reserved bit patterns. Ordinary sensor validation is separate. | Fixed independent byte layout, reserved ID cases, malformed input, range checks. |
-| TEDS-R004 | Explicit storage mappings handle logical data separately from page checksum positions, OTP, and chip geometry. | Independent physical images, corrupt-page tests and the application-register cross-region checksum (IEEE 1451.4-2004, 6.2.2). |
+| TEDS-R002 | Packed bit access is bounded, LSB-first where selected, and fails before modifying outputs on bad arguments. | Fixed vectors, cross-byte and 64-bit operations, overflow and unchanged outputs on `Truncated` input or `BufferTooSmall` output. |
+| TEDS-R003 | Raw Basic TEDS 64-bit fields are losslessly available, including special/reserved bit patterns. Ordinary sensor validation is separate. | Fixed independent byte layout, reserved ID cases, unsupported editions, bit offsets and field indices for incomplete or out-of-range fields. |
+| TEDS-R004 | Explicit storage mappings handle logical data separately from page checksum positions, OTP, and chip geometry. | Independent physical images, one-page parity, corrupt-page locations and the application-register cross-region checksum (IEEE 1451.4-2004, 6.2.2). |
 | TEDS-R005 | Plan exact bit capacity and reject overflow before writes; never assume all data pages are allocated to TEDS. | 1-kbit/4-kbit boundaries, overflow, multi-node and recovery budget tests. |
 | TEDS-R006 | Every supported template implements all reviewed selector branches, field types, units, reserved ranges, access roles and array limits. | Normative clause matrix and independent fixtures per branch. |
 | TEDS-R007 | Unknown content is preserved; unknown lengths, unsupported templates and truncated data remain distinguishable. | Partial parse, unchanged export, reject unsafe edits, malicious input tests. |
@@ -19,13 +19,13 @@
 | TEDS-R015 | Public claims state edition, exact supported feature set, exclusions and evidence. | Conformance matrix; no blanket compliance from round trips. |
 | TEDS-R016 | A bounded read rejects invalid intervals before I/O, propagates errors and publishes a view only on complete transfer. | Fake region, short and excess counts, cancellation, replacement and no retry. |
 | TEDS-R017 | Check every selected simple page before modifying any output payload. | Corruption at every byte in four and sixteen pages. |
-| TEDS-R018 | Partial inspections specify a stop reason and bit boundary without scanning beyond an unknown body. | All possible first raw IDs, reserved manufacturer, selector, short ID and cross-edition tests. |
+| TEDS-R018 | Partial inspections specify a stop reason and bit boundary without scanning beyond an unknown body. | Both prefix APIs retain all 256 first IDs and the stop reason, flag values outside 25–43 and cover special manufacturer, selector, short ID and cross-edition cases. |
 | TEDS-R019 | Keep the reusable format inventory independent of applications and packaging. | Check publication tags, source IDs, topic lists, coverage entries and enabled and disabled consumer builds. |
 | TEDS-R020 | Restrict inspection to meaningful bits, even in a larger buffer. | Test every truncation of the worked 74-bit prefix and the exact 64-bit stop. |
 | TEDS-R021 | Preserve input and outputs on rejected multi-page transformations. | Corrupt each byte, test overlaps in both directions, short buffers and adjacent spans. |
 | TEDS-R022 | Publish a read view only after every requested transfer and owner check succeeds. | Inject source changes, cancellation, timeout, invalid counts and a failing final check. |
 | TEDS-R023 | Report spare bits and full physical bytes without overflowing. | Sweep 0–32 pages and check size limits, exact fits and non-fits. |
-| TEDS-R024 | Distribute only the selected files and verify the installed consumer. | Pack a dirty checkout, compare archive members and build a separate client from the archive. |
+| TEDS-R024 | Distribute only the selected files and verify the installed consumer. | Check the generated header against the full package version, reject missing, stale or malformed versions, compare packed members of a dirty checkout and build a separate archive client. |
 
 [Foundation tests](../tests/test_foundation.cpp) and [reader tests](../tests/test_reader.cpp)
 exercise primitives and bounded read paths. [Consumer tests](../tests/consumers.cmake)

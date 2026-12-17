@@ -9,6 +9,7 @@ namespace {
 using namespace teds;
 using namespace teds::ieee1451_4;
 
+constexpr auto edition = Edition::Ieee1451_4_2004;
 int failures{};
 void check(bool ok, const char* message) {
     if (!ok) {
@@ -23,40 +24,45 @@ void prefixes() {
     std::uint8_t raw[]{0x3D,0x80,0x11,0x20,0x08,0x02,0x02,0x00,0x64,0xFC};
     const LogicalImage image{Edition::Ieee1451_4_2004, {raw, sizeof(raw)}};
     Prefix p{};
-    check(inspectPrefixBits(image, 74, p) == Status::Ok &&
+    check(inspectPrefixBits(edition, {image.bytes, 74}, p).status == Status::Ok &&
           p.basic.manufacturerId == 61 && p.basic.modelNumber == 70 &&
           p.basic.versionLetterCode == 1 && p.basic.versionNumber == 2 &&
           p.basic.serialNumber == 514 && p.stop == PrefixStop::StandardTemplate &&
           p.templateId == 25 && p.consumedBits == 74, "vendor worked example");
+    constexpr std::size_t starts[]{0, 14, 29, 34, 40, 64, 66};
     for (std::size_t bits = 0; bits < 74; ++bits) {
         if (bits == 64) continue;
-        check(inspectPrefixBits(image, bits, p) == Status::Truncated &&
+        std::size_t index = 0;
+        while (index < 6 && starts[index + 1] <= bits) ++index;
+        const auto failure = inspectPrefixBits(edition, {image.bytes, bits}, p);
+        check(failure.status == Status::Truncated && failure.bitOffset == starts[index] &&
+              failure.index == index &&
               p.templateId == 25 && p.consumedBits == 74, "padding never supplies missing bits");
     }
-    check(inspectPrefixBits(image, 64, p) == Status::Ok &&
+    check(inspectPrefixBits(edition, {image.bytes, 64}, p).status == Status::Ok &&
           p.stop == PrefixStop::BasicOnly && p.consumedBits == 64, "exact Basic in larger image");
-    check(inspectPrefixBits(image, 81, p) == Status::Truncated &&
-          inspectPrefixBits(image, std::numeric_limits<std::size_t>::max(), p) == Status::Truncated,
+    check(inspectPrefixBits(edition, {image.bytes, 81}, p).status == Status::Truncated &&
+          inspectPrefixBits(edition, {image.bytes, std::numeric_limits<std::size_t>::max()}, p).status == Status::Truncated,
           "reject valid extent beyond image");
     raw[8] = 3;
-    check(inspectPrefixBits(image, 66, p) == Status::Ok && p.selector == 3 &&
+    check(inspectPrefixBits(edition, {image.bytes, 66}, p).status == Status::Ok && p.selector == 3 &&
           p.stop == PrefixStop::OtherSelector, "two available selector bits");
     raw[0] = 0;
-    check(inspectPrefixBits(image, 65, p) == Status::Ok &&
+    check(inspectPrefixBits(edition, {image.bytes, 65}, p).status == Status::Ok &&
           p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14 &&
           p.basic.modelNumber == 0 && p.basic.serialNumber == 0, "stop after special selector");
-    check(inspectPrefixBits(image, 14, p) == Status::Ok && p.consumedBits == 14,
+    check(inspectPrefixBits(edition, {image.bytes, 14}, p).status == Status::Ok && p.consumedBits == 14,
           "fourteen bits classify a special value");
-    check(inspectPrefixBits({Edition::Ieee1451_0_2024, image.bytes}, 74, p)
+    check(inspectPrefixBits(Edition::Ieee1451_0_2024, {image.bytes, 74}, p).status
           == Status::UnsupportedEdition, "explicit bit limit never implies edition");
 }
 
 void imageMapping() {
     std::uint8_t sum = 1;
     bool valid = false;
-    check(checksum8(nullptr, 0, sum) == Status::Ok && sum == 0, "empty sum");
-    check(checksum8Valid(nullptr, 0, valid) == Status::InvalidArgument &&
-          checksum8Valid(&sum, 0, valid) == Status::InvalidArgument && !valid,
+    check(checksum8(edition, {nullptr, 0}, sum) == Status::Ok && sum == 0, "empty sum");
+    check(checksum8Valid(edition, {nullptr, 0}, valid) == Status::InvalidArgument &&
+          checksum8Valid(edition, {&sum, 0}, valid) == Status::InvalidArgument && !valid,
           "cannot verify an absent checksum");
 
     std::array<std::uint8_t, 192> arena{};
@@ -66,27 +72,30 @@ void imageMapping() {
     const auto original = arena;
     Bytes result{page, 1};
     for (auto off : {3, 32, 63, 64, 65, 96, 127}) {
-        check(decodePagedImage({page,64}, {arena.data()+off,62}, result)
+        check(decodePagedImage(edition, {page,64}, {arena.data()+off,62}, result).status
               == Status::InvalidArgument && arena == original && result.size == 1,
               "overlapping decode preserves both pages");
     }
     for (auto off : {1, 32, 63, 64, 65, 96, 125}) {
-        check(encodePagedImage({page,62}, {arena.data()+off,64}, result)
+        check(encodePagedImage(edition, {page,62}, {arena.data()+off,64}, result).status
               == Status::InvalidArgument && arena == original && result.size == 1,
               "overlapping encode preserves input");
     }
-    check(decodePagedImage({page,64}, {page+64,62}, result) == Status::Ok &&
+    check(decodePagedImage(edition, {page,64}, {page+64,62}, result).status == Status::Ok &&
           result.data[0] == 1 && result.data[31] == 2, "adjacent output");
-    check(decodePagedImage({page,64}, {page-62,62}, result) == Status::Ok &&
+    check(decodePagedImage(edition, {page,64}, {page-62,62}, result).status == Status::Ok &&
           result.data == page-62 && result.size == 62, "adjacent input");
     const auto prior = arena;
     Bytes packed{};
-    check(encodePagedImage({result.data,61}, {page,64}, packed) == Status::Truncated &&
-          encodePagedImage(result, {page,63}, packed) == Status::BufferTooSmall &&
-          encodePagedImage({}, {page,64}, packed) == Status::InvalidArgument &&
-          !packed.data && arena == prior, "no partial payload, fill or short output");
+    const auto partial = encodePagedImage(edition, {result.data, 61}, {page, 64}, packed);
+    check(partial.status == Status::Truncated && partial.index == 1 && partial.bitOffset == 248 &&
+          !packed.data && !packed.size && arena == prior, "incomplete second input block");
+    check(encodePagedImage(edition, result, {page, 63}, packed).status == Status::BufferTooSmall &&
+          !packed.data && !packed.size && arena == prior, "short physical output");
+    check(encodePagedImage(edition, {}, {page, 64}, packed).status == Status::InvalidArgument &&
+          !packed.data && arena == prior, "no implicit fill");
     std::fill_n(page, 64, 0);
-    check(encodePagedImage(result, {page,64}, packed) == Status::Ok &&
+    check(encodePagedImage(edition, result, {page,64}, packed).status == Status::Ok &&
           packed.data == page && packed.size == 64 &&
           std::equal(page, page+64, original.data()+64), "independent expected checksums");
 
@@ -96,7 +105,7 @@ void imageMapping() {
         logical[i] = static_cast<std::uint8_t>(i * 13u + 71u);
     std::array<std::uint8_t, 32*19+1> raw{};
     raw.back() = 0xAC;
-    check(encodePagedImage({logical.data(), logical.size()}, {raw.data(), raw.size()}, packed)
+    check(encodePagedImage(edition, {logical.data(), logical.size()}, {raw.data(), raw.size()}, packed).status
           == Status::Ok && packed.size == 608 && raw.back() == 0xAC, "large page export");
     for (std::size_t pos = 0; pos < 608; pos += 32) {
         unsigned total{};
@@ -105,7 +114,7 @@ void imageMapping() {
     }
     auto restored = logical;
     restored.fill(0);
-    check(decodePagedImage(packed, {restored.data(), restored.size()}, result) == Status::Ok &&
+    check(decodePagedImage(edition, packed, {restored.data(), restored.size()}, result).status == Status::Ok &&
           restored == logical, "lossless payload including opaque bytes");
 }
 
@@ -115,7 +124,7 @@ void capacity() {
         const auto capacityBits = pages * 248;
         for (std::size_t bits = 0; bits <= capacityBits + 9; ++bits) {
             const bool fits = bits <= capacityBits;
-            check(planPagedStorage(bits, pages, plan) == Status::Ok && plan.fits == fits &&
+            check(planPagedStorage(edition, bits, pages, plan) == Status::Ok && plan.fits == fits &&
                   plan.logicalBytes == (bits+7)/8 && plan.pagesRequired == (bits+247)/248 &&
                   plan.physicalBytesRequired == ((bits+247)/248)*32 &&
                   plan.freeWholeBytes*8 + plan.freePartialBits == (fits ? capacityBits-bits : 0u)
@@ -123,12 +132,12 @@ void capacity() {
         }
     }
     const auto top = std::numeric_limits<std::size_t>::max();
-    check(planPagedStorage(top, top/32, plan) == Status::Ok && plan.fits &&
+    check(planPagedStorage(edition, top, top/32, plan) == Status::Ok && plan.fits &&
           plan.logicalBytes == top/8+1 && plan.freePartialBits == 1 &&
           plan.physicalBytesRequired == plan.pagesRequired*32, "largest logical size");
-    check(planPagedStorage(0, top/32+1, plan) == Status::OutOfRange &&
+    check(planPagedStorage(edition, 0, top/32+1, plan) == Status::OutOfRange &&
           plan.logicalBytes == top/8+1, "reject physical overflow before publication");
-    check(planPagedStorage(3964,16,plan) == Status::Ok && plan.freeWholeBytes == 0 &&
+    check(planPagedStorage(edition, 3964,16,plan) == Status::Ok && plan.freeWholeBytes == 0 &&
           plan.freePartialBits == 4 && plan.physicalBytesRequired == 512, "98-point budget");
 }
 
@@ -142,10 +151,10 @@ void packedBits() {
                 data.fill(0xA5);
                 const auto before = data;
                 const bool fits = start + width <= len * 8;
-                const auto expected = fits ? Status::Ok : Status::Truncated;
-                check(writeUnsigned(data.data(), len, start, width, value) == expected, "write bound");
+                const auto expected = fits ? Status::Ok : Status::BufferTooSmall;
+                check(writeUnsigned({data.data(), len}, start, width, value) == expected, "write bound");
                 std::uint64_t read = 123;
-                check(readUnsigned(data.data(), len, start, width, read) == expected &&
+                check(readUnsigned({data.data(), len}, start, width, read) == (fits ? Status::Ok : Status::Truncated) &&
                       read == (fits ? value : 123), "read bound");
                 if (!fits) {
                     check(data == before, "short write preserves data");
@@ -160,12 +169,28 @@ void packedBits() {
             }
         }
     }
+    BasicRaw original{17, 1, 2, 3, 4};
+    for (std::size_t size = 0; size < 8; ++size) {
+        const auto before = data;
+        const auto write = encodeBasicRaw(edition, original, {data.data(), size});
+        check(write.status == Status::BufferTooSmall && write.bitOffset == CodecResult::absent &&
+              write.index == CodecResult::absent && data == before, "short Basic output");
+        const auto read = decodeBasicRaw({edition, {data.data(), size}}, original);
+        check(read.status == Status::Truncated && original.manufacturerId == 17 &&
+              original.modelNumber == 1 && original.versionLetterCode == 2 &&
+              original.versionNumber == 3 && original.serialNumber == 4, "short Basic input");
+    }
+    constexpr std::size_t starts[]{0, 14, 29, 34, 40};
+    std::size_t index = 0;
     for (const auto& field : {BasicRaw{16384,0,0,0,0}, BasicRaw{0,32768,0,0,0},
                               BasicRaw{0,0,32,0,0}, BasicRaw{0,0,0,64,0},
                               BasicRaw{0,0,0,0,16777216}}) {
         const auto before = data;
-        check(encodeBasicRaw(field, data.data(), data.size()) == Status::OutOfRange &&
+        const auto failure = encodeBasicRaw(edition, field, {data.data(), data.size()});
+        check(failure.status == Status::OutOfRange && failure.index == index &&
+              failure.bitOffset == starts[index] &&
               data == before, "reject first out-of-range value for each field");
+        ++index;
     }
 }
 } // namespace

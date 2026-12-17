@@ -47,7 +47,7 @@ Reopen affected consumers if their selected evidence changes.
 | 34 | `audit-2004-codec` | Verify the complete logical record path from explicit edition selection to safe re-encoding. State exactly which 2004 features the evidence supports. |
 | 35 | `virtual-containers` | Use physical captures and logical bytes offline, including on hosts with no chip library installed. |
 | 36 | `legacy-storage` | Handle the one-time-programmable application register and main region without exposing either as an ordinary flat writable area. |
-| 73 | `legacy-draft` | Handle a historical draft only under its own provenance and reviewed layout. Keep this optional path independent of current mixed-mode and legacy memory mapping. |
+| 73 | `legacy-draft` | Handle a historical draft only under its own provenance and reviewed layout. Keep this optional path independent of current mixed-mode and application-register mapping. |
 | 37 | `multi-node-mapping` | Make a logical capture spanning nodes trustworthy and reproducible. |
 | 38 | `iso-mixed-mode` | Give the ISO mixed-mode edition an explicit implementation and independent evidence trail. |
 | 39 | `storage-contract` | Develop a reusable storage contract before the physical memory library is ready. |

@@ -8,7 +8,7 @@ Consumes: `audit-raw-foundation`.
 ## Objective and boundaries
 
 Handle a historical draft only under its own provenance and reviewed layout. Keep this
-optional path independent of current mixed-mode and legacy memory mapping.
+optional path independent of current mixed-mode and application-register mapping.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R002, TEDS-R003, TEDS-R007, TEDS-R009, TEDS-R015, TEDS-R019
 

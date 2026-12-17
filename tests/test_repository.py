@@ -24,14 +24,50 @@ def main():
 
         def reject(path, old, new, diagnostic):
             p = base / path
-            text = p.read_text(encoding="utf-8")
+            original_bytes = p.read_bytes()
+            text = original_bytes.decode("utf-8")
             if old not in text:
                 raise RuntimeError(f"missing test case in {path}: {old}")
-            p.write_text(text.replace(old, new, 1), encoding="utf-8")
+            p.write_bytes(text.replace(old, new, 1).encode("utf-8"))
             run = subprocess.run(command, cwd=base, capture_output=True, text=True)
-            p.write_text(text, encoding="utf-8")
+            p.write_bytes(original_bytes)
             if not run.returncode or diagnostic not in run.stderr:
                 raise RuntimeError(f"expected {diagnostic!r} in {run.stderr!r}")
+
+        header = "include/TEDS/Version.h"
+        package = json.loads((base / "library.json").read_text(encoding="utf-8"))
+        version = package["version"]
+        field = f'"version": "{version}"'
+        reject("library.json", field, '"missing": "version"', "missing or malformed")
+        for bad in [None, 1, "", "1.2", "01.2.3", "1.2.3-", "1.2.3-01", "1.2.3-a..b",
+                    "1.2.3+build.", "1.2.3-rc_1", "1.2.3\n"]:
+            reject("library.json", field, '"version": ' + json.dumps(bad), "missing or malformed")
+        reject(header, f'"{version}"', '"stale"', "missing or stale")
+        reject("README.md", version, version + "0", "version or license")
+        reject("idf_component.yml", version, version + "0", "version or license")
+        copy = "docs/agentcore/pre/link-fixture.md"
+        (base / copy).write_text(
+            "> AgentCore runs this copy of `docs/prompts/pre/P1_api-foundations.md`.\n"
+            "[Conventions](../CONVENTIONS.md)\n", encoding="utf-8")
+        reject(copy, "(../CONVENTIONS.md)", "(../missing-conventions.md)", "invalid local link")
+        reject("include/TEDS/Image.h", "Ieee1451_4_2004", "UnknownTag", "public Edition tags")
+        original = (base / header).read_bytes()
+        (base / header).unlink()
+        missing = subprocess.run(command, cwd=base, capture_output=True, text=True)
+        if not missing.returncode or "missing or stale" not in missing.stderr:
+            raise RuntimeError(f"missing header was not diagnosed: {missing.stderr}")
+        generate = [sys.executable, "scripts/generate_version.py"]
+        subprocess.run(generate, cwd=base, check=True)
+        if (base / header).read_bytes() != original or f'"{version}"'.encode() not in original:
+            raise RuntimeError("generated header lost the exact version")
+        alternate = "2.0.1-rc.2+build.03"
+        (base / "library.json").write_text(json.dumps(dict(package, version=alternate)), encoding="utf-8")
+        subprocess.run(generate, cwd=base, check=True)
+        if f'"{alternate}"'.encode() not in (base / header).read_bytes():
+            raise RuntimeError("generator dropped prerelease or build identifiers")
+        shutil.copyfile(ROOT / "library.json", base / "library.json")
+        subprocess.run(generate, cwd=base, check=True)
+        subprocess.run(command, cwd=base, check=True)
 
         reject("data/coverage.json", '"status": "implemented"', '"status": "certified"',
                "unknown coverage status")
@@ -52,7 +88,7 @@ def main():
                "| 33 | Wrong width | 252 | Test |\n| 33 | Bridge sensor", "duplicate template sizing")
         reject("data/records-1451-0-2024.json", '"status": "unverified"',
                '"status": "reviewed"', "unresolved common-function topic")
-        print("Rejected all twelve invalid inventory and budget fixtures.")
+        print("Passed version, link, inventory and budget regressions.")
 
 
 if __name__ == "__main__":

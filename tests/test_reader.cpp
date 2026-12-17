@@ -35,6 +35,7 @@ ReadResult read(void* ctx, std::size_t offset, Buffer out) noexcept {
 }
 
 void testRead() {
+    constexpr auto edition = Edition::Ieee1451_4_2004;
     Device device{};
     ReadSource source{&device, read, device.bytes.size(), 13};
     std::array<std::uint8_t, 512> scratch{};
@@ -124,26 +125,31 @@ void testRead() {
         Bytes logical{&marker, 1};
         const auto before = dest;
         const auto count = size / 32u * 31u;
-        check(decodePagedImage({scratch.data(),size-1}, output, logical) == Status::Truncated,
-              "reject partial page");
-        check(decodePagedImage(view, {dest.data(),count-1}, logical) == Status::BufferTooSmall,
-              "reject short destination");
-        check(decodePagedImage({}, output, logical) == Status::InvalidArgument &&
+        const auto partial = decodePagedImage(edition, {scratch.data(), size - 1}, output, logical);
+        check(partial.status == Status::Truncated && partial.index == size / 32 - 1 &&
+              partial.bitOffset == (size - 32) * 8 && dest == before &&
+              logical.data == &marker && logical.size == 1, "reject partial page");
+        const auto shortOutput = decodePagedImage(edition, view, {dest.data(), count - 1}, logical);
+        check(shortOutput.status == Status::BufferTooSmall && dest == before &&
+              logical.data == &marker && logical.size == 1, "reject short destination");
+        check(decodePagedImage(edition, {}, output, logical).status == Status::InvalidArgument &&
               dest == before && logical.data == &marker, "reject empty mapping");
         for (std::size_t i = 0; i < size; ++i) {
             scratch[i] ^= 1u;
-            check(decodePagedImage(view, output, logical) == Status::ChecksumMismatch &&
+            const auto failure = decodePagedImage(edition, view, output, logical);
+            check(failure.status == Status::ChecksumMismatch && failure.index == i / 32 &&
+                  failure.bitOffset == (i / 32) * 256 &&
                   dest == before && logical.data == &marker && logical.size == 1,
                   "no partial payload even on final checksum failure");
             scratch[i] ^= 1u;
         }
-        check(decodePagedImage(view, output, logical) == Status::Ok &&
+        check(decodePagedImage(edition, view, output, logical).status == Status::Ok &&
               logical.data == dest.data() && logical.size == count && dest[count] == 0xCD,
               "unpack all selected pages");
         for (std::size_t i=0; i<count; ++i)
             check(dest[i] == backup[i + i/31 + 1], "checksum positions removed");
         Prefix result{};
-        check(inspectPrefix({Edition::Ieee1451_4_2004, logical}, result) == Status::Ok &&
+        check(inspectPrefix({Edition::Ieee1451_4_2004, logical}, result).status == Status::Ok &&
               result.stop == PrefixStop::StandardTemplate && result.templateId == 33 &&
               result.basic.serialNumber == 0xABCDEF && result.consumedBits == 74 &&
               scratch == backup, "end-to-end prefix with original dump intact");
@@ -159,35 +165,78 @@ void testPrefix() {
              Edition::Ieee1451_0_2007, Edition::Iso21450_2010, Edition::Ieee1451_2_1997,
              Edition::Iso21451_2_2010, Edition::Ieee1451_3_2003, Edition::Iso21451_4_2010,
              Edition::Ieee1451_5_2007, Edition::Ieee1451_7_2010, Edition::Iso21451_7_2011}) {
-        check(inspectPrefix({other, {raw, sizeof(raw)}}, p) == Status::UnsupportedEdition &&
+        const Bytes bytes{raw, sizeof(raw)};
+        const auto failure = inspectPrefix({other, bytes}, p);
+        check(failure.status == Status::UnsupportedEdition && failure.bitOffset == CodecResult::absent &&
+              failure.index == CodecResult::absent &&
+              inspectPrefixBits(other, {bytes, 74}, p).status == Status::UnsupportedEdition &&
               p.templateId == 99, "no edition fallback");
+        BasicRaw fields{123};
+        bool ordinary = false;
+        Application8 app{};
+        app.fill(0x55);
+        const auto before = app;
+        check(isOrdinaryManufacturerId(other, 17, ordinary) == Status::UnsupportedEdition && !ordinary &&
+              decodeBasicRaw({other, bytes}, fields).status == Status::UnsupportedEdition &&
+              decodeBasicRaw(other, {bytes, 64}, fields).status == Status::UnsupportedEdition &&
+              fields.manufacturerId == 123 &&
+              encodeBasicRaw(other, fields, {app.data(), app.size()}).status == Status::UnsupportedEdition &&
+              app == before, "Basic operations require the exact edition");
+        Page32 page{};
+        Payload31 payload{};
+        Logical39 combined{};
+        CapacityPlan plan{};
+        Bytes view{};
+        std::uint8_t sum = 42;
+        bool valid = true;
+        check(checksum8(other, bytes, sum) == Status::UnsupportedEdition && sum == 42 &&
+              checksum8Valid(other, bytes, valid) == Status::UnsupportedEdition && valid &&
+              planPagedStorage(other, 1, 1, plan) == Status::UnsupportedEdition && !plan.fits &&
+              encodePage(other, payload, page).status == Status::UnsupportedEdition &&
+              decodePage(other, page, payload).status == Status::UnsupportedEdition &&
+              encodePagedImage(other, {}, {}, view).status == Status::UnsupportedEdition &&
+              decodePagedImage(other, {}, {}, view).status == Status::UnsupportedEdition &&
+              encodeApplicationRegisterPage(other, app, payload, page).status == Status::UnsupportedEdition &&
+              decodeApplicationRegisterImage(other, app, page, combined).status == Status::UnsupportedEdition &&
+              page == Page32{} && payload == Payload31{} && combined == Logical39{} && !view.data,
+              "storage operations reject unsupported editions before inspecting data");
     }
-    check(inspectPrefix({edition, {}}, p) == Status::InvalidArgument, "null prefix");
+    check(inspectPrefix({edition, {}}, p).status == Status::InvalidArgument, "null prefix");
     for (std::size_t length = 0; length < 8; ++length)
-        check(inspectPrefix({edition,{raw,length}}, p) == Status::Truncated &&
+        check(inspectPrefix({edition,{raw,length}}, p).status == Status::Truncated &&
               p.templateId == 99, "short Basic");
-    check(inspectPrefix({edition,{raw,9}}, p) == Status::Truncated &&
+    const auto incomplete = inspectPrefix({edition, {raw, 9}}, p);
+    check(incomplete.status == Status::Truncated && incomplete.index == 6 && incomplete.bitOffset == 66 &&
           p.templateId == 99 && p.stop == PrefixStop::Uninspected, "short template ID");
-    check(inspectPrefix({edition,{raw,8}}, p) == Status::Ok && p.stop == PrefixStop::BasicOnly &&
+    check(inspectPrefix({edition,{raw,8}}, p).status == Status::Ok && p.stop == PrefixStop::BasicOnly &&
           p.consumedBits == 64 && p.templateId == 0, "Basic only clears old template");
-    check(inspectPrefix({edition,{raw,sizeof(raw)}}, p) == Status::Ok &&
+    check(inspectPrefix({edition,{raw,sizeof(raw)}}, p).status == Status::Ok &&
           p.stop == PrefixStop::StandardTemplate && p.templateId == 255 &&
           p.consumedBits == 74, "unknown template followed by apparent header remains opaque");
     for (unsigned id = 0; id < 256; ++id) {
         raw[8] = static_cast<std::uint8_t>(id * 4);
         raw[9] = static_cast<std::uint8_t>(0xFCu | (id / 64));
-        check(inspectPrefix({edition,{raw,10}}, p) == Status::Ok &&
-              p.stop == PrefixStop::StandardTemplate && p.templateId == id &&
-              p.selector == 0 && p.consumedBits == 74, "all first template IDs");
+        const Bytes bytes{raw, 10};
+        const bool outside = id <= 24 || id >= 44;
+        for (bool bitLimit : {false, true}) {
+            p = Prefix{};
+            p.templateIdOutOfRange = !outside;
+            const auto outcome = bitLimit ? inspectPrefixBits(edition, {bytes, 74}, p)
+                                          : inspectPrefix({edition, bytes}, p);
+            check(outcome.status == Status::Ok && outcome.bitOffset == CodecResult::absent &&
+                  outcome.index == CodecResult::absent && p.templateIdOutOfRange == outside &&
+                  p.stop == PrefixStop::StandardTemplate && p.templateId == id &&
+                  p.selector == 0 && p.consumedBits == 74, "all first template IDs");
+        }
     }
     for (std::uint8_t ds : {std::uint8_t{1}, std::uint8_t{2}, std::uint8_t{3}}) {
         raw[8] = ds;
-        check(inspectPrefix({edition,{raw,9}},p) == Status::Ok &&
+        check(inspectPrefix({edition,{raw,9}},p).status == Status::Ok &&
               p.stop == PrefixStop::OtherSelector && p.selector == ds &&
-              p.templateId == 0 && p.consumedBits == 66, "opaque selector");
+              !p.templateIdOutOfRange && p.templateId == 0 && p.consumedBits == 66, "opaque selector");
     }
     raw[0] = raw[1] = raw[8] = 0;
-    check(inspectPrefix({edition,{raw,9}},p) == Status::Ok &&
+    check(inspectPrefix({edition,{raw,9}},p).status == Status::Ok &&
           p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14,
           "reserved manufacturer blocks ordinary template path");
     // IEEE 1451.4-2004, Table 4: every value outside 17-16381 is a special
@@ -199,21 +248,21 @@ void testPrefix() {
         node[1] = static_cast<std::uint8_t>(0xC0u | (value >> 8));
         p = Prefix{};
         p.templateId = 99;
-        check(inspectPrefixBits({edition,{node,sizeof(node)}}, 13, p) == Status::Truncated &&
+        check(inspectPrefixBits(edition, {{node,sizeof(node)}, 13}, p).status == Status::Truncated &&
               p.templateId == 99, "thirteen bits cannot classify the first value");
-        check(inspectPrefix({edition,{node,2}}, p) == Status::Ok &&
+        check(inspectPrefix({edition,{node,2}}, p).status == Status::Ok &&
               p.stop == PrefixStop::SpecialManufacturer && p.basic.manufacturerId == value &&
               p.basic.modelNumber == 0 && p.basic.versionLetterCode == 0 &&
               p.basic.versionNumber == 0 && p.basic.serialNumber == 0 &&
               p.selector == 0 && p.templateId == 0 && p.consumedBits == 14,
               "special value publishes no Basic fields");
-        check(inspectPrefix({edition,{node,sizeof(node)}}, p) == Status::Ok &&
+        check(inspectPrefix({edition,{node,sizeof(node)}}, p).status == Status::Ok &&
               p.consumedBits == 14 && p.basic.serialNumber == 0,
               "special value ignores following bits");
     }
     node[0] = 17;
     node[1] = 0xC0;
-    check(inspectPrefix({edition,{node,2}}, p) == Status::Truncated,
+    check(inspectPrefix({edition,{node,2}}, p).status == Status::Truncated,
           "ordinary manufacturer still needs 64 bits");
 }
 } // namespace

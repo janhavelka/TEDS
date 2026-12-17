@@ -28,3 +28,45 @@ inside a stateless parser.
   still requires prompts and stage reports in the list.
 - Preserve explicit disabled-feature and absent-driver builds. Keep board-specific
   configuration in applications and test the shipped archive from an external client.
+
+## Public API and diagnostics
+
+- Require `Edition` on Basic fields, manufacturer classification, checksums,
+  mapping, sizing and inspection. Only `Ieee1451_4_2004` works today.
+  Reject other tags with `UnsupportedEdition` before reading input. Enable
+  a paired tag only after codec-specific parity tests (TEDS-D059).
+  Generic bit operations and region transfers are edition independent.
+- Borrow input through `Bytes`, output through `Buffer` and meaningful bits
+  through `Bits{bytes, validBits}`. Count from the low bit of byte zero.
+  Keep fixed arrays for exact format sizes only. Ordinary one-page calls
+  delegate to multi-page transforms. The application-register mapping
+  checksums both regions together (TEDS-D037).
+- Use `Status::Truncated` for missing input and `Status::BufferTooSmall`
+  for insufficient output capacity, including all future encoders.
+  Reject precision loss in raw operations. Document units, any rounding,
+  truncation and the state of each output after failure in Doxygen.
+- Use `CodecResult` for errors inside a record. Give the failing field or
+  block's start bit relative to the supplied stream and its zero-based index.
+  Use `CodecResult::absent` for either unavailable coordinate and both on
+  success. Codec failures preserve output. Transfer callbacks keep `ReadStatus`
+  and the byte count in `ReadResult`. Discard partial scratch on failure.
+- For 1451.0, `LogicalImage` includes the first length octet through the
+  checksum. The first 1451.0 API must accept a companion structure filled
+  by the caller with access code, channel, text attribute and reported size.
+  Report missing metadata without inference (TEDS-D043).
+
+## Version handoff to P5
+
+`library.json` owns the exact semantic version. Run
+`python scripts/generate_version.py` after changing it. Keep the README and
+ESP-IDF manifest in sync. The repository checker compares the generated
+header byte for byte. `teds::VERSION` retains the full ASCII string, including
+optional prerelease and build identifiers. Require three decimal components
+without leading zeros and nonempty dot-separated suffix identifiers made
+of ASCII letters, digits or hyphens. Numeric prerelease identifiers also
+reject leading zeros. Build identifiers may retain them.
+
+P5 must distinguish a prerelease from its numeric base even when a CMake
+request has only numbers. In particular, `0.1.0-dev.1` precedes `0.1.0`
+and cannot satisfy a request for that release. Apply TEDS-D055's same-minor
+rule during 0.x and test exact, older and newer requests.

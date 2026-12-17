@@ -49,7 +49,7 @@ missing constraint; **low** is wording or a locator. Owner names the
 | TEDS-S001 | high | [Prefix.cpp](../src/Prefix.cpp) decodes bits 14–63 as model, version and serial for every first value outside 17–16381 and reports 64 consumed bits. | The first 14 bits are a manufacturer or special use selector (6.3.1, Table 4, p. 18). 1 starts a Node-List, 2 free-form TEDS, 4 continuation of the previous node without its selector, 16383 skip the rest of the node. 10 and 14 are reserved by the beta format; 0, 3, 5–9, 11–13, 15–16 are future use. Only a manufacturer value is followed by the 50-bit Basic remainder (6.5, p. 20). | P1 |
 | TEDS-S002 | medium | Prefix.cpp calls 16382 a reserved identity. | 16382 means a user-defined template added to a transducer that has a manufacturer's Basic TEDS (6.3.1). Figures 5–7 admit it as an image start. The text does not say where the Basic TEDS then is. | P1 |
 | TEDS-S003 | medium | Any 8-bit ID after selector 0 is `StandardTemplate`. | Selector 0 means an IEEE template (6.5.1). IEEE IDs are 25–43 (Table A.1, p. 126). No 2004 text assigns 0–24; only the tutorial does, for draft 0.9. | P1, P6 |
-| TEDS-S004 | medium | The application-register helpers are “legacy DS2430A”, from tutorials. | Normative: Basic TEDS shall occupy a one-time-programmable application register when the node has one; the first page checksum covers that register and the page (5.1.2, 6.2.2, pp. 11 and 16). A locked register means 1451.4 Basic TEDS; unlocked means not 1451.4. | P1, stage 36 |
+| TEDS-S004 | medium | The DS2430A helpers previously used draft terminology. | Normative: Basic TEDS shall occupy a one-time-programmable application register when the node has one; the first page checksum covers that register and the page (5.1.2, 6.2.2, pp. 11 and 16). A locked register means 1451.4 Basic TEDS; unlocked means not 1451.4. | P1, stage 36 |
 | TEDS-S005 | low | The raw encoder accepts any 14-bit first value. | Writing 1, 2, 4 or 16383 creates a special node (Table 4). | Stage 10 |
 
 ### IEEE 1451.4 record format
@@ -157,9 +157,9 @@ and checker now distinguish Location and Title from Geographic Location.
 
 | Status | Findings |
 | --- | --- |
-| Fixed in code | S001: special first values stop at bit 14 (TEDS-D025) |
+| Fixed in code | S001: special first values stop at bit 14 (TEDS-D025). P1 flags out-of-range IDs (S003, D041) and names both application-register helpers explicitly (S004, D037). |
 | Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S034–S037, S040, S042, S043, S047, S049, S061–S065, S067, S068 |
-| Decided, implementation pending | S002 (TEDS-D027); S004 (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038); S032 (D035); S033 (D037); S034 fixture (D040); S003 flag (D041); S041 (D042); S044 (D044); S045, S046 (D045); S048 (D043); S047 (D047); S050 (D046); S060 (D039); S066–S068 (D048) |
+| Decided, implementation pending | S002 (TEDS-D027); S004 lock evidence (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038); S032 (D035); S033 (D037); S034 fixture (D040); S041 (D042); S044 (D044); S045, S046 (D045); S048 companion structure at the first 1451.0 entry point (P1 documented D043); S047 (D047); S050 (D046); S060 (D039); S066–S068 (D048) |
 
 Found while applying the corrections: Table A.5 prints 350 bits as the
 Template 28 maximum, while its listing allows 355 (the listing governs,

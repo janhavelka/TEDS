@@ -22,7 +22,9 @@ error-detection capability; no authentication is implied.
 
 Capacity cases are calculated from four or sixteen pages of 31 payload
 bytes. Bit tests cover explicit expected bytes, invalid widths, overflow,
-truncation, 64-bit operations and unchanged outputs. These are primitive
+short reads (`Truncated`), short writes (`BufferTooSmall`), 64-bit operations
+and unchanged outputs. The Basic and prefix sweeps check field start bits
+and zero-based indices. These are primitive
 tests, not an external reader interoperability or a complete TEDS codec.
 
 ## Read-only integration cases
@@ -38,7 +40,8 @@ The fake source returns at most 13 bytes per call with a four-byte offset.
 It injects a short success, an impossible count, a source change and distinct
 read failures. Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
-Every first template number from 0 to 255, other selectors, early truncation,
+Both prefix entry points preserve each raw ID from 0 to 255 and its stop,
+flagging IDs below 25 or above 43 (Table A.1). Other selectors, early truncation,
 every special first value with 13 and 14 bits and all nonmatching edition
 tags are tested. A special value stops at bit 14 (IEEE 1451.4-2004, Table 4).
 The [consumer](../examples/consumer/src/InspectExample.h) uses 0x94 for template 37.

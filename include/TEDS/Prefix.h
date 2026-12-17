@@ -1,34 +1,36 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "TEDS/BasicTEDS.h"
-#include "TEDS/Image.h"
 
 namespace teds {
 namespace ieee1451_4 {
-// Every outcome is partial. No interpretation of the body or termination.
-// SpecialManufacturer: the first 14 bits hold a special use value outside
-// 17-16381 (IEEE 1451.4-2004, 6.3.1, Table 4), such as a Node-List (1),
-// free-form TEDS (2), continued memory (4), a user-defined template (16382)
-// or skip this node (16383). The following bits are not Basic TEDS fields.
+/// Partial inspection only. No stop proves record completeness or validity.
 enum class PrefixStop {
-    Uninspected, BasicOnly, SpecialManufacturer, OtherSelector, StandardTemplate
+    Uninspected,        ///< Initial state.
+    BasicOnly,          ///< Exactly 64 meaningful bits.
+    SpecialManufacturer, ///< Special first value per 6.3.1, Table 4. Stop at bit 14.
+    OtherSelector,      ///< Nonzero selector. Stop at bit 66.
+    StandardTemplate    ///< Selector zero and raw ID. Stop at bit 74 even for unknown IDs.
 };
+
+/// Exact inspected fields. Fields beyond the stop are zero or false.
 struct Prefix {
-    BasicRaw basic{};          // SpecialManufacturer sets only manufacturerId.
-    PrefixStop stop{PrefixStop::Uninspected};
-    std::size_t consumedBits{};
-    std::uint8_t selector{};   // Only for OtherSelector or StandardTemplate.
-    std::uint8_t templateId{}; // Only for StandardTemplate, including unknown IDs.
+    BasicRaw basic{}; ///< Only manufacturerId is set for SpecialManufacturer.
+    PrefixStop stop{PrefixStop::Uninspected}; ///< Why inspection stopped.
+    std::size_t consumedBits{}; ///< First uninspected bit from logical bit zero.
+    std::uint8_t selector{}; ///< Two bits for OtherSelector or StandardTemplate.
+    std::uint8_t templateId{}; ///< Raw eight bits for StandardTemplate only.
+    bool templateIdOutOfRange{}; ///< True only for IDs outside Table A.1 (25..43).
 };
 
-// IEEE 1451.4-2004 logical bytes only. Ok means the prefix was inspected,
-// never that the record is valid or complete. Preserve the entire input.
-// No output change on unsupported edition, invalid or truncated input.
-[[nodiscard]] Status inspectPrefix(LogicalImage image, Prefix& result) noexcept;
+/// Inspect IEEE 1451.4-2004 logical bytes without conversion or body parsing.
+/// Incomplete fields return Truncated. Failures leave result unchanged.
+/// Field indices 0..4 follow BasicRaw, 5 is the selector and 6 the ID.
+[[nodiscard]] CodecResult inspectPrefix(LogicalImage image, Prefix& result) noexcept;
 
-// Limit inspection to the known meaningful bits of a byte-aligned image.
-// Padding in the final byte cannot complete a truncated selector or ID.
-[[nodiscard]] Status inspectPrefixBits(LogicalImage image, std::size_t validBits,
-                                       Prefix& result) noexcept;
+/// Inspect only meaningful bits with the same exact fields and indices as inspectPrefix.
+/// Incomplete fields or missing backing bytes return Truncated. Padding is ignored.
+/// Failures leave result unchanged.
+[[nodiscard]] CodecResult inspectPrefixBits(Edition edition, Bits input, Prefix& result) noexcept;
 } // namespace ieee1451_4
 } // namespace teds

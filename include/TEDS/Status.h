@@ -1,6 +1,28 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include <cstddef>
+#include <limits>
+
+/// Portable TEDS codecs and bounded storage reads.
 namespace teds {
-enum class Status { Ok, InvalidArgument, OutOfRange, Truncated, ChecksumMismatch,
-                    UnsupportedEdition, BufferTooSmall };
+/// Interpretation and image outcomes. Transfer failures use ReadStatus.
+enum class Status {
+    Ok,                 ///< Operation succeeded within its documented scope.
+    InvalidArgument,    ///< Invalid view, overlap or parameter.
+    OutOfRange,         ///< Value or arithmetic exceeds the representable range.
+    Truncated,          ///< Required input bits or bytes are missing.
+    ChecksumMismatch,   ///< Stored checksum failed verification.
+    UnsupportedEdition, ///< No implementation for the supplied tag.
+    BufferTooSmall      ///< Caller supplied insufficient output capacity.
+};
+
+/// Exact diagnostic for a codec operation. On failure all codec outputs are unchanged.
+/// Success and errors outside a specific field or block have no location.
+struct CodecResult {
+    /// Sentinel for each absent or unrepresentable coordinate.
+    static constexpr std::size_t absent = std::numeric_limits<std::size_t>::max();
+    Status status{Status::InvalidArgument}; ///< Outcome, always valid.
+    std::size_t bitOffset{absent}; ///< Start bit from bit zero of the supplied image.
+    std::size_t index{absent}; ///< Zero-based field or block number in that image.
+};
 } // namespace teds

@@ -29,60 +29,71 @@ bool overlaps(Bytes source, Buffer destination, std::size_t written) noexcept {
     return before(source.data, destination.data + written) &&
            before(destination.data, source.data + source.size);
 }
+CodecResult blockError(Status status, std::size_t index, std::size_t blockBytes) noexcept {
+    const auto bits = blockBytes * 8u;
+    const auto offset = index <= std::numeric_limits<std::size_t>::max() / bits
+                      ? index * bits : CodecResult::absent;
+    return {status, offset, index};
+}
 } // namespace
 
-Status checksum8(const std::uint8_t* data, std::size_t size,
-                 std::uint8_t& result) noexcept {
-    if (data == nullptr && size != 0u) return Status::InvalidArgument;
-    result = negate(addBytes(data, size));
+Status checksum8(Edition edition, Bytes input, std::uint8_t& result) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return Status::UnsupportedEdition;
+    if (!input.data && input.size) return Status::InvalidArgument;
+    result = negate(addBytes(input.data, input.size));
     return Status::Ok;
 }
 
-Status checksum8Valid(const std::uint8_t* data, std::size_t size,
-                      bool& valid) noexcept {
-    if (data == nullptr || size == 0u) return Status::InvalidArgument;
-    valid = addBytes(data, size) == 0u;
+Status checksum8Valid(Edition edition, Bytes input, bool& valid) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return Status::UnsupportedEdition;
+    if (!input.data || !input.size) return Status::InvalidArgument;
+    valid = addBytes(input.data, input.size) == 0u;
     return Status::Ok;
 }
 
-void encodePage(const Payload31& payload, Page32& page) noexcept {
-    page[0] = negate(addBytes(payload.data(), payload.size()));
-    std::copy(payload.begin(), payload.end(), page.begin() + 1);
+CodecResult encodePage(Edition edition, const Payload31& payload, Page32& page) noexcept {
+    Bytes physical{};
+    return encodePagedImage(edition, {payload.data(), payload.size()},
+                            {page.data(), page.size()}, physical);
 }
 
-Status decodePage(const Page32& page, Payload31& payload) noexcept {
-    if (addBytes(page.data(), page.size()) != 0u) return Status::ChecksumMismatch;
-    std::copy(page.begin() + 1, page.end(), payload.begin());
-    return Status::Ok;
+CodecResult decodePage(Edition edition, const Page32& page, Payload31& payload) noexcept {
+    Bytes logical{};
+    return decodePagedImage(edition, {page.data(), page.size()},
+                            {payload.data(), payload.size()}, logical);
 }
 
-Status decodePagedImage(Bytes physical, Buffer destination, Bytes& logical) noexcept {
+CodecResult decodePagedImage(Edition edition, Bytes physical, Buffer destination, Bytes& logical) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     if (!physical.data || !destination.data || !physical.size)
-        return Status::InvalidArgument;
-    if (physical.size % pageBytes != 0u) return Status::Truncated;
+        return {Status::InvalidArgument};
+    if (physical.size % pageBytes != 0u)
+        return blockError(Status::Truncated, physical.size / pageBytes, pageBytes);
     const auto count = physical.size / pageBytes;
-    if (count * payloadBytes > destination.size) return Status::BufferTooSmall;
-    if (overlaps(physical, destination, count * payloadBytes)) return Status::InvalidArgument;
+    if (count * payloadBytes > destination.size) return {Status::BufferTooSmall};
+    if (overlaps(physical, destination, count * payloadBytes)) return {Status::InvalidArgument};
     for (std::size_t p = 0; p < count; ++p) {
         if (addBytes(physical.data + p * pageBytes, pageBytes) != 0u)
-            return Status::ChecksumMismatch;
+            return blockError(Status::ChecksumMismatch, p, pageBytes);
     }
     for (std::size_t p = 0; p < count; ++p)
         std::copy_n(physical.data + p * pageBytes + 1u, payloadBytes,
                     destination.data + p * payloadBytes);
     logical = {destination.data, count * payloadBytes};
-    return Status::Ok;
+    return {Status::Ok};
 }
 
-Status encodePagedImage(Bytes logical, Buffer destination, Bytes& physical) noexcept {
+CodecResult encodePagedImage(Edition edition, Bytes logical, Buffer destination, Bytes& physical) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     if (!logical.data || !destination.data || !logical.size)
-        return Status::InvalidArgument;
-    if (logical.size % payloadBytes != 0u) return Status::Truncated;
+        return {Status::InvalidArgument};
+    if (logical.size % payloadBytes != 0u)
+        return blockError(Status::Truncated, logical.size / payloadBytes, payloadBytes);
     const auto count = logical.size / payloadBytes;
     if (count > std::numeric_limits<std::size_t>::max() / pageBytes)
-        return Status::OutOfRange;
-    if (count * pageBytes > destination.size) return Status::BufferTooSmall;
-    if (overlaps(logical, destination, count * pageBytes)) return Status::InvalidArgument;
+        return {Status::OutOfRange};
+    if (count * pageBytes > destination.size) return {Status::BufferTooSmall};
+    if (overlaps(logical, destination, count * pageBytes)) return {Status::InvalidArgument};
     for (std::size_t p = 0; p < count; ++p) {
         const auto* payload = logical.data + p * payloadBytes;
         auto* page = destination.data + p * pageBytes;
@@ -90,27 +101,31 @@ Status encodePagedImage(Bytes logical, Buffer destination, Bytes& physical) noex
         std::copy_n(payload, payloadBytes, page + 1);
     }
     physical = {destination.data, count * pageBytes};
-    return Status::Ok;
+    return {Status::Ok};
 }
 
-void encodeLegacyPage(const Application8& app, const Payload31& payload,
-                      Page32& page) noexcept {
+CodecResult encodeApplicationRegisterPage(Edition edition, const Application8& app,
+                                          const Payload31& payload, Page32& page) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     page[0] = negate(addBytes(payload.data(), payload.size(),
                              addBytes(app.data(), app.size())));
     std::copy(payload.begin(), payload.end(), page.begin() + 1);
+    return {Status::Ok};
 }
 
-Status decodeLegacyImage(const Application8& app, const Page32& page,
-                         Logical39& logical) noexcept {
+CodecResult decodeApplicationRegisterImage(Edition edition, const Application8& app,
+                                           const Page32& page, Logical39& logical) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     if (addBytes(page.data(), page.size(), addBytes(app.data(), app.size())) != 0u)
-        return Status::ChecksumMismatch;
+        return {Status::ChecksumMismatch, 0, 0};
     std::copy(app.begin(), app.end(), logical.begin());
     std::copy(page.begin() + 1, page.end(), logical.begin() + 8);
-    return Status::Ok;
+    return {Status::Ok};
 }
 
-Status planPagedStorage(std::size_t logicalBits, std::size_t pageCount,
+Status planPagedStorage(Edition edition, std::size_t logicalBits, std::size_t pageCount,
                         CapacityPlan& result) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return Status::UnsupportedEdition;
     if (pageCount > std::numeric_limits<std::size_t>::max() / pageBytes)
         return Status::OutOfRange;
     const auto rounded = logicalBits / 8u + (logicalBits % 8u != 0u ? 1u : 0u);

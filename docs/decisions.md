@@ -21,7 +21,7 @@ evidence contradicts it.
 | TEDS-D009 | Accepted | Calibration metadata and standard field semantics are codec responsibilities; actual calibration admission, supply changes, permissions and safe configuration boundaries belong to consumer firmware. |
 | TEDS-D010 | Accepted | C++17, portable caller-owned buffers, bounded operations, static optional feature selection, no required heap/exceptions or Arduino/ESP-IDF types in core. |
 | TEDS-D011 | Accepted | Retain complete standard/template scope but defer bit-exact codec claims until full normative texts and permitted definitions are available. Public research calculations are provisional evidence. |
-| TEDS-D012 | Accepted | Implement independent offline foundations first: LSB-first bits, raw Basic fields, additive checksums, explicitly selected page/legacy mapping and capacity planning. Raw decoding is not semantic validation. |
+| TEDS-D012 | Accepted | Implement independent offline foundations first: LSB-first bits, raw Basic fields, additive checksums, explicitly selected page/application-register mapping and capacity planning. Raw decoding is not semantic validation. |
 | TEDS-D013 | Accepted | Provide native CMake, core-only ESP-IDF component and PlatformIO package; pin actual target/consumer revisions only when adopted and tested. |
 | TEDS-D014 | Adopted convention | Use MIT for original project code and notes, consistent with OneWireEEPROM. Keep external documents and normative material under their original terms. |
 | TEDS-D015 | Accepted | Require independently produced images and named reader versions; separate source review, host tests, embedded builds, physical qualification and standard conformance. |

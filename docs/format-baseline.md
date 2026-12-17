@@ -13,7 +13,10 @@ needs independent images.
 ## Implemented primitives
 
 The core entry header is `TEDS/TEDS.h`. The current development API is not
-a frozen release contract.
+a frozen release contract. Every format-specific operation requires
+`Edition::Ieee1451_4_2004` directly or in a `LogicalImage`. Other tags
+return `UnsupportedEdition`, including the ISO reprint pending parity
+tests. Bit I/O and transfers are independent of edition.
 
 | API | Behavior |
 | --- | --- |
@@ -21,14 +24,18 @@ a frozen release contract.
 | decodePagedImage | Check all selected 32-byte pages, then extract 31 bytes per page, preserving input and unparsed content. |
 | encodePagedImage | Build one or more simple pages from whole 31-byte blocks. Both multi-page transforms reject overlapping input and output. |
 | inspectPrefix / inspectPrefixBits | Explicit byte or bit limit and 2004-layout selection, raw identity and the first selector or standard ID when available. See [stop reasons](reader-api.md). |
-| readUnsigned / writeUnsigned | 1–64 bits, LSB-first within bytes and field. Explicit byte count and bit offset. Reject invalid width, overflowing offset, short buffer and unrepresentable writes before changing output. |
+| readUnsigned / writeUnsigned | 1–64 bits, LSB-first within bytes and field. Borrowed `Bytes` or `Buffer` and zero-based bit offset. Reject invalid width, overflowing offset, short buffer and unrepresentable writes before changing output. |
 | decodeBasicRaw / encodeBasicRaw | Pack/unpack the fixed eight logical bytes; keep raw five-bit version-letter code and reserved manufacturer patterns. No implicit character table or normative validity claim. |
 | isOrdinaryManufacturerId | Numeric range helper (17 through 16381, Table 2 and 6.3.1); not proof of registration or identity. |
 | checksum8 / checksum8Valid | Additive two's-complement checksum (6.2.2). Generation on empty input returns zero. Verification requires at least one byte. |
-| encodePage / decodePage | Explicit selected 32-byte image mapping; checksum at byte zero, 31 logical bytes. Reject bad checksum before modifying payload. |
-| encodeLegacyPage / decodeLegacyImage | Application-register arrangement of 5.1.2 and 6.2.2, as on the DS2430A: separate 8-byte register plus one 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs or locks the OTP register. The `Legacy` names predate the normative review; TEDS-D037 renames them to application-register names. |
+| encodePage / decodePage | One-block wrappers around the paged transforms with checksum at byte zero, 31 logical bytes. Reject bad checksum before modifying payload. |
+| encodeApplicationRegisterPage / decodeApplicationRegisterImage | Application-register arrangement of 5.1.2 and 6.2.2, as on the DS2430A: separate 8-byte register plus one 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs or locks the OTP register. |
 | planPagedStorage | Calculate logical rounded bytes, available payload, required physical bytes and pages, fit and exact spare capacity under the simple 32/31 mapping. Does not determine record grammar, node-list overhead or partitions. |
 
+Basic, prefix and page operations return [`CodecResult`](reader-api.md#reading-diagnostics)
+with status and zero-based field or block location. `Bits` bounds meaningful
+input independently of its backing bytes. Short input returns `Truncated`.
+Short output returns `BufferTooSmall`. Raw operations never round or clamp.
 Result arguments remain unchanged on failure. Read scratch is temporary and may change. Raw buffer pointers
 must address the declared number of bytes; no portable API can check the actual
 size of a caller's allocation.
@@ -85,9 +92,9 @@ pp. 20–21). Its values (6.5.1, pp. 21–22):
 - 0: an IEEE template follows. Its template ID has 8 bits (7.2.2 and the
   A.5 listings). The 2004 edition defines IDs 25–43 (Table A.1, p. 126); no
   2004 text assigns 0–24. The template tutorial attributes lower IDs to
-  draft 0.9 templates. The prefix keeps reporting the raw ID and is to add a
-  flag outside 25–43; draft 0.9 IDs are interpreted only on the draft path
-  with positive draft evidence (TEDS-D041).
+  draft 0.9 templates. The prefix preserves the raw ID and `StandardTemplate`
+  stop, setting `templateIdOutOfRange` outside 25–43. Interpret draft 0.9 IDs only
+  on a draft path with positive draft evidence (TEDS-D041).
 - 1: a template of the manufacturer named by the Basic TEDS follows. That
   manufacturer's description file defines the ID width (7.2.2).
 - 2: a new 14-bit manufacturer or special use selector follows, then a

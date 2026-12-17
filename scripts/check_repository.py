@@ -6,6 +6,7 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 from check_budgets import check_budgets
+from generate_version import check_header
 
 from check_promptset import validate as validate_promptset, validate_exports
 
@@ -58,7 +59,7 @@ def main():
         if not path.is_file() or path.suffix not in {".md", ".json", ".h", ".cpp", ".py", ".yml", ".cmake", ".ini", ".txt"}:
             continue
         text = path.read_text(encoding="utf-8")
-        if not text.endswith("\n") or any(line.rstrip() != line for line in text.splitlines()):
+        if not text.endswith("\n") or any(line.rstrip() != line for line in text.split("\n")):
             errors.append(f"{relative}: newline or whitespace")
         if path.suffix == ".json":
             try:
@@ -66,6 +67,11 @@ def main():
             except ValueError as exc:
                 errors.append(f"{relative}: {exc}")
         if path.suffix == ".md":
+            # The AgentCore copies explicitly retain their source links.
+            link_base = path.parent
+            if (relative.parent.as_posix() == "docs/agentcore/pre" and
+                    text.startswith("> AgentCore runs this copy of `docs/prompts/pre/")):
+                link_base = ROOT / "docs/prompts/pre"
             # Current docs use ordinary inline links and fenced code blocks.
             prose = re.sub(r"(?ms)^ {0,3}(?:\x60{3,}|~{3,}).*?^ {0,3}(?:\x60{3,}|~{3,})[ \t]*$", "", text)
             for match in re.finditer(r"\[[^\]\n]+\]\(([^\s)]+)\)", prose):
@@ -73,7 +79,7 @@ def main():
                 if u.scheme or u.netloc or not u.path:
                     continue
                 links += 1
-                target = (path.parent / unquote(u.path)).resolve()
+                target = (link_base / unquote(u.path)).resolve()
                 if not target.is_relative_to(ROOT) or not target.exists():
                     errors.append(f"{relative}: invalid local link {match[1]}")
         if relative.parts[0] in {"include", "src"} and re.search(
@@ -92,11 +98,17 @@ def main():
         errors.append("package identity/license mismatch")
     if package.get("build") != {"includeDir": "include", "srcDir": "src"}:
         errors.append("package source layout mismatch")
+    try:
+        check_header(ROOT, package)
+    except ValueError as error:
+        errors.append(str(error))
     version = package.get("version")
     component = (ROOT / "idf_component.yml").read_text(encoding="utf-8")
-    if (not version or f'version: "{version}"' not in component or
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if (not isinstance(version, str) or
+            re.findall(r'^version: "([^"]+)"$', component, re.M) != [version] or
             'license: "MIT"' not in component or
-            version not in (ROOT / "README.md").read_text(encoding="utf-8")):
+            f"**Development foundation, {version}.**" not in readme):
         errors.append("version or license differs across package manifests and README")
     manifest = docs.get("data/templates-1451-4-2004.json", {})
     entries = manifest.get("templates", [])
@@ -164,7 +176,7 @@ def main():
             if tag != expected_tag or feature.removesuffix("-full") != number:
                 errors.append(f"edition or coverage points at a different publication: {tag}")
     header = (ROOT / "include/TEDS/Image.h").read_text(encoding="utf-8")
-    enum = re.search(r"enum class Edition\s*\{([^}]*)\}", header)
+    enum = re.search(r"enum class Edition\s*\{([^}]*)\}", re.sub(r"//.*", "", header))
     if not enum or {t.strip() for t in enum[1].split(",")} != tags | {"Unspecified"}:
         errors.append("public Edition tags disagree with publication index")
     common = docs.get("data/records-1451-0-2024.json", {})

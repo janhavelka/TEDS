@@ -51,6 +51,10 @@ Additional registrations and manufacturer templates require separate review.
 These entries describe planned codecs. The [coverage register](data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 
+The public header exposes the full package string as `teds::VERSION`.
+After editing `library.json`, regenerate `include/TEDS/Version.h` with
+`python scripts/generate_version.py` and update this page and `idf_component.yml`.
+
 ## Native build
 
 ```sh

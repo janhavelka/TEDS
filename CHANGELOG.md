@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Require runtime edition tags on format operations, including raw Basic and
+  storage mapping. Pass `Bytes`, `Buffer` and `Bits` views. Check `.status` on
+  the new `CodecResult` for Basic, prefix and page calls. Errors can report
+  the failing bit offset and field or block index. Short output now returns
+  `BufferTooSmall`. `Truncated` identifies short input.
+- Share ordinary page transforms. Use `encodeApplicationRegisterPage` and
+  `decodeApplicationRegisterImage` for the separate register checksum scope.
+  Both prefix inspectors flag IDs outside 25–43 while retaining the ID and stop.
+- Document public declarations and generate `TEDS/Version.h` from `library.json`,
+  preserving the complete prerelease string in `teds::VERSION`.
+
 - Correct the pre-promptset's recovery, audit, template and evidence checks.
   TEDS-D058 and D059 refine interrupted writes and paired codec scope.
   Reject omitted public headers in the export list and a missing Location

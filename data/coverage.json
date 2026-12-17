@@ -23,7 +23,7 @@
       "test": "tests/test_foundation.cpp"
     },
     {
-      "id": "legacy-ds2430a-single-node",
+      "id": "application-register-ds2430a-single-node",
       "status": "implemented_image_primitive",
       "test": "tests/test_foundation.cpp"
     },

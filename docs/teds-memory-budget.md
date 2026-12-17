@@ -77,9 +77,8 @@ A node with a one-time-programmable application register differs. 5.1.2
 requires Basic TEDS in that register, and 6.2.2 lets the first page checksum
 cover the register and the page; the DS2430A is the example device. Its
 32-byte EEPROM contributes 31 payload bytes after its checksum, so its logical
-stream is **39 B**, not 31 B or 40 B. This arrangement is normative even
-though the helper names call it legacy; TEDS-D037 renames them to
-application-register names. It must not be applied to DS2431 or DS24B33.
+stream is **39 B**, not 31 B or 40 B. Use `decodeApplicationRegisterImage` for
+this arrangement (TEDS-D037). It must not be applied to DS2431 or DS24B33.
 
 ## 2. Sensor records and selector branches
 

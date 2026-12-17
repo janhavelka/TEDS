@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: MIT
+/// @file
+/// Public portable TEDS API.
 #pragma once
+#include "TEDS/Version.h"
 #include "TEDS/Status.h"
 #include "TEDS/BitStream.h"
 #include "TEDS/BasicTEDS.h"
