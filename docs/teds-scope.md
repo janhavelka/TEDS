@@ -22,10 +22,11 @@ require the other. A caller-owned buffer or file adapter must be sufficient for
 offline TEDS work. SensorCore, FieldCore and MachineCore consume these contracts
 without introducing a dependency on another complete firmware application.
 
-The repository/package is `TEDS`, namespace `teds`, entry header `TEDS/TEDS.h` and CMake target `TEDS::teds`. The [read-only source](reader-api.md) is available. The chip adapter remains planned. Keep the optional OneWireEEPROM
-adapter in an independently selectable target within TEDS: `TEDS::onewire` in
-`adapters/onewire`, off by default (TEDS-D054). A third repository is
-not needed merely to connect the two libraries.
+The repository and package use `TEDS`, namespace `teds`, entry header
+`TEDS/TEDS.h` and CMake target `TEDS::teds`. The [read-only source](reader-api.md)
+is available. The planned OneWireEEPROM adapter stays in this repository as
+target `TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`,
+option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
 
 The TEDS layer must not treat a 32-byte memory page as a universal write unit.
 Physical geometry and transfer rules come from the selected chip profile. The
@@ -130,10 +131,11 @@ wireless communication stacks belong to separately scoped integrations.
 
 ## Implementation sequence
 
-Capacity planning is a required codec operation, independent of writing. Report
-logical bits, rounded logical bytes, mapped storage bytes/pages and remaining
-capacity before a caller commits an update. Use overflow-checked arithmetic and
-caller-supplied limits; a valid template can be larger than either 128 or 512 bytes.
+The codec computes required logical bits, rounded bytes and minimum mapped
+storage before writing. The adapter supplies the available mapped bits from
+the exact device profile, compares the two and reports remaining capacity.
+Use overflow-checked arithmetic and caller-supplied limits. A valid template
+can be larger than either 128 or 512 bytes.
 See the [worked memory budgets](teds-memory-budget.md). A small-memory product
 profile limits what it stores without limiting the portable library's file and
 buffer support.

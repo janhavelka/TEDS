@@ -27,6 +27,11 @@ workflow pins. Record the managed tool version, package identity and license ter
   package and isolated cache. Exercise a synthetic manifest-selected client with the library
   enabled, omitted and, if available, using exactly one reviewed driver. Generate
   configuration from the test manifest and keep generated files disposable.
+- Verify the core builds and tests with no adapter or driver. If shipped, check that
+  the optional binding matches `TEDS::onewire` in `adapters/onewire`, namespace
+  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
+  Check source selection and dependency isolation in the packed client. Keep driver
+  headers out of the core. Reject a second provider in the enabled configuration.
 - Verify version parity, public API documentation, licensing and target source selection. When
   an embedded SDK is available reproduce the linked example from that artifact. Stage 57 owns
   the complete target matrix.

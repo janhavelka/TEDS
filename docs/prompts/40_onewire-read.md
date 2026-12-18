@@ -10,7 +10,7 @@ Consumes: `storage-contract`.
 Read exact physical regions from a reviewed OneWireEEPROM implementation through the optional
 adapter.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R007, TEDS-R011, TEDS-R016, TEDS-R017, TEDS-R022
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R011, TEDS-R016, TEDS-R017, TEDS-R022
 
 ## Source audit
 
@@ -27,28 +27,38 @@ that is not 1451.4 (TEDS-S030, TEDS-D036).
 ## Complete implementation work
 
 - Add the optional target `TEDS::onewire` in `adapters/onewire`, namespace
-  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default. It owns driver
-  error translation, an 8-byte ROM identity type, repeated-read comparison and the
-  blank-device definition per chip profile (TEDS-D054). Share the caller's single
-  reviewed driver provider. Reject conflicting revisions or duplicate providers at build
+  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default. Reuse
+  [stage 39](39_storage-contract.md)'s 8-byte ROM identity type, driver error
+  translation to `ReadStatus`, repeated-read comparison and blank-device definition
+  per chip profile (TEDS-D054). Keep driver headers out of the core. Exclude EPROM
+  devices. Share the caller's single reviewed driver provider.
+  Reject conflicting revisions or duplicate providers at build
   time. Use the same revision's fake transport only in tests. No automatic downloads.
 - Run callbacks in the port owner's serialized context or through its bounded interface.
   Do not bypass the owner, recursively acquire its lease, block on its own queue or extend
   the deadline. Bind one exact ordinary region and carry both generations from stage 39.
   Propagate actual counts, ROM or transport errors and the driver's original diagnostics.
-- Capture selected pages, validate the entire mapping and decode only supported logical
-  content. Test raw extraction independently of template availability. Retain complete
-  unsupported images. Keep the adapter read-only in this stage. Stage 68 owns integration
-  of multiple nodes.
+- For 1451.4 read from address 0 through the final data page. Verify every checksum,
+  even on unused pages that writers fill with zero payload and valid checksums.
+  Preserve nonzero user data. Never silently narrow a capture to a partition.
+  Supply available mapped bits and compare them with the codec's required bits.
+  Validate the entire mapping and decode only supported logical content. Test raw
+  extraction independently of template availability. Retain complete unsupported images.
+  Keep the adapter read-only in this stage. Stage 68 owns multiple nodes. For a node
+  with an application register use [stage 72](72_legacy-register-adapter.md)'s separate
+  read path with the register first (5.1.2, TEDS-S037).
 
 ## Verification and exit criteria
 
 Exercise the real driver over the fake bus on both geometries. Test the final page, wrong
 profile, absence, corruption, short read, failed cleanup, cancellation, unplug, same-ROM
 reattachment and a configuration change after the last read. Interleave two ports and
-verify that failure on one leaves the other valid. Assert zero mutation commands. Build
-with no driver, with the exact provider, and with a deliberately conflicting second pin.
-Only the conflicting build must fail.
+verify that failure on one leaves the other valid. Repeat stage 39's error and count
+cases with driver diagnostics. Detect unequal repeated reads and distinguish verified
+blank media from an idle bus. Corrupt an unused page and check the separate profile
+at a nonzero origin. Assert zero mutation commands. Build and test the core with the
+adapter and driver absent, then enable the adapter with the exact provider. A deliberately
+conflicting second pin must fail.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

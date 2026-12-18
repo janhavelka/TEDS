@@ -24,6 +24,10 @@ a mismatch fails; data after the list in the list node is preserved and not asse
 
 ## Complete implementation work
 
+- Use [stage 40](40_onewire-read.md)'s read-only `TEDS::onewire` path and 8-byte
+  ROM type for every node. Retain its `ReadStatus`, count, original diagnostics and
+  repeated-read comparison per binding. Keep node-list URNs and ROM associations
+  separate from Basic identity.
 - Define a bounded plan mapping each logical extent to the owner, port, ROM, exact profile,
   region, offset and expected source and configuration generations. Reject missing or
   duplicate bindings, cycles, aliases and illegal page ranges before publishing any result.
@@ -31,14 +35,19 @@ a mismatch fails; data after the list in the list node is preserved and not asse
   documented order and no recursive acquisition. Keep one stable capture of each region.
   Recheck all generations including the first after the last transfer. Require a coherent
   snapshot or return an explicit failure.
-- Validate placement, order and checksums before publishing one immutable logical result. Fan
+- For 1451.4 verify every 32-byte page from address 0 through the end of each node's
+  data memory, including unused and skipped data (TEDS-D036). Supply available mapped
+  bits after checksums and node framing and compare to the codec's required bits.
+  Count each selector once. Validate placement and order before publishing one immutable logical result. Fan
   out to sibling channels only after admission. Preserve complete raw captures separately from
-  failed scratch data. Keep writes disabled for unsupported topologies.
+  failed scratch data. This stage authorizes no writes. Withhold admission if the owner
+  reports pending or unresolved maintenance on any member (TEDS-D058).
 
 ## Verification and exit criteria
 
 Alternate two separate sensors and a split record. Change node one during the last read.
-Inject a bad final page, reused ROM on another port, exhausted budget and reconfiguration.
+Inject a bad final page, reused ROM on another port, exhausted budget, reconfiguration
+and a checksum-valid node with an open owner record.
 Prove no partial publication, escaped lease, traffic on the wrong bus or program command. Feed
 the verified result to stage 65.
 

@@ -36,10 +36,13 @@ application-register names; “legacy” stays for pre-2004 drafts (TEDS-D037).
   capture generation. Preserve the original status evidence. Before lock, the application read
   returns volatile register scratchpad bytes. Only confirmed locked state supports a
   persistent-register claim and a 1451.4 Basic TEDS claim (5.1.2). Keep absent,
-  contradictory or unknown status explicit even on a valid checksum. Leave commands to the
-  storage owner. This stage builds images and plans only. Neither the core nor the adapter
-  locks; the owner issues the irreversible OneWireEEPROM lock command after verifying the
-  image, and an unlocked register is reported as data that is not 1451.4 (TEDS-D037).
+  contradictory or unknown status explicit even on a valid checksum. Report unlocked
+  data as outside 1451.4 (TEDS-S033, TEDS-D037).
+- Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage` for offline
+  images and plans only. [Stage 72](72_legacy-register-adapter.md) supplies read-only
+  evidence through `TEDS::onewire`. Neither the core nor the adapter exposes a lock
+  operation. Only the owner may issue the explicit irreversible OneWireEEPROM command
+  after verifying the image.
 - Track draft revision and container provenance separately from the published Edition tags.
   Never infer a draft from DS2430A geometry or retry a failed current-format parse as a draft.
   Preserve unknown bytes even when no semantic view can be published.
@@ -52,7 +55,8 @@ never triggers automatic 2004 dispatch.
 
 Compare identical byte captures with locked, unlocked and unknown status. Reject mixed-source
 assembly even when the additive checksum collides. Check the 39-byte logical image
-independently. Never issue or require an irreversible lock operation for these tests.
+independently, with the eight register bytes first and 31 payload bytes next. Use
+captured status or fixtures. Inspect the API for lock entry points. Tests never lock.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

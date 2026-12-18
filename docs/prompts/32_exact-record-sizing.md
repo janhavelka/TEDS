@@ -27,11 +27,10 @@ for a reader (Figure 7, 6.5, 7.4.12.1; TEDS-S012). Writers fill the rest of the 
 memory after extended selector 1 with zero bits (TEDS-D029). The
 [standards audit](../audit-2026-12-16-standards.md) lists body lengths for every template;
 the largest single-sensor record is Template 28 at 424 bits, 53 bytes (TEDS-S023). Under
-1451.4 the whole data memory belongs to the TEDS; partitions and reservations are
-project-profile inputs (TEDS-S030). Writers fill unused pages with zero payload and valid
-checksums; page subsets, partitions and nonzero origins form a separate, explicitly
-selected profile that is not 1451.4 (TEDS-D036). Keep disputed fields pending until
-confirmed.
+1451.4 the whole data memory belongs to the TEDS from address 0, with a checksum on
+every 32-byte page (5.1.2, 6.2.2, 6.3.1, TEDS-S030). Page subsets, partitions and
+nonzero origins require a separate, explicitly selected non-1451.4 profile (TEDS-D036).
+Keep disputed fields pending until confirmed.
 
 ## Complete implementation work
 
@@ -39,9 +38,14 @@ confirmed.
   reproduce its independent fixtures. A calibration alone cannot size a sensor record.
 - Count Basic identity, selectors, identifiers, dynamic properties, arrays, extensions and
   termination exactly once. Reuse the same bounded traversal for sizing and writing.
-- Report consumed bits, residual bits, rounded bytes and required pages. Never report bits
-  after extended selector 1 as free. Respect explicit partitions, unused space and recovery
-  reservations. Reject overflow or an unresolved extent before writing.
+- The codec computes required bits, rounded bytes, residual bits and minimum pages.
+  Use caller limits offline. The [adapter](39_storage-contract.md) supplies available
+  mapped bits and compares them with required bits on a device. Reject overflow
+  or an unresolved extent before writing.
+- Distinguish minimum size from full 1451.4 output. Preserve deliberate user data,
+  zero-fill the remaining bits and give every unused page zero payload and a valid
+  checksum. Never count the tail as free for a reader or reserve recovery bytes on
+  media. Keep the raw page helpers independent of this writer policy.
 - Support arbitrary caller capacity and statically selected subsets. Add cases for further
   templates as they become available.
 - Report minimum and maximum legal sizes for the verified subset, including mutually exclusive
@@ -57,6 +61,8 @@ one bit short, page crossings and size limits. Exercise 128-byte and 512-byte ex
 without imposing either as a codec ceiling. Test offsets and capacities on both sides of
 31-byte payload boundaries and records ending mid-byte. Compare independently derived bit
 sums against measured traversal and physical occupancy.
+Check every byte through the last unused page and its checksum. Exercise a page subset,
+partition and nonzero origin only under the separate profile. Reject each as 1451.4.
 
 Use bounded synthetic lengths for large-record arithmetic without requiring another codec.
 When the relevant definitions land, add complete concatenated templates, a bridge record if still

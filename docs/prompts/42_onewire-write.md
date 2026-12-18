@@ -15,7 +15,7 @@ first.
 ## Source audit
 
 Require a reviewed driver revision with powered, verified writes for both original chips.
-Use one exact revision for the binding, read adapter, write adapter and fake transport.
+Use one exact revision for the binding, `TEDS::onewire` reads and writes and fake transport.
 If the pin changes, repeat stage 40 before accepting the write results.
 
 ## Complete implementation work
@@ -23,40 +23,67 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - Accept only a separately enabled, owner-authorized maintenance operation. Reject expired
   permissions, invalid masks, insufficient power or time, unsupported regions, missing
   backup and stale plans before bus traffic when detectable from the supplied inputs.
+  Refuse a new transaction if the target has pending or unreadable recovery state.
   Exclude third-party provisioning, controls, OTP, locks and secrets.
+- Recheck [stage 41](41_maintenance-plan.md)'s entire ordered plan against current
+  footprints, allocation, permission, protection, power, time and wear before mutation.
+  For multi-page edits include invalidation and final page 0 even if only pages 2 and
+  3 change. Refuse an unavailable page 0, unsupported order or a driver that cannot
+  bound and report each possible attempt before issue. No on-media commit marker.
 - Under the serialized owner, compare a fresh complete image with the immutable preimage.
   Refuse any discrepancy, even with an unchanged ROM. Recheck port, ROM, profile,
-  connection and configuration generations, permission and remaining budget before each
-  unit through the driver or owner callback. Do not insert reads into the driver's
+  connection and configuration generations, permission, protection and remaining
+  budget before each unit through the driver or owner callback. Do not insert reads into the driver's
   scratchpad authorization sequence.
 - Use verified driver operations. On cancellation stop new work and let the driver retain
   power and exclusive access through an admitted copy. Track physical attempts, verified
   progress, uncertain ranges, primary failure and cleanup status separately.
-- Require durable owner acknowledgement of the [pending operation and both images](../consumer-integration.md#identity-and-write-safety)
-  before mutation. Record a possible attempt before issuing each unit. If persistence
-  fails, stop new work and retain any pending state. For multiple pages compare the
-  complete temporary page 0 with the plan and confirm its checksum fails before
-  touching other pages. Verify each other changed page, then the final page 0.
-  Skip invalidation for a single page (TEDS-D038, TEDS-D058).
+- Before mutation require durable owner acknowledgement of the [pending operation](../consumer-integration.md#identity-and-write-safety),
+  target binding, both generations, complete original and approved bytes and ordered
+  plan. The owner durably records each possible attempt and affected range before
+  issue, then persists progress and unresolved driver effects. If persistence fails,
+  stop new work and retain the last durable state across restarts.
+- For multiple pages write the planned invalid page 0. Match the complete readback to
+  that temporary page and confirm checksum failure before touching other pages.
+  Write and verify each other changed page against the approved copy, then write and
+  verify the approved page 0 last. For a single-page change write and verify only
+  that page, without invalidation. A no-op issues no write (TEDS-D038, TEDS-D058).
 - Read back the entire ordinary image in the same generation. Require byte-for-byte
   equality with the approved immutable copy (TEDS-D054), integrity and independent format
-  checks before allowing the caller to retire the backup. Otherwise retain recovery
-  evidence. Never retry a possible copy, restore automatically or report an uncertain
-  write as successful. After restart keep admission blocked until fresh authorization,
-  target revalidation, resolution of driver effects and verification of the exact
-  original or approved image. Stage 69 adds extension-specific recovery. Only that
-  explicit path may restore a verified blank backup. It cannot publish a port snapshot.
+  checks for formatted images. Never compare with a digest or recomputed image.
+  Only the owner may durably close and retire the backup after verified completion
+  with no uncertain effects.
+- Block admission while pending or if the record is unreadable. After interruption
+  require explicit reconciliation under fresh authorization, target revalidation and
+  a complete readback in one stable generation. Only OneWireEEPROM can resolve
+  chip-specific uncertainty, even when bytes match. Close only for the exact approved
+  or original bytes with applicable integrity and format checks. Otherwise stay pending.
+  Never automatically replay or restore. Restoration requires separate approval and
+  the same safeguards. Only [stage 69](69_extension-recovery.md) may restore a proven
+  blank backup. A blank result cannot publish a port snapshot.
 
 ## Verification and exit criteria
 
-Inject faults at each unit before staging, during copy, at release, during verification and
-at final decode. Include no-op, content change after planning, replacement between units,
-configuration-only changes, cancellation during hold and a lost response after copy. Make
-one unexpected neighboring byte change while preserving a valid checksum. Prove the final
-comparison rejects it. Restart after the final copy but before acknowledgement for
-single- and multi-page changes. Test persistence failure, an incorrect temporary
-page and a checksum-valid partial copy. Check exact traces, backup retention and
-zero automatic replay.
+Run both geometries. Check no-op and stale content before execution. For a pages 2 and 3
+edit prove both page 0 checks precede mutation. Deny either operation or the order and
+require zero writes. Inject an incorrect temporary page with a bad checksum and one with
+a valid checksum. Neither may advance. Change a neighboring byte while preserving a valid
+checksum and show that the immutable full-image comparison rejects it.
+
+Inject faults at every unit before staging, during copy, at release, during verification
+and at final decode. Include replacement, configuration change and cancellation during
+hold. For single- and multi-page changes exercise the following TEDS-D058 cases.
+
+- Fail persistence at initial save, before a unit, after a possible copy and at closure.
+  Assert no unrecorded attempt, no further writes and retention of pending evidence.
+- Restart after a [checksum-valid partial copy](69_extension-recovery.md#verification-and-exit-criteria)
+  and after loss of the final acknowledgement. Use the synthetic vector independently of 69.
+  Include an uncertain single-page copy with exact approved bytes and no invalidation.
+  Confirm admission stays blocked despite matching checksums, bytes or successful decode.
+- Trace explicit reconciliation of original, approved and neither outcome. Deny fresh
+  authority, change the target, lose the record or leave driver effects unresolved and
+  require continued refusal. Check exact traces, retained backups and zero automatic
+  replay. No pending state may publish a trusted snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

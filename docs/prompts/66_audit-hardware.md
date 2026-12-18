@@ -28,11 +28,22 @@ OneWireEEPROM tag that the bench firmware in TEDS examples pins (TEDS-D056).
 - Begin with any completed campaign from 62–65, including an independently verified Class 1 or
   multi-node setup. Revisit as each new setup becomes available. Check electrical conformance
   separately from reader and editor results.
+- For [stage 65](65_hil-multi-node.md) verify topology, cable length, supply or pull-up,
+  node count, node order and each ROM identity against the original setup record
+  (TEDS-D040). Restrict the verdict to that configuration. Independently compare
+  measured levels and timing at the recorded points and load with the applicable
+  interface and part limits. Check instrument records, sources and margins.
+- For [stage 63](63_hil-maintenance.md) check both page 0 operations in the approved
+  plan and actual traces where applicable. Review the durable record, verification,
+  separately authorized restoration and blocked admission during recovery (TEDS-D058).
+  Keep simulation evidence separate from bench observations.
 
 ## Verification and exit criteria
 
 Require traceable results from original inputs and an explicit consumer readiness verdict.
 Distinguish linking, controlled bench use and adoption by a specific product.
+Reject electrical claims based only on a configuration log or successful decode.
+List missing measurements and failed limits for each setup.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

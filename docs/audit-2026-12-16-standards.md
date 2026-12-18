@@ -105,10 +105,10 @@ The repository and tutorial values match for every template they cover.
 
 | ID | Sev | Repository | Standard | Owner |
 | --- | --- | --- | --- | --- |
-| TEDS-S030 | medium | Pages may be selected, partitioned or foreign; plans may start at a nonzero page. | TEDS starts at the first byte of the node's data memory, all data memory is checksummed in 32-byte pages and the remainder belongs to the TEDS (5.1.2, 6.2.2, 6.3.1). Partitions are a project profile, not 1451.4. | P4, stages 39–41 |
-| TEDS-S031 | medium | Stage 69 plans an on-media commit marker. | No clause permits data outside the template grammar. A reader detects invalid data only by a page checksum or selector 16383. | P4 |
+| TEDS-S030 | medium | Pages may be selected, partitioned or foreign; plans may start at a nonzero page. | TEDS starts at the first byte of the node's data memory, all data memory is checksummed in 32-byte pages and the remainder belongs to the TEDS (5.1.2, 6.2.2, 6.3.1). Partitions are a project profile, not 1451.4. | P4 plan, stages 32 and 39–41 |
+| TEDS-S031 | medium | Stage 69 plans an on-media commit marker. | No clause permits data outside the template grammar. Page checksums cannot establish completion of a write (TEDS-D058). | P4 plan, stages 41–42 and 69 |
 | TEDS-S032 | medium | Multi-node rules and a terminator are required. | Defined in 4.1, 4.2.2, 6.2–6.4 and Figures 5–6. There is no terminator; reading ends with the Node-List. The count field and the position of the list node's own data are ambiguous. | Stage 37 |
-| TEDS-S033 | low | Application-register provisioning scope open. | A conforming image needs the irreversible lock (5.1.2). | P4 |
+| TEDS-S033 | low | Application-register provisioning scope open. | A conforming image needs the irreversible lock (5.1.2). | P4 plan, stages 36 and 72 |
 | TEDS-S034 | low | Class 1 is a shared connection; bridge fixture for Class 1. | Class 1 is sequential with reversed polarity and three topologies; Class 2 is separate with positive levels (8.1–8.5, Tables 17–20). The bridge is the Class 2 example. | Stages 62, 64 |
 | TEDS-S035 | low | “URN” names a template registry identifier. | URN is the 64-bit node identity (3.1, 5.4). | P6 |
 | TEDS-S036 | low | DS28E05 listed without a note. | The MMI uses standard speed only (8.5.1.3, Table 20). | P6 |
@@ -154,6 +154,11 @@ P2 assigned S040–S041 to the shared envelope in 45 and class-specific
 work starting in 77. Stages 38, 49 and 50 require S060 paired vectors
 under D059. Codec implementations and parity results remain pending.
 
+[P4](reports/pre/P4.md) aligned the whole-memory profile (S030), recovery
+without a marker (S031) and read-only register evidence (S004, S033, S037).
+The numbered stages still own zero fill, driver integration and recovery
+tests. Neither the core nor the adapter may expose a lock operation.
+
 The [pre-promptset recheck](audit-2026-12-16.md#recheck-of-the-pre-promptset)
 refines S031 with D058 and S060 with D059. A checksum cannot prove transaction
 completion, and 21451-1 has no codec. For S042 the [2024 inventory](../data/records-1451-0-2024.json)
@@ -162,8 +167,8 @@ and checker now distinguish Location and Title from Geographic Location.
 | Status | Findings |
 | --- | --- |
 | Fixed in code | S001: special first values stop at bit 14 (TEDS-D025). P1 flags out-of-range IDs (S003, D041) and names both application-register helpers explicitly (S004, D037). |
-| Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S034–S037, S040, S042, S043, S047, S049, S061–S065, S067, S068 |
-| Decided, implementation pending | S002 (TEDS-D027); S004 lock evidence (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038); S032 (D035); S033 (D037); S034 fixture (D040); S041 (D042); S044 (D044); S045, S046 (D045); S048 companion structure at the first 1451.0 entry point (P1 documented D043); S047 (D047); S050 (D046); S060 (D039); S066–S068 (D048) |
+| Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S030–S031, S033–S037, S040, S042, S043, S047, S049, S061–S065, S067, S068 |
+| Decided, implementation pending | S002 (TEDS-D027); S004 lock evidence (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038 and D058); S032 (D035); S033 (D037); S034 fixture (D040); S041 (D042); S044 (D044); S045, S046 (D045); S048 companion structure at the first 1451.0 entry point (P1 documented D043); S047 (D047); S050 (D046); S060 (D039); S066–S068 (D048) |
 
 Found while applying the corrections: Table A.5 prints 350 bits as the
 Template 28 maximum, while its listing allows 355 (the listing governs,

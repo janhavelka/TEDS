@@ -111,7 +111,10 @@ bit offset, width in bits and value. They return `Status` directly.
   mapping. It verifies every page before copying any payload. Both destination
   and view remain unchanged on error. Per page budget 32 raw and 31 logical
   bytes when retaining both. A single-page reader may use `decodePage`.
-  Unused, register, foreign or unselected pages must stay outside the input.
+  For a full 1451.4 simple mapping include every data page from address 0,
+  even unused pages. Page subsets, partitions and nonzero origins belong to
+  a separate explicitly selected profile outside 1451.4 (TEDS-D036).
+  Keep foreign and register regions out of this simple mapping.
 - For an offline inverse, `encodePagedImage` accepts a nonempty multiple of 31
   bytes and writes 32 bytes per block into a separate buffer. Preserve unknown
   tails yourself. There is no implicit fill. Both transforms reject overlapping

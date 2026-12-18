@@ -29,14 +29,18 @@ primitive.
 
 - Use 8's page baseline, 9's source and role matrix for the separate node clauses
   and 75's reviewed selector dispatch. Stage 12 supplies no selector meanings.
-- Implement topology validation, mapping and exact capacity calculation before copying data.
+- Validate topology, mapping and exact logical bit requirements before copying data.
+  Check these against caller-supplied spans offline. Stage 68 supplies and compares
+  the available mapped bits on a device.
   Carry the original node order, source generations, region identities and integrity evidence.
 - Cap node count and traversal length. Detect a missing or duplicate device, loops, overlap,
   out-of-range links and replacement. Validate the entire selected set before publishing or
   planning edits.
 - Define a bounded assembly plan for an owner-supplied set of immutable region captures. Bind
   each span to its node identity, physical offset and length, generation, logical order and
-  checksum scope. Validate list overhead and excluded regions. Keep ordinary multidrop
+  checksum scope. Validate list overhead and excluded regions. Under TEDS-D036 check
+  the whole data memory of each 1451.4 node from address 0, including checksums on every
+  32-byte page, even where logical assembly skips data. Keep ordinary multidrop
   discovery separate from the topology of one logical transducer.
 - Provide independent fixture tests using this plan without the hardware driver. Include a
   crossed ROM association, overlapping metadata, a duplicate logical extent and two unrelated
@@ -45,8 +49,9 @@ primitive.
 
 ## Verification and exit criteria
 
-Test valid discontiguous pages, a bad final checksum, stale node, truncated Node-List, overflow
-and insufficient capacity. Prove the failed capture cannot appear as a single-node port snapshot.
+Test discontiguous page subsets only under an explicitly selected non-1451.4 profile.
+Test a bad final checksum, stale node, truncated Node-List, overflow and insufficient
+capacity. Prove the failed capture cannot appear as a single-node port snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

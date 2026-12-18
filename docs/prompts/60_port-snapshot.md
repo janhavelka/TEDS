@@ -36,6 +36,9 @@ for this example. Keep private code and product policy out of the library.
 - Model two independent ports, one feeding multiple channels. Recheck both generations
   before publication and at use. Demonstrate rejection of stale results after unplug,
   same-device reconnection, a changed ROM or Basic identity and changed declarations.
+  Simulate an interrupted write with valid checksums. While the [owner record](../consumer-integration.md#identity-and-write-safety)
+  is pending or unreadable, withhold normal admission across restart, including for
+  matching bytes (TEDS-D058). Use synthetic state without requiring the write adapter.
   Leave unrelated channels valid. The application owns invalidation and re-admission.
 - Show a local owner operating outside acquisition and control deadlines. A remote client
   uses an immutable port snapshot, sequence, freshness, health and calibration revision from

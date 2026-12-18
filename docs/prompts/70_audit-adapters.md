@@ -20,21 +20,50 @@ evidence. Use the actual pinned driver, including the test transport, for suppor
 
 ## Complete implementation work
 
-- Trace region permissions and profile selection through each public entry point. Prove
-  read-only paths cannot escalate. Check consistency between physical regions, logical
-  records, declared containers and remote port snapshots.
+- Trace region permissions and profile selection through each public entry point.
+  Check one `TEDS::onewire` target, the [stage 39 contract](39_storage-contract.md),
+  translation to `ReadStatus` with transfer counts, repeated reads and blank evidence.
+  Check the adapter compares available bits with codec requirements. Inspect full
+  1451.4 page coverage and separate subset, partition and nonzero-origin cases.
+  Compare regions, logical records, declared containers and available port snapshots.
 - Independently reproduce an interrupted read and, where available, a partial write and
   same-ROM replacement. Compare observed effects against the original preimage and per-unit
   journal. Verify generation, lease and permission checks during cleanup.
+- For each delivered ordinary or extension writer follow [41](41_maintenance-plan.md)
+  through [42](42_onewire-write.md) and, when available, [69](69_extension-recovery.md).
+  Reconstruct the physical footprints for an edit limited to pages 2 and 3. Check
+  permission, protection, power, time and wear for both page 0 operations. Reject
+  unavailable page 0 or unsupported order before mutation. Require exact readback of
+  the planned invalid page 0 and checksum failure before other writes, verification
+  of each other changed page, then the approved page 0 last. Check single-page writes
+  skip invalidation. Verify against the complete immutable approved copy byte for
+  byte, never a digest or recomputed image.
+- Check the [owner record](../consumer-integration.md#identity-and-write-safety)
+  predates mutation. Trace target, original and approved bytes, plan and possible
+  effects across restart. Require durable recording before each attempt and closure
+  only after driver resolution, exact readback and applicable integrity and format
+  checks. Keep chip recovery with OneWireEEPROM. Reject on-media commit markers.
 - Audit multi-node, application-register and draft paths independently when available.
-  Run isolated provider and disabled builds. Resolve defects at the responsible stage and
-  repeat affected checks. Reopen this audit for newly delivered paths.
+  Prove read-only paths cannot escalate. Inspect both public APIs and command traces.
+  Neither the core nor adapter exposes a lock operation, stage 72 is read-only and
+  no test locks a device. Run isolated provider and disabled builds.
+  Resolve defects at the responsible stage and repeat affected checks. Reopen this
+  audit for newly delivered paths.
 
 ## Verification and exit criteria
 
 Produce an operation-by-operation verdict for each tested revision. Include duplicate driver
 detection, one lost source, unavailable storage and an invalid checksum. A successful subset
 review cannot close missing extension, physical, release or external-editor evidence.
+
+For each available writer independently inject persistence failure before and after a
+possible copy, lost final acknowledgement and an uncertain single-page copy with
+matching readback. Reproduce the [checksum collision](69_extension-recovery.md#verification-and-exit-criteria)
+even without extension support. Check no unrecorded write, no automatic replay and
+no admission while pending or unreadable. Require fresh authorization, target checks,
+resolution of driver effects and explicit reconciliation of the exact approved or
+original image after interruption (TEDS-D058). Check separate authorization for
+restoration and that a proven blank restoration never becomes a trusted snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

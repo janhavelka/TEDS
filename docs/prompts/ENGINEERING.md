@@ -29,20 +29,46 @@
    owner's serialized context or its bounded interface. Avoid recursive leases,
    waiting on the same executor and hidden retries. One deadline covers the
    operation. Keep memory work outside acquisition and control deadlines.
-7. Preflight maintenance against an immutable complete backup. Merge authorized
-   logical bits into the original image, update applicable checksums and verify
-   the physical extent. Leave programming units and uninterrupted copy power to
-   the driver. Recheck targets before every unit. Require an exact full readback
-   in the same generation. Verify the format before retiring the backup for a
-   formatted target. Only [explicit recovery](69_extension-recovery.md) can
-   retire a verified blank preimage as restored blank. Never admit it as TEDS.
-   Preserve failed, partial and uncertain outcomes without automatic replay.
-   The owner supplies authorization, durable recovery and application policy.
-   The approved image is an immutable copy compared byte for byte at
-   verification (TEDS-D054). Follow the [owner recovery contract](../consumer-integration.md#identity-and-write-safety)
-   for every write (TEDS-D038, TEDS-D058). Preflight both temporary and
-   final operations. An open transaction blocks admission even when every
-   checksum passes. Never infer completion from a valid page.
+   The core builds and tests without the adapter or driver headers. The adapter
+   owns the 8-byte ROM type, translation to `ReadStatus` with transfer counts,
+   repeated-read comparison and blank-device definition per chip profile.
+   EPROM devices are out of scope.
+7. For 1451.4 check the whole data memory from address 0 in checksummed
+   32-byte pages. Writers fill unused pages with zero payload and valid checksums.
+   Page subsets, partitions and nonzero origins require an explicitly selected
+   non-1451.4 profile (TEDS-D036). The codec computes required bits. The adapter
+   supplies available mapped bits and compares. Use [stage 39](39_storage-contract.md)
+   for page size, write granularity, physical footprint, erased value, OTP and
+   lock state. Where a node has an application register, put it first in the
+   logical image and require confirmed lock for 1451.4. The adapter only
+   reads the regions and reports lock state. Report unlocked data as outside
+   1451.4. Neither the core nor adapter exposes a lock operation. Only the owner
+   may issue the irreversible OneWireEEPROM command after image verification.
+   Tests never lock (TEDS-D037).
+8. Merge only authorized bits into a copy of the complete backup and update
+   checksums. Preflight permission, protection, power, time and wear for every
+   physical footprint. For multiple changed pages verify the exact planned
+   invalid page 0 and checksum failure before writing and verifying the other
+   changed pages, then write and verify approved page 0 last. Count both page 0
+   operations even when its final bytes are unchanged. Refuse unavailable page 0
+   or unsupported order before mutation. For a single page skip invalidation.
+   Recheck targets before every unit. Leave programming units, uninterrupted
+   copy power and chip recovery to the driver.
+9. Follow the [owner recovery contract](../consumer-integration.md#identity-and-write-safety)
+   for ordinary and extension writes (TEDS-D038, TEDS-D058). No on-media
+   commit marker. Before mutation the owner durably records the target,
+   original and approved bytes and pending operation. Persist each possible
+   attempt before issue and retain uncertain effects across restarts. Verify
+   full readback in one stable generation byte for byte against the immutable
+   approved copy, never a digest or recomputed image (TEDS-D054). Require
+   integrity and format checks and resolved driver effects before closure.
+   After interruption block admission until explicit reconciliation under
+   fresh authorization. Matching bytes or valid checksums cannot resolve
+   driver uncertainty. Never replay automatically. Only [stage 69](69_extension-recovery.md)
+   may reconcile a proven blank preimage as restored blank. Never admit it as TEDS.
+10. Record the [multi-node setup](SILICON.md) and limit claims to that
+    topology, cable length, supply or pull-up, node count, order and ROMs.
+    Compare measurements with applicable limits separately (TEDS-D040).
 
 See [reader API](../reader-api.md), [format baseline](../format-baseline.md)
 and [consumer boundaries](../consumer-integration.md).

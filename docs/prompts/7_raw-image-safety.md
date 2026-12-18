@@ -23,8 +23,9 @@ docs/teds-memory-budget.md. Use caller-supplied page windows.
   Preserve every unknown byte, residual bit, page checksum and unused region when passing
   through a captured image.
 - Exercise four-page and sixteen-page captures and arbitrary selected subsets. Separate
-  logical payload and physical footprint and reject guessed padding or assumed full-chip
-  allocation.
+  logical payload and physical footprint. Never infer allocation from a raw dump.
+  Label subsets, partitions and nonzero origins as an explicitly selected non-1451.4
+  profile. The 1451.4 profile covers all data pages from address 0 (TEDS-D036).
 - Test paired corruptions whose additive changes cancel. Separate checksum validity from
   structural, semantic and identity evidence. Recompute examples with a nonzero page origin,
   spare bytes that are not zero and explicitly unselected foreign pages.

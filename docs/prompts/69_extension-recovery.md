@@ -27,58 +27,77 @@ completed. Independent readers have no access to the owner's pending state
 
 ## Complete implementation work
 
-- Separate a genuinely blank target from a recognized committed image. Require a full verified
-  ordinary-region read, exact erased-state evidence and trusted owner enrollment for blank
-  media. For updates require a complete matching owner identity, expected ROM and committed,
-  recognized extension. Refuse third-party, unknown, corrupt or uncommitted inputs on normal
-  paths.
-- Require durable owner acknowledgment of the exact backup and the owner-held recovery
-  record before the first write. Bind both to port, ROM, profile, connection and
-  configuration. Include physical checksums and both page 0 operations for multi-page
-  changes in 128-byte and 512-byte plans. Reject unsupported transition orders.
-- For multi-page changes verify the planned invalid page 0 before the other pages and
-  write the final page 0 last. A torn copy can restore a valid checksum prematurely.
-  Validate the entire physical postimage and logical record in the same
-  generation before allowing the owner to retire either artifact. Expose actual per-unit
-  attempts, including uncertain or restorative writes.
+- Use the profile-specific blank definition from `TEDS::onewire`, verified presence, complete
+  ordinary-region read and trusted owner enrollment for blank media. For updates require
+  the owner to confirm identity, expected ROM, recognized extension and no pending work.
+  Refuse third-party, unknown, corrupt or uncommitted inputs on normal paths.
+- Use [stage 41](41_maintenance-plan.md)'s plan and stage 42's executor for both
+  geometries. Preflight every physical footprint, including both page 0 operations
+  even for changes confined to pages 2 and 3. Check allocation, permission, protection,
+  power, time and wear. Reject unavailable page 0 or unsupported order before mutation.
+- Require durable acknowledgement of the [owner record](../consumer-integration.md#identity-and-write-safety)
+  before mutation. Keep the port, ROM, profile, region, both generations, complete
+  original and approved bytes and pending plan across restarts. Persist every possible
+  attempt and range before issue and record outcomes, including uncertain effects and
+  restoration attempts. On persistence failure stop new work and retain the record.
+- For multiple pages write the planned invalid page 0 and verify all its bytes and
+  checksum failure. Then write and verify each other changed page and finally the
+  approved page 0. For a single page write and verify it without invalidation. Match
+  the entire physical readback byte for byte to the immutable approved copy in one
+  stable generation (TEDS-D054). Never substitute a digest or recomputed image.
+  Require integrity and format checks for formatted outcomes and resolution of
+  driver effects before durable owner closure.
 - Model an explicit, authorized recovery route that revalidates the original target and
   backup. A moved or changed device cannot silently inherit a transaction. An unreadable
   owner-held recovery record leaves all affected ports unverified until resolved. Never
   auto-replay. Keep durable storage and policy out of the codec.
 - An open owner-held recovery record blocks normal admission even if a torn last unit
-  decodes. Reconcile only the exact intended or original image after reauthorizing the
-  binding.
-  Verify the complete physical readback in one fresh, stable generation. Resolve all
-  uncertain driver effects before closing recovery. Check format and integrity for
-  formatted outcomes. For an explicitly authorized return to a proven blank preimage,
+  decodes. Reconcile only the exact approved or original image after fresh authorization
+  and binding checks. Verify the complete physical readback in one fresh, stable
+  generation. For an explicitly authorized return to a proven blank preimage,
   require the original enrollment and profile-specific erased-state and presence
   evidence over the entire region. Report restored blank separately. Never publish it
   as a valid port snapshot or infer blank state from an idle bus.
-- Matching bytes cannot resolve an uncertain DS24B33 copy. Follow the pinned driver's
-  device-specific recovery procedure under fresh owner authorization. Require a reviewed
-  backup, bounded wear budget, fresh staging of the same data at the same location and
-  independent verification for every required operation. Disable equal-data skipping
-  for those operations. Refuse recovery if unsupported or underbudgeted. Retain the
-  original outcome and record each additional programming attempt.
+- Matching bytes cannot resolve an uncertain copy. OneWireEEPROM owns chip-specific
+  recovery, including any DS24B33 staging, copy and verification sequence. Require its
+  reviewed procedure, fresh owner authorization and sufficient budget. Never skip a
+  required driver operation on byte equality. Preserve the original outcome. Any
+  restorative or driver-required write needs separate authorization, full preflight
+  and durable attempt tracking.
+  Leave recovery open if unsupported, underbudgeted or unverifiable.
 
 ## Verification and exit criteria
 
 Interrupt before, during and after each programming unit, state change, checksum and cleanup.
-Reboot, reconnect, move or swap the part. Test failed backup persistence, a torn page 0
-write, hidden data changes and failed restoration. Require the owner to withhold
-admission while pending, even after the last copy completes without acknowledgement.
+Reboot, reconnect, move or swap the part. Test a torn page 0, hidden data changes
+and failed restoration. For 128-byte and 512-byte plans changing only pages 2 and 3,
+check both page 0 operations in the trace and refuse either unavailable operation or
+unsupported order with zero mutations. A mismatched invalid page must halt the update.
 Real provisioning still requires a reviewed layout, registered identity, authorization
 and independent interoperability evidence.
 
 Exercise a synthetic checksum collision. Start a zero-filled 32-byte page with
 decimal bytes 239 and 17 at offsets 0 and 1. Set byte 0 to 238 to invalidate it.
 Setting byte 8 to 1 now restores a zero sum modulo 256, although the intended page
-has byte 0 equal to 237 and bytes 8 and 16 both equal to 1. Check all four sums.
-This tests the checksum limit without assuming a particular chip's programming order.
+has byte 0 equal to 237 and bytes 8 and 16 both equal to 1. Check the four sums
+modulo 256 (0, 255, 0, 0) and `decodePagedImage` outcomes. The partial page passes
+the checksum but differs from both saved copies. Reboot with that page pending and
+reject closure. This vector assumes no chip programming order.
+
+Repeat [stage 42's persistence and restart cases](42_onewire-write.md#verification-and-exit-criteria)
+for the extension (TEDS-D058). Fail initial save, per-unit persistence and final close.
+Verify zero mutation before durable acknowledgement and no new work after failure.
+Lose the final acknowledgement on single- and multi-page changes. Include an uncertain
+single-page copy whose bytes match the approved copy. Require retained images and
+possible effects, blocked admission and no automatic replay across restarts. Keep
+admission blocked on an unreadable record, mismatched target or unresolved driver
+outcome. Check explicit reauthorized reconciliation for both exact outcomes.
 
 Test a valid-looking last unit with an open owner record, a verified blank restoration,
 an absent target returning erased-looking bytes, and an uncertain copy with matching
 readback. Reject recovery without a supported procedure, budget or new authorization.
+If the pinned driver requires fresh staging of identical data at the same location,
+verify that its trace includes each required attempt and independent verification.
 Verify that an unchanged page cannot bypass a required recovery operation.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

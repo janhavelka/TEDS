@@ -18,10 +18,11 @@ tables and text.
 
 ## Reading the capacity result
 
-`planPagedStorage(logicalBits, pageCount, plan)` rounds the record up to
+`planPagedStorage(edition, logicalBits, pageCount, plan)` rounds the record up to
 `logicalBytes`. Each selected page contributes 31 bytes to `payloadBytes`.
 `pagesRequired` rounds the record up to whole payload blocks and
-`physicalBytesRequired` counts those pages including checksum bytes.
+`physicalBytesRequired` counts those pages including checksum bytes. This
+minimum can be smaller than the full checksummed image required by TEDS-D036.
 Check `fits` first. Only a fitting record has usable free space, given by
 `freeWholeBytes` plus `freePartialBits` additional bits. Both fields are zero
 on a non-fit. For example, 3964 and 3968 bits each require 512 physical bytes.
@@ -68,8 +69,8 @@ columns assume one sensor and no node list. 1451.4 assigns the whole data
 memory of a node to its TEDS (5.1.2, 6.2.2, 6.3.1); an application-specific
 partition is a project profile outside the standard. The 1451.4 profile
 checksums every page from address 0 and fills unused pages with zero payload
-and valid checksums; a partition is a separate, explicitly selected profile
-(TEDS-D036). Multi-node arrangements
+and valid checksums. Page subsets, partitions and nonzero origins require
+a separate, explicitly selected non-1451.4 profile (TEDS-D036). Multi-node arrangements
 need their own node-list budget. The standard defines no per-page link byte,
 and this mapping assumes none.
 

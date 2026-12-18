@@ -24,16 +24,27 @@ applicable registration.
 
 ## Complete implementation work
 
-- Use a permitted editable test image. Save the complete original externally and verify
-  it can be recovered. Check the proposed data and checksum changes, touched physical
-  units and worst-case cycle count including restoration. Restrict changes to the agreed
-  extent. Exclude controls, locks, OTP and third-party provisioning.
+- Review the [stage 41 plan](41_maintenance-plan.md) for a permitted editable image.
+  Verify the complete external backup and immutable approved post-image. Check every
+  physical footprint against permission, allocation, protection, power, time and wear,
+  including restoration. Budget both page 0 operations for a multi-page update even
+  when only pages 2 and 3 change. Reject unavailable page 0 or unsupported order
+  before mutation. Exclude controls, locks, OTP and third-party provisioning.
+- Require the [durable owner record](../consumer-integration.md#identity-and-write-safety)
+  before mutation through `TEDS::onewire`. Retain the target, original and approved
+  bytes, pending plan and possible driver effects across restarts. Confirm the owner
+  records each attempt before issue. Stop new work on persistence failure (TEDS-D058).
 - Recheck port, ROM, profile and both generations before each mutation through the stage 42
   path. Capture actual attempts, verified progress, power handoff, hold, voltage at the
-  memory and cleanup. Read back the entire image and compare it with the plan. Validate
-  the updated port snapshot independently.
-- Restore the original only after a known successful test, within the authorized scope and
-  remaining wear budget. Verify the full restored bytes and account for restoration attempts.
+  memory and cleanup. For multiple changed pages verify the exact planned invalid
+  page 0 and checksum failure before writing and verifying the other changed pages,
+  then write and verify approved page 0 last. A single-page change skips invalidation.
+  Compare the full readback byte for byte with the immutable approved copy in the same
+  generation. Check integrity and format before durable owner closure. Validate the
+  updated port snapshot independently.
+- Restore the original only after a known successful test, with separate authorization,
+  a new plan, the same safeguards and remaining wear budget. Verify the full restored
+  bytes and account for restoration attempts.
   Stop on any mismatch, target change or uncertain outcome. Preserve the backup for
   explicit recovery. Use simulation for deliberate interruptions unless approved separately
   on sacrificial hardware.
@@ -42,8 +53,13 @@ applicable registration.
 
 Check before, intended, observed and restored images byte for byte, including untouched pages
 and padding. Record electrical margins for the measured setup, results from an independent
-reader and separate editor coverage where available. Never retry an uncertain copy. Report
-any stage 69 extension evidence separately from generic scratch maintenance.
+reader and separate editor coverage where available. Compare the stage 42 traces for
+pages 2 and 3, denied page 0, failed persistence, a checksum-valid partial copy, lost
+final acknowledgement and an uncertain single-page copy. Label simulated cases.
+Require blocked admission across restart until fresh authorization, target revalidation,
+driver resolution and explicit reconciliation of the exact approved or original image.
+Matching bytes alone cannot clear uncertainty. Never replay automatically. Report any
+stage 69 extension evidence separately from generic scratch maintenance.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -15,14 +15,33 @@ exact memory operations and returns precise errors. The chip driver owns
 programming row geometry; the TEDS codec owns format placement and checksums.
 A file/RAM adapter uses the same logical interface without hardware.
 
-The optional OneWireEEPROM adapter is not implemented yet; it will be target
+The planned OneWireEEPROM adapter is target
 `TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`, selected by
-`TEDS_BUILD_ONEWIRE_ADAPTER` and off by default (TEDS-D054). It requires
-both reviewed interfaces. Do not invent a dependency pin before a usable
-reviewed revision exists. TEDS owns the format documents and the source
-register; OneWireEEPROM links to a pinned TEDS revision and keeps only chip
-facts. Bench firmware for stages 62–66 lives in the TEDS examples, uses the
+`TEDS_BUILD_ONEWIRE_ADAPTER` and off by default (TEDS-D054). The core builds
+and tests without the adapter or driver headers. The adapter owns the
+8-byte ROM identity type, translation of driver errors to `ReadStatus`
+with the actual transfer count and underlying diagnostics, repeated-read
+comparison and the blank-device definition for each exact chip profile.
+EPROM devices are out of scope. The [comparison pin](prompts/SOURCE_MAP.md)
+provides ROM and CRC helpers only. Require a reviewed chip-access revision
+before binding a driver.
+
+The [region contract](prompts/39_storage-contract.md) reports page size,
+write granularity, the bytes each write physically affects, erased value,
+one-time-programmable (OTP) status and lock state. The codec computes the
+required bits. The adapter supplies the available mapped bits and compares
+the two. IEEE 1451.4-2004 covers the whole data memory from address 0 with
+a checksum on every 32-byte page (5.1.2, 6.2.2, 6.3.1). Writers fill unused
+pages with zero payload and valid checksums. Page subsets, partitions and
+nonzero origins require an explicitly selected non-1451.4 profile (TEDS-D036).
+
+TEDS owns the format documents and the source register. OneWireEEPROM
+links to a pinned TEDS revision and keeps only chip facts. Bench firmware
+for stages 62–66 lives in the TEDS examples, uses the
 optional adapter and pins a OneWireEEPROM tag (TEDS-D056).
+For multiple nodes record the topology, cable length, supply or pull-up,
+node count, order and each ROM. Claim only that setup. Electrical claims
+need separate measurements against applicable limits (TEDS-D040).
 
 ## SensorCore, FieldCore and MachineCore
 
@@ -51,35 +70,59 @@ port snapshot. ROM ID, TEDS identity, port identity and channel identity remain
 distinct. Bind results to the connection/configuration generation and reject
 stale results after replacement.
 
-Before an authorized maintenance write, validate the size, layout, identity,
-permissions, protection and budget for every physical operation. For a
-multi-page change, write and verify page 0 with a deliberately invalid
-checksum, then each other changed page, then the approved page 0. Include
-both page 0 writes even when its final bytes are unchanged. A single-page
-change writes and verifies just that page. There is no on-media commit
-marker. A torn page can pass its checksum and the last acknowledgement can
-be lost after a successful copy (TEDS-D038, TEDS-D058).
+### Ordinary and extension writes
 
-For ordinary and extension writes, the owner persists the complete original
-and approved images, port, ROM, profile, connection and configuration
-generations and pending state before mutation. Record each possible attempt
-before issuing it and preserve unresolved driver effects across restart.
-While pending, withhold normal admission even if the image decodes. After
-interruption require fresh authorization, revalidation of the binding and
-full readback in one stable generation. Resolve driver uncertainty separately.
-Close only on the exact approved or original image with the applicable
-format and integrity checks. Any restoration needs separate authorization.
-Never replay automatically. Independent readers may see an intermediate image.
+The owner approves the ordered plan and an immutable copy of the complete
+physical post-image, including checksums and unchanged bytes. Keep it separate
+from the original and working buffers. A digest or a later encoding cannot
+replace those bytes (TEDS-D054).
 
-Locking an application register is an explicit, irreversible OneWireEEPROM command
-that the owner issues after verifying the image; neither the core nor the
-adapter locks, and the adapter only reports lock state (TEDS-D037).
-Do not write third-party sensors during discovery. Chip-specific programming
-and readback are handled by OneWireEEPROM. Once programming starts, a caller
-timeout or cancellation must not prematurely release programming power or
-bus ownership; uncertain completion is not a verified update. The consumer
-applies a port snapshot only at a safe configuration boundary after checking
-the actual measurement path. Keep memory traffic out of acquisition and
+Preflight size, layout, identity and every physical footprint before mutation.
+Check allocation, permission, protection, power, time and wear for each
+operation and the total. Count changed pages from the final image. An
+unchanged image requires no write. For one changed page write and verify
+only that page, even if it takes several programming units. For multiple
+changed pages follow this order (TEDS-D038, TEDS-D058).
+
+1. Write the planned page 0 with the original payload and a deliberately
+   invalid checksum. Read back the entire page, match the planned bytes
+   and confirm checksum failure before touching any other page.
+2. Write and verify each other changed page against the approved copy.
+3. Write and verify the approved page 0 last.
+
+An edit limited to pages 2 and 3 still needs both page 0 operations.
+Reject an unavailable page 0 or unsupported order before any mutation.
+There is no on-media commit marker or atomicity guarantee. Independent
+readers may see an intermediate image that passes every checksum.
+
+| State | Responsibility and evidence |
+| --- | --- |
+| Before mutation | The serialized owner rechecks the binding and complete preimage. It durably records the pending operation, port, ROM, exact profile and region, edition, connection and configuration generations, complete original and approved bytes and ordered plan. Without acknowledgement the adapter must issue no mutation. |
+| Pending | The owner blocks admission and new transactions. Before each unit it durably records the possible attempt, phase and affected bytes. The adapter reports verified progress, failures, cleanup and uncertain effects for the owner to persist. On timeout, cancellation or persistence failure stop new work. OneWireEEPROM retains the bus and power through any admitted copy. |
+| Verified completion | The adapter reads the full region in the same stable generation, compares every byte with the immutable approved copy and checks integrity and format with the codec. Only with all driver effects resolved may the owner durably close the record and retire the backup. |
+| Interrupted or uncertain | A lost final acknowledgement, failed close or restart with pending work leaves admission blocked. The owner retains both images and every possible driver effect across restarts. An unreadable record blocks all potentially affected ports. Never replay a write automatically. |
+| Reconciliation | Under fresh authorization the owner revalidates the original target and binding. OneWireEEPROM alone resolves chip-specific uncertainty. Matching bytes cannot clear it. Require a full readback in one fresh stable generation and applicable integrity and format checks. The owner may durably close only for the exact approved or original bytes, recording which outcome occurred. Otherwise keep recovery open. |
+
+Any restorative or driver-required recovery write needs separate
+authorization and the same preflight,
+durable attempt tracking and verification. Keep the original recovery
+record until closure. Only [stage 69](prompts/69_extension-recovery.md)
+may reconcile a proven blank preimage as restored blank, with enrollment,
+presence and full profile-specific erased-state evidence. Never admit a
+blank result as TEDS.
+
+### Application register and admission
+
+Where present, the OTP application register precedes main memory in the
+logical image (5.1.2). Only a confirmed lock supports a 1451.4 claim.
+Report unlocked data as outside 1451.4 and preserve unknown status.
+The library builds register images and plans only. The adapter reads
+the regions and reports lock state. Neither it nor the core exposes a lock
+operation. Only the owner may issue the explicit irreversible OneWireEEPROM
+command after verifying the image. Tests never lock a device (TEDS-D037).
+
+The consumer applies a port snapshot only at a safe configuration boundary
+after checking the actual measurement path. Keep memory traffic out of acquisition and
 machine-control deadlines.
 
 No physical port, chip driver, firmware binding or complete TEDS codec is

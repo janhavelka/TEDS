@@ -5,7 +5,7 @@
 | [P1](P1_api-foundations.md) | Status, edition, buffer and version conventions | — | COMPLETE [report](../../reports/pre/P1.md) |
 | [P2](P2_plan-structure.md) | Stage structure, descriptor authority and dependencies | P1 | COMPLETE [report](../../reports/pre/P2.md) |
 | [P3](P3_gates-audit-scope.md) | Machine-readable gates and audit scope | P2 | COMPLETE [report](../../reports/pre/P3.md) |
-| [P4](P4_storage-write-contract.md) | Adapter identity, write and recovery contract | P1, P3 | NOT_STARTED |
+| [P4](P4_storage-write-contract.md) | Adapter identity, write and recovery contract | P1, P3 | COMPLETE [report](../../reports/pre/P4.md) |
 | [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | NOT_STARTED |
 | [P6](P6_evidence-cross-repo.md) | Evidence corrections and OneWireEEPROM alignment | — | NOT_STARTED |
 

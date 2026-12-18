@@ -30,16 +30,19 @@ pins a OneWireEEPROM tag (TEDS-D056).
   separate set of independent sensors on one wire is not a multi-node record. Capture both
   cases and prove the owner cannot accidentally join them.
 - Record the line topology, cable length, supply or pull-up, node count, node order and
-  each ROM identity, and claim only that configuration (TEDS-D040). For electrical
-  claims record the measurement points, instruments, observed values and applicable
-  limits for the selected parts and setup (TEDS-R013). List unmeasured conditions
-  separately. A configuration log alone cannot establish electrical margins.
+  each ROM identity, and claim only that configuration (TEDS-D040). Retain the
+  setup record for each run, including independent sensors sharing the line.
+- For electrical claims record measurement points, instruments and observed values
+  under the tested load. Compare measured levels and timing to applicable interface
+  and device limits. Record the sources, margins and unmeasured conditions separately
+  (TEDS-R013). A configuration log alone cannot establish electrical margins.
 
 ## Verification and exit criteria
 
 Require reproducible decoding of the complete supported record, distinct loss and integrity
 diagnostics and evidence tied to exact reader and firmware revisions. Record unsupported
-configurations separately.
+configurations separately. Hand [stage 66](66_audit-hardware.md) the setup log and
+the measurement comparisons separately. Leave unmeasured electrical claims open.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -9,31 +9,70 @@ Consumes: `audit-raw-foundation`.
 
 Develop a reusable storage contract before the physical memory library is ready.
 
-[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R007, TEDS-R011, TEDS-R012, TEDS-R016, TEDS-R022
+[Requirements](FULL_COVERAGE.md) · TEDS-R004, TEDS-R005, TEDS-R007, TEDS-R011, TEDS-R012, TEDS-R016, TEDS-R022
 
 ## Source audit
 
 Read `include/TEDS/ReadSource.h`, `src/ReadSource.cpp`, [reader API](../reader-api.md)
 and [consumer integration](../consumer-integration.md). Compare the public OneWireEEPROM
-profile and result contracts. Use a host fake here without requiring a driver release.
+profile and result contracts. The [comparison pin](SOURCE_MAP.md) exposes ROM and
+CRC helpers only. Use a host fake here without requiring a driver release.
 
 ## Complete implementation work
 
+- Define the contract for `TEDS::onewire` in `adapters/onewire`, namespace
+  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
+  Stage 40 binds the driver. Keep the 8-byte ROM identity type in the adapter
+  and all driver headers out of the core. Exclude EPROM devices.
 - Define a bounded region binding with one serialized caller, stable port, ROM, exact
   profile, region limits, connection generation and configuration generation. Keep the
   existing synchronous `ReadSource` contract. Bind one address space per source. An
-  application register needs a separate read-only binding.
-- This stage defines the region capability interface that stage 41 consumes (TEDS-D054):
-  page size, write granularity, the bytes one write physically changes, erased value,
-  one-time-programmable and lock state.
+  application register needs a separate read-only binding with observed lock state.
+  Neither the core nor the adapter exposes a lock operation (TEDS-D037).
+- Distinguish the IEEE 1451.4 profile, the whole data memory from address 0 with
+  every 32-byte page checksummed, from the explicitly selected non-1451.4 profile
+  for page subsets, partitions and nonzero origins (TEDS-D036). Include unused pages
+  with zero payload and valid checksums in writer fixtures. The adapter supplies the
+  available mapped bits after overhead and compares them with the codec's required
+  bits. Test this with supplied bit counts, without requiring a sensor codec.
+
+### Region capabilities for stage 41
+
+Report the following for the bound region in the same generation. Use byte units
+and region-relative offsets. Reject an unknown required capability before writing.
+
+| Adapter report | Meaning for the planner |
+| --- | --- |
+| Page size | Physical page size in bytes, independent of the 32-byte format page |
+| Write granularity | Programming unit size and alignment constraints |
+| Physical footprint | For each requested write, all bytes one operation can rewrite, including unchanged neighbors. Expose bounded ranges per unit without issuing a command. |
+| Erased value | Profile-specific erased byte. The adapter defines blank media per profile and requires verified presence and full-region evidence. |
+| One-time-programmable status | Identify OTP regions and exclude them from ordinary writes. |
+| Lock state | Report observed protection over the affected ranges, including unknown state. Never change it. |
+
+Keep allocation, authorization, supported operation order and power, time and wear
+limits explicit in the owner's preflight inputs. Include the constraints and costs
+per footprint. Supply synthetic values in the fake. Stage 42 checks them against
+the reviewed driver. Only the driver splits, merges and programs actual units.
+
+### Transfers and outcomes
+
 - Build a fake owner with a clock, cancellation, terminal callbacks and a trace. Use one
   absolute deadline across chunks. Check both generations before I/O, between transfers,
   after the last callback and again before publication. Detect mutation within a generation
   by holding a stable snapshot or checking a content revision.
-- Map absent device, unsupported profile, transport, integrity, stale source and cancellation
-  outcomes separately. Retain the underlying cause, transferred count and cleanup result.
-  Model partial and uncertain programming separately from read outcomes. TEDS maps layout
-  and checksums. The driver owns command timing, power and row geometry.
+- The adapter translates driver read errors to `ReadStatus`. Map absence to
+  `NoDevice`, unsupported profile to `UnsupportedProfile`, transport failure to
+  `TransportError`, transfer CRC failure to `IntegrityError`, stale binding to
+  `SourceChanged`, deadline expiry to `Timeout` and cancellation to `Cancelled`.
+  Preserve `ReadResult::transferred`, underlying cause and cleanup result. A driver
+  error takes precedence over its count. For `Ok`, `readSnapshot` maps short and
+  excess counts to `ShortRead` and `TransportError` respectively. Keep page
+  checksums in codec results.
+- The adapter compares repeated complete reads byte for byte under one binding.
+  Reject disagreement without silent retries. Model programming separately, including
+  phase, possible attempts, verified units, uncertain ranges and cleanup for the
+  [owner record](../consumer-integration.md#identity-and-write-safety).
 
 ## Verification and exit criteria
 
@@ -42,6 +81,11 @@ misleading counts, expiration, cancellation, reentry and independent source chan
 boundary. A failed transfer leaves the output view unchanged. Discard dirty scratch and never
 publish an older view as current. A complete capture with a bad page checksum stays available
 as raw evidence without a decoded payload. Run file and RAM cases with no adapter linked.
+
+Check each translation, unequal repeats and erased-looking bytes from an absent target.
+Exercise both profiles, exact fit, a one-bit excess, footprint overflow, a write wider
+than the edit, locked neighbors and unknown states. Hand the fake and these cases to
+[stage 41](41_maintenance-plan.md) without a live driver.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

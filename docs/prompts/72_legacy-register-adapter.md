@@ -27,9 +27,15 @@ that is not 1451.4. The register API uses application-register names;
 
 ## Complete implementation work
 
-- Use the owner to capture status, the application bytes and ordinary page for one ROM in a
+- Use only the read path of `TEDS::onewire`. Bind status, application register and
+  data page as separate read-only regions. Preserve `ReadStatus`, transferred count
+  and underlying driver error for each. Use the owner to capture them for one ROM in a
   coherent read. Recheck status and both generations before accepting the source. Keep each
   raw region and its provenance separately available.
+- Pass both complete regions and status to the [stage 36 mapper](36_legacy-storage.md).
+  Verify the checksum over the register and the complete 32-byte page (6.2.2).
+  Require the eight register bytes first in the logical image, followed by the
+  31 payload bytes (5.1.2, TEDS-S037).
 - Propagate unlocked scratchpad, confirmed locked persistent data, unknown status, wrong key
   and failed transfer as distinct outcomes. Never promote volatile contents to verified
   persistent identity. Do not infer the record edition from a device type.
@@ -40,7 +46,10 @@ that is not 1451.4. The register API uses application-register names;
 
 Test identical bytes under different lock states, a status change between regions, power
 interruption, mixed ROMs and a checksum collision. Confirm opaque export and no trusted
-port snapshot on ambiguous input. Verify the default build still needs no driver.
+port snapshot on ambiguous input. Inspect core and adapter APIs for any lock operation
+and require zero write, copy or lock commands in all traces, even with maintenance
+enabled elsewhere. Model existing lock states with captures or fakes. No test locks
+a device. Verify the default build still needs no driver.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.
