@@ -12,7 +12,7 @@ from check_promptset import tracked_paths, validate as validate_promptset, valid
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", ".pio", ".venv", ".reference-cache", "__pycache__"}
-REQUIRED = ["README.md", "AGENTS.md", "LICENSE", "CMakeLists.txt",
+REQUIRED = ["README.md", "AGENTS.md", "CLAUDE.md", "START_HERE.md", "LICENSE", "CMakeLists.txt",
             "library.json", "idf_component.yml", "docs/decisions.md",
             "docs/requirements.md", "docs/architecture.md",
             "docs/format-baseline.md", "docs/teds-memory-budget.md",

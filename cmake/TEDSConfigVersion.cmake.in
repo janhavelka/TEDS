@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: MIT
 include("${CMAKE_CURRENT_LIST_DIR}/TEDSNumericVersion.cmake")
-if(NOT PACKAGE_VERSION_UNSUITABLE)
-    set(PACKAGE_VERSION "@TEDS_VERSION@")
-endif()
+# Preserve CMake's architecture diagnostic as well as the prerelease identity.
+string(REPLACE "@TEDS_NUMERIC_VERSION@" "@TEDS_VERSION@" PACKAGE_VERSION "${PACKAGE_VERSION}")
 
 # A prerelease precedes its same-numbered release. A two-component
 # request selects the development line, subject to the numeric checks above.

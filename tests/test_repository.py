@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_promptset import PACKAGE_REQUIRED, tracked_paths
+from check_promptset import tracked_paths
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
         new_reports = subprocess.check_output(
             ["git", "ls-files", "-z", "--others", "--exclude-standard", "--", "docs/reports"],
             cwd=ROOT).decode("utf-8").split("\0")
-        for path in set(tracked_paths(ROOT)) | PACKAGE_REQUIRED | (set(new_reports) - {""}):
+        for path in set(tracked_paths(ROOT)) | (set(new_reports) - {""}):
             dst = base / path
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, dst)
@@ -56,6 +56,10 @@ def main():
                 line = next(line for line in listing.splitlines(keepends=True) if f'"{path}"' in line)
                 reject(manifest, line, "", "missing from")
             reject(manifest, "src/ReadSource.cpp", "docs/prompts/SEQUENCE.json", "forbidden")
+            reject(manifest, "src/ReadSource.cpp", "src/Prefix.cpp", "duplicate")
+            reject(manifest, "src/ReadSource.cpp", "src/*.cpp", "unsafe or missing")
+            reject(manifest, "src/ReadSource.cpp", "src/../README.md", "unsafe or missing")
+        reject("idf_component.yml", "files:", "files: {}\nfiles:", "invalid component file filter")
         reject("docs/prompts/pre/README.md", "(../SEQUENCE.json)",
                "(../missing-sequence.json)", "invalid local link")
         reject("docs/prompts/pre/PROGRESS.md", "(P1_api-foundations.md)",

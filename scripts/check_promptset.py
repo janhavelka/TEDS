@@ -830,7 +830,7 @@ PACKAGE_REQUIRED = PACKAGE_ROOT_FILES | {
 PACKAGE_SUFFIXES = {
     "include": {".h", ".hpp"},
     "src": {".c", ".cpp", ".h", ".hpp"},
-    "cmake": {".cmake", ".in"},
+    "cmake": {".cmake"},
     "examples": {".c", ".cpp", ".h", ".hpp", ".ini", ".cmake", ".yml"},
 }
 
@@ -845,12 +845,14 @@ def package_inventory(tracked):
     names = set(PACKAGE_REQUIRED)
     for name in tracked:
         parts = name.split("/")
-        if len(parts) < 2 or any(part.startswith((".", "build")) or part in
-                                 {"managed_components", "tests", "scripts", "reports", "prompts"}
-                                 for part in parts[1:-1]):
+        if len(parts) < 2 or parts[-1].startswith(".") or any(
+                part.startswith((".", "build")) or part in
+                {"managed_components", "test", "tests", "scripts", "reports", "prompts"}
+                for part in parts[1:-1]):
             continue
         top, file = parts[0], parts[-1]
         if (Path(file).suffix in PACKAGE_SUFFIXES.get(top, set())
+                or top == "cmake" and file.endswith(".cmake.in")
                 or top == "examples" and (file in {"README.md", "CMakeLists.txt", "sdkconfig.defaults"}
                                           or file.startswith("sdkconfig.defaults."))):
             names.add(name)
@@ -866,7 +868,8 @@ def validate_exports(root, package, tracked):
     # semantics. Validate this block without a third-party YAML dependency.
     block = re.search(r'(?m)^files:\n  exclude: \["\*\*/\*"\]\n  include:\n((?:    - "[^"\n]+"\n)+)\Z',
                       component)
-    require(block is not None, "invalid component file filter")
+    require(block is not None and len(re.findall(r"(?m)^files\s*:", component)) == 1,
+            "invalid component file filter")
     for label, names in (("export", export.get("include")),
                          ("component", re.findall(r'    - "([^"]+)"', block[1]))):
         require(isinstance(names, list) and all(isinstance(p, str) for p in names),

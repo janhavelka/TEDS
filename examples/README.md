@@ -6,7 +6,8 @@ temperature sensor in chunks, checks its generation and page checksum, then
 inspects its prefix using only the public header. It stops before the
 RTD template body. The [shared inspection](consumer/src/InspectExample.h) runs through native,
 Arduino and [ESP-IDF](esp-idf/main/main.cpp) entry points.
-All examples are offline. Run these commands from the repository root.
+All examples are offline. Run the CMake commands from the checkout or
+unpacked package root. The distribution checks need a Git checkout.
 
 ## External CMake project
 
@@ -55,7 +56,8 @@ python tests/test_distribution.py
 Run the distribution test in a Git checkout. On Windows, use
 `scripts\pio.cmd` to invoke the managed installation and set
 `PLATFORMIO_BUILD_DIR` under an ignored build directory for local builds.
-When adding or moving a D055 package file, update the exact path in
+The distribution check uses a fresh build and dependency directory for
+its archive client. When adding or moving a package file, update the exact path in
 [library.json](../library.json) and [idf_component.yml](../idf_component.yml).
 The test compares every member with the independently selected tracked
 files and runs a separate native client using the resulting archive.
@@ -65,7 +67,7 @@ files and runs a separate native client using the resulting archive.
 Activate ESP-IDF v6.1.1 with the selected toolchains. The [standalone project](esp-idf/CMakeLists.txt)
 registers the library root by default and accepts an unpacked component via
 `TEDS_ROOT`. From a checkout, use the SDK's Python environment to run the
-component pack and verify step. Component Manager rewrites its YAML manifest
+component pack and verify step with a new output directory. Component Manager rewrites its YAML manifest
 and includes directory entries in the archive. The test compares the parsed
 manifest and checks the remaining file bytes. Registry downloads can add
 `CHECKSUMS.json` or `.component_hash`; the local pack adds neither.

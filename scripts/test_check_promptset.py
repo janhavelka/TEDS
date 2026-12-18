@@ -76,11 +76,16 @@ Recheck the selected fixture before resuming the test.
 
 def check_exports():
     sys.path.insert(0, str(ROOT / "scripts"))
-    from check_promptset import tracked_paths, validate_exports
+    from check_promptset import package_inventory, tracked_paths, validate_exports
 
     package = json.loads((ROOT / "library.json").read_text(encoding="utf-8"))
     tracked = tracked_paths(ROOT)
     validate_exports(ROOT, package, tracked)
+    added = {"include/TEDS/New.h", "src/New.cpp", "cmake/New.cmake.in", "examples/new/main.cpp"}
+    excluded = {"examples/new/test/test.cpp", "examples/new/scripts/tool.cpp", "cmake/helper.py.in",
+                "src/.private.cpp", "examples/new/build-s3/main.cpp", "docs/reports/pre/P5.md"}
+    if package_inventory(set(tracked) | added | excluded) != package_inventory(tracked) | added:
+        raise RuntimeError("incorrect package selection for newly tracked paths")
     paths = package["export"]["include"]
     for change in (paths + paths[:1], paths + ["docs/**"], paths + ["../README.md"],
                    paths + ["docs/prompts/SEQUENCE.json"], paths + ["AGENTS.md"],

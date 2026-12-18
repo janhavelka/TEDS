@@ -6,7 +6,7 @@
 | [P2](P2_plan-structure.md) | Stage structure, descriptor authority and dependencies | P1 | COMPLETE [report](../../reports/pre/P2.md) |
 | [P3](P3_gates-audit-scope.md) | Machine-readable gates and audit scope | P2 | COMPLETE [report](../../reports/pre/P3.md) |
 | [P4](P4_storage-write-contract.md) | Adapter identity, write and recovery contract | P1, P3 | COMPLETE [report](../../reports/pre/P4.md) |
-| [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | PARTIAL [report](../../reports/pre/P5.md) |
+| [P5](P5_packaging-ci.md) | Package contents, CI matrix and API comments check | P1 | COMPLETE [report](../../reports/pre/P5.md) |
 | [P6](P6_evidence-cross-repo.md) | Evidence corrections and OneWireEEPROM alignment | — | NOT_STARTED |
 
 ## Review history
@@ -26,6 +26,11 @@ and repeated the [package checks](../../reports/pre/P3.md#verification).
 The [P4 review](../../reports/pre/P4.md#review-of-the-first-p4-commit)
 checked `971e82c` and clarified physical page addressing, recovery after
 a second interruption and checksum collisions on single-page updates.
+
+The [P5 review](../../reports/pre/P5.md#review-of-the-first-p5-commit)
+checked `1dca1b0`, corrected ESP-IDF dependency discovery and verified
+both archives, the host matrix and all four SDK links locally. Check the
+delivered revision in Actions after the runner pushes it.
 
 These rows track package work. Only the matching Git trailers establish
 that AgentCore audited and committed a package. Where a run stops, review

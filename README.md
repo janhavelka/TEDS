@@ -22,7 +22,8 @@ ESP-IDF and PlatformIO examples.
 
 [Audit record](https://github.com/janhavelka/TEDS/blob/main/docs/audit-2026-12-16.md) · [Pre-promptset](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/pre/README.md) · [Start or resume](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/START_HERE.md) · [Ordered prompts](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/README.md) · [Progress](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/PROGRESS.md) · [Requirement coverage](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/FULL_COVERAGE.md)
 
-Run `python scripts/check_promptset.py --next` to validate the plan and find the next candidate.
+In a source checkout, run `python scripts/check_promptset.py --next` to validate
+the plan and find the next candidate.
 
 ## Architecture
 
@@ -55,7 +56,7 @@ The public header exposes the full package string as `teds::VERSION`.
 After editing `library.json`, regenerate `include/TEDS/Version.h` with
 `python scripts/generate_version.py` and update this page and `idf_component.yml`.
 
-## Native build
+## Native build from a source checkout
 
 ```sh
 cmake -S . -B build -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON
@@ -75,8 +76,10 @@ established by a native build. No dependency is fetched by the core build.
 The PlatformIO and ESP-IDF archives carry the public headers, sources,
 CMake files, manifests, license, README, change log and examples. The source
 checkout also carries research, planning, reports, tests and checker scripts.
-Use the [consumer guide](examples/README.md) for a versioned CMake install
-and builds from the packed distributions.
+The [consumer guide](examples/README.md) covers builds from either archive.
+An installed CMake package accepts `find_package(TEDS 0.1 CONFIG REQUIRED)`
+and reports the full prerelease string in `TEDS_VERSION`. A request for
+the final `0.1.0` fails.
 
 ## License
 

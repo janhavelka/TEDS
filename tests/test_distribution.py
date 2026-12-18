@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_promptset import PACKAGE_REQUIRED, package_inventory, tracked_paths, validate_exports
+from check_promptset import package_inventory, tracked_paths, validate_exports
 
 PIO = str(ROOT / "scripts/pio.cmd") if os.name == "nt" else "pio"
 SENTINELS = (".env", ".venv/example.txt", "notes.md", "src/untracked.cpp",
@@ -27,19 +27,25 @@ def run(*args, cwd):
 
 
 def prepare(stage):
-    tracked = set(tracked_paths(ROOT)) | PACKAGE_REQUIRED
+    tracked = set(tracked_paths(ROOT))
     expected = package_inventory(tracked)
-    if expected.intersection(SENTINELS):
-        raise ValueError("untracked sentinels must not be in the package inventory")
+    if tracked.intersection(SENTINELS):
+        raise ValueError("sentinel paths must be untracked")
+    package = json.loads((ROOT / "library.json").read_text(encoding="utf-8"))
+    validate_exports(ROOT, package, tracked)
     for name in sorted(tracked):
+        source = ROOT / name
+        if source.is_symlink() or not source.resolve().is_relative_to(ROOT):
+            raise ValueError(f"unsafe source: {name}")
         path = stage / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, path)
+        shutil.copyfile(source, path)
     for name in SENTINELS:
         path = stage / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("test-only sentinel", encoding="utf-8")
-    return tracked, expected
+    # Snapshot expected bytes before either packer can change its input.
+    return {name: (stage / name).read_bytes() for name in expected}
 
 
 def packed_files(archive, expected, *, component=False):
@@ -62,31 +68,30 @@ def packed_files(archive, expected, *, component=False):
     return files
 
 
-def verify(archive, stage, expected, *, component=False):
-    files = packed_files(archive, expected, component=component)
+def verify(archive, expected, *, component=False):
+    files = packed_files(archive, expected.keys(), component=component)
     for name, actual in files.items():
-        original = (stage / name).read_bytes()
-        if component and name == "idf_component.yml":
-            # The manager rewrites the manifest as YAML. Compare all fields
-            # after parsing in its own Python environment.
-            import yaml
-            if yaml.safe_load(actual) == yaml.safe_load(original):
-                continue
-        if actual != original:
+        if actual != expected[name]:
             raise ValueError(f"altered archive member: {name}")
     return files
 
 
-def check_regressions(base, stage, expected, files):
+def check_regressions(base, stage, expected, files, *, component=False):
     archive = base / "invalid.tar.gz"
     entries = list(files.items())
     header = "include/TEDS/BasicTEDS.h"
     forbidden = "docs/prompts/SEQUENCE.json"
+    manifest = "idf_component.yml" if component else "library.json"
 
     def manifest_with(change):
-        package = json.loads(files["library.json"])
-        change(package["export"]["include"])
-        return "library.json", json.dumps(package).encode("utf-8")
+        if component:
+            from ruamel.yaml import YAML
+            package = YAML(typ="safe").load(files[manifest])
+            change(package["files"]["include"])
+        else:
+            package = json.loads(files[manifest])
+            change(package["export"]["include"])
+        return manifest, json.dumps(package).encode("utf-8")
 
     def reject(items, diagnostic):
         with tarfile.open(archive, "w:gz") as pkg:
@@ -95,18 +100,21 @@ def check_regressions(base, stage, expected, files):
                 member.size = len(data)
                 pkg.addfile(member, io.BytesIO(data))
         try:
-            verify(archive, stage, expected)
+            verify(archive, expected, component=component)
         except ValueError as error:
             if diagnostic in str(error):
                 return
             raise
         raise RuntimeError(f"invalid archive passed: {diagnostic}")
 
-    payload = [(name, data) for name, data in entries if name != "library.json"]
-    reject([item for item in payload if item[0] != header]
-           + [manifest_with(lambda paths: paths.remove(header))], "missing archive members")
+    payload = [(name, data) for name, data in entries if name != manifest]
+    for missing in (header, "src/ReadSource.cpp"):
+        reject([item for item in payload if item[0] != missing]
+               + [manifest_with(lambda paths: paths.remove(missing))], "missing archive members")
     reject(payload + [manifest_with(lambda paths: paths.append(forbidden)),
                       (forbidden, (stage / forbidden).read_bytes())], "unexpected archive member")
+    reject(payload + [manifest_with(lambda paths: paths.append(forbidden))], "altered archive member")
+    reject(payload + [(manifest, files[manifest] + b"\n")], "altered archive member")
     reject(entries + [("src/untracked.cpp", b"untracked")], "unexpected archive member")
     reject(entries + [("../README.md", b"unsafe")], "unexpected archive member")
     reject(entries + [entries[0]], "duplicate archive member")
@@ -116,12 +124,10 @@ def check_regressions(base, stage, expected, files):
 
 def platformio(base):
     stage = base / "stage"
-    tracked, expected = prepare(stage)
+    expected = prepare(stage)
     archive = base / "TEDS.tar.gz"
     run(PIO, "pkg", "pack", ".", "-o", str(archive), cwd=stage)
-    package = json.loads((stage / "library.json").read_text(encoding="utf-8"))
-    validate_exports(stage, package, tracked)
-    files = verify(archive, stage, expected)
+    files = verify(archive, expected)
     check_regressions(base, stage, expected, files)
 
     # Keep the application outside the extracted tree. Avoid symlink:// or
@@ -133,24 +139,45 @@ def platformio(base):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
     ini = files["examples/consumer/platformio.ini"].decode("utf-8")
+    if ini.count("symlink://../..") != 1:
+        raise ValueError("expected one checkout dependency in the example")
     (client / "platformio.ini").write_text(
         ini.replace("symlink://../..", f"file://../{archive.name}"), encoding="utf-8")
+    # Ignore ambient build and library paths used by checkout-based builds.
+    build_dir = client / ".pio/build"
+    libdeps = client / ".pio/libdeps"
+    os.environ.update(PLATFORMIO_BUILD_DIR=str(build_dir), PLATFORMIO_LIBDEPS_DIR=str(libdeps))
     run(PIO, "run", "-e", "native", cwd=client)
+    installed = libdeps / "native/TEDS"
+    if not installed.resolve().is_relative_to(client) or any(
+            (installed / name).read_bytes() != data for name, data in files.items()):
+        raise ValueError("isolated consumer did not install the verified archive")
     program = "program.exe" if os.name == "nt" else "program"
-    build_dir = Path(os.environ.get("PLATFORMIO_BUILD_DIR", client / ".pio/build"))
     run(str(build_dir / "native" / program), cwd=client)
     print(f"Verified {len(expected)} PlatformIO members and ran the isolated client.")
 
 
 def esp_component(base):
+    from idf_component_tools.manager import ManifestManager, UploadMode
+    from ruamel.yaml import YAML
+
     stage = base / "stage"
-    tracked, expected = prepare(stage)
+    expected = prepare(stage)
+    # The manager serializes the manifest on pack. Check that serialization
+    # against the source fields, then require those exact bytes in the tarball.
+    manager = ManifestManager(stage, "teds", upload_mode=UploadMode.component)
+    manager.load()
+    rendered = base / "expected.yml"
+    manager.dump(rendered)
+    yaml = YAML(typ="safe")
+    if yaml.load(rendered) != yaml.load(expected["idf_component.yml"]):
+        raise ValueError("component serialization changed manifest fields")
+    expected["idf_component.yml"] = rendered.read_bytes()
     run(sys.executable, "-m", "idf_component_manager", "component", "pack",
         "--name", "teds", "--dest-dir", "build-pack", cwd=stage)
     archive, = (stage / "build-pack").glob("*.tgz")
-    package = json.loads((stage / "library.json").read_text(encoding="utf-8"))
-    validate_exports(stage, package, tracked)
-    files = verify(archive, stage, expected, component=True)
+    files = verify(archive, expected, component=True)
+    check_regressions(base, stage, expected, files, component=True)
     component = base / "component"
     for name, data in files.items():
         path = component / name

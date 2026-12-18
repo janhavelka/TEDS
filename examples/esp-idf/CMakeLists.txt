@@ -3,5 +3,8 @@ set(TEDS_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." CACHE PATH "TEDS source or unpac
 get_filename_component(TEDS_ROOT "${TEDS_ROOT}" ABSOLUTE)
 set(EXTRA_COMPONENT_DIRS "${TEDS_ROOT}")
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+# IDF discovers dependencies in a separate CMake process without the project cache.
+get_filename_component(teds_component "${TEDS_ROOT}" NAME)
+idf_build_set_property(TEDS_COMPONENT_NAME "${teds_component}")
 idf_build_set_property(MINIMAL_BUILD ON)
 project(teds_offline)
