@@ -17,12 +17,14 @@ git diff --check
 git diff --cached --check
 ~~~
 
-Verify both working and staged changes. Check every intended package path in
-`library.json` against the actual files, including new reports. Test packaging
-from an isolated checkout with an untracked sentinel. Compare the expected
-members and contents, then build a separate client using only the distribution.
-Verify version and license consistency, portable headers, public documentation
-and example commands. Run the documented API documentation checks once available.
+Verify both working and staged changes. Compare the two manifest allowlists
+with the permitted tracked paths and mandatory files defined by D055.
+Validate prompts and reports in the full checkout. Test both packers from a
+disposable source snapshot with excluded tracked files and untracked sentinels.
+Compare member paths and bytes and use the resulting artifacts in separate
+clients. Verify versions, license, public headers and example commands.
+Run `doxygen tests/Doxyfile` to build the public API documentation with
+warnings treated as errors.
 
 ## Native code and consumers
 
@@ -47,9 +49,13 @@ Stage 4 reviews the runner and stage 61 integrates it with CI.
 
 Stage 56 checks the host archive and consumer modes without requiring
 PlatformIO. Stage 71 runs `python tests/test_distribution.py` with PlatformIO
-after staging the package files. Require the actual packed distribution and
-external consumer result for that claim. Keep the existing sanitizer, SDK,
-target and metadata checks. External editor evidence is a separate result.
+and `python tests/test_distribution.py --component build-component` in the
+pinned IDF Python environment. Require the packed distributions and external
+consumer results for that claim. Run the IDF target builds against the unpacked
+component. Keep the sanitizer, SDK, target and metadata checks. The
+`native-32` job uses `-m32`, asserts a four-byte `std::size_t` in the boundary
+test and executes CTest. The `clang` job builds and runs the same host suite.
+External editor evidence is a separate result.
 
 Follow `.github/workflows/ci.yml` for current compiler flags, toolchain pins
 and job commands. Use the managed PlatformIO installation. On Windows prefer
@@ -81,7 +87,7 @@ Batch related changes. Small isolated edits still need local verification.
 2. **Verify the delivered revision.** Record the candidate evidence in the
    report and update the index, progress and package inventory. If this creates
    another commit, the report still describes the tested candidate. Recheck
-   the delivered SHA separately, including package changes caused by reports.
+   the delivered SHA separately.
    Give its hash and exact run results in the final handoff. No additional
    commit is needed just to record that commit's own hash.
 

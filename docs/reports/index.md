@@ -29,8 +29,8 @@ form with `PARTIAL`, `BLOCKED`, `COMPLETE` or `CLOSED` in place of `STATUS`.
 STATUS [report](../reports/prompt_N.md)
 ~~~
 
-Create `docs/reports/prompt_N.md` and add it to `library.json` under
-`export.include`. Start the file with the heading below. List all declared
+Create `docs/reports/prompt_N.md` in the source checkout. Start the file
+with the heading below. List all declared
 `produces` IDs in sequence order, each in backticks and separated by a comma
 and space. Use only one ID if there is only one output. Describe missing
 outputs in the body. Use `PASS`, `FAIL`, `BLOCKED` or `NOT RUN` for `RESULT`.
@@ -342,7 +342,7 @@ shows checkpoint 71 before delivery of the driver binding.
   "revision": "SHA",
   "run": "https://github.com/janhavelka/TEDS/actions/runs/RUN_ID",
   "result": "success",
-  "jobs": {"native": "success", "platformio": "success", "esp-idf": "success"},
+  "jobs": {"native": "success", "native-32": "success", "clang": "success", "api-docs": "success", "platformio": "success", "esp-idf": "success"},
   "archive_sha256": "DIGEST",
   "consumed": {"56": {"revision": "SHA", "sha256": "DIGEST"}},
   "driver": null,

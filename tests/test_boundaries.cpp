@@ -5,6 +5,10 @@
 #include <cstdio>
 #include <limits>
 
+#ifdef TEDS_TEST_REQUIRE_32_BIT
+static_assert(sizeof(std::size_t) == 4, "Boundary tests must run with a 32-bit size_t");
+#endif
+
 namespace {
 using namespace teds;
 using namespace teds::ieee1451_4;

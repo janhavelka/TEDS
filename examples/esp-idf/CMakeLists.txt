@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
-get_filename_component(TEDS_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+set(TEDS_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." CACHE PATH "TEDS source or unpacked component")
+get_filename_component(TEDS_ROOT "${TEDS_ROOT}" ABSOLUTE)
 set(EXTRA_COMPONENT_DIRS "${TEDS_ROOT}")
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 idf_build_set_property(MINIMAL_BUILD ON)

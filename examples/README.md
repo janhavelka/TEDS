@@ -22,15 +22,20 @@ ctest --test-dir build-client --output-on-failure
 cmake -S . -B build-lib -DTEDS_INSTALL=ON
 cmake --build build-lib
 cmake --install build-lib --prefix "$PWD/build-prefix"
-cmake -S examples/consumer -B build-installed -DPROVIDER=package -DTEDS_PACKAGE_PREFIX="$PWD/build-prefix"
+cmake -S examples/consumer -B build-installed -DPROVIDER=package -DTEDS_PACKAGE_VERSION=0.1 -DTEDS_PACKAGE_PREFIX="$PWD/build-prefix"
 cmake --build build-installed
 ctest --test-dir build-installed --output-on-failure
 ```
 
-[External build tests](../tests/consumers.cmake) run all four providers.
+[External build tests](https://github.com/janhavelka/TEDS/blob/main/tests/consumers.cmake) run all four providers.
 Use CMake 3.20 or newer for the `ctest --test-dir` command, or run CTest
-inside each build directory. The package exports the target without a
-version compatibility promise. Pin the source revision externally.
+inside each build directory. During 0.x, the version file matches compatible
+requests within the same minor series. `find_package(TEDS 0.1 CONFIG REQUIRED)`
+accepts the current development package. A request for `0.0`, `0.2`, `0.1.1`
+or the released `0.1.0` fails. `0.1.0 EXACT` and version ranges also fail for
+the current prerelease. CMake's request syntax is numeric. To pin the
+prerelease, compare the installed config's `TEDS_VERSION` with
+`0.1.0-dev.1` after loading it.
 
 ## PlatformIO
 
@@ -47,25 +52,33 @@ pio run -d examples/consumer -e esp32s3
 python tests/test_distribution.py
 ```
 
-Run the [distribution test](../tests/test_distribution.py) in a Git checkout.
-When adding or moving a tracked file outside the root dotfiles and hidden
-directories, update `export.include` in [library.json](../library.json).
-The test compares every member with the tracked inputs and runs a separate
-native client using only the resulting archive.
+Run the distribution test in a Git checkout. On Windows, use
+`scripts\pio.cmd` to invoke the managed installation and set
+`PLATFORMIO_BUILD_DIR` under an ignored build directory for local builds.
+When adding or moving a D055 package file, update the exact path in
+[library.json](../library.json) and [idf_component.yml](../idf_component.yml).
+The test compares every member with the independently selected tracked
+files and runs a separate native client using the resulting archive.
 
 ## ESP-IDF
 
 Activate ESP-IDF v6.1.1 with the selected toolchains. The [standalone project](esp-idf/CMakeLists.txt)
-registers the library root as a component. Build directories and configurations
-are separate for Xtensa and RISC-V.
+registers the library root by default and accepts an unpacked component via
+`TEDS_ROOT`. From a checkout, use the SDK's Python environment to run the
+component pack and verify step. Component Manager rewrites its YAML manifest
+and includes directory entries in the archive. The test compares the parsed
+manifest and checks the remaining file bytes. Registry downloads can add
+`CHECKSUMS.json` or `.component_hash`; the local pack adds neither.
 
 ```sh
-cd examples/esp-idf
+python tests/test_distribution.py --component build-component
+component="$PWD/build-component/component"
+cd build-component/client/esp-idf
 for target in esp32s2 esp32s3 esp32p4 esp32s31; do
-  idf.py -B "build-$target" -D "SDKCONFIG=$PWD/sdkconfig.$target" -D "IDF_TARGET=$target" build
+  idf.py -B "build-$target" -D "SDKCONFIG=$PWD/sdkconfig.$target" -D "IDF_TARGET=$target" -D "TEDS_ROOT=$component" build
 done
 ```
 
 Compiling these examples does not qualify a consumer application, hardware
-interface or standard. See [integration](../docs/consumer-integration.md) and
-[verification](../docs/verification.md) for what remains.
+interface or standard. See [integration](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md) and
+[verification](https://github.com/janhavelka/TEDS/blob/main/docs/verification.md) for what remains.

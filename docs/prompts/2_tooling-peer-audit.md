@@ -21,8 +21,9 @@ tests/test_distribution.py and the current CI jobs. Compare sibling tooling in S
 - Record docs/tooling-plan.md with exact consumer modes, generated inputs, include roots,
   build pins, metadata and source-of-truth files. Exercise native consumers and the offline
   example. Identify available target tools and explicit gaps.
-- Document how a new source, data entry, prompt, report or fixture enters the archive and how
-  an adapter stays optional. Separate SDK links and actual firmware deployment.
+- Document which tracked paths enter the D055 archives and how an adapter stays optional.
+  Keep plan files, research data, tests and fixtures in the checkout. Separate SDK links
+  and actual firmware deployment.
 - Plan and deliver `python scripts/test_host.py` here. Register the repository,
   prompt and native suites. Run from outside the checkout, reject zero tests and
   propagate failures. Stage 4 reviews this entry point before later suites extend it.

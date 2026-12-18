@@ -88,10 +88,9 @@ Use the separate [release check](VERIFICATION.md#release-scope) for a candidate.
 
 Keep `NOT_STARTED` until work begins. Record every started stage, including
 an immediate stop, in the [report and index format](../reports/index.md).
-Update its [progress row](PROGRESS.md) in the same change. Add each intended
-package file, including the report, to `library.json` under `export.include`
-by exact path. Keep restricted sources, private inputs and local build
-products outside the public package.
+Update its [progress row](PROGRESS.md) in the same change. Keep reports,
+prompts, tests and scripts in the source checkout. Add each new D055 package
+file by exact path to both manifests. See the [package checks](VERIFICATION.md).
 
 | Status | Meaning |
 | --- | --- |

@@ -4,8 +4,8 @@ A portable C++17 library for Transducer Electronic Data Sheets. Use it with
 a captured image, a bounded read callback or a host application. The core
 requires no heap allocation, chip driver, firmware framework or network stack.
 
-**Development foundation, 0.1.0-dev.1.** Start with the [standards map](docs/standards-map.md)
-to identify the publication and the [reader guide](docs/reader-api.md) for
+**Development foundation, 0.1.0-dev.1.** Start with the [standards map](https://github.com/janhavelka/TEDS/blob/main/docs/standards-map.md)
+to identify the publication and the [reader guide](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md) for
 the current API. See [consumer builds](examples/README.md) for native CMake,
 ESP-IDF and PlatformIO examples.
 
@@ -20,7 +20,7 @@ ESP-IDF and PlatformIO examples.
 
 ## Implementation plan
 
-[Audit record](docs/audit-2026-12-16.md) · [Pre-promptset](docs/prompts/pre/README.md) · [Start or resume](docs/prompts/START_HERE.md) · [Ordered prompts](docs/prompts/README.md) · [Progress](docs/prompts/PROGRESS.md) · [Requirement coverage](docs/prompts/FULL_COVERAGE.md)
+[Audit record](https://github.com/janhavelka/TEDS/blob/main/docs/audit-2026-12-16.md) · [Pre-promptset](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/pre/README.md) · [Start or resume](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/START_HERE.md) · [Ordered prompts](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/README.md) · [Progress](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/PROGRESS.md) · [Requirement coverage](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/FULL_COVERAGE.md)
 
 Run `python scripts/check_promptset.py --next` to validate the plan and find the next candidate.
 
@@ -33,22 +33,22 @@ physical port, lifetime, access policy and calibration decision.
 
 ## Documentation
 
-- [Standards and record map](docs/standards-map.md) · [Publication index](data/standards.json)
-- [Read-only integration](docs/reader-api.md) · [Standalone builds](examples/README.md)
-- [Scope and library boundary](docs/teds-scope.md) · [Architecture](docs/architecture.md)
-- [Decisions](docs/decisions.md) · [Requirements](docs/requirements.md) · [Open questions](docs/open-questions.md)
-- [Format baseline and actual APIs](docs/format-baseline.md) · [Template catalogue](docs/templates.md)
-- [Memory sizing and calibration budgets](docs/teds-memory-budget.md)
-- [Standards catalogue](docs/teds-standards-catalog.md) · [Conformance process](docs/standards-and-conformance.md)
-- [Mixed-mode clauses, tests and open issues](docs/ieee1451-4.md)
-- [IEEE 1451.0 development scope](docs/ieee1451-0.md) · [Consumer integration](docs/consumer-integration.md)
-- [Product milestones](docs/roadmap.md) · [Verification](docs/verification.md)
-- [Reference catalogue and acquisition gaps](docs/references/README.md) · [Machine-readable sources](docs/references/sources.json)
+- [Standards and record map](https://github.com/janhavelka/TEDS/blob/main/docs/standards-map.md) · [Publication index](https://github.com/janhavelka/TEDS/blob/main/data/standards.json)
+- [Read-only integration](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md) · [Standalone builds](examples/README.md)
+- [Scope and library boundary](https://github.com/janhavelka/TEDS/blob/main/docs/teds-scope.md) · [Architecture](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md)
+- [Decisions](https://github.com/janhavelka/TEDS/blob/main/docs/decisions.md) · [Requirements](https://github.com/janhavelka/TEDS/blob/main/docs/requirements.md) · [Open questions](https://github.com/janhavelka/TEDS/blob/main/docs/open-questions.md)
+- [Format baseline and actual APIs](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md) · [Template catalogue](https://github.com/janhavelka/TEDS/blob/main/docs/templates.md)
+- [Memory sizing and calibration budgets](https://github.com/janhavelka/TEDS/blob/main/docs/teds-memory-budget.md)
+- [Standards catalogue](https://github.com/janhavelka/TEDS/blob/main/docs/teds-standards-catalog.md) · [Conformance process](https://github.com/janhavelka/TEDS/blob/main/docs/standards-and-conformance.md)
+- [Mixed-mode clauses, tests and open issues](https://github.com/janhavelka/TEDS/blob/main/docs/ieee1451-4.md)
+- [IEEE 1451.0 development scope](https://github.com/janhavelka/TEDS/blob/main/docs/ieee1451-0.md) · [Consumer integration](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md)
+- [Product milestones](https://github.com/janhavelka/TEDS/blob/main/docs/roadmap.md) · [Verification](https://github.com/janhavelka/TEDS/blob/main/docs/verification.md)
+- [Reference catalogue and acquisition gaps](https://github.com/janhavelka/TEDS/blob/main/docs/references/README.md) · [Machine-readable sources](https://github.com/janhavelka/TEDS/blob/main/docs/references/sources.json)
 
-The [template inventory](data/templates-1451-4-2004.json) indexes the 16 sensor
+The [template inventory](https://github.com/janhavelka/TEDS/blob/main/data/templates-1451-4-2004.json) indexes the 16 sensor
 and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
 Additional registrations and manufacturer templates require separate review.
-These entries describe planned codecs. The [coverage register](data/coverage.json) separates
+These entries describe planned codecs. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 
 The public header exposes the full package string as `teds::VERSION`.
@@ -69,6 +69,14 @@ git diff --check
 CMake exposes `TEDS::teds`, and the same portable source has ESP-IDF component
 registration and PlatformIO package metadata. Hardware/SDK builds are not
 established by a native build. No dependency is fetched by the core build.
+
+## Packages
+
+The PlatformIO and ESP-IDF archives carry the public headers, sources,
+CMake files, manifests, license, README, change log and examples. The source
+checkout also carries research, planning, reports, tests and checker scripts.
+Use the [consumer guide](examples/README.md) for a versioned CMake install
+and builds from the packed distributions.
 
 ## License
 

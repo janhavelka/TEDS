@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 SHARED = (
@@ -218,7 +219,8 @@ def check_ci(n, ci, revision):
                 r"https://github\.com/janhavelka/TEDS/actions/runs/[1-9][0-9]*", ci["run"]),
             f"{n}: need a successful remote run on {revision}")
     jobs = ci["jobs"]
-    require(isinstance(jobs, dict) and {"native", "platformio", "esp-idf"} <= jobs.keys()
+    require(isinstance(jobs, dict)
+            and {"native", "native-32", "clang", "api-docs", "platformio", "esp-idf"} <= jobs.keys()
             and all(name.strip() and result == "success" for name, result in jobs.items()),
             f"{n}: missing or unsuccessful CI jobs")
     require(isinstance(ci["archive_sha256"], str) and
@@ -818,31 +820,67 @@ def validate(root, release=None, claims_for_release=None, stale=None):
     return stages, status, verified, remaining
 
 
-def validate_exports(root, package):
-    """Check exact paths without Git in a source distribution."""
-    names = package.get("export", {}).get("include", [])
-    require(isinstance(names, list) and all(isinstance(p, str) for p in names),
-            "invalid export inventory")
-    require(len(names) == len(set(names)), "duplicate export")
-    for name in names:
-        path = root / name
-        require(name and not name.startswith(".") and not Path(name).is_absolute()
-                and ".." not in Path(name).parts and Path(name).as_posix() == name
-                and not any(ch in name for ch in "*?[]\\:")
-                and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
-                and path.is_file(), f"unsafe or missing export: {name}")
-    required = {"library.json", "data/templates-1451-4-2004.json", "include/TEDS/TEDS.h",
-                "scripts/check_repository.py",
-                "scripts/check_promptset.py", "scripts/test_check_promptset.py",
-                "AGENTS.md", "START_HERE.md", "CLAUDE.md"}
-    required.update(p.relative_to(root).as_posix() for p in (root / "include" / "TEDS").rglob("*.h"))
-    required.update(f"docs/prompts/{key}.md" for key in SHARED)
-    required.update({"docs/prompts/SEQUENCE.json", "docs/prompts/AUDIT.md", "docs/reports/index.md"})
-    required.update(p.relative_to(root).as_posix()
-                    for pattern in ("prompts/[0-9]*.md", "reports/prompt_*.md")
-                    for p in (root / "docs").glob(pattern))
-    missing = required.difference(names)
-    require(not missing, f"missing from package: {sorted(missing)}")
+PACKAGE_ROOT_FILES = {
+    "CHANGELOG.md", "CMakeLists.txt", "LICENSE", "README.md", "idf_component.yml", "library.json",
+}
+PACKAGE_REQUIRED = PACKAGE_ROOT_FILES | {
+    "cmake/TEDSSources.cmake", "include/TEDS/TEDS.h", "include/TEDS/Version.h",
+    "cmake/TEDSConfig.cmake.in", "cmake/TEDSConfigVersion.cmake.in",
+}
+PACKAGE_SUFFIXES = {
+    "include": {".h", ".hpp"},
+    "src": {".c", ".cpp", ".h", ".hpp"},
+    "cmake": {".cmake", ".in"},
+    "examples": {".c", ".cpp", ".h", ".hpp", ".ini", ".cmake", ".yml"},
+}
+
+
+def tracked_paths(root):
+    output = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
+    return [name for name in output.decode("utf-8").split("\0") if name]
+
+
+def package_inventory(tracked):
+    """Derive the package from source paths, independently of either manifest."""
+    names = set(PACKAGE_REQUIRED)
+    for name in tracked:
+        parts = name.split("/")
+        if len(parts) < 2 or any(part.startswith((".", "build")) or part in
+                                 {"managed_components", "tests", "scripts", "reports", "prompts"}
+                                 for part in parts[1:-1]):
+            continue
+        top, file = parts[0], parts[-1]
+        if (Path(file).suffix in PACKAGE_SUFFIXES.get(top, set())
+                or top == "examples" and (file in {"README.md", "CMakeLists.txt", "sdkconfig.defaults"}
+                                          or file.startswith("sdkconfig.defaults."))):
+            names.add(name)
+    return names
+
+
+def validate_exports(root, package, tracked):
+    expected = package_inventory(tracked)
+    export = package.get("export")
+    require(isinstance(export, dict) and set(export) == {"include"}, "invalid export inventory")
+    component = (root / "idf_component.yml").read_text(encoding="utf-8")
+    # Keep a canonical, exact allowlist with the manager's exclude-then-include
+    # semantics. Validate this block without a third-party YAML dependency.
+    block = re.search(r'(?m)^files:\n  exclude: \["\*\*/\*"\]\n  include:\n((?:    - "[^"\n]+"\n)+)\Z',
+                      component)
+    require(block is not None, "invalid component file filter")
+    for label, names in (("export", export.get("include")),
+                         ("component", re.findall(r'    - "([^"]+)"', block[1]))):
+        require(isinstance(names, list) and all(isinstance(p, str) for p in names),
+                f"invalid {label} inventory")
+        require(len(names) == len(set(names)), f"duplicate {label}")
+        for name in names:
+            path = root / name
+            require(name and Path(name).as_posix() == name and not Path(name).is_absolute()
+                    and not any(part.startswith(".") for part in name.split("/"))
+                    and not any(ch in name for ch in "*?[]\\:")
+                    and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
+                    and path.is_file(), f"unsafe or missing {label}: {name}")
+        require(not set(names) - expected, f"forbidden {label}: {sorted(set(names) - expected)}")
+        require(not expected - set(names), f"missing from {label}: {sorted(expected - set(names))}")
 
 
 def main():

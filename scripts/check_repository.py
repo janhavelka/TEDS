@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from check_budgets import check_budgets
 from generate_version import check_header
 
-from check_promptset import validate as validate_promptset, validate_exports
+from check_promptset import tracked_paths, validate as validate_promptset, validate_exports
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", ".pio", ".venv", ".reference-cache", "__pycache__"}
@@ -48,6 +48,7 @@ def main():
     except (OSError, ValueError) as error:
         errors.append(f"promptset: {error}")
     docs = {}
+    source_paths = []
     links = 0
     for name in REQUIRED:
         if not (ROOT / name).is_file():
@@ -56,7 +57,10 @@ def main():
         relative = path.relative_to(ROOT)
         if any(p in SKIP or p.startswith("build") for p in relative.parts[:-1]):
             continue
-        if not path.is_file() or path.suffix not in {".md", ".json", ".h", ".cpp", ".py", ".yml", ".cmake", ".ini", ".txt"}:
+        if not path.is_file():
+            continue
+        source_paths.append(relative.as_posix())
+        if path.suffix not in {".md", ".json", ".h", ".cpp", ".py", ".yml", ".cmake", ".ini", ".txt"}:
             continue
         text = path.read_text(encoding="utf-8")
         if not text.endswith("\n") or any(line.rstrip() != line for line in text.split("\n")):
@@ -86,7 +90,7 @@ def main():
         return 1
     package = docs.get("library.json", {})
     try:
-        validate_exports(ROOT, package)
+        validate_exports(ROOT, package, tracked_paths(ROOT) if (ROOT / ".git").exists() else source_paths)
     except (OSError, ValueError) as error:
         errors.append(f"package: {error}")
     if package.get("name") != "TEDS" or package.get("license") != "MIT":

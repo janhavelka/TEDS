@@ -50,8 +50,9 @@ OneWireEEPROM follow-up in P6. It does not gate stage 1.
   `python scripts/test_check_promptset.py`, `python scripts/check_repository.py`
   and `python tests/test_repository.py` after a plan or checker change. Run
   the native build and tests after a code change.
-- Add every new tracked file to `export.include` in
-  [library.json](../../../library.json) until P5 changes that rule.
+- Add each new D055 package path to both [library.json](../../../library.json)
+  and [idf_component.yml](../../../idf_component.yml) by exact name.
+  Validate prompts and reports in the source checkout.
 - Update the [package table](PROGRESS.md) and matching audit rows. Record
   checks, limitations and any open items in `docs/reports/pre/P<n>.md`.
   Link the report from the status cell. Use `PARTIAL` for unfinished work.

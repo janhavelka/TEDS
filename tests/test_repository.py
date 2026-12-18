@@ -8,14 +8,19 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_promptset import PACKAGE_REQUIRED, tracked_paths
 
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        for path in json.loads((ROOT / "library.json").read_text())["export"]["include"]:
-            if Path(path).is_absolute() or ".." in Path(path).parts:
-                raise RuntimeError(f"unsafe package path {path!r}")
+        # Include new source reports so the checker can follow progress links
+        # before the runner commits them.
+        new_reports = subprocess.check_output(
+            ["git", "ls-files", "-z", "--others", "--exclude-standard", "--", "docs/reports"],
+            cwd=ROOT).decode("utf-8").split("\0")
+        for path in set(tracked_paths(ROOT)) | PACKAGE_REQUIRED | (set(new_reports) - {""}):
             dst = base / path
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, dst)
@@ -45,6 +50,12 @@ def main():
         reject(header, f'"{version}"', '"stale"', "missing or stale")
         reject("README.md", version, version + "0", "version or license")
         reject("idf_component.yml", version, version + "0", "version or license")
+        for manifest in ("library.json", "idf_component.yml"):
+            listing = (base / manifest).read_text(encoding="utf-8")
+            for path in ("include/TEDS/BasicTEDS.h", "src/ReadSource.cpp"):
+                line = next(line for line in listing.splitlines(keepends=True) if f'"{path}"' in line)
+                reject(manifest, line, "", "missing from")
+            reject(manifest, "src/ReadSource.cpp", "docs/prompts/SEQUENCE.json", "forbidden")
         reject("docs/prompts/pre/README.md", "(../SEQUENCE.json)",
                "(../missing-sequence.json)", "invalid local link")
         reject("docs/prompts/pre/PROGRESS.md", "(P1_api-foundations.md)",

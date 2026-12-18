@@ -13,7 +13,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "0123456789abcdef0123456789abcdef01234567"
 DRIVER = "abcd" * 10
-JOBS = {"native": "success", "platformio": "success", "esp-idf": "success"}
+JOBS = dict.fromkeys(("native", "native-32", "clang", "api-docs", "platformio", "esp-idf"), "success")
 # Expected reports up to the reviews or campaigns that already bind their inputs.
 CAMPAIGN_INPUTS = {
     58: (14, 15, 32, 33),
@@ -76,18 +76,19 @@ Recheck the selected fixture before resuming the test.
 
 def check_exports():
     sys.path.insert(0, str(ROOT / "scripts"))
-    from check_promptset import validate_exports
+    from check_promptset import tracked_paths, validate_exports
 
     package = json.loads((ROOT / "library.json").read_text(encoding="utf-8"))
-    validate_exports(ROOT, package)
+    tracked = tracked_paths(ROOT)
+    validate_exports(ROOT, package, tracked)
     paths = package["export"]["include"]
     for change in (paths + paths[:1], paths + ["docs/**"], paths + ["../README.md"],
-                   [p for p in paths if p != "docs/prompts/SEQUENCE.json"],
-                   [p for p in paths if p != "data/templates-1451-4-2004.json"],
+                   paths + ["docs/prompts/SEQUENCE.json"], paths + ["AGENTS.md"],
                    [p for p in paths if p != "include/TEDS/TEDS.h"],
-                   [p for p in paths if p != "include/TEDS/BasicTEDS.h"]):
+                   [p for p in paths if p != "include/TEDS/BasicTEDS.h"],
+                   [p for p in paths if p != "src/ReadSource.cpp"]):
         try:
-            validate_exports(ROOT, {"export": {"include": change}})
+            validate_exports(ROOT, {"export": {"include": change}}, tracked)
         except ValueError:
             continue
         raise RuntimeError("an invalid package inventory passed")

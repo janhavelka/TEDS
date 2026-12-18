@@ -19,6 +19,7 @@ void check(bool condition, const char* message) {
 
 struct Device {
     std::array<std::uint8_t, 516> bytes{};
+    std::array<std::array<std::size_t, 2>, 40> requests{};
     std::size_t calls{};
     std::size_t faultOn{};
     ReadResult fault{};
@@ -26,12 +27,22 @@ struct Device {
 
 ReadResult read(void* ctx, std::size_t offset, Buffer out) noexcept {
     auto& d = *static_cast<Device*>(ctx);
+    if (d.calls < d.requests.size()) d.requests[d.calls] = {offset, out.size};
     ++d.calls;
     if (d.calls == d.faultOn) return d.fault;
     if (out.size > 13 || offset > d.bytes.size() || out.size > d.bytes.size() - offset)
         return {ReadStatus::OutOfRange, 0};
     std::copy_n(d.bytes.data() + offset, out.size, out.data);
     return {ReadStatus::Ok, out.size};
+}
+
+bool requested(const Device& device, std::size_t count, std::size_t lastLength = 13) {
+    if (device.calls != count) return false;
+    for (std::size_t i = 0; i < count; ++i) {
+        const std::array<std::size_t, 2> expected{4 + i * 13, i + 1 == count ? lastLength : 13};
+        if (device.requests[i] != expected) return false;
+    }
+    return true;
 }
 
 void testRead() {
@@ -63,28 +74,28 @@ void testRead() {
         device.faultOn = 2;
         device.fault = {error, 3};
         check(readSnapshot(source, 4, 512, space, view) == error &&
-              device.calls == 2 && view.data == &marker && view.size == 1,
+              requested(device, 2) && view.data == &marker && view.size == 1,
               "stop on exact failure without publishing or retry");
     }
     device.calls = 0;
     device.faultOn = 1;
     device.fault = {ReadStatus::Ok, 12};
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::ShortRead &&
-          device.calls == 1 && view.data == &marker, "short success rejected");
+          requested(device, 1) && view.data == &marker, "short success rejected");
     device.calls = 0;
     device.fault = {ReadStatus::Ok, 14};
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::TransportError &&
-          device.calls == 1 && view.data == &marker, "over-report rejected");
+          requested(device, 1) && view.data == &marker, "over-report rejected");
 
     device.calls = 0;
     device.fault = {ReadStatus::Timeout, 14};
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Timeout &&
-          device.calls == 1 && view.data == &marker, "explicit error takes precedence");
+          requested(device, 1) && view.data == &marker, "explicit error takes precedence");
     device.calls = 0;
     device.faultOn = 10;
     device.fault = {ReadStatus::Ok, 10};
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::ShortRead &&
-          device.calls == 10 && view.data == &marker, "short final chunk");
+          requested(device, 10, 11) && view.data == &marker, "short final chunk");
     device.calls = 0;
     device.faultOn = 0;
     source.check = [](void*) noexcept { return ReadStatus::Cancelled; };
@@ -94,14 +105,14 @@ void testRead() {
         return static_cast<Device*>(ctx)->calls == 10 ? ReadStatus::SourceChanged : ReadStatus::Ok;
     };
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::SourceChanged &&
-          device.calls == 10 && view.data == &marker && view.size == 1,
+          requested(device, 10, 11) && view.data == &marker && view.size == 1,
           "replacement during last transfer blocks publication");
     device.calls = 0;
     source.check = [](void* ctx) noexcept {
         return static_cast<Device*>(ctx)->calls == 2 ? ReadStatus::Timeout : ReadStatus::Ok;
     };
     check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Timeout &&
-          device.calls == 2 && view.data == &marker, "owner deadline between chunks");
+          requested(device, 2) && view.data == &marker, "owner deadline between chunks");
     source.check = nullptr;
 
     // Four offset bytes outside the selected region. Synthetic first page
@@ -117,7 +128,8 @@ void testRead() {
         device.calls = 0;
         check(readSnapshot(source, 4, size, space, view) == ReadStatus::Ok &&
               view.data == scratch.data() && view.size == size &&
-              device.calls == (size + 12) / 13, "bounded read at offset with short last chunk");
+              (size == 128 ? requested(device, 10, 11) : requested(device, 40, 5)),
+              "bounded read at offset with short last chunk");
         const auto backup = scratch;
         std::array<std::uint8_t, 497> dest{};
         dest.fill(0xCD);
