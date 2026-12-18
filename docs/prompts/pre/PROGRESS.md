@@ -23,6 +23,10 @@ P3 reached review with uncommitted changes. A separate audit checked the
 runner's work, corrected the editor, consumer and adapter evidence gates
 and repeated the [package checks](../../reports/pre/P3.md#verification).
 
+The [P4 review](../../reports/pre/P4.md#review-of-the-first-p4-commit)
+checked `971e82c` and clarified physical page addressing, recovery after
+a second interruption and checksum collisions on single-page updates.
+
 These rows track package work. Only the matching Git trailers establish
 that AgentCore audited and committed a package. Where a run stops, review
 the diff and report before accepting a completion marker. Keep numbered

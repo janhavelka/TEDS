@@ -75,11 +75,12 @@ need their own node-list budget. The standard defines no per-page link byte,
 and this mapping assumes none.
 
 A node with a one-time-programmable application register differs. 5.1.2
-requires Basic TEDS in that register, and 6.2.2 lets the first page checksum
-cover the register and the page; the DS2430A is the example device. Its
+requires Basic TEDS in that register, and under 6.2.2 the first checksum
+covers both the register and the page. The DS2430A is the example device. Its
 32-byte EEPROM contributes 31 payload bytes after its checksum, so its logical
 stream is **39 B**, not 31 B or 40 B. Use `decodeApplicationRegisterImage` for
-this arrangement (TEDS-D037). It must not be applied to DS2431 or DS24B33.
+this arrangement, register first. Verify lock state separately before a
+1451.4 claim (TEDS-D037). This mapping does not apply to DS2431 or DS24B33.
 
 ## 2. Sensor records and selector branches
 

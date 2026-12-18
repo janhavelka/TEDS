@@ -23,8 +23,8 @@ and producing stage used. IEEE 1451.4-2004 A.2 (p. 127) makes the Basic TEDS, bo
 selectors of descriptor and the extended selector a required minimum: T + 69 bits for a
 template body of T bits, plus checksum bytes (TEDS-S010). After extended selector 1, user
 data fills the remaining memory with no length or terminator, so spare bits are not free
-for a reader (Figure 7, 6.5, 7.4.12.1; TEDS-S012). Writers fill the rest of the TEDS
-memory after extended selector 1 with zero bits (TEDS-D029). The
+for a reader (Figure 7, 6.5, 7.4.12.1; TEDS-S012). Writers zero-fill the bits
+remaining after extended selector 1 and any user text (TEDS-D029). The
 [standards audit](../audit-2026-12-16-standards.md) lists body lengths for every template;
 the largest single-sensor record is Template 28 at 424 bits, 53 bytes (TEDS-S023). Under
 1451.4 the whole data memory belongs to the TEDS from address 0, with a checksum on

@@ -80,33 +80,39 @@ replace those bytes (TEDS-D054).
 Preflight size, layout, identity and every physical footprint before mutation.
 Check allocation, permission, protection, power, time and wear for each
 operation and the total. Count changed pages from the final image. An
-unchanged image requires no write. For one changed page write and verify
-only that page, even if it takes several programming units. For multiple
+unchanged maintenance edit requires no write. For one changed page write
+and verify only that page, even if it takes several programming units. For multiple
 changed pages follow this order (TEDS-D038, TEDS-D058).
 
 1. Write the planned page 0 with the original payload and a deliberately
-   invalid checksum. Read back the entire page, match the planned bytes
+   invalid checksum. Choose a temporary page distinct from both the current
+   and approved pages. Read back the entire page, match the planned bytes
    and confirm checksum failure before touching any other page.
 2. Write and verify each other changed page against the approved copy.
 3. Write and verify the approved page 0 last.
 
 An edit limited to pages 2 and 3 still needs both page 0 operations.
-Reject an unavailable page 0 or unsupported order before any mutation.
+The final write starts from the temporary page. A comparison with the
+backup alone would omit it. Reject an unavailable physical page 0 or
+unsupported order before any multi-page mutation.
 There is no on-media commit marker or atomicity guarantee. Independent
 readers may see an intermediate image that passes every checksum.
 
 | State | Responsibility and evidence |
 | --- | --- |
-| Before mutation | The serialized owner rechecks the binding and complete preimage. It durably records the pending operation, port, ROM, exact profile and region, edition, connection and configuration generations, complete original and approved bytes and ordered plan. Without acknowledgement the adapter must issue no mutation. |
-| Pending | The owner blocks admission and new transactions. Before each unit it durably records the possible attempt, phase and affected bytes. The adapter reports verified progress, failures, cleanup and uncertain effects for the owner to persist. On timeout, cancellation or persistence failure stop new work. OneWireEEPROM retains the bus and power through any admitted copy. |
+| Before mutation | The serialized owner rechecks the binding and complete preimage. It durably records the pending operation, port, ROM, exact chip and storage profiles, physical ranges, edition, connection and configuration generations, complete original and approved bytes and ordered plan. Without acknowledgement the adapter must issue no mutation. |
+| Pending | The owner blocks admission and new transactions for the target. Before each unit it durably records the possible attempt, phase and affected bytes. The adapter reports verified progress, failures, cleanup and uncertain effects for the owner to persist. On failure, timeout or cancellation stop new work. OneWireEEPROM retains the bus and power through any admitted copy. |
 | Verified completion | The adapter reads the full region in the same stable generation, compares every byte with the immutable approved copy and checks integrity and format with the codec. Only with all driver effects resolved may the owner durably close the record and retire the backup. |
-| Interrupted or uncertain | A lost final acknowledgement, failed close or restart with pending work leaves admission blocked. The owner retains both images and every possible driver effect across restarts. An unreadable record blocks all potentially affected ports. Never replay a write automatically. |
+| Interrupted or uncertain | A lost final acknowledgement, failed close or restart with pending work leaves admission blocked. The owner retains both images and every possible driver effect across restarts. Treat an attempt without a durable outcome as possibly issued. A missing expected record or unreadable state blocks all potentially affected ports. Never replay a write automatically. |
 | Reconciliation | Under fresh authorization the owner revalidates the original target and binding. OneWireEEPROM alone resolves chip-specific uncertainty. Matching bytes cannot clear it. Require a full readback in one fresh stable generation and applicable integrity and format checks. The owner may durably close only for the exact approved or original bytes, recording which outcome occurred. Otherwise keep recovery open. |
 
 Any restorative or driver-required recovery write needs separate
-authorization and the same preflight,
-durable attempt tracking and verification. Keep the original recovery
-record until closure. Only [stage 69](prompts/69_extension-recovery.md)
+authorization within the pending operation. Preserve the original record
+and both images. Before mutation, durably add the fresh physical preimage,
+exact approved recovery bytes and ordered steps. Apply the same preflight,
+attempt tracking and verification even when a driver requires another
+copy of identical bytes. A second interruption leaves both attempts
+accounted for and admission blocked. Only [stage 69](prompts/69_extension-recovery.md)
 may reconcile a proven blank preimage as restored blank, with enrollment,
 presence and full profile-specific erased-state evidence. Never admit a
 blank result as TEDS.

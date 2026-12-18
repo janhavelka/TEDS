@@ -58,12 +58,14 @@ review cannot close missing extension, physical, release or external-editor evid
 
 For each available writer independently inject persistence failure before and after a
 possible copy, lost final acknowledgement and an uncertain single-page copy with
-matching readback. Reproduce the [checksum collision](69_extension-recovery.md#verification-and-exit-criteria)
+matching readback. Reproduce the [single- and multi-page checksum collisions](69_extension-recovery.md#verification-and-exit-criteria)
 even without extension support. Check no unrecorded write, no automatic replay and
-no admission while pending or unreadable. Require fresh authorization, target checks,
-resolution of driver effects and explicit reconciliation of the exact approved or
-original image after interruption (TEDS-D058). Check separate authorization for
-restoration and that a proven blank restoration never becomes a trusted snapshot.
+no admission while pending or when expected evidence is missing or unreadable.
+Require fresh authorization, target checks, resolution of driver effects and
+explicit reconciliation of the exact approved or original image after
+interruption (TEDS-D058). Check separate authorization for
+restoration. Interrupt it and check both sets of attempts survive restart.
+Verify that a proven blank restoration never becomes a trusted snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

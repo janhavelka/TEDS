@@ -12,7 +12,7 @@ operates a bus, writes storage, approves calibration or changes excitation.
 | Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 layout | Complete logical input, edition and origin |
 | Logical input ending inside a byte | `inspectPrefixBits(edition, {bytes, validBits}, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
-| Single DS2430A application register and page | `decodeApplicationRegisterImage`, then inspect its 39 bytes | Both original regions independently |
+| Single DS2430A application register and page | `decodeApplicationRegisterImage` for the 39 logical bytes, register first | Both original regions, source and observed lock state |
 | Local device, file or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
 | Unknown edition, virtual file with unresolved container, or multi-node arrangement | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
 | Remote validated port snapshot | Consume the owner's port snapshot and health directly | Remote source, channel, generation, freshness and validity |
@@ -115,6 +115,11 @@ bit offset, width in bits and value. They return `Status` directly.
   even unused pages. Page subsets, partitions and nonzero origins belong to
   a separate explicitly selected profile outside 1451.4 (TEDS-D036).
   Keep foreign and register regions out of this simple mapping.
+- `decodeApplicationRegisterImage` verifies the checksum across the eight
+  register bytes and the 32-byte data page. It cannot verify lock state.
+  Require independent evidence of a locked register on the same device
+  before interpreting the result as 1451.4 Basic TEDS. Report unlocked
+  data as outside 1451.4 and keep unknown status explicit (TEDS-D037).
 - For an offline inverse, `encodePagedImage` accepts a nonempty multiple of 31
   bytes and writes 32 bytes per block into a separate buffer. Preserve unknown
   tails yourself. There is no implicit fill. Both transforms reject overlapping

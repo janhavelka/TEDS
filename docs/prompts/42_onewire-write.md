@@ -23,7 +23,8 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - Accept only a separately enabled, owner-authorized maintenance operation. Reject expired
   permissions, invalid masks, insufficient power or time, unsupported regions, missing
   backup and stale plans before bus traffic when detectable from the supplied inputs.
-  Refuse a new transaction if the target has pending or unreadable recovery state.
+  Refuse a new transaction if recovery is pending or the owner cannot read
+  an expected record.
   Exclude third-party provisioning, controls, OTP, locks and secrets.
 - Recheck [stage 41](41_maintenance-plan.md)'s entire ordered plan against current
   footprints, allocation, permission, protection, power, time and wear before mutation.
@@ -33,7 +34,8 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - Under the serialized owner, compare a fresh complete image with the immutable preimage.
   Refuse any discrepancy, even with an unchanged ROM. Recheck port, ROM, profile,
   connection and configuration generations, permission, protection and remaining
-  budget before each unit through the driver or owner callback. Do not insert reads into the driver's
+  budget before each unit through the driver or owner callback. Check the bound
+  storage profile and physical ranges too. Do not insert reads into the driver's
   scratchpad authorization sequence.
 - Use verified driver operations. On cancellation stop new work and let the driver retain
   power and exclusive access through an admitted copy. Track physical attempts, verified
@@ -42,7 +44,8 @@ If the pin changes, repeat stage 40 before accepting the write results.
   target binding, both generations, complete original and approved bytes and ordered
   plan. The owner durably records each possible attempt and affected range before
   issue, then persists progress and unresolved driver effects. If persistence fails,
-  stop new work and retain the last durable state across restarts.
+  stop new work and retain the last durable state across restarts. Treat an attempt
+  without a durable outcome as possibly issued, even if the device reads as expected.
 - For multiple pages write the planned invalid page 0. Match the complete readback to
   that temporary page and confirm checksum failure before touching other pages.
   Write and verify each other changed page against the approved copy, then write and
@@ -58,32 +61,45 @@ If the pin changes, repeat stage 40 before accepting the write results.
   a complete readback in one stable generation. Only OneWireEEPROM can resolve
   chip-specific uncertainty, even when bytes match. Close only for the exact approved
   or original bytes with applicable integrity and format checks. Otherwise stay pending.
-  Never automatically replay or restore. Restoration requires separate approval and
-  the same safeguards. Only [stage 69](69_extension-recovery.md) may restore a proven
-  blank backup. A blank result cannot publish a port snapshot.
+  Never automatically replay or restore.
+- Keep any separately authorized recovery write within the pending operation.
+  Preserve the original evidence. Bind a new plan to a fresh capture of the
+  interrupted image and recheck it before mutation. Durably add that capture,
+  approved recovery bytes and plan before issuing any unit. Apply the same
+  preflight, attempt tracking and verification to driver-required copies and
+  restoration. An unsupported procedure leaves recovery open. Only
+  [stage 69](69_extension-recovery.md) may restore a proven blank backup.
+  A blank result cannot publish a port snapshot.
 
 ## Verification and exit criteria
 
-Run both geometries. Check no-op and stale content before execution. For a pages 2 and 3
-edit prove both page 0 checks precede mutation. Deny either operation or the order and
-require zero writes. Inject an incorrect temporary page with a bad checksum and one with
-a valid checksum. Neither may advance. Change a neighboring byte while preserving a valid
-checksum and show that the immutable full-image comparison rejects it.
+Run both geometries. Check no-op and stale content before execution. Change only
+pages 2 and 3. Prove both page 0 preflight checks precede mutation. Deny either
+operation or the order and require zero writes. On success trace invalidation,
+both changed pages and final page 0, each verified before advancing. Inject an
+incorrect temporary page with a bad checksum and one with a valid checksum.
+Neither may advance. Change a neighboring byte and compensate its checksum.
+Show that the immutable full-image comparison rejects it.
 
 Inject faults at every unit before staging, during copy, at release, during verification
 and at final decode. Include replacement, configuration change and cancellation during
 hold. For single- and multi-page changes exercise the following TEDS-D058 cases.
 
-- Fail persistence at initial save, before a unit, after a possible copy and at closure.
-  Assert no unrecorded attempt, no further writes and retention of pending evidence.
+- Fail the initial save or lose its acknowledgement. Require zero mutation in
+  both cases. Fail persistence before a unit, after a possible copy and at closure.
+  Restart from the last durable state. Assert no unrecorded attempt, no further
+  writes and retention of pending evidence.
 - Restart after a [checksum-valid partial copy](69_extension-recovery.md#verification-and-exit-criteria)
-  and after loss of the final acknowledgement. Use the synthetic vector independently of 69.
-  Include an uncertain single-page copy with exact approved bytes and no invalidation.
+  and after losing the final copy acknowledgement. Use the synthetic vectors
+  independently of 69. Include an uncertain single-page copy with exact approved
+  bytes and no invalidation.
   Confirm admission stays blocked despite matching checksums, bytes or successful decode.
 - Trace explicit reconciliation of original, approved and neither outcome. Deny fresh
   authority, change the target, lose the record or leave driver effects unresolved and
   require continued refusal. Check exact traces, retained backups and zero automatic
-  replay. No pending state may publish a trusted snapshot.
+  replay. Interrupt an authorized restoration and verify that both the initial
+  and recovery attempts survive restart. No pending state may publish a trusted
+  snapshot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

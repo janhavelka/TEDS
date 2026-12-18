@@ -38,16 +38,17 @@ a mismatch fails; data after the list in the list node is preserved and not asse
 - For 1451.4 verify every 32-byte page from address 0 through the end of each node's
   data memory, including unused and skipped data (TEDS-D036). Supply available mapped
   bits after checksums and node framing and compare to the codec's required bits.
-  Count each selector once. Validate placement and order before publishing one immutable logical result. Fan
-  out to sibling channels only after admission. Preserve complete raw captures separately from
-  failed scratch data. This stage authorizes no writes. Withhold admission if the owner
-  reports pending or unresolved maintenance on any member (TEDS-D058).
+  Count each selector once. Validate placement and order before publishing one
+  immutable logical result. Fan out to sibling channels only after admission.
+  Preserve complete raw captures separately from failed scratch data. This stage
+  authorizes no writes. Withhold admission if the owner cannot establish clear
+  maintenance state for every member (TEDS-D058).
 
 ## Verification and exit criteria
 
 Alternate two separate sensors and a split record. Change node one during the last read.
 Inject a bad final page, reused ROM on another port, exhausted budget, reconfiguration
-and a checksum-valid node with an open owner record.
+and a checksum-valid node with a pending or unreadable owner record.
 Prove no partial publication, escaped lease, traffic on the wrong bus or program command. Feed
 the verified result to stage 65.
 
