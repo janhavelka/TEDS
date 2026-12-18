@@ -83,4 +83,69 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Audit delivered coverage and release readiness | NOT_STARTED |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | NOT_STARTED |
+
+## External inputs
+
+Record the operator's current access to the exact edition or setup, right to
+use it, separate redistribution right and independent fixture availability.
+Use YES, NO or UNKNOWN. A dash means fixtures have their own row or do not
+apply. Replace the reference with the permitted locator for confirmed inputs.
+For onewire-driver give the full reviewed OneWireEEPROM commit ID. Other
+driver capabilities refer to that pin. For [restricted review results](../reports/index.md#passing-results)
+list permitted `urn:sha256:DIGEST` references separated by spaces in the
+applicable row. Keep private material outside Git.
+The [owner's source review](../audit-2026-12-16-standards.md) establishes
+neither this operator's rights nor independent fixtures. Check the actual
+branches and configurations before each use. See [COMMON](COMMON.md).
+
+Use the [source map](SOURCE_MAP.md) pins for peer API, tooling and profile
+comparisons. Record the paths inspected and any upstream differences in the
+report. A public comparison snapshot cannot supply `onewire-driver`.
+
+| Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
+| --- | --- | --- | --- | --- | --- |
+| 1451-0-2007 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
+| 1451-0-2024 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
+| 1451-2-1997 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 1451-3-2003 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 1451-4-2004 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
+| 1451-5-2007 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 1451-7-2010 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |
+| 2024-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent 2024 class images, D047 |
+| 21450-2010 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
+| 21450-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Paired 2007 and 21450 captures |
+| 21451-2-2010 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 21451-4-2010 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
+| 21451-7-2011 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| bench-class-1 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Constant-current node and switching design |
+| bench-class-2 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Separate-line bridge setup |
+| bench-maintenance | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Authorized scratch setup |
+| bench-multi | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Documented multi-node topology |
+| bench-records | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Original campaign logs and captures |
+| bridge-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent bridge editors |
+| draft-records | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Exact draft revision and known answers |
+| driver-multi | UNKNOWN | UNKNOWN | UNKNOWN | — | Multi-region support |
+| driver-register | UNKNOWN | UNKNOWN | UNKNOWN | — | DS2430A register and lock status |
+| driver-write | UNKNOWN | UNKNOWN | UNKNOWN | — | Powered verified writes |
+| ds2430a | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DS2430A datasheet and register captures |
+| envelope-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Both identifier widths, envelope only |
+| iso-mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Paired 2004 and ISO captures |
+| mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent expectations for selected branches |
+| node-list | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent multi-node image |
+| onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
+| onewire-profile | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM device profile and result contracts |
+| peer-at21cs11 | UNKNOWN | UNKNOWN | UNKNOWN | — | AT21CS11 public interfaces and examples |
+| peer-onewire | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM architecture and consumer contract |
+| peer-tmp11x | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP11x public version and project conventions |
+| peer-tmp1x2 | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP1x2 status and board configuration |
+| platformio | UNKNOWN | UNKNOWN | UNKNOWN | — | Workflow pin and isolated client |
+| reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
+| remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
+| target-sdk | UNKNOWN | UNKNOWN | UNKNOWN | — | Selected firmware toolchain |
+| tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
+| template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
+| tooling-tmp11x | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP11x prompt checker, handoffs and version tooling |
+| tooling-tmp1x2 | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP1x2 managed PlatformIO script |
+| virtual-container | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named specification and sample |

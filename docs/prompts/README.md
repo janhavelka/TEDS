@@ -15,7 +15,7 @@ The [pre-promptset](pre/README.md) runs before stage 1 and closes the
 | --- | --- |
 | [START_HERE.md](START_HERE.md) | Copyable instructions for one stage, preparation or a full run |
 | [COMMON.md](COMMON.md) | Execution, resumption and checkpoints |
-| [SEQUENCE.json](SEQUENCE.json) | Version 3 order, dependencies and outputs |
+| [SEQUENCE.json](SEQUENCE.json) | Version 4 order, dependencies, inputs and review scope |
 | [PROGRESS.md](PROGRESS.md) | Current execution status |
 | [HANDOFFS.md](HANDOFFS.md) | Outputs and boundaries |
 | [SOURCE_MAP.md](SOURCE_MAP.md) | Pinned peer files and design precedents |
@@ -117,4 +117,93 @@ See the [audit record](AUDIT.md).
 | 64 | [Qualify Class 1 switching and identity isolation](64_hil-class-one.md) | 40 | physical |
 | 65 | [Verify multi-node placement with an independent reader](65_hil-multi-node.md) | 15, 68 | physical |
 | 66 | [Review reader evidence and firmware readiness](66_audit-hardware.md) | 40 + one of 62, 63, 64, 65 | audit |
-| 67 | [Audit delivered coverage and release readiness](67_final-independent-audit.md) | 44, 55, 56, 60 | audit |
+| 67 | [Review the tested subset and outstanding evidence](67_final-independent-audit.md) | 44, 55, 56, 60 | audit |
+
+## Evidence gates
+
+Check [operator availability](PROGRESS.md#external-inputs) before starting.
+Stages 1, 2, 35, 39, 50 and 53 allow [partial starts](COMMON.md). Reviews cover every
+delivered subject below. Only the Requires column above defines prerequisites.
+Use the [report format](../reports/index.md) to record minimum checks and gaps.
+The [release check](VERIFICATION.md#release-scope) runs separately from 67.
+
+| Gate | External inputs | Audits | Minimum review | Remote CI |
+| --- | --- | --- | --- | --- |
+| Gate 1 | peer-at21cs11, peer-tmp1x2, peer-tmp11x, peer-onewire | — | — | — |
+| Gate 2 | tooling-tmp1x2, tooling-tmp11x | — | — | — |
+| Gate 4 | — | 1, 2, 3 | peer-api, host-runner, evidence-register | — |
+| Gate 8 | — | 5, 6, 7 | bit-boundaries, snapshot-faults, raw-images | — |
+| Gate 9 | 1451-4-2004 | — | — | — |
+| Gate 10 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 74 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 75 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 76 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 14 | 1451-4-2004, mixed-vectors | 11, 12, 13, 9, 10, 74, 75, 76 | identity, scalars, selectors, traversal | — |
+| Gate 15 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 16 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 17 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 18 | 1451-4-2004, mixed-vectors | 15, 16, 17 | bridge, current-loop, voltage | — |
+| Gate 19 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 20 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 21 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 22 | 1451-4-2004, mixed-vectors | 15, 16, 17, 19, 20, 21, 25, 26, 27, 28, 29 | tables, polynomial, frequency-response, sensor-dispatch | — |
+| Gate 23 | 1451-4-2004, tdl-files | — | — | — |
+| Gate 24 | 1451-4-2004, tdl-files, mixed-vectors | — | — | — |
+| Gate 25 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 26 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 27 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 28 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 29 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 30 | 1451-4-2004, mixed-vectors | 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 | member-coverage, tdl-compiler | — |
+| Gate 31 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 32 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 33 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 34 | 1451-4-2004, mixed-vectors | 3, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 | catalogue, extensions, sizing, editing | — |
+| Gate 35 | virtual-container | — | — | — |
+| Gate 36 | 1451-4-2004, ds2430a | — | — | — |
+| Gate 73 | draft-records | — | — | — |
+| Gate 37 | 1451-4-2004, node-list | — | — | — |
+| Gate 38 | 1451-4-2004, 21451-4-2010, iso-mixed-vectors | — | — | — |
+| Gate 39 | onewire-profile | — | — | — |
+| Gate 40 | onewire-driver | — | — | — |
+| Gate 68 | onewire-driver, driver-multi | — | — | — |
+| Gate 72 | onewire-driver, driver-register, ds2430a | — | — | — |
+| Gate 41 | 1451-4-2004, mixed-vectors | — | — | — |
+| Gate 42 | onewire-driver, driver-write | — | — | — |
+| Gate 69 | onewire-driver, driver-write | — | — | — |
+| Gate 44 | — | 35, 36, 73, 37, 38, 39, 40, 68, 72, 41, 42, 69, 43 | storage-contract, raw-inspector | — |
+| Gate 70 | onewire-driver | 39, 40, 68, 72, 41, 42, 69, 44, 60 | pinned-driver, read-faults | — |
+| Gate 45 | 1451-0-2007, 1451-0-2024, envelope-vectors | — | — | — |
+| Gate 77 | 1451-0-2024, 2024-vectors | — | — | — |
+| Gate 46 | 1451-0-2024, 2024-vectors | — | — | — |
+| Gate 47 | 1451-0-2024, 2024-vectors | — | — | — |
+| Gate 48 | 1451-0-2007, 2007-vectors | — | — | — |
+| Gate 49 | 1451-0-2007, 21450-2010, 21450-vectors | — | — | — |
+| Gate 50 | 1451-2-1997, 21451-2-2010 | — | — | — |
+| Gate 51 | 1451-3-2003 | — | — | — |
+| Gate 52 | 1451-0-2007, 1451-5-2007 | — | — | — |
+| Gate 53 | 1451-7-2010, 21451-7-2011 | — | — | — |
+| Gate 55 | — | 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54 | projection, unsupported-editions | — |
+| Gate 71 | platformio, remote-ci | — | — | Required |
+| Gate 57 | target-sdk | — | — | — |
+| Gate 58 | bridge-editors | — | — | — |
+| Gate 59 | template-editors | — | — | — |
+| Gate 61 | remote-ci | — | — | Required |
+| Gate 62 | onewire-driver, reference-reader, bench-class-2 | — | — | — |
+| Gate 63 | onewire-driver, reference-reader, bench-maintenance | — | — | — |
+| Gate 64 | 1451-4-2004, onewire-driver, reference-reader, bench-class-1 | — | — | — |
+| Gate 65 | onewire-driver, reference-reader, bench-multi | — | — | — |
+| Gate 66 | bench-records | 40, 57, 58, 59, 60, 62, 63, 64, 65 | reader-captures, firmware-binding | — |
+| Gate 67 | — | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 73, 37, 38, 39, 40, 68, 72, 41, 42, 69, 43, 44, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 71, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 | storage-verdict, edition-verdict, packaging, consumer-handoff | — |
+
+## Release features
+
+Only the following delivered implementations and qualified physical campaigns
+can appear in checkpoint claims. Reviews, plans, test infrastructure and
+supporting campaigns supply evidence for these features. A partial producer
+covers only its [verified portions or template handoffs](../reports/index.md).
+
+| Subject | Required classes | Stage IDs |
+| --- | --- | --- |
+| Feature software | host-test | 11, 12, 13, 10, 74, 75, 76, 15, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 36, 73, 37, 38, 39, 40, 68, 72, 42, 69, 43, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 60 |
+| Feature physical | physical-test, independent-interoperability | 62, 63, 64, 65 |

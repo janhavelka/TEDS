@@ -23,10 +23,45 @@ Leave physical ownership and calibration decisions with the consumer.
    files and tests at the recorded revisions. Check each consumed artifact
    against the current tree. Record paths and any changes since review.
    A status flag cannot establish source access, hardware identity or permission.
-   Check the external inputs named by the prompt before relying on them.
+   Check the [input table](PROGRESS.md#external-inputs) and the prompt
+   before relying on any external evidence.
 4. Identify the deliverable, affected files, original sources, acceptance tests
    and remaining limitations. Use the [source map](SOURCE_MAP.md) to inspect
    sibling code read-only. Distinguish the published revision from local edits.
+
+## External inputs and review scope
+
+The [gate index](README.md#evidence-gates) follows version 4 of the sequence.
+Each `external_inputs` ID needs YES for exact access, permitted use and
+any applicable independent fixtures. NO and UNKNOWN block that use.
+Redistribution is a separate permission. Publish only permitted references
+for restricted inputs. Keep edition, branch, profile and tool versions
+in the [evidence record](EVIDENCE.md). No availability entry proves a result.
+
+`--next` explains missing inputs when it skips an otherwise eligible stage.
+The `start_options` lists allow a narrower start. A local API review and
+synthetic walkthrough (1), host checks (2) or fake owner (39) can start
+without the corresponding [peer comparisons](SOURCE_MAP.md). Completion
+requires the listed snapshots. Stage 35 can work on raw files alone, 50
+can start with IEEE blocks, and 53 can start with either RFID publication.
+Record [verified portions](../reports/index.md#verified-portions) separately
+from overall checks. A validated portion counts for resumption even when
+another check failed or was blocked. The checker skips the stage if all
+remaining options require unavailable inputs.
+Keep 11–13, the raw inspector and projection independent of normative access.
+Class 1 electrical review needs IEEE 1451.4-2004 even on the raw path.
+Run editor and bench campaigns separately. Bind each physical report to
+its [campaign inputs](../reports/index.md#physical-campaigns).
+Every claimed class requires its prerequisites and applicable inputs,
+including on unfinished reports.
+
+An audit's `audits` list names possible subjects. Review every completed
+subject, verified portion and verified member of a partial template group.
+Record [passing results](../reports/index.md#passing-results) for each
+`minimum_review` check. Include subject references, exclusions, gaps and
+template handoffs in the [report](../reports/index.md#audit-scope). Stage 67 reviews
+the current tested subset even if remote CI or hardware results are missing.
+Use the separate [release check](VERIFICATION.md#release-scope) for a candidate.
 
 ## Deliver and review
 
@@ -81,6 +116,10 @@ stage transitively as `PARTIAL` or `BLOCKED` in one consistent update. Include
 reviews, package and CI results, conditional consumers and final claims.
 Check whether an alternative still covers the actual inputs. Retain dated
 history and repeat the invalidated tests before restoring completion.
+The checker reports affected subjects and treats stale verdicts as PARTIAL
+when suggesting the next stage. It exits unsuccessfully until the records
+agree. Remove superseded machine-readable blocks from current evidence,
+retain dated notes and refresh reports in producer order.
 
 ## Ownership
 

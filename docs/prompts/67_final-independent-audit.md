@@ -1,8 +1,8 @@
-# 67 — Audit delivered coverage and release readiness
+# 67 — Review the tested subset and outstanding evidence
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Independent review**. Type: **audit**.
 Prerequisites: [44](44_audit-storage.md), [55](55_audit-editions.md), [56](56_consumer-packaging.md), [60](60_port-snapshot.md).
-Produces: `final-independent-audit`.
+Produces: `tested-subset-review`.
 Consumes: `audit-storage`, `audit-editions`, `consumer-packaging`, `port-snapshot`.
 
 ## Objective and boundaries
@@ -33,9 +33,10 @@ for any hardware claim (TEDS-D053).
 
 ## Verification and exit criteria
 
-Reproduce the local baseline and give an accurate release matrix. Terminal CI evidence is
-required for release readiness. If unavailable, keep 61 blocked and issue a local verdict. Reopen whenever new blocked work lands. Never infer
-blanket conformance from this report.
+Reproduce the local baseline and report only the tested subset. If remote CI
+is unavailable, keep 61 open and issue a local verdict. Repeat the review
+when deliveries change. The [release check](VERIFICATION.md#release-scope)
+is separate. Never infer blanket conformance from this report.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.
@@ -51,6 +52,6 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 ## Checkpoint and report
 
 Write `docs/reports/prompt_67.md` with the tested revision, source references,
-delivered `final-independent-audit` artifacts, checks and remaining evidence.
+delivered `tested-subset-review` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
 Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

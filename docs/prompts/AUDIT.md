@@ -31,6 +31,9 @@ OneWireEEPROM test kit without waiting for a production tag.
 
 The [validator](../../scripts/check_promptset.py) checks metadata, alternatives,
 requirement ownership, nonempty prompt bodies and the [report format](../reports/index.md).
+Version 4 checks declared availability, current audit scope, evidence
+classes and checkpoint results. Stage 67 has a local verdict. The
+[release check](VERIFICATION.md#release-scope) uses D053 separately.
 [Regression tests](../../scripts/test_check_promptset.py) exercise malformed
 plans, conflicting progress, missing evidence, independent paths and package
 omissions in disposable copies. They cannot prove the truth of a report,

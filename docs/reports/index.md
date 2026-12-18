@@ -46,6 +46,7 @@ A `COMPLETE` stage requires `PASS` for its assigned checks and evidence.
 | Revision | SHA |
 | Outputs | `first-output`, `second-output` |
 | Checks | RESULT |
+| Classes | source-review, host-test |
 
 ## Evidence
 
@@ -54,6 +55,7 @@ paths, revisions and limitations. Identify any selected alternative.
 Cite primary sources, permissions, tool versions, executed commands, named
 test cases, results and any unavailable checks. Record CI links and the
 tested SHA where applicable. Distinguish the base from uncommitted changes.
+Insert the required evidence blocks from the Verified portions section.
 
 ## Review
 
@@ -77,9 +79,293 @@ owner decision. Keep unexecuted checks visible.
 Record the owner instruction, date, scope retired and remaining work.
 ~~~
 
+If historical evidence changes, keep the owner's `CLOSED` status. The
+checker reports the discrepancy, withdraws the evidence from current
+reviews and skips the retired work when suggesting the next stage.
+Correct the references or withdraw the claim and refresh affected reviews.
+
 Retain dated earlier evidence under the relevant sections on resume. Keep a
 single current metadata table. Follow [COMMON](../prompts/COMMON.md) for
 reopening and [verification](../prompts/VERIFICATION.md) for exact CI results.
+
+List only delivered evidence classes, separated by a comma and space.
+Use `None` if no class was established. A `PASS` requires at least one class.
+These are the minimum classes for a `COMPLETE` report.
+
+| Stages | Required classes |
+| --- | --- |
+| 1, 3, 9 and 66 | `source-review` |
+| 57 and 61 | `host-test, target-build` |
+| 58 and 59 | `independent-interoperability` |
+| 62–65 | `physical-test, independent-interoperability` |
+| All others | `host-test` |
+
+Only stages 58, 59 and 62–65 can claim independent exchange. Only 62–65
+can claim physical observations. Audits report their own evidence classes.
+
+Each class requires the stage's prerequisites, applicable inputs and
+verifiable evidence. Every report with classes enters the scope of audits
+that list the stage, even when work is blocked, retired or another check
+failed. Record the passing subset separately from the overall `Checks` result.
+Only `COMPLETE` satisfies a mandatory prerequisite.
+On a partial campaign, local tests can stand alone. A physical observation
+needs the bench. Independent reader exchange also needs the reader.
+Stage 64 requires the 2004 text even for an electrical source review.
+Stages 58 and 59 need the applicable editors for independent exchange.
+Stage 57 can record host tests before the SDK is available. Target builds
+need `target-sdk` except for stage 61's remote jobs.
+
+When reporting evidence for a stage using `onewire-driver`, add a `Driver` row with the
+full reviewed OneWireEEPROM commit from the [availability table](../prompts/PROGRESS.md#external-inputs).
+Identify the profiles, tests and actual files used. Repeat the binding
+tests on any changed pin. A comparison snapshot lacks chip access.
+
+## Verified portions
+
+Put one nonempty `~~~verified-portions` JSON object in `## Evidence`
+whenever `Classes` lists evidence, including on completion. Omit this
+block only in the following cases.
+
+| Report | Evidence to use instead |
+| --- | --- |
+| `Classes` is `None` | Describe the blocker or failed checks in prose. |
+| Completed audit | [Audit scope](#audit-scope) and all applicable [template handoffs](#template-handoffs) |
+| Completed checkpoint 71 or 61 | [Remote CI](#remote-checkpoints) |
+| Template producer publishing verified members | [Template handoffs](#template-handoffs) with both directions and `host-test` |
+
+A consumer copying handoffs still needs its own results. An unfinished
+audit or CI checkpoint claiming a class uses `verified-portions` until
+it can supply the completed review or run.
+
+Use exactly one [passing result](#passing-results) per applicable key.
+Start with the stage's [external inputs](../prompts/README.md#evidence-gates)
+that require independent fixtures (a value other than a dash in the
+[input table](../prompts/PROGRESS.md#external-inputs)).
+
+- In unfinished campaigns, include the editor or `reference-reader` key
+  only for `independent-interoperability`. In 62–65, include the bench
+  key for either a physical test or an independent exchange. A bench-only
+  result in 62 uses just `bench-class-2`.
+- Add `target-sdk` for a target build outside 61. Apply the special rules
+  below for 35, 50 and 53.
+- If no keys apply, use only `local`. A driver or a text without fixtures
+  still needs access and permission.
+
+For stages 1, 2 and 39 use `local` for the API walkthrough, host checks or
+fake owner tests. Record the [source map](../prompts/SOURCE_MAP.md) paths,
+revisions and comparison results before completion. Without the corresponding
+inputs only the local portion can pass. It cannot qualify a release or
+satisfy a dependent stage. Stage 1 can report `Classes` of `source-review`
+with a local review record.
+
+````text
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "docs/reports/api-review.md", "sha256": "DIGEST"}
+}
+~~~
+````
+
+Stage 2 can report `host-test` with a local test log.
+
+````text
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/host-runner.txt", "sha256": "DIGEST"}
+}
+~~~
+````
+
+### Multi-input stages
+
+Stages 35, 50 and 53 require `host-test` and at least one verified portion
+when claiming evidence. For an unfinished stage, include only the verified
+keys. A passing `PARTIAL` report can support a claim for that exact subset.
+When overall checks are `BLOCKED` or `FAIL`, each validated portion still
+counts toward resumption and review. Release eligibility requires `PASS`.
+For example, stage 50 can deliver IEEE blocks while ISO testing remains open.
+
+````text
+~~~verified-portions
+{
+  "1451-2-1997": {"result": "PASS", "path": "tests/digital.cpp", "sha256": "DIGEST"}
+}
+~~~
+````
+
+| Stage | Permitted keys and inputs |
+| --- | --- |
+| Stage 35 | `raw-dump` and `logical-image` need no container specification. Use `virtual-container` only with the named specification and sample. |
+| Stage 50 | `1451-2-1997` first. Add `21451-2-2010` only alongside the IEEE result with paired evidence. |
+| Stage 53 | `1451-7-2010` and `21451-7-2011` qualify independently. |
+
+On completion keep the block and supply **all** listed keys for the stage.
+Each publication needs its own text, permission and fixtures. A completed
+stage 50 with `host-test` records both results.
+
+````text
+~~~verified-portions
+{
+  "1451-2-1997": {"result": "PASS", "path": "tests/digital.cpp", "sha256": "DIGEST"},
+  "21451-2-2010": {"result": "PASS", "path": "tests/digital-paired.cpp", "sha256": "DIGEST"}
+}
+~~~
+````
+
+Describe the exact formats, profiles and remaining gaps. Replace each
+example path and DIGEST with the actual file and its SHA-256. If all
+evidence is withdrawn, set `Classes` to `None`, update status and checks,
+remove the block and refresh affected reviews and checkpoints.
+
+## Passing results
+
+Each minimum review and each verified portion records `"result": "PASS"`
+and one of the following references. Describe the assertion and observed
+result in the report. Leave the review open if a minimum check cannot run.
+
+- For a local file give `path` relative to the repository under `tests/`,
+  `data/fixtures/` or `docs/reports/` and `sha256` over the exact nonempty
+  file bytes. Use lowercase hexadecimal. Recheck after any replacement.
+- For restricted evidence use a permitted immutable locator, for example
+  `{"result":"PASS","input":"bench-records","reference":"urn:sha256:DIGEST"}`.
+  Replace DIGEST with the permitted nonzero lowercase SHA-256. List the
+  exact locator in that available input's Reference cell, separating
+  multiple locators with spaces. A portion's input must match its key.
+  Use local files for `local`, `raw-dump` and `logical-image`. Audit checks
+  may cite fixture inputs declared by that audit. Keep restricted files
+  private. If the digest cannot be shared, cite a permitted local test
+  recipe and check the private results separately.
+
+## Audit scope
+
+In `## Evidence` include one `~~~audit-scope` JSON block for a completed
+audit. Use the stage IDs from [the gate index](../prompts/README.md#evidence-gates).
+For example, stage 55 with only projection delivered would use this shape.
+
+````text
+~~~audit-scope
+{
+  "subjects": {"54": {"revision": "SHA", "sha256": "DIGEST"}},
+  "checks": {
+    "projection": {"result": "PASS", "path": "tests/projection.cpp", "sha256": "DIGEST"},
+    "unsupported-editions": {"result": "PASS", "path": "tests/refusal.cpp", "sha256": "DIGEST"}
+  },
+  "exclusions": [45, 77, 46, 47, 48, 49, 50, 51, 52, 53],
+  "gaps": ["No edition-specific class vectors have been tested."]
+}
+~~~
+````
+
+Replace placeholders with actual evidence. Each key in `subjects` names
+the report linked from that stage's progress row. Use its tested SHA and
+the lowercase SHA-256 of the entire UTF-8 report with LF line endings.
+Include all delivered subjects, including reports with verified portions.
+Copy the union of the verified template rows in the subject reports into
+the separate handoff block below. Include producer rows in both directions,
+members of partial groups and selections from consumers and earlier audits.
+Copy each row once in its original producer form, without stage 59's
+`editor_revision`. Raw-only subjects add no rows. Use each `minimum_review` name
+once in `checks` with its [passing result](#passing-results). List all remaining
+subject IDs in sequence order in `exclusions`. Describe open cases in
+`gaps`, including any undelivered members. Empty lists require no remaining
+exclusions or gaps respectively. Archive obsolete blocks as prose.
+
+## Bridge editor exchange
+
+When stage 58 claims `independent-interoperability`, include both the
+decode and encode [handoffs](#template-handoffs) from stage 15 for each
+tested branch of template 33. Select only the tested bridge branches.
+Use stage 59 for other templates. Keep the `bridge-editors` result in
+`verified-portions` and bind the exchange to the tested editor from
+stage 33 using [campaign inputs](#campaign-inputs). These requirements
+also apply to an unfinished exchange that claims this class. Local host
+checks alone need no exchange or campaign block.
+
+## Campaign inputs
+
+Include one `~~~campaign-inputs` block in `## Evidence` alongside the
+verified portions for independent exchanges in 58 and 59 and for reports
+from 62–65 with evidence classes. Use the same revision and report digest
+as for [audit subjects](#audit-scope). Start with producers in `consumes`
+and any producers of selected template rows. Follow each software
+producer's `consumes` back to the first review or physical campaign on
+each path. Include that report once. It already identifies its inputs.
+
+Stage 58 records reports 14, 15, 32 and 33. Stage 59 records 1 and 3
+for the register, 14 and each selected template producer. For edited
+re-import add 32 and 33. Read and export alone need no editor from 33.
+Repeat the affected exchange after a change to any of these reports,
+even at the same revision. Neither exchange qualifies physical hardware.
+
+### Physical campaigns
+
+For example, stage 62 records the bridge and adapter, the storage
+contract and the reviews of the raw foundation and mixed-mode core.
+
+````text
+~~~campaign-inputs
+{
+  "8": {"revision": "SHA", "sha256": "DIGEST"},
+  "14": {"revision": "SHA", "sha256": "DIGEST"},
+  "15": {"revision": "SHA", "sha256": "DIGEST"},
+  "39": {"revision": "SHA", "sha256": "DIGEST"},
+  "40": {"revision": "SHA", "sha256": "DIGEST"}
+}
+~~~
+````
+
+| Campaign | Required reports | Template evidence |
+| --- | --- | --- |
+| Stage 62 | 8, 14, 15, 39, 40 | Selected template 33 decode row |
+| Stage 63 | 8, 14, 32, 33, 39, 40, 41, 42, 62 | Class 2 evidence through 62 and any additional rows used for maintenance |
+| Stage 64 | 8, 39, 40 | None for raw comparison. For decoding include each selected decode row, its producer report and 14. |
+| Stage 65 | 8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75 | Selected template 33 decode row |
+
+Add the reports for any additional template producers used. Copy the
+exact [handoffs](#template-handoffs) into the campaign report. Stage 66
+reviews each campaign by report digest and copies the union of its
+selected rows once, including exchanges from 58 and 59. When a producer
+report or handoff changes, repeat the affected checks and update the
+campaign before reviewing it again.
+
+## Remote checkpoints
+
+Stages 71 and 61 require one `~~~remote-ci` block in `## Evidence` on
+completion. Replace the placeholders below with the tested SHA, actual
+Actions run ID and lowercase SHA-256 of the tested package. Include all
+required jobs and link their terminal results in the report. This example
+shows checkpoint 71 before delivery of the driver binding.
+
+````text
+~~~remote-ci
+{
+  "revision": "SHA",
+  "run": "https://github.com/janhavelka/TEDS/actions/runs/RUN_ID",
+  "result": "success",
+  "jobs": {"native": "success", "platformio": "success", "esp-idf": "success"},
+  "archive_sha256": "DIGEST",
+  "consumed": {"56": {"revision": "SHA", "sha256": "DIGEST"}},
+  "driver": null,
+  "claims": {}
+}
+~~~
+````
+
+Use the same revision and report digest format as audit subjects for
+`consumed`. Include the producer of every item in `consumes`. Stage 71
+uses 56. Stage 61 uses 44, 55, 56, 71, 60 and 2 (host test entry).
+When stage 40 is delivered, both checkpoints add 40 to `consumed` and
+set `driver` to the reviewed OneWireEEPROM commit. Otherwise use JSON
+`null`. Repeat the affected checks whenever these inputs change.
+
+Stage 61 also adds `distribution_sha256` with the LF-normalized digest of
+the stage 71 report. Both reports must agree on revision, archive digest
+and claims. Leave `claims` empty for a checkpoint without a release scope.
+For a [release check](../prompts/VERIFICATION.md#release-scope), use the same
+ID-to-report references as `subjects` above for precisely the advertised
+[release features](../prompts/README.md#release-features). Refresh 71
+and then 61 when adding claims. Record only permitted
+references to private evidence. Keep bench work off public runners.
 
 ## Template handoffs
 
@@ -105,6 +391,9 @@ the permitted test or evidence recipe. Document independent provenance and
 actual assertions separately. The manifest's `evidence` is the repository
 path `docs/reports/prompt_N.md` for that producer. A partial group's `PASS`
 covers only the listed members. List unresolved members separately.
+
+For decoded fields in 43, 54, 57, 60 and 64, include a decode row for
+each selected template and branch. An encode row alone cannot qualify it.
 
 Only for edited re-import in stage 59, add `editor_revision` to the selected
 encode object with the completed stage 33 SHA and include the corresponding

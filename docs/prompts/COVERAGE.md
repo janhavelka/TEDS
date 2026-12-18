@@ -13,7 +13,7 @@
 | 35–44 | File and legacy formats, multi-node, ISO comparison, adapter and inspector |
 | 45, 77, 46–55 | Shared envelope, 2024 topology and classes, other editions, ISO parity and projection |
 | 56–61 | Consumers, external editors, firmware handoff and CI |
-| 62–67 | Physical configurations, maintenance, evidence review and release readiness |
+| 62–67 | Physical configurations, maintenance, evidence review and tested subset |
 
 Stage 8 opens independent paths for storage, host tooling and additional editions.
 The first bridge edit follows 14 → 15 → 32 → 33. A real memory read needs the

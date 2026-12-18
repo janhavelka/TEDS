@@ -20,6 +20,14 @@ electrical limit. Keep private captures and licensed source files outside Git.
 
 ## Scope and applicability
 
+Consult the [external inputs](PROGRESS.md#external-inputs) for the operator
+and [stage gates](README.md#evidence-gates). Separate the 2004 definitions
+from independent binding vectors and the 2024 class captures from stage
+45's envelope vectors. Use the applicable inputs per member. Record the
+producer, versions, rights and results per fixture, even when a shared
+input ID covers multiple tests. A missing editor affects its exchange
+campaign. A missing bench affects its physical configuration.
+
 Stage 3 owns `data/evidence.json`, a versioned UTF-8 JSON register of claims.
 For template delivery, link its independent expectations to the
 [verified member rows](HANDOFFS.md#template-evidence).

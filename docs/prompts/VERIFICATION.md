@@ -63,6 +63,14 @@ runs at CI checkpoints, material integration changes and revised candidates.
 Reuse an applicable run for the same SHA. Keep hardware access, private fixtures
 and restricted material out of public runners.
 
+The version 4 sequence marks distribution (71) and integrated CI (61)
+as mandatory `ci_checkpoint` stages. Share a successful run on one SHA
+when applicable. Record [remote evidence](../reports/index.md#remote-checkpoints)
+for each. Outside these checkpoints apply the [impact rule](../../AGENTS.md)
+to substantial behavior or API changes, cross-module integration,
+persistence, security, builds, dependencies, workflows and major milestones.
+Batch related changes. Small isolated edits still need local verification.
+
 1. **Verify the candidate.** Run affected local checks, commit and sync the
    candidate when authorized, then identify the exact remote SHA and matching
    workflow. Inspect each required job to a terminal result. Record the SHA,
@@ -82,6 +90,40 @@ distribution contents and the evidence for every advertised feature. Reopen
 affected checks when inputs change. Explicitly identify outstanding gates.
 The promptset ends with a review. Tagging and publication require separate
 owner instructions.
+
+## Release scope
+
+Stage 67 reviews the tested subset locally. For a release candidate run
+`python scripts/check_promptset.py --release SHA --claims 15 40`, replacing
+SHA with the full tested revision and the example IDs with the complete
+set of advertised [release features](README.md#release-features). Give
+each ID once. The scope of a partial delivery is precisely its verified
+portions or template handoffs, including branch, direction and fixture.
+List each physical campaign explicitly (62–65).
+Do not advertise unreviewed features under a broader label.
+
+The D053 gate requires current completed reports for 34, 61, 70 and 71
+on that SHA. Every route to 70 requires stage 40 and its reviewed driver
+pin, even for a core-only candidate. Any physical claim also requires
+66 on that SHA with the actual campaign in its reviewed subjects.
+When an implementation report or selected handoff changes, repeat the
+affected [campaign checks](../reports/index.md#campaign-inputs) and
+refresh 66. Changes to node mapping (37) require a new multi-node test
+(65). Changes to the plan (41) or Class 2 report (62) reopen maintenance
+(63). Repeat the [bridge exchange](../reports/index.md#bridge-editor-exchange)
+and any edited re-import from 59 after changes to the tested editor
+report from 33. Refresh the adapter review (70) when port snapshot
+evidence from 60 changes.
+Both checkpoint reports must identify the same archive and exactly the
+requested reports at the proposed revision. Confirm the current driver
+pin and [consumed report digests](../reports/index.md#remote-checkpoints)
+at both checkpoints. After a change, refresh affected reviews and repeat
+71 before 61. A stale audit invalidates dependent gates even when the
+status cell still says COMPLETE.
+
+The offline checker compares recorded evidence. Independently inspect
+job results, the published scope, actual package, licensed inputs and
+measurements. A successful check grants no authority to tag or publish.
 
 ## Evidence scope
 

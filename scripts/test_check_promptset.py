@@ -12,13 +12,40 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "0123456789abcdef0123456789abcdef01234567"
+DRIVER = "abcd" * 10
+JOBS = {"native": "success", "platformio": "success", "esp-idf": "success"}
+# Expected reports up to the reviews or campaigns that already bind their inputs.
+CAMPAIGN_INPUTS = {
+    58: (14, 15, 32, 33),
+    59: (1, 3),
+    62: (8, 14, 15, 39, 40),
+    63: (8, 14, 32, 33, 39, 40, 41, 42, 62),
+    64: (8, 39, 40),
+    65: (8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75),
+}
 
 
-def report_text(stage, state, records):
+def report_text(stage, state, records, revision, extra="", evidence=None, result=None, driver=DRIVER):
     outputs = ", ".join(f"`{item}`" for item in stage["produces"])
     checks = {"COMPLETE": "PASS", "BLOCKED": "BLOCKED", "CLOSED": "NOT RUN"}.get(state, "FAIL")
-    if records and state == "PARTIAL":
+    if (records or extra or evidence) and state == "PARTIAL":
         checks = "PASS"
+    if result:
+        checks = result
+    classes = ["source-review", "host-test"]
+    if stage["kind"] == "physical":
+        classes.append("physical-test")
+    if stage["id"] in (58, 59) or stage["kind"] == "physical":
+        classes.append("independent-interoperability")
+    if stage["id"] in (57, 61):
+        classes.append("target-build")
+    if evidence is not None:
+        classes = evidence
+    elif checks != "PASS":
+        classes = []
+    pin = ""
+    if classes and "onewire-driver" in stage.get("external_inputs", []):
+        pin = f"\n| Driver | {driver} |"
     block = f"\n~~~template-handoffs\n{json.dumps(records)}\n~~~\n" if records else ""
     owner = "\n## Owner decision\n\nSynthetic retirement decision for this test.\n" if state == "CLOSED" else ""
     return f"""# Prompt {stage['id']} — {stage['title']}
@@ -27,14 +54,15 @@ def report_text(stage, state, records):
 | --- | --- |
 | Stage | {stage['id']} |
 | Status | {state} |
-| Revision | {REVISION} |
+| Revision | {revision} |
 | Outputs | {outputs} |
 | Checks | {checks} |
+| Classes | {', '.join(classes) if classes else 'None'} |{pin}
 
 ## Evidence
 
 Synthetic fixture for {outputs} in a temporary directory.
-{block}
+{block}{extra}
 
 ## Review
 
@@ -80,16 +108,27 @@ def main():
         reports.mkdir()
         index = reports / "index.md"
         progress = folder / "PROGRESS.md"
+        input_table = "## External inputs" + progress.read_text(encoding="utf-8").split("## External inputs")[1]
+        fixture_inputs = {line.split("|")[1].strip() for line in input_table.splitlines()
+                          if line.startswith("| ") and line.split("|")[5].strip() in {"YES", "NO", "UNKNOWN"}}
         manifest = folder / "SEQUENCE.json"
         original = manifest.read_text(encoding="utf-8")
         stages = json.loads(original)["prompts"]
         by_id = {s["id"]: s for s in stages}
+        owners = {item: s["id"] for s in stages for item in s["produces"]}
         catalogue = Path("data/templates-1451-4-2004.json")
         (base / catalogue).parent.mkdir()
         fixture = "tests/synthetic.bin"
         (base / fixture).parent.mkdir()
         (base / fixture).write_bytes(b"synthetic vector")
         digest = hashlib.sha256((base / fixture).read_bytes()).hexdigest()
+
+        def proof(key):
+            name = f"tests/{key}.txt"
+            path = base / name
+            if not path.exists():
+                path.write_bytes(f"Synthetic check {key}".encode())
+            return dict(result="PASS", path=name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 
         def member(tid, producer, direction="encode"):
             return dict(template=tid, producer=producer, branch="case-0", direction=direction,
@@ -100,38 +139,75 @@ def main():
                    "--root", str(base), "--next"]
         count = 0
 
-        def run(label, expected=None):
+        def run(label, expected=None, args=(), diagnostics=()):
             nonlocal count
-            result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+            result = subprocess.run([*command, *args], capture_output=True, text=True, encoding="utf-8")
             output = result.stdout + result.stderr
             if expected is None:
                 valid = result.returncode != 0 and "ERROR:" in output
             else:
                 valid = result.returncode == 0 and expected in result.stdout
-            if not valid:
+            if (not valid or not all(message in output for message in diagnostics) or
+                    (expected is None and "PASS: release evidence" in output)):
                 raise RuntimeError(f"{label} expected {expected or 'a rejection'}, got {output}")
             count += 1
 
-        def reject(path, old, new, label):
+        def reject(path, old, new, label, diagnostics=(), args=()):
             before = path.read_text(encoding="utf-8")
             after = before.replace(old, new, 1)
             if not old or after == before:
                 raise RuntimeError(f"{label} has no matching fixture in {path}")
             path.write_text(after, encoding="utf-8")
             try:
-                run(label)
+                run(label, diagnostics=diagnostics, args=args)
             finally:
                 path.write_text(before, encoding="utf-8")
 
-        def history(states, partial=(), selections=None):
+        def path_for(n):
+            return reports / f"prompt_{n}.md"
+
+        def replace_proof(n, key):
+            path = path_for(n)
+            text = path.read_text(encoding="utf-8")
+            original = json.dumps(proof(key))
+            if text.count(original) != 1:
+                raise RuntimeError(f"{n}: expected one {key} result")
+            path.write_text(text.replace(original, json.dumps(proof(f"revised-{n}"))), encoding="utf-8")
+
+        def reference(n):
+            text = path_for(n).read_text(encoding="utf-8")
+            revision = re.search(r"^\| Revision \| (\w+) \|", text, re.M)[1]
+            return dict(revision=revision, sha256=hashlib.sha256(text.encode()).hexdigest())
+
+        def proof_keys(stage, evidence):
+            keys = fixture_inputs.intersection(stage.get("external_inputs", []))
+            if stage["id"] == 35:
+                keys.update(("raw-dump", "logical-image"))
+            if evidence is not None and "independent-interoperability" not in evidence:
+                keys.difference_update(("reference-reader", "bridge-editors", "template-editors"))
+                if "physical-test" not in evidence:
+                    keys = {k for k in keys if not k.startswith("bench-")}
+            target = stage["id"] == 57 if evidence is None else "target-build" in evidence
+            if target:
+                keys.add("target-sdk")
+            return sorted(keys) or ["local"]
+
+        def history(states, partial=(), selections=None, unavailable=(), keep=(), revisions=None,
+                    claims=(), portions=None, classes=None, results=None, driver=DRIVER, locators=None):
+            portions = portions or {}
             templates = json.loads((ROOT / catalogue).read_text(encoding="utf-8"))
             inventory = {t["id"]: t for t in templates["templates"]}
             for entry in inventory.values():
                 entry["status"] = "planned"
                 entry.pop("evidence", None)
             delivered = {}
+            reviewed = set()
+            members = []
+            campaigns = {}
+            reviewed_rows = {}
             for path in reports.glob("prompt_*.md"):
-                path.unlink()
+                if path not in [path_for(n) for n in keep]:
+                    path.unlink()
             ledger = ["| Stage | Objective | Current state and evidence |", "| --- | --- | --- |"]
             table = ["| Stage | Report | Tested revision | Outcome and open work |", "| --- | --- | --- |"]
             for stage in stages:
@@ -141,7 +217,8 @@ def main():
                 if state != "NOT_STARTED":
                     name = f"prompt_{n}.md"
                     cell += f" [report](../reports/{name})"
-                    table.append(f"| {n} | [report]({name}) | {REVISION} | {state} |")
+                    revision = (revisions or {}).get(n, REVISION)
+                    table.append(f"| {n} | [report]({name}) | {revision} | {state} |")
                     records = []
                     for tid in stage.get("template_ids", []):
                         if state == "COMPLETE" or tid in partial:
@@ -151,13 +228,109 @@ def main():
                     if selections and n in selections:
                         records = selections[n]
                     elif state == "COMPLETE" and stage.get("requires_template"):
-                        records = [member(t, producer) for t, producer in delivered.items()
-                                   if inventory[t]["kind"] == "sensor"][:1]
-                    (reports / name).write_text(report_text(stage, state, records), encoding="utf-8")
+                        records = [row for row in members if row["direction"] == "encode"
+                                   and inventory[row["template"]]["kind"] == "sensor"][:1]
+                    if "template_ids" in stage:
+                        members.extend(records)
+                    if n not in keep:
+                        extra = ""
+                        evidence = (classes or {}).get(n)
+                        result = (results or {}).get(n)
+                        keys = portions.get(n)
+                        if (keys is None and not ("template_ids" in stage and records)
+                                and (state == "COMPLETE" or evidence or result == "PASS"
+                                     or (state == "PARTIAL" and records and result is None))):
+                            keys = proof_keys(stage, evidence)
+                        if keys:
+                            block = {key: proof(f"stage-{n}" if key == "local" else key) for key in keys}
+                            extra = f"\n~~~verified-portions\n{json.dumps(block)}\n~~~\n"
+                        if not (selections and n in selections):
+                            if n in (62, 65) and (keys or evidence or state == "COMPLETE"):
+                                records = [row for row in members if row["template"] == 33
+                                           and row["direction"] == "decode"][:1]
+                            if n == 58 and keys and "bridge-editors" in keys:
+                                records = [row for row in members if row["template"] == 33]
+                        text = report_text(stage, state, records, revision, extra, evidence, result, driver)
+                        path_for(n).write_text(text, encoding="utf-8")
+                    text = path_for(n).read_text(encoding="utf-8")
+                    if "| Classes | None |" not in text:
+                        reviewed.add(n)
+                        saved = re.search(r"^~~~template-handoffs\n(.*?)^~~~$", text, re.M | re.S)
+                        rows = json.loads(saved[1]) if saved else []
+                        reviewed_rows[n] = [{k: v for k, v in row.items() if k != "editor_revision"}
+                                            for row in rows]
+                        if stage["kind"] == "physical" or (n in (58, 59) and "independent-interoperability" in text):
+                            campaigns[n] = rows
                 ledger.append(f"| [{n}]({stage['file']}) | {stage['title']} | {cell} |")
+            # Campaigns use completed reviews. CI claims can name later campaigns.
+            for stage in sorted(stages, key=lambda s: s["id"] in (71, 61, 67)):
+                n = stage["id"]
+                if n in keep:
+                    continue
+                if n in campaigns:
+                    inputs = set(CAMPAIGN_INPUTS[n])
+                    for row in campaigns[n]:
+                        inputs.update((14, row["producer"]))
+                        if "editor_revision" in row:
+                            inputs.update((32, 33))
+                    block = {str(d): reference(d) for d in sorted(inputs) if path_for(d).exists()}
+                    if block:
+                        text = path_for(n).read_text(encoding="utf-8")
+                        extra = f"\n~~~campaign-inputs\n{json.dumps(block)}\n~~~\n"
+                        path_for(n).write_text(text.replace("## Evidence\n", "## Evidence\n" + extra),
+                                               encoding="utf-8")
+                    continue
+                if states.get(n) != "COMPLETE":
+                    continue
+                revision = (revisions or {}).get(n, REVISION)
+                records = []
+                if "audits" in stage:
+                    targets = stage["audits"]
+                    for target in targets:
+                        for row in reviewed_rows.get(target, []):
+                            if row not in records:
+                                records.append(row)
+                    if selections and n in selections:
+                        records = selections[n]
+                    reviewed_rows[n] = records
+                    subjects = {str(d): reference(d) for d in targets if d in reviewed}
+                    excluded = [d for d in targets if str(d) not in subjects]
+                    checks = {key: proof(key) for key in stage["minimum_review"]}
+                    gaps = ["Pending subjects or remaining members"] if any(
+                        states.get(d) != "COMPLETE" for d in targets) else []
+                    block = dict(subjects=subjects, checks=checks, exclusions=excluded, gaps=gaps)
+                    name = "audit-scope"
+                elif stage.get("ci_checkpoint"):
+                    inputs = {owners[item] for item in stage["consumes"]}
+                    if states.get(40) == "COMPLETE":
+                        inputs.add(40)
+                    block = dict(revision=revision, result="success", archive_sha256="b" * 64,
+                                 run="https://github.com/janhavelka/TEDS/actions/runs/123",
+                                 jobs=JOBS,
+                                 driver=driver if 40 in inputs else None,
+                                 consumed={str(k): reference(k) for k in inputs if path_for(k).exists()},
+                                 claims={str(k): reference(k) for k in claims if path_for(k).exists()})
+                    if n == 61:
+                        block["distribution_sha256"] = reference(71)["sha256"] if 71 in states else ""
+                    name = "remote-ci"
+                else:
+                    continue
+                extra = f"\n~~~{name}\n{json.dumps(block)}\n~~~\n"
+                text = report_text(stage, "COMPLETE", records, revision, extra,
+                                   (classes or {}).get(n), (results or {}).get(n), driver)
+                path_for(n).write_text(text, encoding="utf-8")
             templates["all_codecs_status"] = ("implemented" if len(delivered) == 19 else
                                               "partial" if delivered else "planned")
             (base / catalogue).write_text(json.dumps(templates), encoding="utf-8")
+            ledger.append("")
+            for line in input_table.splitlines():
+                if line.startswith("| ") and line.split("|")[1].strip() not in ("Input", "---"):
+                    key, _, _, _, fixtures, _ = [s.strip() for s in line.split("|")[1:-1]]
+                    access = "UNKNOWN" if key in unavailable else "YES"
+                    fixtures = "—" if fixtures == "—" else access
+                    ref = driver if key == "onewire-driver" else (locators or {}).get(key, "test reference")
+                    line = f"| {key} | {access} | {access} | NO | {fixtures} | {ref} |"
+                ledger.append(line)
             progress.write_text("\n".join(ledger) + "\n", encoding="utf-8")
             index.write_text("\n".join(table) + "\n", encoding="utf-8")
 
@@ -166,8 +339,47 @@ def main():
 
         history({})
         run("initial state", candidate(first))
-        reject(manifest, '"version":', '"version": 3, "version":', "duplicate JSON key")
-        reject(manifest, '"version": 3', '"version": 2', "obsolete manifest version")
+        reject(manifest, '"version":', '"version": 4, "version":', "duplicate JSON key")
+        reject(manifest, '"version": 4', '"version": 3', "obsolete manifest version")
+        reject(manifest, '"hardware": 66', '"hardware": 67', "weakened release gate")
+        reject(manifest, '"physical": [62, 63, 64, 65]', '"physical": [62, 63, 65]',
+               "undocumented release inventory change", ["release feature mismatch"])
+        reject(manifest, '"software": [', '"software": [1,', "review as implementation",
+               ["invalid software features"])
+        data = json.loads(original)
+        data["prompts"][stages.index(by_id[64])]["external_inputs"].remove("1451-4-2004")
+        reject(manifest, original, json.dumps(data), "missing Class 1 normative gate",
+               ["64: missing Class 1 source"])
+        for subject in (15, 16, 17, 25, 26, 27, 28, 29):
+            data = json.loads(original)
+            data["prompts"][stages.index(by_id[22])]["audits"].remove(subject)
+            reject(manifest, original, json.dumps(data), f"22: omitted sensor producer {subject}",
+                   ["22: review all sensor and calibration producers"])
+        reject(manifest, '"ci_checkpoint": true', '"ci_checkpoint": false', "missing checkpoint")
+        reject(manifest, '"1451-4-2004"', '"unknown"', "unknown external input",
+               ["invalid external_inputs"])
+        reject(progress, "| 1451-4-2004 |", "| missing |", "unknown input in progress")
+        reject(progress, "| 1451-4-2004 |", "| 1451-0-2007 |", "duplicate progress input")
+        reject(progress, "| 1451-4-2004 | YES", "| 1451-4-2004 | maybe", "invalid availability")
+        input_line = next(line for line in progress.read_text(encoding="utf-8").splitlines()
+                          if line.startswith("| 1451-4-2004 |"))
+        reject(progress, input_line, "", "missing input row")
+        reject(progress, "| mixed-vectors | YES | YES | NO | YES", "| mixed-vectors | YES | YES | NO | —",
+               "bypass fixture requirement")
+        for n, field, value in ((44, "audits", [39]), (55, "audits", [54, 67]),
+                                (67, "minimum_review", []), (1, "audits", []),
+                                (45, "external_inputs", ["1451-0-2007"]), (9, "start_options", [[]])):
+            data = json.loads(original)
+            data["prompts"][stages.index(by_id[n])][field] = value
+            reject(manifest, original, json.dumps(data), f"{n}: invalid {field}")
+        data = json.loads(original)
+        data["prompts"][stages.index(by_id[70])]["audits"].remove(60)
+        reject(manifest, original, json.dumps(data), "missing snapshot review",
+               ["70: review delivered port snapshots"])
+        data = json.loads(original)
+        data["prompts"][stages.index(by_id[70])]["requires_any"] = [39, 40]
+        reject(manifest, original, json.dumps(data), "driver-free route to 70",
+               ["70: every route needs the stage 40 driver"])
         reject(manifest, '"requires_template": "sensor"', '"requires_template": "other"',
                "unknown template gate")
         reject(folder / by_id[32]["file"], "Requires template: sensor.", "", "missing template gate")
@@ -216,6 +428,17 @@ def main():
         reject(report, REVISION, "invalid", "invalid report revision")
         reject(report, f"`{first['produces'][0]}`", "`unrelated`", "report outputs")
         reject(report, "| Checks | PASS |", "| Checks | FAIL |", "failed checks")
+        reject(report, "source-review, host-test", "host-test", "host tests alone cannot establish source review",
+               ["1: missing evidence class source-review"])
+        for classes in ("", "None", "passed", "source-review, source-review"):
+            reject(report, "source-review, host-test", classes, "invalid classes " + classes,
+                   ["1: invalid evidence classes"])
+        for extra in ("physical-test", "independent-interoperability"):
+            reject(report, "source-review, host-test", "source-review, " + extra,
+                   "software claiming " + extra, ["1: unsupported evidence class"])
+        reject(report, "| Classes |", "| Notes |", "missing evidence class field")
+        reject(report, "## Evidence", '## Evidence\n\n~~~campaign-inputs\n{"40": {}}\n~~~',
+               "campaign inputs on software", ["1: unexpected campaign inputs"])
         reject(report, "## Evidence", "## Notes", "missing evidence")
         reject(report, report.read_text(encoding="utf-8"), "FAILED, no evidence\n", "placeholder report")
         report.unlink()
@@ -233,6 +456,9 @@ def main():
         run("completed stage with missing prerequisite")
         history({n: "COMPLETE", second["id"]: "BLOCKED"})
         run("independent branch", candidate(third))
+        history({1: "COMPLETE", 3: "COMPLETE"})
+        reject(path_for(3), "source-review, host-test", "host-test", "register needs source review",
+               ["3: missing evidence class source-review"])
         alternative = next(s for s in stages if s.get("requires_any"))
         pos = stages.index(alternative)
         for choices in ([], [first["id"], first["id"]], [alternative["id"]], [False],
@@ -264,6 +490,86 @@ def main():
         history(inputs)
         run("one alternative suffices", candidate(alternative))
         raw = {n: "COMPLETE" for n in range(1, 9)}
+        for n, peers, prerequisites, following in (
+                (1, ("peer-at21cs11", "peer-tmp1x2", "peer-tmp11x", "peer-onewire"), {}, None),
+                (2, ("tooling-tmp1x2", "tooling-tmp11x"), {1: "COMPLETE"}, 3),
+                (39, ("onewire-profile",), raw, 43)):
+            before = dict.fromkeys((s["id"] for s in stages[:stages.index(by_id[n])]), "BLOCKED")
+            states = {**before, **prerequisites}
+            history(states, unavailable=peers)
+            run(f"{n}: independent local start", candidate(by_id[n]))
+            local_only = {**states, n: "PARTIAL"}
+            history(local_only, portions={n: ["local"]}, unavailable=peers)
+            next_stage = candidate(by_id[following]) if following else "Next candidate: none."
+            run(f"{n}: local work leaves peer comparison open", next_stage,
+                diagnostics=[f"Skip {n}: {peers[0]} (access=UNKNOWN"])
+            reject(path_for(n), '"local":', f'"{peers[0]}":', f"{n}: unsupported peer delivery",
+                   [f"{n}: unsupported verified portions", candidate(by_id[n])])
+            history(local_only, portions={n: ["local"]}, unavailable=["onewire-driver"])
+            run(f"{n}: resume comparison without chip access", candidate(by_id[n]))
+            complete = {**states, n: "COMPLETE"}
+            history(complete, unavailable=["onewire-driver"])
+            run(f"{n}: public sources suffice without chip access", "PASS:")
+            for peer in peers:
+                history(complete, unavailable=[peer])
+                run(f"{n}: missing comparison {peer}", diagnostics=[f"{n}: {peer} (access=UNKNOWN"])
+        history(raw, unavailable=["1451-4-2004"])
+        run("synthetic start with unknown access", candidate(by_id[11]))
+        mechanisms = {**raw, 11: "COMPLETE", 12: "COMPLETE", 13: "COMPLETE"}
+        history(mechanisms, unavailable=["1451-4-2004", "virtual-container"])
+        run("skip unknown edition and keep raw imports", candidate(by_id[35]),
+            diagnostics=["Skip 9: 1451-4-2004", "access=UNKNOWN"])
+        history({**mechanisms, 9: "COMPLETE"}, unavailable=["1451-4-2004"])
+        run("missing mandatory edition")
+        history({**mechanisms, 9: "COMPLETE"})
+        run("local use without redistribution", candidate(by_id[10]))
+        reject(path_for(9), "source-review, host-test", "host-test", "edition needs source review",
+               ["9: missing evidence class source-review"])
+        reject(progress, "| 1451-4-2004 | YES | YES", "| 1451-4-2004 | YES | NO",
+               "access without usage rights", ["use=NO"])
+        history({**mechanisms, 9: "COMPLETE", 10: "COMPLETE"})
+        reject(progress, "| mixed-vectors | YES | YES | NO | YES",
+               "| mixed-vectors | YES | YES | NO | UNKNOWN",
+               "source without independent fixtures", ["fixtures=UNKNOWN"])
+        for n, source in ((74, "1451-4-2004"), (75, "1451-4-2004"), (76, "1451-4-2004"),
+                          (38, "21451-4-2010"), (45, "1451-0-2007"), (45, "1451-0-2024"),
+                          (77, "1451-0-2024"), (46, "1451-0-2024"), (47, "1451-0-2024"),
+                          (48, "1451-0-2007"), (49, "21450-2010"), (50, "1451-2-1997"),
+                          (51, "1451-3-2003"), (52, "1451-5-2007"), (53, "21451-7-2011")):
+            if source not in by_id[n]["external_inputs"]:
+                raise RuntimeError(f"{n}: missing required source {source}")
+            count += 1
+        for n in (50, 53):
+            omitted = by_id[n]["external_inputs"][1]
+            states = {s["id"]: "BLOCKED" for s in stages[:stages.index(by_id[n])]}
+            states.update(raw)
+            history(states, unavailable=[omitted])
+            run(f"{n}: independent first edition", candidate(by_id[n]))
+            history({**states, n: "COMPLETE"}, unavailable=[omitted])
+            run(f"{n}: both editions needed to finish", diagnostics=[omitted])
+            history({**states, n: "PARTIAL"}, portions={n: [by_id[n]["external_inputs"][0]]},
+                    unavailable=[omitted])
+            run(f"{n}: skip unavailable remaining publication", candidate(by_id[n + 1]),
+                diagnostics=[f"Skip {n}: {omitted}"])
+        waiting = dict.fromkeys((s["id"] for s in stages[:stages.index(by_id[35])]), "BLOCKED")
+        for portions, next_id in ((["raw-dump"], 35), (["raw-dump", "logical-image"], 36)):
+            history({**waiting, **raw, 35: "PARTIAL"}, portions={35: portions}, unavailable=["virtual-container"])
+            run(f"unverified container after {portions}", candidate(by_id[next_id]))
+        for n, passed, missing, next_id in (
+                (35, ["raw-dump", "logical-image"], "virtual-container", 36),
+                (50, ["1451-2-1997"], "21451-2-2010", 51),
+                (53, ["1451-7-2010"], "21451-7-2011", 54),
+                (53, ["21451-7-2011"], "1451-7-2010", 54)):
+            before = dict.fromkeys((s["id"] for s in stages[:stages.index(by_id[n])]), "BLOCKED")
+            states = {**before, **raw, n: "PARTIAL"}
+            for result in ("BLOCKED", "FAIL"):
+                history(states, portions={n: passed}, unavailable=[missing],
+                        classes={n: ["host-test"]}, results={n: result})
+                run(f"{n}: retain {passed} with {result} overall", candidate(by_id[next_id]),
+                    diagnostics=[f"Skip {n}: {missing} (access=UNKNOWN"])
+            reject(path_for(n), '"result": "PASS"', '"result": "FAIL"',
+                   f"{n}: retry invalidated portion", [f"{n}: {passed[0]}: need a passing result",
+                                                       candidate(by_id[n])])
         raw[9] = "BLOCKED"
         for n in (11, 12, 13, 35):
             history(raw)
@@ -272,9 +578,74 @@ def main():
         for n in (10, 74, 75, 76, 14, 37):
             history({**raw, n: "COMPLETE"})
             run(f"no normative stage {n} without stage 9")
+
+        # Exercise the guide's actual blocks, substituting only the example digests.
+        guide = (ROOT / "docs/reports/index.md").read_text(encoding="utf-8")
+        source, host, ieee, paired = re.findall(r"^~~~verified-portions\n.*?^~~~$",
+                                               guide.replace("DIGEST", digest), re.M | re.S)
+        for name in ("docs/reports/api-review.md", "tests/host-runner.txt",
+                     "tests/digital.cpp", "tests/digital-paired.cpp"):
+            (base / name).write_bytes(b"synthetic vector")
+        for n, state, evidence, block, prerequisites in (
+                (1, "COMPLETE", "source-review", source, ()),
+                (2, "COMPLETE", "host-test", host, (1,)),
+                (50, "PARTIAL", "host-test", ieee, range(1, 9)),
+                (50, "COMPLETE", "host-test", paired, range(1, 9))):
+            history({**dict.fromkeys(prerequisites, "COMPLETE"), n: state})
+            path_for(n).write_text(report_text(by_id[n], state, [], REVISION, block, [evidence]),
+                                   encoding="utf-8")
+            run(f"documented {state} report for {n}", "PASS:")
+            reject(path_for(n), block, "", f"{state} {n} needs verified portions",
+                   [f"{n}: missing or unexpected verified portions"])
+        reject(path_for(50), paired, ieee, "completion needs the paired publication",
+               ["50: unsupported verified portions"])
+
         raw_only = {n: "COMPLETE" for n in (*range(1, 9), 39, 40, 43, 54, 57, 60, 64)}
         history(raw_only)
         run("raw consumers and Class 1 without bridge", candidate(by_id[11]))
+        no_campaign = {k: v for k, v in raw_only.items() if k != 64}
+        before_64 = dict.fromkeys((s["id"] for s in stages[:stages.index(by_id[64])]), "BLOCKED")
+        history({**before_64, **no_campaign}, unavailable=["1451-4-2004"])
+        run("raw inspection without electrical qualification", "Next candidate: none.",
+            diagnostics=["Skip 64: 1451-4-2004 (access=UNKNOWN"])
+        history({**raw_only, 66: "COMPLETE"}, unavailable=["1451-4-2004"])
+        run("Class 1 requires exact edition", diagnostics=["64: 1451-4-2004", "66:", candidate(by_id[11])])
+        history({**raw_only, 66: "COMPLETE"})
+        reject(progress, "| 1451-4-2004 | YES | YES", "| 1451-4-2004 | YES | NO",
+               "Class 1 requires permitted use", ["64: 1451-4-2004 (use=NO)", "66:"])
+        campaign = {**no_campaign, 64: "PARTIAL"}
+        physical, exchange = "physical-test", "independent-interoperability"
+        for check in ("PASS", "FAIL", "BLOCKED"):
+            history(campaign, classes={64: [physical, exchange]}, results={64: check},
+                    unavailable=["bench-class-1", "reference-reader"])
+            run("partial campaign inputs " + check, diagnostics=["64: reference-reader", "bench-class-1"])
+        history(campaign, classes={64: [physical]}, unavailable=["reference-reader"])
+        run("bench only, reader still open", candidate(by_id[11]))
+        reject(path_for(64), "~~~campaign-inputs", "~~~obsolete", "missing partial campaign binding",
+               ["64: review campaign inputs 39, 40, 8"])
+        reject(path_for(64), f"| Driver | {DRIVER} |", "", "missing partial driver pin",
+               ["64: stale driver revision", candidate(by_id[11])])
+        history(campaign, classes={64: [physical]}, unavailable=["bench-class-1"])
+        run("bench observation requires bench", diagnostics=["64: bench-class-1"])
+        history(campaign, classes={64: [exchange]}, unavailable=["reference-reader"])
+        run("reader evidence requires reader", diagnostics=["64: reference-reader"])
+        history(campaign, classes={64: ["source-review"]}, unavailable=["bench-class-1", "reference-reader"])
+        run("electrical source review without a measurement", candidate(by_id[11]))
+        history(campaign, classes={64: ["source-review"]}, unavailable=["1451-4-2004"])
+        run("partial electrical review needs edition", diagnostics=["64: 1451-4-2004"])
+        history({64: "PARTIAL"}, classes={64: [physical]})
+        run("partial physical prerequisites", diagnostics=["64: incomplete prerequisite [40]"])
+        history({**no_campaign, 58: "PARTIAL"}, classes={58: [exchange]})
+        run("partial editor prerequisites", diagnostics=["58: incomplete prerequisite [15, 33]"])
+        history({**no_campaign, 59: "PARTIAL"}, classes={59: [exchange]})
+        run("partial editor matrix needs handoff", diagnostics=["59: incomplete prerequisite"])
+        history({**no_campaign, 57: "PARTIAL"}, classes={57: ["host-test"]}, unavailable=["target-sdk"])
+        run("host evidence without SDK", candidate(by_id[11]))
+        history({**no_campaign, 57: "PARTIAL"}, classes={57: ["target-build"]}, unavailable=["target-sdk"])
+        run("partial target evidence requires SDK", diagnostics=["57: target-sdk"])
+        history({**dict.fromkeys(range(1, 9), "COMPLETE"), 43: "PARTIAL"},
+                classes={43: ["target-build"]}, unavailable=["target-sdk"])
+        run("optional target evidence also requires SDK", diagnostics=["43: target-sdk"])
         history({**raw_only, 45: "COMPLETE", 48: "COMPLETE", 49: "COMPLETE", 52: "COMPLETE"})
         run("four-octet paths independent of 2024 topology", candidate(by_id[11]))
         for n in (48, 49, 52, 77):
@@ -288,7 +659,7 @@ def main():
         # directly so its own resume suggestion cannot mask either consumer's gate.
         def eligible_templates(expected):
             nonlocal count
-            _, status, verified = validate(base)
+            _, status, verified, _ = validate(base)
             actual = {n for n in (32, 59) if available(by_id[n], status, verified)}
             if actual != expected:
                 raise RuntimeError(f"eligible template consumers: {actual}, expected {expected}")
@@ -334,7 +705,13 @@ def main():
         run("changed fixture")
         (base / fixture).write_bytes(b"synthetic vector")
         history(partial, selections=chosen)
-        run("bare partial group cannot supply a template")
+        run("withdrawal reopens consumers", diagnostics=["32: no matching template handoff",
+                                                        "59: no matching template handoff", candidate(by_id[15])])
+        history({**partial, 33: "COMPLETE"}, [32], chosen)
+        history({**partial, 33: "COMPLETE"}, [39], keep=[32, 33, 59])
+        run("withdrawn selection reopens dependent editor",
+            diagnostics=["32: no matching template handoff", "33: incomplete prerequisite [32]",
+                         "59: no matching template handoff", candidate(by_id[15])])
         history(partial, [32], {**chosen, 32: []})
         run("stage 32 must select a verified member")
         history(partial, [32], {**chosen, 59: []})
@@ -346,8 +723,19 @@ def main():
         run("edited re-import without editor")
         history({**partial, 33: "COMPLETE"}, [32], edited)
         run("edited re-import with exact editor", candidate(by_id[15]))
+        for d in (1, 3, 14, 25, 32, 33):
+            reject(path_for(59), f'"{d}": {{', '"999": {', f"matrix missing report {d}",
+                   [f"59: review campaign inputs {d}"])
+        replace_proof(33, "mixed-vectors")
+        run("edited re-import after proof replacement", diagnostics=["59: review campaign inputs 33"])
+        history({**partial, 33: "COMPLETE"}, [32], edited, keep=[33])
+        run("edited re-import with refreshed evidence", candidate(by_id[15]))
         reject(reports / "prompt_59.md", '"editor_revision": "' + REVISION,
                '"editor_revision": "' + "f" * 40, "stale editor revision")
+        history({**partial, 33: "COMPLETE", 59: "PARTIAL"}, [32], edited,
+                classes={59: ["host-test"]}, unavailable=["template-editors"])
+        run("local host test cannot claim edited re-import",
+            diagnostics=["59: edited re-import requires editor exchange"])
         history({**partial, 33: "COMPLETE"}, [32], {**chosen, 59: edited[59][1:]})
         run("edited re-import missing decode")
         calibration = {**core, 19: "COMPLETE", 59: "COMPLETE"}
@@ -356,9 +744,60 @@ def main():
         run("calibration export without editor", candidate(by_id[15]))
         history({**calibration, 32: "COMPLETE"}, selections={59: selection, 32: selection})
         run("calibration cannot qualify sensor sizing")
+        calibrated = {**core, **dict.fromkeys((19, 20, 21, 22), "COMPLETE")}
+        history(calibrated)
+        run("calibration review with independent prefixes", candidate(by_id[15]))
+        reject(path_for(22), json.dumps(proof("sensor-dispatch")), '"NOT RUN"',
+               "dispatch needs review with independent prefixes", ["22: sensor-dispatch: need a passing result"])
+        bridge = {**calibrated, 15: "COMPLETE"}
+        history(bridge, keep=[22])
+        run("new bridge reopens calibration", diagnostics=["22: review subject evidence 15"])
+        history(bridge)
+        run("calibration reviewed with bridge", candidate(by_id[16]))
+        reject(path_for(15), "Synthetic fixture", "Revised bridge tests",
+               "bridge evidence replaced", ["22: review subject evidence 15"])
+        sensors = {**bridge, 25: "PARTIAL"}
+        history(sensors, [32], keep=[22])
+        run("later sensor group reopens calibration", diagnostics=["22: review subject evidence 25"])
+        history(sensors, [32])
+        run("calibration reviewed with partial sensor group", candidate(by_id[16]))
+        reject(path_for(22), ", " + json.dumps(member(32, 25)), "",
+               "missing sensor encode handoff", ["22: review template handoffs"])
+        history(sensors, [32, 39], keep=[22])
+        run("more sensors at the same status", diagnostics=["22: review subject evidence 25"])
+        history(sensors, [32, 39])
+        run("additional sensor reviewed", candidate(by_id[16]))
+        history(sensors, [32], keep=[22])
+        run("withdrawn sensor reopens calibration", diagnostics=["22: no matching template handoff"])
+        history(sensors, [32])
+        replaced = proof("new-sensor-fixture")
+        rows = [dict(member(32, 25, direction), fixture=replaced["path"], sha256=replaced["sha256"])
+                for direction in ("decode", "encode")]
+        history(sensors, [32], {25: rows}, keep=[22])
+        run("changed sensor fixture reopens calibration", diagnostics=["22: no matching template handoff"])
+        history(sensors, [32], {25: rows})
+        run("replacement sensor fixture reviewed", candidate(by_id[16]))
         subset = {s["id"]: "COMPLETE" for s in stages[:stages.index(by_id[25])]}
-        history({**subset, 25: "PARTIAL", 30: "COMPLETE"}, [32], {30: chosen[32]})
+        history({**subset, 25: "PARTIAL", 30: "COMPLETE"}, [32])
         run("scoped catalogue review", candidate(by_id[25]))
+        group = {**subset, 25: "PARTIAL", 30: "COMPLETE"}
+        history(group, [32], {30: chosen[32]})
+        run("incomplete audit member handoffs", diagnostics=["review template handoffs"])
+        history(group, [32])
+        history(group, [32, 39], keep=[30])
+        run("expanded partial group and refreshed calibration",
+            diagnostics=["30: review subject evidence 22, 25"])
+        history(group, [32, 39])
+        run("expanded group reviewed", candidate(by_id[25]))
+        history(group, [32], keep=[30])
+        run("withdrawn partial group member", diagnostics=["30:"])
+        history(group, [32])
+        (base / fixture).write_bytes(b"replacement independent fixture")
+        digest = hashlib.sha256((base / fixture).read_bytes()).hexdigest()
+        history(group, [32], keep=[30])
+        run("new fixture digest under same member and status", diagnostics=["30:"])
+        history(group, [32])
+        run("replacement fixture reviewed", candidate(by_id[25]))
         history({**subset, 30: "PARTIAL", 31: "COMPLETE", 32: "COMPLETE",
                  33: "COMPLETE", 34: "COMPLETE"})
         run("partial review cannot satisfy ordinary dependency")
@@ -367,6 +806,487 @@ def main():
             scenario(stages.index(by_id[expected]), blocked, expected)
         history({s["id"]: "COMPLETE" for s in stages if s["id"] != 71})
         run("CI without package evidence")
+        local = dict.fromkeys((*range(1, 9), 39, 43, 44, 54, 55, 56, 60, 67), "COMPLETE")
+        history({**local, 11: "CLOSED"}, classes={11: ["host-test"]}, results={11: "PASS"})
+        run("retired stage with historical evidence", candidate(by_id[12]))
+        reject(base / "tests/stage-11.txt", "Synthetic", "Replacement", "retired evidence changed",
+               ["CLOSED", "11: local: missing or changed evidence", "67: review subject evidence 11",
+                candidate(by_id[12])])
+        history(local, unavailable=["remote-ci", "onewire-driver", "bridge-editors", "bench-class-2"])
+        run("local subset with explicit gaps", candidate(by_id[11]))
+        release = ["--release", REVISION, "--claims", "15"]
+        run("subset verdict alone cannot release", args=[*release[:-1], "43"],
+            diagnostics=["needs stage 34"])
+        for n, ids, checks in ((44, (39, 43), ("storage-contract", "raw-inspector")),
+                               (55, (54,), ("projection", "unsupported-editions")),
+                               (67, (44, 55, 56, 60), ("storage-verdict", "edition-verdict",
+                                                       "packaging", "consumer-handoff"))):
+            path = path_for(n)
+            reject(path, "~~~audit-scope", "~~~old", f"{n}: unscoped pass",
+                   [f"{n}: missing or unexpected audit scope", candidate(by_id[11])])
+            reject(path, '"gaps": ["Pending subjects or remaining members"]', '"gaps": []',
+                   f"{n}: unnamed gaps")
+            reject(path, '"exclusions": [', '"exclusions": [999, ', f"{n}: incorrect exclusions")
+            for subject in ids:
+                reject(path, f'"{subject}": {{', '"999": {', f"{n}: missing subject {subject}")
+            for check in checks:
+                reject(path, json.dumps(proof(check)), '""', f"{n}: missing review of {check}",
+                       [f"{n}: {check}: need a passing result"])
+        reject(path_for(55), '"subjects": {', '"subjects": {"45": {}, ',
+               "unsupported edition claim", ["55: review subject evidence 45"])
+        reject(path_for(43), "Synthetic fixture", "Replacement fixture",
+               "replacement evidence at same revision", ["44: review subject evidence 43", "67:"])
+        for n, audit, portion, missing in ((35, 44, "raw-dump", "virtual-container"),
+                                           (50, 55, "1451-2-1997", "21451-2-2010"),
+                                           (53, 55, "21451-7-2011", "1451-7-2010")):
+            states = {**local, n: "PARTIAL"}
+            delivered = {n: [portion]}
+            kept = [audit, 67]
+            stale = [f"{audit}: review subject evidence {n}", "67: review subject evidence",
+                     candidate(by_id[11])]
+            history(states)
+            history(states, keep=kept, portions=delivered, unavailable=[missing])
+            run(f"{n}: first delivery within PARTIAL", diagnostics=stale)
+            history(states, portions=delivered, unavailable=[missing])
+            run(f"{n}: partial review without other input", candidate(by_id[11]))
+            reject(path_for(n), "Synthetic fixture", "New evidence",
+                   f"{n}: replacement portion evidence", stale)
+            reject(path_for(n), "~~~verified-portions", "~~~obsolete",
+                   f"{n}: passing partial without scope", [f"{n}: missing or unexpected verified portions"])
+            reject(path_for(n), f'"{portion}":', '"other":', f"{n}: unknown portion",
+                   [f"{n}: unsupported verified portions"])
+            reject(path_for(n), '"result": "PASS"', '"result": "BLOCKED"', f"{n}: blocked portion",
+                   [f"{n}: {portion}: need a passing result"])
+            reject(path_for(n), ", host-test", "", f"{n}: source alone cannot publish",
+                   [f"{n}: missing evidence class host-test"])
+            history(states, keep=kept, portions=delivered, revisions={n: "e" * 40})
+            run(f"{n}: revised partial delivery", diagnostics=stale)
+            history(states, portions=delivered)
+            history(states, portions={n: [portion, missing]}, keep=kept)
+            run(f"{n}: expanded partial delivery", diagnostics=stale)
+            history(states, portions={n: [portion, missing]}, unavailable=[missing])
+            run(f"{n}: absent input for additional portion", diagnostics=[f"{n}: {missing}"])
+            history(states, portions=delivered)
+            history(states, keep=kept)
+            run(f"{n}: withdraw last portion", diagnostics=stale)
+            history(states)
+            run(f"{n}: refreshed exclusions", candidate(by_id[11]))
+        history({**local, 50: "PARTIAL"}, portions={50: ["21451-2-2010"]})
+        run("ISO cannot precede IEEE digital blocks", diagnostics=["50: unsupported verified portions"])
+        history({**local, 50: "PARTIAL"}, portions={50: ["1451-2-1997"]})
+        reject(progress, "| 1451-2-1997 | YES | YES | NO | YES", "| 1451-2-1997 | YES | YES | NO | NO",
+               "partial IEEE publication needs fixtures", ["50: 1451-2-1997 (fixtures=NO)"])
+        reject(base / "tests/1451-2-1997.txt", "Synthetic", "Replacement",
+               "portion file replaced outside report", ["50: 1451-2-1997: missing or changed evidence",
+                                                          "55: review subject evidence 50", "67:"])
+        history({35: "PARTIAL"}, portions={35: ["logical-image"]})
+        run("raw delivery still needs foundation", diagnostics=["35: incomplete prerequisite [8]"])
+        history(local)
+        history(local, keep=[44, 67], revisions={43: "e" * 40})
+        run("changed subject revision", diagnostics=["44: review subject evidence 43", "67:"])
+        history(local)
+        extended = {**local, 45: "COMPLETE"}
+        history(extended, keep=[44, 55, 67])
+        run("add 45 without review", diagnostics=["55: review subject evidence 45", "67:"])
+        history(extended, keep=[44, 67])
+        run("55 refreshed alone", diagnostics=["67: review subject evidence"])
+        history(extended, keep=[44])
+        run("reviewed edition", candidate(by_id[11]))
+        history(local, keep=[55, 67])
+        run("withdraw edition", diagnostics=["55: review subject evidence 45", "67:"])
+        history(extended)
+        extended[40] = "COMPLETE"
+        history(extended, keep=[44, 55, 67])
+        run("add 40 without review", diagnostics=["44: review subject evidence 40", "67:"])
+        history({**extended, 44: "PARTIAL", 67: "PARTIAL"})
+        run("unrelated work after reopening", candidate(by_id[11]))
+        resumable = {s["id"]: "BLOCKED" for s in stages[:stages.index(by_id[44])]}
+        resumable.update(extended)
+        history(resumable)
+        reject(path_for(44), "~~~audit-scope", "~~~old", "unscoped verdict needs a fresh review",
+               ["44: missing or unexpected audit scope", "67: review subject evidence 44", candidate(by_id[44])])
+        history({**resumable, 44: "PARTIAL", 67: "PARTIAL"})
+        run("resume the affected review", candidate(by_id[44]))
+        history({**extended, 44: "PARTIAL", 67: "PARTIAL", 70: "COMPLETE"})
+        run("reopened review cannot supply adapter gate", diagnostics=["70: incomplete prerequisite"])
+        history(extended, keep=[55])
+        run("refreshed storage and subset", candidate(by_id[11]))
+        reject(path_for(40), DRIVER, "a" * 40, "wrong driver revision",
+               ["40: stale driver revision", "44: review subject evidence 40", "67:", candidate(by_id[11])])
+        reject(progress, DRIVER, "033b45dd6d2607fa70d157b352c6d26ad50d9b41",
+               "comparison-only driver revision")
+        history({**extended, 64: "COMPLETE"}, unavailable=["bench-class-1"])
+        run("missing bench", diagnostics=["64: bench-class-1"])
+        history({**core, 15: "COMPLETE", 59: "COMPLETE"}, unavailable=["template-editors"])
+        run("missing independent editors", diagnostics=["59: template-editors"])
+        history({**core, 15: "COMPLETE", 59: "COMPLETE"})
+        reject(path_for(59), ", independent-interoperability", "", "editor evidence class",
+               ["59: missing evidence class independent-interoperability"])
+        editors = {**core, 15: "COMPLETE", 32: "COMPLETE", 33: "COMPLETE", 58: "PARTIAL"}
+        history(editors, classes={58: [exchange]}, unavailable=["bridge-editors"])
+        run("partial editor claim requires editors", diagnostics=["58: bridge-editors"])
+        history(editors, classes={58: ["host-test"]}, unavailable=["bridge-editors"])
+        run("local checks with editor exchange open", candidate(by_id[16]))
+        history(editors, classes={58: [exchange]}, selections={58: []})
+        run("partial exchange still needs bridge handoffs", diagnostics=["58: need template 33"])
+        editor_tests = {**editors, 19: "COMPLETE", 58: "COMPLETE"}
+        pair = [member(33, 15, direction) for direction in ("decode", "encode")]
+        other_pair = [dict(row, branch="case-1") for row in pair]
+        for rows, reason in (([], "need template 33"), ([member(40, 19)], "need template 33"),
+                             (pair + [member(40, 19)], "need template 33"),
+                             (pair[:1], "missing encode"), (pair[1:], "missing decode"),
+                             ([pair[0], other_pair[1]], "missing encode"),
+                             (pair + other_pair[:1], "missing encode")):
+            history(editor_tests, selections={15: pair + other_pair, 58: rows})
+            run(f"invalid bridge exchange {rows}", diagnostics=[f"58: {reason}"])
+        for rows in (pair, pair + other_pair):
+            history(editor_tests, selections={15: pair + other_pair, 58: rows})
+            run("paired exchange for the selected bridge branches", candidate(by_id[16]))
+        reject(path_for(58), "~~~campaign-inputs", "~~~obsolete", "unbound bridge exchange",
+               ["58: review campaign inputs"])
+        for d in CAMPAIGN_INPUTS[58]:
+            reject(path_for(58), f'"{d}": {{', '"999": {', f"exchange missing report {d}",
+                   [f"58: review campaign inputs {d}"])
+        reject(path_for(58), '"sha256": "' + digest, '"sha256": "' + "a" * 64,
+               "stale bridge fixture selection", ["58: no matching template handoff"])
+        history({**no_campaign, 57: "COMPLETE"})
+        reject(path_for(57), ", target-build", "", "target evidence class",
+               ["57: missing evidence class target-build"])
+        history(raw_only)
+        reject(path_for(64), "physical-test, ", "", "hardware requires physical evidence",
+               ["64: missing evidence class physical-test"])
+        reject(path_for(64), ", independent-interoperability", "", "hardware requires reader exchange",
+               ["64: missing evidence class independent-interoperability"])
+
+        candidate_states = {**extended, **subset, **dict.fromkeys((30, 31, 32, 33, 34, 70, 71, 61),
+                                                                "COMPLETE")}
+        candidate_states.pop(67)
+        history({**calibrated, 16: "COMPLETE", 17: "COMPLETE"})
+        history(candidate_states, claims=[15], keep=[22])
+        run("late bridge blocks release through the catalogue", args=release,
+            diagnostics=["22: review subject evidence 15", "30: review subject evidence 22",
+                         "34: review subject evidence 22"])
+        package = {**dict.fromkeys(range(1, 9), "COMPLETE"), 56: "COMPLETE", 71: "COMPLETE"}
+        history({**package, 39: "PARTIAL"}, portions={39: ["local"]}, claims=[39])
+        run("local fake without peer comparison cannot qualify a release",
+            diagnostics=["71: unverified release subject 39"])
+        history(package)
+        run("distribution checkpoint with available tools", candidate(by_id[11]))
+        for key in ("remote-ci", "platformio"):
+            reject(progress, f"| {key} | YES | YES |", f"| {key} | UNKNOWN | YES |",
+                   f"completed distribution needs {key}", [f"71: {key} (access=UNKNOWN)"])
+        # Test each checkpoint without a downstream consumer of its digest.
+        for n in (71, 61):
+            if n == 61:
+                history(candidate_states, claims=[15])
+            for job in JOBS:
+                others = {name: result for name, result in JOBS.items() if name != job}
+                reject(path_for(n), json.dumps(JOBS), json.dumps(others), f"{n}: omitted {job}",
+                       [f"{n}: missing or unsuccessful CI jobs"])
+        reject(progress, "| remote-ci | YES | YES |", "| remote-ci | UNKNOWN | YES |",
+               "integrated checkpoint requires remote CI", ["61: remote-ci (access=UNKNOWN)"])
+        for state, result in (("PARTIAL", "FAIL"), ("BLOCKED", "PASS"), ("CLOSED", "PASS")):
+            history({**candidate_states, 50: state}, portions={50: ["1451-2-1997"]},
+                    classes={50: ["host-test"]}, results={50: result}, claims=[50])
+            run(f"{state} {result} evidence is reviewable but cannot qualify a release",
+                args=[*release[:-1], "50"], diagnostics=["71: unverified release subject 50"])
+        for n in (34, 61, 70, 71):
+            states = dict(candidate_states)
+            del states[n]
+            history(states, claims=[15])
+            reason = "61: incomplete prerequisite [71]" if n == 71 else f"release needs stage {n}"
+            run(f"missing release gate {n}", args=release, diagnostics=[reason])
+        history(candidate_states, claims=[15])
+        run("exact release subset", "PASS: release evidence", release)
+        (base / "tests/stage-3.txt").write_bytes(b"Revised role matrix")
+        history(candidate_states, claims=[15], keep=set(candidate_states) - {3, 4})
+        run("register changed and only stage 4 refreshed", args=release,
+            diagnostics=["34: review subject evidence 3"])
+        history(candidate_states, claims=[15], keep=set(candidate_states) - {34})
+        run("codec audit reconciled with current role matrix", "PASS: release evidence", release)
+        reject(path_for(61), ", target-build", "", "CI target evidence class",
+               ["61: missing evidence class target-build"])
+        reject(path_for(61), "host-test, ", "", "CI host evidence class",
+               ["61: missing evidence class host-test"])
+        reject(path_for(34), json.dumps(proof("editing")), '"NOT RUN"', "free-text review",
+               ["34: editing: need a passing result"], release)
+        for result in ("NOT RUN", "BLOCKED", "FAIL"):
+            reject(path_for(34), json.dumps(proof("editing")),
+                   json.dumps(dict(proof("editing"), result=result)), f"editing {result}",
+                   ["34: editing: need a passing result"], release)
+        for name in ("tests/missing.txt", "tests/../tests/editing.txt", "../tests/editing.txt"):
+            reject(path_for(34), "tests/editing.txt", name, "unsafe or missing review evidence " + name,
+                   ["34: editing:"], release)
+        reject(path_for(34), json.dumps(proof("editing")), '{"result":"PASS","path":"tests/editing.txt"}',
+               "undigested file", ["34: editing: incomplete file evidence"], release)
+        (base / "tests/empty.txt").write_bytes(b"")
+        reject(path_for(34), json.dumps(proof("editing")), json.dumps(proof("empty")),
+               "empty evidence file", ["34: editing: missing or changed evidence"], release)
+        reject(path_for(34), proof("editing")["sha256"], "e" * 64, "wrong local evidence digest",
+               ["34: editing: missing or changed evidence"], release)
+        reject(base / "tests/editing.txt", "Synthetic", "Replacement", "review file replaced",
+               ["34: editing: missing or changed evidence", candidate(by_id[25])], release)
+        run("empty release scope", args=release[:2])
+        run("duplicate claim", args=[*release, "15"])
+        run("wrong release revision", args=["--release", "a" * 40, "--claims", "15"])
+        run("extra feature", args=[*release, "16"], diagnostics=["release scope mismatch"])
+        run("undelivered feature", args=[*release, "62"], diagnostics=["unsupported release subject"])
+        for n in (61, 71):
+            path = path_for(n)
+            reject(path, "~~~remote-ci", "~~~old", f"{n}: no verified CI",
+                   [f"{n}: missing or unexpected remote CI"])
+            reject(path, '"revision": "' + REVISION, '"revision": "' + "f" * 40,
+                   f"{n}: wrong CI commit", [f"{n}: need a successful remote run"])
+            reject(path, '"result": "success"', '"result": "pending"', f"{n}: pending CI",
+                   [f"{n}: need a successful remote run"])
+            reject(path, '"native": "success"', '"native": "skipped"', f"{n}: skipped job",
+                   [f"{n}: missing or unsuccessful CI jobs"])
+            reject(path, "actions/runs/123", "actions/runs/", f"{n}: missing run ID",
+                   [f"{n}: need a successful remote run"])
+            for k in (40, 56):
+                reject(path, f'"{k}": {{', f'"{k}0": {{', f"{n}: missing consumed input {k}",
+                       [f"{n}: review consumed evidence {k}"])
+        reject(path_for(71), "b" * 64, "0" * 64, "zero archive digest", ["71: invalid distribution evidence"])
+        reject(path_for(61), "b" * 64, "c" * 64, "archive mismatch", ["61: stale stage 71 evidence"])
+        reject(path_for(61), '"distribution_sha256": "', '"distribution_sha256": "0', "digest mismatch",
+               ["61: stale stage 71 evidence"])
+        reject(path_for(71), "Synthetic fixture", "Replacement evidence", "package retest required",
+               ["61: stale stage 71 evidence"])
+        reject(path_for(15), "Synthetic fixture", "Replacement evidence", "release claim replaced",
+               ["unverified release subject 15"])
+        for n in (1, 2, 3, 9, 41, 56):
+            classes = {n: ["source-review"]} if n in (1, 3, 9) else {}
+            history({**candidate_states, n: "COMPLETE"}, claims=[n], classes=classes)
+            run(f"{n}: supporting evidence is not a feature", args=[*release[:-1], str(n)],
+                diagnostics=[f"71: unverified release subject {n}", f"61: unverified release subject {n}"])
+        history(candidate_states, claims=[15])
+        run("review excluded from requested claims", args=[*release[:-1], "1"],
+            diagnostics=["unsupported release subject 1"])
+        reject(path_for(56), "Synthetic fixture", "Replaced packaging", "packaging changed",
+               ["71: review consumed evidence 56", "61: stale stage 71 evidence", candidate(by_id[25])],
+               release)
+        for n in (2, 44, 55, 60):
+            history(candidate_states, claims=[15])
+            path = path_for(n)
+            path.write_text(path.read_text(encoding="utf-8") + "\nRetest.\n", encoding="utf-8")
+            # Keep just the old integrated result. Refresh audits consuming this report.
+            history(candidate_states, claims=[15], keep=[n, 61])
+            run(f"checkpoint consumes stage {n}", args=release,
+                diagnostics=[f"61: review consumed evidence {n}"])
+        history(candidate_states, claims=[15])
+        for n in (61, 71):
+            reject(path_for(n), DRIVER, "d" * 40, f"{n}: mismatched driver",
+                   [f"{n}: stale checkpoint driver"], release)
+        history(candidate_states, claims=[15], driver="e" * 40, keep=[61, 71])
+        run("new driver with old checkpoints", args=release,
+            diagnostics=["71: stale checkpoint driver", "61: stale checkpoint driver", candidate(by_id[25])])
+        history(candidate_states, claims=[15], driver="e" * 40)
+        run("new driver retested", "PASS: release evidence", release)
+        reject(progress, "e" * 40, DRIVER, "pin change before revalidation",
+               ["40: stale driver revision", "44: review subject evidence 40", "70:", "61:", "71:",
+                candidate(by_id[25])], release)
+        group_states = {**candidate_states, 25: "PARTIAL", 67: "COMPLETE"}
+        group_release = [*release[:-1], "25"]
+        history(group_states, [32], claims=[25])
+        run("precise partial release", "PASS: release evidence", group_release)
+        history(group_states, [32, 39], claims=[25], keep=[71, 61, 67])
+        run("CI refers to smaller group", args=group_release,
+            diagnostics=["71: unverified release subject 25", "61: unverified release subject 25",
+                         "67:", candidate(by_id[25])])
+        history(group_states, [32, 39], claims=[25])
+        run("expanded group retested", "PASS: release evidence", group_release)
+        history({**candidate_states, 67: "COMPLETE"}, claims=[15])
+        path_for(71).write_text(path_for(71).read_text(encoding="utf-8").replace(DRIVER, "c" * 40),
+                                encoding="utf-8")
+        history({**candidate_states, 67: "COMPLETE"}, claims=[15], keep=[71])
+        run("matching report hashes cannot rescue a stale checkpoint", args=release,
+            diagnostics=["71: stale checkpoint driver", "61: stale stage 71 evidence",
+                         "67: reopen after stages [61, 71]", candidate(by_id[25])])
+        history(candidate_states, revisions={43: "a" * 40}, claims=[43])
+        run("wrong feature revision", args=[*release[:-1], "43"],
+            diagnostics=["unverified release subject 43"])
+        history(candidate_states, revisions={71: "a" * 40})
+        run("different checkpoint revisions", diagnostics=["stale stage 71 evidence"])
+        history(candidate_states, revisions={34: "e" * 40}, claims=[15])
+        run("old codec verdict", args=release, diagnostics=["needs stage 34"])
+        history(candidate_states, revisions={70: "e" * 40}, claims=[15])
+        run("old adapter verdict", args=release, diagnostics=["needs stage 70"])
+        # Refresh software reviews and both CI checkpoints. Only the campaign
+        # and hardware review retain the old binding to the implementation.
+        for n, prerequisites, changed in (
+                (62, (), 15), (63, (41, 42, 62), 42), (64, (), 40), (65, (37, 68), 68)):
+            states = {**candidate_states, **dict.fromkeys((*prerequisites, n, 66), "COMPLETE")}
+            args = [*release[:-1], str(n)]
+            history(states, claims=[n])
+            run(f"{n}: campaign with current inputs", "PASS: release evidence", args)
+            reject(path_for(n), "~~~campaign-inputs", "~~~obsolete", f"{n}: unbound campaign",
+                   [f"{n}: review campaign inputs", "66: review subject evidence"], args)
+            for d in CAMPAIGN_INPUTS[n]:
+                reject(path_for(n), f'"{d}": {{', '"999": {', f"{n}: missing campaign input {d}",
+                       [f"{n}: review campaign inputs {d}", "66: review subject evidence"], args)
+            path = path_for(changed)
+            path.write_text(path.read_text(encoding="utf-8") + "\nRevised implementation evidence.\n",
+                            encoding="utf-8")
+            history(states, keep=[changed, n, 66], claims=[n])
+            run(f"{n}: changed implementation report at same SHA", args=args,
+                diagnostics=[f"{n}: review campaign inputs {changed}", "66: review subject evidence"])
+            history(states, keep=[changed, 66], claims=[n])
+            run(f"{n}: rerun campaign still needs hardware review", args=args,
+                diagnostics=["66: review subject evidence"])
+            history(states, keep=[changed], claims=[n])
+            run(f"{n}: reviewed replacement", "PASS: release evidence", args)
+            if n in (62, 65):
+                for rows in ([], [member(33, 15)]):
+                    history(states, selections={n: rows}, claims=[n])
+                    run(f"{n}: bridge requires a decode handoff", args=args,
+                        diagnostics=[f"{n}: need a bridge decode handoff", "66: review subject evidence"])
+                history(states, selections={66: []}, claims=[n])
+                run(f"66: missing bridge selection for {n}", args=args,
+                    diagnostics=["66: review template handoffs"])
+                history(states, claims=[n])
+                replacement = proof("replacement-bridge")
+                updated = {15: [dict(member(33, 15, direction), fixture=replacement["path"],
+                                     sha256=replacement["sha256"]) for direction in ("decode", "encode")]}
+                history(states, selections=updated, keep=[n, 66], claims=[n])
+                run(f"{n}: new bridge fixture with old physical evidence", args=args,
+                    diagnostics=[f"{n}: no matching template handoff", "66: no matching template handoff"])
+                history(states, selections=updated, claims=[n])
+                run(f"{n}: new bridge fixture reviewed", "PASS: release evidence", args)
+            if n == 63:
+                history(states, claims=[n])
+                history(states, keep=[63, 66], claims=[n], revisions={62: "e" * 40})
+                run("maintenance depends on exact Class 2 report", args=args,
+                    diagnostics=["63: review campaign inputs 62", "66: review subject evidence 62, 63"])
+        # Replace only the mapping or plan proof. Refresh software reviews and CI
+        # while retaining the intermediate implementation and the bench verdicts.
+        for source, adapter, n, claims in ((37, 68, 65, [37, 65]), (41, 42, 63, [63])):
+            states = {**candidate_states, source: "COMPLETE", adapter: "COMPLETE",
+                      n: "COMPLETE", 66: "COMPLETE"}
+            if n == 63:
+                states[62] = "COMPLETE"
+            args = [*release[:-1], *map(str, claims)]
+            history(states, claims=claims)
+            run(f"{source}: current implementation and campaign", "PASS: release evidence", args)
+            replace_proof(source, "node-list" if source == 37 else "mixed-vectors")
+            history(states, keep=[source, adapter, n, 66], claims=claims)
+            run(f"{source}: stale campaign through unchanged {adapter}", args=args,
+                diagnostics=[f"{n}: review campaign inputs {source}", f"66: review subject evidence {n}"])
+            history(states, keep=[source, adapter, 66], claims=claims)
+            run(f"{source}: repeated campaign needs a new review", args=args,
+                diagnostics=[f"66: review subject evidence {n}"])
+            history(states, keep=[source, adapter], claims=claims)
+            run(f"{source}: reviewed campaign with new proof", "PASS: release evidence", args)
+        hardware = {**candidate_states, 64: "COMPLETE"}
+        history(hardware, claims=[15, 64])
+        run("physical scope needs hardware review", args=[*release, "64"], diagnostics=["needs stage 66"])
+        hardware[66] = "COMPLETE"
+        history(hardware, claims=[15, 64])
+        run("exact physical scope", "PASS: release evidence", [*release, "64"])
+        replace_proof(60, "stage-60")
+        history(hardware, keep=[60, 70], claims=[15, 64])
+        run("replaced snapshot evidence after refreshing CI", args=[*release, "64"],
+            diagnostics=["70: review subject evidence 60"])
+        history(hardware, keep=[60], claims=[15, 64])
+        run("snapshot reviewed by adapter audit", "PASS: release evidence", [*release, "64"])
+        for consumer, audit in ((43, 44), (54, 55), (57, 66), (60, 70), (59, 66)):
+            states = {**hardware, consumer: "COMPLETE"}
+            args = [*release[:-1], "64"]
+            if consumer != 59:
+                history(states, selections={consumer: [member(33, 15)]}, claims=[64])
+                run(f"{consumer}: encode alone cannot supply decoded fields", args=args,
+                    diagnostics=[f"{consumer}: need decode handoffs"])
+            read = {consumer: [member(33, 15, "decode")]}
+            history(states, selections={**read, audit: []}, claims=[64])
+            run(f"{audit}: missing consumer {consumer} handoff", args=args,
+                diagnostics=[f"{audit}: review template handoffs"])
+            history(states, selections=read, claims=[64])
+            run(f"{audit}: reviewed consumer {consumer} handoff", "PASS: release evidence", args)
+        decoded = {**hardware, 25: "PARTIAL"}
+        history(decoded, [32], {64: [member(32, 25)]}, claims=[64])
+        run("Class 1 cannot use an encode handoff for decoding",
+            diagnostics=["64: need decode handoffs"])
+        history(decoded, [32], {64: [member(32, 25, "decode")]}, claims=[64])
+        run("Class 1 with a verified partial sensor", "PASS: release evidence", [*release[:-1], "64"])
+        reject(path_for(64), '"25": {', '"999": {', "decoded Class 1 needs the selected producer",
+               ["64: review campaign inputs 25", "66: review subject evidence 64"])
+        history(decoded, [32, 39], {64: [member(32, 25), member(39, 25, "decode")]}, claims=[64])
+        run("Class 1 decode from another member cannot qualify the selection",
+            diagnostics=["64: need decode handoffs"])
+        directions = [member(32, 25, direction) for direction in ("decode", "encode")]
+        history(decoded, [32], {64: directions}, claims=[64])
+        run("Class 1 with both directions for the same branch", "PASS: release evidence",
+            [*release[:-1], "64"])
+        history(hardware, claims=[15, 64])
+        reject(path_for(66), "source-review, host-test", "host-test", "hardware audit needs source review",
+               ["66: missing evidence class source-review"])
+        reviewed_hardware = {**hardware, 67: "COMPLETE"}
+        physical_release = [*release, "64"]
+        with_exchange = {**reviewed_hardware, 58: "COMPLETE"}
+        for change, revisions in (("revision", {33: "f" * 40}), ("evidence", {})):
+            history(with_exchange, claims=[15, 64])
+            run("reviewed bridge exchange", "PASS: release evidence", physical_release)
+            retained = []
+            if change == "evidence":
+                replace_proof(33, "mixed-vectors")
+                retained.append(33)
+            history(with_exchange, claims=[15, 64], keep=[*retained, 58, 66, 67], revisions=revisions)
+            run(f"changed editor {change} with stale exchange", args=physical_release,
+                diagnostics=["58: review campaign inputs 33", "66: review subject evidence 58",
+                             "67: review subject evidence"])
+            history(with_exchange, claims=[15, 64], keep=[*retained, 66, 67], revisions=revisions)
+            run(f"changed editor {change} with repeated exchange", args=physical_release,
+                diagnostics=["66: review subject evidence 58", "67: review subject evidence"])
+            history(with_exchange, claims=[15, 64], keep=retained, revisions=revisions)
+            run(f"reviewed new editor {change}", "PASS: release evidence", physical_release)
+        history(with_exchange, selections={66: [member(33, 15, "decode")]}, claims=[15, 64])
+        run("hardware review must cover both exchange directions", args=physical_release,
+            diagnostics=["66: review template handoffs"])
+        for state, result in (("BLOCKED", "PASS"), ("CLOSED", "NOT RUN"), ("PARTIAL", "FAIL"),
+                              ("PARTIAL", "BLOCKED")):
+            label = f"{state} 62 with {result} and a physical observation"
+            evidence = dict(classes={62: [physical]}, results={62: result}, claims=[15, 64])
+            states = {**reviewed_hardware, 62: state}
+            history(reviewed_hardware, claims=[15, 64])
+            history(states, keep=[66, 67], portions={62: []}, **evidence)
+            run(label + " requires proof", args=physical_release,
+                diagnostics=["62: missing or unexpected verified portions"])
+            history(states, keep=[66, 67], **evidence)
+            run(label + " invalidates old verdicts", args=physical_release,
+                diagnostics=["66: review subject evidence 62", "67: review subject evidence 62"])
+            history(states, **evidence)
+            run(label + " reviewed alongside 64", "PASS: release evidence", physical_release)
+            reject(base / "tests/bench-class-2.txt", "Synthetic", "Replacement", label + " changed proof",
+                   ["62: bench-class-2: missing or changed evidence", "66: review subject evidence 62",
+                    "67: review subject evidence 62"], physical_release)
+        history({**candidate_states, 62: "BLOCKED", 66: "COMPLETE"},
+                classes={62: [physical]}, results={62: "PASS"})
+        run("blocked campaign cannot qualify hardware review", diagnostics=["66: incomplete prerequisite"])
+        history(hardware, claims=[15, 64])
+        reader = json.dumps(proof("reader-captures"))
+        reject(path_for(66), reader, '"BLOCKED"', "blocked hardware review",
+               ["66: reader-captures: need a passing result"], [*release, "64"])
+        restricted = dict(result="PASS", input="bench-records", reference="urn:sha256:" + "f" * 64)
+        reject(path_for(66), reader, json.dumps(restricted), "unlisted restricted evidence",
+               ["66: reader-captures: unverified restricted evidence"])
+        path_for(66).write_text(path_for(66).read_text(encoding="utf-8").replace(reader, json.dumps(restricted)),
+                                encoding="utf-8")
+        bench = "| bench-records | YES | YES | NO | YES | "
+        progress.write_text(progress.read_text(encoding="utf-8").replace(bench + "test reference",
+                                                                        bench + restricted["reference"]),
+                            encoding="utf-8")
+        run("permitted restricted capture", "PASS: release evidence", [*release, "64"])
+        reject(progress, bench, "| bench-records | YES | NO | NO | YES | ", "restricted use denied",
+               ["66: reader-captures: unverified restricted evidence"])
+        reject(progress, restricted["reference"], "urn:sha256:" + "e" * 64, "new restricted capture",
+               ["66: reader-captures: unverified restricted evidence"])
+        for ref in ("latest", "urn:sha256:" + "0" * 64):
+            old = progress.read_text(encoding="utf-8")
+            progress.write_text(old.replace(restricted["reference"], ref), encoding="utf-8")
+            reject(path_for(66), restricted["reference"], ref, "invalid restricted locator",
+                   ["66: reader-captures: unverified restricted evidence"])
+            progress.write_text(old, encoding="utf-8")
+        history(hardware, revisions={66: "e" * 40}, claims=[15, 64])
+        run("wrong hardware revision", args=[*release, "64"], diagnostics=["needs stage 66"])
         history({s["id"]: "COMPLETE" for s in stages})
         run("all finished", "Next candidate: none. All stages complete")
         print(f"PASS: {count} prompt metadata, evidence and resume checks")

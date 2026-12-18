@@ -27,16 +27,26 @@ The checker evaluates `requires_template` separately from `depends_on` and
 `requires_any`. Both ordinary gates still require `COMPLETE`. For eligibility
 it searches verified rows. For completion it checks the consumer's explicit
 selection against those rows. Stage 32 (`sensor`) needs at least one sensor
-encode row. Stage 59 (`any`) can use a sensor or calibration decode row for
-read or an encode row for export. Edited re-import needs both directions
-for the same branch and a completed stage 33 at the reported revision.
+encode row. Stage 58's [bridge exchange](../reports/index.md#bridge-editor-exchange)
+needs the template 33 decode and encode rows from 15 for each tested branch
+and the exact stage 33 editor report. Stage 59 (`any`) can use a sensor
+or calibration decode row for read or an encode row for export. Record the
+[matrix inputs](../reports/index.md#campaign-inputs) for each exchange.
+Edited re-import needs both directions for the same branch and a completed
+stage 33 at the reported revision and report digest.
 One verified member never supplies another ID or branch.
 
 ## Conditional paths
 
+- Stage 22 requires 19–21. For `sensor-dispatch`, use independent prefixes
+  and complete fixtures while sensor codecs are pending. Review every
+  delivered sensor from 15–17 and 25–29, including partial groups. Test full
+  dispatch for each compatible combination and cite the reviewed definition
+  for exclusions. Refresh 22 when these deliveries or their evidence change.
 - Stages 30 and 34 inventory 25–43 and cite the selected rows. Stage 30
   keeps 18, 22 and 24 as its minimum. Include delivered members of 25–29
-  without waiting for unfinished siblings. Stage 34 retains 30, 31 and 33.
+  without waiting for unfinished siblings. Stage 34 retains 30, 31 and 33
+  and reconciles the role matrix against the current reports from 3 and 9.
   A scoped verdict lists exclusions. Full coverage needs complete evidence.
 - Stages 38, 43, 54, 57, 60 and 64 can start from raw evidence. For mixed-mode
   semantic identity use 10's `basic-identity`. Template decoding additionally
@@ -48,6 +58,15 @@ One verified member never supplies another ID or branch.
   additionally requires 34's full `audit-2004-codec` verdict. Raw parity
   alone does not require the full logical implementation. Stage 64 uses the
   independent constant-current fixture capture and identity alongside 40.
+- Stages 62–65 record the [reports and handoffs](../reports/index.md#physical-campaigns)
+  used in each campaign. Stage 63 includes the plan from 41 that the
+  writer uses. Stage 65 includes the mapping from 37 that the adapter uses.
+  Stage 66 reviews the current campaign reports and their selected template
+  rows, including editor exchanges from 58 and 59. A raw Class 1 campaign
+  needs no bridge row.
+- Stage 70 can review the driver before 60 delivers a port snapshot.
+  When 60 supplies evidence, compare the snapshot with the physical
+  regions and logical records. Revisit 70 when that evidence changes.
 - For other decoded records 43, 54, 57 and 60 require the matching output
   from 73, 38, 77, 46–49 or 50–53 below. Stage 45 alone supplies no class
   decoder. The four-octet paths in 48, 49 and 52 need no 2024 topology.
@@ -133,4 +152,4 @@ One verified member never supplies another ID or branch.
 | 64 | `hil-class-one` | Evaluate a Class 1 binding separately from the Class 2 port and the portable format library. |
 | 65 | `hil-multi-node` | Confirm the actual node list and captures correspond to the intended record and source generations. |
 | 66 | `audit-hardware` | Check the initial port and each further delivered physical setup independently. |
-| 67 | `final-independent-audit` | Determine which exact features can be claimed and which still require evidence. |
+| 67 | `tested-subset-review` | Determine which exact features can be claimed and which still require evidence. |

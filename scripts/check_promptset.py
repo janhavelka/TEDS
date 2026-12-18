@@ -2,6 +2,8 @@
 """Check prompt metadata and suggest the next stage. No stage is executed."""
 
 import argparse
+from dataclasses import dataclass
+from graphlib import TopologicalSorter
 import hashlib
 import json
 from pathlib import Path
@@ -20,6 +22,30 @@ SECTIONS = (
 REQUIREMENT = r"(?:OWE|TEDS)-R[0-9]{3}"
 STATES = {"NOT_STARTED", "PARTIAL", "BLOCKED", "COMPLETE", "CLOSED"}
 CALIBRATION_IDS = {40, 41, 42}
+CLASSES = {"source-review", "host-test", "target-build", "physical-test",
+           "independent-interoperability"}
+INPUTS = {
+    "1451-0-2007", "1451-0-2024", "1451-4-2004", "21450-2010", "21451-4-2010",
+    "peer-at21cs11", "peer-tmp1x2", "peer-tmp11x", "peer-onewire",
+    "tooling-tmp1x2", "tooling-tmp11x", "onewire-profile",
+    "onewire-driver", "driver-multi", "driver-write", "driver-register",
+    "platformio", "target-sdk", "remote-ci",
+}
+FIXTURE_INPUTS = {
+    "1451-2-1997", "21451-2-2010", "1451-3-2003", "1451-5-2007", "1451-7-2010",
+    "21451-7-2011", "2007-vectors", "2024-vectors", "21450-vectors", "mixed-vectors",
+    "iso-mixed-vectors", "envelope-vectors", "tdl-files", "node-list", "ds2430a",
+    "draft-records", "virtual-container", "bridge-editors", "template-editors",
+    "bench-class-1", "bench-class-2", "bench-maintenance", "bench-multi",
+    "bench-records", "reference-reader",
+}
+LOCAL_STARTS = {1, 2, 39}  # Local work alone cannot deliver a peer comparison.
+CI_CHECKPOINTS = {71, 61}
+RELEASE_GATE = {"depends_on": [34, 61, 70, 71], "hardware": 66}
+FEATURE_CLASSES = {"software": ("host-test",),
+                   "physical": ("physical-test", "independent-interoperability")}
+SHA = r"(?!0{40}$)[a-f0-9]{40}"
+DIGEST = r"(?!0{64}$)[a-f0-9]{64}"
 
 
 def require(condition, message):
@@ -69,13 +95,176 @@ def nonempty_sections(text, headings, name):
     return sections
 
 
+def availability_table(progress):
+    header = "| Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |"
+    require(progress.count(header) == 1, "expected one external input table")
+    table = progress.split(header)[1].strip().split("\n## ")[0]
+    allowed = {"YES", "NO", "UNKNOWN"}
+    missing = {}
+    permitted = {}
+    driver = None
+    for row in rows(table, r"(?!---$).*"):
+        key = row[0]
+        require(len(row) == 6 and key in INPUTS | FIXTURE_INPUTS and key not in missing,
+                f"duplicate or unknown input: {key}")
+        _, access, use, share, fixtures, reference = row
+        require({access, use, share} <= allowed and reference and
+                (fixtures in allowed if key in FIXTURE_INPUTS else fixtures == "—"),
+                f"{key}: invalid availability")
+        reasons = [f"{label}={value}" for label, value in
+                   (("access", access), ("use", use), ("fixtures", fixtures))
+                   if value not in ("YES", "—")]
+        missing[key] = ", ".join(reasons)
+        if not reasons:
+            permitted[key] = reference.split()
+        if key == "onewire-driver" and not reasons:
+            require(re.fullmatch(SHA, reference) and reference not in {
+                "033b45dd6d2607fa70d157b352c6d26ad50d9b41",
+                "f031bcdcccf28a42dd489a7d7bd775fadac93677"},
+                "onewire-driver: need a reviewed chip-access revision")
+            driver = reference
+    require(missing.keys() == INPUTS | FIXTURE_INPUTS, "incomplete external input table")
+    return missing, driver, permitted
+
+
+def input_gaps(inputs, missing):
+    return [f"{key} ({missing[key]})" for key in inputs if missing[key]]
+
+
+def start_gaps(stage, missing, portions):
+    for option in stage.get("start_options", []):
+        covered = set(option)
+        if not option:
+            covered = {"local"} if stage["id"] in LOCAL_STARTS else {"raw-dump", "logical-image"}
+        if not covered <= portions.keys() and not input_gaps(option, missing):
+            return []
+    return input_gaps(stage.get("external_inputs", []), missing)
+
+
+def evidence_inputs(stage, report):
+    """Only waive inputs for work outside the recorded evidence class or portion."""
+    n = stage["id"]
+    inputs = stage.get("external_inputs", [])
+    classes = report.classes
+    skipped = set()
+    if report.state != "COMPLETE":
+        if "start_options" in stage and report.portions:
+            inputs = [key for key in inputs if key in report.portions]
+        if "independent-interoperability" not in classes:
+            skipped.update(("reference-reader", "bridge-editors", "template-editors"))
+            if stage["kind"] == "physical" and "physical-test" not in classes:
+                skipped.update(key for key in inputs if key.startswith("bench-"))
+        if "target-build" not in classes:
+            skipped.update(("target-sdk", "remote-ci"))
+    inputs = [key for key in inputs if key not in skipped]
+    if "target-build" in classes and n != 61 and "target-sdk" not in inputs:
+        inputs.append("target-sdk")
+    return inputs
+
+
+def check_gates(stage, earlier):
+    n = stage["id"]
+    inputs = stage.get("external_inputs", [])
+    require(isinstance(inputs, list) and all(isinstance(k, str) and k in INPUTS | FIXTURE_INPUTS
+                                             for k in inputs) and len(set(inputs)) == len(inputs),
+            f"{n}: invalid external_inputs")
+    options = stage.get("start_options", [])
+    expected = {35: [[]], 50: [["1451-2-1997"]], 53: [["1451-7-2010"], ["21451-7-2011"]]}
+    expected.update({d: [[]] for d in LOCAL_STARTS})
+    require(("start_options" in stage) == (n in expected) and options == expected.get(n, [])
+            and all(set(o) < set(inputs) for o in options),
+            f"{n}: invalid partial start")
+    if n == 64:
+        require("1451-4-2004" in inputs, "64: missing Class 1 source")
+    require(stage.get("ci_checkpoint", False) is (n in CI_CHECKPOINTS),
+            f"{n}: invalid CI checkpoint")
+    if stage["kind"] == "audit":
+        subjects, checks = stage.get("audits"), stage.get("minimum_review")
+        required = stage["depends_on"] + stage.get("requires_any", [])
+        require(isinstance(subjects, list) and subjects and
+                all(type(s) is int and (s in earlier or n == 22 or (n, s) == (70, 60))
+                    for s in subjects) and
+                len(set(subjects)) == len(subjects) and set(required) <= set(subjects),
+                f"{n}: invalid audit subjects")
+        require(isinstance(checks, list) and checks and all(isinstance(c, str) and
+                re.fullmatch(r"[a-z][a-z0-9-]*", c) for c in checks) and
+                len(set(checks)) == len(checks), f"{n}: invalid minimum review")
+    else:
+        require("audits" not in stage and "minimum_review" not in stage, f"{n}: unexpected audit")
+    if inputs or "audits" in stage or n in CI_CHECKPOINTS:
+        return [f"Gate {n}", ", ".join(inputs) or "—",
+                ", ".join(map(str, stage.get("audits", []))) or "—",
+                ", ".join(stage.get("minimum_review", [])) or "—",
+                "Required" if n in CI_CHECKPOINTS else "—"]
+
+
+def report_block(text, evidence, n, name):
+    blocks = re.findall(rf"^~~~{name}\n(.*?)^~~~$", evidence, re.M | re.S)
+    require(len(blocks) == text.count("~~~" + name) <= 1,
+            f"{n}: misplaced, duplicate or incomplete {name}")
+    if blocks:
+        value = json.loads(blocks[0], object_pairs_hook=unique_keys)
+        require(value and isinstance(value, list if name == "template-handoffs" else dict),
+                f"{n}: empty or invalid {name}")
+        return value
+
+
+def check_ci(n, ci, revision):
+    keys = {"revision", "result", "run", "jobs", "archive_sha256", "claims", "consumed", "driver"}
+    if n == 61:
+        keys.add("distribution_sha256")
+    require(ci and set(ci) == keys and ci["revision"] == revision and ci["result"] == "success"
+            and isinstance(ci["run"], str) and re.fullmatch(
+                r"https://github\.com/janhavelka/TEDS/actions/runs/[1-9][0-9]*", ci["run"]),
+            f"{n}: need a successful remote run on {revision}")
+    jobs = ci["jobs"]
+    require(isinstance(jobs, dict) and {"native", "platformio", "esp-idf"} <= jobs.keys()
+            and all(name.strip() and result == "success" for name, result in jobs.items()),
+            f"{n}: missing or unsuccessful CI jobs")
+    require(isinstance(ci["archive_sha256"], str) and
+            re.fullmatch(DIGEST, ci["archive_sha256"]) and isinstance(ci["consumed"], dict)
+            and isinstance(ci["claims"], dict), f"{n}: invalid distribution evidence")
+
+
+@dataclass
+class Report:
+    state: str
+    checks: str
+    classes: set
+    records: list
+    portions: dict
+    ref: dict
+    scope: dict
+    ci: dict
+    driver: str
+    campaign: dict
+
+
+def required_classes(stage):
+    n = stage["id"]
+    if stage["kind"] == "physical":
+        return set(FEATURE_CLASSES["physical"])
+    if n in (58, 59):
+        return {"independent-interoperability"}
+    if n in (1, 3, 9, 66):
+        return {"source-review"}
+    if n in (57, 61):
+        return {"host-test", "target-build"}
+    return {"host-test"}
+
+
+def needs_campaign(stage, classes):
+    return bool(classes) and (stage["kind"] == "physical" or
+                              (stage["id"] in (58, 59) and "independent-interoperability" in classes))
+
+
 def check_report(docs, stage, cell, indexed):
     n = stage["id"]
     filename = f"prompt_{n}.md"
     path = docs / "reports" / filename
     if cell == "NOT_STARTED":
         require(not path.exists() and n not in indexed, f"{n}: unexpected report")
-        return cell, []
+        return Report(cell, "", set(), [], {}, {}, {}, {}, "", {})
     state = cell.split()[0]
     require(state in STATES - {"NOT_STARTED"} and
             cell == f"{state} [report](../reports/{filename})", f"{n}: invalid progress status or link")
@@ -83,34 +272,50 @@ def check_report(docs, stage, cell, indexed):
     text = path.read_text(encoding="utf-8")
     require(text.splitlines()[:1] == [f"# Prompt {n} — {stage['title']}"], f"{n}: report title")
     header = text.split("\n## ", 1)[0]
-    pairs = list(rows(header, r"Stage|Status|Revision|Outputs|Checks"))
-    require(len(pairs) == 5 and all(len(r) == 2 for r in pairs), f"{n}: report fields")
+    pairs = list(rows(header, r"Stage|Status|Revision|Outputs|Checks|Classes|Driver"))
+    require(all(len(r) == 2 for r in pairs), f"{n}: report fields")
     fields = dict(pairs)
+    require(len(fields) == len(pairs) == 6 + ("Driver" in fields), f"{n}: report fields")
     revision = fields.get("Revision", "")
     require(fields.get("Stage") == str(n) and fields.get("Status") == state and
             fields.get("Outputs") == artifacts(stage["produces"]), f"{n}: report identity")
-    require(re.fullmatch(r"[a-f0-9]{40}", revision), f"{n}: revision must be a full SHA")
+    require(re.fullmatch(SHA, revision), f"{n}: revision must be a full SHA")
     checks = fields.get("Checks")
     require(checks in {"PASS", "NOT RUN", "BLOCKED", "FAIL"} and
             (state != "COMPLETE" or checks == "PASS"), f"{n}: checks do not support status")
+    classes = fields.get("Classes", "").split(", ")
+    if classes == ["None"] and checks != "PASS":
+        classes = []
+    require(set(classes) <= CLASSES and len(set(classes)) == len(classes),
+            f"{n}: invalid evidence classes")
+    physical = stage["kind"] == "physical"
+    exchange = physical or n in (58, 59)
+    require(("physical-test" not in classes or physical) and
+            ("independent-interoperability" not in classes or exchange),
+            f"{n}: unsupported evidence class")
+    classes = set(classes)
+    require("Driver" not in fields or (classes and "onewire-driver" in stage.get("external_inputs", [])),
+            f"{n}: unexpected driver revision")
     sections = ["Evidence", "Review", "Next action"]
     if state == "CLOSED":
         sections.append("Owner decision")
     evidence = nonempty_sections(text, sections, filename)["Evidence"]
     require(indexed.get(n) == [str(n), f"[report]({filename})", revision, state],
             f"{n}: report index mismatch")
-    blocks = re.findall(r"^~~~template-handoffs\n(.*?)^~~~$", evidence, re.M | re.S)
-    require(len(blocks) == text.count("~~~template-handoffs") <= 1,
-            f"{n}: misplaced, duplicate or incomplete template handoffs")
-    if not blocks:
-        return state, []
-    records = json.loads(blocks[0], object_pairs_hook=unique_keys)
-    require(isinstance(records, list) and records, f"{n}: empty template handoffs")
-    if stage.get("template_ids"):
+    records = report_block(text, evidence, n, "template-handoffs") or []
+    portions = report_block(text, evidence, n, "verified-portions") or {}
+    scope = report_block(text, evidence, n, "audit-scope") or {}
+    ci = report_block(text, evidence, n, "remote-ci") or {}
+    campaign = report_block(text, evidence, n, "campaign-inputs") or {}
+    if records and stage.get("template_ids"):
         require(checks == "PASS" and (state == "COMPLETE" or
                 (state == "PARTIAL" and len(stage["template_ids"]) > 1)),
                 f"{n}: unverified template producer")
-    return state, records
+    ref = {}
+    # A class claims evidence even if other checks failed or work stopped.
+    if classes:
+        ref = {"revision": revision, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+    return Report(state, checks, classes, records, portions, ref, scope, ci, fields.get("Driver", ""), campaign)
 
 
 def template_inventory(root):
@@ -131,26 +336,68 @@ def template_inventory(root):
     return inventory
 
 
-def check_fixture(root, row):
-    name = row["fixture"]
-    require(isinstance(name, str) and name.startswith(("tests/", "data/fixtures/"))
-            and not any(c in name for c in "\\:") and ".." not in Path(name).parts
-            and Path(name).as_posix() == name, f"invalid fixture path: {name}")
+def check_file(root, name, digest, label, prefixes):
+    require(isinstance(name, str) and name.startswith(prefixes)
+            and not any(c in name for c in "\\:\x00") and ".." not in Path(name).parts
+            and Path(name).as_posix() == name, f"{label}: invalid evidence path {name}")
     path = root / name
-    require(path.resolve().is_relative_to(root.resolve()) and path.is_file()
+    require(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink() and path.is_file()
             and path.stat().st_size and hashlib.sha256(path.read_bytes()).hexdigest()
-            == row["sha256"], f"missing or changed fixture: {name}")
+            == digest, f"{label}: missing or changed evidence {name}")
 
 
-def check_template_handoffs(root, stage, records, inventory, indexed, verified):
+def check_result(root, label, entry, permitted, applicable):
+    require(isinstance(entry, dict) and entry.get("result") == "PASS",
+            f"{label}: need a passing result")
+    if "path" in entry:
+        require(set(entry) == {"result", "path", "sha256"}, f"{label}: incomplete file evidence")
+        check_file(root, entry["path"], entry["sha256"], label,
+                   ("tests/", "data/fixtures/", "docs/reports/"))
+    else:
+        key, ref = entry.get("input"), entry.get("reference")
+        require(set(entry) == {"result", "input", "reference"} and isinstance(key, str)
+                and key in applicable
+                and isinstance(ref, str) and re.fullmatch("urn:sha256:" + DIGEST, ref)
+                and ref in permitted.get(key, ()), f"{label}: unverified restricted evidence")
+
+
+def check_portions(root, stage, report, inputs, permitted):
+    """Keep the evidence behind every passing delivery verifiable after completion."""
+    n = stage["id"]
+    portions = report.portions
+    member_proof = "template_ids" in stage and report.records
+    if not report.ref or report.scope or report.ci or member_proof:
+        require(not portions, f"{n}: unexpected verified portions")
+        return
+    require(portions, f"{n}: missing or unexpected verified portions")
+    keys = set(inputs) & (FIXTURE_INPUTS | {"target-sdk"})
+    if "start_options" in stage and n not in LOCAL_STARTS:
+        # A partial start may omit inputs. The full set comes from the plan,
+        # independently of the keys that the report chose to publish.
+        allowed = set(stage["external_inputs"])
+        if n == 35:
+            allowed.update(("raw-dump", "logical-image"))
+        selected = portions.keys() & allowed
+        require(selected and (n != 50 or "1451-2-1997" in selected),
+                f"{n}: unsupported verified portions")
+        keys.update(allowed if report.state == "COMPLETE" else selected)
+    expected = keys or {"local"}
+    require(portions.keys() == expected, f"{n}: unsupported verified portions, expected {sorted(expected)}")
+    for key, entry in portions.items():
+        check_result(root, f"{n}: {key}", entry, permitted, {key})
+
+
+def check_template_handoffs(root, stage, report, inventory, indexed, verified, status):
     """Only a producer can publish evidence. Consumers must select the same rows."""
     n = stage["id"]
     selected = {}
     edits = []
-    for row in records:
+    for row in report.records:
         require(isinstance(row, dict), f"{n}: invalid template handoff")
         if n == 59 and "editor_revision" in row:
-            require(33 in indexed and indexed[33][3] == "COMPLETE" and
+            require("independent-interoperability" in report.classes,
+                    "59: edited re-import requires editor exchange")
+            require(status.get(33) == "COMPLETE" and
                     row["editor_revision"] == indexed[33][2] and row.get("direction") == "encode",
                     "59: edited re-import requires the completed stage 33 revision")
             edits.append((row.get("template"), row.get("branch"), "decode"))
@@ -168,11 +415,15 @@ def check_template_handoffs(root, stage, records, inventory, indexed, verified):
                     row["revision"] == indexed[n][2] and inventory[tid]["status"] == "implemented"
                     and inventory[tid].get("evidence") == f"docs/reports/prompt_{n}.md",
                     f"{n}: producer or manifest mismatch for template {tid}")
-            check_fixture(root, row)
+            check_file(root, row["fixture"], row["sha256"], f"{n}: template {tid}",
+                       ("tests/", "data/fixtures/"))
         else:
             require(verified.get(key) == row, f"{n}: no matching template handoff for {key}")
         selected[key] = row
     require(all(key in selected for key in edits), "59: edited re-import needs both directions")
+    if n in (43, 54, 57, 60, 64):
+        require(all((tid, branch, "decode") in selected for tid, branch, _ in selected),
+                f"{n}: need decode handoffs for selected templates")
     return selected
 
 
@@ -189,6 +440,128 @@ def available(stage, status, handoffs):
     return (all(status[d] == "COMPLETE" for d in stage["depends_on"]) and
             (not alternatives or any(status[d] == "COMPLETE" for d in alternatives)) and
             template_eligible(stage, handoffs))
+
+
+def check_references(n, label, actual, expected):
+    changed = sorted(k for k in actual.keys() | expected.keys()
+                     if k not in expected or actual.get(k) != expected[k])
+    require(not changed, f"{n}: {label} {', '.join(changed)}")
+
+
+def check_directions(n, selected):
+    for tid, branch, direction in selected:
+        other = "decode" if direction == "encode" else "encode"
+        require((tid, branch, other) in selected,
+                f"{n}: missing {other} evidence for template {tid}, branch {branch}")
+
+
+def check_campaign(stage, report, producers, selected, subjects, stages):
+    n = stage["id"]
+    if n == 58:
+        require(selected and all(tid == 33 for tid, _, _ in selected),
+                "58: need template 33 bridge handoffs only")
+        check_directions(n, selected)
+    elif "bridge-33" in stage["consumes"]:
+        require(any(tid == 33 and direction == "decode" for tid, _, direction in selected),
+                f"{n}: need a bridge decode handoff")
+
+    # Software reports do not pin their own inputs. Follow the consumed
+    # artifacts until a verified audit or physical campaign binds them.
+    pending = {producers[item] for item in stage["consumes"]}
+    pending.update(row["producer"] for row in selected.values())
+    if n == 59 and any("editor_revision" in row for row in report.records):
+        pending.add(33)
+    inputs = {}
+    while pending:
+        d = pending.pop()
+        if str(d) in inputs:
+            continue
+        inputs[str(d)] = subjects[d]
+        if stages[d]["kind"] == "software":
+            pending.update(producers[item] for item in stages[d]["consumes"])
+    check_references(n, "review campaign inputs", report.campaign, inputs)
+
+
+def check_audit(root, stage, scope, subjects_by_id, status, selected, permitted, selections):
+    n = stage["id"]
+    require(set(scope) == {"subjects", "checks", "exclusions", "gaps"},
+            f"{n}: incomplete audit scope")
+    subjects, checks = scope["subjects"], scope["checks"]
+    require(isinstance(subjects, dict) and subjects, f"{n}: no subjects")
+    expected = {str(d): subjects_by_id[d] for d in stage["audits"] if d in subjects_by_id}
+    check_references(n, "review subject evidence", subjects, expected)
+    require(isinstance(checks, dict) and set(checks) == set(stage["minimum_review"]),
+            f"{n}: need evidence for {stage['minimum_review']}")
+    fixtures = FIXTURE_INPUTS.intersection(stage.get("external_inputs", []))
+    for key, entry in checks.items():
+        check_result(root, f"{n}: {key}", entry, permitted, fixtures)
+    excluded = [d for d in stage["audits"] if d not in subjects_by_id]
+    gaps = scope["gaps"]
+    require(scope["exclusions"] == excluded and all(type(d) is int for d in scope["exclusions"]),
+            f"{n}: expected exclusions {excluded}")
+    require(isinstance(gaps, list) and all(isinstance(g, str) and g.strip() for g in gaps)
+            and (gaps or all(status[d] == "COMPLETE" for d in stage["audits"])),
+            f"{n}: missing unresolved gaps")
+    # Include rows used by consumers as well as those published by producers.
+    members = {key: row for d in stage["audits"] for key, row in selections.get(d, {}).items()}
+    require(selected == members, f"{n}: review template handoffs {sorted(members.keys() ^ selected.keys())}")
+
+
+def release_features(manifest, stages, index):
+    groups = manifest.get("release_features")
+    require(isinstance(groups, dict) and groups.keys() == FEATURE_CLASSES.keys(),
+            "invalid release feature inventory")
+    features, expected = {}, []
+    for kind, classes in FEATURE_CLASSES.items():
+        ids = groups[kind]
+        require(isinstance(ids, list) and ids and
+                all(type(n) is int and n in stages and stages[n]["kind"] == kind
+                    and n not in CI_CHECKPOINTS and set(classes) <= required_classes(stages[n])
+                    for n in ids) and len(ids) == len(set(ids)), f"invalid {kind} features")
+        expected.append([f"Feature {kind}", ", ".join(classes), ", ".join(map(str, ids))])
+        features.update(dict.fromkeys(ids, kind))
+    require(expected == list(rows(index, r"Feature .*")), "README.md release feature mismatch")
+    return features
+
+
+def check_checkpoint(stage, ci, producers, delivered, driver, features):
+    n = stage["id"]
+    run = ci[n]
+    check_ci(n, run, delivered[n]["revision"])
+    for key, ref in run["claims"].items():
+        require(re.fullmatch(r"[1-9][0-9]*", key) and int(key) in features
+                and int(key) in delivered and delivered[int(key)] == ref
+                and ref["revision"] == run["revision"], f"{n}: unverified release subject {key}")
+    inputs = {producers[item] for item in stage["consumes"]}
+    if 40 in delivered:
+        inputs.add(40)
+    require(run["driver"] == (driver if 40 in inputs else None), f"{n}: stale checkpoint driver")
+    if n == 61:
+        require(71 in delivered and run["distribution_sha256"] == delivered[71]["sha256"]
+                and all(run[key] == ci[71][key] for key in ("revision", "archive_sha256", "claims")),
+                "61: stale stage 71 evidence")
+    check_references(n, "review consumed evidence", run["consumed"],
+                     {str(d): delivered[d] for d in inputs})
+
+
+def check_release(revision, claims, features, stages, status, delivered, ci):
+    require(re.fullmatch(SHA, revision) and claims and len(set(claims)) == len(claims),
+            "release needs an exact SHA and distinct feature stage IDs")
+    gates = set(RELEASE_GATE["depends_on"])
+    for n in claims:
+        require(n in delivered and n in features, f"unsupported release subject {n}")
+        if features[n] == "physical":
+            gates.add(RELEASE_GATE["hardware"])
+            require(n in stages[RELEASE_GATE["hardware"]]["audits"],
+                    f"unreviewed physical campaign {n}")
+    for n in sorted(gates):
+        require(status.get(n) == "COMPLETE" and delivered[n]["revision"] == revision,
+                f"release needs stage {n} on {revision}")
+    require(status.get(40) == "COMPLETE" and 40 in stages[70]["audits"],
+            "release needs the reviewed driver binding")
+    expected = {str(n): delivered[n] for n in claims}
+    for n in CI_CHECKPOINTS:
+        require(ci[n]["claims"] == expected, f"{n}: release scope mismatch")
 
 
 def requirement_label(stage):
@@ -239,7 +612,7 @@ def check_stage(folder, stage, links):
     return set(keys), " ".join(description.split())
 
 
-def validate(root):
+def validate(root, release=None, claims_for_release=None, stale=None):
     docs = root / "docs"
     folder = docs / "prompts"
     shared = {key: (folder / f"{key}.md").read_text(encoding="utf-8") for key in SHARED}
@@ -248,7 +621,12 @@ def validate(root):
     manifest = json.loads((folder / "SEQUENCE.json").read_text(encoding="utf-8"),
                           object_pairs_hook=unique_keys)
     require(isinstance(manifest, dict) and type(manifest.get("version")) is int
-            and manifest["version"] == 3, "expected SEQUENCE.json version 3")
+            and manifest["version"] == 4, "expected SEQUENCE.json version 4")
+    require(manifest.get("release_gate") == RELEASE_GATE, "invalid D053 release gate")
+    missing, driver, permitted = availability_table(shared["PROGRESS"])
+    gates, delivered, ci, issues = [], {}, {}, []
+    subjects, selections = {}, {}
+    remaining = {}
     inventory = template_inventory(root)
     owners, verified = set(), {}
     for key in ("scope", "execution_order", "state"):
@@ -268,7 +646,9 @@ def validate(root):
         require(number not in indexed, f"{number}: duplicate report index row")
         indexed[number] = row
     links, ancestors, producers, status, claims = {}, {}, {}, {}, {}
-    stages_by_id = {}
+    stages_by_id, stage_reports = {}, {}
+    template_producers = []
+    evidence_order = TopologicalSorter()
     for i, stage in enumerate(stages):
         require(isinstance(stage, dict), f"invalid stage at position {i + 1}")
         n = stage.get("id")
@@ -286,17 +666,27 @@ def validate(root):
             require(isinstance(choices, list) and choices and
                     all(type(d) is int and d in links and d not in deps for d in choices)
                     and len(choices) == len(set(choices)), f"{n}: invalid alternatives")
+        gate = check_gates(stage, links)
+        if gate:
+            gates.append(gate)
         if "template_ids" in stage:
             ids = stage["template_ids"]
             require(isinstance(ids, list) and ids and
                     all(type(t) is int and t in inventory and t not in owners for t in ids)
                     and len(ids) == len(set(ids)), f"{n}: invalid template ownership")
             owners.update(ids)
+            template_producers.append(n)
         if "requires_template" in stage:
             require(stage["requires_template"] in ("sensor", "any") and owners
                     and "template_ids" not in stage, f"{n}: invalid template prerequisite")
         # Only unconditional predecessors may supply unconditional artifacts.
         ancestors[n] = set(deps).union(*(ancestors[d] for d in deps))
+        if n == 70:
+            require(60 in stage.get("audits", ()), "70: review delivered port snapshots")
+            require(40 in stage["audits"] and "onewire-driver" in stage.get("external_inputs", [])
+                    and (40 in ancestors[n] or (stage.get("requires_any") and
+                         all(d == 40 or 40 in ancestors[d] for d in stage["requires_any"]))),
+                    "70: every route needs the stage 40 driver")
         for field in ("produces", "consumes"):
             names = stage.get(field)
             require(isinstance(names, list) and all(isinstance(v, str) and
@@ -320,23 +710,96 @@ def validate(root):
                 and " ".join(handoff[2].split()) == objective, f"{n}: HANDOFFS.md mismatch")
         row = progress[i]
         require(len(row) == 3 and row[:2] == [links[n], title] and row[2], f"{n}: PROGRESS.md mismatch")
-        status[n], records = check_report(docs, stage, row[2], indexed)
-        selected = check_template_handoffs(root, stage, records, inventory, indexed, verified)
-        # A partial group must meet its ordinary prerequisites before publishing any row.
-        if status[n] == "COMPLETE" or (records and "template_ids" in stage):
-            require(available(stage, status, selected), f"{n}: incomplete prerequisite")
-        if "template_ids" in stage:
-            delivered = {tid for tid, _, _ in selected}
-            if status[n] == "COMPLETE":
-                require(delivered == set(stage["template_ids"]), f"{n}: missing template member")
-            implemented = {t for t in stage["template_ids"] if inventory[t]["status"] == "implemented"}
-            require(delivered == implemented, f"{n}: implemented template lacks producer evidence")
-            for tid, branch, direction in selected:
-                other = "decode" if direction == "encode" else "encode"
-                require((tid, branch, other) in selected,
-                        f"{n}: missing {other} evidence for template {tid}, branch {branch}")
-            verified.update(selected)
+        report = check_report(docs, stage, row[2], indexed)
+        stage_reports[n] = report
+        status[n] = report.state
+        # Review subjects can follow an audit in the execution sequence.
+        # Order validation only. Optional subjects need no completion status.
+        evidence_order.add(n, *deps, *stage.get("requires_any", []), *stage.get("audits", []))
+        if report.records and "template_ids" not in stage:
+            evidence_order.add(n, *template_producers)
+            if n == 59 and 33 in links:
+                evidence_order.add(n, 33)  # Edited re-import checks the editor verdict.
 
+    require(stages_by_id.get(22, {}).get("audits") == template_producers,
+            "22: review all sensor and calibration producers")
+    require(60 in stages_by_id, "missing port snapshot stage")
+    for n in evidence_order.static_order():
+        stage, report = stages_by_id[n], stage_reports[n]
+        try:
+            if (report.state == "COMPLETE" or ("start_options" in stage and report.portions)
+                    or ("template_ids" in stage and report.records)):
+                absent = required_classes(stage) - report.classes
+                require(not absent, f"{n}: missing evidence class {', '.join(sorted(absent))}")
+            require(bool(report.scope) == (report.state == "COMPLETE" and "audits" in stage),
+                    f"{n}: missing or unexpected audit scope")
+            require(bool(report.ci) == (report.state == "COMPLETE" and n in CI_CHECKPOINTS),
+                    f"{n}: missing or unexpected remote CI")
+            require(not report.campaign or needs_campaign(stage, report.classes),
+                    f"{n}: unexpected campaign inputs")
+            selected = check_template_handoffs(root, stage, report, inventory, indexed,
+                                               verified, status)
+            if report.scope:
+                check_audit(root, stage, report.scope, subjects, status, selected, permitted, selections)
+            inputs = evidence_inputs(stage, report)
+            check_portions(root, stage, report, inputs, permitted)
+            if report.classes:
+                gaps = input_gaps(inputs, missing)
+                require(not gaps, f"{n}: {', '.join(gaps)}")
+                if "onewire-driver" in stage.get("external_inputs", []):
+                    require(report.driver == driver, f"{n}: stale driver revision")
+                needed = [d for d in stage["depends_on"] if status[d] != "COMPLETE"]
+                require(available(stage, status, selected),
+                        f"{n}: incomplete prerequisite {needed or requirement_label(stage)}")
+                if needs_campaign(stage, report.classes):
+                    check_campaign(stage, report, producers, selected, subjects, stages_by_id)
+            if "template_ids" in stage:
+                members = {tid for tid, _, _ in selected}
+                if status[n] == "COMPLETE":
+                    require(members == set(stage["template_ids"]), f"{n}: missing template member")
+                implemented = {t for t in stage["template_ids"] if inventory[t]["status"] == "implemented"}
+                require(members == implemented, f"{n}: implemented template lacks producer evidence")
+                check_directions(n, selected)
+                verified.update(selected)
+            if report.ref:
+                subjects[n] = report.ref
+                selections[n] = selected
+                # Only a passing partial product or template group can support
+                # a release claim before completion.
+                partial = (report.state == "PARTIAL" and report.checks == "PASS" and
+                           (("start_options" in stage and n not in LOCAL_STARTS) or
+                            ("template_ids" in stage and selected)))
+                if report.state == "COMPLETE" or partial:
+                    delivered[n] = report.ref
+            if report.ci:
+                ci[n] = report.ci
+        except (OSError, ValueError) as error:
+            if report.state == "CLOSED":
+                issues.append(f"withdraw evidence for CLOSED stage {error}")
+            else:
+                issues.append(f"reopen {error}")
+                status[n] = "PARTIAL"
+        remaining[n] = start_gaps(stage, missing, report.portions if n in subjects else {})
+
+    require(gates == list(rows(shared["README"], r"Gate [0-9]+")), "README.md gate mismatch")
+    features = release_features(manifest, stages_by_id, shared["README"])
+    # Claims can name later campaigns. Check them once every delivery is known,
+    # then withdraw stale checkpoints and their dependents in sequence order.
+    withdrawn = set()
+    for stage in stages:
+        n = stage["id"]
+        if n not in delivered:
+            continue
+        try:
+            if n in ci:
+                check_checkpoint(stage, ci, producers, delivered, driver, features)
+            affected = withdrawn.intersection(stage.get("audits", stage["depends_on"]))
+            require(not affected, f"{n}: reopen after stages {sorted(affected)}")
+        except ValueError as error:
+            issues.append(f"reopen {error}")
+            status[n] = "PARTIAL"
+            del delivered[n]
+            withdrawn.add(n)
     require(owners == set(inventory), "missing template producer")
     require(list(indexed) == [n for n in links if status[n] != "NOT_STARTED"],
             "report index must follow sequence order")
@@ -346,7 +809,13 @@ def validate(root):
     expected_files = {s["file"] for s in stages}
     require(disk == expected_files, f"stage file inventory differs: {sorted(disk ^ expected_files)}")
     check_coverage(docs, shared["FULL_COVERAGE"], claims)
-    return stages, status, verified
+    if stale is None:
+        require(not issues, "; ".join(issues))
+    else:
+        stale.extend(issues)
+    if not issues and (release is not None or claims_for_release is not None):
+        check_release(release or "", claims_for_release, features, stages_by_id, status, delivered, ci)
+    return stages, status, verified, remaining
 
 
 def validate_exports(root, package):
@@ -380,16 +849,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--next", action="store_true", help="suggest the first eligible stage")
+    parser.add_argument("--release", metavar="SHA", help="check the proposed release revision")
+    parser.add_argument("--claims", type=int, nargs="+", metavar="ID", help="feature stages to release")
     args = parser.parse_args()
+    stale = []
     try:
-        stages, status, verified = validate(args.root)
+        stages, status, verified, remaining = validate(args.root, args.release, args.claims, stale)
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {len(stages)} stages, dependencies, handoffs, progress and requirement coverage")
+    if stale:
+        print("ERROR: " + "; ".join(stale), file=sys.stderr)
+    else:
+        print(f"PASS: {len(stages)} stages, dependencies, handoffs, progress and requirement coverage")
+    if args.release and not stale:
+        print(f"PASS: release evidence for {args.release}, stages {args.claims}")
     if args.next:
         for stage in stages:
             if status[stage["id"]] in {"NOT_STARTED", "PARTIAL"} and available(stage, status, verified):
+                gaps = remaining[stage["id"]]
+                if gaps:
+                    print(f"Skip {stage['id']}: " + ", ".join(gaps))
+                    continue
                 print("Next candidate: docs/prompts/" + stage["file"])
                 break
         else:
@@ -398,7 +879,7 @@ def main():
                 print("Next candidate: none. Unresolved stages: " + ", ".join(waiting))
             else:
                 print("Next candidate: none. All stages complete.")
-    return 0
+    return int(bool(stale))
 
 
 if __name__ == "__main__":
