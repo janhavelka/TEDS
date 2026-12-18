@@ -48,7 +48,7 @@ missing constraint; **low** is wording or a locator. Owner names the
 | --- | --- | --- | --- | --- |
 | TEDS-S001 | high | [Prefix.cpp](../src/Prefix.cpp) decodes bits 14–63 as model, version and serial for every first value outside 17–16381 and reports 64 consumed bits. | The first 14 bits are a manufacturer or special use selector (6.3.1, Table 4, p. 18). 1 starts a Node-List, 2 free-form TEDS, 4 continuation of the previous node without its selector, 16383 skip the rest of the node. 10 and 14 are reserved by the beta format; 0, 3, 5–9, 11–13, 15–16 are future use. Only a manufacturer value is followed by the 50-bit Basic remainder (6.5, p. 20). | P1 |
 | TEDS-S002 | medium | Prefix.cpp calls 16382 a reserved identity. | 16382 means a user-defined template added to a transducer that has a manufacturer's Basic TEDS (6.3.1). Figures 5–7 admit it as an image start. The text does not say where the Basic TEDS then is. | P1 |
-| TEDS-S003 | medium | Any 8-bit ID after selector 0 is `StandardTemplate`. | Selector 0 means an IEEE template (6.5.1). IEEE IDs are 25–43 (Table A.1, p. 126). No 2004 text assigns 0–24; only the tutorial does, for draft 0.9. | P1, P6 |
+| TEDS-S003 | medium | Any 8-bit ID after selector 0 is `StandardTemplate`. | Selector 0 means an IEEE template (6.5.1). Table A.1 (p. 126) defines IDs 25–43. The [tutorial](ieee1451-4.md#tutorial-discrepancies-resolved) mentions historical use of 0–24 but illustrates only 0, 1, 24 and 12 (Tables 20–23, pp. 18–19). | P1, P6 |
 | TEDS-S004 | medium | The DS2430A helpers previously used draft terminology. | Normative: Basic TEDS shall occupy a one-time-programmable application register when the node has one; the first page checksum covers that register and the page (5.1.2, 6.2.2, pp. 11 and 16). A locked register means 1451.4 Basic TEDS; unlocked means not 1451.4. | P1, stage 36 |
 | TEDS-S005 | low | The raw encoder accepts any 14-bit first value. | Writing 1, 2, 4 or 16383 creates a special node (Table 4). | Stage 10 |
 
@@ -136,7 +136,7 @@ The repository and tutorial values match for every template they cover.
 | --- | --- | --- | --- | --- |
 | TEDS-S060 | medium | ISO equivalence unverified; separate ISO codecs (stages 38, 49, 50). | 21451-4, 21450, 21451-1 and 21451-2 were prepared as the IEEE editions and adopted by fast track. Their bodies are the IEEE pages. 21451-4 only redates ISO/IEC 10646-1 (2002 to 2000) and adds a participants annex. | P2, stages 38, 49, 50 |
 | TEDS-S061 | medium | Catalogue cannot list the 1451.4 references. | Clause 2 (pp. 2–3) lists ANSI X3.4-2000, IEEE 754-1985, IEEE 1451.1-1999, IEEE 1451.2-1997, ISO/IEC 10646-1 and the SI brochure, and applies approved revisions. | P6 |
-| TEDS-S062 | medium | IEEE 1451.4-2004 published 2004-12-06. | The document prints approval 2004-03-25 and publication 2004-12-14. All other catalogue dates match the documents. | P6 |
+| TEDS-S062 | medium | IEEE 1451.4-2004 published 2004-12-06. | The document prints approval 2004-03-25 and publication 2004-12-14. [P6](teds-standards-catalog.md#published-format-and-interface-baselines) distinguishes printed dates from IEEE History and ISO life cycle events. | P6 |
 | TEDS-S063 | medium | 1451.5 PHY and radio records. | 1451.5 depends on 1451.0-2007 framing and has four radio profiles. | Stage 52 |
 | TEDS-S064 | medium | Full texts not obtained (catalogue, sources, TEDS-Q008). | The owner now holds them. Record the access route without publishing the texts. | P6 |
 | TEDS-S065 | low | 1451.7 superseded by 21451-7. | 21451-7 is a redraft with moved clauses and stale cross-references, not a reprint. Separate tags are justified. | Stage 53 |
@@ -203,7 +203,7 @@ length and checksum envelope and the absence of a maximum size.
 | TEDS-Q003 | Chr5, special values, node selectors and termination (S001, S011, S013, S032). |
 | TEDS-Q008 | Texts held; schema licence and errata remain. |
 | TEDS-Q010 | Termination and per-template sizes answered; 1451.0 has no maximum. |
-| TEDS-Q012 | Chr5, scalar rules, Template 33/40/41 and draft 0.9 answered; encoder rounding is not specified. |
+| TEDS-Q012 | Chr5, scalar rules, Template 33/40/41 and draft 0.9 Basic widths answered. Encoder rounding is unspecified. Draft template mappings remain open under [Q014](open-questions.md). |
 | TEDS-Q013 | Roles and tiers in 4.3 and 9.4 (S017). |
 | TEDS-A062–A065 | Answered by S020, S010–S011, S003 and S018/S061. |
 

@@ -37,9 +37,13 @@ trailing zero characters or a final zero group shorter than 7 bits
 
 Use bytes, not kilobits, when comparing encoded images. The
 [DS2431 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS2431.pdf)
-specifies four 32-byte user pages; the
+(Rev 16, pp. 1, 5 and 7) specifies four 32-byte user pages. The
 [DS24B33 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS24B33.pdf)
-specifies sixteen. ROM identification, scratchpad and control registers are
+(Rev 6, pp. 1 and 6) specifies sixteen. The budgets use the original
+DS24B33. Check the DS24B33A limits separately (pp. 2–4). The
+[DS2433](https://www.analog.com/media/en/technical-documentation/data-sheets/DS2433.pdf)
+also has sixteen pages (preliminary 10/10, pp. 1–2) and is retained for
+comparison only. ROM identification, scratchpad and control registers are
 separate resources. Do not subtract them from user capacity or count them as
 additional TEDS storage.
 

@@ -47,6 +47,16 @@ FEATURE_CLASSES = {"software": ("host-test",),
                    "physical": ("physical-test", "independent-interoperability")}
 SHA = r"(?!0{40}$)[a-f0-9]{40}"
 DIGEST = r"(?!0{64}$)[a-f0-9]{64}"
+# ROM and CRC helpers only. See the comparisons in docs/reports/pre/P6.md.
+COMPARISON_ONLY_DRIVERS = {
+    "b7127364fcf6d0a39f32a9f443c3171ca34f1001",
+    "033b45dd6d2607fa70d157b352c6d26ad50d9b41",
+    "f031bcdcccf28a42dd489a7d7bd775fadac93677",
+    "76d1482533174fcdb73bd8a89a4aa728b1bdc642",
+    "bf5a5a699a8e19072125051d5d428c6f0945eabe",
+    "ed519a29508e44e0151ac26157908c294d052dae",
+    "27713de639fb270d312f1395842c87fc56898b6a",
+}
 
 
 def require(condition, message):
@@ -119,10 +129,8 @@ def availability_table(progress):
         if not reasons:
             permitted[key] = reference.split()
         if key == "onewire-driver" and not reasons:
-            require(re.fullmatch(SHA, reference) and reference not in {
-                "033b45dd6d2607fa70d157b352c6d26ad50d9b41",
-                "f031bcdcccf28a42dd489a7d7bd775fadac93677"},
-                "onewire-driver: need a reviewed chip-access revision")
+            require(re.fullmatch(SHA, reference) and reference not in COMPARISON_ONLY_DRIVERS,
+                    "onewire-driver: need a reviewed chip-access revision")
             driver = reference
     require(missing.keys() == INPUTS | FIXTURE_INPUTS, "incomplete external input table")
     return missing, driver, permitted

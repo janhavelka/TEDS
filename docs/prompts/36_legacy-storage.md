@@ -19,6 +19,11 @@ Review docs/format-baseline.md, docs/ieee1451-4.md and the
 for application-register and status semantics. Verify the DS2430A mapping against independent
 captures and the selected storage rules. Leave draft interpretation to its own stage.
 
+Review the [AN11E discrepancy](../ieee1451-4.md#tutorial-discrepancies-resolved)
+against the rendered tables in section 4, pp. 6–7. Only the first 74 logical
+bits support the prefix test. Neither reconstruction, even with a recalculated
+checksum, supplies the independent full capture and lock status for `ds2430a`.
+
 The register rule is normative, not a tutorial convention (TEDS-S004). In a node with a
 one-time-programmable application register, Basic TEDS shall occupy that register, the
 first page checksum covers the register and the first page, and the status register tells

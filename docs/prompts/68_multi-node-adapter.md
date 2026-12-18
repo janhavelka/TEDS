@@ -14,8 +14,10 @@ independent sensors on one wire distinct from a single multi-node record.
 
 ## Source audit
 
-Inspect the reviewed node rules, read adapter, actual driver fake and connection contract. Use
-an independently sourced multi-node fixture for the chosen edition. IEEE 1451.4-2004 defines
+Inspect the reviewed node rules, read adapter and connection contract. Record
+`driver-multi` results for per-ROM region reads with the real driver on its test
+transport at the [stage 40 commit](SOURCE_MAP.md#onewireeeprom-evidence).
+Use an independently sourced multi-node fixture for the chosen edition. IEEE 1451.4-2004 defines
 the node rules in 4.2.2, 6.3–6.4 and Figures 5–6 (TEDS-S032): there is no terminator,
 reading ends with the Node-List node, and first values 4 and 16383 mark continued and
 skipped node memory. The count is the number of listed URNs, excluding the list node, and

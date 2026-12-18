@@ -35,9 +35,10 @@ a checksum on every 32-byte page (5.1.2, 6.2.2, 6.3.1). Writers fill unused
 pages with zero payload and valid checksums. Page subsets, partitions and
 nonzero origins require an explicitly selected non-1451.4 profile (TEDS-D036).
 
-TEDS owns the format documents and source register. Replacing the sibling
-copies with pinned links while retaining chip facts is an
-[open OneWireEEPROM follow-up](reports/pre/P6.md#onewireeeprom-follow-up).
+TEDS owns the format documents and source register. OneWireEEPROM keeps
+chip facts and links to a reviewed TEDS revision. The
+[OneWireEEPROM follow-up](reports/pre/P6.md#onewireeeprom-follow-up)
+records the local alignment and outstanding publication checks.
 The planned [bench firmware](prompts/SILICON.md#bench-firmware) in
 `examples/onewire-bench/` uses the optional adapter. Each physical run
 requires a OneWireEEPROM tag and its tested resolved commit (TEDS-D056).

@@ -16,8 +16,9 @@ adapter.
 
 Inspect the OneWireEEPROM public headers, test transport, consumer handoff and license
 at a reviewed commit. Record its full hash and tests proving portable reads for DS2431
-and original DS24B33. The [comparison snapshot](SOURCE_MAP.md) lacks chip access.
-If the required revision is missing, record the gap. Host simulation needs neither an
+and original DS24B33. The [comparison snapshots](SOURCE_MAP.md#onewireeeprom-evidence)
+lack chip access. Record the missing `onewire-driver` input if either profile
+lacks a tested provider. Host simulation needs neither an
 SDK nor a production tag. Rerun the tests if the driver revision changes.
 IEEE 1451.4-2004 starts the TEDS at the first byte of a node's data memory, checksums all
 data memory in 32-byte pages and assigns the remainder to the TEDS (5.1.2, 6.2.2, 6.3.1).
@@ -53,7 +54,9 @@ that is not 1451.4 (TEDS-S030, TEDS-D036).
 Exercise the real driver over the fake bus on both geometries. Test the final page, wrong
 profile, absence, corruption, short read, failed cleanup, cancellation, unplug, same-ROM
 reattachment and a configuration change after the last read. Interleave two ports and
-verify that failure on one leaves the other valid. Repeat stage 39's error and count
+verify that failure on one leaves the other valid. Trace ROM selection and bus
+release on success, cancellation and replacement for the bench campaigns.
+Repeat stage 39's error and count
 cases with driver diagnostics. Detect unequal repeated reads and distinguish verified
 blank media from an idle bus. Corrupt an unused page and check the separate profile
 at a nonzero origin. Assert zero mutation commands. Build and test the core with the

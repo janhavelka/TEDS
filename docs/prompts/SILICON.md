@@ -79,7 +79,9 @@ it to the full commit. Match it to the [host tests](SOURCE_MAP.md#onewireeeprom-
 and the reviewed `onewire-driver` input. If it differs, review and retest
 that commit first. Record the tag, commit, test results, example revision,
 build configuration, fixture and independent reader in the
-[campaign report](../reports/index.md#physical-campaigns). Without the
+[campaign report](../reports/index.md#physical-campaigns). A partial physical
+test can precede `reference-reader` evidence. Keep independent exchange
+and campaign completion open until the reader comparison passes. Without the
 tag or tested capability, record the missing input and leave that setup
 unqualified. No comparison pin supplies a bench release.
 

@@ -32,8 +32,12 @@ checked `1dca1b0`, corrected ESP-IDF dependency discovery and verified
 both archives, the host matrix and all four SDK links locally. Check the
 delivered revision in Actions after the runner pushes it.
 
+The [P6 review](../../reports/pre/P6.md) checked `e0729bc`, distinguished
+ISO publication events from IEEE dates, traced the P1451.2 withdrawal
+and tested rejection of the known ROM/CRC-only revisions as drivers.
 P6 covers TEDS only. The [OneWireEEPROM follow-up](../../reports/pre/P6.md#onewireeeprom-follow-up)
-remains open with the sibling maintainer and does not gate stage 1.
+records a separate local alignment commit. Publication and pin review
+remain with the sibling maintainer and do not gate stage 1.
 
 These rows track package work. Only the matching Git trailers establish
 that AgentCore audited and committed a package. Where a run stops, review

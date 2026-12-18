@@ -21,10 +21,13 @@ Use the applicable primary document for protocol and format semantics.
 
 The comparison above, the [audit snapshot](https://github.com/janhavelka/OneWireEEPROM/tree/f031bcdcccf28a42dd489a7d7bd775fadac93677)
 and the [consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md#blank-state-and-bench-ownership)
-are references only. Their `include/OneWireEEPROM` and `src` trees supply
-ROM and CRC helpers. None supplies the chip access needed for
-`onewire-driver`. The [P6 comparison](../reports/pre/P6.md) records the
-reciprocal pins and the separate documentation follow-up (TEDS-D056).
+are references only. The [P6 comparison](../reports/pre/P6.md#driver-and-campaign-inputs)
+found only ROM and CRC helpers in `include/OneWireEEPROM` and `src`
+at [the P5 review](https://github.com/janhavelka/OneWireEEPROM/tree/ed519a29508e44e0151ac26157908c294d052dae)
+and the local sibling P6 revision.
+The checker rejects those known revisions as `onewire-driver`. A different
+hash still needs capability tests. The [documentation follow-up](../reports/pre/P6.md#onewireeeprom-follow-up)
+tracks reciprocal links separately (TEDS-D056).
 Each repository maintains and tests its own checkers independently.
 
 For host integration record the full reviewed driver commit, public

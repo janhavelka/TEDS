@@ -13,10 +13,12 @@ and [2024 review topics](../../data/records-1451-0-2024.json) link back to
 the register by source ID. Two further entries cover template registration and the
 mixed-mode publication preview used in the [clause map](../ieee1451-4.md).
 [P6](../reports/pre/P6.md) added the IEEE catalogue records for 21451-2
-and 21451-4, bringing the register to 95 entries. For joint publications
-use the ISO cover for the first edition, ISO stage 90.93 for confirmation
-and IEEE History for publication. The two catalogues describe the same
-edition even when the dates differ.
+and 21451-4 and the board record for the P1451.2 withdrawal, bringing
+the register to 96 entries. For joint publications use the ISO cover
+for the first edition, ISO stages 60.60 and 90.93 for publication and
+confirmation, and IEEE History for the separate IEEE publication date.
+See the [catalogue](../teds-standards-catalog.md#published-format-and-interface-baselines)
+for the conflicting 21451-4 synopsis.
 
 ## Primary sources and access
 
@@ -28,7 +30,7 @@ edition even when the dates differ.
 | [Mixed-mode interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf) | Public bit map, page checksum and single DS2430A layout; the normative rules are IEEE 1451.4-2004, 5.1.2 and 6.2.2 |
 | [Template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf) | Public template inventory, field-size research; not complete Annex A. Its Template 33 Case 0 range is 10³ smaller than IEEE 1451.4-2004, Table A.10. |
 | [TDL tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/tdl.pdf) | Informative syntax. Review Clause 7 and applicable normative definitions. |
-| [MMF storage guide](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf) | Concrete physical mapping examples |
+| [MMF storage guide](https://mmf.de/wp-content/uploads/documents/an11e-teds.pdf) | Section 4, pp. 6–7 supports a 74-bit DS2430A prefix. [Both whole-image readings fail](../ieee1451-4.md#tutorial-discrepancies-resolved). Section 5, p. 8 shows DS2431 placement. |
 | [FUTEK programming guide](https://media.futek.com/content/futek/files/pdf/Manuals_and_Technical_Documents/FUTEK_TEDS_Manual.pdf) | Vendor transcription of the ISO/IEC/IEEE 21451-4:2010 template tables; not an independent derivation. Its Template 33 Case 0 range matches IEEE 1451.4-2004, Table A.10. |
 | [IEEE manufacturer-ID guidance](https://standards.ieee.org/products-programs/regauth/manid/) | Registration and production identity |
 | [Official 1451.0 schema project](https://opensource.ieee.org/1451/1451.0-schema/) | Linked by IEEE; exact contents/revision/license still to review |

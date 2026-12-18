@@ -919,8 +919,17 @@ def main():
         run("refreshed storage and subset", candidate(by_id[11]))
         reject(path_for(40), DRIVER, "a" * 40, "wrong driver revision",
                ["40: stale driver revision", "44: review subject evidence 40", "67:", candidate(by_id[11])])
-        reject(progress, DRIVER, "033b45dd6d2607fa70d157b352c6d26ad50d9b41",
-               "comparison-only driver revision")
+        for revision in (
+            "b7127364fcf6d0a39f32a9f443c3171ca34f1001",
+            "033b45dd6d2607fa70d157b352c6d26ad50d9b41",
+            "f031bcdcccf28a42dd489a7d7bd775fadac93677",
+            "76d1482533174fcdb73bd8a89a4aa728b1bdc642",
+            "bf5a5a699a8e19072125051d5d428c6f0945eabe",
+            "ed519a29508e44e0151ac26157908c294d052dae",
+            "27713de639fb270d312f1395842c87fc56898b6a",
+        ):
+            reject(progress, DRIVER, revision, f"comparison-only driver {revision}",
+                   ["onewire-driver: need a reviewed chip-access revision"])
         history({**extended, 64: "COMPLETE"}, unavailable=["bench-class-1"])
         run("missing bench", diagnostics=["64: bench-class-1"])
         history({**core, 15: "COMPLETE", 59: "COMPLETE"}, unavailable=["template-editors"])

@@ -53,20 +53,28 @@ Printed dates follow the [standards audit](audit-2026-12-16-standards.md)
 (S062). [P6](reports/pre/P6.md) checked the published rows against the
 linked catalogues on 2026-12-18. IEEE lists Status and History → Published.
 ISO first edition refers to the cover. The ISO life cycle separately records
-publication (60.60) and confirmation (90.93). For example, [21450](https://www.iso.org/standard/54356.html)
-has a 2010-05-15 cover, a 2010-05-20 publication event and a 2022-12-15
-confirmation. [IEEE](https://standards.ieee.org/ieee/21450/4883/) lists
+publication (60.60) and confirmation (90.93). All four 2010 adoptions have
+a 2010-05-15 cover and a 2010-05-20 ISO publication event. For
+[21450](https://www.iso.org/standard/54356.html), ISO confirmed the edition
+on 2022-12-15. [IEEE](https://standards.ieee.org/ieee/21450/4883/) lists
 2011-05-15 for publication of that same 2010 edition.
 
 For [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) the
-row uses the printed approval and publication dates. The catalogue lists
-Board Approval 2004-05-14 and History → Published 2004-12-06. Keep both
-records distinct.
+row uses the printed Board approval and publication dates (reprinted in
+[21451-4, p. vii](https://standards.iteh.ai/catalog/standards/iso/90d284c9-0dc1-4525-ab45-cb956290f1d2/iso-iec-ieee-21451-4-2010)).
+The catalogue lists Board Approval 2004-05-14 and History → Published
+2004-12-06. Keep both records distinct.
+
+The [IEEE 21451-4 record](https://standards.ieee.org/ieee/21451-4/4886/)
+gives the mixed-mode title but its synopsis names 1451.2-1997. Use its
+Status and History fields for catalogue metadata. The 21451-4 Foreword
+(p. iii) identifies 1451.4-2004 as the source. 1451.2-1997 belongs to
+[Part 2](https://standards.ieee.org/ieee/21451-2/4885/).
 
 | Publication | Verified status or date | Relevance to the planned TEDS library |
 | --- | --- | --- |
 | [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) | Approved 2004-03-25; published 2004-12-14; Inactive-Reserved since 2021-03-25 | Initial mixed-mode target: compact TEDS, templates and the relationship between digital memory and an analog transducer. Separate image processing from physical-interface qualification. Clause 2 lists the normative references (gate 2 below). |
-| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | ISO current, first edition 2010-05-15, confirmed 2022-12-15. [IEEE active, published 2010-05-15](https://standards.ieee.org/ieee/21451-4/4886/) | Corresponding mixed-mode baseline. Fast-track reprint of IEEE 1451.4-2004 with the same printed page numbers. Deltas: ISO/IEC 10646-1 is cited as 2000 instead of 2002, and an informative participants annex (Annex N) is added. Both identifiers share one codec under distinct tags (TEDS-D039). |
+| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | ISO current, first edition 2010-05-15, confirmed 2022-12-15. [IEEE active, published 2010-05-15](https://standards.ieee.org/ieee/21451-4/4886/) | Fast-track reprint of IEEE 1451.4-2004 with the same printed page numbers. Clause 2 cites ISO/IEC 10646-1:2000 in place of 2002. Annex N adds an informative participant list. Stage 38 requires parity tests before sharing a codec under distinct tags (TEDS-D059). |
 | [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active; published 2024-06-26; supersedes 2007 | Current common-function TEDS, service and communication framework. Create a separate 2024 codec and separately scoped service integration. |
 | [IEEE 1451.0-2007](https://standards.ieee.org/ieee/1451.0/3441/) | Published 2007-09-21; catalogue says Inactive-Reserved and superseded by 2024 | Explicit legacy common-function format. Do not silently reinterpret its images as the 2024 edition. |
 | [ISO/IEC/IEEE 21450:2010](https://www.iso.org/standard/54356.html) | ISO current, first edition 2010-05-15, confirmed 2022-12-15. [IEEE active, published 2011-05-15](https://standards.ieee.org/ieee/21450/4883/) | Adoption of the 2007 common-function baseline, as identified by the [IEEE adoption record](https://standards.ieee.org/ieee/21450/4883/). Its identifier is 21450, without a part-zero suffix. Fast-track reprint of the IEEE 1451.0-2007 pages. Deltas: Clause 2 cites ISO 19136 instead of ISO/DIS 19136, the bibliography cites ISO/IEC 7498-1, and an informative participants annex (Annex P) is added. |
@@ -105,7 +113,7 @@ published (TEDS-D048).
 | Project | Evidence at review date | Consequence |
 | --- | --- | --- |
 | P1451.4 | A revision PAR was approved [2025-05-28](https://standards.ieee.org/about/sasb/sba/28may2025/). An earlier PAR was withdrawn in the [February 2025 board record](https://standards.ieee.org/about/sasb/sba/12feb2025/). | Track the newer revision project. Neither event publishes a replacement for the 2004 edition. |
-| P1451.2 | IEEE 21451-001-2017 (Clause 2; 5.5–5.7) cites the draft IEEE P1451.2/D32 (April 2016), a serial point-to-point interface | A draft cited by a published recommended practice is not a published edition. Keep it separate from IEEE 1451.2-1997. Its current project status was not established. It stays on this watchlist with no codec work until published (TEDS-D048). |
+| P1451.2 | IEEE 21451-001-2017 (Clause 2, 5.5–5.7) cites P1451.2/D32 (April 2016). The [IEEE board record of 2020-09-24](https://standards.ieee.org/about/sasb/sba/september2020/) lists the serial point-to-point project under Withdrawn PARs. | Keep this draft separate from IEEE 1451.2-1997. No later publication was verified. Stage 3 tracks it on the watchlist with no codec work until published (TEDS-D048). |
 | [P1451.7](https://standards.ieee.org/ieee/1451.7/11450/) | Active PAR approved 2023-11-08, revising the RFID baseline | Monitor future RFID format and service changes. |
 | [P1451.5.5](https://standards.ieee.org/ieee/1451.5.5/10611/) | Active PAR approved 2021-05-21; LoRa interface project | Potential future wireless TEDS/service module. |
 | [P1451.5.6](https://standards.ieee.org/ieee/1451.5.6/10612/) | Active PAR approved 2021-05-21; Sigfox interface project | Potential future wireless TEDS/service module. |

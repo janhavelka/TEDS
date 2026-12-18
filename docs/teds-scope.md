@@ -93,7 +93,8 @@ image must require enough information to preserve every affected field.
 
 ## Supported setups as separate qualification targets
 
-- **Class 2:** separate digital memory connection; first physical target.
+- **Class 2:** separate digital memory connection, initial product priority
+  (TEDS-D004).
   Signal and TEDS data are available simultaneously, with positive logic
   (0 V = 0, +5 V = 1) and an optional common return (IEEE 1451.4-2004, 8.1.2.2,
   8.3.2, Table 18). The standard's Class 2 examples are a 4–20 mA actuator and
@@ -154,7 +155,9 @@ The steps below group the work by subject. The
    Licensed copies are held by the owner and kept outside the repository.
 3. Implement independent 1451.4 image handling and the baseline template families and reviewed extensions.
 4. Add physical storage mappings, offline tooling and the optional driver adapter.
-5. Qualify Class 2, additional memory arrangements and then Class 1 hardware.
+5. Qualify each [bench setup](prompts/SILICON.md#bench-firmware) independently.
+   The first eligible campaign among 62, 64 and 65 supplies the example.
+   Maintenance in 63 requires 62 and separate authorization.
 6. Extend the standards catalogue with separate common-function and other codecs.
 
 Library support and hardware selection remain separate. Supporting a shorter-life

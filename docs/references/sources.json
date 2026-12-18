@@ -17,7 +17,7 @@
       "title": "DS2431",
       "edition": "Rev 16, May 2021",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS2431.pdf",
-      "use": "Initial exact chip profile and reliability baseline"
+      "use": "Initial chip profile and reliability baseline. Pages 1, 5 and 7 show four 32-byte user pages."
     },
     {
       "id": "DS24B33",
@@ -33,15 +33,15 @@
       "title": "IEEE 1451.4-2004",
       "edition": "2004",
       "url": "https://standards.ieee.org/ieee/1451.4/2168/",
-      "use": "Printed approval 2004-03-25 and publication 2004-12-14 (TEDS-S062, licensed copy held outside Git). The IEEE catalogue separately lists Board Approval 2004-05-14 and History / Published 2004-12-06."
+      "use": "Printed Board approval 2004-03-25 and publication 2004-12-14 (TEDS-S062, reprinted on p. vii of ISO-21451-4-PREVIEW). The IEEE catalogue lists Board Approval 2004-05-14, History / Published 2004-12-06 and Inactive-Reserved since 2021-03-25. Licensed copy held outside Git."
     },
     {
       "id": "ISO21451-4",
       "type": "standards_catalogue",
       "title": "ISO/IEC/IEEE 21451-4:2010",
-      "edition": "ISO first edition 2010-05-15, confirmed 2022-12-15 (stage 90.93)",
+      "edition": "ISO first edition 2010-05-15, published 2010-05-20 (60.60), confirmed 2022-12-15 (90.93)",
       "url": "https://www.iso.org/standard/54368.html",
-      "use": "Catalogue record and status. The edition is a fast-track reprint of IEEE 1451.4-2004 with the same printed pages; it cites ISO/IEC 10646-1:2000 instead of 2002 and adds an informative participants annex"
+      "use": "The Foreword (p. iii) identifies IEEE 1451.4-2004 as the fast-track source. Clause 2 cites ISO/IEC 10646-1:2000 in place of 2002. Annex N adds an informative participant list."
     },
     {
       "id": "IEEE21451-4",
@@ -49,7 +49,7 @@
       "title": "IEEE/ISO/IEC 21451-4-2010",
       "edition": "IEEE active, published 2010-05-15",
       "url": "https://standards.ieee.org/ieee/21451-4/4886/",
-      "use": "IEEE Status and History / Published for the mixed-mode adoption."
+      "use": "Use IEEE Status and History / Published. The synopsis names 1451.2-1997 despite the Part 4 mixed-mode title. See ISO21451-4 for the source edition."
     },
     {
       "id": "IEEE1451-0",
@@ -81,13 +81,13 @@
       "title": "IEEE SA Board approvals, 28 May 2025",
       "edition": "2025-05-28",
       "url": "https://standards.ieee.org/about/sasb/sba/28may2025/",
-      "use": "Revision PAR tracking; not a new published standard"
+      "use": "PARs for the Revision of Standards, P1451.4. Track the revision pending publication."
     },
     {
       "id": "ADI-CLASS1",
       "type": "manufacturer_application_note",
       "title": "IEEE 1451.4 Class 1 MMI smart transducer digital driver circuit",
-      "edition": "Public article",
+      "edition": "Public article, 2011-04-26",
       "url": "https://www.analog.com/en/resources/technical-articles/ieee-14514-class-1-mmi-smart-transducer-digital-driver-circuit.html",
       "use": "Abstract and discussion by Figure 4. Class 1 shared wire, Class 2 separate pair and absence of a single required memory family code. Explanatory circuit example."
     },
@@ -380,7 +380,7 @@
       "id": "TEDS-REF-4656957033",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21450:2010",
-      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2022-12-15",
+      "edition": "ISO first edition 2010-05-15, published 2010-05-20 (60.60), confirmed 2022-12-15 (90.93)",
       "url": "https://www.iso.org/standard/54356.html",
       "use": "Adoption of the 2007 common-function baseline, as identified by the IEEE adoption record. Its identifier is 21450, without a part-zero suffix. Fast-track reprint of the IEEE 1451.0-2007 pages with reference updates and a participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
@@ -407,7 +407,7 @@
       "id": "TEDS-REF-71A933412D",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21451-2:2010",
-      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2025-11-11",
+      "edition": "ISO first edition 2010-05-15, published 2010-05-20 (60.60), confirmed 2025-11-11 (90.93)",
       "url": "https://www.iso.org/standard/54367.html",
       "use": "Corresponding transducer-to-processor baseline. Include it in the legacy format requirement matrix. Fast-track reprint of IEEE 1451.2-1997 with an added participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
@@ -451,7 +451,7 @@
       "id": "TEDS-REF-50241E2D6C",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21451-7:2011",
-      "edition": "ISO first edition 2011-12-15, confirmed 2022-12-15 (stage 90.93)",
+      "edition": "ISO first edition 2011-12-15, published 2011-12-15 (60.60), confirmed 2022-12-15 (90.93)",
       "url": "https://www.iso.org/standard/55511.html",
       "use": "RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses. Redraft of IEEE 1451.7-2010 by ISO/IEC JTC 1/SC 31 with renumbered clauses.",
       "catalogue": "docs/teds-standards-catalog.md"
@@ -478,7 +478,7 @@
       "id": "TEDS-REF-88969160F8",
       "type": "standards_catalogue_or_project",
       "title": "ISO/IEC/IEEE 21451-1:2010",
-      "edition": "Current ISO edition; first edition 2010-05-15; confirmed 2025-11-11",
+      "edition": "ISO first edition 2010-05-15, published 2010-05-20 (60.60), confirmed 2025-11-11 (90.93)",
       "url": "https://www.iso.org/standard/54357.html",
       "use": "Corresponding NCAP model. The IEEE adoption record identifies the 1999 source. Fast-track reprint of IEEE 1451.1-1999 with updated reference titles and a participants annex.",
       "catalogue": "docs/teds-standards-catalog.md"
@@ -514,9 +514,18 @@
       "id": "TEDS-REF-EE0CEEF335",
       "type": "supporting_primary_reference",
       "title": "February 2025 board record",
-      "edition": "A revision PAR was approved 2025-05-28. An earlier PAR was withdrawn in the February 2025 board record.",
+      "edition": "2025-02-12 and 2025-02-13",
       "url": "https://standards.ieee.org/about/sasb/sba/12feb2025/",
-      "use": "Track the newer revision project. Neither event publishes a replacement for the 2004 edition.",
+      "use": "Withdrawn PARs, P1451.4. See IEEE-P1451-4 for the later revision approval.",
+      "catalogue": "docs/teds-standards-catalog.md"
+    },
+    {
+      "id": "IEEE-P1451-2",
+      "type": "standards_board_record",
+      "title": "IEEE SA Board actions, 24 September 2020",
+      "edition": "2020-09-24",
+      "url": "https://standards.ieee.org/about/sasb/sba/september2020/",
+      "use": "Withdrawn PARs, P1451.2 serial point-to-point interface. Retain the draft cited in IEEE 21451-001-2017, Clause 2 on the watchlist pending publication (TEDS-D048).",
       "catalogue": "docs/teds-standards-catalog.md"
     },
     {
@@ -806,7 +815,7 @@
       "title": "ISO/IEC/IEEE 21451-4:2010 public preview",
       "edition": "2010",
       "url": "https://standards.iteh.ai/catalog/standards/iso/90d284c9-0dc1-4525-ab45-cb956290f1d2/iso-iec-ieee-21451-4-2010",
-      "use": "Clause navigation and annex status only. The licensed editions were compared on 2026-12-16; see docs/teds-standards-catalog.md."
+      "use": "Cover, Foreword (p. iii), reprinted IEEE approval and publication dates (p. vii), clause navigation and annex status. See docs/teds-standards-catalog.md for the licensed comparison of 2026-12-16."
     }
   ],
   "source_distribution": "External links and original analysis only; public availability does not establish redistribution permission.",
