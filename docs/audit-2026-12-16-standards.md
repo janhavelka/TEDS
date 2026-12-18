@@ -164,11 +164,17 @@ refines S031 with D058 and S060 with D059. A checksum cannot prove transaction
 completion, and 21451-1 has no codec. For S042 the [2024 inventory](../data/records-1451-0-2024.json)
 and checker now distinguish Location and Title from Geographic Location.
 
+[P6](reports/pre/P6.md) checked publisher date labels separately from
+the printed dates in S062. The catalogue already implements the D048
+watchlist and exclusions (S066–S068). Stage 73 owns the missing draft
+definitions and independent examples (S003, S016). Stage 75 owns the
+selector binding (S011, D028).
+
 | Status | Findings |
 | --- | --- |
 | Fixed in code | S001: special first values stop at bit 14 (TEDS-D025). P1 flags out-of-range IDs (S003, D041) and names both application-register helpers explicitly (S004, D037). |
-| Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S030–S031, S033–S037, S040, S042, S043, S047, S049, S061–S065, S067, S068 |
-| Decided, implementation pending | S002 (TEDS-D027); S004 lock evidence (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038 and D058); S032 (D035); S033 (D037); S034 fixture (D040); S041 (D042); S044 (D044); S045, S046 (D045); S048 companion structure at the first 1451.0 entry point (P1 documented D043); S047 (D047); S050 (D046); S060 (D039); S066–S068 (D048) |
+| Fixed in documents and prompts | S003, S005, S010, S012, S013, S015–S023, S025–S028, S030–S031, S033–S037, S040, S042, S043, S047, S049, S061–S068 |
+| Decided, implementation pending | S002 (TEDS-D027); S004 lock evidence (D037); S011 (D028); S012 fill (D029); S014 (D031); S024 (D033); S028 (D032); S030 (D036); S031 (D038 and D058); S032 (D035); S033 (D037); S034 fixture (D040); S041 (D042); S044 (D044); S045, S046 (D045); S048 companion structure at the first 1451.0 entry point (P1 documented D043); S047 (D047); S050 (D046); S060 (D039) |
 
 Found while applying the corrections: Table A.5 prints 350 bits as the
 Template 28 maximum, while its listing allows 355 (the listing governs,

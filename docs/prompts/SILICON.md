@@ -63,3 +63,35 @@ Physical tests use a constant-current node for Class 1 and the bridge node
 for Class 2 (TEDS-D040). Record multi-node topology, cable length, supply
 or pull-up, node count, node order and each ROM. Claim only that setup.
 Electrical claims need separate measurements against applicable limits.
+
+## Bench firmware
+
+The first eligible TEDS campaign among 62, 64 and 65 creates
+`examples/onewire-bench/` for its setup (TEDS-D056). Later campaigns
+reuse or extend that example. Each supplies its own build instructions,
+board configuration and capture procedure. Keep observation read-only.
+Use `TEDS::onewire` for chip access and leave line control with the port
+owner. Stage 63 alone adds separately authorized maintenance to the
+stage 62 setup. Stage 66 audits the delivered builds and captures.
+
+Before a run pin an actual OneWireEEPROM tag in the example and resolve
+it to the full commit. Match it to the [host tests](SOURCE_MAP.md#onewireeeprom-evidence)
+and the reviewed `onewire-driver` input. If it differs, review and retest
+that commit first. Record the tag, commit, test results, example revision,
+build configuration, fixture and independent reader in the
+[campaign report](../reports/index.md#physical-campaigns). Without the
+tag or tested capability, record the missing input and leave that setup
+unqualified. No comparison pin supplies a bench release.
+
+| Producer | Driver evidence required at the resolved commit |
+| --- | --- |
+| [62](62_hil-class-two.md), Class 2 bridge | Stage 40 ordinary reads on the selected DS2431 or original DS24B33, ROM selection, exact counts, repeated captures and disconnect detection. |
+| [64](64_hil-class-one.md), Class 1 constant-current node | Stage 40 reads for the exact profile, cancellation and safe bus release across owner-controlled mode changes. |
+| [65](65_hil-multi-node.md), multiple nodes | Stage 68 and `driver-multi` tests for selection and bounded region reads per ROM, missing members and replacement during capture. |
+| [63](63_hil-maintenance.md), scratch fixture | Stage 42 and `driver-write` tests for per-unit attempts, programming power, hold, verified readback, uncertain outcomes and recovery. |
+
+For interface limits use IEEE 1451.4-2004, 8.1–8.5, Figures 10–14 and
+Tables 17–20 ([clause map](../ieee1451-4.md#scope-by-clause)). The
+`ADI-CLASS1` example (abstract and Figure 4 discussion in the
+[source register](../references/sources.json)) explains a circuit and
+family codes. It cannot qualify a board or determine an edition.

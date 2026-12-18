@@ -23,6 +23,13 @@ draft 0.9 and 2 the 2004 edition (7.2.6, Table 5, which points to Annex J instea
 Require the exact draft revision of each sample and independent known-answer samples before
 implementing field semantics.
 
+Track [TEDS-Q014](../open-questions.md) by draft revision and ID in
+`draft-records`. The [tutorial](../ieee1451-4.md#tutorial-discrepancies-resolved)
+shows 0, 1, 24 and 12 (pp. 18–19, Tables 20–23). It gives no mapping for
+2–11 or 13–23. For each claimed ID record the permitted primary definition,
+locator, field boundaries, producer and independent expected bits. A tutorial
+example or a low ID alone cannot select the draft or supply its layout.
+
 ## Complete implementation work
 
 - Keep a separate historical-format selector outside the list of published edition tags.
@@ -39,7 +46,9 @@ implementing field semantics.
 Test conflicting widths, serial boundaries, truncated fields, unsupported draft labels and
 ambiguous images valid under multiple layouts. Prove that byte-identical inputs keep their
 explicitly selected interpretation. Keep missing source work blocked without delaying stage
-36.
+36. Exercise both example and unmapped IDs without draft evidence. Keep
+the 2004 prefix stop, raw ID and range flag unchanged and never skip an
+unknown body by guessing its size.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

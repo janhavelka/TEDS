@@ -20,8 +20,13 @@ Class 1 carries the analog signal and TEDS data sequentially on one connection, 
 Digital Mode by reversing the supply polarity, uses inverted logic (0 V = 0, −5 V = 1) with
 a current-limited supply and has three topologies: shared signal, shared power and shared
 return wire (Figures 10–12). The standard's bridge example is Class 2, not Class 1
-(Figure 14; TEDS-S034). The bench firmware lives in TEDS examples, uses the optional
-adapter and pins a OneWireEEPROM tag (TEDS-D056).
+(Figure 14; TEDS-S034).
+
+Stage 64 supplies the constant-current setup in `examples/onewire-bench/`.
+Create it if first, otherwise extend the [bench firmware](SILICON.md#bench-firmware)
+through `TEDS::onewire` (TEDS-D056). Record the OneWireEEPROM tag and resolved
+commit with stage 40 read, cancellation and bus-release tests for the selected
+profile. Keep polarity switching with the port owner.
 
 ## Complete implementation work
 

@@ -16,3 +16,21 @@ the starting API. Review [decisions](../decisions.md), [references](../reference
 and [consumer boundaries](../consumer-integration.md). Check [evidence](EVIDENCE.md)
 before making new claims. A peer can establish naming and usage conventions.
 Use the applicable primary document for protocol and format semantics.
+
+## OneWireEEPROM evidence
+
+The comparison above, the [audit snapshot](https://github.com/janhavelka/OneWireEEPROM/tree/f031bcdcccf28a42dd489a7d7bd775fadac93677)
+and the [consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md#blank-state-and-bench-ownership)
+are references only. Their `include/OneWireEEPROM` and `src` trees supply
+ROM and CRC helpers. None supplies the chip access needed for
+`onewire-driver`. The [P6 comparison](../reports/pre/P6.md) records the
+reciprocal pins and the separate documentation follow-up (TEDS-D056).
+Each repository maintains and tests its own checkers independently.
+
+For host integration record the full reviewed driver commit, public
+interfaces and passing capability tests at that commit, including the
+real driver on its test transport. Bind `driver-register`, `driver-write`
+and `driver-multi` to that same commit when used. Repeat affected tests
+on a change. Neither a sibling stage number nor a planned API supplies
+this evidence. Host tests can precede a release. For physical use follow
+the [bench requirements](SILICON.md#bench-firmware).

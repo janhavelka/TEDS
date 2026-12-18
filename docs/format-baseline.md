@@ -91,8 +91,9 @@ pp. 20–21). Its values (6.5.1, pp. 21–22):
 
 - 0: an IEEE template follows. Its template ID has 8 bits (7.2.2 and the
   A.5 listings). The 2004 edition defines IDs 25–43 (Table A.1, p. 126); no
-  2004 text assigns 0–24. The template tutorial attributes lower IDs to
-  draft 0.9 templates. The prefix preserves the raw ID and `StandardTemplate`
+  2004 text assigns 0–24. The [tutorial examples](ieee1451-4.md#tutorial-discrepancies-resolved)
+  cover only four historical IDs (Tables 20–23, pp. 18–19).
+  The prefix preserves the raw ID and `StandardTemplate`
   stop, setting `templateIdOutOfRange` outside 25–43. Interpret draft 0.9 IDs only
   on a draft path with positive draft evidence (TEDS-D041).
 - 1: a template of the manufacturer named by the Basic TEDS follows. That

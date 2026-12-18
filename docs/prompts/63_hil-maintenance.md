@@ -16,9 +16,12 @@ Verify the full plan, program and re-read cycle on an approved scratch fixture.
 Require an identified, authorized scratch fixture with a reviewed read path, exact driver and
 codec revisions, approved ordinary region, tested programming power, cycle budget and backup.
 Review verified programming, power-hold and recovery evidence for the selected setup at
-the exact OneWireEEPROM revision. Extend the stage 62 bench firmware in TEDS examples
-through the optional adapter. Record its pinned driver tag and resolved commit
-(TEDS-D056). A generic maintenance test does not require the first-party extension. Only
+the exact OneWireEEPROM revision. Stage 63 extends the stage 62
+[bench firmware](SILICON.md#bench-firmware) in `examples/onewire-bench/`
+with separately authorized maintenance through `TEDS::onewire`. Record the
+pinned driver tag and resolved commit with stage 42 `driver-write` results
+for that commit (TEDS-D056). Recheck the read path if the tag changes.
+A generic maintenance test does not require the first-party extension. Only
 add an extension campaign after stage 69, with its own authorization, reviewed layout and
 applicable registration.
 

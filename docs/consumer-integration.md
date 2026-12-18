@@ -35,10 +35,12 @@ a checksum on every 32-byte page (5.1.2, 6.2.2, 6.3.1). Writers fill unused
 pages with zero payload and valid checksums. Page subsets, partitions and
 nonzero origins require an explicitly selected non-1451.4 profile (TEDS-D036).
 
-TEDS owns the format documents and the source register. OneWireEEPROM
-links to a pinned TEDS revision and keeps only chip facts. Bench firmware
-for stages 62–66 lives in the TEDS examples, uses the
-optional adapter and pins a OneWireEEPROM tag (TEDS-D056).
+TEDS owns the format documents and source register. Replacing the sibling
+copies with pinned links while retaining chip facts is an
+[open OneWireEEPROM follow-up](reports/pre/P6.md#onewireeeprom-follow-up).
+The planned [bench firmware](prompts/SILICON.md#bench-firmware) in
+`examples/onewire-bench/` uses the optional adapter. Each physical run
+requires a OneWireEEPROM tag and its tested resolved commit (TEDS-D056).
 For multiple nodes record the topology, cable length, supply or pull-up,
 node count, order and each ROM. Claim only that setup. Electrical claims
 need separate measurements against applicable limits (TEDS-D040).
@@ -58,7 +60,7 @@ need separate measurements against applicable limits (TEDS-D040).
   record decoding may omit OneWireEEPROM entirely.
 
 These are planned integrations. The chip library's public
-[consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/main/docs/consumer-integration.md)
+[consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md)
 contains its ownership and write requirements. The TEDS core never schedules
 bus work, supplies pins, changes excitation or admits calibration.
 

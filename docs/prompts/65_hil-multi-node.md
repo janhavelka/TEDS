@@ -16,8 +16,11 @@ generations.
 
 Use a supported bridge record for the initial test. Inspect the tested multi-node
 implementation and require a permitted topology, trusted independent image and a suitable
-external reader. The bench firmware lives in TEDS examples, uses the optional adapter and
-pins a OneWireEEPROM tag (TEDS-D056).
+external reader. Stage 65 supplies the multi-node setup in `examples/onewire-bench/`.
+Create it if first, otherwise extend the [bench firmware](SILICON.md#bench-firmware)
+through `TEDS::onewire` (TEDS-D056). Record the OneWireEEPROM tag and resolved
+commit with stage 68 `driver-multi` results for per-ROM region reads,
+missing nodes and replacement.
 
 ## Complete implementation work
 

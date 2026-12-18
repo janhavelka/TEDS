@@ -14,8 +14,11 @@ irreversible register writes inaccessible.
 
 ## Source audit
 
-Require a reviewed OneWireEEPROM commit with tests for DS2430A status and application-register
-reads. Record the full hash. Confirm lock and validation behavior against stage 36 sources. The
+Require a [reviewed OneWireEEPROM commit](SOURCE_MAP.md#onewireeeprom-evidence)
+with tests for DS2430A status, application-register and data-page reads.
+Record the full hash and `driver-register` results. The comparison snapshots
+lack these reads. Without them keep the adapter path open and use stage 36
+only for offline mapping. Confirm lock and validation behavior against stage 36 sources. The
 register rule is normative: Basic TEDS shall occupy the one-time-programmable register, and
 an unlocked register means not 1451.4 Basic TEDS (IEEE 1451.4-2004 5.1.2; TEDS-S004). A
 conforming image in such a node therefore needs the irreversible lock (TEDS-S033). The

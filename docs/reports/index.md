@@ -299,6 +299,11 @@ even at the same revision. Neither exchange qualifies physical hardware.
 
 ### Physical campaigns
 
+Alongside the input block, record the [bench example](../prompts/SILICON.md#bench-firmware)
+path, producing stage, firmware revision, build configuration, actual
+OneWireEEPROM tag, resolved commit and capability test results for each
+setup. Stage 66 checks these against the build and original captures.
+
 For example, stage 62 records the bridge and adapter, the storage
 contract and the reviews of the raw foundation and mixed-mode core.
 

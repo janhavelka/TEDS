@@ -15,8 +15,13 @@ Check the initial port and each further delivered physical setup independently.
 ## Source audit
 
 Reopen original captures, the editor matrix, ownership example and all available stages 62–65.
-Check device, reader and firmware revisions against the evidence, including the
-OneWireEEPROM tag that the bench firmware in TEDS examples pins (TEDS-D056).
+Check device and reader revisions. For each delivered campaign trace
+`examples/onewire-bench/` to its [producer and setup](SILICON.md#bench-firmware),
+build configuration, `TEDS::onewire` binding and original captures (TEDS-D056).
+Resolve the recorded OneWireEEPROM tag and match the full commit to the
+firmware build and applicable read, write or multi-node capability tests.
+Withhold the affected verdict on a missing or mismatched pin. Stage 66
+reviews the producers' evidence and supplies no substitute firmware.
 
 ## Complete implementation work
 

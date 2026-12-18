@@ -162,8 +162,9 @@ on printed pages 8–10 and the [template tutorial](https://standards.ieee.org/w
 on pages 1–2 motivate these limited operations. IEEE 1451.4-2004 defines the
 selector of descriptor in 6.5.1 and Figure 7; the tutorial's reference to 6.4
 uses older numbering. An ID after selector 0 is reported as read. Only 25–43
-are IEEE templates in the 2004 edition (Table A.1); the tutorial attributes
-lower IDs to draft 0.9. Both inspectors set `templateIdOutOfRange` for IDs
+are IEEE templates in the 2004 edition (Table A.1). The tutorial gives four
+draft 0.9 examples (Tables 20–23, pp. 18–19).
+Both inspectors set `templateIdOutOfRange` for IDs
 outside 25–43 while preserving `StandardTemplate` and the raw ID. The flag
 is false at other stops. Interpret draft 0.9 IDs only on a draft path with
 positive draft evidence (TEDS-D041). See the [clause map](ieee1451-4.md) for

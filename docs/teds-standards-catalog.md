@@ -49,11 +49,19 @@ Errata and corrigenda were not checked.
 
 The links below lead to official catalogue records and authorized access options.
 The short subject descriptions are summaries, not substitutes for the documents.
-Approval and publication dates are the dates printed in the held documents;
-ISO dates are the printed first-edition dates. Statuses and confirmation years
-come from the publisher catalogues reviewed on 2026-12-14 and 2026-12-15 and
-were not rechecked on 2026-12-16. The 2004-12-06 date recorded earlier for
-IEEE 1451.4-2004 is not printed in the document.
+Printed dates follow the [standards audit](audit-2026-12-16-standards.md)
+(S062). [P6](reports/pre/P6.md) checked the published rows against the
+linked catalogues on 2026-12-18. IEEE lists Status and History → Published.
+ISO first edition refers to the cover. The ISO life cycle separately records
+publication (60.60) and confirmation (90.93). For example, [21450](https://www.iso.org/standard/54356.html)
+has a 2010-05-15 cover, a 2010-05-20 publication event and a 2022-12-15
+confirmation. [IEEE](https://standards.ieee.org/ieee/21450/4883/) lists
+2011-05-15 for publication of that same 2010 edition.
+
+For [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) the
+row uses the printed approval and publication dates. The catalogue lists
+Board Approval 2004-05-14 and History → Published 2004-12-06. Keep both
+records distinct.
 
 | Publication | Verified status or date | Relevance to the planned TEDS library |
 | --- | --- | --- |
@@ -67,7 +75,7 @@ IEEE 1451.4-2004 is not printed in the document.
 | [IEEE 1451.3-2003](https://standards.ieee.org/ieee/1451.3/2167/) | Published 2004-03-31; Inactive-Withdrawn on 2010-05-02 | Distributed multidrop digital systems and their TEDS. A possible historical interoperability module; withdrawn status must remain visible. |
 | [IEEE 1451.5-2007](https://standards.ieee.org/ieee/1451.5/3299/) | Published 2007-10-05; Inactive-Reserved since 2021-03-25 | Wireless transducer interfaces and radio-specific TEDS. Parsing these records is distinct from implementing a radio stack. Its PHY TEDS use the IEEE 1451.0-2007 TEDS structure (5.3), the only 1451.0 edition it references, and it has four radio sub-specifications: IEEE 802.11, Bluetooth, ZigBee and 6LoWPAN (Clauses 6–9). |
 | [IEEE 1451.7-2010](https://standards.ieee.org/ieee/1451.7/4582/) | Published 2010-06-26; Superseded by ISO/IEC/IEEE 21451-7-2011 | Historical RFID transducer formats and commands. Retain the edition for explicit legacy input when justified by fixtures. 21451-7 is a redraft, not a reprint, so the two editions keep separate tags. |
-| [ISO/IEC/IEEE 21451-7:2011](https://www.iso.org/standard/55511.html) | Current ISO edition; first edition 2011-12-15; confirmed in 2022. The [IEEE record](https://standards.ieee.org/ieee/21451-7/5236/) reports publication on 2012-02-10 and Inactive-Reserved since 2022-03-24 | RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses. Prepared by ISO/IEC JTC 1/SC 31 with IEEE TC-9: a redraft of IEEE 1451.7-2010 with renumbered clauses (6 and 7 become 7 and 8) and stale cross-references. |
+| [ISO/IEC/IEEE 21451-7:2011](https://www.iso.org/standard/55511.html) | Current ISO edition; first edition 2011-12-15; confirmed 2022-12-15. The [IEEE record](https://standards.ieee.org/ieee/21451-7/5236/) reports publication on 2012-02-10 and Inactive-Reserved since 2022-03-24 | RFID transducer TEDS and command mapping. Scope RFID memory and reader adapters independently from the logical codec. Record both catalogue statuses. Prepared by ISO/IEC JTC 1/SC 31 with IEEE TC-9: a redraft of IEEE 1451.7-2010 with renumbered clauses (6 and 7 become 7 and 8) and stale cross-references. |
 
 These are not interchangeable byte layouts. The implementation sequence should
 start with complete published 1451.4 image semantics and explicit storage
