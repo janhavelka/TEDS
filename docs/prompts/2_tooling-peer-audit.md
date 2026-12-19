@@ -27,7 +27,7 @@ tests/test_distribution.py and the current CI jobs. Compare sibling tooling in S
 - Plan and deliver `python scripts/test_host.py` here. Register the repository,
   prompt and native suites. Run from outside the checkout, reject zero tests and
   propagate failures. Stage 4 reviews this entry point before later suites extend it.
-  Verify version and license parity, P1's Doxygen comments and compiled examples.
+  Verify version and license parity, public API comments in Doxygen and compiled examples.
 
 ## Verification and exit criteria
 

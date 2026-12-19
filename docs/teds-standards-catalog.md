@@ -50,8 +50,8 @@ Errata and corrigenda were not checked.
 The links below lead to official catalogue records and authorized access options.
 The short subject descriptions are summaries, not substitutes for the documents.
 Printed dates follow the [standards audit](audit-2026-12-16-standards.md)
-(S062). [P6](reports/pre/P6.md) checked the published rows against the
-linked catalogues on 2026-12-18. IEEE lists Status and History → Published.
+(S062). The [publisher review](prompts/AUDIT.md#preparation-recheck) checked
+these rows against the linked catalogues on 2026-12-18. IEEE lists Status and History → Published.
 ISO first edition refers to the cover. The ISO life cycle separately records
 publication (60.60) and confirmation (90.93). All four 2010 adoptions have
 a 2010-05-15 cover and a 2010-05-20 ISO publication event. For

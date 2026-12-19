@@ -60,10 +60,10 @@ def main():
             reject(manifest, "src/ReadSource.cpp", "src/*.cpp", "unsafe or missing")
             reject(manifest, "src/ReadSource.cpp", "src/../README.md", "unsafe or missing")
         reject("idf_component.yml", "files:", "files: {}\nfiles:", "invalid component file filter")
-        reject("docs/prompts/pre/README.md", "(../SEQUENCE.json)",
-               "(../missing-sequence.json)", "invalid local link")
-        reject("docs/prompts/pre/PROGRESS.md", "(P1_api-foundations.md)",
-               "(missing-package.md)", "invalid local link")
+        reject("docs/prompts/README.md", "(SEQUENCE.json)",
+               "(missing-sequence.json)", "invalid local link")
+        reject("docs/reports/index.md", "(../prompts/AUDIT.md)",
+               "(../prompts/missing-audit.md)", "invalid local link")
         reject("include/TEDS/Image.h", "Ieee1451_4_2004", "UnknownTag", "public Edition tags")
         original = (base / header).read_bytes()
         (base / header).unlink()

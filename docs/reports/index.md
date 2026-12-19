@@ -3,6 +3,7 @@
 Use one row per started stage, in [sequence](../prompts/SEQUENCE.json) order.
 Update the existing row on resume. Include blocked and owner-closed stages.
 Keep unstarted stages in [progress](../prompts/PROGRESS.md) only.
+The [completed preparation review](../prompts/AUDIT.md) is separate.
 
 | Stage | Report | Revision | Status |
 | --- | --- | --- | --- |

@@ -90,7 +90,7 @@ def check_exports():
              "adapters/onewire/CMakeLists.txt", "adapters/onewire/cmake/OneWire.cmake",
              "adapters/onewire/include/TEDS/onewire/Region.h", "adapters/onewire/src/Adapter.cpp"}
     excluded = {"examples/new/test/test.cpp", "examples/new/scripts/tool.cpp", "cmake/helper.py.in",
-                "src/.private.cpp", "examples/new/build-s3/main.cpp", "docs/reports/pre/P5.md",
+                "src/.private.cpp", "examples/new/build-s3/main.cpp", "docs/reports/prompt_5.md",
                 "adapters/other/src/Adapter.cpp", "adapters/onewire/tests/Fake.cpp",
                 "adapters/onewire/src/fakes/Transport.cpp", "adapters/onewire/include/fixtures/Mock.h",
                 "adapters/onewire/scripts/Helper.cpp", "adapters/onewire/build/test.cpp",

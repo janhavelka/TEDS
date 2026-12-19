@@ -51,7 +51,7 @@ FEATURE_CLASSES = {"software": ("host-test",),
                    "physical": ("physical-test", "independent-interoperability", "target-build")}
 SHA = r"(?!0{40}$)[a-f0-9]{40}"
 DIGEST = r"(?!0{64}$)[a-f0-9]{64}"
-# ROM and CRC helpers only. See the comparisons in docs/reports/pre/P6.md.
+# ROM and CRC helpers only. See docs/prompts/SOURCE_MAP.md#onewireeeprom-evidence.
 COMPARISON_ONLY_DRIVERS = {
     "b7127364fcf6d0a39f32a9f443c3171ca34f1001",
     "033b45dd6d2607fa70d157b352c6d26ad50d9b41",

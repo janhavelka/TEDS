@@ -20,10 +20,12 @@ ESP-IDF and PlatformIO examples.
 
 ## Implementation plan
 
-[Audit record](https://github.com/janhavelka/TEDS/blob/main/docs/audit-2026-12-16.md) · [Pre-promptset](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/pre/README.md) · [Start or resume](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/START_HERE.md) · [Ordered prompts](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/README.md) · [Progress](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/PROGRESS.md) · [Requirement coverage](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/FULL_COVERAGE.md)
+[Start or resume](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/START_HERE.md) · [Ordered prompts](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/README.md) · [Progress](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/PROGRESS.md) · [Requirement coverage](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/FULL_COVERAGE.md)
 
-In a source checkout, run `python scripts/check_promptset.py --next` to validate
-the plan and find the next candidate.
+In a source checkout, run `python scripts/check_promptset.py --next` to find
+the next eligible stage. For AgentCore select `docs/prompts`. The
+[preparation review](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/AUDIT.md)
+records the completed work.
 
 ## Architecture
 

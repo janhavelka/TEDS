@@ -11,26 +11,28 @@ No sibling code or runtime dependency is imported through this map.
 | [TMP11x](https://github.com/janhavelka/TMP11x/tree/922cc94d9bb517f137aa8f408d4b7b57686f5c08) | [SEQUENCE.json](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/docs/prompts/SEQUENCE.json), [COMMON.md](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/docs/prompts/COMMON.md), [check_promptset.py](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/scripts/check_promptset.py), [Version.h](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/include/TMP11x/Version.h) | Version 2 prompt format, audit checkpoints, handoffs, verification and version conventions. |
 | [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM/tree/033b45dd6d2607fa70d157b352c6d26ad50d9b41) | [device-profile-contract.md](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/docs/device-profile-contract.md), [architecture.md](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/docs/architecture.md), [consumer-integration.md](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/docs/consumer-integration.md) | Driver boundary only. The optional target needs its own future reviewed revision with actual chip access. |
 
-The [local foundation](https://github.com/janhavelka/TEDS/tree/78737c841313bb8233d3686aeb35b80a12e2fcc8) supplies
-the starting API. Review [decisions](../decisions.md), [references](../references/README.md)
+Compare the [original API](https://github.com/janhavelka/TEDS/tree/78737c841313bb8233d3686aeb35b80a12e2fcc8)
+with the [reviewed foundation](../verification.md#standalone-build-evidence).
+Review [decisions](../decisions.md), [references](../references/README.md)
 and [consumer boundaries](../consumer-integration.md). Check [evidence](EVIDENCE.md)
 before making new claims. A peer can establish naming and usage conventions.
 Use the applicable primary document for protocol and format semantics.
 
 ## OneWireEEPROM evidence
 
-The comparison above, the [audit snapshot](https://github.com/janhavelka/OneWireEEPROM/tree/f031bcdcccf28a42dd489a7d7bd775fadac93677)
-and the [original consumer comparison](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md#blank-state-and-bench-ownership)
-are references only. The [P6 comparison](../reports/pre/P6.md#driver-and-campaign-inputs)
-found only ROM and CRC helpers in `include/OneWireEEPROM` and `src`
-at [the P5 review](https://github.com/janhavelka/OneWireEEPROM/tree/ed519a29508e44e0151ac26157908c294d052dae)
-and at the [published consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md).
-Use its blank-state rules, per-unit handoff and release checklist for
-comparison. The driver operations described there remain planned.
-The checker rejects those known revisions as `onewire-driver`. A different
-hash still needs capability tests. The [documentation follow-up](../reports/pre/P6.md#onewireeeprom-follow-up)
-tracks reciprocal links separately (TEDS-D056).
-Each repository maintains and tests its own checkers independently.
+The [comparison of eleven revisions](https://github.com/janhavelka/TEDS/blob/00445b8364d636f5eb38e5ef9bd342769850f352/docs/reports/pre/P6.md#driver-and-campaign-inputs)
+found only ROM and CRC helpers in `include/OneWireEEPROM` and `src` through
+`9c7181d` on 19 December 2026. The [checker](../../scripts/check_promptset.py)
+lists those commits in `COMPARISON_ONLY_DRIVERS` and rejects them as
+`onewire-driver`. Use the [published contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md)
+for the planned blank-state rules, per-unit handoff and release checklist.
+
+[OneWireEEPROM 27713de](https://github.com/janhavelka/OneWireEEPROM/tree/27713de639fb270d312f1395842c87fc56898b6a)
+linked its format documents and source register to
+[TEDS b4ef8dc](https://github.com/janhavelka/TEDS/tree/b4ef8dcf364088f1d353530f66a6d3352cd159ad).
+The [reciprocal review](https://github.com/janhavelka/TEDS/blob/00445b8364d636f5eb38e5ef9bd342769850f352/docs/reports/pre/P6.md#onewireeeprom-follow-up)
+confirmed the links at `9c7181d`. The OneWireEEPROM maintainer owns the
+next pin update. Each repository maintains its own checkers (TEDS-D056).
 
 For host integration record the full reviewed driver commit, public
 interfaces and passing capability tests at that commit, including the

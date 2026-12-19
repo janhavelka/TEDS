@@ -5,15 +5,14 @@ Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual 
 Begin with [START_HERE.md](START_HERE.md). The 77 prompts follow the
 `prompts` array in [SEQUENCE.json](SEQUENCE.json). IDs are stable. Use the
 first eligible unfinished stage, preserving open evidence requirements.
-The table is a work plan. See [progress](PROGRESS.md) for execution status.
-The [pre-promptset](pre/README.md) runs before stage 1 and closes the
-[repository audit](../audit-2026-12-16.md).
+See [progress](PROGRESS.md) for stage status and the [audit record](AUDIT.md)
+for the completed preparation work.
 
 ## Shared contracts
 
 | File | Purpose |
 | --- | --- |
-| [START_HERE.md](START_HERE.md) | Copyable instructions for one stage, preparation or a full run |
+| [START_HERE.md](START_HERE.md) | Instructions for one stage, the foundation review or a full run |
 | [COMMON.md](COMMON.md) | Execution, resumption and checkpoints |
 | [SEQUENCE.json](SEQUENCE.json) | Version 4 order, dependencies, inputs and review scope |
 | [PROGRESS.md](PROGRESS.md) | Current execution status |
@@ -36,8 +35,6 @@ predecessors. A “one of” group needs one completed alternative **in addition
 to the mandatory entries. A template requirement uses the separate
 [member check](HANDOFFS.md#template-evidence) for the selected branch and direction.
 Check the actual capability, evidence and external conditions in the prompt.
-See the [audit record](AUDIT.md) and its [preparation recheck](AUDIT.md#preparation-recheck).
-
 
 | # | Complete task | Requires | Type |
 | ---: | --- | --- | --- |

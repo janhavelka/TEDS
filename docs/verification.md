@@ -1,11 +1,7 @@
 # Verification and conformance
 
-The first implementation provides portable bit, raw Basic identity, additive
-checksum, page-image and capacity primitives. See [test provenance](../tests/README.md).
-The repository includes native CMake tests, offline example, static source
-and metadata checks and a GitHub Actions workflow. A workflow file by itself
-does not establish a passed run. Inspect the exact commit's
-[Actions results](https://github.com/janhavelka/TEDS/actions).
+See [test provenance](../tests/README.md) for the current fixtures and
+[verification commands](prompts/VERIFICATION.md) to reproduce the checks.
 
 ## Evidence levels
 
@@ -21,8 +17,9 @@ does not establish a passed run. Inspect the exact commit's
 
 Tests use fixed synthetic patterns, arithmetic from public bit diagrams and
 a [worked vendor prefix](../tests/test_boundaries.cpp). The vendor example
-covers 74 bits only. Full independent reader images are still required. Test every output-on-error rule, truncated buffer,
-invalid width, capacity/overflow and checksum failure. Future codec tests
+covers 74 bits only. Full independent reader images are still required.
+Test output preservation on failure, truncated buffers, invalid widths,
+capacity limits, arithmetic overflow and checksum failures. Codec tests
 must include independent inputs, every selector branch, variable array limits,
 numeric precision, unsupported units, malformed input, lossless preservation
 and cross-edition rejection. An encoder/decoder round trip alone can hide a
@@ -31,29 +28,24 @@ common mistake.
 [Reader tests](../tests/test_reader.cpp) cover selected pages, injected
 read failures, cross-edition refusal and raw first IDs. The
 [external host builds](../tests/consumers.cmake) use four dependency modes.
-Check each [workflow job](https://github.com/janhavelka/TEDS/actions/workflows/ci.yml) at the exact revision.
-The standalone examples exercise build integration only. A passing example
-does not establish an actual firmware build, physical sensor or reader,
-complete template codec, standards compliance or hardware qualification.
-No version has been released. See [conformance process](standards-and-conformance.md).
+See the [conformance process](standards-and-conformance.md) for the
+additional evidence required for each claim.
 
 ## Standalone build evidence
 
-[Baseline revision 59aa6b7](https://github.com/janhavelka/TEDS/commit/59aa6b7625ceff16daf4d8a936ffa6f09dc40b8c)
-passed the following [workflow](https://github.com/janhavelka/TEDS/actions/runs/49575162936).
-Use the current revision's workflow for current results.
+All six jobs passed on the [reviewed foundation](https://github.com/janhavelka/TEDS/commit/00445b8364d636f5eb38e5ef9bd342769850f352)
+in [run 50481912984](https://github.com/janhavelka/TEDS/actions/runs/50481912984).
+Use the [workflow](https://github.com/janhavelka/TEDS/actions/workflows/ci.yml) for the exact revision under review.
 
-| Job | Evidence | Exclusions |
-| --- | --- | --- |
-| [Native](https://github.com/janhavelka/TEDS/actions/runs/49575162936/job/152651078283) | Repository check, foundation, reader, four external CMake configurations and offline example | No embedded runtime |
-| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/49575162936/job/152651078859) | Native application ran and Arduino ESP32-S3 binary linked with Core 6.1.19 | Standalone development board configuration only |
-| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/49575162936/job/152651078770) | ESP-IDF 6.1.1 linked ESP32-S3 and ESP32-P4 binaries | Standalone binaries only. No board execution. |
+| Job | Verified result |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650628) | GCC 13.3, 4/4 CTest tests, 3/3 with address and undefined behavior sanitizers, offline example, repository checks and 778 promptset cases |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650869) | GCC multilib, four-byte `std::size_t`, 4/4 tests |
+| [Clang](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650817) | Clang 18.1.3, 4/4 tests |
+| [API documentation](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650840) | Doxygen and Graphviz with warnings treated as errors |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650827) | Core 6.1.19, 32 archive members, isolated native client and Arduino ESP32-S3 build from the checkout |
+| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650927) | ESP-IDF 6.1.1, component manager 3.1.3, 32 archive members and isolated ESP32-S2, S3, P4 and S31 builds from the component |
 
-The expanded workflow also checks the ESP32-S2 and ESP32-S31 builds, the
-packed PlatformIO archive, strict C++17 warnings, address and undefined
-behavior sanitizers, and deliberately corrupted metadata and budgets.
-Inspect the individual jobs for the commit being adopted.
-
-No board was flashed. The firmware-level coverage entry remains open until an
-actual product selects and qualifies the dependency. The host examples use
-synthetic inputs with known first IDs and incomplete bodies.
+No board was flashed. The standalone examples use synthetic inputs with
+known first IDs and incomplete bodies. Product qualification and independent
+reader evidence remain [open](open-questions.md).

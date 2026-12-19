@@ -56,8 +56,8 @@ commands and the remote CI batching rules.
 - Read README.md, docs/decisions.md, docs/requirements.md and the relevant
   format and architecture documents before making changes. Record significant
   design choices with stable decision IDs.
-- Run the [pre-promptset](docs/prompts/pre/README.md) before stage 1. Its
-  [audit record](docs/audit-2026-12-16.md) lists what each package resolves.
+- The six preparation packages are [complete](docs/prompts/AUDIT.md).
+  Start new runs with the numbered sequence in `docs/prompts`.
 - Use [START_HERE](docs/prompts/START_HERE.md) and [COMMON](docs/prompts/COMMON.md)
   for numbered stages and [PROGRESS](docs/prompts/PROGRESS.md) for current
   evidence. The [SEQUENCE](docs/prompts/SEQUENCE.json) `prompts` array defines

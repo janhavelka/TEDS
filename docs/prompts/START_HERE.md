@@ -3,9 +3,8 @@
 Read [AGENTS.md](../../AGENTS.md), the [index](README.md) and
 [execution contract](COMMON.md). Run `python scripts/check_promptset.py --next`
 from the repository root. The command suggests a stage without executing it.
-Begin at [1](1_ecosystem-core-audit.md) for a fresh sequence, after the
-[pre-promptset](pre/README.md) is complete in TEDS. P6 tracks the separately
-authorized OneWireEEPROM follow-up independently.
+For a fresh sequence begin at [stage 1](1_ecosystem-core-audit.md).
+For an existing run, check [progress](PROGRESS.md) and the linked reports.
 
 The offline baseline ends at 8. Stages 11–13 use non-normative synthetic data.
 Stages 9–10 and 74–76 require the reviewed 2004 sources. Stage 15 is the first bridge implementation.
@@ -14,9 +13,9 @@ storage, tooling and consumer work with verified inputs.
 
 ## Using AgentCore
 
-Select `docs/prompts` for numbered work. The six [preparation
-packages](pre/PROGRESS.md) have a separate history. For the
-AgentCore 0.6.1 runner, check the following before confirming the selection.
+Select `docs/prompts`. Refresh saved selections if they still point to the
+completed [preparation work](AUDIT.md). With AgentCore 0.6.1 check the
+following before confirming the selection.
 
 1. Compare the proposed files with `python scripts/check_promptset.py --next`,
    [progress](PROGRESS.md) and actual reports. AgentCore reads array order
@@ -68,7 +67,7 @@ review the diff, run applicable checks, update its report and linked records,
 then stop at the checkpoint. Record a precise blocker if work cannot finish.
 ~~~
 
-## Prepare the library
+## Review the foundation only
 
 ~~~text
 Work in TEDS. Execute only prompts 1–4 using docs/prompts/COMMON.md.

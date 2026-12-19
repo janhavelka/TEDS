@@ -7,14 +7,10 @@ useful for physical storage adapters; detailed chip commands are maintained in
 [OneWireEEPROM's protocol reference](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/device-protocol-reference.md).
 This repository owns TEDS format and standards work.
 
-The 2026-12-15 audit adds six references for digital records, common functions
-and the Playground's channel, name and PHY examples. The [publication index](../../data/standards.json)
-and [2024 review topics](../../data/records-1451-0-2024.json) link back to
-the register by source ID. Two further entries cover template registration and the
-mixed-mode publication preview used in the [clause map](../ieee1451-4.md).
-[P6](../reports/pre/P6.md) added the IEEE catalogue records for 21451-2
-and 21451-4 and the board record for the P1451.2 withdrawal, bringing
-the register to 96 entries. For joint publications use the ISO cover
+The [publication index](../../data/standards.json) and
+[2024 review topics](../../data/records-1451-0-2024.json) link to the
+register by source ID. See the [clause map](../ieee1451-4.md) for the
+mixed-mode publication and templates. For joint publications use the ISO cover
 for the first edition, ISO stages 60.60 and 90.93 for publication and
 confirmation, and IEEE History for the separate IEEE publication date.
 See the [catalogue](../teds-standards-catalog.md#published-format-and-interface-baselines)

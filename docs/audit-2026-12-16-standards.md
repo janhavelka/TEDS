@@ -11,24 +11,21 @@ paraphrases only. Printed page numbers are the same in IEEE 1451.4-2004 and
 
 Six parallel reviews covered the 1451.4 record format, Annex A templates,
 the ISO comparison, 1451.0, the family catalogue and storage. The lead
-rechecked every high-severity item against the text. The OpenAI auditor
-was not used: it refuses ignored files that hold licensed material, and
-that setting was left in place. The corrections were applied in a
-separate change. [Status](#status) maps every open item to a decision, and
-the [pre-promptset](prompts/pre/README.md) and the numbered stages implement
-them.
+rechecked every high-severity item against the text. Findings describe
+the audited revision. See [status](#status) for the subsequent corrections
+and [open questions](open-questions.md) for outstanding evidence.
 
 ## Summary
 
-- The existing code computes Basic TEDS, page checksums and the
-  application-register mapping correctly. One defect: the prefix inspector
-  decodes Basic fields after a special node selector (TEDS-S001).
-- Many documents call facts unknown, legacy or tutorial-derived when the
-  normative text defines them: selector meanings, termination, Chr5, scalar
-  rules, the application-register rule, every template layout.
-- Five template facts in the repository are wrong or loose. They come from
-  the public tutorial: Template 33 Case 0, Template 40, Template 41, the
-  largest record and the calibration count minimum (S020–S024).
+- The audited code computed Basic TEDS, page checksums and the
+  application-register mapping correctly. The prefix inspector decoded
+  Basic fields after a special node selector. The fix stops at bit 14 (S001).
+- The normative text defines selector meanings, termination, Chr5, scalar
+  rules, the application-register rule and template layouts. The earlier
+  documents left several of these unresolved.
+- The review corrected tutorial-based claims about Template 33 Case 0,
+  Templates 40 and 41, the largest record and the calibration count
+  minimum (S020–S024).
 - ISO/IEC/IEEE 21451-4, 21450, 21451-1 and 21451-2 reprint the IEEE
   editions without a byte-level change. 21451-7 is a redraft.
 - 1451.0-2007 and -2024 share the length and checksum envelope but not the
@@ -36,11 +33,11 @@ them.
 
 ## Findings
 
-Severity: **high** produces wrong bytes, wrong behaviour or a wrong
-normative claim; **medium** is an unsupported or misleading claim or a
-missing constraint; **low** is wording or a locator. Owner names the
-[pre-promptset](prompts/pre/README.md) package or stage that should act.
-[Status](#status) gives the result after the corrections.
+**High** indicates incorrect bytes, behaviour or normative claims.
+**Medium** indicates a misleading claim or missing constraint. **Low**
+covers wording or a locator. P1–P6 refer to the
+[completed packages](prompts/AUDIT.md#preparation-recheck).
+TEDS-A identifiers refer to the [original repository audit](https://github.com/janhavelka/TEDS/blob/00445b8364d636f5eb38e5ef9bd342769850f352/docs/audit-2026-12-16.md).
 
 ### Code and existing behaviour
 
@@ -154,17 +151,17 @@ P2 assigned S040–S041 to the shared envelope in 45 and class-specific
 work starting in 77. Stages 38, 49 and 50 require S060 paired vectors
 under D059. Codec implementations and parity results remain pending.
 
-[P4](reports/pre/P4.md) aligned the whole-memory profile (S030), recovery
+P4 aligned the whole-memory profile (S030), recovery
 without a marker (S031) and read-only register evidence (S004, S033, S037).
 The numbered stages still own zero fill, driver integration and recovery
 tests. Neither the core nor the adapter may expose a lock operation.
 
-The [pre-promptset recheck](audit-2026-12-16.md#recheck-of-the-pre-promptset)
-refines S031 with D058 and S060 with D059. A checksum cannot prove transaction
+The [decision register](decisions.md) refines S031 with D058 and S060
+with D059. A checksum cannot prove transaction
 completion, and 21451-1 has no codec. For S042 the [2024 inventory](../data/records-1451-0-2024.json)
 and checker now distinguish Location and Title from Geographic Location.
 
-[P6](reports/pre/P6.md) checked publisher date labels separately from
+P6 checked publisher date labels separately from
 the printed dates in S062. The catalogue already implements the D048
 watchlist and exclusions (S066–S068). Stage 73 owns the missing draft
 definitions and independent examples (S003, S016). Stage 75 owns the
@@ -180,9 +177,9 @@ Found while applying the corrections: Table A.5 prints 350 bits as the
 Template 28 maximum, while its listing allows 355 (the listing governs,
 TEDS-D026); the 1451.0 Name TEDS field types differ between Table 44 and
 6.11.2 (TEDS-D046); 1451.1.6 contradicts itself on headers in C-OP text
-TEDS (6.4.10 and 7.3.5; out of scope, TEDS-D048). The decisions TEDS-D026
-to D057 are engineering defaults chosen at the owner's request; the
-pre-promptset and the numbered stages implement them.
+TEDS (6.4.10 and 7.3.5, out of scope under TEDS-D048).
+See the [decision register](decisions.md) for engineering defaults
+and [progress](prompts/PROGRESS.md) for implementation status.
 
 ## Confirmed
 
@@ -208,6 +205,10 @@ length and checksum envelope and the absence of a maximum size.
 | TEDS-A062–A065 | Answered by S020, S010–S011, S003 and S018/S061. |
 
 ## Not checked
+
+The 16 December review excluded the following items. See the later
+[publisher review](teds-standards-catalog.md#published-format-and-interface-baselines)
+and [AN11E comparison](ieee1451-4.md#tutorial-discrepancies-resolved).
 
 IEEE and ISO catalogue statuses, errata and corrigenda (no web check);
 device datasheets and MMF AN11E; rendered symbols in the ISO PDFs; the
