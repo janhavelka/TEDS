@@ -42,7 +42,7 @@ CRC helpers only. Use a host fake here without requiring a driver release.
 ### Region capabilities for stage 41
 
 Report the following for the bound region in the same generation. Map region-relative
-byte offsets through the binding with checked arithmetic. Reject unknown capabilities,
+byte offsets through the binding with checked arithmetic. Reject unknown required capabilities,
 unmapped bytes and out-of-bounds footprints before writing. Never clip a footprint
 to the requested range.
 
@@ -51,7 +51,7 @@ to the requested range.
 | Page size | Physical page size in bytes, independent of the 32-byte format page |
 | Write granularity | Programming unit size and alignment constraints |
 | Physical footprint | For each requested write, all bytes one operation can rewrite, including unchanged neighbors. Expose bounded ranges per unit without issuing a command. |
-| Erased value | Profile-specific erased byte. A blank-device result requires verified presence and the profile's erased state across the complete ordinary memory. |
+| Erased value | Sourced erased byte for the exact region or unknown. A blank-device result requires a known value, verified presence and matching repeated captures of the complete ordinary memory. |
 | One-time-programmable status | Identify OTP regions and exclude them from ordinary writes. |
 | Lock state | Report observed protection over the affected ranges, including unknown state. Never change it. |
 
@@ -91,7 +91,9 @@ publish an older view as current. A complete capture with a bad page checksum st
 as raw evidence without a decoded payload. Run file and RAM cases with no adapter linked.
 
 Check each translation, cleanup failure after a full transfer, unequal repeats and
-erased-looking bytes from an absent target or partial capture. Exercise both profiles,
+erased-looking bytes from an absent target or partial capture. Test unknown
+erased value separately from a synthetic profile with a known erased byte.
+Unknown blocks blank classification without blocking valid reads. Exercise both profiles,
 exact fit, a one-bit excess, footprint overflow, a write wider than the edit, locked
 neighbors and unknown states. Hand the fake and these cases to
 [stage 41](41_maintenance-plan.md) without a live driver.

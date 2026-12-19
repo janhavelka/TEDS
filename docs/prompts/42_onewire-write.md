@@ -46,6 +46,12 @@ If the pin changes, repeat stage 40 before accepting the write results.
   issue, then persists progress and unresolved driver effects. If persistence fails,
   stop new work and retain the last durable state across restarts. Treat an attempt
   without a durable outcome as possibly issued, even if the device reads as expected.
+- After each durable acknowledgement revalidate the lease, binding, both
+  generations, authority, protection, cancellation, deadline and budgets.
+  Include persistence time. Confirm the full unit still matches this step's
+  preimage. Require the driver's final conditional comparison before skipping
+  or staging. For repeated units use the last verified bytes, including the
+  temporary page 0. Keep persistence outside the protected driver interval.
 - For multiple pages write the planned invalid page 0. Match the complete readback to
   that temporary page and confirm checksum failure before touching other pages.
   Write and verify each other changed page against the approved copy, then write and
@@ -89,6 +95,11 @@ hold. For single- and multi-page changes exercise the following TEDS-D058 cases.
   both cases. Fail persistence before a unit, after a possible copy and at closure.
   Restart from the last durable state. Assert no unrecorded attempt, no further
   writes and retention of pending evidence.
+- Change a neighbor under the same ROM while awaiting acknowledgement
+  and again in a separate case just before the driver's final comparison.
+  Also test replacement, cancellation and expired authority during the wait.
+  Require no staging or copy of the affected unit, no advance and a retained
+  record. Repeat with the approved page 0 equal to the original.
 - Restart after a [checksum-valid partial copy](69_extension-recovery.md#verification-and-exit-criteria)
   and after losing the final copy acknowledgement. Use the synthetic vectors
   independently of 69. Include an uncertain single-page copy with exact approved

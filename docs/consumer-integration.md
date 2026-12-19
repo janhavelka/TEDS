@@ -38,7 +38,7 @@ nonzero origins require an explicitly selected non-1451.4 profile (TEDS-D036).
 TEDS owns the format documents and source register. OneWireEEPROM keeps
 chip facts and links to a reviewed TEDS revision. The
 [OneWireEEPROM follow-up](reports/pre/P6.md#onewireeeprom-follow-up)
-records the local alignment and outstanding publication checks.
+records the published comparison and outstanding documentation pin update.
 The planned [bench firmware](prompts/SILICON.md#bench-firmware) in
 `examples/onewire-bench/` uses the optional adapter. Each physical run
 requires a OneWireEEPROM tag and its tested resolved commit (TEDS-D056).
@@ -61,7 +61,7 @@ need separate measurements against applicable limits (TEDS-D040).
   record decoding may omit OneWireEEPROM entirely.
 
 These are planned integrations. The chip library's public
-[consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md)
+[consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md)
 contains its ownership and write requirements. The TEDS core never schedules
 bus work, supplies pins, changes excitation or admits calibration.
 
@@ -72,6 +72,15 @@ unsupported profile or template, corrupt data, invalid calibration and valid
 port snapshot. ROM ID, TEDS identity, port identity and channel identity remain
 distinct. Bind results to the connection/configuration generation and reject
 stale results after replacement.
+
+Keep the ROM CRC separate from data integrity. Ordinary Read Memory returns
+no payload CRC on [DS2431 Rev 16, pp. 12 and 21](https://www.analog.com/media/en/technical-documentation/data-sheets/DS2431.pdf#page=21)
+or [original DS24B33 Rev 6, pp. 12–13 and 22](https://www.analog.com/media/en/technical-documentation/data-sheets/DS24B33.pdf#page=22).
+Compare complete captures under one binding. The DS2431 factory contents
+are undefined (p. 7). The DS24B33 memory map (p. 8) gives no erased-byte
+guarantee. Keep the erased value unknown on both profiles pending evidence.
+An unknown value blocks blank classification, initialization and recovery
+to blank. It does not prevent reading or editing a verified existing record.
 
 ### Ordinary and extension writes
 
@@ -119,6 +128,20 @@ accounted for and admission blocked. Only [stage 69](prompts/69_extension-recove
 may reconcile a proven blank preimage as restored blank, with enrollment,
 presence and full profile-specific erased-state evidence. Never admit a
 blank result as TEDS.
+
+Follow the [per-unit handoff](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md#durable-handoff-by-physical-unit).
+After durable acknowledgement and before dispatch, recheck the binding,
+permissions, protection, cancellation and remaining budgets. Require the
+driver to compare the expected complete unit again before a skip or
+staging. Use the last verified temporary bytes on the return to page 0.
+Keep persistence outside staging, authorization, power hold and cleanup.
+
+The [SensorCore proposal](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md#sensorcore)
+assumes first and last block transitions. Temporary page 0 preserves its
+payload. A single changed original DS24B33 page has one ordinary copy
+under OWE-D026. Neither guarantees both transitions. Keep that provisioning
+path closed until the SensorCore and TEDS owners verify the exact layout,
+ordering and interruptions under [stage 69](prompts/69_extension-recovery.md).
 
 ### Application register and admission
 

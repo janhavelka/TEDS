@@ -4,7 +4,7 @@ The [source register](sources.json) imports the 85 entries from the
 [public OneWireEEPROM research baseline](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/references/sources.json)
 with its source IDs and provenance retained. Chip-specific references remain
 useful for physical storage adapters; detailed chip commands are maintained in
-[OneWireEEPROM's protocol reference](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/device-protocol-reference.md).
+[OneWireEEPROM's protocol reference](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/device-protocol-reference.md).
 This repository owns TEDS format and standards work.
 
 The 2026-12-15 audit adds six references for digital records, common functions

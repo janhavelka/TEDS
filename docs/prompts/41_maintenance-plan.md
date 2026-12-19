@@ -33,6 +33,8 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
   footprint per write, erased value, OTP and lock state. Use its comparison of the
   codec's required bits with the available mapped bits. Keep owner policy, budgets
   and supported order separate. Never infer them from page geometry or an erased byte.
+  An unknown erased value rules out blank provisioning. Test ordinary edits
+  against the verified existing image without assuming an erased byte.
 - Compute an exact logical bit mask for the approved change. Merge only those bits into
   the original payload, preserving neighboring bits, unselected pages, padding and opaque
   tails. Refuse ambiguous boundaries or shifts across unknown content. Recompute the

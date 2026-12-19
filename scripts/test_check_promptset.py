@@ -13,6 +13,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "0123456789abcdef0123456789abcdef01234567"
 DRIVER = "abcd" * 10
+DRIVER_TAG = "refs/tags/test-release"
+ADAPTER_KEYS = {40: "onewire-driver", 42: "driver-write", 68: "driver-multi",
+                69: "driver-write", 72: "driver-register"}
 JOBS = dict.fromkeys(("native", "native-32", "clang", "api-docs", "platformio", "esp-idf"), "success")
 # Expected reports up to the reviews or campaigns that already bind their inputs.
 CAMPAIGN_INPUTS = {
@@ -37,7 +40,7 @@ def report_text(stage, state, records, revision, extra="", evidence=None, result
         classes.append("physical-test")
     if stage["id"] in (58, 59) or stage["kind"] == "physical":
         classes.append("independent-interoperability")
-    if stage["id"] in (57, 61):
+    if stage["id"] in (57, 61) or stage["kind"] == "physical":
         classes.append("target-build")
     if evidence is not None:
         classes = evidence
@@ -46,6 +49,8 @@ def report_text(stage, state, records, revision, extra="", evidence=None, result
     pin = ""
     if classes and "onewire-driver" in stage.get("external_inputs", []):
         pin = f"\n| Driver | {driver} |"
+    if stage["kind"] == "physical" and "target-build" in classes:
+        pin += f"\n| Driver tag | {DRIVER_TAG} |"
     block = f"\n~~~template-handoffs\n{json.dumps(records)}\n~~~\n" if records else ""
     owner = "\n## Owner decision\n\nSynthetic retirement decision for this test.\n" if state == "CLOSED" else ""
     return f"""# Prompt {stage['id']} — {stage['title']}
@@ -193,7 +198,10 @@ def main():
                 keys.difference_update(("reference-reader", "bridge-editors", "template-editors"))
                 if "physical-test" not in evidence:
                     keys = {k for k in keys if not k.startswith("bench-")}
-            target = stage["id"] == 57 if evidence is None else "target-build" in evidence
+            if stage["id"] in ADAPTER_KEYS and (evidence is None or "host-test" in evidence):
+                keys.add(ADAPTER_KEYS[stage["id"]])
+            target = ((stage["id"] == 57 or stage["kind"] == "physical") if evidence is None
+                      else "target-build" in evidence)
             if target:
                 keys.add("target-sdk")
             return sorted(keys) or ["local"]
@@ -257,6 +265,10 @@ def main():
                             if n == 58 and keys and "bridge-editors" in keys:
                                 records = [row for row in members if row["template"] == 33]
                         text = report_text(stage, state, records, revision, extra, evidence, result, driver)
+                        if n == 56 and state == "COMPLETE" and states.get(40) == "COMPLETE":
+                            inputs = {str(d): reference(d) for d in ADAPTER_KEYS if states.get(d) == "COMPLETE"}
+                            text = text.replace("## Evidence", f"| Driver | {driver} |\n\n## Evidence\n"
+                                                f"\n~~~adapter-inputs\n{json.dumps(inputs)}\n~~~")
                         path_for(n).write_text(text, encoding="utf-8")
                     text = path_for(n).read_text(encoding="utf-8")
                     if "| Classes | None |" not in text:
@@ -334,7 +346,11 @@ def main():
                     key, _, _, _, fixtures, _ = [s.strip() for s in line.split("|")[1:-1]]
                     access = "UNKNOWN" if key in unavailable else "YES"
                     fixtures = "—" if fixtures == "—" else access
-                    ref = driver if key == "onewire-driver" else (locators or {}).get(key, "test reference")
+                    ref = (locators or {}).get(key, "test reference")
+                    if key in ADAPTER_KEYS.values():
+                        ref = driver
+                    if key == "onewire-tag":
+                        ref = f"{DRIVER_TAG} {driver}"
                     line = f"| {key} | {access} | {access} | NO | {fixtures} | {ref} |"
                 ledger.append(line)
             progress.write_text("\n".join(ledger) + "\n", encoding="utf-8")
@@ -356,6 +372,17 @@ def main():
         data["prompts"][stages.index(by_id[64])]["external_inputs"].remove("1451-4-2004")
         reject(manifest, original, json.dumps(data), "missing Class 1 normative gate",
                ["64: missing Class 1 source"])
+        for n in (62, 63, 64, 65):
+            for key in ("onewire-driver", "onewire-tag", "target-sdk"):
+                data = json.loads(original)
+                data["prompts"][stages.index(by_id[n])]["external_inputs"].remove(key)
+                reject(manifest, original, json.dumps(data), f"{n}: missing {key}",
+                       [f"{n}: missing bench firmware inputs"])
+        for n, key in ADAPTER_KEYS.items():
+            data = json.loads(original)
+            data["prompts"][stages.index(by_id[n])]["external_inputs"].remove(key)
+            reject(manifest, original, json.dumps(data), f"{n}: missing {key} capability",
+                   [f"{n}: missing driver capability"])
         for subject in (15, 16, 17, 25, 26, 27, 28, 29):
             data = json.loads(original)
             data["prompts"][stages.index(by_id[22])]["audits"].remove(subject)
@@ -614,32 +641,49 @@ def main():
         history({**before_64, **no_campaign}, unavailable=["1451-4-2004"])
         run("raw inspection without electrical qualification", "Next candidate: none.",
             diagnostics=["Skip 64: 1451-4-2004 (access=UNKNOWN"])
+        history({**before_64, **no_campaign}, unavailable=["onewire-tag"])
+        run("host work without a bench release", "Next candidate: none.",
+            diagnostics=["Skip 64: onewire-tag (access=UNKNOWN"])
         history({**raw_only, 66: "COMPLETE"}, unavailable=["1451-4-2004"])
         run("Class 1 requires exact edition", diagnostics=["64: 1451-4-2004", "66:", candidate(by_id[11])])
         history({**raw_only, 66: "COMPLETE"})
         reject(progress, "| 1451-4-2004 | YES | YES", "| 1451-4-2004 | YES | NO",
                "Class 1 requires permitted use", ["64: 1451-4-2004 (use=NO)", "66:"])
+        for bad in (DRIVER_TAG, f"refs/heads/main {DRIVER}", f"refs/tags/a..b {DRIVER}",
+                    f"{DRIVER_TAG} {'c' * 40}"):
+            reject(progress, f"{DRIVER_TAG} {DRIVER}", bad, "invalid or stale bench pin",
+                   ["64: onewire-tag (need a tag resolved to the reviewed driver revision)", "66:"])
+        reject(progress, DRIVER_TAG, "refs/tags/new-tag", "tag changed at same commit",
+               ["64: missing or stale driver tag", "66: review subject evidence 64"])
+        reject(path_for(40), "## Evidence", f"| Driver tag | {DRIVER_TAG} |\n\n## Evidence",
+               "host binding is not a bench release", ["40: unexpected driver tag"])
         campaign = {**no_campaign, 64: "PARTIAL"}
         physical, exchange = "physical-test", "independent-interoperability"
+        target = "target-build"
         for check in ("PASS", "FAIL", "BLOCKED"):
-            history(campaign, classes={64: [physical, exchange]}, results={64: check},
+            history(campaign, classes={64: [physical, exchange, target]}, results={64: check},
                     unavailable=["bench-class-1", "reference-reader"])
             run("partial campaign inputs " + check, diagnostics=["64: reference-reader", "bench-class-1"])
-        history(campaign, classes={64: [physical]}, unavailable=["reference-reader"])
+        history(campaign, classes={64: [physical, target]}, unavailable=["reference-reader"])
         run("bench only, reader still open", candidate(by_id[11]))
+        reject(path_for(64), ", target-build", "", "observation needs firmware build",
+               ["64: missing evidence class target-build"])
+        reject(path_for(64), f"| Driver tag | {DRIVER_TAG} |", "", "untagged partial campaign",
+               ["64: missing or stale driver tag"])
         reject(path_for(64), "~~~campaign-inputs", "~~~obsolete", "missing partial campaign binding",
                ["64: review campaign inputs 39, 40, 8"])
         reject(path_for(64), f"| Driver | {DRIVER} |", "", "missing partial driver pin",
                ["64: stale driver revision", candidate(by_id[11])])
-        history(campaign, classes={64: [physical]}, unavailable=["bench-class-1"])
+        history(campaign, classes={64: [physical, target]}, unavailable=["bench-class-1"])
         run("bench observation requires bench", diagnostics=["64: bench-class-1"])
-        history(campaign, classes={64: [exchange]}, unavailable=["reference-reader"])
+        history(campaign, classes={64: [exchange, target]}, unavailable=["reference-reader"])
         run("reader evidence requires reader", diagnostics=["64: reference-reader"])
-        history(campaign, classes={64: ["source-review"]}, unavailable=["bench-class-1", "reference-reader"])
+        history({n: state for n, state in campaign.items() if n != 57}, classes={64: ["source-review"]},
+                unavailable=["bench-class-1", "reference-reader", "onewire-tag", "target-sdk"])
         run("electrical source review without a measurement", candidate(by_id[11]))
         history(campaign, classes={64: ["source-review"]}, unavailable=["1451-4-2004"])
         run("partial electrical review needs edition", diagnostics=["64: 1451-4-2004"])
-        history({64: "PARTIAL"}, classes={64: [physical]})
+        history({64: "PARTIAL"}, classes={64: [physical, target]})
         run("partial physical prerequisites", diagnostics=["64: incomplete prerequisite [40]"])
         history({**no_campaign, 58: "PARTIAL"}, classes={58: [exchange]})
         run("partial editor prerequisites", diagnostics=["58: incomplete prerequisite [15, 33]"])
@@ -927,8 +971,13 @@ def main():
             "bf5a5a699a8e19072125051d5d428c6f0945eabe",
             "ed519a29508e44e0151ac26157908c294d052dae",
             "27713de639fb270d312f1395842c87fc56898b6a",
+            "9a28cef7d8bb967a0b6ce43ed842b741bb1861b3",
+            "2a2136edebfd0483d7107dee753c47d7033418d3",
+            "ca96fa19859006649a3864ebc4720ff3c8323715",
+            "9c7181de8ba2a983463f076a66a08de6aea36f49",
         ):
-            reject(progress, DRIVER, revision, f"comparison-only driver {revision}",
+            pin = "| onewire-driver | YES | YES | NO | — | "
+            reject(progress, pin + DRIVER, pin + revision, f"comparison-only driver {revision}",
                    ["onewire-driver: need a reviewed chip-access revision"])
         history({**extended, 64: "COMPLETE"}, unavailable=["bench-class-1"])
         run("missing bench", diagnostics=["64: bench-class-1"])
@@ -1013,6 +1062,10 @@ def main():
             run(f"missing release gate {n}", args=release, diagnostics=[reason])
         history(candidate_states, claims=[15])
         run("exact release subset", "PASS: release evidence", release)
+        reject(path_for(56), f"| Driver | {DRIVER} |", "", "packaged provider missing",
+               ["56: stale driver revision", "71: incomplete prerequisite"], release)
+        reject(path_for(56), "~~~adapter-inputs", "~~~old", "unbound packaged provider",
+               ["56: review adapter inputs 40", "71: incomplete prerequisite"], release)
         (base / "tests/stage-3.txt").write_bytes(b"Revised role matrix")
         history(candidate_states, claims=[15], keep=set(candidate_states) - {3, 4})
         run("register changed and only stage 4 refreshed", args=release,
@@ -1097,7 +1150,8 @@ def main():
             diagnostics=["71: stale checkpoint driver", "61: stale checkpoint driver", candidate(by_id[25])])
         history(candidate_states, claims=[15], driver="e" * 40)
         run("new driver retested", "PASS: release evidence", release)
-        reject(progress, "e" * 40, DRIVER, "pin change before revalidation",
+        pin = "| onewire-driver | YES | YES | NO | — | "
+        reject(progress, pin + "e" * 40, pin + DRIVER, "pin change before revalidation",
                ["40: stale driver revision", "44: review subject evidence 40", "70:", "61:", "71:",
                 candidate(by_id[25])], release)
         group_states = {**candidate_states, 25: "PARTIAL", 67: "COMPLETE"}
@@ -1134,6 +1188,12 @@ def main():
             args = [*release[:-1], str(n)]
             history(states, claims=[n])
             run(f"{n}: campaign with current inputs", "PASS: release evidence", args)
+            reject(path_for(n), f"| Driver tag | {DRIVER_TAG} |", "", f"{n}: no bench release",
+                   [f"{n}: missing or stale driver tag", "66: review subject evidence"], args)
+            reject(path_for(n), ", target-build", "", f"{n}: missing firmware build",
+                   [f"{n}: missing evidence class target-build"], args)
+            reject(path_for(n), '"target-sdk":', '"missing-sdk":', f"{n}: no firmware evidence",
+                   [f"{n}: unsupported verified portions"], args)
             reject(path_for(n), "~~~campaign-inputs", "~~~obsolete", f"{n}: unbound campaign",
                    [f"{n}: review campaign inputs", "66: review subject evidence"], args)
             for d in CAMPAIGN_INPUTS[n]:
@@ -1259,7 +1319,7 @@ def main():
         for state, result in (("BLOCKED", "PASS"), ("CLOSED", "NOT RUN"), ("PARTIAL", "FAIL"),
                               ("PARTIAL", "BLOCKED")):
             label = f"{state} 62 with {result} and a physical observation"
-            evidence = dict(classes={62: [physical]}, results={62: result}, claims=[15, 64])
+            evidence = dict(classes={62: [physical, target]}, results={62: result}, claims=[15, 64])
             states = {**reviewed_hardware, 62: state}
             history(reviewed_hardware, claims=[15, 64])
             history(states, keep=[66, 67], portions={62: []}, **evidence)
@@ -1274,7 +1334,7 @@ def main():
                    ["62: bench-class-2: missing or changed evidence", "66: review subject evidence 62",
                     "67: review subject evidence 62"], physical_release)
         history({**candidate_states, 62: "BLOCKED", 66: "COMPLETE"},
-                classes={62: [physical]}, results={62: "PASS"})
+                classes={62: [physical, target]}, results={62: "PASS"})
         run("blocked campaign cannot qualify hardware review", diagnostics=["66: incomplete prerequisite"])
         history(hardware, claims=[15, 64])
         reader = json.dumps(proof("reader-captures"))
@@ -1304,6 +1364,17 @@ def main():
         run("wrong hardware revision", args=[*release, "64"], diagnostics=["needs stage 66"])
         history({s["id"]: "COMPLETE" for s in stages})
         run("all finished", "Next candidate: none. All stages complete")
+        for n, key in ADAPTER_KEYS.items():
+            reject(path_for(n), f'"{key}":', '"local":', f"{n}: missing capability tests",
+                   [f"{n}: unsupported verified portions"])
+            reject(path_for(56), f'"{n}": {{', '"999": {', f"56: missing adapter {n}",
+                   [f"56: review adapter inputs {n}, 999"])
+            reject(path_for(n), "Synthetic fixture", "New capability evidence",
+                   f"56: changed adapter {n}", [f"56: review adapter inputs {n}"])
+            if n != 40:
+                prefix = f"| {key} | YES | YES | NO | — | "
+                reject(progress, prefix + DRIVER, prefix + "c" * 40, f"{n}: stale {key} pin",
+                       [f"{n}: {key} (need tests at the reviewed driver revision)"])
         # A stale downstream digest must not mask acceptance of the wrong
         # set of checks in the review itself.
         for stage in stages:

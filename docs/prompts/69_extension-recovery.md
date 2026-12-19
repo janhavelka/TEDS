@@ -25,10 +25,18 @@ for single- and multi-page updates. Page checksums cannot establish whether a tr
 completed. Independent readers have no access to the owner's pending state
 (TEDS-D038, TEDS-D058).
 
+Check the [consumer constraints](../consumer-integration.md#ordinary-and-extension-writes)
+before any product claim. A recognized, committed extension means the owner
+has confirmed the prior operation and validated the layout. Never infer
+completion from an on-media flag. Keep the proposed SensorCore provisioning
+path closed until both owners have tested its exact transitions.
+
 ## Complete implementation work
 
 - Use the profile-specific blank definition from `TEDS::onewire`, verified presence,
-  a complete ordinary-memory read and trusted owner enrollment for blank media.
+  repeated complete ordinary-memory reads and trusted owner enrollment for blank media.
+  Reject initialization and restoration to blank when the erased byte is
+  unknown. Use a documented synthetic value for positive host tests.
   Bind the exact erased preimage to the approved, fully validated first image.
   For updates require a matching owner identity, expected ROM and recognized,
   committed extension. For both paths the owner must confirm that no recovery
@@ -81,6 +89,9 @@ For multi-page provisioning require verified invalidation even when the blank
 preimage already fails its checksum.
 Real provisioning still requires a reviewed layout, registered identity, authorization
 and independent interoperability evidence.
+Reject a layout that requires two distinct commit-field transitions when
+only one copy is allowed or the temporary page preserves the original
+payload. Require zero mutations on both that rejection and unknown blank state.
 
 Exercise a synthetic checksum collision during the final page 0 write of a
 multi-page change. Start a zero-filled 32-byte page with

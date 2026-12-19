@@ -92,7 +92,9 @@ use it, separate redistribution right and independent fixture availability.
 Use YES, NO or UNKNOWN. A dash means fixtures have their own row or do not
 apply. Replace the reference with the permitted locator for confirmed inputs.
 For onewire-driver give the full reviewed OneWireEEPROM commit ID. Other
-driver capabilities refer to that pin. For [restricted review results](../reports/index.md#passing-results)
+driver capabilities record the same commit in their Reference cells.
+For `onewire-tag` give `refs/tags/TAG SHA` after independently resolving
+the release tag to that commit. For [restricted review results](../reports/index.md#passing-results)
 list permitted `urn:sha256:DIGEST` references separated by spaces in the
 applicable row. Keep private material outside Git.
 The [owner's source review](../audit-2026-12-16-standards.md) establishes
@@ -136,6 +138,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | node-list | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent multi-node image |
 | onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
 | onewire-profile | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM device profile and result contracts |
+| onewire-tag | UNKNOWN | UNKNOWN | UNKNOWN | — | No verified OneWireEEPROM release tag for bench firmware |
 | peer-at21cs11 | UNKNOWN | UNKNOWN | UNKNOWN | — | AT21CS11 public interfaces and examples |
 | peer-onewire | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM architecture and consumer contract |
 | peer-tmp11x | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP11x public version and project conventions |

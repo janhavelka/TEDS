@@ -57,8 +57,11 @@ reattachment and a configuration change after the last read. Interleave two port
 verify that failure on one leaves the other valid. Trace ROM selection and bus
 release on success, cancellation and replacement for the bench campaigns.
 Repeat stage 39's error and count
-cases with driver diagnostics. Detect unequal repeated reads and distinguish verified
-blank media from an idle bus. Corrupt an unused page and check the separate profile
+cases with driver diagnostics. Detect unequal repeated reads. Check
+[ordinary read integrity and blank state](../consumer-integration.md#identity-and-write-safety).
+Keep a valid ROM CRC separate from payload integrity. Reject a positive blank
+verdict on unknown erased value even for repeated all-ones reads from a
+present target. Corrupt an unused page and check the separate profile
 at a nonzero origin. Assert zero mutation commands. Build and test the core with the
 adapter and driver absent, then enable the adapter with the exact provider. A deliberately
 conflicting second pin must fail.

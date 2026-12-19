@@ -97,7 +97,7 @@ These are the minimum classes for a `COMPLETE` report.
 | 1, 3, 9 and 66 | `source-review` |
 | 57 and 61 | `host-test, target-build` |
 | 58 and 59 | `independent-interoperability` |
-| 62–65 | `physical-test, independent-interoperability` |
+| 62–65 | `physical-test, independent-interoperability, target-build` |
 | All others | `host-test` |
 
 Only stages 58, 59 and 62–65 can claim independent exchange. Only 62–65
@@ -109,7 +109,8 @@ that list the stage, even when work is blocked, retired or another check
 failed. Record the passing subset separately from the overall `Checks` result.
 Only `COMPLETE` satisfies a mandatory prerequisite.
 On a partial campaign, local tests can stand alone. A physical observation
-needs the bench. Independent reader exchange also needs the reader.
+needs the bench and the [tagged firmware build](#physical-campaigns).
+Independent reader exchange also needs the reader.
 Stage 64 requires the 2004 text even for an electrical source review.
 Stages 58 and 59 need the applicable editors for independent exchange.
 Stage 57 can record host tests before the SDK is available. Target builds
@@ -144,8 +145,14 @@ that require independent fixtures (a value other than a dash in the
 
 - In unfinished campaigns, include the editor or `reference-reader` key
   only for `independent-interoperability`. In 62–65, include the bench
-  key for either a physical test or an independent exchange. A bench-only
-  result in 62 uses just `bench-class-2`.
+  key for either a physical test or an independent exchange. A bench result
+  in 62 before reader comparison uses `bench-class-2` and `target-sdk`.
+- For adapter host tests, include the capability key for the tested driver.
+  Use `onewire-driver` for 40, `driver-write` for 42 and 69, `driver-multi`
+  for 68 and `driver-register` for 72. Keep `ds2430a` in 72 as well.
+  Cite the actual tests on the real driver and test transport using local
+  evidence files. Record the same full commit for each capability in
+  [progress](../prompts/PROGRESS.md#external-inputs).
 - Add `target-sdk` for a target build outside 61. Apply the special rules
   below for 35, 50 and 53.
 - If no keys apply, use only `local`. A driver or a text without fixtures
@@ -216,6 +223,25 @@ Describe the exact formats, profiles and remaining gaps. Replace each
 example path and DIGEST with the actual file and its SHA-256. If all
 evidence is withdrawn, set `Classes` to `None`, update status and checks,
 remove the block and refresh affected reviews and checkpoints.
+
+## Packaged adapters
+
+Stage 56 verifies the core independently. On completion, include a
+`Driver` row and one `~~~adapter-inputs` JSON object in `## Evidence`
+if any of 40, 42, 68, 69 or 72 is complete. Use the same ID-to-report
+references as [audit subjects](#audit-scope) for every completed adapter
+path. For example, with only 40 delivered use the following shape.
+
+````text
+~~~adapter-inputs
+{"40": {"revision": "SHA", "sha256": "DIGEST"}}
+~~~
+````
+
+Keep the stage's own `local` result for the consumer tests. Omit the
+driver and adapter references together for core-only work. On a partial
+report, include the references when reporting the integrated matrix.
+Retest when the pin, available paths or their reports change.
 
 ## Passing results
 
@@ -298,6 +324,21 @@ Repeat the affected exchange after a change to any of these reports,
 even at the same revision. Neither exchange qualifies physical hardware.
 
 ### Physical campaigns
+
+For stages 62–65 include `target-build` with every physical observation
+or independent reader exchange, including unfinished campaigns. Record
+the build result under `target-sdk`. For a target build add both rows to
+the report header, replacing TAG and SHA with the full tag name and its
+resolved driver commit from the [input table](../prompts/PROGRESS.md#external-inputs).
+
+~~~text
+| Driver | SHA |
+| Driver tag | refs/tags/TAG |
+~~~
+
+The checker compares recorded values. The operator must independently
+resolve the tag, including any annotated tag, and verify its provenance.
+An unfinished source review or host test alone needs no tag or SDK.
 
 Alongside the input block, record the [bench example](../prompts/SILICON.md#bench-firmware)
 path, producing stage, firmware revision, build configuration, actual

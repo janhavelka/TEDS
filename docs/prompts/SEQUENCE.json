@@ -1742,7 +1742,9 @@
       "external_inputs": [
         "onewire-driver",
         "reference-reader",
-        "bench-class-2"
+        "bench-class-2",
+        "onewire-tag",
+        "target-sdk"
       ]
     },
     {
@@ -1765,7 +1767,9 @@
       "external_inputs": [
         "onewire-driver",
         "reference-reader",
-        "bench-maintenance"
+        "bench-maintenance",
+        "onewire-tag",
+        "target-sdk"
       ]
     },
     {
@@ -1787,7 +1791,9 @@
         "1451-4-2004",
         "onewire-driver",
         "reference-reader",
-        "bench-class-1"
+        "bench-class-1",
+        "onewire-tag",
+        "target-sdk"
       ]
     },
     {
@@ -1810,7 +1816,9 @@
       "external_inputs": [
         "onewire-driver",
         "reference-reader",
-        "bench-multi"
+        "bench-multi",
+        "onewire-tag",
+        "target-sdk"
       ]
     },
     {

@@ -37,6 +37,8 @@ Stage 71 owns actual PlatformIO packing and consumer verification.
   when delivered. Verify its consumer uses exactly one supplied driver revision. Record
   the [full reviewed commit and capability tests](SOURCE_MAP.md#onewireeeprom-evidence)
   for each enabled path and any OneWireEEPROM consumer example used from that revision.
+  Bind the [packaged adapters](../reports/index.md#packaged-adapters) to the
+  current reports for every delivered path from 40, 42, 68, 69 and 72.
   The comparison snapshots lack chip access. Record the missing provider or tests
   for that combination and continue the independent core builds.
 - Inspect link maps for disabled, codec-only and integrated clients. A driver-only owner

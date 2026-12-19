@@ -75,7 +75,9 @@ owner. Stage 63 alone adds separately authorized maintenance to the
 stage 62 setup. Stage 66 audits the delivered builds and captures.
 
 Before a run pin an actual OneWireEEPROM tag in the example and resolve
-it to the full commit. Match it to the [host tests](SOURCE_MAP.md#onewireeeprom-evidence)
+it to the full commit. Record `onewire-tag` and `target-sdk` in the
+[input table](PROGRESS.md#external-inputs). Match the commit to the
+[host tests](SOURCE_MAP.md#onewireeeprom-evidence)
 and the reviewed `onewire-driver` input. If it differs, review and retest
 that commit first. Record the tag, commit, test results, example revision,
 build configuration, fixture and independent reader in the

@@ -43,6 +43,9 @@ evidence. Use the actual pinned driver, including the test transport, for suppor
   effects across restart. Require durable recording before each attempt and closure
   only after driver resolution, exact readback and applicable integrity and format
   checks. Keep chip recovery with OneWireEEPROM. Reject on-media commit markers.
+  Inject a changed unit during persistence and before the final conditional
+  comparison. Check the driver never stages stale bytes. Reject blank claims
+  with an unknown erased value, even with repeated reads and a valid ROM CRC.
 - Audit multi-node, application-register and draft paths independently when available.
   Prove read-only paths cannot escalate. Inspect both public APIs and command traces.
   Neither the core nor adapter exposes a lock operation, stage 72 is read-only and

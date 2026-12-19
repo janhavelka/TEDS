@@ -20,11 +20,13 @@ Use the applicable primary document for protocol and format semantics.
 ## OneWireEEPROM evidence
 
 The comparison above, the [audit snapshot](https://github.com/janhavelka/OneWireEEPROM/tree/f031bcdcccf28a42dd489a7d7bd775fadac93677)
-and the [consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md#blank-state-and-bench-ownership)
+and the [original consumer comparison](https://github.com/janhavelka/OneWireEEPROM/blob/76d1482533174fcdb73bd8a89a4aa728b1bdc642/docs/consumer-integration.md#blank-state-and-bench-ownership)
 are references only. The [P6 comparison](../reports/pre/P6.md#driver-and-campaign-inputs)
 found only ROM and CRC helpers in `include/OneWireEEPROM` and `src`
 at [the P5 review](https://github.com/janhavelka/OneWireEEPROM/tree/ed519a29508e44e0151ac26157908c294d052dae)
-and the local sibling P6 revision.
+and at the [published consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md).
+Use its blank-state rules, per-unit handoff and release checklist for
+comparison. The driver operations described there remain planned.
 The checker rejects those known revisions as `onewire-driver`. A different
 hash still needs capability tests. The [documentation follow-up](../reports/pre/P6.md#onewireeeprom-follow-up)
 tracks reciprocal links separately (TEDS-D056).

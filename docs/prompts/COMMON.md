@@ -50,8 +50,10 @@ another check failed or was blocked. The checker skips the stage if all
 remaining options require unavailable inputs.
 Keep 11–13, the raw inspector and projection independent of normative access.
 Class 1 electrical review needs IEEE 1451.4-2004 even on the raw path.
-Run editor and bench campaigns separately. Bind each physical report to
-its [campaign inputs](../reports/index.md#physical-campaigns).
+Run editor and bench campaigns separately. Bind physical observations to
+the [campaign inputs, tagged driver and target build](../reports/index.md#physical-campaigns).
+Adapter host tests need a reviewed driver commit and the corresponding
+capability tests. A release tag is required only for bench firmware.
 Every claimed class requires its prerequisites and applicable inputs,
 including on unfinished reports.
 

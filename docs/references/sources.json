@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_date": "2026-12-18",
+  "review_date": "2026-12-19",
   "normative_teds_full_text_available": true,
   "sources": [
     {
@@ -17,7 +17,7 @@
       "title": "DS2431",
       "edition": "Rev 16, May 2021",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS2431.pdf",
-      "use": "Initial chip profile and reliability baseline. Pages 1, 5 and 7 show four 32-byte user pages."
+      "use": "Pages 1, 5 and 7 show four 32-byte user pages. Factory data are undefined (p. 7). Read Memory supplies no payload CRC (pp. 12, 21)."
     },
     {
       "id": "DS24B33",
@@ -25,7 +25,7 @@
       "title": "DS24B33 and DS24B33A",
       "edition": "Rev 6, September 2024",
       "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS24B33.pdf",
-      "use": "Pages 1–4 and 6. Sixteen 32-byte pages. Check electrical limits separately for the original chip and the A variant."
+      "use": "Pages 1–4 and 6. Sixteen 32-byte pages. Check electrical limits separately for the original chip and the A variant. For the original, the memory map gives no erased-byte guarantee (p. 8) and Read Memory supplies no payload CRC (pp. 12–13, 22)."
     },
     {
       "id": "IEEE1451-4",

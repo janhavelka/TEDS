@@ -35,14 +35,15 @@ both archives, the host matrix and all four SDK links locally. The
 [remote review](../../reports/pre/P5.md#remote-review-on-2026-12-19)
 identified a missing Graphviz dependency in the API documentation job.
 
-The [P6 review](../../reports/pre/P6.md) checked `e0729bc`, distinguished
-ISO publication events from IEEE dates, traced the P1451.2 withdrawal
-and tested rejection of the known ROM/CRC-only revisions as drivers.
-P6 covers TEDS only. The [OneWireEEPROM follow-up](../../reports/pre/P6.md#onewireeeprom-follow-up)
-records a separate local alignment commit. Publication and pin review
-remain with the sibling maintainer and do not gate stage 1.
+The [P6 review](../../reports/pre/P6.md) stopped at `77fe97a` after
+checking `e0729bc`. The [manual review](../../reports/pre/P6.md#manual-review-on-2026-12-19)
+verified both AN11E readings and completed the checks for driver
+capabilities, packaging, tagged firmware and target builds. The
+[OneWireEEPROM follow-up](../../reports/pre/P6.md#onewireeeprom-follow-up)
+confirmed publication. The sibling maintainer owns the next documentation
+pin update. It does not gate stage 1.
 
-These rows track package work. Only the matching Git trailers establish
-that AgentCore audited and committed a package. Where a run stops, review
+These rows track package work. Git trailers track runner state. The
+reports distinguish manual recovery from an uninterrupted run. Review
 the diff and report before accepting a completion marker. Keep numbered
 [stage progress](../PROGRESS.md) separate.

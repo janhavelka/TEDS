@@ -189,10 +189,10 @@ The [release check](VERIFICATION.md#release-scope) runs separately from 67.
 | Gate 58 | bridge-editors | — | — | — |
 | Gate 59 | template-editors | — | — | — |
 | Gate 61 | remote-ci | — | — | Required |
-| Gate 62 | onewire-driver, reference-reader, bench-class-2 | — | — | — |
-| Gate 63 | onewire-driver, reference-reader, bench-maintenance | — | — | — |
-| Gate 64 | 1451-4-2004, onewire-driver, reference-reader, bench-class-1 | — | — | — |
-| Gate 65 | onewire-driver, reference-reader, bench-multi | — | — | — |
+| Gate 62 | onewire-driver, reference-reader, bench-class-2, onewire-tag, target-sdk | — | — | — |
+| Gate 63 | onewire-driver, reference-reader, bench-maintenance, onewire-tag, target-sdk | — | — | — |
+| Gate 64 | 1451-4-2004, onewire-driver, reference-reader, bench-class-1, onewire-tag, target-sdk | — | — | — |
+| Gate 65 | onewire-driver, reference-reader, bench-multi, onewire-tag, target-sdk | — | — | — |
 | Gate 66 | bench-records | 40, 57, 58, 59, 60, 62, 63, 64, 65 | reader-captures, firmware-binding | — |
 | Gate 67 | — | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 73, 37, 38, 39, 40, 68, 72, 41, 42, 69, 43, 44, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 71, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 | storage-verdict, edition-verdict, packaging, consumer-handoff | — |
 
@@ -206,4 +206,4 @@ covers only its [verified portions or template handoffs](../reports/index.md).
 | Subject | Required classes | Stage IDs |
 | --- | --- | --- |
 | Feature software | host-test | 11, 12, 13, 10, 74, 75, 76, 15, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 36, 73, 37, 38, 39, 40, 68, 72, 42, 69, 43, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 60 |
-| Feature physical | physical-test, independent-interoperability | 62, 63, 64, 65 |
+| Feature physical | physical-test, independent-interoperability, target-build | 62, 63, 64, 65 |

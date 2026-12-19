@@ -29,7 +29,7 @@ INPUTS = {
     "1451-0-2007", "1451-0-2024", "1451-4-2004", "21450-2010", "21451-4-2010",
     "peer-at21cs11", "peer-tmp1x2", "peer-tmp11x", "peer-onewire",
     "tooling-tmp1x2", "tooling-tmp11x", "onewire-profile",
-    "onewire-driver", "driver-multi", "driver-write", "driver-register",
+    "onewire-driver", "onewire-tag", "driver-multi", "driver-write", "driver-register",
     "platformio", "target-sdk", "remote-ci",
 }
 FIXTURE_INPUTS = {
@@ -41,10 +41,12 @@ FIXTURE_INPUTS = {
     "bench-records", "reference-reader",
 }
 LOCAL_STARTS = {1, 2, 39}  # Local work alone cannot deliver a peer comparison.
+ADAPTER_TESTS = {40: "onewire-driver", 42: "driver-write", 68: "driver-multi",
+                 69: "driver-write", 72: "driver-register"}
 CI_CHECKPOINTS = {71, 61}
 RELEASE_GATE = {"depends_on": [34, 61, 70, 71], "hardware": 66}
 FEATURE_CLASSES = {"software": ("host-test",),
-                   "physical": ("physical-test", "independent-interoperability")}
+                   "physical": ("physical-test", "independent-interoperability", "target-build")}
 SHA = r"(?!0{40}$)[a-f0-9]{40}"
 DIGEST = r"(?!0{64}$)[a-f0-9]{64}"
 # ROM and CRC helpers only. See the comparisons in docs/reports/pre/P6.md.
@@ -56,6 +58,10 @@ COMPARISON_ONLY_DRIVERS = {
     "bf5a5a699a8e19072125051d5d428c6f0945eabe",
     "ed519a29508e44e0151ac26157908c294d052dae",
     "27713de639fb270d312f1395842c87fc56898b6a",
+    "9a28cef7d8bb967a0b6ce43ed842b741bb1861b3",
+    "2a2136edebfd0483d7107dee753c47d7033418d3",
+    "ca96fa19859006649a3864ebc4720ff3c8323715",
+    "9c7181de8ba2a983463f076a66a08de6aea36f49",
 }
 
 
@@ -133,6 +139,17 @@ def availability_table(progress):
                     "onewire-driver: need a reviewed chip-access revision")
             driver = reference
     require(missing.keys() == INPUTS | FIXTURE_INPUTS, "incomplete external input table")
+    # A capability tested at another revision cannot qualify this driver.
+    # Keep unrelated work available when a single path needs retesting.
+    for key in set(ADAPTER_TESTS.values()) - {"onewire-driver"}:
+        if key in permitted and permitted[key] != [driver]:
+            missing[key] = "need tests at the reviewed driver revision"
+    if "onewire-tag" in permitted:
+        ref = permitted["onewire-tag"]
+        if (len(ref) != 2 or ref[1] != driver or not ref[0].startswith("refs/tags/")
+                or "\x00" in ref[0] or subprocess.run(
+                    ["git", "check-ref-format", ref[0]], capture_output=True).returncode):
+            missing["onewire-tag"] = "need a tag resolved to the reviewed driver revision"
     return missing, driver, permitted
 
 
@@ -165,6 +182,8 @@ def evidence_inputs(stage, report):
                 skipped.update(key for key in inputs if key.startswith("bench-"))
         if "target-build" not in classes:
             skipped.update(("target-sdk", "remote-ci"))
+        if not classes.intersection(FEATURE_CLASSES["physical"]):
+            skipped.add("onewire-tag")
     inputs = [key for key in inputs if key not in skipped]
     if "target-build" in classes and n != 61 and "target-sdk" not in inputs:
         inputs.append("target-sdk")
@@ -185,6 +204,12 @@ def check_gates(stage, earlier):
             f"{n}: invalid partial start")
     if n == 64:
         require("1451-4-2004" in inputs, "64: missing Class 1 source")
+    if stage["kind"] == "physical":
+        require({"onewire-driver", "onewire-tag", "target-sdk"} <= set(inputs),
+                f"{n}: missing bench firmware inputs")
+    if n in ADAPTER_TESTS:
+        require({"onewire-driver", ADAPTER_TESTS[n]} <= set(inputs),
+                f"{n}: missing driver capability")
     require(stage.get("ci_checkpoint", False) is (n in CI_CHECKPOINTS),
             f"{n}: invalid CI checkpoint")
     if stage["kind"] == "audit":
@@ -248,6 +273,8 @@ class Report:
     ci: dict
     driver: str
     campaign: dict
+    tag: str
+    adapters: dict
 
 
 def required_classes(stage):
@@ -274,7 +301,7 @@ def check_report(docs, stage, cell, indexed):
     path = docs / "reports" / filename
     if cell == "NOT_STARTED":
         require(not path.exists() and n not in indexed, f"{n}: unexpected report")
-        return Report(cell, "", set(), [], {}, {}, {}, {}, "", {})
+        return Report(cell, "", set(), [], {}, {}, {}, {}, "", {}, "", {})
     state = cell.split()[0]
     require(state in STATES - {"NOT_STARTED"} and
             cell == f"{state} [report](../reports/{filename})", f"{n}: invalid progress status or link")
@@ -282,10 +309,11 @@ def check_report(docs, stage, cell, indexed):
     text = path.read_text(encoding="utf-8")
     require(text.splitlines()[:1] == [f"# Prompt {n} — {stage['title']}"], f"{n}: report title")
     header = text.split("\n## ", 1)[0]
-    pairs = list(rows(header, r"Stage|Status|Revision|Outputs|Checks|Classes|Driver"))
+    pairs = list(rows(header, r"Stage|Status|Revision|Outputs|Checks|Classes|Driver|Driver tag"))
     require(all(len(r) == 2 for r in pairs), f"{n}: report fields")
     fields = dict(pairs)
-    require(len(fields) == len(pairs) == 6 + ("Driver" in fields), f"{n}: report fields")
+    require(len(fields) == len(pairs) == 6 + len(fields.keys() & {"Driver", "Driver tag"}),
+            f"{n}: report fields")
     revision = fields.get("Revision", "")
     require(fields.get("Stage") == str(n) and fields.get("Status") == state and
             fields.get("Outputs") == artifacts(stage["produces"]), f"{n}: report identity")
@@ -304,8 +332,10 @@ def check_report(docs, stage, cell, indexed):
             ("independent-interoperability" not in classes or exchange),
             f"{n}: unsupported evidence class")
     classes = set(classes)
-    require("Driver" not in fields or (classes and "onewire-driver" in stage.get("external_inputs", [])),
+    require("Driver" not in fields or (classes and (n == 56 or "onewire-driver" in stage.get("external_inputs", []))),
             f"{n}: unexpected driver revision")
+    require("Driver tag" not in fields or (physical and classes.intersection(FEATURE_CLASSES["physical"])),
+            f"{n}: unexpected driver tag")
     sections = ["Evidence", "Review", "Next action"]
     if state == "CLOSED":
         sections.append("Owner decision")
@@ -317,6 +347,8 @@ def check_report(docs, stage, cell, indexed):
     scope = report_block(text, evidence, n, "audit-scope") or {}
     ci = report_block(text, evidence, n, "remote-ci") or {}
     campaign = report_block(text, evidence, n, "campaign-inputs") or {}
+    adapters = report_block(text, evidence, n, "adapter-inputs") or {}
+    require(not adapters or (n == 56 and classes), f"{n}: unexpected adapter inputs")
     if records and stage.get("template_ids"):
         require(checks == "PASS" and (state == "COMPLETE" or
                 (state == "PARTIAL" and len(stage["template_ids"]) > 1)),
@@ -325,7 +357,8 @@ def check_report(docs, stage, cell, indexed):
     # A class claims evidence even if other checks failed or work stopped.
     if classes:
         ref = {"revision": revision, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
-    return Report(state, checks, classes, records, portions, ref, scope, ci, fields.get("Driver", ""), campaign)
+    return Report(state, checks, classes, records, portions, ref, scope, ci,
+                  fields.get("Driver", ""), campaign, fields.get("Driver tag", ""), adapters)
 
 
 def template_inventory(root):
@@ -381,6 +414,8 @@ def check_portions(root, stage, report, inputs, permitted):
         return
     require(portions, f"{n}: missing or unexpected verified portions")
     keys = set(inputs) & (FIXTURE_INPUTS | {"target-sdk"})
+    if n in ADAPTER_TESTS and "host-test" in report.classes:
+        keys.add(ADAPTER_TESTS[n])
     if "start_options" in stage and n not in LOCAL_STARTS:
         # A partial start may omit inputs. The full set comes from the plan,
         # independently of the keys that the report chose to publish.
@@ -726,6 +761,8 @@ def validate(root, release=None, claims_for_release=None, stale=None):
         # Review subjects can follow an audit in the execution sequence.
         # Order validation only. Optional subjects need no completion status.
         evidence_order.add(n, *deps, *stage.get("requires_any", []), *stage.get("audits", []))
+        if n == 56:
+            evidence_order.add(n, *ADAPTER_TESTS)
         if report.records and "template_ids" not in stage:
             evidence_order.add(n, *template_producers)
             if n == 59 and 33 in links:
@@ -741,6 +778,9 @@ def validate(root, release=None, claims_for_release=None, stale=None):
                     or ("template_ids" in stage and report.records)):
                 absent = required_classes(stage) - report.classes
                 require(not absent, f"{n}: missing evidence class {', '.join(sorted(absent))}")
+            if stage["kind"] == "physical" and report.classes.intersection(
+                    {"physical-test", "independent-interoperability"}):
+                require("target-build" in report.classes, f"{n}: missing evidence class target-build")
             require(bool(report.scope) == (report.state == "COMPLETE" and "audits" in stage),
                     f"{n}: missing or unexpected audit scope")
             require(bool(report.ci) == (report.state == "COMPLETE" and n in CI_CHECKPOINTS),
@@ -758,6 +798,13 @@ def validate(root, release=None, claims_for_release=None, stale=None):
                 require(not gaps, f"{n}: {', '.join(gaps)}")
                 if "onewire-driver" in stage.get("external_inputs", []):
                     require(report.driver == driver, f"{n}: stale driver revision")
+                if "onewire-tag" in inputs:
+                    require(report.tag == permitted["onewire-tag"][0], f"{n}: missing or stale driver tag")
+                if n == 56:
+                    expected = {str(d): delivered[d] for d in ADAPTER_TESTS if d in delivered}
+                    if report.state == "COMPLETE" or report.adapters or report.driver:
+                        check_references(n, "review adapter inputs", report.adapters, expected)
+                        require(report.driver == (driver if expected else ""), "56: stale driver revision")
                 needed = [d for d in stage["depends_on"] if status[d] != "COMPLETE"]
                 require(available(stage, status, selected),
                         f"{n}: incomplete prerequisite {needed or requirement_label(stage)}")

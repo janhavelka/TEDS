@@ -58,7 +58,10 @@ One verified member never supplies another ID or branch.
   additionally requires 34's full `audit-2004-codec` verdict. Raw parity
   alone does not require the full logical implementation. Stage 64 uses the
   independent constant-current fixture capture and identity alongside 40.
-- Stages 62–65 record the [reports and handoffs](../reports/index.md#physical-campaigns)
+- Stage 56 records the [packaged adapters](../reports/index.md#packaged-adapters)
+  and their test reports at one driver commit. Repeat the matrix for any
+  addition, withdrawal or changed evidence before 71 and 61.
+- Stages 62–65 record the [tag, build and handoffs](../reports/index.md#physical-campaigns)
   used in each campaign. Stage 63 includes the plan from 41 that the
   writer uses. Stage 65 includes the mapping from 37 that the adapter uses.
   Stage 66 reviews the current campaign reports and their selected template
