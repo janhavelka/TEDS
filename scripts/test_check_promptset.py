@@ -1304,6 +1304,20 @@ def main():
         run("wrong hardware revision", args=[*release, "64"], diagnostics=["needs stage 66"])
         history({s["id"]: "COMPLETE" for s in stages})
         run("all finished", "Next candidate: none. All stages complete")
+        # A stale downstream digest must not mask acceptance of the wrong
+        # set of checks in the review itself.
+        for stage in stages:
+            if "minimum_review" not in stage:
+                continue
+            n = stage["id"]
+            checks = {key: proof(key) for key in stage["minimum_review"]}
+            diagnostic = [f"{n}: need evidence for {stage['minimum_review']}"]
+            for key in checks:
+                omitted = {k: v for k, v in checks.items() if k != key}
+                reject(path_for(n), json.dumps(checks), json.dumps(omitted),
+                       f"{n}: omitted minimum review key {key}", diagnostic)
+            reject(path_for(n), json.dumps(checks), json.dumps(dict(checks, extra=proof("extra"))),
+                   f"{n}: unexpected minimum review key", diagnostic)
         print(f"PASS: {count} prompt metadata, evidence and resume checks")
 
 

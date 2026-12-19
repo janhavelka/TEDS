@@ -22,6 +22,8 @@ See the [P2 report](../../reports/pre/P2.md) for the verification scope.
 P3 reached review with uncommitted changes. A separate audit checked the
 runner's work, corrected the editor, consumer and adapter evidence gates
 and repeated the [package checks](../../reports/pre/P3.md#verification).
+The [recheck](../../reports/pre/P3.md#audit-recheck-on-2026-12-19) added
+the missed regressions for missing and extra review keys.
 
 The [P4 review](../../reports/pre/P4.md#review-of-the-first-p4-commit)
 checked `971e82c` and clarified physical page addressing, recovery after
