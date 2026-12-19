@@ -17,8 +17,9 @@ independent of class grammars, 2024 topology and module captures.
 Check the envelope clauses in the authorized editions using [the format notes](../ieee1451-0.md).
 The caller's edition alone selects four identifier octets for 1451.0-2007
 (Table 41), 21450 and 1451.5, or five for 1451.0-2024 (Table 11).
-Keep ISO dispatch disabled until stage 49 proves parity. Stage 77 owns 2024
-module evidence. No 2024 topology or independent module capture gates this module.
+Exercise both IEEE 1451.0 shapes here. Enable ISO dispatch only after stage
+49 proves parity and 1451.5 dispatch only with stage 52's reviewed PHY evidence.
+Stage 77 owns 2024 topology and module captures, neither of which gates this module.
 
 ## Complete implementation work
 
@@ -28,6 +29,10 @@ module evidence. No 2024 topology or independent module capture gates this modul
 - Bound the image from the first length octet through the checksum. Supply
   D043's companion access code, channel, text attribute and reported size.
   Report missing metadata and reject conflicting extents without inference.
+- Check the [envelope](../ieee1451-0.md#envelope) length before adding the
+  four length octets. It already includes the two checksum octets. Cover the
+  length field in the checksum. Read the identifier's own one-octet length
+  before using its declared width for subsequent tuple lengths.
 - Expose iteration only for declared tuple spans. Leave text directories,
   untagged blocks, raw names and opaque manufacturer data to each class
   (TEDS-S040). Neither 1451.7 nor 21451-7 uses this module.
@@ -39,6 +44,8 @@ wrong widths, length overflow, bad checksum, malformed tuple extent, unknown
 ordered tuples, unavailable metadata and short output. Prove content cannot
 switch editions, failed operations preserve outputs and the module builds
 with every class codec disabled.
+Include a length smaller than the checksum, a declared maximum UInt32 length
+on a 32-bit host, and conflicting access and identifier classes.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

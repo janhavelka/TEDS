@@ -18,11 +18,12 @@ Inspect the reviewed node rules, read adapter and connection contract. Record
 `driver-multi` results for per-ROM region reads with the real driver on its test
 transport at the [stage 40 commit](SOURCE_MAP.md#onewireeeprom-evidence).
 Use an independently sourced multi-node fixture for the chosen edition. IEEE 1451.4-2004 defines
-the node rules in 4.2.2, 6.3–6.4 and Figures 5–6 (TEDS-S032): there is no terminator,
-reading ends with the Node-List node, and first values 4 and 16383 mark continued and
-skipped node memory. The count is the number of listed URNs, excluding the list node, and
-a mismatch fails; data after the list in the list node is preserved and not assembled
-(TEDS-D035).
+the node rules in 4.2.2, 6.3–6.4 and Figures 5–6 (TEDS-S032). First values
+4 and 16383 mark continued and skipped node memory. Apply the
+[stage 37 mapping](37_multi-node-mapping.md). The count is the number
+of listed URNs, excluding the list node. Reject a mismatch. Preserve data
+after the list without appending it. Assemble listed nodes in order through
+the last listed node. There is no terminator (TEDS-D035).
 
 ## Complete implementation work
 
@@ -30,9 +31,12 @@ a mismatch fails; data after the list in the list node is preserved and not asse
   ROM type for every node. Retain its `ReadStatus`, count, original diagnostics and
   repeated-read comparison per binding. Keep node-list URNs and ROM associations
   separate from Basic identity.
-- Define a bounded plan mapping each logical extent to the owner, port, ROM, exact profile,
-  region, offset and expected source and configuration generations. Reject missing or
-  duplicate bindings, cycles, aliases and illegal page ranges before publishing any result.
+- Define a bounded plan mapping each logical extent to the owner, port, route,
+  binding epoch, ROM, exact profile, region, offset and expected connection
+  and configuration generations. Reject missing or duplicate bindings,
+  cycles, aliases and illegal page ranges before publishing any result.
+  Reject any node requiring an unsupported region or checksum mapping.
+  Never treat a node with an application register as ordinary memory alone.
 - Run in the existing owner context. Use one absolute time budget, bounded locks in a
   documented order and no recursive acquisition. Keep one stable capture of each region.
   Recheck all generations including the first after the last transfer. Require a coherent
@@ -48,7 +52,9 @@ a mismatch fails; data after the list in the list node is preserved and not asse
 
 ## Verification and exit criteria
 
-Alternate two separate sensors and a split record. Change node one during the last read.
+Alternate two separate sensors and a split record. Discover the list node first
+and last. Verify identical assembly in list order and exclude a plausible
+payload after the list. Change node one during the last read.
 Inject a bad final page, reused ROM on another port, exhausted budget, reconfiguration
 and a checksum-valid node with a pending or unreadable owner record.
 Prove no partial publication, escaped lease, traffic on the wrong bus or program command. Feed

@@ -46,6 +46,8 @@ evidence. Use the actual pinned driver, including the test transport, for suppor
   Inject a changed unit during persistence and before the final conditional
   comparison. Check the driver never stages stale bytes. Reject blank claims
   with an unknown erased value, even with repeated reads and a valid ROM CRC.
+  For delivered writers verify that known valid records remain editable
+  under separate authorization.
 - Audit multi-node, application-register and draft paths independently when available.
   Prove read-only paths cannot escalate. Inspect both public APIs and command traces.
   Neither the core nor adapter exposes a lock operation, stage 72 is read-only and
@@ -68,7 +70,11 @@ Require fresh authorization, target checks, resolution of driver effects and
 explicit reconciliation of the exact approved or original image after
 interruption (TEDS-D058). Check separate authorization for
 restoration. Interrupt it and check both sets of attempts survive restart.
-Verify that a proven blank restoration never becomes a trusted snapshot.
+Only when 69 is available test a proven blank restoration. Verify that
+it never becomes a trusted snapshot. Otherwise require refusal of that path.
+Check the [driver recovery limits](../consumer-integration.md#driver-handoff-and-recovery)
+against the exact interrupted unit, including a temporary page 0. Trace each
+request and wear debit. Check that reboot cannot reset a recovery limit.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

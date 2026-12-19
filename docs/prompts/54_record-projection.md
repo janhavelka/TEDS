@@ -31,9 +31,11 @@ existing raw foundation alone.
 
 ## Verification and exit criteria
 
-Test equal dimensions with different measurands, swapped actuator direction, name changes,
-absent calibration and opaque records. Compare raw exports byte for byte and verify expired or
-replaced source data cannot be presented as current.
+On the raw path compare opaque exports byte for byte, report absent fields
+and verify expired or replaced source data cannot be presented as current.
+Test equal dimensions with different measurands, swapped actuator direction,
+name changes and absent calibration using the corresponding verified producer
+when available. Keep each unavailable binding explicit.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

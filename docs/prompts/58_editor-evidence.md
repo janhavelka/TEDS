@@ -7,8 +7,7 @@ Consumes: `bridge-33`, `lossless-record-editor`.
 
 ## Objective and boundaries
 
-Establish an independently reproducible read and export path for the first supported sensor
-type.
+Verify reading, unchanged export and edited re-import of template 33 with two independent editors.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R006, TEDS-R007, TEDS-R009, TEDS-R014, TEDS-R015, TEDS-R023
 
@@ -19,9 +18,15 @@ Record tools, versions, edition, enabled options and permission for each image.
 
 ## Complete implementation work
 
+- For each selected bridge branch require matching stage 15 decode and encode
+  [handoffs](../reports/index.md#bridge-editor-exchange) tested by the stage 33
+  editor. If 33 tested a different sensor or branch, refresh the sizing and
+  editing evidence first. Bind the exchange to the tested reports in
+  [campaign inputs](../reports/index.md#campaign-inputs).
 - Compare raw fields, branch selection, numeric tolerances and exact meaningful length from
-  both sources. Export one edited copy, reopen it in each external tool and compare both
-  expected values and unchanged opaque regions.
+  both sources. Make a permitted change on a fully validated record for
+  each selected branch. Reopen the result in both tools. Check the expected
+  value and every unchanged bit. Test opaque export separately from editing.
 - Keep original images local where restricted. Publish permitted hashes or test recipes,
   provenance and observed outcomes. Separate independent validations from synthetic regression
   tests.

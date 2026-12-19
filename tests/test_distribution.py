@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify real packages against the permitted paths in a dirty source snapshot."""
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -118,8 +119,9 @@ def check_regressions(base, stage, expected, files, *, component=False):
     reject(entries + [("src/untracked.cpp", b"untracked")], "unexpected archive member")
     reject(entries + [("../README.md", b"unsafe")], "unexpected archive member")
     reject(entries + [entries[0]], "duplicate archive member")
-    reject([(name, data + b"\n" if name == header else data) for name, data in entries],
-           "altered archive member")
+    for changed in (header, "src/ReadSource.cpp"):
+        reject([(name, data + b"\n" if name == changed else data) for name, data in entries],
+               f"altered archive member: {changed}")
 
 
 def platformio(base):
@@ -155,6 +157,7 @@ def platformio(base):
     program = "program.exe" if os.name == "nt" else "program"
     run(str(build_dir / "native" / program), cwd=client)
     print(f"Verified {len(expected)} PlatformIO members and ran the isolated client.")
+    print(f"archive_sha256={hashlib.sha256(archive.read_bytes()).hexdigest()}")
 
 
 def esp_component(base):
@@ -185,6 +188,7 @@ def esp_component(base):
         path.write_bytes(data)
     shutil.copytree(component / "examples", base / "client")
     print(f"Verified {len(expected)} ESP-IDF component members; client is in {base / 'client/esp-idf'}.")
+    print(f"component_sha256={hashlib.sha256(archive.read_bytes()).hexdigest()}")
 
 
 def main():

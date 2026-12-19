@@ -13,8 +13,9 @@ Strengthen the current primitive implementations without assigning unreviewed fi
 
 ## Source audit
 
-Inspect src/BitStream.cpp, src/BasicTEDS.cpp, src/Prefix.cpp and tests/test_foundation.cpp.
-Use independently calculated byte and bit boundaries.
+Inspect src/BitStream.cpp, src/BasicTEDS.cpp, src/Prefix.cpp and the existing
+foundation, reader and boundary tests. Use independently calculated byte
+and bit boundaries.
 
 ## Complete implementation work
 
@@ -24,14 +25,19 @@ Use independently calculated byte and bit boundaries.
 - Add a bounded fuzz harness outside the core, retain minimized seeds and fix discovered
   failures. Exercise explicit meaningful bit counts separately from backing-byte length.
 - Use distinct examples for the same bytes presented with different meaningful bit limits.
-  Check all raw manufacturer patterns and first-template IDs. Include empty data, all-zero
+  Check all raw manufacturer patterns. For an ordinary manufacturer and
+  selector zero, test both inspectors over all 256 IDs. Require the raw ID,
+  `StandardTemplate` at bit 74 and `templateIdOutOfRange` exactly outside
+  25–43. Check that other stops clear the flag. Include empty data, all-zero
   data with a valid checksum and a selector-like pattern beyond the supplied boundary.
 
 ## Verification and exit criteria
 
-Sweep bit positions and field widths including 0 and 64. Cover every truncation of the worked
-74-bit prefix, unknown IDs, maximum sizes and wrong editions. Check canaries, unchanged
-outputs and deterministic diagnostics under sanitizers.
+Sweep bit positions and field widths including 0 and 64. Cover every cut of
+the worked 74-bit prefix. An exact 64-bit limit yields `BasicOnly`. Missing
+field bits return `Truncated` at the field start and index. Check maximum
+sizes, `UnsupportedEdition` and `BufferTooSmall` for short writes. Verify
+canaries, unchanged failure outputs and deterministic diagnostics under sanitizers.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

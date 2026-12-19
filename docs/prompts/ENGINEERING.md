@@ -1,9 +1,10 @@
 # Codec invariants
 
 1. Bind source, edition, bit limit and layout explicitly. On a physical port
-   bind its identity, ROM, exact profile and both connection and configuration
-   generations. Recheck them at transfer boundaries, before publication and at
-   use. Serialize source changes or detect content revisions. A failed transfer
+   bind its identity, route, bus binding epoch, ROM, exact profile and both
+   connection and configuration generations. Recheck them at transfer boundaries,
+   before publication and at use. Serialize source changes or detect content
+   revisions. A failed transfer
    leaves its output view unchanged. Discard dirty scratch and never treat an
    older view as fresh. Preserve a completely captured but corrupt original
    separately for diagnosis.
@@ -58,7 +59,10 @@
    for ordinary and extension writes (TEDS-D038, TEDS-D058). No on-media
    commit marker. Before mutation the owner durably records the target,
    original and approved bytes and pending operation. Persist each possible
-   attempt before issue and retain uncertain effects across restarts. Verify
+   attempt and wear debit before issue. Persist its outcome before advancing.
+   Retain uncertain effects and attempt limits across restarts. Apply
+   [driver recovery rules](../consumer-integration.md#driver-handoff-and-recovery)
+   to the interrupted unit's intended bytes, including temporary writes. Verify
    full readback in one stable generation byte for byte against the immutable
    approved copy, never a digest or recomputed image (TEDS-D054). Require
    integrity and format checks and resolved driver effects before closure.

@@ -19,8 +19,11 @@ evidence where present.
 ## Complete implementation work
 
 - Run stage 2's `host-test-entry`. Consume stage 71's `platformio-distribution`
-  report, matching the exact revision, archive digest, tool pin and external client run.
-  A different revision or package requires a fresh run.
+  report. Match the exact revision, tool pins, client results and
+  [two archive digests](../reports/index.md#remote-checkpoints) from the
+  PlatformIO and ESP-IDF jobs. Keep the report digest in `distribution_sha256`
+  separate from `archive_sha256` and `component_sha256`. Repeat 71 before 61
+  if either archive or the tested revision changes.
 - Preserve current native, sanitizer, metadata, distribution and target checks. CI
   includes a 32-bit host build and Clang (TEDS-D055). Register the new fixture and
   negative tests with explicit inputs. Keep licensed data, proprietary editors
@@ -33,9 +36,10 @@ evidence where present.
 
 ## Verification and exit criteria
 
-Verify terminal results for the exact SHA. Introduce a broken metadata link in an isolated
-test and prove it is detected. No skipped test, old build or hypothetical target qualifies a
-new feature.
+Verify terminal results for the exact SHA. In isolated cases break a
+metadata link, omit each archive digest and change each digest separately
+at the same SHA. Prove each invalidates the affected checkpoint. No skipped
+test, old build or hypothetical target qualifies a new feature.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

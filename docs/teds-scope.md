@@ -146,19 +146,13 @@ legacy formats, interface extensions and unfinished projects. Codec completeness
 must be claimed per edition and feature; the repository name does not assert
 support for every standard.
 
-The steps below group the work by subject. The
-[stage sequence](prompts/SEQUENCE.json) is the only execution order
-(TEDS-D052).
-
-1. Complete offline format primitives and independent image fixtures. Develop exact DS2431 and original DS24B33 chip access in OneWireEEPROM in parallel; offline codec development does not wait for chip I/O.
-2. Create the edition/requirement/test inventory from the normative sources.
-   Licensed copies are held by the owner and kept outside the repository.
-3. Implement independent 1451.4 image handling and the baseline template families and reviewed extensions.
-4. Add physical storage mappings, offline tooling and the optional driver adapter.
-5. Qualify each [bench setup](prompts/SILICON.md#bench-firmware) independently.
-   The first eligible campaign among 62, 64 and 65 supplies the example.
-   Maintenance in 63 requires 62 and separate authorization.
-6. Extend the standards catalogue with separate common-function and other codecs.
+The [roadmap](roadmap.md) groups the product milestones. The
+[stage sequence](prompts/SEQUENCE.json) alone orders execution (TEDS-D052).
+Offline codecs can proceed independently of chip access in OneWireEEPROM.
+The owner keeps licensed copies outside the repository. Qualify each
+[bench setup](prompts/SILICON.md#bench-firmware) independently. The first
+eligible campaign among 62, 64 and 65 supplies the example. Maintenance
+in 63 requires 62 and separate authorization.
 
 Library support and hardware selection remain separate. Supporting a shorter-life
 memory for interoperability does not select it for a consumer product. Initial

@@ -34,9 +34,13 @@ confirmed.
   reviewed stage 14 binding. Check the revision after lookup by edition,
   owner and template ID. Reject ambiguity and conflicting registrations.
   Never allocate a purported IEEE identity locally.
+- Use the reviewed owner's description file for the manufacturer template
+  ID width (7.2.2). Stop before an unproven ID. For 16382 require the
+  caller's user definition and matching validation code, including at a
+  special start. Emit 16382 only on an explicit user path (TEDS-D027).
 - Decode and encode reviewed manufacturer and user sections with the lengths the framing
-  defines, access rules, termination and padding. Writers end every record with selector 3
-  and extended selector 1 and fill the rest of the TEDS memory with zero bits. A reader
+  defines, access rules, termination and padding. Emit selector 3 and
+  extended selector 1, any requested 7-bit text, then zero-fill unused bits. A reader
   takes the remaining bits as 7-bit user text, drops trailing zero characters and a final
   zero group shorter than 7 bits, and reports any other remainder as user data
   (TEDS-D029). Preserve original bytes for unsupported sections.
@@ -51,8 +55,11 @@ confirmed.
 ## Verification and exit criteria
 
 Exercise known and unknown definitions, same-number collisions, version changes, malformed
-lengths, special endings and embedded selector-like bits. Verify opaque records export
-byte-for-byte without silent conversion.
+lengths, special endings and embedded selector-like bits. Exercise a
+non-8-bit manufacturer ID, a missing or mismatched user definition or code
+and nonempty user text before zero fill. Use isolated synthetic cases for
+mechanism tests where needed. Verify opaque records export byte-for-byte
+without silent conversion.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -35,6 +35,8 @@ with the heading below. List all declared
 and space. Use only one ID if there is only one output. Describe missing
 outputs in the body. Use `PASS`, `FAIL`, `BLOCKED` or `NOT RUN` for `RESULT`.
 A `COMPLETE` stage requires `PASS` for its assigned checks and evidence.
+Keep the six required fields below. Add the driver, tag and blocked
+remainder fields only as described for their respective stages.
 
 ~~~markdown
 # Prompt N — TITLE
@@ -95,7 +97,7 @@ These are the minimum classes for a `COMPLETE` report.
 | Stages | Required classes |
 | --- | --- |
 | 1, 3, 9 and 66 | `source-review` |
-| 57 and 61 | `host-test, target-build` |
+| 57, 71 and 61 | `host-test, target-build` |
 | 58 and 59 | `independent-interoperability` |
 | 62–65 | `physical-test, independent-interoperability, target-build` |
 | All others | `host-test` |
@@ -114,7 +116,8 @@ Independent reader exchange also needs the reader.
 Stage 64 requires the 2004 text even for an electrical source review.
 Stages 58 and 59 need the applicable editors for independent exchange.
 Stage 57 can record host tests before the SDK is available. Target builds
-need `target-sdk` except for stage 61's remote jobs.
+need `target-sdk` except for completed checkpoints 71 and 61, whose
+remote runs supply the build evidence.
 
 When reporting evidence for a stage using `onewire-driver`, add a `Driver` row with the
 full reviewed OneWireEEPROM commit from the [availability table](../prompts/PROGRESS.md#external-inputs).
@@ -153,7 +156,7 @@ that require independent fixtures (a value other than a dash in the
   Cite the actual tests on the real driver and test transport using local
   evidence files. Record the same full commit for each capability in
   [progress](../prompts/PROGRESS.md#external-inputs).
-- Add `target-sdk` for a target build outside 61. Apply the special rules
+- Add `target-sdk` for each target build reported here. Apply the special rules
   below for 35, 50 and 53.
 - If no keys apply, use only `local`. A driver or a text without fixtures
   still needs access and permission.
@@ -223,6 +226,30 @@ Describe the exact formats, profiles and remaining gaps. Replace each
 example path and DIGEST with the actual file and its SHA-256. If all
 evidence is withdrawn, set `Classes` to `None`, update status and checks,
 remove the block and refresh affected reviews and checkpoints.
+
+## Parity inputs
+
+For each stage 38 host result include one `~~~parity-inputs` block in
+`## Evidence`. Give the tested report revision and digest for stage 8
+and for each additional IEEE operation shared with the ISO edition.
+For raw parity alone use this shape.
+
+````text
+~~~parity-inputs
+{"8": {"revision": "SHA", "sha256": "DIGEST"}}
+~~~
+````
+
+Identify each operation, direction and independent paired test. Use 10
+for identity, 74–76 and 14 for the reviewed core, 23–24 for TDL, 31–33
+for extensions, sizing and editing and 36–37 for special mappings.
+For a template body add 14, its producer and the exact tested
+[handoffs](#template-handoffs). A partial producer can supply just its
+verified members. When citing 32 include a sensor encode row tested
+there. For 33 include a tested sensor pair, since editing re-encodes
+and decodes the changed record. Reserve 34 for a full review with no outstanding gaps
+and all template groups complete. Recheck parity after a change to any
+referenced report. An omitted operation stays disabled under the ISO tag.
 
 ## Packaged adapters
 
@@ -300,7 +327,7 @@ exclusions or gaps respectively. Archive obsolete blocks as prose.
 
 When stage 58 claims `independent-interoperability`, include both the
 decode and encode [handoffs](#template-handoffs) from stage 15 for each
-tested branch of template 33. Select only the tested bridge branches.
+tested branch of template 33. Both rows must appear in 33's editor tests.
 Use stage 59 for other templates. Keep the `bridge-editors` result in
 `verified-portions` and bind the exchange to the tested editor from
 stage 33 using [campaign inputs](#campaign-inputs). These requirements
@@ -363,9 +390,14 @@ contract and the reviews of the raw foundation and mixed-mode core.
 | Campaign | Required reports | Template evidence |
 | --- | --- | --- |
 | Stage 62 | 8, 14, 15, 39, 40 | Selected template 33 decode row |
-| Stage 63 | 8, 14, 32, 33, 39, 40, 41, 42, 62 | Class 2 evidence through 62 and any additional rows used for maintenance |
+| Stage 63 | 8, 14, 32, 33, 39, 40, 41, 42, 62 and applicable inputs below | Paired rows for each branch edited through 41, including at least one sensor on a physical or reader result |
 | Stage 64 | 8, 39, 40 | None for raw comparison. For decoding include each selected decode row, its producer report and 14. |
 | Stage 65 | 8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75 | Selected template 33 decode row |
+
+For 63 include 60 and 43 once the port snapshot is complete. An extension
+campaign must also include 69 and 31. The 69 reference selects that
+additional scope. Without it only generic maintenance may be claimed.
+Check the separate authorization and layout against the actual captures.
 
 Add the reports for any additional template producers used. Copy the
 exact [handoffs](#template-handoffs) into the campaign report. Stage 66
@@ -378,7 +410,9 @@ campaign before reviewing it again.
 
 Stages 71 and 61 require one `~~~remote-ci` block in `## Evidence` on
 completion. Replace the placeholders below with the tested SHA, actual
-Actions run ID and lowercase SHA-256 of the tested package. Include all
+Actions run ID and lowercase SHA-256 of each tested archive. Copy
+`archive_sha256` from the PlatformIO log and `component_sha256` from
+the ESP-IDF component log of the same run. Include all
 required jobs and link their terminal results in the report. This example
 shows checkpoint 71 before delivery of the driver binding.
 
@@ -390,6 +424,7 @@ shows checkpoint 71 before delivery of the driver binding.
   "result": "success",
   "jobs": {"native": "success", "native-32": "success", "clang": "success", "api-docs": "success", "platformio": "success", "esp-idf": "success"},
   "archive_sha256": "DIGEST",
+  "component_sha256": "DIGEST",
   "consumed": {"56": {"revision": "SHA", "sha256": "DIGEST"}},
   "driver": null,
   "claims": {}
@@ -405,7 +440,7 @@ set `driver` to the reviewed OneWireEEPROM commit. Otherwise use JSON
 `null`. Repeat the affected checks whenever these inputs change.
 
 Stage 61 also adds `distribution_sha256` with the LF-normalized digest of
-the stage 71 report. Both reports must agree on revision, archive digest
+the stage 71 report. Both reports must agree on revision, both archive digests
 and claims. Leave `claims` empty for a checkpoint without a release scope.
 For a [release check](../prompts/VERIFICATION.md#release-scope), use the same
 ID-to-report references as `subjects` above for precisely the advertised
@@ -438,10 +473,24 @@ actual assertions separately. The manifest's `evidence` is the repository
 path `docs/reports/prompt_N.md` for that producer. A partial group's `PASS`
 covers only the listed members. List unresolved members separately.
 
-For decoded fields in 43, 54, 57, 60 and 64, include a decode row for
+If work on all remaining IDs in a group from 25–29 needs missing inputs,
+retain `PARTIAL` and add a header row such as
+`| Blocked remainder | Template 39 needs a permitted independent fixture |`.
+This lets `--next` skip the group while preserving the verified members.
+Remove the row as soon as any outstanding work can resume. Invalidated
+evidence still needs repair. Without a verified member use `BLOCKED`.
+
+Stage 32 includes at least one sensor encode row. Stage 33 copies
+both directions of every tested branch, including a sensor sized in 32.
+For ordinary maintenance copy the tested pairs from 33 into 41 and the
+selected pairs from 41 into 63. Refer to the sensor and branch actually
+edited, even when the Class 2 reading used a different fixture.
+
+For decoded fields in 43, 54, 57, 60, 62, 64 and 65, include a decode row for
 each selected template and branch. An encode row alone cannot qualify it.
 
 Only for edited re-import in stage 59, add `editor_revision` to the selected
 encode object with the completed stage 33 SHA and include the corresponding
-decode object. Record raw import, export and edited re-import verdicts separately.
+decode object. Verify both rows against stage 33. Record raw import, export
+and edited re-import verdicts separately.
 Move withdrawn rows to dated prose when reopening a stage.

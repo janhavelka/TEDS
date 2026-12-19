@@ -18,7 +18,8 @@ docs/open-questions.md and the current consumer contract.
 
 ## Complete implementation work
 
-- Use stage 13's `descriptor-runtime` for synthetic workspace tests. A decoded
+- Build the raw example with stage 8 alone. When available use stage 13's
+  `descriptor-runtime` for synthetic workspace tests. A decoded
   template example also requires `decoded-result-v1` and the matching verified
   [decode handoff](HANDOFFS.md#template-evidence). Use 40 for optional driver reads.
 - Extend the existing ESP-IDF and PlatformIO examples to consume a caller-owned image, report
@@ -33,9 +34,10 @@ docs/open-questions.md and the current consumer contract.
 
 ## Verification and exit criteria
 
-Build supported targets, inspect map files and run equivalent native cases for disabled
-dispatch and insufficient workspace. Distinguish standalone linkage, target execution and
-product testing in the evidence.
+Build supported targets, inspect map files and run equivalent native cases for
+disabled dispatch and short buffers. Exercise insufficient descriptor workspace
+when 13 is enabled. Distinguish standalone linkage, target execution and product
+testing in the evidence.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

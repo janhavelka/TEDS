@@ -46,9 +46,12 @@ registered identity, compiler or actual Basic or selector semantics are needed.
 
 Test duplicate keys across both origins, distinct owners and editions, a bad
 schema version and exact decoded fields, branches, units, enums and opaque spans.
-Use hand-calculated nested examples. Inject cycles, invalid indices, excessive counts,
-exhausted scratch and short outputs. Confirm all successful size predictions equal actual bit
-advancement.
+Use hand-calculated nested examples. Distinguish repeated field IDs by
+section and array path. Exercise an assigned constant, an empty array and
+a nested count that exceeds its enclosing span. Test the same maximum code
+as an ordinary value and as an exclusion under different synthetic types.
+Inject cycles, invalid indices, excessive counts, exhausted scratch and short
+outputs. Confirm all successful size predictions equal actual bit advancement.
 
 Mutate an early branch after a successful sizing pass and verify that the final encoder checks
 its actual input again. Test aliasing between workspace and destination and allow no committed

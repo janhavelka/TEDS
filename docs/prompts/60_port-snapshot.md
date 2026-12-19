@@ -24,6 +24,10 @@ for this example. Keep private code and product policy out of the library.
   13's `decoded-result-v1` via the verified [decode handoff](HANDOFFS.md#template-evidence).
   Require the specific calibration member for calibration fields. Keep manual,
   raw and remote demonstrations independent of those definitions.
+- Distinguish stage 8's raw identity fields from semantic identity through
+  stage 10. Add named container imports through 35 and offline multi-node
+  assembly through 37 when available. Verify that an incomplete node set
+  cannot publish a shorter single-node snapshot.
 - Deliver a standalone host example with an immutable port snapshot per sensor port. Carry
   raw evidence, provenance, explicit edition, meaningful length, ROM, Basic identity,
   connection and configuration generations. Keep channel keys separate. A manual profile
@@ -36,8 +40,10 @@ for this example. Keep private code and product policy out of the library.
 - Model two independent ports, one feeding multiple channels. Recheck both generations
   before publication and at use. Demonstrate rejection of stale results after unplug,
   same-device reconnection, a changed ROM or Basic identity and changed declarations.
+  For physical evidence check the binding epoch and route even if both
+  port generations are unchanged. Simulate a backend replacement in place.
   Simulate an interrupted write with valid checksums. While the [owner record](../consumer-integration.md#identity-and-write-safety)
-  is pending or unreadable, withhold normal admission across restart, including for
+  is pending, unreadable or unexpectedly missing, withhold normal admission across restart, including for
   matching bytes (TEDS-D058). Use synthetic state without requiring the write adapter.
   Leave unrelated channels valid. The application owns invalidation and re-admission.
 - Show a local owner operating outside acquisition and control deadlines. A remote client

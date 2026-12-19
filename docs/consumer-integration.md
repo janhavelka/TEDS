@@ -76,9 +76,19 @@ stale results after replacement.
 Keep the ROM CRC separate from data integrity. Ordinary Read Memory returns
 no payload CRC on [DS2431 Rev 16, pp. 12 and 21](https://www.analog.com/media/en/technical-documentation/data-sheets/DS2431.pdf#page=21)
 or [original DS24B33 Rev 6, pp. 12–13 and 22](https://www.analog.com/media/en/technical-documentation/data-sheets/DS24B33.pdf#page=22).
-Compare complete captures under one binding. The DS2431 factory contents
-are undefined (p. 7). The DS24B33 memory map (p. 8) gives no erased-byte
-guarantee. Keep the erased value unknown on both profiles pending evidence.
+Apply the planned driver's [read evidence rules](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/prompts/EVIDENCE.md#read-integrity-and-preservation)
+to preservation, equal-data skips, verification and reconciliation.
+The adapter compares two fresh complete captures under one lease and
+checks the selected target's participation, route, binding epoch and
+both generations for each. The [binding epoch](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/prompts/8_session-lifecycle.md)
+identifies the active bus binding. Replacing the backend invalidates
+it. A wire reset clears selection only. A bus presence pulse or a second
+copy of a cached reply cannot establish those facts. Keep conflicting captures
+as diagnostics and stop without a deciding third read.
+
+The DS2431 factory contents are undefined (p. 7). The DS24B33 memory
+map (p. 8) gives no erased-byte guarantee. Keep the erased value unknown
+on both profiles pending evidence.
 An unknown value blocks blank classification, initialization and recovery
 to blank. It does not prevent reading or editing a verified existing record.
 
@@ -112,8 +122,8 @@ readers may see an intermediate image that passes every checksum.
 
 | State | Responsibility and evidence |
 | --- | --- |
-| Before mutation | The serialized owner rechecks the binding and complete preimage. It durably records the pending operation, port, ROM, exact chip and storage profiles, physical ranges, edition, connection and configuration generations, complete original and approved bytes and ordered plan. Without acknowledgement the adapter must issue no mutation. |
-| Pending | The owner blocks admission and new transactions for the target. Before each unit it durably records the possible attempt, phase and affected bytes. The adapter reports verified progress, failures, cleanup and uncertain effects for the owner to persist. On failure, timeout or cancellation stop new work. OneWireEEPROM retains the bus and power through any admitted copy. |
+| Before mutation | The serialized owner rechecks the binding and complete preimage. It durably records the operation ID, port, route, binding epoch, ROM, exact chip and storage profiles, physical ranges, edition, connection and configuration generations, complete original and approved bytes and ordered plan. Without acknowledgement the adapter must issue no mutation. |
+| Pending | The owner blocks admission and new transactions for the target. Before each possible copy it durably records the request ID under the operation, phase, attempt number, whole unit and possible wear debit. Persist the outcome, verified progress, failure, cleanup and uncertain effects before advancing. On failure, timeout or cancellation stop new work. OneWireEEPROM retains the bus and power through any admitted copy. |
 | Verified completion | The adapter reads the full region in the same stable generation, compares every byte with the immutable approved copy and checks integrity and format with the codec. Only with all driver effects resolved may the owner durably close the record and retire the backup. |
 | Interrupted or uncertain | A lost final acknowledgement, failed close or restart with pending work leaves admission blocked. The owner retains both images and every possible driver effect across restarts. Treat an attempt without a durable outcome as possibly issued. A missing expected record or unreadable state blocks all potentially affected ports. Never replay a write automatically. |
 | Reconciliation | Under fresh authorization the owner revalidates the original target and binding. OneWireEEPROM alone resolves chip-specific uncertainty. Matching bytes cannot clear it. Require a full readback in one fresh stable generation and applicable integrity and format checks. The owner may durably close only for the exact approved or original bytes, recording which outcome occurred. Otherwise keep recovery open. |
@@ -129,12 +139,31 @@ may reconcile a proven blank preimage as restored blank, with enrollment,
 presence and full profile-specific erased-state evidence. Never admit a
 blank result as TEDS.
 
+### Driver handoff and recovery
+
 Follow the [per-unit handoff](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md#durable-handoff-by-physical-unit).
 After durable acknowledgement and before dispatch, recheck the binding,
 permissions, protection, cancellation and remaining budgets. Require the
 driver to compare the expected complete unit again before a skip or
 staging. Use the last verified temporary bytes on the return to page 0.
 Keep persistence outside staging, authorization, power hold and cleanup.
+Charge possible copies across restart unless a durable result proves a
+skip or an unsent trigger. Link each new request to the pending operation.
+
+For the original DS24B33, require evidence of the driver's
+[interrupted copy procedure](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/device-profile-contract.md#interrupted-copy-recovery)
+before attempting chip recovery. Its input is the full intended 32-byte page of
+the interrupted step, which can be the deliberately invalid temporary
+page 0. Keep it distinct from the final image and the backup. The driver
+limits recovery to two additional copies per original interruption.
+Reserve time and wear for both before starting. Stop on success.
+Only a first attempt with confirmed completion and two agreeing reads
+that differ from the intended page allows a separately authorized
+second attempt under the same lease and deadline. Wait for
+durable acknowledgement of the first outcome and second reservation.
+Loss of either acknowledgement, lost continuity or restart during recovery
+ends the sequence. Never reset the count or substitute an ordinary write.
+Resolving one unit leaves the owner record pending until full reconciliation.
 
 The [SensorCore proposal](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md#sensorcore)
 assumes first and last block transitions. Temporary page 0 preserves its

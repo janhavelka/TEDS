@@ -22,17 +22,21 @@ its producer's evidence, even in a partial group.
 A `COMPLETE` producer covers all its IDs. A `PARTIAL` group in 25–29 may
 publish only verified members with passing checks and complete prerequisites.
 A bare status supplies no member. Keep failed or pending cases in the gaps.
+Use the [blocked remainder](../reports/index.md#template-handoffs) field
+when the remaining IDs need unavailable fixtures.
 
 The checker evaluates `requires_template` separately from `depends_on` and
 `requires_any`. Both ordinary gates still require `COMPLETE`. For eligibility
 it searches verified rows. For completion it checks the consumer's explicit
 selection against those rows. Stage 32 (`sensor`) needs at least one sensor
-encode row. Stage 58's [bridge exchange](../reports/index.md#bridge-editor-exchange)
+encode row. Stage 33 tests both directions of the edited branches,
+including a sensor from 32. Carry the selected pairs through maintenance
+planning in 41 and the physical edit in 63. Stage 58's [bridge exchange](../reports/index.md#bridge-editor-exchange)
 needs the template 33 decode and encode rows from 15 for each tested branch
 and the exact stage 33 editor report. Stage 59 (`any`) can use a sensor
 or calibration decode row for read or an encode row for export. Record the
 [matrix inputs](../reports/index.md#campaign-inputs) for each exchange.
-Edited re-import needs both directions for the same branch and a completed
+Edited re-import needs both directions tested on that branch by a completed
 stage 33 at the reported revision and report digest.
 One verified member never supplies another ID or branch.
 
@@ -54,7 +58,8 @@ One verified member never supplies another ID or branch.
   decode row from 15–17, 19–21 or 25–29. For extensions require 31's
   `extensions-user-data` and its specific reviewed definition. Retest each
   enabled consumer when a producer lands or changes.
-- Stage 38 pairs each feature with its IEEE output. A full review claim
+- Stage 38 records [parity inputs](../reports/index.md#parity-inputs)
+  for stage 8 and each additional IEEE operation. A full review claim
   additionally requires 34's full `audit-2004-codec` verdict. Raw parity
   alone does not require the full logical implementation. Stage 64 uses the
   independent constant-current fixture capture and identity alongside 40.
@@ -62,8 +67,10 @@ One verified member never supplies another ID or branch.
   and their test reports at one driver commit. Repeat the matrix for any
   addition, withdrawal or changed evidence before 71 and 61.
 - Stages 62–65 record the [tag, build and handoffs](../reports/index.md#physical-campaigns)
-  used in each campaign. Stage 63 includes the plan from 41 that the
-  writer uses. Stage 65 includes the mapping from 37 that the adapter uses.
+  used in each campaign. Stage 63 includes the plan from 41, the snapshot
+  and inspector (60 and 43) once delivered, and recovery and extension
+  reports (69 and 31) for an extension test. Stage 65 includes the mapping
+  from 37 that the adapter uses.
   Stage 66 reviews the current campaign reports and their selected template
   rows, including editor exchanges from 58 and 59. A raw Class 1 campaign
   needs no bridge row.
@@ -144,9 +151,9 @@ One verified member never supplies another ID or branch.
 | 54 | `record-projection` | Offer a common inspection view while preserving enough information to export every original capture exactly. |
 | 55 | `audit-editions` | Independently audit stages 45–54 and 77 against their original instructions. Keep a separate verdict for each publication and every incomplete branch. |
 | 56 | `consumer-packaging` | Make each delivered feature consumable in a clean project, including a core-only build. |
-| 71 | `platformio-distribution` | Exercise the actual package manager separately from host-only checks. Missing PlatformIO leaves this proof open while native work continues. |
+| 71 | `platformio-distribution` | Verify the PlatformIO and ESP-IDF archives and their isolated consumers. Missing package evidence leaves this checkpoint open while native work continues. |
 | 57 | `embedded-examples` | Demonstrate the codec inside a target application with no mandatory physical memory. |
-| 58 | `editor-evidence` | Establish an independently reproducible read and export path for the first supported sensor type. |
+| 58 | `editor-evidence` | Verify reading, unchanged export and edited re-import of template 33 with two independent editors. |
 | 59 | `editor-matrix` | Apply the same interoperability criteria to each additional supported template and calibration branch. |
 | 60 | `port-snapshot` | Expose the facts a consumer needs without importing any product-specific policy. |
 | 61 | `ci-foundation` | Make every currently supported subset reproducible on the exact candidate revision. |

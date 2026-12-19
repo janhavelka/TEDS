@@ -22,10 +22,11 @@ linearly from the start value in steps of the tolerance; ConRelRes is geometric 
 1998 as day 0; its note understates the 14-bit range. StringN reads a b-bit character
 count, then that many Chr5, ASCII or Unicode characters (7.4.5.2.8). Bit_Digit uses two
 bits per digit for 0, 1, x and comma (Table 8). Encoder rounding is not specified.
-Encoders round to the nearest code, ties to even, and report the quantization error; a
-value outside the range or one that needs the all-ones code returns `OutOfRange`, and
-nothing is clamped. NaN or not used is written only on explicit request; decoders report
-all-ones as not used or NaN, never as a value (TEDS-D031). Keep disputed fields pending until the
+Encoders round to the nearest code, ties to even, and report the quantization
+error. A value outside the range or requiring a reserved code returns
+`OutOfRange` without clamping. For the five numeric types above, report
+the all-ones code as not used or NaN and write it only on explicit request
+(TEDS-D031). Apply this rule by type. Keep disputed fields pending until the
 relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
@@ -34,7 +35,7 @@ relevant normative definition and permitted use are confirmed.
 - Require stage 9's authorized source review and independent expectations for
   each rule. Reuse the mechanism from stage 11 and the earlier named bindings.
   Leave unresolved rules unsupported. Synthetic tests alone cannot qualify this binding.
-- Implement reviewed integer, text, date, enumeration, floating-point, linear and logarithmic
+- Implement reviewed integer, text, date, enumeration, floating-point, linear and geometric
   conversions. Record signedness, bit order, units, invalid codes and endpoint behavior for
   each type.
 - Use checked arithmetic and bounded text spans. Expose representability and quantization
@@ -46,7 +47,9 @@ relevant normative definition and permitted use are confirmed.
 
 Compare unaligned fields to independent byte vectors. Exercise ties, adjacent representable
 values, minimum and maximum dates, reserved codes, non-finite inputs, and truncation at every
-bit.
+bit. Preserve Chr5 code 31, the Bit_Digit comma and String5 length 31 as
+ordinary codes in their own types. Test their all-ones patterns alongside
+the numeric exceptions and stage 10's stricter Basic letter rule.
 
 Compare exact output bytes from native and available embedded builds for signed extremes,
 negative zero, special floating-point patterns, invalid character codes and scale ties.

@@ -12,6 +12,34 @@ Stages 9–10 and 74–76 require the reviewed 2004 sources. Stage 15 is the fir
 Missing normative text leaves dependent codecs open. Continue independent
 storage, tooling and consumer work with verified inputs.
 
+## Using AgentCore
+
+Select `docs/prompts` for numbered work. The six [preparation
+packages](pre/PROGRESS.md) have a separate history. For the
+AgentCore 0.6.1 runner, check the following before confirming the selection.
+
+1. Compare the proposed files with `python scripts/check_promptset.py --next`,
+   [progress](PROGRESS.md) and actual reports. AgentCore reads array order
+   and Git trailers. It does not evaluate external inputs, alternative
+   prerequisites, template handoffs or stale downstream reviews. Queue only
+   eligible work in the authorized scope. Select a reopened stage explicitly
+   even if an earlier commit marked it done.
+2. Check the branch, upstream and all local changes. The runner stages every
+   change after a session, including failures, and may push earlier commits.
+   Keep unrelated work out of runner commits. Use a scoped manual run when
+   other changes are present. Never discard concurrent edits.
+3. During the session leave commits and pushes to AgentCore. Verify new
+   files with the [source inventory procedure](VERIFICATION.md#plan-documentation-and-package-inventory).
+   Record a partial or blocked result when inputs are missing. Never mark
+   a review complete just to advance the queue. An incomplete review can
+   stop the runner. Resume independent work by selecting the next eligible
+   file after checking the ledger.
+4. The runner pushes after a completed review. For 71 and 61 select an
+   already pushed and tested candidate or use the [manual CI procedure](VERIFICATION.md#remote-ci-and-release-readiness).
+   If a change needs a new remote run, keep the checkpoint open, sync
+   the candidate outside the session when authorized and resume with its
+   actual results. Recheck the delivered commit after the runner pushes.
+
 ## Run the sequence or resume
 
 ~~~text

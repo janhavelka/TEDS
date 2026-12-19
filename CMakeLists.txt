@@ -19,6 +19,8 @@ option(TEDS_INSTALL "Install headers and a relocatable CMake package" OFF)
 if(TEDS_INSTALL)
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+                 "${CMAKE_CURRENT_SOURCE_DIR}/library.json" "${TEDS_INCLUDE_DIR}/TEDS/Version.h")
     file(STRINGS "${TEDS_INCLUDE_DIR}/TEDS/Version.h" teds_version_line
          REGEX "^inline constexpr char VERSION")
     if(NOT teds_version_line MATCHES [=["(([0-9]+\.[0-9]+\.[0-9]+)([-+][^"]+)?)"]=])
@@ -37,7 +39,24 @@ if(TEDS_INSTALL)
     configure_file(cmake/TEDSConfig.cmake.in TEDSConfig.cmake @ONLY)
     target_include_directories(teds PUBLIC "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
     install(TARGETS teds EXPORT TEDSTargets ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
-    install(DIRECTORY "${TEDS_INCLUDE_DIR}/TEDS" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+    # CMake 3.16 predates string(JSON). Read the checked export.include list
+    # shipped in both archives so local files never enter the installation.
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/library.json" teds_manifest)
+    string(REGEX MATCH "\"export\"[ \t\r\n]*:[ \t\r\n]*\\{[ \t\r\n]*\"include\"[ \t\r\n]*:[ \t\r\n]*\\[([^]]*)\\]"
+           teds_exports "${teds_manifest}")
+    string(REGEX MATCHALL [=["include/TEDS/[^"]+\.h(pp)?"]=] teds_headers "${CMAKE_MATCH_1}")
+    if(NOT teds_headers)
+        message(FATAL_ERROR "Missing public headers in library.json export.include")
+    endif()
+    foreach(entry IN LISTS teds_headers)
+        string(REPLACE "\"" "" header "${entry}")
+        if(header MATCHES "/\\." OR IS_SYMLINK "${CMAKE_CURRENT_SOURCE_DIR}/${header}")
+            message(FATAL_ERROR "Invalid public header: ${header}")
+        endif()
+        get_filename_component(folder "${header}" DIRECTORY)
+        string(REGEX REPLACE "^include/" "" folder "${folder}")
+        install(FILES "${header}" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${folder}")
+    endforeach()
     install(EXPORT TEDSTargets NAMESPACE TEDS:: DESTINATION "${teds_package_dir}")
     install(FILES "${CMAKE_CURRENT_BINARY_DIR}/TEDSConfig.cmake"
                   "${CMAKE_CURRENT_BINARY_DIR}/TEDSConfigVersion.cmake"

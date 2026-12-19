@@ -41,6 +41,9 @@ reviews the producers' evidence and supplies no substitute firmware.
 - For [stage 63](63_hil-maintenance.md) check both page 0 operations in the approved
   plan and actual traces where applicable. Review the durable record, verification,
   separately authorized restoration and blocked admission during recovery (TEDS-D058).
+  Check the selected edit against the tested branches in 33 and 41.
+  Verify the [campaign inputs](../reports/index.md#physical-campaigns)
+  for the port snapshot and any separately authorized extension tests.
   Keep simulation evidence separate from bench observations.
 
 ## Verification and exit criteria

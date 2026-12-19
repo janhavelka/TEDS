@@ -33,7 +33,10 @@ tests/test_reader.cpp. Confirm the documented scratch-buffer validity rules.
 
 Assert no I/O on invalid intervals, no newly published view after partial transfer and no
 old observation admitted after replacement. Test missing optional checks, zero length and
-exact last-byte reads. Check callback order and the documented maximum number of reads.
+exact last-byte reads. Assert the exact offset and requested length of
+each read, including the final short chunk. Check the owner callback
+before the first read and after each complete transfer. Require no further
+callbacks after a failing transfer, invalid count or failed owner check.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

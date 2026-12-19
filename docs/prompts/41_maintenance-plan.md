@@ -24,10 +24,14 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
 ## Complete implementation work
 
 - Construct a plan from an immutable complete backup of the ordinary image. Bind the plan
-  to the port, ROM, exact chip and storage profiles, mapped physical ranges, both
-  generations, source contents, edition and explicit writable extent. Keep original,
-  working and approved images in distinct caller-owned storage. Validate lifetimes,
-  sizes, policy inputs and overlap before modifying outputs.
+  to the port, route, binding epoch, ROM, exact chip and storage profiles,
+  mapped physical ranges, both generations, source contents, edition and
+  explicit writable extent. For ordinary edits match stage 33's tested sensor
+  branch and field permissions. Include the tested decode and encode
+  [handoffs](HANDOFFS.md#template-evidence) for the sensor and every
+  other edited template. Keep original, working and approved images
+  in distinct caller-owned storage. Validate lifetimes, sizes, policy inputs
+  and overlap before modifying outputs.
 - Use only [stage 39's region capabilities](39_storage-contract.md#region-capabilities-for-stage-41)
   from the fake `TEDS::onewire` binding. Consume page size, write granularity, physical
   footprint per write, erased value, OTP and lock state. Use its comparison of the
@@ -59,11 +63,13 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
   equals the backup.
 - Preflight every footprint, including rewritten neighbors, against allocation,
   permission, protection, power, time and wear. Count both page 0 operations in the
-  totals even when absent from the final diff. For multi-page changes require
-  physical page 0 at data-memory address 0. Reject an unavailable page 0 or
+  totals even when absent from the final diff. Include durable saves, verification
+  and cleanup in the time budget. Reserve wear per potential copy. For multi-page
+  changes require physical page 0 at data-memory address 0. Reject an unavailable page 0 or
   unsupported order, including any footprint that prevents separate page
-  operations. Reject unknown footprints and any access to control, reserved or
-  OTP bytes before mutation. Leave unit splitting and merging to the driver.
+  operations. Reject unknown footprints and any write footprint that includes
+  control, reserved or OTP bytes. Stage 42 uses the driver to read applicable
+  protection state before staging. Leave unit splitting and merging to the driver.
 - Budget working storage and the durable [owner record](../consumer-integration.md#identity-and-write-safety)
   separately from device capacity. Supply the target, original and approved bytes and
   ordered operations for that record. Require persistence before execution for ordinary
@@ -81,7 +87,8 @@ including edits to page 0 itself. Change only pages 2 and 3 and require both pag
 operations. Deny each independently by permission, protection, allocation, power, time
 or wear, then deny the order. Include a partition missing physical page 0, a unit
 spanning pages that must be written separately and a wear budget sufficient for only
-one page 0 copy. Reject each plan. Assert zero bus activity throughout.
+one page 0 copy. Test a deadline that covers programming alone but expires
+during persistence. Reject each plan. Assert zero bus activity throughout.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

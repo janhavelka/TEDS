@@ -43,7 +43,10 @@ permitted use are confirmed.
 
 Use independent examples for each arrangement. Exercise swapped component metadata,
 exceptional codes, truncated branches, invalid gains or levels where constrained,
-wrong-template dispatch and exact output capacities.
+wrong-template dispatch and exact output capacities. For Template 28 test
+30 and 31 Chr5 characters on the longest branch, verifying the 350- and
+355-bit extents against the [listing rule](../templates.md) in TEDS-D026.
+Reject a truncated last character before advancing to the next selector.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

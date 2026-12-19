@@ -23,6 +23,12 @@ normative limits.
 - Reconstruct field counts, rounding boundaries, closing selectors and total sizes with
   independent calculations. Challenge nested lengths and truncated tables under tight caller
   budgets.
+- Check empty point and segment arrays and a segment with zero terms.
+  Require a structural decode with an explicit empty-table flag and a
+  rejected semantic write (TEDS-D033). Confirm unchanged raw export.
+  Distinguish maximum array counts from numeric sentinels. Check the
+  [representation bounds](../teds-memory-budget.md) independently of
+  caller storage and the smallest encodable nonempty table.
 - Trace every accepted code to its raw representation. Verify that neither calibration
   admission nor numerical signal processing enters the format layer.
 - Fix mismatches and add minimal examples for every failure. Preserve checks for disputed and

@@ -37,7 +37,9 @@ that is not 1451.4 (TEDS-S030, TEDS-D036).
   time. Use the same revision's fake transport only in tests. No automatic downloads.
 - Run callbacks in the port owner's serialized context or through its bounded interface.
   Do not bypass the owner, recursively acquire its lease, block on its own queue or extend
-  the deadline. Bind one exact ordinary region and carry both generations from stage 39.
+  the deadline. Bind one exact ordinary region and carry stage 39's route, binding
+  epoch and both generations. Check fresh target participation on each acquisition.
+  Require two independent complete reads and compare them before publishing.
   Propagate actual counts, ROM or transport errors and the driver's original diagnostics.
 - For 1451.4 read from address 0 through the final data page. Verify every checksum,
   even on unused pages that writers fill with zero payload and valid checksums.
@@ -59,9 +61,11 @@ release on success, cancellation and replacement for the bench campaigns.
 Repeat stage 39's error and count
 cases with driver diagnostics. Detect unequal repeated reads. Check
 [ordinary read integrity and blank state](../consumer-integration.md#identity-and-write-safety).
-Keep a valid ROM CRC separate from payload integrity. Reject a positive blank
-verdict on unknown erased value even for repeated all-ones reads from a
-present target. Corrupt an unused page and check the separate profile
+Keep a valid ROM CRC separate from payload integrity. Trace both acquisitions.
+Remove the selected target while another node still responds and test a route
+change with unchanged generations. Reject missing participation or a stale binding.
+Reject a positive blank verdict on unknown erased value even for repeated
+all-ones reads from a present target. Corrupt an unused page and check the separate profile
 at a nonzero origin. Assert zero mutation commands. Build and test the core with the
 adapter and driver absent, then enable the adapter with the exact provider. A deliberately
 conflicting second pin must fail.

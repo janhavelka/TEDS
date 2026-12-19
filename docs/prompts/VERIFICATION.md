@@ -27,6 +27,23 @@ Run `doxygen tests/Doxyfile` to build the public API documentation with
 warnings treated as errors. Install Graphviz alongside Doxygen on Ubuntu
 so the include graphs can use `dot`.
 
+The checkers derive package contents from Git's index. Newly created
+headers, examples, sources and referenced evidence can be missing there
+before the first commit. For a manual run stage only reviewed paths. When
+AgentCore owns the index, run pre-commit checks in a disposable copy under
+an ignored `build*/` directory or against a temporary Git index there.
+Initialize it from HEAD and add only the selected changes. Scope
+`GIT_INDEX_FILE` to those commands and restore the previous environment
+before returning. Never include a private input or scratch file to satisfy
+a missing evidence check. Repeat on the committed tree.
+
+Under `adapters/onewire/` the package inventory accepts the top-level
+`CMakeLists.txt` and production files under `include/`, `src/` and
+`cmake/` with the same suffix rules as the core. Keep fake transports,
+fixtures and tests outside production directories. Verify an installed
+client sees only the declared public headers even with local files beside
+them. Public adapter headers join Doxygen when delivered.
+
 ## Native code and consumers
 
 Use clean build directories for changed toolchains, flags or package modes.
@@ -34,7 +51,7 @@ Use clean build directories for changed toolchains, flags or package modes.
 ~~~sh
 cmake -S . -B build -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --parallel 2
-ctest --test-dir build -C Release --output-on-failure
+ctest --test-dir build -C Release --output-on-failure --no-tests=error
 ./build/teds_basic_example
 ~~~
 
@@ -121,7 +138,8 @@ refresh 66. Changes to node mapping (37) require a new multi-node test
 and any edited re-import from 59 after changes to the tested editor
 report from 33. Refresh the adapter review (70) when port snapshot
 evidence from 60 changes.
-Both checkpoint reports must identify the same archive and exactly the
+Both checkpoint reports must identify the same PlatformIO and ESP-IDF
+archive digests from the tested jobs and exactly the
 requested reports at the proposed revision. Confirm the current driver
 pin and [consumed report digests](../reports/index.md#remote-checkpoints)
 at both checkpoints. After a change, refresh affected reviews and repeat

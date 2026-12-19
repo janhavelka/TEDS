@@ -26,7 +26,9 @@ missing nodes and replacement.
 
 - Read a complete multi-node fixture through the real optional adapter. Compare physical
   region ordering and checksums to the external capture. Verify addressing identity,
-  continuity and consumer ownership at every transfer.
+  continuity and consumer ownership at every transfer. Include the bridge
+  decode row and [decode handoffs](HANDOFFS.md#template-evidence) for
+  every additional template and branch in the assembled record.
 - Validate missing and replaced node cases with safe detachable fixtures or separately
   labelled replay. Prevent fallback to a plausible shorter record on incomplete capture.
 - Use the stage 68 adapter with stable generations for the entire selected topology. A

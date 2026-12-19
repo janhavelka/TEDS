@@ -20,8 +20,9 @@ tests/test_boundaries.cpp. Use reviewed branch definitions and retain the provis
 arithmetic examples as separate evidence. Require one implemented sensor definition with
 independent fixtures. Prefer bridge template 33 when available. Record the actual template
 and producing stage used. IEEE 1451.4-2004 A.2 (p. 127) makes the Basic TEDS, both
-selectors of descriptor and the extended selector a required minimum: T + 69 bits for a
-template body of T bits, plus checksum bytes (TEDS-S010). After extended selector 1, user
+selectors of descriptor and the extended selector a required minimum. For one IEEE
+template use `T + 69` logical bits, where T includes the 8-bit template ID.
+Account for physical checksum bytes separately (TEDS-S010). After extended selector 1, user
 data fills the remaining memory with no length or terminator, so spare bits are not free
 for a reader (Figure 7, 6.5, 7.4.12.1; TEDS-S012). Writers zero-fill the bits
 remaining after extended selector 1 and any user text (TEDS-D029). The
@@ -35,7 +36,9 @@ Keep disputed fields pending until confirmed.
 ## Complete implementation work
 
 - Select a verified sensor encode [handoff](HANDOFFS.md#template-evidence) and
-  reproduce its independent fixtures. A calibration alone cannot size a sensor record.
+  reproduce its independent fixtures. Record the encode row for each branch
+  actually sized. A calibration alone cannot size a sensor record. Add extension
+  sizing only for definitions verified by [stage 31](31_extensions-user-data.md).
 - Count Basic identity, selectors, identifiers, dynamic properties, arrays, extensions and
   termination exactly once. Reuse the same bounded traversal for sizing and writing.
 - The codec computes required bits, rounded bytes, residual bits and minimum pages.
@@ -60,7 +63,10 @@ Compare independent calculations and actual output for the selected sensor at ex
 one bit short, page crossings and size limits. Exercise 128-byte and 512-byte examples
 without imposing either as a codec ceiling. Test offsets and capacities on both sides of
 31-byte payload boundaries and records ending mid-byte. Compare independently derived bit
-sums against measured traversal and physical occupancy.
+sums against measured traversal and physical occupancy. Count one 2-bit selector
+between consecutive templates. Check the [251-bit bridge](../teds-memory-budget.md)
+budget of 320 logical bits before user text, using arithmetic alone until
+the codec is available.
 Check every byte through the last unused page and its checksum. Exercise a page subset,
 partition and nonzero origin only under the separate profile. Reject each as 1451.4.
 

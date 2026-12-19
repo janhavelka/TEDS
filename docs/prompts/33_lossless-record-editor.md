@@ -21,6 +21,10 @@ until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
+- Copy the exact [decode and encode rows](../reports/index.md#template-handoffs)
+  for each tested branch. Include a sensor whose encode row was used in stage 32.
+  Bind each edited field to its section occurrence and array path in stage 13's
+  `decoded-result-v1`. Repeated tags cannot identify a field on their own.
 - Keep unchanged opaque export independent of edit admission and full validation.
   Compare bit positions as well as values outside the authorized source fields.
   Reject length changes that move even identical neighboring bits.
@@ -32,8 +36,10 @@ until the relevant normative definition and permitted use are confirmed.
 - Write to a distinct destination only after complete validation. Return the final extent and
   explicit diagnostics when a change cannot be represented.
 - Apply each edit to a copy, re-encode the complete record and decode it again with the full
-  validator. Return the new image only when every section is valid and every bit outside the
-  edited fields is unchanged; otherwise leave the caller's image untouched (TEDS-D057).
+  validator. Verify the selected fields against the requested values and approved
+  quantization. Return the new image only when every section is valid and every bit
+  outside the edited fields is unchanged (TEDS-D057). Reject edits that would
+  require guessing the semantics of an opaque section.
 
 ## Verification and exit criteria
 
@@ -44,7 +50,12 @@ of length with a reviewed branch or an explicitly synthetic descriptor if the cu
 sensor has no such alternatives. Reject changes that shift or alter any bit outside the
 authorized fields, even if the resulting record decodes. Verify unchanged failures and
 exact no-op export, including opaque data.
-Repeat with a bridge record when its codec lands if a different sensor was used first.
+Test a changed field beside an identical tag in another section. Use an
+isolated synthetic case for cross-section tests if necessary. Reject a
+valid but unchanged candidate when the approved edit requires a different code.
+If another sensor arrived first, repeat stages 32 and 33 for the bridge when
+available. Refresh the tested branches before claiming their edited exchanges
+in stages 58 or 59.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

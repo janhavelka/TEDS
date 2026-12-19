@@ -33,13 +33,20 @@ Identify evidence gaps before evaluating claims.
 
 ## Verification and exit criteria
 
-Run enabled and disabled codec builds, cross-edition negative cases, truncation and
-excessive-length tests, unknown-content export and source-lifetime checks. A successful subset
-audit establishes only the tested scope. Flag missing sources and unverified interoperability.
+With only stage 54 delivered, check opaque export, source lifetime, missing
+fields and explicit refusal of unsupported editions. List the missing codec
+tests as exclusions. For each delivered codec run enabled and disabled builds,
+cross-edition negative cases, truncation and excessive-length tests. A successful
+subset audit establishes only the tested scope. Flag missing sources and unverified
+interoperability.
 
-Compare a valid overlapping representation with a genuine edition-specific violation. The
-former retains the selected provenance, while the latter fails under that selection. Never
-require automatic identification based on plausible shared bytes.
+When both applicable codecs exist, compare a valid overlapping representation with
+a genuine edition-specific violation. The former retains the selected provenance,
+while the latter fails under that selection. Never require automatic identification
+based on plausible shared bytes.
+For 2007 and 2024 compare the [eight-octet calibration intervals](../ieee1451-0.md#changes-from-2007-to-2024-that-a-codec-sees)
+under their respective valid headers. Check the edition-specific units and
+reject a 2007 last-calibration date in a 2024 field.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

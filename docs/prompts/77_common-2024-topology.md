@@ -27,8 +27,10 @@ against 4 in 2007 (TEDS-S041). The envelope module owned by stage 45 handles
 length, checksum, tuple iteration and both identifier shapes; the caller's edition selects
 the shape, never the content, and stages 48, 49 and 52 use it (TEDS-D042). Text-based TEDS
 hold a language directory and untagged blocks located by offset (6.9.2, Table 40); the
-User's Transducer Name TEDS can hold raw text (6.11.2); a generic system shall not parse a
-manufacturer-defined TEDS (6.12) (TEDS-S040). Meta, TransducerChannel, User's Transducer
+User's Transducer Name TEDS can hold raw text (6.11.2). Keep manufacturer-defined
+content opaque here. Stage 47 reviews the text-based exception in 6.12
+([class boundaries](../ieee1451-0.md#envelope), TEDS-S040).
+Meta, TransducerChannel, User's Transducer
 Name and PHY TEDS are required (5.6); the tables also mark the EUAS TEDS required while its
 clause calls it optional (TEDS-S044). A missing EUAS TEDS is reported, not fatal
 (TEDS-D044). Where table and subclause widths differ (TEDS-S050), write the subclause
@@ -44,10 +46,13 @@ Table 44 and both annex examples do and read either set (TEDS-D046). The Annex Q
 - Use 45's `common-envelope` with the five-octet shape. Supply 2024 class
   dispatch, binary and text framing, inventory and topology here. Stages 46
   and 47 extend those classes. Do not fork the cursor or checksum.
-- Use the shared bounded type-length-value cursor for binary TEDS; frame text-based TEDS by
-  their directory and offsets and pass manufacturer-defined TEDS through unparsed. Check
+- Use the shared cursor only inside declared tuple spans. Frame text-based
+  TEDS by their directory and offsets. Preserve raw names and opaque data. Check
   identifier, version, byte order, extent, tuple length width, nesting, counts and checksum
   before publishing fields. Preserve ordered unknown tuples with known extents.
+- For [text-based TEDS](../ieee1451-0.md#text-based-teds), include the
+  terminating null in the 2024 string length. Accept either form on input
+  and report an edition mismatch when the null is missing (TEDS-D046).
 - Resolve module UUID, channel groups, directions, ranges, uncertainty, sample representation
   and timing in one capture. Expose unresolved links. Preflight all output lengths without
   assuming an EEPROM size.
@@ -64,6 +69,10 @@ Table 44 and both annex examples do and read either set (TEDS-D046). The Annex Q
 Use independent captures with two inputs and one output. Test truncated headers, length
 overflow, duplicate singletons, bad checksums, missing channels, replacement during capture
 and unchanged output on failure.
+Check the directory checksum, individual block checksums and whole-image
+checksum independently. Test out-of-range offsets, a declared block shorter
+than its checksum, both SubSum types, and text with and without a final null.
+Verify that an absent EUAS record is reported without failing the module.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

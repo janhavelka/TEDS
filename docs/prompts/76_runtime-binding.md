@@ -40,12 +40,17 @@ fields pending until the relevant normative definition and permitted use are con
 - Bind the reviewed access roles, field widths and units to stage 13's checked
   traversal. Report the first failing field and bit offset. Preserve the source
   and distinguish earlier valid sections from an invalid complete record.
+  Document how partial inspection exposes the validated prefix while a
+  failed complete decode leaves its destination unchanged.
 
 ## Verification and exit criteria
 
 Verify ordinary and special starts, both alignment cases, equal tags across
 sections, undefined selects and earlier-section validity against independent
-vectors. Confirm Basic never occupies a registry key. Repeat the stage 13
+vectors. Confirm Basic never occupies a registry key. Check that the first
+14 bits and each selector and template ID advance the cursor exactly once.
+Test a counted array at its maximum stored count and a zero-bit assignment
+before an unaligned selector. Repeat the stage 13
 resource, sizing, mutation and unchanged-output tests through the reviewed binding.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

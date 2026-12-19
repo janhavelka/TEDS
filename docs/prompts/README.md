@@ -36,7 +36,7 @@ predecessors. A “one of” group needs one completed alternative **in addition
 to the mandatory entries. A template requirement uses the separate
 [member check](HANDOFFS.md#template-evidence) for the selected branch and direction.
 Check the actual capability, evidence and external conditions in the prompt.
-See the [audit record](AUDIT.md).
+See the [audit record](AUDIT.md) and its [preparation recheck](AUDIT.md#preparation-recheck).
 
 
 | # | Complete task | Requires | Type |
@@ -122,7 +122,9 @@ See the [audit record](AUDIT.md).
 ## Evidence gates
 
 Check [operator availability](PROGRESS.md#external-inputs) before starting.
-Stages 1, 2, 35, 39, 50 and 53 allow [partial starts](COMMON.md). Reviews cover every
+Stages 1, 2, 35, 39, 50 and 53 allow [partial starts](COMMON.md). In
+groups 25–29 record a [blocked remainder](../reports/index.md#template-handoffs)
+to keep verified members available while later fixtures are missing. Reviews cover every
 delivered subject below. Only the Requires column above defines prerequisites.
 Use the [report format](../reports/index.md) to record minimum checks and gaps.
 The [release check](VERIFICATION.md#release-scope) runs separately from 67.

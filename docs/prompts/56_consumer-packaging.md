@@ -17,9 +17,9 @@ Read `tests/consumers.cmake`, `tests/test_distribution.py`, `cmake/TEDSSources.c
 `library.json` and [consumer integration](../consumer-integration.md). Check the current
 export list and optional target boundaries. The package ships headers, sources, CMake
 files, manifests, licence, README, change log and examples, and excludes agent
-instructions, prompts, reports, tests and scripts unless P5 recorded a reason to keep one;
-the ESP-IDF component uses the same filter (TEDS-D055). This stage uses native tools only.
-Stage 71 owns actual PlatformIO packing and consumer verification.
+instructions, prompts, reports, tests and scripts. The ESP-IDF component
+uses the same filter (TEDS-D055). This stage uses native tools only.
+Stage 71 owns the actual PlatformIO and ESP-IDF archives and their consumers.
 
 ## Complete implementation work
 
@@ -31,10 +31,17 @@ Stage 71 owns actual PlatformIO packing and consumer verification.
 - Build and run an external CMake client from the unpacked archive. Exercise subdirectory,
   reviewed source list, installed package and disabled modes. Isolate the client from
   the original checkout and system package fallbacks. Check the installed headers,
-  license and relocatable target with the build tree out of reach.
+  license and relocatable target with the build tree out of reach. Repeat
+  the [version probes](CONVENTIONS.md#package-version) from the installation.
+- Install directly from the dirty source copy as well. Place an untracked
+  header and a private note beside the public headers. Check that the
+  installed paths and bytes under the public include root match the
+  reviewed header inventory exactly and neither sentinel is installed.
 - Test minimal and available feature selections. Rebuild any generated descriptors for
   reproducibility and confirm permitted redistribution. Include the optional adapter only
-  when delivered. Verify its consumer uses exactly one supplied driver revision. Record
+  when delivered. Check its production files in both manifests. Verify the
+  core builds without driver headers and the enabled consumer uses exactly
+  one supplied driver revision. Record
   the [full reviewed commit and capability tests](SOURCE_MAP.md#onewireeeprom-evidence)
   for each enabled path and any OneWireEEPROM consumer example used from that revision.
   Bind the [packaged adapters](../reports/index.md#packaged-adapters) to the

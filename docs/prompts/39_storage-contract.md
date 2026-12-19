@@ -24,8 +24,10 @@ CRC helpers only. Use a host fake here without requiring a driver release.
   `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
   Stage 40 binds the driver. Keep the 8-byte ROM identity type in the adapter
   and all driver headers out of the core. Exclude EPROM devices.
-- Define a bounded region binding with one serialized caller, stable port, ROM, exact
-  chip profile, region limits, connection generation and configuration generation.
+- Define a bounded region binding with one serialized caller, stable port, route,
+  bus binding epoch, ROM, exact chip profile, region limits, connection generation
+  and configuration generation. Separate loss of selection on wire reset from
+  invalidation of the binding on backend replacement.
   Bind the storage profile and its selected byte ranges to the full physical
   data-memory extent. Preserve the device address of each range so a partition's
   offset zero cannot stand in for physical address 0. Keep the existing synchronous
@@ -57,7 +59,8 @@ to the requested range.
 
 Keep allocation, authorization, supported operation order and power, time and wear
 limits explicit in the owner's preflight inputs. Include the constraints and costs
-per footprint. Supply synthetic values in the fake. Stage 42 checks them against
+per footprint, possible wear per attempt and time for durable acknowledgement,
+verification and cleanup. Supply synthetic values in the fake. Stage 42 checks them against
 the reviewed driver. Only the driver splits, merges and programs actual units.
 
 ### Transfers and outcomes
@@ -77,9 +80,12 @@ the reviewed driver. Only the driver splits, merges and programs actual units.
   takes precedence over its count. For `Ok`, `readSnapshot` maps short and excess
   counts to `ShortRead` and `TransportError` respectively. Keep page checksums in
   codec results.
-- The adapter compares repeated complete reads byte for byte under one binding.
-  Reject disagreement without silent retries. Model programming separately, including
-  phase, possible attempts, verified units, uncertain ranges and cleanup for the
+- For DS2431 and original DS24B33 compare two fresh complete captures
+  byte for byte under one binding and lease. Model targeted participation
+  and cleanup for each acquisition. A repeated buffer or bus-wide presence
+  cannot establish a second observation. Reject disagreement without a retry.
+  Model programming separately, including phase, possible attempts,
+  verified units, uncertain ranges and cleanup for the
   [owner record](../consumer-integration.md#identity-and-write-safety).
 
 ## Verification and exit criteria
@@ -90,8 +96,11 @@ boundary. A failed transfer leaves the output view unchanged. Discard dirty scra
 publish an older view as current. A complete capture with a bad page checksum stays available
 as raw evidence without a decoded payload. Run file and RAM cases with no adapter linked.
 
-Check each translation, cleanup failure after a full transfer, unequal repeats and
-erased-looking bytes from an absent target or partial capture. Test unknown
+Check each translation, cleanup failure after a full transfer, unequal repeats
+and an epoch change with the same ROM and generations. Trace each acquisition
+to prove the second read cannot reuse a cached response.
+Simulate erased-looking bytes from an absent target while another node still
+responds. Reject blank evidence from a partial capture. Test unknown
 erased value separately from a synthetic profile with a known erased byte.
 Unknown blocks blank classification without blocking valid reads. Exercise both profiles,
 exact fit, a one-bit excess, footprint overflow, a write wider than the edit, locked

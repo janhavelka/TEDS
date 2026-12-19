@@ -7,22 +7,30 @@ Consumes: `consumer-packaging`.
 
 ## Objective and boundaries
 
-Exercise the actual package manager separately from host-only checks. Missing PlatformIO
-leaves this proof open while native work continues.
+Verify the PlatformIO and ESP-IDF archives and their isolated consumers. Missing package
+evidence leaves this checkpoint open while native work continues.
 
 [Requirements](FULL_COVERAGE.md) · TEDS-R001, TEDS-R011, TEDS-R019, TEDS-R024
 
 ## Source audit
 
-Inspect tests/test_distribution.py, examples/consumer/platformio.ini, library.json and the
-workflow pins. Record the managed tool version, package identity and license terms.
+Inspect tests/test_distribution.py, examples/consumer/platformio.ini,
+examples/esp-idf, both package manifests and the workflow pins. Record the
+PlatformIO Core, ESP-IDF and component manager versions, package identity
+and license terms.
 
 ## Complete implementation work
 
-- Record the archive digest, exact tested SHA and external run identity for stage 61.
-- Run the dirty-copy distribution test through the pinned PlatformIO Core. Compare each
-  archive member and content against the intended tracked inventory (TEDS-D055). Exclude
-  local references, credentials, scratch evidence, build files and untracked source.
+- Run the [distribution tests](VERIFICATION.md#native-code-and-consumers)
+  through the pinned PlatformIO Core and ESP-IDF toolchain. Compare each archive
+  member and its bytes against the intended tracked inventory (TEDS-D055).
+  Check the component manager's serialization against the source manifest.
+  Exclude local references, credentials, scratch evidence, build files and
+  untracked source.
+- Record the exact tested SHA, run and [both digests](../reports/index.md#remote-checkpoints)
+  for stage 61. Copy `archive_sha256` from the PlatformIO job and
+  `component_sha256` from the ESP-IDF job. A local repack can change
+  archive bytes even when members agree.
 - Build and run an external native client with only the unpacked dependency, including a moved
   package and isolated cache. Exercise a synthetic manifest-selected client with the library
   enabled, omitted and, if available, using exactly one reviewed driver. Generate
@@ -32,15 +40,21 @@ workflow pins. Record the managed tool version, package identity and license ter
   `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
   Check source selection and dependency isolation in the packed client. Keep driver
   headers out of the core. Reject a second provider in the enabled configuration.
-- Verify version parity, public API documentation, licensing and target source selection. When
-  an embedded SDK is available reproduce the linked example from that artifact. Stage 57 owns
-  the complete target matrix.
+- Verify version parity, public API documentation, licensing and target
+  source selection. When the Arduino SDK is available, link the ESP32-S3
+  example against the PlatformIO archive and distinguish that check from
+  the checkout build. Check the CI builds of the isolated ESP-IDF client
+  against the unpacked component for S2, S3, P4 and S31. Confirm which
+  source tree each client uses. Record local SDK gaps separately.
+  Stage 57 owns the feature matrix and resource measurements.
 
 ## Verification and exit criteria
 
-Show the package cannot silently resolve a different checkout. Reject an omitted header, wrong
-revision and duplicate provider. Record exact package identity, consumer output and missing
-target combinations. Include this run in stage 61 for distribution claims.
+Show neither package can silently resolve a different checkout. Reject an
+omitted header, changed source, wrong revision and duplicate provider.
+Require both archive digests and successful terminal job results for the
+same revision. Record consumer output and missing optional combinations.
+Include this run in stage 61 for distribution claims.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

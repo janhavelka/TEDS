@@ -34,8 +34,10 @@ layouts of 6.14–6.16 (TEDS-D045).
   location-title, location and units. Preserve language, coordinate system, quantity
   qualifiers and identity. Disable network and external entity resolution.
 - Handle application, manufacturer, PHY, security and time metadata by exact owner and
-  version. Retain opaque bytes for unsupported profiles. A generic system shall not parse a
-  manufacturer-defined TEDS (6.12). Keep live trust, clock quality and radio operation
+  version. Retain opaque bytes for unsupported profiles. For manufacturer-defined
+  TEDS, consider the [6.12 text exception](../ieee1451-0.md#envelope) only
+  with an explicit text-based attribute and a reviewed layout. Otherwise
+  preserve opaque content. Keep live trust, clock quality and radio operation
   outside the codec.
 - Verify language directories, encodings, aliases, byte extents and schema versions
   independently. Bound the total text budget across nested content. Preserve unrecognized
@@ -45,8 +47,11 @@ layouts of 6.14–6.16 (TEDS-D045).
 ## Verification and exit criteria
 
 Test independent multilingual records, malformed text, excess nesting, renaming without
-identity changes, conflicting interface references and unknown vendor bytes. Reconcile all
-topic statuses with actual evidence, including work still open in stage 46.
+identity changes, conflicting interface references and unknown vendor bytes.
+Test missing and conflicting text attributes. Interpret no coordinate system
+from the binary location alone. For codes 14, 16 and 17 verify binary output
+and exact unchanged export of the original text. Reconcile all topic statuses
+with actual evidence, including work still open in stage 46.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

@@ -40,7 +40,7 @@ def report_text(stage, state, records, revision, extra="", evidence=None, result
         classes.append("physical-test")
     if stage["id"] in (58, 59) or stage["kind"] == "physical":
         classes.append("independent-interoperability")
-    if stage["id"] in (57, 61) or stage["kind"] == "physical":
+    if stage["id"] in (57, 61, 71) or stage["kind"] == "physical":
         classes.append("target-build")
     if evidence is not None:
         classes = evidence
@@ -86,9 +86,15 @@ def check_exports():
     package = json.loads((ROOT / "library.json").read_text(encoding="utf-8"))
     tracked = tracked_paths(ROOT)
     validate_exports(ROOT, package, tracked)
-    added = {"include/TEDS/New.h", "src/New.cpp", "cmake/New.cmake.in", "examples/new/main.cpp"}
+    added = {"include/TEDS/New.h", "src/New.cpp", "cmake/New.cmake.in", "examples/new/main.cpp",
+             "adapters/onewire/CMakeLists.txt", "adapters/onewire/cmake/OneWire.cmake",
+             "adapters/onewire/include/TEDS/onewire/Region.h", "adapters/onewire/src/Adapter.cpp"}
     excluded = {"examples/new/test/test.cpp", "examples/new/scripts/tool.cpp", "cmake/helper.py.in",
-                "src/.private.cpp", "examples/new/build-s3/main.cpp", "docs/reports/pre/P5.md"}
+                "src/.private.cpp", "examples/new/build-s3/main.cpp", "docs/reports/pre/P5.md",
+                "adapters/other/src/Adapter.cpp", "adapters/onewire/tests/Fake.cpp",
+                "adapters/onewire/src/fakes/Transport.cpp", "adapters/onewire/include/fixtures/Mock.h",
+                "adapters/onewire/scripts/Helper.cpp", "adapters/onewire/build/test.cpp",
+                "adapters/onewire/notes.md"}
     if package_inventory(set(tracked) | added | excluded) != package_inventory(tracked) | added:
         raise RuntimeError("incorrect package selection for newly tracked paths")
     paths = package["export"]["include"]
@@ -207,7 +213,8 @@ def main():
             return sorted(keys) or ["local"]
 
         def history(states, partial=(), selections=None, unavailable=(), keep=(), revisions=None,
-                    claims=(), portions=None, classes=None, results=None, driver=DRIVER, locators=None):
+                    claims=(), portions=None, classes=None, results=None, driver=DRIVER, locators=None,
+                    blocked=None, parity=(), extension=False):
             portions = portions or {}
             templates = json.loads((ROOT / catalogue).read_text(encoding="utf-8"))
             inventory = {t["id"]: t for t in templates["templates"]}
@@ -241,6 +248,10 @@ def main():
                             records.extend(member(tid, n, d) for d in ("decode", "encode"))
                     if selections and n in selections:
                         records = selections[n]
+                    elif n in (33, 41, 63) and state == "COMPLETE":
+                        records = [row for row in members if inventory[row["template"]]["kind"] == "sensor"]
+                        if records:
+                            records = [row for row in records if row["template"] == records[0]["template"]]
                     elif state == "COMPLETE" and stage.get("requires_template"):
                         records = [row for row in members if row["direction"] == "encode"
                                    and inventory[row["template"]]["kind"] == "sensor"][:1]
@@ -265,6 +276,8 @@ def main():
                             if n == 58 and keys and "bridge-editors" in keys:
                                 records = [row for row in members if row["template"] == 33]
                         text = report_text(stage, state, records, revision, extra, evidence, result, driver)
+                        if blocked and n in blocked:
+                            text = text.replace("## Evidence", f"| Blocked remainder | {blocked[n]} |\n\n## Evidence")
                         if n == 56 and state == "COMPLETE" and states.get(40) == "COMPLETE":
                             inputs = {str(d): reference(d) for d in ADAPTER_KEYS if states.get(d) == "COMPLETE"}
                             text = text.replace("## Evidence", f"| Driver | {driver} |\n\n## Evidence\n"
@@ -285,8 +298,22 @@ def main():
                 n = stage["id"]
                 if n in keep:
                     continue
+                if n == 38 and n in reviewed:
+                    dependencies = {8, *parity}
+                    for row in reviewed_rows[n]:
+                        dependencies.update((14, row["producer"]))
+                    block = {str(d): reference(d) for d in sorted(dependencies) if path_for(d).exists()}
+                    text = path_for(n).read_text(encoding="utf-8")
+                    extra = f"\n~~~parity-inputs\n{json.dumps(block)}\n~~~\n"
+                    path_for(n).write_text(text.replace("## Evidence\n", "## Evidence\n" + extra),
+                                           encoding="utf-8")
+                    continue
                 if n in campaigns:
                     inputs = set(CAMPAIGN_INPUTS[n])
+                    if n == 63 and states.get(60) == "COMPLETE":
+                        inputs.update((43, 60))
+                    if n == 63 and extension:
+                        inputs.update((31, 69))
                     for row in campaigns[n]:
                         inputs.update((14, row["producer"]))
                         if "editor_revision" in row:
@@ -323,6 +350,7 @@ def main():
                     if states.get(40) == "COMPLETE":
                         inputs.add(40)
                     block = dict(revision=revision, result="success", archive_sha256="b" * 64,
+                                 component_sha256="c" * 64,
                                  run="https://github.com/janhavelka/TEDS/actions/runs/123",
                                  jobs=JOBS,
                                  driver=driver if 40 in inputs else None,
@@ -361,6 +389,8 @@ def main():
 
         history({})
         run("initial state", candidate(first))
+        reject(manifest, '"id": 1,', '"id": 1, "archived": true,', "runner skips stage",
+               ["1: runner would skip archived prompt"])
         reject(manifest, '"version":', '"version": 4, "version":', "duplicate JSON key")
         reject(manifest, '"version": 4', '"version": 3', "obsolete manifest version")
         reject(manifest, '"hardware": 66', '"hardware": 67', "weakened release gate")
@@ -724,6 +754,22 @@ def main():
         eligible_templates(set())
         history({**core, 25: "PARTIAL"}, [32])
         eligible_templates({32, 59})
+        parked = {25: "Template 39 needs a second fixture"}
+        for consumer in (32, 59):
+            before = dict.fromkeys((s["id"] for s in stages[:stages.index(by_id[consumer])]), "BLOCKED")
+            states = {**before, **core, 25: "PARTIAL"}
+            history(states, [32], blocked=parked)
+            run(f"unavailable sibling leaves {consumer} eligible", candidate(by_id[consumer]),
+                diagnostics=["Skip 25: " + parked[25]])
+            reject(path_for(25), parked[25], " ", "empty template blocker", ["25: invalid blocked remainder"])
+            reject(path_for(25), '"branch": "case-0"', '"branch": "case-1"', "repair stale parked evidence",
+                   ["25: missing", candidate(by_id[25])])
+            history(states, [32])
+            run("resume partial template group", candidate(by_id[25]))
+        history(states, [32, 39], blocked=parked)
+        run("cannot park a fully delivered group", diagnostics=["25: no remaining template to block"])
+        history({**core, 25: "COMPLETE"}, blocked=parked)
+        run("completed producer cannot be parked", diagnostics=["25: invalid blocked remainder"])
         history({**core, 19: "COMPLETE"})
         eligible_templates({59})
         history({25: "PARTIAL"}, [32])
@@ -760,7 +806,7 @@ def main():
         history({**partial, 33: "COMPLETE"}, [32], chosen)
         history({**partial, 33: "COMPLETE"}, [39], keep=[32, 33, 59])
         run("withdrawn selection reopens dependent editor",
-            diagnostics=["32: no matching template handoff", "33: incomplete prerequisite [32]",
+            diagnostics=["32: no matching template handoff", "33: no matching template handoff",
                          "59: no matching template handoff", candidate(by_id[15])])
         history(partial, [32], {**chosen, 32: []})
         run("stage 32 must select a verified member")
@@ -788,6 +834,45 @@ def main():
             diagnostics=["59: edited re-import requires editor exchange"])
         history({**partial, 33: "COMPLETE"}, [32], {**chosen, 59: edited[59][1:]})
         run("edited re-import missing decode")
+        for rows, reason in (([], "need a sensor"), (chosen[32], "missing decode")):
+            history({**partial, 33: "COMPLETE"}, [32], {**chosen, 33: rows})
+            run("editor needs both sensor directions", diagnostics=[f"33: {reason}"])
+        other = [member(39, 25, direction) for direction in ("decode", "encode")]
+        history({**partial, 33: "COMPLETE"}, [32, 39], {**chosen, 33: other})
+        run("editor uses unsized sensor", diagnostics=["33: need a sensor branch sized by stage 32"])
+        history({**partial, 33: "COMPLETE"}, [32, 39], {**edited, 32: other[1:], 33: other})
+        run("different sensor cannot supply an edited re-import",
+            diagnostics=["59: edited branch missing from stage 33"])
+        iso = {**core, 25: "PARTIAL", 38: "COMPLETE"}
+        history({**raw, 38: "COMPLETE"})
+        run("raw-only parity without the IEEE semantic binding", candidate(by_id[36]))
+        reject(path_for(38), "~~~parity-inputs", "~~~obsolete", "missing raw parity input",
+               ["38: review parity inputs 8"])
+        reject(path_for(38), '"8": {', '"31": {', "extension parity without an extension",
+               ["38: missing IEEE evidence 31"])
+        history({**raw, 38: "COMPLETE", 9: "COMPLETE", 10: "COMPLETE"}, parity=[10])
+        reject(path_for(10), "Synthetic fixture", "Revised identity proof",
+               "stale identity parity", ["38: review parity inputs 10"])
+        history(iso, [32], {38: chosen[59]}, parity=[10])
+        run("one-direction parity on a delivered member", candidate(by_id[15]))
+        for d in (8, 14, 25):
+            reject(path_for(d), "Synthetic fixture", "Revised IEEE proof",
+                   f"stale parity input {d}", [f"38: review parity inputs {d}"])
+        reject(path_for(38), '"10": {', '"34": {', "full parity without full review",
+               ["38: full codec verdict unavailable"])
+        reject(path_for(38), '"25": {', '"999": {', "parity without selected producer",
+               ["38: review parity inputs 25, 999"])
+        paired = {**iso, 32: "COMPLETE", 33: "COMPLETE"}
+        tested = [member(32, 25, direction) for direction in ("decode", "encode")]
+        for operation in (32, 33):
+            for rows in ([], other, tested[:1]):
+                history(paired, [32, 39], {38: rows}, parity=[operation])
+                run(f"unverified parity operation {operation}",
+                    diagnostics=[f"38: missing matching sensor handoff for {operation}"])
+            history(paired, [32], {38: tested if operation == 33 else tested[1:]}, parity=[operation])
+            run(f"IEEE implementation paired with {operation}", candidate(by_id[15]))
+        history(paired, [32], {38: tested[1:]}, parity=[33])
+        run("editor parity without decode", diagnostics=["38: missing matching sensor handoff for 33"])
         calibration = {**core, 19: "COMPLETE", 59: "COMPLETE"}
         selection = [member(40, 19)]
         history(calibration, selections={59: selection})
@@ -1006,6 +1091,9 @@ def main():
         for rows in (pair, pair + other_pair):
             history(editor_tests, selections={15: pair + other_pair, 58: rows})
             run("paired exchange for the selected bridge branches", candidate(by_id[16]))
+        history(editor_tests, selections={15: pair + other_pair, 33: pair, 58: other_pair})
+        run("bridge exchange outside the editor scope", diagnostics=["58: edited branch missing from stage 33"])
+        history(editor_tests)
         reject(path_for(58), "~~~campaign-inputs", "~~~obsolete", "unbound bridge exchange",
                ["58: review campaign inputs"])
         for d in CAMPAIGN_INPUTS[58]:
@@ -1116,6 +1204,14 @@ def main():
                        [f"{n}: review consumed evidence {k}"])
         reject(path_for(71), "b" * 64, "0" * 64, "zero archive digest", ["71: invalid distribution evidence"])
         reject(path_for(61), "b" * 64, "c" * 64, "archive mismatch", ["61: stale stage 71 evidence"])
+        for n in (71, 61):
+            reject(path_for(n), '"component_sha256"', '"other"', "missing component digest",
+                   [f"{n}: need a successful remote run"])
+            reject(path_for(n), "c" * 64, "0" * 64, "zero component digest",
+                   [f"{n}: invalid distribution evidence"])
+        reject(path_for(61), "c" * 64, "d" * 64, "component mismatch", ["61: stale stage 71 evidence"])
+        reject(path_for(71), ", target-build", "", "distribution needs tested targets",
+               ["71: missing evidence class target-build"])
         reject(path_for(61), '"distribution_sha256": "', '"distribution_sha256": "0', "digest mismatch",
                ["61: stale stage 71 evidence"])
         reject(path_for(71), "Synthetic fixture", "Replacement evidence", "package retest required",
@@ -1211,6 +1307,9 @@ def main():
             history(states, keep=[changed], claims=[n])
             run(f"{n}: reviewed replacement", "PASS: release evidence", args)
             if n in (62, 65):
+                history(states, selections={n: [member(33, 15, "decode"), member(31, 16)]}, claims=[n])
+                run("additional template lacks matching decode", args=args,
+                    diagnostics=[f"{n}: need decode handoffs for selected templates"])
                 for rows in ([], [member(33, 15)]):
                     history(states, selections={n: rows}, claims=[n])
                     run(f"{n}: bridge requires a decode handoff", args=args,
@@ -1228,6 +1327,33 @@ def main():
                 history(states, selections=updated, claims=[n])
                 run(f"{n}: new bridge fixture reviewed", "PASS: release evidence", args)
             if n == 63:
+                for d, parent in ((41, 33), (63, 41)):
+                    for rows in ([], [member(31, 16, direction) for direction in ("decode", "encode")]):
+                        history(states, selections={d: rows}, claims=[n])
+                        run(f"{d}: maintenance outside editor scope", args=args,
+                            diagnostics=[f"sensor branch tested by {parent}", "66: review subject evidence"])
+                history(states, claims=[n])
+                for d in (60, 43):
+                    reject(path_for(n), f'"{d}": {{', '"999": {', "missing snapshot evidence",
+                           [f"63: review campaign inputs {d}", "66: review subject evidence"], args)
+                host = {**states, 63: "PARTIAL"}
+                for rows, reason in (([member(31, 16)], "missing decode"),
+                                     ([member(31, 16, d) for d in ("encode", "decode")],
+                                      "maintenance needs a sensor branch tested by 41")):
+                    history(host, selections={63: rows}, classes={63: ["host-test"]})
+                    run("partial maintenance cannot borrow an untested branch",
+                        diagnostics=[f"63: {reason}"])
+                history(host, classes={63: ["host-test"]})
+                run("maintenance host test without an edit", candidate(by_id[25]))
+                extensions = {**states, 69: "COMPLETE"}
+                history(extensions, extension=True, claims=[n])
+                run("maintenance with extension evidence", "PASS: release evidence", args)
+                for d in (31, 69):
+                    reject(path_for(d), "Synthetic fixture", "Revised extension evidence",
+                           f"stale maintenance input {d}", [f"63: review campaign inputs {d}"], args)
+                history(states, keep=[63, 66], claims=[n])
+                run("withdraw extension without checking maintenance", args=args,
+                    diagnostics=["63: incomplete maintenance input 69", "66: review subject evidence"])
                 history(states, claims=[n])
                 history(states, keep=[63, 66], claims=[n], revisions={62: "e" * 40})
                 run("maintenance depends on exact Class 2 report", args=args,

@@ -19,13 +19,14 @@ inside a stateless parser.
 - Use statically selectable descriptors. No hidden allocations, logging, tasks,
   exceptions, network requests or interpreter scripts in embedded code.
 - Keep one portable source inventory in `cmake/TEDSSources.cmake`. Verify
-  PlatformIO parity. Register every intended file in the exact `library.json`
-  export list. Do not replace the list with wildcards. The package ships
-  headers, sources, CMake files, manifests, licence, README, change log and
-  examples. It excludes agent instructions, prompts, reports, tests and
-  scripts unless P5 records a reason to keep one, and the ESP-IDF component
-  uses the same filter (TEDS-D055). Until P5 applies that filter, the checker
-  still requires prompts and stage reports in the list.
+  PlatformIO parity. List each package path explicitly in both `library.json`
+  and `idf_component.yml` (TEDS-D055). Ship headers, sources, CMake files,
+  manifests, licence, README, change log and examples. Keep agent instructions,
+  prompts, reports, tests and scripts in the source checkout. Validate both
+  lists against the permitted tracked paths and mandatory files.
+- When stages 39 and 40 add production files under `adapters/onewire`, include
+  them in both archives and add public headers to the Doxygen check. Keep
+  the target off by default and the test transport outside both archives.
 - Preserve explicit disabled-feature and absent-driver builds. Keep board-specific
   configuration in applications and test the shipped archive from an external client.
 
@@ -66,14 +67,17 @@ phrase “selector of descriptor” retains its original meaning.
 - Use `CodecResult` for errors inside a record. Give the failing field or
   block's start bit relative to the supplied stream and its zero-based index.
   Use `CodecResult::absent` for either unavailable coordinate and both on
-  success. Codec failures preserve output. Transfer callbacks keep `ReadStatus`
-  and the byte count in `ReadResult`. Discard partial scratch on failure.
+  success. Codec failures preserve output. For concatenated templates,
+  keep any earlier successfully decoded sections valid when a later one
+  fails (TEDS-D032). Never publish a partial result as a complete record.
+  Transfer callbacks keep `ReadStatus` and the byte count in `ReadResult`.
+  Discard partial scratch on failure.
 - For 1451.0, `LogicalImage` includes the first length octet through the
   checksum. The first 1451.0 API must accept a companion structure filled
   by the caller with access code, channel, text attribute and reported size.
   Report missing metadata without inference (TEDS-D043).
 
-## Version handoff to P5
+## Package version
 
 `library.json` owns the exact semantic version. Run
 `python scripts/generate_version.py` after changing it. Keep the README and
@@ -84,7 +88,8 @@ without leading zeros and nonempty dot-separated suffix identifiers made
 of ASCII letters, digits or hyphens. Numeric prerelease identifiers also
 reject leading zeros. Build identifiers may retain them.
 
-P5 must distinguish a prerelease from its numeric base even when a CMake
-request has only numbers. In particular, `0.1.0-dev.1` precedes `0.1.0`
-and cannot satisfy a request for that release. Apply TEDS-D055's same-minor
-rule during 0.x and test exact, older and newer requests.
+The installed CMake package accepts compatible requests within the same
+minor series during 0.x (TEDS-D055). A request for `0.1` can select
+`0.1.0-dev.1`. A request for `0.1.0`, numeric `EXACT` or a version range
+cannot select that prerelease. Compare `TEDS_VERSION` with the full string
+to pin it. Test exact, older, newer and different-minor requests.

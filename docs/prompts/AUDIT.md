@@ -39,3 +39,37 @@ plans, conflicting progress, missing evidence, independent paths and package
 omissions in disposable copies. They cannot prove the truth of a report,
 access to standards, interoperability or physical behavior. Recheck actual
 evidence at each handoff.
+
+## Preparation recheck
+
+On 19 December 2026 we checked the six [preparation packages](pre/README.md)
+against their [reports](pre/PROGRESS.md), the implementation at
+[6d8450b](https://github.com/janhavelka/TEDS/tree/6d8450b907a40f8cdd9c4106534691fd6723d05a)
+and the instructions for all 77 numbered stages. The earlier review above
+describes the 67-stage baseline and its first revision.
+
+| Package | Finding and correction | Regression or review |
+| --- | --- | --- |
+| P1 | Stages 5–7 left stop positions, failed reads and page error coordinates ambiguous. Specify each outcome against the public API. | Compare the existing reader and boundary tests with the implementation. Short output has no failing input block. |
+| P2 | Some routes still assumed a bridge, an editor or full IEEE coverage. Split raw, single-direction and edited evidence. Apply reserved scalar codes by type and distinguish list nodes from data nodes. | Accept raw inspection and raw ISO parity. Reject untested branches and stale paired results. Check the edition-specific instructions against the clause and decision registers. |
+| P3 | A verified partial group with no remaining usable input could monopolize the queue. An archived entry could disappear from the runner. | Park only a verified subset with a stated blocker. Exercise independent consumers, invalidation and resumption. Reject archived stages and check the loader against array order. |
+| P4 | The maintenance and recovery prompts disagreed about binding checks, persistence, the interrupted page and retry limits. | Trace the proposed operations against D058 and the device profiles. Require tested pairs through editing, planning and physical maintenance. |
+| P5 | A CMake install copied local files. The archive checks lacked digests for the checkpoints and the inventory omitted the planned optional adapter. | Install from a dirty copy into a fresh prefix, compare every installed header and run the consumer. Alter source and header bytes in archive tests. Reject mismatched package digests at 61. |
+| P6 | Campaigns could cite a different branch or omit delivered evidence. Some instructions assumed driver capabilities beyond the reviewed revision. | Follow the [campaign inputs](../reports/index.md#campaign-inputs) and check the exact branch, driver pin, lock evidence and any extension recovery separately. |
+
+AgentCore 0.6.1 loaded all six preparation files with none pending and
+all 77 numbered files in manifest order with none started. Its queue
+does not check report freshness or input availability. Follow the
+[selection and checkpoint procedure](START_HERE.md#using-agentcore).
+
+Independent reviews covered the public API and packages, the descriptor
+and edition rules, and the storage and driver contracts. A second pass
+caught mismatched sensor branches in parity and unfinished maintenance
+reports. The local recheck passed 778 promptset cases, the package inventory
+checks, the repository checks and regressions, all four native tests, the
+offline example and the API documentation build. The CMake install test
+reproduced the stray header and note before the fix and passed afterward.
+
+This review supplies no numbered-stage results, physical qualification
+or independent editor evidence. The [OneWireEEPROM follow-up](../reports/pre/P6.md) remains
+separate.

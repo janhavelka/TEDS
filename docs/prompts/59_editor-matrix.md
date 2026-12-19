@@ -22,19 +22,22 @@ data/coverage.json, the fixture register and the consumer evidence requirements.
 
 - Select a verified sensor or calibration [handoff](HANDOFFS.md#template-evidence).
   Run read (decode) and export (encode) independently. Only edited re-import
-  requires 33's `lossless-record-editor` and matching decode and encode evidence.
-  Record its tested revision. Leave unrun campaigns open without blocking others.
+  requires 33's `lossless-record-editor` and matching decode and encode evidence
+  for that branch in 33. If absent, retest the editor on that branch first.
+  Add `editor_revision` to the encode row for edited re-import and bind the
+  [campaign inputs](../reports/index.md#campaign-inputs). Keep unrun paths open.
 - For each listed implementation obtain permitted images from at least two named independent
-  editors. Test raw import, decoded semantics, re-encoding and, when 33 is ready,
-  controlled change and external re-import. Track unsupported branches, units,
+  editors. Test the selected directions. For read compare raw import and
+  decoded semantics. For export compare re-encoding and for edited re-import
+  verify the controlled change in both tools. Track unsupported branches, units,
   rounding and exceptional codes explicitly.
 - Include virtual formats and optional vendor extensions only in scope. Refresh the matrix
   whenever the release feature list changes. Preserve unverified inventory as planned or
   partial.
-- Start from any independently implemented template. Import the stage 58 results for bridge 33
-  when available. Run each editor campaign independently. Record per-template read, export and
-  edited re-import verdicts. A missing tool leaves the affected evidence open while other
-  templates proceed.
+- Compare bridge results with stage 58 when available. Do not count an imported
+  verdict as an exchange performed here. Record separate read, export and edited
+  re-import verdicts by branch. A missing tool leaves the affected evidence open
+  while other templates proceed.
 
 ## Verification and exit criteria
 

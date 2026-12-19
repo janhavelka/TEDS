@@ -106,6 +106,12 @@ review passed and the missing product evidence is explicit. No review supplies
 missing implementation, physical or CI evidence. Only `COMPLETE` satisfies a
 dependency.
 
+For a partly delivered template group, keep passing members visible and
+record a [blocked remainder](../reports/index.md#template-handoffs) when
+no other member can proceed. Remove the blocker when work can resume.
+Stage 32 can still size a verified sensor and 59 can still exchange a
+verified branch while other IDs wait for fixtures.
+
 On resume, revisit earlier blocked items against new evidence. If ready, change
 the row, report and index together to `PARTIAL` before continuing. In whole-set
 mode, record a blocker once and continue to the next independent eligible stage.
@@ -129,6 +135,11 @@ and staged diffs, commits scoped verified changes and synchronizes when
 authorized. Verify upstream status and identify any unsynced commit. Never
 force-push, modify sibling projects, retire the promptset, tag or publish
 through these prompts.
+
+In an AgentCore session the runner owns Git writes and synchronization.
+Review the diff, update the reports and run checks in the session. Follow
+the [runner procedure](START_HERE.md#using-agentcore) for incomplete
+reviews, new files and checks requiring a pushed revision.
 
 Use identified hardware only within the authorized scope. Verify the board,
 route, participants, permitted operations and applicable limits before access

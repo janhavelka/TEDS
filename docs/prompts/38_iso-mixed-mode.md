@@ -24,11 +24,18 @@ both tags (TEDS-D039, TEDS-D059).
 
 ## Complete implementation work
 
-- Start with stage 8's raw implementation. For each further feature require
-  its matching IEEE output and revision (10, 74–76 and 14 for the reviewed core,
-  the exact template handoff for a body, 24 for compilation, 31–33 for extensions,
-  sizing or editing, 36 or 37 for special mappings). Require 34's `audit-2004-codec`
-  with full coverage before using its full verdict. Keep narrower parity independent.
+- Record [parity inputs](../reports/index.md#parity-inputs) for stage 8 even
+  for raw parity alone. For each additional operation identify the matching
+  IEEE output, revision, report digest, direction and independent paired tests.
+  Use 10 for identity, 74–76 and 14 for the reviewed core, 24 for compilation,
+  31–33 for extensions, sizing or editing, and 36 or 37 for special mappings.
+- For a template body include stage 14, its template producer and the exact
+  [handoff](HANDOFFS.md#template-evidence) for each tested branch and direction.
+  For sizing include a sensor encode row tested by 32. For editing include
+  both directions of a sensor branch tested by 33.
+  Decode parity alone leaves encoding disabled. Rerun affected pairs when
+  inputs change. Require 34's `audit-2004-codec` with full coverage only when
+  using its full verdict.
 - Map obligations to raw layout, templates, storage and interface roles. Route the ISO tag
   through an explicit edition dispatch to the shared decoder and encoder. Share verified
   identical operations only.
@@ -40,7 +47,9 @@ both tags (TEDS-D039, TEDS-D059).
 Before sharing each operation, run the same independent positive and malformed
 vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
 statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
-Keep unpaired features disabled under the ISO tag.
+Keep unpaired features disabled under the ISO tag. Test raw parity with
+template support omitted. When testing a template, also exercise a branch
+with only one direction paired.
 
 Run independent ISO vectors. Reject objectively invalid fields or conflicting explicit
 metadata under the selected edition. When the same bytes are legal in both editions, retain

@@ -29,12 +29,19 @@ docs/teds-memory-budget.md. Use caller-supplied page windows.
 - Test paired corruptions whose additive changes cancel. Separate checksum validity from
   structural, semantic and identity evidence. Recompute examples with a nonzero page origin,
   spare bytes that are not zero and explicitly unselected foreign pages.
+- Compare both one-page wrappers with their multi-page transforms. Verify
+  the application-register checksum independently across both regions.
+  Keep the lock and status evidence with [stage 36](36_legacy-storage.md).
 
 ## Verification and exit criteria
 
 Flip every byte in each selected physical page and check outputs are untouched on failure.
 Sweep 0–32 pages, overflow values, adjacent and overlapping spans in both directions. Require
-identical unchanged export and explicit capacity shortfall.
+identical unchanged export and explicit capacity shortfall. Distinguish
+incomplete input blocks (`Truncated`) from short destinations
+(`BufferTooSmall`). For truncated blocks check the failing block index
+and start bit in the physical input on decode and the logical input on
+encode. Capacity failure has neither coordinate.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

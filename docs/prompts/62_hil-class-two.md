@@ -32,7 +32,9 @@ on the selected profile.
 
 - Record board and reader versions, memory profile, cable, supply and generation. Read both
   first-choice geometries where available. Compare the physical data, logical image and
-  decoded fields with an independently prepared expectation.
+  decoded fields with an independently prepared expectation. Record the
+  bridge decode row and a [decode handoff](HANDOFFS.md#template-evidence)
+  for each additional template and branch used.
 - Exercise disconnect and replacement on a suitable bench. Confirm observation sends no
   programming command and never changes calibration or excitation. Use redacted public
   records.

@@ -23,10 +23,12 @@ template of the Basic manufacturer, 2 a new 14-bit selector and that owner's tem
 1-bit extended selector. Extended 1 is 7-bit ASCII user data in the remaining bits
 (Figure 7). Extended 0 is “free-form” in 6.5.1 but an Embedded Template in 6.5 and
 Figure 7; a reader stops there with a distinct status and keeps the remaining bits raw,
-and writers never emit it (TEDS-D028). A.2 (p. 127) makes the closing selector and
-extended selector a required minimum: T + 69 bits for a template body of T bits. There is
-no other terminator. Writers end every record with selector 3 and extended selector 1 and
-fill the rest of the TEDS memory with zero bits. A reader takes the remaining bits as 7-bit
+and writers never emit it (TEDS-D028). A.2 (p. 127) requires the closing
+selector and extended selector. For one IEEE template the minimum is
+`T + 69` bits, where T includes the 8-bit template ID. There is no other
+terminator. Writers emit selector 3 and extended selector 1, any requested
+7-bit user text, then zero-fill the remaining memory. A reader takes the
+remaining bits after extended selector 1 as 7-bit
 user text, drops trailing zero characters and a final zero group shorter than 7 bits, and
 reports any other remainder as user data (TEDS-D029). Keep disputed fields pending until the
 relevant normative definition and permitted use are confirmed.
@@ -52,7 +54,8 @@ relevant normative definition and permitted use are confirmed.
 
 Test every cut through the first 74 bits, wrong editions, repeated sections, special
 identities (first values 1, 2, 4, 16382 and 16383), fake selectors inside unknown data,
-terminal padding and one-bit-short writes.
+terminal padding and one-bit-short writes. Exercise nonempty text followed
+by whole and partial zero groups. Preserve a nonzero short tail as data.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

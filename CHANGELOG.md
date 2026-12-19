@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Install only exported public headers with CMake and print the SHA-256
+  digest of each tested PlatformIO and ESP-IDF archive.
+- Align the 77-stage plan with the six preparation packages. Check tested
+  branches across ISO parity, editing and maintenance, preserve verified
+  partial groups and bind both package digests to CI checkpoints.
 - Require runtime edition tags on format operations, including raw Basic and
   storage mapping. Pass `Bytes`, `Buffer` and `Bits` views. Check `.status` on
   the new `CodecResult` for Basic, prefix and page calls. Errors can report

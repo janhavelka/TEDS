@@ -18,7 +18,8 @@ Use docs/ieee1451-4.md as a source map. IEEE 1451.4-2004 defines the node rules 
 node; the list holds the 64-bit URNs of the other nodes, one fewer than the node count. The
 first listed node is the next TEDS node and listed memory is contiguous in list order. A
 first value of 4 continues the previous node without its selector; 16383 skips the rest of
-a node. There is no terminator: reading ends with the Node-List node. The count field and
+a node. There is no terminator. [Logical assembly](../format-baseline.md#physical-image-rules)
+ends after the last listed node. The count field and
 the position of the list node's own data are ambiguous. The count is the number of listed
 URNs, excluding the list node (4.2.2), and a mismatch fails; data after the list in the
 list node is preserved and not assembled, and writers put no TEDS data in the list node
@@ -51,7 +52,10 @@ primitive.
 
 Test discontiguous page subsets only under an explicitly selected non-1451.4 profile.
 Test a bad final checksum, stale node, truncated Node-List, overflow and insufficient
-capacity. Prove the failed capture cannot appear as a single-node port snapshot.
+capacity. Put distinguishable data after the list and at the end of the last
+listed node. Verify only the latter enters the logical payload. Preserve both
+physical captures. Reject an incomplete capture without publishing a shorter
+record. Stage 60 checks the port snapshot when available.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

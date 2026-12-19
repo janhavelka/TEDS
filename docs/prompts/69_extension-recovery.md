@@ -36,8 +36,12 @@ path closed until both owners have tested its exact transitions.
 - Use the profile-specific blank definition from `TEDS::onewire`, verified presence,
   repeated complete ordinary-memory reads and trusted owner enrollment for blank media.
   Reject initialization and restoration to blank when the erased byte is
-  unknown. Use a documented synthetic value for positive host tests.
-  Bind the exact erased preimage to the approved, fully validated first image.
+  unknown. For positive host tests use a separate synthetic profile with a
+  documented erased byte. Never override an unknown production value.
+  Construct and validate the first image independently of the blank input.
+  Bind it to the exact erased preimage using stage 41's physical planning
+  checks. Keep this initialization path separate from editing a valid
+  record through stage 33.
   For updates require a matching owner identity, expected ROM and recognized,
   committed extension. For both paths the owner must confirm that no recovery
   is pending. Refuse third-party, unknown, corrupt or uncommitted inputs on
@@ -47,10 +51,12 @@ path closed until both owners have tested its exact transitions.
   even for changes confined to pages 2 and 3. Check allocation, permission, protection,
   power, time and wear. Reject unavailable page 0 or unsupported order before mutation.
 - Require durable acknowledgement of the [owner record](../consumer-integration.md#identity-and-write-safety)
-  before mutation. Keep the port, ROM, profile, region, both generations, complete
-  original and approved bytes and pending plan across restarts. Persist every possible
-  attempt and range before issue and record outcomes, including uncertain effects and
-  restoration attempts. On persistence failure stop new work and retain the record.
+  before mutation. Keep the port, route, binding epoch, ROM, profile, region,
+  both generations, complete original and approved bytes and pending plan across
+  restarts. Persist every possible attempt, whole unit range and possible
+  wear debit before issue. Record outcomes, including uncertain effects
+  and restoration attempts, before advancing. On persistence
+  failure stop new work and retain the record.
 - For multiple pages write the planned invalid page 0 and verify all its bytes and
   checksum failure. Then write and verify each other changed page and finally the
   approved page 0. For a single page write and verify it without invalidation. Match
@@ -91,7 +97,9 @@ Real provisioning still requires a reviewed layout, registered identity, authori
 and independent interoperability evidence.
 Reject a layout that requires two distinct commit-field transitions when
 only one copy is allowed or the temporary page preserves the original
-payload. Require zero mutations on both that rejection and unknown blank state.
+payload. Require zero mutations on that rejection. With an unknown erased
+value, reject initialization and return to blank before mutation. Verify
+that a separately authorized edit of a valid existing extension can proceed.
 
 Exercise a synthetic checksum collision during the final page 0 write of a
 multi-page change. Start a zero-filled 32-byte page with
@@ -126,6 +134,8 @@ authorization.
 If the pinned driver requires fresh staging of identical data at the same location,
 verify that its trace includes each required attempt and independent verification.
 Verify that an unchanged page cannot bypass a required recovery operation.
+Repeat stage 42's interrupted temporary page 0 case. Check request IDs,
+wear charges and recovery limits against the original interruption across reboot.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.
