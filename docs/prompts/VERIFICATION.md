@@ -24,7 +24,8 @@ disposable source snapshot with excluded tracked files and untracked sentinels.
 Compare member paths and bytes and use the resulting artifacts in separate
 clients. Verify versions, license, public headers and example commands.
 Run `doxygen tests/Doxyfile` to build the public API documentation with
-warnings treated as errors.
+warnings treated as errors. Install Graphviz alongside Doxygen on Ubuntu
+so the include graphs can use `dot`.
 
 ## Native code and consumers
 

@@ -29,8 +29,9 @@ a second interruption and checksum collisions on single-page updates.
 
 The [P5 review](../../reports/pre/P5.md#review-of-the-first-p5-commit)
 checked `1dca1b0`, corrected ESP-IDF dependency discovery and verified
-both archives, the host matrix and all four SDK links locally. Check the
-delivered revision in Actions after the runner pushes it.
+both archives, the host matrix and all four SDK links locally. The
+[remote review](../../reports/pre/P5.md#remote-review-on-2026-12-19)
+identified a missing Graphviz dependency in the API documentation job.
 
 The [P6 review](../../reports/pre/P6.md) checked `e0729bc`, distinguished
 ISO publication events from IEEE dates, traced the P1451.2 withdrawal
