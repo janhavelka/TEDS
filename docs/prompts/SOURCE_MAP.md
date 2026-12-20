@@ -27,6 +27,14 @@ lists those commits in `COMPARISON_ONLY_DRIVERS` and rejects them as
 `onewire-driver`. Use the [published contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md)
 for the planned blank-state rules, per-unit handoff and release checklist.
 
+The 20 December architecture review also compared `4a87962`, `ccd9932`
+and [5152e44](https://github.com/janhavelka/OneWireEEPROM/tree/5152e44530f27b4f33881e7add8fb4d3fb021b13).
+None changed `include/` or `src/` from `9c7181d`. All three remain
+comparison-only. Use the [bounded operations](https://github.com/janhavelka/OneWireEEPROM/blob/5152e44530f27b4f33881e7add8fb4d3fb021b13/docs/consumer-integration.md#bounded-operations)
+and [capture rules](https://github.com/janhavelka/OneWireEEPROM/blob/5152e44530f27b4f33881e7add8fb4d3fb021b13/docs/consumer-integration.md#reading-a-coherent-image)
+to design the fake owner. Verify every capability against the actual API
+when a driver revision becomes available.
+
 [OneWireEEPROM 27713de](https://github.com/janhavelka/OneWireEEPROM/tree/27713de639fb270d312f1395842c87fc56898b6a)
 linked its format documents and source register to
 [TEDS b4ef8dc](https://github.com/janhavelka/TEDS/tree/b4ef8dcf364088f1d353530f66a6d3352cd159ad).
