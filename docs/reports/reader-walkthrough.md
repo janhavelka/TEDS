@@ -95,8 +95,8 @@ int main(int argc, char** argv) {
     const auto ram = payload;
     if (!inspect({ram.data(), ram.size()})) return 4;
 
-    // Same first 39 logical bytes in the register layout. Their sum is
-    // still 1520, since the seven extra payload bytes are all zero.
+    // The first simple page supplies 31 logical bytes. The next eight
+    // (offsets 31 through 38) are zero, so all 39 still sum to 1520.
     const Application8 reg{0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB};
     const Page32 page{0x10,0x84,0xBC};
     Logical39 combined{};

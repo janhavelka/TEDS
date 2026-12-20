@@ -4,25 +4,26 @@
 | --- | --- |
 | Stage | 1 |
 | Status | PARTIAL |
-| Revision | 544bdfb62571784fa91fdbc01033e63a77a32af5 |
+| Revision | a7b6ced9ec6956a5ae58636c8d9f30ec9213bde9 |
 | Outputs | `ecosystem-core-audit` |
 | Checks | PASS |
 | Classes | source-review |
 
 ## Evidence
 
-2026-12-20, phase c. Reviewed the five-file change from
+2026-12-20, phase d. Reviewed the five-file change from
 `2f59aa0f501c8244a3cdf49c1d7f68d3bd3deeb8` to the revision above on main.
 The [API comparison](../peer-api.md) and [synthetic replay](reader-walkthrough.md)
 deliver the audit, with this report, [index](index.md) and
 [input ledger](../prompts/PROGRESS.md). No predecessors, alternatives or
 template handoffs apply. PASS covers source review and the synthetic
-walkthrough. Phase c edits affect the comparison, report and index only.
-Committed acceptance remains open.
+walkthrough. Local acceptance passed on the revision above. The verified
+portion below includes a subsequent comment correction in the replay
+source. Acceptance of that revision remains open.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "docs/reports/reader-walkthrough.md", "sha256": "407a0d025c1bb013b40e87f78a4378ec305eba1d336fcc6b33f1b56e939682a2"}
+  "local": {"result": "PASS", "path": "docs/reports/reader-walkthrough.md", "sha256": "4d989629e6697a3dd019e8da062869890db60f3a79cf25a2b2dae6774be67db5"}
 }
 ~~~
 
@@ -81,7 +82,10 @@ fixture or firmware rights are inferred. No peer source was copied.
 | TMP11x `922cc94d9bb517f137aa8f408d4b7b57686f5c08` | `include/TMP11x/Version.h`, `docs/prompts/COMMON.md`, `docs/prompts/SEQUENCE.json`, `scripts/check_promptset.py`. At `ec59ccc35d2863eff03224c533dc17bbb15ba37f` the version header and common contract match. The sequence and checker changed retirement and deferral handling. TEDS retains its own version and checker rules. |
 | OneWireEEPROM `033b45dd6d2607fa70d157b352c6d26ad50d9b41` | `docs/device-profile-contract.md`, `docs/architecture.md`, `docs/consumer-integration.md`. At `5152e44530f27b4f33881e7add8fb4d3fb021b13` the design details exact profiles, shared leases, coherent reads and durable recovery. `include` and `src` are unchanged, with only ROM and CRC helpers. No driver capability granted. |
 
-### Phase c checks on 544bdfb, 2026-12-20
+### Phase c checks, 2026-12-20
+
+Reviewed `544bdfb62571784fa91fdbc01033e63a77a32af5` and corrected
+the comparison, report and index.
 
 Rechecked the four pins and all 16 paths with read-only Git commands as
 above. The GitHub HEADs still match the comparison table. Each license
@@ -92,7 +96,8 @@ the same tool versions. PASS for the original and the three negative cases
 (exits 0, 2, 2, 3 in the order above). Python independently packed the
 five raw values, selector and ID at offsets 0, 14, 29, 34, 40, 64 and 66.
 The six remaining bits equal 0x2F. The register page alone sums to 80
-modulo 256. The walkthrough SHA-256 matches the verified portion.
+modulo 256. The walkthrough SHA-256 at that revision was
+`407a0d025c1bb013b40e87f78a4378ec305eba1d336fcc6b33f1b56e939682a2`.
 
 Two temporary clients also passed with the recipe's compiler flags and
 sources. For 4 and 16 pages, extend the dump pattern through page index
@@ -109,6 +114,40 @@ local Markdown links and their anchors outside fenced examples.
 
 The wrapper's earlier documentation checks passed on the phase b changes
 over `2f59aa0`. That receipt does not cover acceptance of this revision.
+
+### Phase d acceptance on a7b6ced, 2026-12-20
+
+The wrapper verified main against origin/main. Local acceptance receipt
+`20261220-230207-acceptance-79928` matched the clean revision above.
+All nine checks passed. Tools were CMake and CTest 4.0.1, Ninja 1.12.1,
+MinGW GCC 15.1.0, Git 2.52.0.windows.1 and Python 3.12.10.
+The commands below use `$build` for the wrapper's existing Release host
+directory.
+
+```powershell
+git diff --check HEAD
+cmake -S . -B $build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti"
+cmake --build $build --config Release --parallel 4
+ctest --test-dir $build -C Release -j 4 --output-on-failure --no-tests=error
+& "$build/teds_basic_example.exe"
+python -B scripts/check_promptset.py --next
+python -B scripts/check_repository.py
+python -B scripts/test_check_promptset.py
+python -B tests/test_repository.py
+```
+
+Ninja found the build up to date. CTest passed all four tests
+(`teds_foundation`, `teds_reader`, `teds_boundaries`, `teds_consumers`).
+The offline example reported model 9029 and serial 11259375. The checkers
+validated all 77 stages, 1723 local links and 781 prompt checks. Package
+inventory, version, link and budget regressions passed.
+
+Rechecked all 16 peer paths, the four MIT notices and published revisions.
+They still match the comparison table. Rebuilt and ran the walkthrough
+before and after the correction in `reader-1-d/accepted` and
+`reader-1-d/corrected` using the recipe above. Both runs returned 0 for
+the original dump, 2 for each wrong length and 3 for the corrupted last
+byte. The input and all non-comment client lines matched.
 
 ## Review
 
@@ -147,12 +186,25 @@ The two capacity checks above exercised both entry points after review.
 Reread the prompt against the integrated changes. No behavior, fixture
 or downstream evidence changed.
 
+### Phase d
+
+Two fresh independent read-only reviews ran in parallel on
+`2f59aa0..a7b6ced`. The source review confirmed the pins, permissions,
+bit layout, selector, ID and checksum expectations. The consumer review
+confirmed the call paths, replacement behavior, dependency boundaries
+and SensorCore correction. It found an off-by-one error in the register
+example's comment. Extracting the payload in Python confirmed eight
+zero bytes at logical offsets 31 through 38. Both the first 31 bytes
+and the first 39 sum to 1520. Corrected the comment, refreshed the
+walkthrough digest and repeated the focused checks above. No dependent
+stage has consumed the earlier digest.
+
 ## Next action
 
-Leave the three phase c documentation changes to the wrapper for commit
-and sync. Committed acceptance is NOT RUN. In phase d verify the resulting
-commit's wrapper receipt for repository and prompt checks, native tests,
-regressions and the offline example. No remote checkpoint is
+The wrapper owns commit and sync of the corrected walkthrough, report
+and index. Keep phase d open until a fresh local acceptance receipt
+covers the corrected evidence at its committed revision. Recheck the
+digest and the receipt before completion. No remote checkpoint is
 required for these documentation changes. The next consumers after
 acceptance are stages 2 and 3, with foundation review in 4.
 
