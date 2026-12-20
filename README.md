@@ -61,13 +61,17 @@ After editing `library.json`, regenerate `include/TEDS/Version.h` with
 ## Native build from a source checkout
 
 ```sh
-cmake -S . -B build -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON
-cmake --build build
-ctest --test-dir build --output-on-failure
-python scripts/check_repository.py
-python tests/test_repository.py
+cmake -S . -B build -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+python scripts/test_host.py
 git diff --check
 ```
+
+The host runner uses CTest and the Python checks in a Git checkout.
+It defaults to the checkout's `build` directory. From another directory,
+use `python /path/to/TEDS/scripts/test_host.py --build-dir /path/to/build`.
+Use `--config Debug` for a Debug configuration. Run the offline example
+separately as shown in the [verification guide](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/VERIFICATION.md).
 
 CMake exposes `TEDS::teds`, and the same portable source has ESP-IDF component
 registration and PlatformIO package metadata. Hardware/SDK builds are not

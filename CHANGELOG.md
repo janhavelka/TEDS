@@ -22,6 +22,8 @@
 
 ### Packaging and verification
 
+- Run CTest and the Python checkout checks with `python scripts/test_host.py`
+  after building the host tests.
 - Generate `TEDS/Version.h` from `library.json`. Preserve the full prerelease
   string in `teds::VERSION` and check installed CMake version requests.
 - Install only exported headers. Validate the PlatformIO and ESP-IDF

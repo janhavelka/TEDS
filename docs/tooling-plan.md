@@ -1,0 +1,151 @@
+# Building and testing TEDS
+
+Start from a Git checkout. Use the [Release commands](prompts/VERIFICATION.md#native-code-and-consumers)
+to configure and build with `TEDS_BUILD_TESTS=ON` and
+`TEDS_BUILD_EXAMPLES=ON`. Run `python scripts/test_host.py` and the
+offline example. See the [stage 2 report](reports/prompt_2.md) for what
+ran locally and [consumer commands](../examples/README.md) for standalone
+projects. An unpacked library supports the examples without the test tools.
+
+## Host entry point
+
+The [runner](../scripts/test_host.py) expects an existing, current native
+build with CTest on PATH. It neither configures nor rebuilds it. From
+outside the checkout, for example, use the following command.
+
+```sh
+python /work/TEDS/scripts/test_host.py --build-dir ./build-teds --config Release
+```
+
+Without arguments it uses the checkout's `build` directory and Release.
+An explicit relative path starts at the caller's directory. Keep separate
+build trees for different compilers or flags. The default configuration
+does not change a single-configuration generator's build type.
+
+- [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
+  in the selected build with `--output-on-failure --no-tests=error`.
+  It runs the foundation, reader and boundary programs and, for native
+  builds, the [consumer matrix](../tests/consumers.cmake). Each program
+  reports failures through its exit status even with Release assertions off.
+- Register Python suites once in `CHECKS`. The runner uses its own interpreter
+  and runs each from the checkout. [Repository validation](../scripts/check_repository.py)
+  includes prompt, version, inventory, link, coverage and budget checks.
+  The [metadata](../tests/test_repository.py) and [prompt](../scripts/test_check_promptset.py)
+  regressions exercise invalid inputs in temporary copies.
+  The [runner test](../tests/test_host_runner.py) uses a separate working
+  directory, disposable Python scripts and real CTest registrations.
+- Missing registration and missing or blank Python files fail preflight.
+  The first failing command stops the run and its exit code reaches the
+  caller. A zero-test CTest run fails. Keep native cases in CMake. Stage 4
+  reviews the entry point and stage 61 owns CI integration.
+
+The example, Doxygen, Git checks, distribution packers and target SDKs
+run separately. Use `doxygen tests/Doxyfile` with Graphviz available.
+[Warnings are errors](../tests/Doxyfile) for the public headers. Check
+the rendered units, truncation, precision and failure contracts as well.
+
+## Build inputs and consumers
+
+[The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
+to the library's `include` and `TEDS_SOURCES` to BitStream, BasicTEDS,
+StorageImage, ReadSource and Prefix in `src` (all `.cpp`). Include
+`<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
+installation default off. No chip driver or SDK headers are required.
+
+The [external client](../examples/consumer/CMakeLists.txt) builds `reader`
+and runs `example_consumer` for each `PROVIDER` in a fresh Release tree.
+
+| Provider | Where the client gets TEDS |
+| --- | --- |
+| `subdirectory` (default) | `add_subdirectory` on `TEDS_ROOT` creates static `teds`. Link `TEDS::teds`, inheriting the build include root. |
+| `sources` | Include the shared list from `TEDS_ROOT`, add the five sources directly once and set the include root and C++17 on the client. |
+| `package` | Install with `TEDS_INSTALL=ON`. In the test, use only `TEDS_PACKAGE_PREFIX` and version `0.1` with an absent source root. The imported target exposes only the prefix's `include`. |
+| `disabled` | Define `READER_DISABLED` with an absent root. Reject linked libraries, include directories or TEDS targets. The executable needs no TEDS header. |
+
+The three enabled clients inspect one simulated page, stopping after the
+raw ID 37 at bit 74. The [offline example](../examples/host/basic.cpp)
+decodes eight raw identity bytes and checks the capacity of four pages.
+Neither path interprets a template body. Retain the [caller boundaries](peer-api.md).
+
+## Version and installation
+
+[library.json](../library.json) owns `0.1.0-dev.1`, MIT, the umbrella header,
+`includeDir=include` and `srcDir=src`. Compare the [license](../LICENSE),
+[README](../README.md) and [component metadata](../idf_component.yml).
+After changing the version, regenerate [Version.h](../include/TEDS/Version.h)
+with `python scripts/generate_version.py` and update README and the component.
+`--check` compares exact bytes. Ship the generated header so clients need
+no Python. `teds::VERSION` includes prerelease and build identifiers.
+
+Installation reads the header and exports `TEDSTargets.cmake`, its
+configuration-specific import, `TEDSNumericVersion.cmake` and the configured
+[package](../cmake/TEDSConfig.cmake.in) and [version](../cmake/TEDSConfigVersion.cmake.in)
+files under `<libdir>/cmake/TEDS`. It installs the static library, the
+manifest's public headers and `<datadir>/licenses/TEDS/LICENSE`.
+The matrix injects two local files into a copy and compares installed
+header names and bytes with the component list.
+
+During 0.x, numeric compatibility requires the same minor series. The
+current prerelease accepts unversioned and `0.1` requests. The probes reject
+the final `0.1.0`, numeric EXACT, ranges on CMake 3.19+, wrong pointer width,
+`0.0`, `0.2` and `0.1.1`. Compare `TEDS_VERSION` after loading to pin the
+full prerelease.
+
+## Archive boundary
+
+D055 selects 32 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
+derives the set from Git's index and mandatory files. Keep every path
+explicit in both `export.include` and the component's `files.include`
+after excluding `**/*`. The two manifests give the full path lists.
+
+| Paths | Count |
+| --- | ---: |
+| CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
+| Shared list and both config templates under cmake/ | 3 |
+| Public headers under include/TEDS/ including Version.h | 9 |
+| Five portable sources under src/ | 5 |
+| Under examples/ — README.md, host/basic.cpp, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 9 |
+
+Keep agent files, plans, research, reports, fixtures, tests, scripts,
+local headers and generated builds outside both archives. The [distribution test](../tests/test_distribution.py)
+copies tracked files, adds untracked sentinels, snapshots expected bytes
+and rejects missing, extra, duplicate, unsafe or altered members. For
+ESP-IDF it also checks parsed manifest equality before comparing the
+manager's serialized bytes. Run clients outside the extracted library.
+
+D054 reserves `adapters/onewire`, target `TEDS::onewire` and the default-off
+`TEDS_BUILD_ONEWIRE_ADAPTER`. These are planned. Only the adapter will
+depend on both public libraries. When added, list its CMakeLists.txt and
+eligible production files under include/, src/ and cmake/ in both manifests.
+Keep fakes and fixtures separate, include public headers in Doxygen and
+repeat the absent-driver build.
+
+## Workflow pins and evidence limits
+
+The [workflow](../.github/workflows/ci.yml) uses Ubuntu 24.04 and
+`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`. Its GCC
+Release job also runs the metadata checks, offline example and a separate
+Debug ASan/UBSan build excluding consumers. Separate jobs cover multilib
+`-m32` with the four-byte size assertion, Clang and Doxygen with Graphviz.
+These jobs use runner tools without exact compiler version pins.
+
+- PlatformIO Core 6.1.19 uses [native 1.2.1 and pioarduino 55.03.311](../examples/consumer/platformio.ini).
+  The checkout uses `symlink://../..`. The archive test substitutes a local
+  file dependency, checks installed bytes and runs the isolated native
+  client. The Arduino build uses `esp32-s3-devkitc-1` from the checkout.
+- ESP-IDF v6.1.1 is pinned to `051e4c4eb20346e043cdd47bc388fde75ff8af63`
+  with recursive submodules. Record the component manager version at run
+  time. The [minimal project](../examples/esp-idf/CMakeLists.txt) selects
+  the unpacked component via `TEDS_ROOT` and `EXTRA_COMPONENT_DIRS`.
+  Its main component privately requires the selected directory name.
+  Root registration uses the shared sources and include root, then returns
+  before native targets. Build esp32s2, esp32s3, esp32p4 and esp32s31 separately.
+
+The [local inventory](reports/prompt_2.md#distribution-and-target-limits)
+found both pinned platforms, the managed Core and the IDF checkout.
+PlatformIO needs access to its SPDX list and IDF activation needs access
+to esp-clangd. The component passed a separate native build. Both target
+paths remain open.
+
+An SDK link proves a build for that selection. Deployment, real transport,
+interoperability and calibration admission require separate evidence.

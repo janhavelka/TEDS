@@ -61,8 +61,18 @@ Register new native, CLI, replay and negative tests in the relevant host suite
 and CI as they land. Run the updated suite after additions. A zero-test build
 cannot establish coverage.
 
-Stage 2 delivers `python scripts/test_host.py` and records suite registration
-and failure propagation. Until then use the individual commands above.
+After building, `python scripts/test_host.py` runs CTest, the repository
+checker (including prompt validation), both Python regression suites and
+the runner's own path and failure tests. Use it in place of the separate
+CTest and Python commands for a full host run. Keep the offline example,
+Git, documentation and distribution checks separate. Use
+`python scripts/check_promptset.py --next` for stage selection.
+
+The default build is `build` under the checkout. An explicit `--build-dir`
+is relative to the invoking directory or absolute. Pass `--config` for
+multi-configuration builds other than Release. The runner stops at the
+first failure and rejects missing or empty test registration. See the
+[tooling plan](../tooling-plan.md) for registration and package boundaries.
 Stage 4 reviews the runner and stage 61 integrates it with CI.
 
 Stage 56 checks the host archive and consumer modes without requiring

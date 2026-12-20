@@ -8,7 +8,7 @@ stable even where a later addition appears earlier in the sequence.
 | Stage | Objective | Current state and evidence |
 | --- | --- | --- |
 | [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | COMPLETE [report](../reports/prompt_1.md) |
-| [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | NOT_STARTED |
+| [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | PARTIAL [report](../reports/prompt_2.md) |
 | [3](3_evidence-register.md) | Build a clause and independent fixture register | NOT_STARTED |
 | [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | NOT_STARTED |
 | [5](5_primitive-boundaries.md) | Harden the bit stream and partial reader | NOT_STARTED |
@@ -149,6 +149,6 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | target-sdk | UNKNOWN | UNKNOWN | UNKNOWN | — | Selected firmware toolchain |
 | tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
-| tooling-tmp11x | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP11x prompt checker, handoffs and version tooling |
-| tooling-tmp1x2 | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP1x2 managed PlatformIO script |
+| tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |
+| tooling-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |
 | virtual-container | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named specification and sample |
