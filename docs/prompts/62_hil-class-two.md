@@ -50,19 +50,11 @@ Demonstrate detection of wrong profile, corrupt page and replacement using safe 
 or separate simulations. Report each combination independently and retain any missing physical
 coverage.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Confirm fixture, action, scope and prior authorization before touching hardware. Record tool,
-board and firmware revisions. Keep simulated observations separate from measured evidence.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Confirm scope and authorization before access. Separate [bench evidence](SILICON.md#bench-firmware) from simulations.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_62.md` with the tested revision, source references,
-delivered `hil-class-two` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_62.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

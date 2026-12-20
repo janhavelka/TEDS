@@ -48,20 +48,11 @@ For 2007 and 2024 compare the [eight-octet calibration intervals](../ieee1451-0.
 under their respective valid headers. Check the edition-specific units and
 reject a 2007 last-calibration date in a 2024 field.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Use independent reviewers to check original evidence and integrated behavior. Reproduce
-findings before fixing them. Rerun the affected stage checks and record unresolved claims
-separately.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Run [independent reviews](DELEGATION.md) in parallel and verify the integrated fixes.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_55.md` with the tested revision, source references,
-delivered `audit-editions` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_55.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

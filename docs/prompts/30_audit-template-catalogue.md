@@ -47,20 +47,11 @@ Compare the inventory and runtime size for independent branch fixtures, includin
 available. Record exact exclusions for every unverified bound in TEDS-Q010. Do not equate
 public summary widths or a product memory size with a normative maximum.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Use independent reviewers to check original evidence and integrated behavior. Reproduce
-findings before fixing them. Rerun the affected stage checks and record unresolved claims
-separately.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Run [independent reviews](DELEGATION.md) in parallel and verify the integrated fixes.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_30.md` with the tested revision, source references,
-delivered `audit-template-catalogue` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_30.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

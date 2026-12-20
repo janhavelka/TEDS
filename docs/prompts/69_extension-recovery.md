@@ -137,20 +137,11 @@ Verify that an unchanged page cannot bypass a required recovery operation.
 Repeat stage 42's interrupted temporary page 0 case. Check request IDs,
 wear charges and recovery limits against the original interruption across reboot.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Check the integrated diff against this prompt. Update affected API documentation, tests,
-coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
-Git with the lead.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_69.md` with the tested revision, source references,
-delivered `extension-recovery` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_69.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

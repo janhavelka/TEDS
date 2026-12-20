@@ -67,6 +67,10 @@ Use the separate [release check](VERIFICATION.md#release-scope) for a candidate.
 
 ## Deliver and review
 
+- Start with the [existing implementation](../architecture.md) and the
+  actual caller. Extend the owning function and regression cases first.
+  Keep new helpers local until another caller needs the same behavior.
+  A stage is a unit of work. It need not become a module, target or API.
 - Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md),
   [evidence](EVIDENCE.md) and [coverage](FULL_COVERAGE.md). Use primary
   sources for protocol and format claims. Name the exact missing source for
@@ -79,18 +83,28 @@ Use the separate [release check](VERIFICATION.md#release-scope) for a candidate.
   prompts, sequence, indexes, handoffs, requirements and tests.
 - After integrating, reread the entire original prompt. Check each requirement
   and failure path against the actual changes. Follow the
-  [review procedure](DELEGATION.md). Audit stages require concurrent independent
-  reviewers. Reproduce findings and verify the corrections.
+  [review procedure](DELEGATION.md). Delegate disjoint reviews where available.
+  Audit stages require concurrent independent reviewers of the original evidence
+  and integrated behavior. Reproduce findings and rerun affected checks after fixes.
+  The lead owns shared interfaces and integration. Keep implementation, evidence
+  review and Git ownership clear.
 - Use the [verification procedure](VERIFICATION.md) for affected checks and
   remote CI. A missing toolchain, device, publication or remote run blocks
   the work or claim that requires it. Continue independent local checks,
-  development and reviews. Keep missing evidence visible.
+  development and reviews. For each unavailable check give the exact missing
+  input and a reproducible way to resume. Keep simulations separate from
+  measurements. For hardware, confirm the authorization below before access
+  and record tool, board and firmware revisions.
 
 ## Checkpoint and resume rules
 
 Keep `NOT_STARTED` until work begins. Record every started stage, including
 an immediate stop, in the [report and index format](../reports/index.md).
-Update its [progress row](PROGRESS.md) in the same change. Keep reports,
+Record the tested revision, source references, delivered items from
+`Produces`, checks and remaining evidence in the named report. Update its
+[index entry](../reports/index.md) and [progress row](PROGRESS.md) together.
+Reread the prompt against the integrated diff and follow the
+[ownership rules](#ownership) for commit and sync. Keep reports,
 prompts, tests and scripts in the source checkout. Add each new D055 package
 file by exact path to both manifests. See the [package checks](VERIFICATION.md).
 

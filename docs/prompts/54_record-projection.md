@@ -37,20 +37,11 @@ Test equal dimensions with different measurands, swapped actuator direction,
 name changes and absent calibration using the corresponding verified producer
 when available. Keep each unavailable binding explicit.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Check the integrated diff against this prompt. Update affected API documentation, tests,
-coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
-Git with the lead.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_54.md` with the tested revision, source references,
-delivered `record-projection` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_54.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

@@ -50,19 +50,11 @@ profile. Keep polarity switching with the port owner.
 Compare against an independent reader and confirm stale results never cross a switch or
 reconnection. Missing electrical observations leave the specific binding unqualified.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Confirm fixture, action, scope and prior authorization before touching hardware. Record tool,
-board and firmware revisions. Keep simulated observations separate from measured evidence.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Confirm scope and authorization before access. Separate [bench evidence](SILICON.md#bench-firmware) from simulations.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_64.md` with the tested revision, source references,
-delivered `hil-class-one` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_64.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

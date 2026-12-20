@@ -37,20 +37,11 @@ Prove unsupported formats remain explicit, an external client can use the offlin
 and no missing standard is presented as reviewed. Recheck all changed metadata using the
 original repository tests.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Use independent reviewers to check original evidence and integrated behavior. Reproduce
-findings before fixing them. Rerun the affected stage checks and record unresolved claims
-separately.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Run [independent reviews](DELEGATION.md) in parallel and verify the integrated fixes.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_4.md` with the tested revision, source references,
-delivered `audit-foundations` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_4.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

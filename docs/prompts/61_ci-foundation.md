@@ -41,19 +41,11 @@ metadata link, omit each archive digest and change each digest separately
 at the same SHA. Prove each invalidates the affected checkpoint. No skipped
 test, old build or hypothetical target qualifies a new feature.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Record the candidate SHA and terminal job outcomes. Preserve workflow triggers and checks.
-Keep implementation, evidence review and Git ownership separate.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Record terminal jobs for the exact SHA. Preserve triggers and [required checks](VERIFICATION.md#remote-ci-and-release-readiness).
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_61.md` with the tested revision, source references,
-delivered `ci-foundation` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_61.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).

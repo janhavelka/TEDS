@@ -11,6 +11,15 @@ Reopen affected consumers if their selected evidence changes.
 
 ## Template evidence
 
+For each template in 15–17, 19–21 and 25–29, use only stage 13's
+`descriptor-schema-v1` and `decoded-result-v1` through the stage 14
+reviewed binding. Add the definition to the selected table. Keep rules
+unique to that template beside it. Reuse the same caller and traversal
+for every ID. Test each definition alone and omitted. An omitted body of
+unknown length stops traversal and remains available for exact export.
+Publish the verified branch and direction rows below, keep missing cases
+open and retest enabled consumers as each member lands.
+
 The `template_ids` on each producer in [the sequence](SEQUENCE.json) assign
 the 19 IDs once. Use the [report format](../reports/index.md#template-handoffs)
 for the current verified members. Update each [manifest](../../data/templates-1451-4-2004.json)

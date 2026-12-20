@@ -982,7 +982,7 @@
     {
       "id": 36,
       "file": "36_legacy-storage.md",
-      "title": "Complete DS2430A mapping and legacy record dispatch",
+      "title": "Verify DS2430A application-register mapping and lock evidence",
       "phase": "Storage and host tools",
       "kind": "software",
       "depends_on": [

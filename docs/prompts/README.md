@@ -76,7 +76,7 @@ Check the actual capability, evidence and external conditions in the prompt.
 | 33 | [Edit and re-encode complete logical records offline](33_lossless-record-editor.md) | 32 | software |
 | 34 | [Audit the complete IEEE 1451.4-2004 logical codec](34_audit-2004-codec.md) | 30, 31, 33 | audit |
 | 35 | [Implement host files and explicit virtual TEDS formats](35_virtual-containers.md) | 8 | software |
-| 36 | [Complete DS2430A mapping and legacy record dispatch](36_legacy-storage.md) | 8 | software |
+| 36 | [Verify DS2430A application-register mapping and lock evidence](36_legacy-storage.md) | 8 | software |
 | 73 | [Resolve and test explicitly selected historical draft records](73_legacy-draft.md) | 8 | software |
 | 37 | [Implement bounded node lists and selected region mapping](37_multi-node-mapping.md) | 8, 9, 75 | software |
 | 38 | [Review and implement ISO/IEC/IEEE 21451-4:2010](38_iso-mixed-mode.md) | 8 | software |

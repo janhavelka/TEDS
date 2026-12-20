@@ -45,7 +45,7 @@ stable even where a later addition appears earlier in the sequence.
 | [33](33_lossless-record-editor.md) | Edit and re-encode complete logical records offline | NOT_STARTED |
 | [34](34_audit-2004-codec.md) | Audit the complete IEEE 1451.4-2004 logical codec | NOT_STARTED |
 | [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | NOT_STARTED |
-| [36](36_legacy-storage.md) | Complete DS2430A mapping and legacy record dispatch | NOT_STARTED |
+| [36](36_legacy-storage.md) | Verify DS2430A application-register mapping and lock evidence | NOT_STARTED |
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | NOT_STARTED |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |

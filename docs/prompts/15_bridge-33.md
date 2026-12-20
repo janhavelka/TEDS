@@ -27,10 +27,7 @@ confirmed.
 
 ## Complete implementation work
 
-- Use only stage 13's `descriptor-schema-v1` and `decoded-result-v1` through the
-  stage 14 reviewed binding. Update each ID in the template manifest and publish
-  verified branch and direction rows under the [handoff rules](HANDOFFS.md#template-evidence).
-  Keep missing cases open and retest enabled consumers as each member lands.
+- Follow the [shared template procedure](HANDOFFS.md#template-evidence) for each ID.
 - Implement bidirectional descriptors for bridge configuration, physical range, electrical
   output, impedance, excitation limits, units and optional fields as defined. Track constants
   and access categories.
@@ -46,20 +43,11 @@ Compare every branch with independently prepared bytes and values. Test unaligne
 invalid choices, bad ranges, truncated tails, a one-bit shortage and unchanged outputs on
 failure.
 
-Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
-check with its exact missing input and a reproducible way to resume.
-
 ## Documentation and delegation
 
-Check the integrated diff against this prompt. Update affected API documentation, tests,
-coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
-Git with the lead.
-Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
-[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
+Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
 
 ## Checkpoint and report
 
-Write `docs/reports/prompt_15.md` with the tested revision, source references,
-delivered `bridge-33` artifacts, checks and remaining evidence.
-Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_15.md`
+and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
