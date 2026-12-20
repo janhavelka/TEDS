@@ -109,6 +109,15 @@ A host TDL compiler can prepare bounded descriptors; the runtime must not execut
 unreviewed arbitrary code. All lengths, nested counts, bit offsets and output
 capacities must be checked before processing.
 
+In the [December review](prompts/AUDIT.md#architecture-review-20-december-2026),
+a client calling only `inspectPrefixBits` linked three objects from the
+Release archive on Windows with MinGW GCC 15.1. The link map showed
+`Prefix`, `BasicTEDS` and `BitStream`. It omitted `ReadSource` and
+`StorageImage`. The binary still contained `encodeBasicRaw` and
+`writeUnsigned` because those objects also contain the readers. Check
+the [target link map and memory cost](prompts/57_embedded-examples.md)
+before splitting small source files solely to save flash.
+
 ## Planned storage adapter
 
 The optional adapter will be target `TEDS::onewire` in `adapters/onewire`,
