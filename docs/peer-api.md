@@ -10,9 +10,11 @@ hardware. This comparison covers [the reviewed source and peer revisions](report
 ## Follow one capture
 
 The [replay](reports/reader-walkthrough.md) uses the synthetic bridge prefix
-from [testRead](../tests/test_reader.cpp). The separate
-[packaged example](../examples/consumer/src/InspectExample.h) exercises
-the same calls for ID 37. Neither contains a verified sensor body.
+from [testRead](../tests/test_reader.cpp). Both use `readSnapshot` and
+`decodePagedImage`, as does the [packaged example](../examples/consumer/src/InspectExample.h).
+The replay calls `inspectPrefixBits` with exact bit limits. The test and
+example pass whole bytes to `inspectPrefix` and report IDs 33 and 37
+respectively. None contains a verified sensor body.
 
 1. The host checks a 128-byte file and retains the dump. A simulated port
    supplies the same bytes via `readSnapshot` in nine 13-byte chunks and
@@ -82,9 +84,13 @@ registration, authentication, port and channel.
 | PC file | The application bounds reads, identifies the container and preserves original bytes, provenance, edition and bit limit. Unknown wrappers stay opaque. File errors stay with the host. | Driver, board, adapter and network. A logical file also skips page mapping. File tools are planned in 35 and 43. |
 | Standalone MCU | The caller lends immutable memory for each use. Copy fields or retain the entire backing store while views survive. A supplied buffer alone says nothing about transfer success. | File I/O, firmware framework, transport and template definitions for raw inspection. |
 | FieldCore | Select reviewed pins in the product build manifest and regenerate configuration. Its port owner schedules discovery separately from sampling and owns buffers, validity and settings. | Unrelated products omit TEDS. A declared image needs no memory binding. Check enabled and omitted builds in the product. |
-| SensorCore | Compile one provider. One owner holds an immutable observation per port shared across channel keys. It tracks source, both generations and acquisition health. Recheck before publication and application. | Manual profiles need no codec. Offline imports omit physical access. A read path needs no provisioning. Release adoption still needs the reviewed tag, exact edition and two named editors per supported template. |
+| SensorCore | Compile one provider. One owner holds an immutable observation per port shared across channel keys. It tracks source, both generations and acquisition health. Recheck before publication and application. | Manual profiles need no codec. Offline imports omit physical access. A read path needs no provisioning. |
 | Local MachineCore | A local service holds the capture outside control deadlines. Match the live sample's port, connection, configuration, units and operating limits before admitting any settings at a safe boundary. | Remote transport and, for declared data, chip access. ADC sampling stays independent of TEDS. |
 | Remote-only MachineCore | The publisher copies module, port, channel, identity provenance, generations, validity, health, acquisition time and calibration revision. The receiver owns its copy and checks source session, sequence and freshness. Reject stale or incomplete updates even with a higher sequence. | Both libraries, local bus, borrowed pointers and raw bytes. The product supplies communication. No local read fallback. |
+
+For [SensorCore adoption](consumer-integration.md#adoption-status), require a
+reviewed release tag, exact normative edition and images from at least two named
+independent editors for every template the release lists as supported.
 
 For a future physical port the serialized owner binds route, bus binding
 epoch, ROM, connection and configuration generations. A backend replacement

@@ -4,20 +4,21 @@
 | --- | --- |
 | Stage | 1 |
 | Status | PARTIAL |
-| Revision | 2f59aa0f501c8244a3cdf49c1d7f68d3bd3deeb8 |
+| Revision | 544bdfb62571784fa91fdbc01033e63a77a32af5 |
 | Outputs | `ecosystem-core-audit` |
 | Checks | PASS |
 | Classes | source-review |
 
 ## Evidence
 
-2026-12-20, phase b. The revision is the inspected base on main.
-The uncommitted [API comparison](../peer-api.md) and
-[synthetic replay](reader-walkthrough.md) are the deliverable, with this
-report, [index](index.md) and [input ledger](../prompts/PROGRESS.md).
-No predecessors, alternatives or template handoffs apply. PASS covers
-the focused comparison and local walkthrough. Independent phase c review
-and committed acceptance remain open.
+2026-12-20, phase c. Reviewed the five-file change from
+`2f59aa0f501c8244a3cdf49c1d7f68d3bd3deeb8` to the revision above on main.
+The [API comparison](../peer-api.md) and [synthetic replay](reader-walkthrough.md)
+deliver the audit, with this report, [index](index.md) and
+[input ledger](../prompts/PROGRESS.md). No predecessors, alternatives or
+template handoffs apply. PASS covers source review and the synthetic
+walkthrough. Phase c edits affect the comparison, report and index only.
+Committed acceptance remains open.
 
 ~~~verified-portions
 {
@@ -25,7 +26,7 @@ and committed acceptance remain open.
 }
 ~~~
 
-### Local comparison
+### Phase b on the 2f59aa0 base, 2026-12-20
 
 Rechecked the [preparation findings](../prompts/AUDIT.md#architecture-review-20-december-2026)
 against `include/TEDS`, `src`, [reader calls](../reader-api.md) and
@@ -80,7 +81,38 @@ fixture or firmware rights are inferred. No peer source was copied.
 | TMP11x `922cc94d9bb517f137aa8f408d4b7b57686f5c08` | `include/TMP11x/Version.h`, `docs/prompts/COMMON.md`, `docs/prompts/SEQUENCE.json`, `scripts/check_promptset.py`. At `ec59ccc35d2863eff03224c533dc17bbb15ba37f` the version header and common contract match. The sequence and checker changed retirement and deferral handling. TEDS retains its own version and checker rules. |
 | OneWireEEPROM `033b45dd6d2607fa70d157b352c6d26ad50d9b41` | `docs/device-profile-contract.md`, `docs/architecture.md`, `docs/consumer-integration.md`. At `5152e44530f27b4f33881e7add8fb4d3fb021b13` the design details exact profiles, shared leases, coherent reads and durable recovery. `include` and `src` are unchanged, with only ROM and CRC helpers. No driver capability granted. |
 
+### Phase c checks on 544bdfb, 2026-12-20
+
+Rechecked the four pins and all 16 paths with read-only Git commands as
+above. The GitHub HEADs still match the comparison table. Each license
+matches its pinned notice. No access or fixture status changed.
+
+Repeated the [recipe](reader-walkthrough.md#replay) in `reader-1-c` with
+the same tool versions. PASS for the original and the three negative cases
+(exits 0, 2, 2, 3 in the order above). Python independently packed the
+five raw values, selector and ID at offsets 0, 14, 29, 34, 40, 64 and 66.
+The six remaining bits equal 0x2F. The register page alone sums to 80
+modulo 256. The walkthrough SHA-256 matches the verified portion.
+
+Two temporary clients also passed with the recipe's compiler flags and
+sources. For 4 and 16 pages, extend the dump pattern through page index
+3 or 15, size the raw and logical arrays at 32 and 31 bytes per page,
+and expect 10 or 40 transfers. On the same bytes, `inspectPrefix` and
+`inspectPrefixBits` at 74 bits both stopped at 74 with ID 33.
+`planPagedStorage` for 74 bits required one page and left 114 or 486
+whole bytes plus six bits. This compares capacity only.
+
+On the integrated documentation, `python scripts/check_promptset.py --next`
+passed for 77 stages and selected 1. `git diff --check` from the phase b
+base and `git diff --cached --check` passed. A Python check verified 154
+local Markdown links and their anchors outside fenced examples.
+
+The wrapper's earlier documentation checks passed on the phase b changes
+over `2f59aa0`. That receipt does not cover acceptance of this revision.
+
 ## Review
+
+### Phase b
 
 Reread [prompt 1](../prompts/1_ecosystem-core-audit.md) against the full
 diff. Two independent read-only reviews ran in parallel on the phase b
@@ -99,12 +131,28 @@ The packaged example stops at ID 37. The replay uses the synthetic
 ID 33 pattern from the reader test. Profile changes and template selection
 are design comparisons only. No change to public types or product policy.
 
+### Phase c
+
+Two fresh independent read-only reviews ran in parallel on the complete
+`2f59aa0..544bdfb` diff. The source reviewer checked rights, peer changes,
+migration and the synthetic bit layout. The caller reviewer checked error
+paths, replacement, ownership, package boundaries and adoption requirements.
+
+Both flagged the claim that the example and replay use identical calls.
+Verified the shared capture and mapping calls and distinguished the two
+inspection entry points in the comparison. The caller review also found
+that the SensorCore summary omitted the independent image requirement.
+Checked the correction against [adoption status](../consumer-integration.md#adoption-status).
+The two capacity checks above exercised both entry points after review.
+Reread the prompt against the integrated changes. No behavior, fixture
+or downstream evidence changed.
+
 ## Next action
 
-Review the complete candidate independently in phase c. Leave Git writes
-and synchronization to the wrapper. Committed acceptance is NOT RUN.
-In phase d verify the exact candidate's wrapper receipt for repository and
-prompt checks, native tests and offline example. No remote checkpoint is
+Leave the three phase c documentation changes to the wrapper for commit
+and sync. Committed acceptance is NOT RUN. In phase d verify the resulting
+commit's wrapper receipt for repository and prompt checks, native tests,
+regressions and the offline example. No remote checkpoint is
 required for these documentation changes. The next consumers after
 acceptance are stages 2 and 3, with foundation review in 4.
 
