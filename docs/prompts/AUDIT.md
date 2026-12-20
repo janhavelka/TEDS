@@ -22,7 +22,7 @@ operation to one place (TEDS-D060, D061).
 | Full tables and worst-case arrays could dominate an MCU build. | Select immutable definitions, borrow metadata and let callers bound workspace. Test small budgets on the host. Check omitted symbols and target memory in 56–57. |
 | Offline and live paths could compute different placements, edits or recovery steps. | Reuse the register and node mappers, authorized edit ranges, physical preflight and executor. Keep fresh owner checks, driver verification and interruption tests. |
 | Host tools and firmware might each reinterpret the same fields. | Share file handling between 35 and 43 and project family results in 54. Keep the application example in 60 independent of the CLI. Test remote use with neither library linked. |
-| Every stage repeated the closing procedure. Eleven template stages repeated a second procedure. | Centralize [delivery](COMMON.md#deliver-and-review) and [template evidence](HANDOFFS.md#template-evidence). Keep every stage's specific checks, report path and prerequisites. Clarify that 36 handles register mapping and 73 owns drafts. |
+| A stage boundary could be mistaken for a new code module. | Point implementers to the existing caller and tests. Keep the concrete steps and outputs in each prompt. The eleven template prompts specify what to add to the shared reader and how to test it with each definition enabled and omitted. Stage 36 handles register mapping and 73 owns drafts. |
 
 Separate reviews covered codec and edition rules, consumer and chip
 boundaries, and sequence and evidence integrity. Follow-up review of

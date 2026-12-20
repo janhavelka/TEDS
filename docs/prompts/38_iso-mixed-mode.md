@@ -60,11 +60,20 @@ the caller’s selection, apply only its semantics and record the original prove
 promise automatic detection of a wrong label or retry with another edition. Cite the
 TEDS-S060 text comparison as equivalence evidence; it does not replace ISO vectors.
 
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
 ## Documentation and delegation
 
-Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 
 ## Checkpoint and report
 
-Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_38.md`
-and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
+Write `docs/reports/prompt_38.md` with the tested revision, source references,
+delivered `iso-mixed-mode` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

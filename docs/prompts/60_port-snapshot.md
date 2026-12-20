@@ -52,6 +52,12 @@ for this example. Keep private code and product policy out of the library.
   matching bytes (TEDS-D058). Use synthetic state without requiring the write adapter.
   Leave unrelated channels valid. The application owns invalidation and re-admission.
 - Show a local owner operating outside acquisition and control deadlines.
+  Feed a simulated measurement and the port snapshot to the example
+  application separately. Show where it checks for a matching port,
+  current connection and compatible measurement range before using
+  the metadata. Swap the sensor between capture and use. Reject the old
+  settings while the other port continues. Keep sample processing,
+  hardware drivers and the decision to use calibration outside TEDS.
   Build a separate remote client without TEDS or the driver. Supply copied
   module, port and channel facts, source session ID, sequence, acquisition
   freshness, validity, health and calibration revision. No borrowed views,
@@ -80,11 +86,20 @@ Confirm a stale remote update and a partial prefix cannot become trusted
 control feedback, apply calibration, enable excitation or authorize writes.
 Keep product acceptance and physical evidence separate from this example.
 
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
 ## Documentation and delegation
 
-Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 
 ## Checkpoint and report
 
-Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_60.md`
-and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
+Write `docs/reports/prompt_60.md` with the tested revision, source references,
+delivered `port-snapshot` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

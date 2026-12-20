@@ -22,7 +22,10 @@ use are confirmed.
 
 ## Complete implementation work
 
-- Follow the [shared template procedure](HANDOFFS.md#template-evidence) for each ID.
+- Add each listed ID to the selected table using stage 13's `descriptor-schema-v1`
+  and `decoded-result-v1` through the binding reviewed in stage 14. Define only
+  the body here. Let the record loop consume the selector and ID once. Use the
+  same traversal for sizing, validation, decoding and encoding.
 - Map resistance, physical range, divider behavior, excitation and units wherever defined.
   Retain the distinction between absolute resistance and a ratio even when raw codes coincide.
 - Capture each alternative, constant, access category and precision choice. Validate the
@@ -32,15 +35,32 @@ use are confirmed.
 
 ## Verification and exit criteria
 
+Run the same caller with each definition enabled alone and then omitted.
+For an omitted body of unknown length, stop at its start and preserve the original bits.
+
 Check both IDs against independent records, including minimum, maximum and reserved values.
 Exercise wrong-definition dispatch, disabled templates, a truncated range and non-byte-aligned
 termination for each.
 
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
 ## Documentation and delegation
 
-Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
+Update the [manifest](../../data/templates-1451-4-2004.json) per ID. Record verified
+branches and directions in the [report](../reports/index.md#template-handoffs)
+under the [handoff rules](HANDOFFS.md#template-evidence). Keep gaps open and
+rerun affected consumers as each definition becomes available.
+
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 
 ## Checkpoint and report
 
-Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_25.md`
-and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
+Write `docs/reports/prompt_25.md` with the tested revision, source references,
+delivered `resistance-divider-32-39` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

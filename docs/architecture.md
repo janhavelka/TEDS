@@ -37,6 +37,39 @@ links the adapter. A remote consumer can use the owner's published facts
 without either library. A manual profile enters the application directly.
 See [consumer paths](consumer-integration.md#build-and-ownership-audit).
 
+## Firmware example
+
+Consider a load cell with a separate memory line. A local application
+such as FieldCore, SensorCore or MachineCore has two jobs. It reads the
+sensor's description on connection or a configuration change. It also
+samples the bridge signal on its own schedule.
+
+```mermaid
+flowchart TD
+  cell["Load cell"] --> memory["Stored data sheet"]
+  cell --> voltage["Live bridge signal"]
+  memory --> binding["1-Wire driver and optional adapter · planned"]
+  binding --> pages["TEDS today · check pages and extract bytes"]
+  pages --> raw["Inspection today · raw identity and first template ID"]
+  pages --> full["Planned decoder · range, units and calibration data"]
+  full --> owner["Firmware checks the sensor, port and limits"]
+  voltage --> adc["Board driver and analog-to-digital converter"]
+  owner -->|Approved settings| app["Local measurement application"]
+  adc -->|Samples| app
+  app -->|Reading, identity and health| remote["Optional remote MachineCore"]
+```
+
+The raw inspection and full decoder can each start from the same logical
+bytes. A PC or standalone MCU can supply them directly. The current
+[example](../examples/consumer/src/InspectExample.h) uses a simulated
+page and stops at the first template ID. It cannot supply settings.
+
+In the [planned example](prompts/60_port-snapshot.md), the application
+checks the description against the actual channel before using it.
+On replacement it discards the old settings for that port. A remote
+consumer can check the freshness and validity of copied results without
+linking the chip driver or the TEDS library. The product owns communication.
+
 ## What changes together
 
 | Change | Where it belongs | What the next caller receives |

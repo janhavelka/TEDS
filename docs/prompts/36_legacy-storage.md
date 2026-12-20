@@ -63,11 +63,20 @@ assembly even when the additive checksum collides. Check the 39-byte logical ima
 independently, with the eight register bytes first and 31 payload bytes next. Use
 captured status or fixtures. Inspect the API for lock entry points. Tests never lock.
 
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
 ## Documentation and delegation
 
-Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 
 ## Checkpoint and report
 
-Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_36.md`
-and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
+Write `docs/reports/prompt_36.md` with the tested revision, source references,
+delivered `legacy-storage` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

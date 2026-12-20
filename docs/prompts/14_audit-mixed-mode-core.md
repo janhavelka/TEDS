@@ -38,11 +38,20 @@ evidence from 9–13 and bindings 74–76. Compare actual code paths with the re
 Reproduce independent vectors, rerun truncation sweeps and sanitizer tests, and show that an
 unsupported template leaves the original bytes intact. Record remaining limits by feature.
 
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
 ## Documentation and delegation
 
-Run [independent reviews](DELEGATION.md) in parallel and verify the integrated fixes.
+Run independent reviews of the original evidence and integrated behavior in parallel.
+Reproduce findings before fixing them. Rerun the affected stage checks and record
+unresolved claims separately.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 
 ## Checkpoint and report
 
-Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_14.md`
-and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
+Write `docs/reports/prompt_14.md` with the tested revision, source references,
+delivered `audit-mixed-mode-core` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

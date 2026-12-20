@@ -20,10 +20,12 @@ CRC helpers only. Use a host fake here without requiring a driver release.
 
 ## Complete implementation work
 
-- Define the [optional adapter contract](ENGINEERING.md#failure-and-ownership-rules)
-  for stage 40. Use the same code for compatible ordinary regions with a
-  distinct binding per target. Pass profile capabilities as data. Leave
-  commands and chip-specific operations to the driver. Keep the fake in tests.
+- Define stage 40's [adapter contract](ENGINEERING.md#failure-and-ownership-rules)
+  in `adapters/onewire`, namespace `teds::onewire`. Keep `TEDS::onewire`
+  behind `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default. Build the core
+  without adapter or driver headers. Use the same code for compatible
+  ordinary regions with a distinct binding per target. Pass profile
+  capabilities as data. Leave chip commands to the driver. Keep the fake in tests.
 - Define a bounded region binding with one serialized caller, stable port, route,
   bus binding epoch, ROM, exact chip profile, region limits, connection generation
   and configuration generation. Separate loss of selection on wire reset from
@@ -119,11 +121,20 @@ exact fit, a one-bit excess, footprint overflow, a write wider than the edit, lo
 neighbors and unknown states. Hand the fake and these cases to
 [stage 41](41_maintenance-plan.md) without a live driver.
 
+Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
+check with its exact missing input and a reproducible way to resume.
+
 ## Documentation and delegation
 
-Follow [delivery and review](COMMON.md#deliver-and-review) for the integrated change.
+Check the integrated diff against this prompt. Update affected API documentation, tests,
+coverage and packaging. Delegate disjoint reviews where available. Keep shared interfaces and
+Git with the lead.
+Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
+[source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 
 ## Checkpoint and report
 
-Apply [verification](VERIFICATION.md). Record `docs/reports/prompt_39.md`
-and follow the [checkpoint rules](COMMON.md#checkpoint-and-resume-rules).
+Write `docs/reports/prompt_39.md` with the tested revision, source references,
+delivered `storage-contract` artifacts, checks and remaining evidence.
+Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
+Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.

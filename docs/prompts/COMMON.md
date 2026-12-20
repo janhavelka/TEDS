@@ -7,10 +7,11 @@ Leave physical ownership and calibration decisions with the consumer.
 
 ## Start or resume
 
-1. Read [AGENTS.md](../../AGENTS.md), the [decisions](../decisions.md),
-   [requirements](../requirements.md), [architecture](../architecture.md), the
-   original stage prompt and its shared contracts. Inspect the branch, HEAD,
-   upstream and local changes. Preserve concurrent work. Fast-forward only when safe.
+1. Read [AGENTS.md](../../AGENTS.md), the selected prompt and [README](../../README.md).
+   Use the prompt's requirement IDs and source audit to find the relevant [decisions](../decisions.md),
+   [requirements](../requirements.md), [architecture](../architecture.md) and format rules.
+   Inspect the branch, HEAD, upstream and local changes. Preserve concurrent work.
+   Fast-forward only when safe.
 2. Run `python scripts/check_promptset.py --next`. Check [progress](PROGRESS.md)
    and the [reports](../reports/index.md). Work in array order among eligible
    stages. Every ID in `depends_on` must be `COMPLETE`. If `requires_any` is
@@ -67,10 +68,12 @@ Use the separate [release check](VERIFICATION.md#release-scope) for a candidate.
 
 ## Deliver and review
 
-- Start with the [existing implementation](../architecture.md) and the
-  actual caller. Extend the owning function and regression cases first.
-  Keep new helpers local until another caller needs the same behavior.
-  A stage is a unit of work. It need not become a module, target or API.
+- For a code change, start with the caller and the cases under **Verification
+  and exit criteria**. Find the [function and tests](ENGINEERING.md#where-to-extend-the-code)
+  for that operation. Implement the change and exercise it through the caller.
+  If the behavior already works, cover any missing cases in the tests.
+  Keep helpers local until another caller needs them.
+  Add a module, target or public API only when the task needs one.
 - Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md),
   [evidence](EVIDENCE.md) and [coverage](FULL_COVERAGE.md). Use primary
   sources for protocol and format claims. Name the exact missing source for
