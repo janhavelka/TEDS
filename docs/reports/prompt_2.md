@@ -3,18 +3,18 @@
 | Field | Value |
 | --- | --- |
 | Stage | 2 |
-| Status | PARTIAL |
-| Revision | 86b2230f96c2c87bd31379d0315d8f359724e19e |
+| Status | COMPLETE |
+| Revision | faa5b0433e747bd1b918038ccecd66e8b688bc6e |
 | Outputs | `tooling-peer-audit`, `host-test-entry` |
-| Checks | FAIL |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-2026-12-21, phase c. The revision above matched main and origin/main.
-Its native CI job and outside-checkout run failed the missing-header
-regression. The corrections passed locally and await committed acceptance and CI.
-The local portion retains the verified runner regression.
+2026-12-21, phase d. The corrected commit above matched main and
+origin/main. [Local acceptance and all six CI jobs](#phase-d-acceptance)
+passed. The verified portion covers host checks. The two tooling
+comparisons establish the required source access and permissions.
 
 Phase b began on `d659800a002167c040b08613dbb29e5bc3db0656`.
 The original nine-path change includes the
@@ -152,6 +152,7 @@ hardware, deployment or interoperability result follows from this work.
 Inspected the checkout SHA and logs for all six jobs of
 [push run 50693928918](https://github.com/janhavelka/TEDS/actions/runs/50693928918)
 on `86b2230f96c2c87bd31379d0315d8f359724e19e`. Overall FAIL.
+See [phase d acceptance](#phase-d-acceptance) for the fix and passing run.
 These results describe only this revision. Stage 2 claims source review
 and host tests. No target qualification or later checkpoint is implied.
 
@@ -168,7 +169,7 @@ and host tests. No target qualification or later checkpoint is implied.
 
 Receipt `20261221-001927-native-63248` passed eight checks including
 4/4 CTest on the phase b working tree over `d659800a`. It predates the
-commit and omits the negative metadata suite. No stage 2 acceptance yet.
+commit and omits the negative metadata suite.
 
 Repeated the host command above from `tooling-2-b` on the committed tree.
 All four CTest entries and repository validation passed. The runner
@@ -200,6 +201,47 @@ Both manifests still select 32 of 179 tracked paths. Rechecked the
 phase b component digest and all 32 archived files against the checkout
 and serialized manifest. The nine public headers and Doxygen configuration
 match the inputs used in phase b. No packaged file changed in phase c.
+
+### Phase d acceptance
+
+On 2026-12-21, `faa5b0433e747bd1b918038ccecd66e8b688bc6e` fixed
+the tooling plan link that masked the missing-header diagnostic and
+registered the runner regression directly in the native job. The
+negative metadata test and repository checker are unchanged.
+
+PASS, clean wrapper receipt `20261221-003054-acceptance-11740` on this
+commit. All nine commands in the [acceptance recipe](prompt_1.md#phase-d-acceptance-on-a7b6ced-2026-12-20)
+returned 0 with the Windows tool versions listed above. Ninja found the
+Release build current. CTest passed `teds_foundation`, `teds_reader`,
+`teds_boundaries` and `teds_consumers`. The offline example again printed
+model 9029, serial 11259375, Chr5 code 18 and 84 free bytes.
+
+PASS from outside the clean checkout. Ran
+`python -B "$root/scripts/test_host.py" --build-dir ../local-verification/host`
+from `tooling-2-c` under the assigned build root. Exit 0, 4/4 CTest,
+including 1/1 for each of subdirectory, sources, package and disabled.
+The repository checker validated 1767 links. Version, link, inventory,
+budget and runner regressions and 781 prompt cases passed. The global
+Git ignore warning recurred. Both evidence digests, the 32-path manifests,
+the retained component bytes and `python -B scripts/generate_version.py --check`
+passed. The retained Doxygen inputs matched. Checked the rendered
+truncation, rounding, spare bit, partial scratch and prerelease comments.
+
+PASS, [push run 50695066149](https://github.com/janhavelka/TEDS/actions/runs/50695066149).
+Verified the checkout SHA and terminal success in all six job logs.
+
+| Job | Result on the corrected commit |
+| --- | --- |
+| [native](https://github.com/janhavelka/TEDS/actions/runs/50695066149/job/156430861624) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Direct runner test, repository and metadata checks, 781 prompt cases, Release 4/4, ASan/UBSan 3/3 and offline example passed. |
+| [native-32](https://github.com/janhavelka/TEDS/actions/runs/50695066149/job/156430861613) | GCC 13.3.0, 4/4 with the four-byte size assertion. |
+| [clang](https://github.com/janhavelka/TEDS/actions/runs/50695066149/job/156430861256) | Clang 18.1.3, 4/4. |
+| [api-docs](https://github.com/janhavelka/TEDS/actions/runs/50695066149/job/156430861535) | Doxygen 1.9.8 with Graphviz 2.42.2 built the public documentation. |
+| [platformio](https://github.com/janhavelka/TEDS/actions/runs/50695066149/job/156430861549) | Core 6.1.19, native 1.2.1, checkout and isolated native clients, 32 archive paths and Arduino S3 compile with 55.03.311. |
+| [esp-idf](https://github.com/janhavelka/TEDS/actions/runs/50695066149/job/156430861530) | IDF 6.1.1 at the workflow pin, component manager 3.1.3, 32 component paths and isolated builds for esp32s2, esp32s3, esp32p4 and esp32s31. |
+
+These are job results for this revision only. The local SPDX, SDK and
+Graphviz limitations above remain. No deployment, hardware observation,
+independent interoperability or release qualification is claimed.
 
 ## Review
 
@@ -250,10 +292,25 @@ missing-header diagnostic and checked the package and report evidence.
 Neither found a remaining defect. Reread the prompt against the ten-path
 diff from `d659800a`. No predecessor or consumer evidence was invalidated.
 
+### Phase d
+
+Reread prompt 2 against the ten-path `d659800a..faa5b043` diff. Two
+fresh independent read-only reviews ran in parallel. The source review
+confirmed the peer permissions, four providers, version probes, D055
+inventory and optional adapter boundary. The caller review confirmed
+outside invocation, missing and empty registration, failure propagation,
+direct CI coverage and the missing-header fix. Both recommended linking
+the historical failure to the corrected run. Added that link above.
+Neither found a remaining implementation defect.
+
+Rechecked all seven pinned peer files, both notices and the published
+HEADs against the comparison table. The predecessor artifacts and
+runner regression still match their recorded digests. Only this report,
+the index and the progress row change for closure.
+
 ## Next action
 
-The wrapper owns commit and sync. In phase d require a passing acceptance
-receipt and successful terminal results for all six workflow jobs on the
-corrected commit. Record the fixing SHA and repeat the outside-checkout
-host command. Recheck the delivered revision after sync. Local PlatformIO
-and SDK limits remain separate from the host baseline.
+The wrapper owns commit and sync of the closure records. Recheck the
+delivered revision separately after push. Stage 4 reviews the runner
+before later suites extend it. Stages 71 and 61 require fresh evidence
+for their selected distribution and integration candidates.
