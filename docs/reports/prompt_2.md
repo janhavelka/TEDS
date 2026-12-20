@@ -4,19 +4,24 @@
 | --- | --- |
 | Stage | 2 |
 | Status | PARTIAL |
-| Revision | d659800a002167c040b08613dbb29e5bc3db0656 |
+| Revision | 86b2230f96c2c87bd31379d0315d8f359724e19e |
 | Outputs | `tooling-peer-audit`, `host-test-entry` |
-| Checks | PASS |
+| Checks | FAIL |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-2026-12-21, phase b. The revision is the inspected main base. PASS covers
-the local host checks and source comparisons below. The uncommitted
+2026-12-21, phase c. The revision above matched main and origin/main.
+Its native CI job and outside-checkout run failed the missing-header
+regression. The corrections passed locally and await committed acceptance and CI.
+The local portion retains the verified runner regression.
+
+Phase b began on `d659800a002167c040b08613dbb29e5bc3db0656`.
+The original nine-path change includes the
 [tooling plan](../tooling-plan.md), [runner](../../scripts/test_host.py)
-and [regression](../../tests/test_host_runner.py) deliver the two outputs.
+and [regression](../../tests/test_host_runner.py) for the two outputs.
 Updated the README, change log, verification guide, progress and report
-index. No public API, format coverage, CI job or package membership changed.
+index. No public API, format coverage or package membership changed.
 
 ~~~verified-portions
 {
@@ -26,7 +31,7 @@ index. No public API, format coverage, CI job or package membership changed.
 
 Checked [prompt 1](prompt_1.md) and its `ecosystem-core-audit` at
 `43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c`. Only the closure report,
-index and ledger changed through this base. The [comparison](../peer-api.md),
+index and ledger changed through the phase b base. The [comparison](../peer-api.md),
 [walkthrough](reader-walkthrough.md) and reader tests still agree on the
 synthetic ID 33 and replacement after transfer ten. The walkthrough digest
 matches its verified portion. Receipt `20261220-231120-acceptance-74192`
@@ -60,7 +65,7 @@ material or hardware are implied.
   explicit handoffs and generated versions. TEDS owns its version 4 checker
   and full prerelease header string. It has no linked `version()` API.
 
-### Local host results
+### Phase b local host results
 
 Windows, Git 2.52.0.windows.1, Python 3.12.10, CMake/CTest 4.0.1,
 Ninja 1.12.1 and MinGW GCC 15.1.0.
@@ -136,16 +141,70 @@ $project = "$work/idf/client/esp-idf"
 C:\esp\idf.cmd 6.1.1 -C $project -B C:\esp\build\teds-loop\s3-2b -D "SDKCONFIG=$project/sdkconfig.esp32s3" -D "IDF_TARGET=esp32s3" -D "TEDS_ROOT=$work/idf/component" build
 ```
 
-No remote job claimed. Reproduce Ubuntu native including ASan/UBSan,
+Phase b made no remote claim. Reproduce Ubuntu native including ASan/UBSan,
 native-32 with multilib, clang, api-docs with Graphviz, platformio and
 esp-idf using the workflow at the candidate SHA. Stages 71 and 61 own
 the remote distribution and integration checkpoints. No target build,
 hardware, deployment or interoperability result follows from this work.
 
+### Phase c CI results
+
+Inspected the checkout SHA and logs for all six jobs of
+[push run 50693928918](https://github.com/janhavelka/TEDS/actions/runs/50693928918)
+on `86b2230f96c2c87bd31379d0315d8f359724e19e`. Overall FAIL.
+These results describe only this revision. Stage 2 claims source review
+and host tests. No target qualification or later checkpoint is implied.
+
+| Job | Result at the reviewed revision |
+| --- | --- |
+| [native](https://github.com/janhavelka/TEDS/actions/runs/50693928918/job/156427270643) | FAIL with GCC 13.3.0, CMake 3.31.6 and Python 3.12.3. Repository and 781 prompt cases passed. The missing-header case failed before Release, sanitizers or the example ran. |
+| [native-32](https://github.com/janhavelka/TEDS/actions/runs/50693928918/job/156427270745) | PASS, GCC 13.3.0, 4/4 CTest. |
+| [clang](https://github.com/janhavelka/TEDS/actions/runs/50693928918/job/156427270734) | PASS, Clang 18.1.3, 4/4 CTest. |
+| [api-docs](https://github.com/janhavelka/TEDS/actions/runs/50693928918/job/156427270790) | PASS, Doxygen 1.9.8 and Graphviz 2.42.2. |
+| [platformio](https://github.com/janhavelka/TEDS/actions/runs/50693928918/job/156427270599) | PASS, Core 6.1.19, checkout and isolated native clients, 32 archive paths and Arduino S3 compile. |
+| [esp-idf](https://github.com/janhavelka/TEDS/actions/runs/50693928918/job/156427270324) | PASS, pinned IDF 6.1.1 and component manager 3.1.3, 32 component paths and the four workflow builds. |
+
+### Phase c local checks
+
+Receipt `20261221-001927-native-63248` passed eight checks including
+4/4 CTest on the phase b working tree over `d659800a`. It predates the
+commit and omits the negative metadata suite. No stage 2 acceptance yet.
+
+Repeated the host command above from `tooling-2-b` on the committed tree.
+All four CTest entries and repository validation passed. The runner
+propagated exit 1 from `tests/test_repository.py` at line 72. Deleting
+the generated header in the temporary copy broke the new tooling plan
+link. The link check returned before `check_header` could report
+`missing or stale`. The same failure appears in the native job.
+The corrected plan gives the header path as text and links its generator.
+The diagnostic, negative test and link checks are unchanged.
+
+PASS on the working changes to the tooling plan, verification guide,
+workflow, report and index over `86b2230f`. Repeated
+`python -B "$root/scripts/test_host.py" --build-dir ../local-verification/host`
+from `tooling-2-c` with the same Release build and tool versions as phase b.
+The runner returned 0. CTest passed 4/4 including all four consumers.
+The checker validated 1767 links. Version, link, inventory and budget
+regressions, all 781 prompt cases and runner tests passed. Git warned
+that it could not read the user's global ignore file. The checkout
+inventory and the temporary metadata copy both passed.
+
+`python -B scripts/generate_version.py --check` and
+`python -B tests/test_host_runner.py` passed separately. Removed each
+of the four registrations in turn in temporary copies. The direct test
+rejected all four omissions. A disabled-only CTest suite returned 8 with
+`--no-tests=error`. Parsed the workflow with PyYAML and checked that
+removing just the new command recovers the committed bytes.
+
+Both manifests still select 32 of 179 tracked paths. Rechecked the
+phase b component digest and all 32 archived files against the checkout
+and serialized manifest. The nine public headers and Doxygen configuration
+match the inputs used in phase b. No packaged file changed in phase c.
+
 ## Review
 
 Reread [prompt 2](../prompts/2_tooling-peer-audit.md) and reviewed the
-full draft against the base above. Two independent read-only reviews
+full draft against the phase b base. Two independent read-only reviews
 ran in parallel in phase b.
 
 - The source review verified both pins, seven paths, permissions,
@@ -166,13 +225,35 @@ passed with an empty staged diff. A separate Python check of the nine
 paths verified whitespace, 161 local links and anchors, Doxygen inputs,
 the unchanged D055 selection and component payload bytes.
 
-The metadata regression copies tracked files and new reports. The wrapper's
-temporary index must include all new paths for integrated checks. Phase c
-review of the committed change and phase d acceptance remain open.
+### Phase c
+
+Two fresh independent read-only reviews ran in parallel on the nine-path
+`d659800a..86b2230f` change. Rechecked the predecessor artifacts and both
+tooling pins, all seven named paths, MIT notices and published HEADs.
+The comparisons above still apply. The verified regression digest matches.
+
+- The source reviewer confirmed the consumers, manifests and tool pins.
+  The native job omitted the new negative tests. Added a direct
+  `python3 tests/test_host_runner.py` step to its metadata commands
+  and the corresponding local command to the verification guide.
+- The caller reviewer confirmed path handling and failure propagation.
+  Removing the runner test from its own registration would skip it
+  during a normal run. The direct CI invocation covers that case.
+  Checked the installed CMake release notes and Python imports and
+  documented the host tool requirements separately from the library
+  minimum. Stage 61 still owns full runner integration.
+
+Two further independent read-only reviews ran in parallel on the
+integrated changes over `86b2230f`. One verified direct CI registration,
+existing commands, failure handling and consumers. The other traced the
+missing-header diagnostic and checked the package and report evidence.
+Neither found a remaining defect. Reread the prompt against the ten-path
+diff from `d659800a`. No predecessor or consumer evidence was invalidated.
 
 ## Next action
 
-The wrapper owns Git and sync. Review the complete change from the base
-above, rerun the runner from outside the committed checkout and verify
-the wrapper receipt before closure. Keep unavailable distribution and
-SDK results separate from the host baseline.
+The wrapper owns commit and sync. In phase d require a passing acceptance
+receipt and successful terminal results for all six workflow jobs on the
+corrected commit. Record the fixing SHA and repeat the outside-checkout
+host command. Recheck the delivered revision after sync. Local PlatformIO
+and SDK limits remain separate from the host baseline.

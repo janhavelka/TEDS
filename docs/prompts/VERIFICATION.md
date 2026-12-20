@@ -13,6 +13,7 @@ python scripts/check_promptset.py --next
 python scripts/test_check_promptset.py
 python scripts/check_repository.py
 python tests/test_repository.py
+python tests/test_host_runner.py
 git diff --check
 git diff --cached --check
 ~~~
@@ -61,6 +62,9 @@ Register new native, CLI, replay and negative tests in the relevant host suite
 and CI as they land. Run the updated suite after additions. A zero-test build
 cannot establish coverage.
 
+Use Python 3.9 or later for the checkout checks. The host runner needs
+CTest 3.17 or later. The separate `ctest --test-dir` command needs 3.20 or later.
+
 After building, `python scripts/test_host.py` runs CTest, the repository
 checker (including prompt validation), both Python regression suites and
 the runner's own path and failure tests. Use it in place of the separate
@@ -73,7 +77,8 @@ is relative to the invoking directory or absolute. Pass `--config` for
 multi-configuration builds other than Release. The runner stops at the
 first failure and rejects missing or empty test registration. See the
 [tooling plan](../tooling-plan.md) for registration and package boundaries.
-Stage 4 reviews the runner and stage 61 integrates it with CI.
+CI runs the runner regression directly to check suite registration.
+Stage 4 reviews the runner and stage 61 integrates the full host run with CI.
 
 Stage 56 checks the host archive and consumer modes without requiring
 PlatformIO. Stage 71 runs `python tests/test_distribution.py` with PlatformIO

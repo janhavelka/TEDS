@@ -9,9 +9,12 @@ projects. An unpacked library supports the examples without the test tools.
 
 ## Host entry point
 
-The [runner](../scripts/test_host.py) expects an existing, current native
-build with CTest on PATH. It neither configures nor rebuilds it. From
-outside the checkout, for example, use the following command.
+The [runner](../scripts/test_host.py) expects an up-to-date native build.
+It neither configures nor rebuilds it. Use Git, Python 3.9 or later
+(`graphlib`) and CTest 3.17 or later (`--no-tests=error`) on PATH.
+The library itself sets a CMake 3.16 minimum. The separate verification
+commands using `ctest --test-dir` require CTest 3.20 or later.
+From outside the checkout, for example, use the following command.
 
 ```sh
 python /work/TEDS/scripts/test_host.py --build-dir ./build-teds --config Release
@@ -34,6 +37,8 @@ does not change a single-configuration generator's build type.
   regressions exercise invalid inputs in temporary copies.
   The [runner test](../tests/test_host_runner.py) uses a separate working
   directory, disposable Python scripts and real CTest registrations.
+  The native CI job also runs this regression directly so it can detect
+  removal of its own entry from `CHECKS`.
 - Missing registration and missing or blank Python files fail preflight.
   The first failing command stops the run and its exit code reaches the
   caller. A zero-test CTest run fails. Keep native cases in CMake. Stage 4
@@ -72,8 +77,9 @@ Neither path interprets a template body. Retain the [caller boundaries](peer-api
 [library.json](../library.json) owns `0.1.0-dev.1`, MIT, the umbrella header,
 `includeDir=include` and `srcDir=src`. Compare the [license](../LICENSE),
 [README](../README.md) and [component metadata](../idf_component.yml).
-After changing the version, regenerate [Version.h](../include/TEDS/Version.h)
-with `python scripts/generate_version.py` and update README and the component.
+After changing the version, regenerate `include/TEDS/Version.h` with
+[`python scripts/generate_version.py`](../scripts/generate_version.py)
+and update README and the component.
 `--check` compares exact bytes. Ship the generated header so clients need
 no Python. `teds::VERSION` includes prerelease and build identifiers.
 
@@ -144,8 +150,9 @@ These jobs use runner tools without exact compiler version pins.
 The [local inventory](reports/prompt_2.md#distribution-and-target-limits)
 found both pinned platforms, the managed Core and the IDF checkout.
 PlatformIO needs access to its SPDX list and IDF activation needs access
-to esp-clangd. The component passed a separate native build. Both target
-paths remain open.
+to esp-clangd. The component passed a separate native build. Local target
+builds remain open. See the [CI results](reports/prompt_2.md#phase-c-ci-results)
+for the reviewed commit.
 
 An SDK link proves a build for that selection. Deployment, real transport,
 interoperability and calibration admission require separate evidence.
