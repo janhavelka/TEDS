@@ -7,6 +7,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 
 | Stage | Report | Revision | Status |
 | --- | --- | --- | --- |
+| 1 | [report](prompt_1.md) | 2f59aa0f501c8244a3cdf49c1d7f68d3bd3deeb8 | PARTIAL |
 
 ## Checkpoint format
 

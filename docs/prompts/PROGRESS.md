@@ -7,7 +7,7 @@ stable even where a later addition appears earlier in the sequence.
 
 | Stage | Objective | Current state and evidence |
 | --- | --- | --- |
-| [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | NOT_STARTED |
+| [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | PARTIAL [report](../reports/prompt_1.md) |
 | [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | NOT_STARTED |
 | [3](3_evidence-register.md) | Build a clause and independent fixture register | NOT_STARTED |
 | [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | NOT_STARTED |
@@ -139,10 +139,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
 | onewire-profile | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM device profile and result contracts |
 | onewire-tag | UNKNOWN | UNKNOWN | UNKNOWN | — | No verified OneWireEEPROM release tag for bench firmware |
-| peer-at21cs11 | UNKNOWN | UNKNOWN | UNKNOWN | — | AT21CS11 public interfaces and examples |
-| peer-onewire | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM architecture and consumer contract |
-| peer-tmp11x | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP11x public version and project conventions |
-| peer-tmp1x2 | UNKNOWN | UNKNOWN | UNKNOWN | — | TMP1x2 status and board configuration |
+| peer-at21cs11 | YES | YES | YES | — | [AT21CS11 MIT](https://github.com/janhavelka/AT21CS11/blob/7c940041a16d85d68128a1c33f4e931a13fc22d5/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
+| peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
+| peer-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
+| peer-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | platformio | UNKNOWN | UNKNOWN | UNKNOWN | — | Workflow pin and isolated client |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
