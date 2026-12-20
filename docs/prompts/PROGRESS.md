@@ -7,7 +7,7 @@ stable even where a later addition appears earlier in the sequence.
 
 | Stage | Objective | Current state and evidence |
 | --- | --- | --- |
-| [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | PARTIAL [report](../reports/prompt_1.md) |
+| [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | COMPLETE [report](../reports/prompt_1.md) |
 | [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | NOT_STARTED |
 | [3](3_evidence-register.md) | Build a clause and independent fixture register | NOT_STARTED |
 | [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | NOT_STARTED |

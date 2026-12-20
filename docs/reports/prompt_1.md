@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Stage | 1 |
-| Status | PARTIAL |
-| Revision | a7b6ced9ec6956a5ae58636c8d9f30ec9213bde9 |
+| Status | COMPLETE |
+| Revision | 43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c |
 | Outputs | `ecosystem-core-audit` |
 | Checks | PASS |
 | Classes | source-review |
@@ -17,9 +17,7 @@ The [API comparison](../peer-api.md) and [synthetic replay](reader-walkthrough.m
 deliver the audit, with this report, [index](index.md) and
 [input ledger](../prompts/PROGRESS.md). No predecessors, alternatives or
 template handoffs apply. PASS covers source review and the synthetic
-walkthrough. Local acceptance passed on the revision above. The verified
-portion below includes a subsequent comment correction in the replay
-source. Acceptance of that revision remains open.
+walkthrough. Local acceptance passed on the corrected revision above.
 
 ~~~verified-portions
 {
@@ -118,7 +116,8 @@ over `2f59aa0`. That receipt does not cover acceptance of this revision.
 ### Phase d acceptance on a7b6ced, 2026-12-20
 
 The wrapper verified main against origin/main. Local acceptance receipt
-`20261220-230207-acceptance-79928` matched the clean revision above.
+`20261220-230207-acceptance-79928` covered the initial candidate
+`a7b6ced9ec6956a5ae58636c8d9f30ec9213bde9` before the comment correction.
 All nine checks passed. Tools were CMake and CTest 4.0.1, Ninja 1.12.1,
 MinGW GCC 15.1.0, Git 2.52.0.windows.1 and Python 3.12.10.
 The commands below use `$build` for the wrapper's existing Release host
@@ -148,6 +147,21 @@ before and after the correction in `reader-1-d/accepted` and
 `reader-1-d/corrected` using the recipe above. Both runs returned 0 for
 the original dump, 2 for each wrong length and 3 for the corrupted last
 byte. The input and all non-comment client lines matched.
+
+### Final acceptance on 43c9ecb4, 2026-12-20
+
+The wrapper verified main against origin/main at the corrected revision.
+Receipt `20261220-231120-acceptance-74192` matched that clean commit.
+All nine commands above passed with the same tool versions. CTest passed
+all four named tests. The offline example again reported model 9029 and
+serial 11259375. The checkers validated 77 stages, 1723 local links and
+781 prompt checks. Package inventory and repository regressions passed.
+
+The committed walkthrough and working copy both matched the SHA-256
+in the verified portion. Rebuilt the client from that commit under
+`reader-1-d/43c9ecb4`. The original, short, long and corrupted dumps
+returned 0, 2, 2 and 3 respectively. The original exercised the final
+transfer replacement and rejected the stale view at use.
 
 ## Review
 
@@ -199,14 +213,20 @@ and the first 39 sum to 1520. Corrected the comment, refreshed the
 walkthrough digest and repeated the focused checks above. No dependent
 stage has consumed the earlier digest.
 
+Two fresh independent read-only reviews ran in parallel on
+`2f59aa0..43c9ecb4`. The source review verified the corrected byte
+count, bit cuts, checksums and permissions for all four peer snapshots.
+The consumer review checked the corrected replay against the public API,
+tests, example, ownership rules and build boundaries. Both confirmed the
+digest and found no remaining issues. Reread the prompt against the
+integrated diff and rechecked all 16 peer paths and published revisions.
+
 ## Next action
 
-The wrapper owns commit and sync of the corrected walkthrough, report
-and index. Keep phase d open until a fresh local acceptance receipt
-covers the corrected evidence at its committed revision. Recheck the
-digest and the receipt before completion. No remote checkpoint is
-required for these documentation changes. The next consumers after
-acceptance are stages 2 and 3, with foundation review in 4.
+The wrapper owns commit and sync of the completion records. No remote
+checkpoint is required for these documentation changes. Stage 2 can use
+the comparison to check host tooling and packaging. Stage 3 owns the
+evidence register. Stage 4 reviews all three outputs together.
 
 For a real binding require a reviewed chip-access revision and capability
 tests in 39–40. For enabled bridge traversal require authorized 2004
