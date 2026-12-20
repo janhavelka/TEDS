@@ -30,6 +30,8 @@ layouts of 6.14–6.16 (TEDS-D045).
 ## Complete implementation work
 
 - Use stage 45's envelope and 77's 2024 class dispatch and channel topology.
+  Extend 77's text directory and block checks for language-specific content.
+  Keep one implementation of offsets, checksums and null handling.
 - Implement bounded codecs for name, text, meta-id, channel-id, calibration-id,
   location-title, location and units. Preserve language, coordinate system, quantity
   qualifiers and identity. Disable network and external entity resolution.

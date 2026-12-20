@@ -5,6 +5,46 @@ The [77-stage sequence](SEQUENCE.json) starts at [stage 1](1_ecosystem-core-audi
 Check [progress](PROGRESS.md) for numbered work. Preparation did not start
 a numbered stage or establish access to external inputs.
 
+## Architecture review, 20 December 2026
+
+The [reviewed baseline](https://github.com/janhavelka/TEDS/tree/f9fed6b8cab71a7b5fad401edaf9070105de9346)
+already has a useful boundary for both PC and MCU callers. Its five source
+files separate capture, mapping, bit access, raw identity and inspection.
+Keep that structure. The main risk was implementing the same rules in
+several later stages. The [revised architecture](../architecture.md)
+and [reuse table](ENGINEERING.md#where-to-extend-the-code) assign each
+operation to one place (TEDS-D060, D061).
+
+| Finding | Change and check |
+| --- | --- |
+| The diagram implied a decoder needed storage. A byte-only handoff could also lose the final bit limit. | Start with logical input when available. Compare the same 64, 73 and 74 bits after different capture paths in 8, 39–40, 43 and 57. |
+| A second Basic layout and generic grammar machinery could diverge from the raw reader. | Wrap the existing Basic code. Give framing and template bodies distinct [bit ranges](CONVENTIONS.md#template-interface). Check positions in 14 and change the selected definitions under one client in 18. |
+| Full tables and worst-case arrays could dominate an MCU build. | Select immutable definitions, borrow metadata and let callers bound workspace. Test small budgets on the host. Check omitted symbols and target memory in 56–57. |
+| Offline and live paths could compute different placements, edits or recovery steps. | Reuse the register and node mappers, authorized edit ranges, physical preflight and executor. Keep fresh owner checks, driver verification and interruption tests. |
+| Host tools and firmware might each reinterpret the same fields. | Share file handling between 35 and 43 and project family results in 54. Keep the application example in 60 independent of the CLI. Test remote use with neither library linked. |
+| Every stage repeated the closing procedure. Eleven template stages repeated a second procedure. | Centralize [delivery](COMMON.md#deliver-and-review) and [template evidence](HANDOFFS.md#template-evidence). Keep every stage's specific checks, report path and prerequisites. Clarify that 36 handles register mapping and 73 owns drafts. |
+
+Separate reviews covered codec and edition rules, consumer and chip
+boundaries, and sequence and evidence integrity. Follow-up review of
+the integrated changes clarified logical editing without page geometry,
+the lifetime of remote observations and initial provisioning. Read-only
+comparisons informed the [consumer matrix](../consumer-integration.md#build-and-ownership-audit).
+The [driver comparison](SOURCE_MAP.md#onewireeeprom-evidence) still provides
+no chip I/O. SensorCore provisioning remains open pending agreement on
+[interrupted updates](../consumer-integration.md#driver-handoff-and-recovery).
+
+The existing native tests and external CMake consumers passed. A temporary
+host client also read the synthetic prefix from [the reader test](../../tests/test_reader.cpp)
+directly and through 128- and 512-byte callback captures. The same three
+bit limits gave identical results. Changing the edition on captured bytes
+caused no I/O. This exercised the raw API only. No new standard, editor,
+target, hardware or product qualification follows from this review.
+
+The 77 stage IDs, order, prerequisites, progress states and release checks
+are unchanged. The adapter remains optional at build time. The existing
+[release rule](VERIFICATION.md#release-scope) still requires 70 and thus
+40's driver evidence even for a core-only candidate.
+
 ## Preparation recheck
 
 The review compared the six original prompts with their reports, the code

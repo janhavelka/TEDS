@@ -19,9 +19,11 @@ and bit boundaries.
 
 ## Complete implementation work
 
-- Extend deterministic property tests for offsets, widths, aggregate sizes, invalid field
-  encodings and truncated selectors. Include raw identity preservation and stop reasons for
-  partial prefixes.
+- Start with `packedBits` and `prefixes` in `tests/test_boundaries.cpp` and
+  `testPrefix` in `tests/test_reader.cpp`. Extend existing sweeps for offsets,
+  widths, aggregate sizes, invalid encodings, raw identity and truncation.
+  Use the same meaningful-bit and backing-size checks in Basic and prefix
+  code. Preserve their distinct field diagnostics.
 - Add a bounded fuzz harness outside the core, retain minimized seeds and fix discovered
   failures. Exercise explicit meaningful bit counts separately from backing-byte length.
 - Use distinct examples for the same bytes presented with different meaningful bit limits.

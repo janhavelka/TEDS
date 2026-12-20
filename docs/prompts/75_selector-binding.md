@@ -35,19 +35,23 @@ relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
-- Bind stage 10's identity dispatch and stage 74's text conversions to the section traversal.
+- Bind stage 10's identity and 74's text conversions to 12's loop. Follow
+  the [bit ownership table](CONVENTIONS.md#template-interface) in both
+  directions. Reuse the raw prefix's field checks where they agree. A
+  prefix stop cannot authorize entry to a body.
 - Require stage 9's authorized source review and independent expectations for
   each rule. Reuse the mechanism from stage 12 and the earlier named bindings.
   Leave unresolved rules unsupported. Synthetic tests alone cannot qualify this binding.
 - Require the exact edition and meaningful bit count. Track section kind, starting offset,
   consumed extent and stop reason. Use explicit limits on section count and work.
-- Dispatch only to known body handlers. Preserve unknown spans when their bounds are proven.
-  Stop at an unresolved boundary without searching later bytes for a plausible identifier.
+- Consume each selector, owner change and ID here. Require a proven width
+  before consuming an ID. Stage 31 adds manufacturer and user definitions.
+  Pass the selected key and first body position to the body reader. Preserve
+  bounded opaque spans and stop at an unresolved boundary without scanning.
 - Distinguish a valid end, partial prefix, missing closing selector, malformed sequence and
   unsupported section. Validate ordering on output. A parse error invalidates that template
   and all later ones; earlier templates stay valid (7.2.4, p. 24; TEDS-S015).
-- Test framing independently of template delivery with bounded mock body handlers. Specify
-  which layer consumes each selector and identifier. Check the reviewed end and user-data
+- Test framing independently with bounded mock bodies. Check the reviewed end and user-data
   rules, including a valid end exactly on the bit boundary and legal or forbidden repeats.
 
 ## Verification and exit criteria

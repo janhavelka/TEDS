@@ -26,8 +26,11 @@ pending until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
-- Retain the original five-bit code and expose a character only where defined. Preserve raw
-  model, version and serial values even when ordinary identity validation fails.
+- Reuse `isOrdinaryManufacturerId`, `decodeBasicRaw` and `encodeBasicRaw`.
+  Keep offsets and widths in `BasicTEDS.cpp`. Layer semantic checks and a
+  reusable Chr5 mapping over the raw values. Retain the five-bit code and
+  expose a character only where defined. Keep the raw model, version and
+  serial available separately even when semantic validation fails.
 - Separate field validity, registration evidence and sensor authenticity. Keep lookups
   optional and offline. Leave special layouts outside the ordinary sensor path.
 - Validate the full request before generating identity bytes. Keep raw APIs available for

@@ -19,9 +19,12 @@ and independent sample for each named virtual container.
 
 ## Complete implementation work
 
-- Provide separate entry points for an exact byte dump, a logical image and a named container.
-  Preserve origin, bit limit, checksum evidence, edition and unknown metadata. Use a host-only
-  file boundary and bounded core representation.
+- Share [bounded host file operations](HANDOFFS.md#conditional-paths)
+  with 43. Keep input size checks, exact reads, alias refusal and safe
+  export in one place. Select a physical dump, logical input or named
+  container explicitly. Preserve origin, bit limit, checksum evidence,
+  edition and unknown metadata. Pass the extracted view to existing
+  mappers or readers without routing a memory buffer through a fake device.
 - Implement confirmed formats individually. Keep unsupported wrappers opaque, require explicit
   interpretation and refuse lossy edits. Keep the raw path useful even if a vendor
   specification is missing.

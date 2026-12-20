@@ -22,8 +22,12 @@ and exact edition evidence.
 
 - Recalculate offsets and units without using production descriptor traversal. Compare
   standalone template bodies with complete records that end at different bit alignments.
-- Build with a single selected codec and all three. Check unknown IDs, disabled branches,
-  wrong editions and precision errors. Repair defects with focused regression tests.
+- Run one record client with only 33 and then with 33, 31 and 30.
+  Keep the source, layout and edition fixed. Change the fixture and
+  selected table without adding template switches to the client. Verify
+  identical bridge results, opaque omitted bodies and absence of omitted
+  definitions from the small binary. Check unknown IDs, disabled branches,
+  wrong editions and precision errors. Retain focused regressions.
 - Verify template status, summary and evidence links. Keep the metadata corruption tests
   effective for all valid catalogue states, including delivery in a different order.
 

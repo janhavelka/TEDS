@@ -37,9 +37,12 @@ primitive.
 - Cap node count and traversal length. Detect a missing or duplicate device, loops, overlap,
   out-of-range links and replacement. Validate the entire selected set before publishing or
   planning edits.
-- Define a bounded assembly plan for an owner-supplied set of immutable region captures. Bind
-  each span to its node identity, physical offset and length, generation, logical order and
-  checksum scope. Validate list overhead and excluded regions. Under TEDS-D036 check
+- Own the offline assembly plan used by 68. Take immutable captures and
+  association evidence without driver or bus types. Use the existing page
+  mapper for ordinary regions. Preserve exact bit extents through unaligned
+  continuation. Bind each span to node identity, physical offset and length,
+  generation, logical order and checksum scope. Validate list overhead and
+  excluded regions. Under TEDS-D036 check
   the whole data memory of each 1451.4 node from address 0, including checksums on every
   32-byte page, even where logical assembly skips data. Keep ordinary multidrop
   discovery separate from the topology of one logical transducer.

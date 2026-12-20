@@ -19,9 +19,9 @@ docs/teds-memory-budget.md. Use caller-supplied page windows.
 
 ## Complete implementation work
 
-- Bring raw-image handling, exact bit budgets and overlap checks under systematic tests.
-  Preserve every unknown byte, residual bit, page checksum and unused region when passing
-  through a captured image.
+- Extend `imageMapping`, `capacity` and the existing reader corruption cases.
+  Use the original capture for unchanged export. Preserve every unknown byte,
+  residual bit, page checksum and unused region without re-encoding.
 - Exercise four-page and sixteen-page captures and arbitrary selected subsets. Separate
   logical payload and physical footprint. Never infer allocation from a raw dump.
   Label subsets, partitions and nonzero origins as an explicitly selected non-1451.4

@@ -22,12 +22,18 @@ docs/open-questions.md and the current consumer contract.
   `descriptor-runtime` for synthetic workspace tests. A decoded
   template example also requires `decoded-result-v1` and the matching verified
   [decode handoff](HANDOFFS.md#template-evidence). Use 40 for optional driver reads.
-- Extend the existing ESP-IDF and PlatformIO examples to consume a caller-owned image, report
-  stop reason and bound buffers. Exercise arrays and descriptor workspace when implemented. Record enabled feature
-  subsets and actual tool versions separately for S2, S3, P4 and S31 where supported.
+- Extend the [shared example](../../examples/consumer/src/InspectExample.h)
+  used by native, ESP-IDF and PlatformIO clients. Feed one inspection
+  function from a caller-owned buffer and a bounded callback. Keep the
+  framework entry points small. Compare 8's three bit limits and stop
+  reasons. Exercise arrays and descriptor workspace when implemented.
+  Record feature subsets and actual tool versions separately for S2, S3,
+  P4 and S31 where supported.
 - Measure linked code and static memory for enabled versus omitted features. Report measured
-  or bounded stack separately from heap and external memory. Avoid placing framework types
-  into public headers.
+  or bounded stack separately from heap and external memory. Account for
+  simultaneously live captures, payload, field slots and workspace. Count
+  shared backing once. Compare raw, one template and a larger subset as
+  available. Keep framework types out of public headers.
 - Keep a raw-only target demonstration independent of normative access. Run optional
   descriptor, template and driver paths on delivery. A missing SDK leaves its own target proof
   open without erasing successful builds for other targets.

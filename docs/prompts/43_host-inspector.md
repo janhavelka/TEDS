@@ -19,6 +19,10 @@ stages delivered so far and the virtual format adapter if available.
 ## Complete implementation work
 
 - Use stage 8 for raw inspection, exact export and byte or bit comparison.
+  Share [host file handling with 35](HANDOFFS.md#conditional-paths).
+  Keep argument parsing, rendering and exit codes here. Format existing
+  codec results and use 54 for common fields when available. Never parse
+  a record again to print it.
   Add named containers through 35's `virtual-containers` and semantic identity
   through 10. For template inspection consume 13's `decoded-result-v1` and
   the exact verified [decode handoff](HANDOFFS.md#template-evidence).
@@ -39,6 +43,8 @@ Run the unconditional suite on the stage 8 raw foundation alone. Compare output 
 statuses for a supported raw prefix, a truncated prefix, an unsupported edition, a corrupt
 page and an unknown body. Check exact opaque export, including padding. Test a
 one-bit difference, unequal lengths, aliased paths and interrupted output.
+Replay stage 8's 64/73/74-bit views of the same file. Check stable edition
+labels, status and offsets against the library calls.
 Build without an editor, GPIO, a chip library, network access, licensed
 definitions or virtual-container support.
 

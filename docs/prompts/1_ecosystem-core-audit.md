@@ -19,18 +19,24 @@ OneWireEEPROM contract and public peer paths in SOURCE_MAP.md.
 
 ## Complete implementation work
 
-- Produce docs/peer-api.md with the current API, ownership, failure semantics and proposed
-  compatibility decisions. Trace raw capture, decoding, port snapshot projection, optional
-  editing and maintenance write as separate operations.
-- Compare host buffers, virtual input and physical readback. Record the boundaries of observed
-  identity, declared identity, transport status and calibration suitability. Map sibling
-  conventions that improve consistency without exposing chip APIs in the codec.
+- In `docs/peer-api.md` check the [read paths](../architecture.md#read-paths)
+  against actual calls and tests. Record compatibility decisions, lifetimes,
+  failure semantics and gaps. Separate offline editing from physical maintenance.
+- Trace a PC file, an MCU buffer, a local port and a remote-only client.
+  Use the [consumer matrix](../consumer-integration.md#build-and-ownership-audit)
+  for FieldCore, SensorCore and MachineCore. Identify what each can omit,
+  who owns the bytes and where declared or observed identity, transport
+  status and calibration suitability become available. Compare peer APIs
+  without importing firmware, chip types or lifecycle code.
 
 ## Verification and exit criteria
 
 Walk a permitted load-cell image or a clearly marked synthetic fixture through the design and
-simulate replacement. Show precisely where raw inspection stops today. Confirm neither path
-requires firmware, a GPIO, a driver or a network client in the core.
+simulate replacement. Show precisely where raw inspection stops today.
+Change source, chip profile, mapping, edition and enabled template one at a
+time. Identify the affected calls and the unchanged caller for each. Mark
+future paths as design only. Confirm the core needs no firmware, GPIO,
+driver or network client.
 
 ## Documentation and delegation
 

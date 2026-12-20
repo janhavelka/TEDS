@@ -34,16 +34,15 @@ confirmed.
   reviewed stage 14 binding. Check the revision after lookup by edition,
   owner and template ID. Reject ambiguity and conflicting registrations.
   Never allocate a purported IEEE identity locally.
-- Use the reviewed owner's description file for the manufacturer template
-  ID width (7.2.2). Stop before an unproven ID. For 16382 require the
-  caller's user definition and matching validation code, including at a
-  special start. Emit 16382 only on an explicit user path (TEDS-D027).
-- Decode and encode reviewed manufacturer and user sections with the lengths the framing
-  defines, access rules, termination and padding. Emit selector 3 and
-  extended selector 1, any requested 7-bit text, then zero-fill unused bits. A reader
-  takes the remaining bits as 7-bit user text, drops trailing zero characters and a final
-  zero group shorter than 7 bits, and reports any other remainder as user data
-  (TEDS-D029). Preserve original bytes for unsupported sections.
+- Supply stage 75 with the manufacturer template ID width from the
+  reviewed owner's description file (7.2.2). Stop before an unproven ID.
+  For 16382 require the caller's user definition and matching validation
+  code, including at a special start. Emit 16382 only on an explicit user
+  path (TEDS-D027).
+- Decode and encode reviewed manufacturer and user sections with their
+  access rules. Reuse [stage 75](75_selector-binding.md) for all framing,
+  termination, 7-bit text, residual bits and padding (TEDS-D029). Preserve
+  original bytes for unsupported sections.
 - Permit traversal beyond opaque content only when the reviewed framing independently proves
   the next boundary. Keep lookup offline.
 - Record the registration authority, identifier, publisher, version, associated edition,
@@ -56,9 +55,10 @@ confirmed.
 
 Exercise known and unknown definitions, same-number collisions, version changes, malformed
 lengths, special endings and embedded selector-like bits. Exercise a
-non-8-bit manufacturer ID, a missing or mismatched user definition or code
-and nonempty user text before zero fill. Use isolated synthetic cases for
-mechanism tests where needed. Verify opaque records export byte-for-byte
+manufacturer template ID whose width differs from eight bits, a missing
+or mismatched user definition or code and nonempty user text before
+zero fill. Use isolated synthetic cases for mechanism tests where needed.
+Verify opaque records export byte-for-byte
 without silent conversion.
 
 ## Documentation and delegation

@@ -7,13 +7,19 @@ dependencies of either portable core.
 
 ## Binding and storage adapter
 
-A firmware port service binds one or more sensor identities to its board
-resources and measurement channels. It supplies explicit standard/edition,
-memory profile, read-only or maintenance permissions and a bounded storage
-adapter. That adapter translates TEDS logical image and region requests into
-exact memory operations and returns precise errors. The chip driver owns
-programming row geometry; the TEDS codec owns format placement and checksums.
-A file/RAM adapter uses the same logical interface without hardware.
+An application with logical bytes starts at the [reader](reader-api.md).
+With a physical dump it first selects a mapping. A live source also needs
+capture. The adapter binds a physical region, translates driver outcomes
+and supplies capabilities. The driver owns programming geometry. The mapper
+owns format placement and checksums. The caller chooses the exact edition
+and consumes the same logical result on PC and MCU.
+
+Budget the whole synchronous `readSnapshot` call. `maxTransfer` limits
+each callback in bytes. It neither yields to another task nor aligns
+transfers to a physical unit. An asynchronous owner can hand over a
+completed capture. Keep pending buffers private until all required reads,
+comparisons, cleanup and final source checks pass. An old view can remain
+intact and still be stale.
 
 The planned OneWireEEPROM adapter is target
 `TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`, selected by
@@ -48,22 +54,12 @@ need separate measurements against applicable limits (TEDS-D040).
 
 ## SensorCore, FieldCore and MachineCore
 
-- SensorCore selects a TEDS component and a concrete memory-device
-  binding under its existing bus-owner model, native CMake/ESP-IDF and
-  reviewed exact-source dependencies.
-- FieldCore uses the source build-profile manifest and generated PlatformIO
-  configuration for exact release/commit pins and selected product wrappers.
-- MachineCore owns local sensor ports; a remote module remains the owner of its
-  physical memory. Consume the module's validated port snapshot, identity,
-  calibration generation, channel validity and health instead of treating its
-  remote memory as a local device.
-- Products without TEDS omit the corresponding dependencies; offline
-  record decoding may omit OneWireEEPROM entirely.
-
-These are planned integrations. The chip library's public
-[consumer contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md)
-contains its ownership and write requirements. The TEDS core never schedules
-bus work, supplies pins, changes excitation or admits calibration.
+These are [planned consumer paths](#build-and-ownership-audit). Products
+can select the codec, driver or both. The [driver contract](https://github.com/janhavelka/OneWireEEPROM/blob/5152e44530f27b4f33881e7add8fb4d3fb021b13/docs/consumer-integration.md)
+describes the intended handoff. Firmware owns scheduling, permissions,
+excitation, calibration admission and publication. Keep the port snapshot
+in the application. Share one immutable observation across channels on a
+port. Copy the facts needed for remote use before recycling local storage.
 
 ## Identity and write safety
 
@@ -198,11 +194,12 @@ is available today. None of these examples binds a physical memory.
 
 | Consumer | Integration path | Application duties |
 | --- | --- | --- |
-| SensorCore | Select a single TEDS component for host and ESP-IDF. Compile [the source list](../cmake/TEDSSources.cmake) once from a reviewed import, or register the root component once. Select memory hardware separately. | Bind a physical port to one or more channels. Carry acquisition source, identity state, configuration and connection generations. Invalidate affected associations on replacement. |
+| PC application | Link `TEDS::teds` from a subdirectory or installed package. Include `<TEDS/TEDS.h>`. | Bound file I/O, identify the container and edition, preserve raw bytes and report uncertainty. |
+| Standalone MCU | Compile the portable C++17 sources once. Pass a buffer or use a bounded callback. | Supply storage and a safe time window. Select only required definitions. No framework or chip library is needed for an image. |
+| SensorCore | Select a single TEDS component for native CMake and ESP-IDF. Compile [the source list](../cmake/TEDSSources.cmake) once from a reviewed import, or register the root component once. Select memory hardware separately. | Bind a physical port to one or more channels. Carry acquisition source, identity state, configuration and connection generations. Invalidate affected associations on replacement. |
 | MachineCore with local transducers | Use the same library in a local service. Share immutable observations rather than a mutable reader instance. | Capture outside control deadlines. Recheck generations, capability limits and calibration at application time. |
-| MachineCore with remote channels | Use the remote owner's result contract. Receiving a port snapshot requires neither local chip access nor a TEDS parser. | Keep module, port and channel identities separate. Record sequence, freshness, health, calibration revision and source. Reject stale or incomplete updates. |
-| FieldCore | Select the library in the product dependency manifest, regenerate PlatformIO configuration and keep the product binding (board, port and owner wrapper) inside the product. The memory adapter stays the optional target in this repository. | Pin an exact reviewed revision and verify both enabled and omitted products. Keep discovery out of periodic acquisition. |
-| PC tools and other embedded projects | Link `TEDS::teds` from a subdirectory or installed package. The public header is `<TEDS/TEDS.h>`. A logical byte view requires no driver. | Identify the container and edition, preserve raw bytes, report uncertainty and apply application-specific limits. |
+| MachineCore with remote channels | Use the remote owner's result contract. Receiving a port snapshot requires neither local chip access nor a TEDS parser. | Keep module, port and channel identities separate. Check source session, sequence, acquisition freshness, validity, health and calibration revision. Reject stale or incomplete updates. |
+| FieldCore | Select exact reviewed revisions in the source build-profile manifest. Regenerate PlatformIO configuration. Keep the board and port binding in the product. | Verify enabled and omitted products. Keep discovery out of periodic acquisition. |
 
 ### Adoption status
 

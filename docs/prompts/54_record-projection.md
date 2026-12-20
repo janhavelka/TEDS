@@ -24,8 +24,12 @@ existing raw foundation alone.
   `decoded-result-v1` through a matching [decode handoff](HANDOFFS.md#template-evidence).
   For other editions use only the delivered class outputs listed in HANDOFFS.md.
   Keep unavailable fields explicit and defer semantic tests until their producer lands.
-- Retain original bytes, edition, source, record identifiers and valid ranges. Expose missing,
-  unknown, ambiguous and lossy properties distinctly. Keep labels separate from identity.
+- Project common fields directly from a family result. Keep family-only
+  details there. A small borrowed view is sufficient. Avoid a new parse,
+  a union of all record types or a second set of unit conversions.
+- Retain original bytes, edition, meaningful extent, source, record identifiers
+  and valid ranges. Expose missing, unknown, ambiguous and lossy properties
+  distinctly. Keep labels separate from identity.
 - Track quantity, units, direction, transform and precision where known. Forbid writing a
   reduced view back as a full record. Extend bindings and tests as additional codecs land.
 
@@ -33,6 +37,9 @@ existing raw foundation alone.
 
 On the raw path compare opaque exports byte for byte, report absent fields
 and verify expired or replaced source data cannot be presented as current.
+Exercise the owner's lifetime check before reusing a buffer. Never
+dereference an expired view. Compare the shared fields with each
+[available consumer](HANDOFFS.md#conditional-paths).
 Test equal dimensions with different measurands, swapped actuator direction,
 name changes and absent calibration using the corresponding verified producer
 when available. Keep each unavailable binding explicit.

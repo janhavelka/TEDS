@@ -23,8 +23,10 @@ evidence from 9–13 and bindings 74–76. Compare actual code paths with the re
   Check Basic outside the registry, descriptor uniqueness, decoded field identity,
   precision and raw retention. Publish the exact reviewed schema and runtime verdict
   for stage 24 and every template producer. Reject reliance on synthetic evidence alone.
-- Trace each status and bit offset through malformed and unsupported input. Verify the raw
-  prefix remains usable without the template runtime.
+- Trace each status and bit offset through malformed and unsupported input.
+  Check one source of Basic widths, one framing loop and one body traversal.
+  Compare the measured and written positions after every field and selector.
+  Link a raw Basic and prefix client with no template runtime or tables.
 - Challenge arithmetic on 32-bit targets, depth and iteration limits, aliases, output
   preservation and embedded memory costs. Check that the ordinary identity path never admits
   reserved patterns.

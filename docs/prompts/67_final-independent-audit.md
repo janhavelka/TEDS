@@ -23,6 +23,11 @@ for any hardware claim (TEDS-D053).
 - Compare declared and delivered features. Audit claims per edition, field, branch, direction,
   storage type and physical interface. Reproduce key tests independently. Correct real
   regressions and repeat stage 61 when its inputs change.
+- Revisit [the consumer paths](../architecture.md#what-changes-together)
+  from stage 1. Use actual calls, link maps and failures to show what
+  changes when substituting a source, chip, layout, edition or template.
+  Check for copied parsers, duplicate tables and hidden dependencies in
+  the tested subset. Keep missing combinations explicit.
 - Update public examples, change log and exclusions. Retain the sequence, open work, and
   outstanding evidence with precise resumption instructions. Do not publish, tag or modify
   consumers.

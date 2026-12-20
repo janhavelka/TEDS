@@ -20,26 +20,29 @@ CRC helpers only. Use a host fake here without requiring a driver release.
 
 ## Complete implementation work
 
-- Define the contract for `TEDS::onewire` in `adapters/onewire`, namespace
-  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
-  Stage 40 binds the driver. Keep the 8-byte ROM identity type in the adapter
-  and all driver headers out of the core. Exclude EPROM devices.
+- Define the [optional adapter contract](ENGINEERING.md#failure-and-ownership-rules)
+  for stage 40. Use the same code for compatible ordinary regions with a
+  distinct binding per target. Pass profile capabilities as data. Leave
+  commands and chip-specific operations to the driver. Keep the fake in tests.
 - Define a bounded region binding with one serialized caller, stable port, route,
   bus binding epoch, ROM, exact chip profile, region limits, connection generation
   and configuration generation. Separate loss of selection on wire reset from
   invalidation of the binding on backend replacement.
   Bind the storage profile and its selected byte ranges to the full physical
   data-memory extent. Preserve the device address of each range so a partition's
-  offset zero cannot stand in for physical address 0. Keep the existing synchronous
-  `ReadSource` contract. Bind one address space per source. An application register
-  needs a separate read-only binding with observed lock state.
+  offset zero cannot stand in for physical address 0. Bind one address
+  space per `ReadSource`. Reuse `readSnapshot` for chunking, final checks
+  and count handling. An application register needs a separate read-only
+  binding with observed lock state.
   Neither the core nor the adapter exposes a lock operation (TEDS-D037).
 - Distinguish the IEEE 1451.4 profile, the whole data memory from address 0 with
   every 32-byte page checksummed, from the explicitly selected non-1451.4 profile
   for page subsets, partitions and nonzero origins (TEDS-D036). Include unused pages
   with zero payload and valid checksums in writer fixtures. The adapter supplies the
   available mapped bits after overhead and compares them with the codec's required
-  bits. Test this with supplied bit counts, without requiring a sensor codec.
+  bits. Call `planPagedStorage` with the verified ordinary page count and
+  a supplied bit count. Check conversions to bits for overflow. No sensor
+  codec is needed.
 
 ### Region capabilities for stage 41
 
@@ -65,10 +68,12 @@ the reviewed driver. Only the driver splits, merges and programs actual units.
 
 ### Transfers and outcomes
 
-- Build a fake owner with a clock, cancellation, terminal callbacks and a trace. Use one
-  absolute deadline across chunks. Check both generations before I/O, between transfers,
-  after the last callback and again before publication. Detect mutation within a generation
-  by holding a stable snapshot or checking a content revision.
+- Extend the stage 6 test source with an owner clock, cancellation, terminal
+  callbacks and a trace. Budget the whole synchronous call, each resource
+  window and one absolute deadline including cleanup. Check both generations
+  before I/O, between transfers, after the last callback and again before
+  publication. Detect mutation within a generation by holding a stable
+  snapshot or checking a content revision.
 - The adapter translates driver read errors to `ReadStatus`. Map absence to
   `NoDevice`, unsupported profile to `UnsupportedProfile`, transport failure to
   `TransportError`, ROM or transfer CRC failure to `IntegrityError`, stale binding to
@@ -80,8 +85,10 @@ the reviewed driver. Only the driver splits, merges and programs actual units.
   takes precedence over its count. For `Ok`, `readSnapshot` maps short and excess
   counts to `ShortRead` and `TransportError` respectively. Keep page checksums in
   codec results.
-- For DS2431 and original DS24B33 compare two fresh complete captures
-  byte for byte under one binding and lease. Model targeted participation
+- For DS2431 and original DS24B33 keep each successful `readSnapshot`
+  private until two fresh complete captures agree byte for byte under one
+  binding and lease, cleanup succeeds and final owner checks pass. Use
+  scratch disjoint from the published bytes. Model targeted participation
   and cleanup for each acquisition. A repeated buffer or bus-wide presence
   cannot establish a second observation. Reject disagreement without a retry.
   Model programming separately, including phase, possible attempts,
@@ -99,6 +106,11 @@ as raw evidence without a decoded payload. Run file and RAM cases with no adapte
 Check each translation, cleanup failure after a full transfer, unequal repeats
 and an epoch change with the same ROM and generations. Trace each acquisition
 to prove the second read cannot reuse a cached response.
+Run the same logical prefix through the 128- and 512-byte fake profiles.
+Compare stage 8's 64/73/74-bit results while preserving the different
+physical extents and capacities. Reject a call exceeding the owner's
+blocking limit even if each chunk fits. Check that the previous bytes
+and view survive a failed second acquisition or late cleanup error.
 Simulate erased-looking bytes from an absent target while another node still
 responds. Reject blank evidence from a partial capture. Test unknown
 erased value separately from a synthetic profile with a known erased byte.

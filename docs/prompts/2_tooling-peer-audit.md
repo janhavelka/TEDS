@@ -24,8 +24,9 @@ tests/test_distribution.py and the current CI jobs. Compare sibling tooling in S
 - Document which tracked paths enter the D055 archives and how an adapter stays optional.
   Keep plan files, research data, tests and fixtures in the checkout. Separate SDK links
   and actual firmware deployment.
-- Plan and deliver `python scripts/test_host.py` here. Register the repository,
-  prompt and native suites. Run from outside the checkout, reject zero tests and
+- Deliver `python scripts/test_host.py` as a small runner for the existing Python
+  checks and CTest. Keep native registration in CMake. Avoid a second list
+  of individual tests. Run from outside the checkout, reject zero tests and
   propagate failures. Stage 4 reviews this entry point before later suites extend it.
   Verify version and license parity, public API comments in Doxygen and compiled examples.
 

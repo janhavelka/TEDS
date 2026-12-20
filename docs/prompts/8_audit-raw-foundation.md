@@ -21,6 +21,12 @@ capacity and prefix contracts plus all new failure cases.
 - Check that raw delivery is possible even for an unsupported edition but interpretation is
   refused. Follow every failure from callback to public view. Review fuzz limits and fixtures
   for circular expectations.
+- Pass the same ordinary selector-zero prefix to one client directly,
+  through `readSnapshot` and after page extraction. With the same ten
+  logical bytes check 64 bits (`BasicOnly`), 73 (`Truncated` at bit 66,
+  index 6) and 74 (`StandardTemplate`). Compare status, offsets, fields and
+  unchanged failed outputs. Retain the distinct originals. Change the
+  edition on a captured view without another read or automatic fallback.
 - Reduce redundant tests only when the stronger invariant remains enforced. Update
   docs/verification.md and the coverage ledger using actual implementation evidence.
 

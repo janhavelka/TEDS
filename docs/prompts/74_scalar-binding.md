@@ -35,9 +35,9 @@ relevant normative definition and permitted use are confirmed.
 - Require stage 9's authorized source review and independent expectations for
   each rule. Reuse the mechanism from stage 11 and the earlier named bindings.
   Leave unresolved rules unsupported. Synthetic tests alone cannot qualify this binding.
-- Implement reviewed integer, text, date, enumeration, floating-point, linear and geometric
-  conversions. Record signedness, bit order, units, invalid codes and endpoint behavior for
-  each type.
+- Bind reviewed integer, text, date, enumeration, floating-point, linear
+  and geometric rules to 11's functions. Add only missing operations.
+  Record signedness, bit order, units, invalid codes and endpoints per type.
 - Use checked arithmetic and bounded text spans. Expose representability and quantization
   loss. Handle exceptional values explicitly and reject unsupported conversions before
   modifying output.

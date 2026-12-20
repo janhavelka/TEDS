@@ -1,13 +1,35 @@
 # Codec invariants
 
-1. Bind source, edition, bit limit and layout explicitly. On a physical port
-   bind its identity, route, bus binding epoch, ROM, exact profile and both
-   connection and configuration generations. Recheck them at transfer boundaries,
-   before publication and at use. Serialize source changes or detect content
-   revisions. A failed transfer
-   leaves its output view unchanged. Discard dirty scratch and never treat an
-   older view as fresh. Preserve a completely captured but corrupt original
-   separately for diagnosis.
+## Where to extend the code
+
+Follow the [read paths](../architecture.md#read-paths) from the caller.
+The links below point to existing code. Numbers identify planned owners.
+Check the producer's report and current sources before reusing a result.
+Share rules when units, failure behavior and lifetimes agree. Keep the
+independently calculated test expectations separate.
+
+| Operation | Extend or call | Regression to keep |
+| --- | --- | --- |
+| Access packed fields | [BitStream](../../src/BitStream.cpp) for raw integers, 11 for conversions, 74 for edition rules | [Bit boundaries](../../tests/test_boundaries.cpp), signed and reserved codes, exact bit cuts |
+| Capture one region | [readSnapshot](../../src/ReadSource.cpp) for chunking and count checks, 39–40 for binding and repeated reads | [Reader faults](../../tests/test_reader.cpp), last check, failed cleanup, replacement |
+| Map ordinary pages | [StorageImage](../../src/StorageImage.cpp) for 32/31 mapping, checksums and `planPagedStorage`. Reuse from 32, 39 and 41. | Adjacent and overlapping buffers, corrupt unused page, exact fit and one bit over |
+| Map other layouts | 36 uses the existing register helpers. 37 owns node placement. 72 and 68 supply their respective captures. | Replay the same offline and adapter captures. Reject crossed sources and incomplete sets. |
+| Read identity | [BasicTEDS](../../src/BasicTEDS.cpp) owns the fixed fields. 10 adds meaning. [Prefix](../../src/Prefix.cpp) stays raw. | Special first value, 64/73/74-bit views, unknown ID |
+| Traverse a mixed-mode record | 12 and 75 own framing. 13 and 76 own the body. 31 supplies owner-specific rules. Follow the [template interface](CONVENTIONS.md#template-interface). | Two consecutive templates, disabled second body, unaligned end, identical size and write positions |
+| Read common-function records | 45 owns the envelope. 77 adds 2024 framing for 46–47. 48, 49 and 52 reuse 45 without 77. | Wrong identifier shape, unknown bounded tuple, non-tuple text, missing access metadata |
+| Edit and maintain | 32 measures, 33 validates the edit and identifies authorized bits, 41 maps the physical diff, 42 executes the plan. 69 reuses that executor. | Unchanged opaque export, changed neighbor, interrupted temporary and final writes |
+| Inspect or publish | 35 and 43 share host file handling. 54 projects family results. 60 adds owner facts. See [conditional use](HANDOFFS.md#conditional-paths). | Same bytes and limits on host and target, stale backing storage, remote-only client |
+
+## Failure and ownership rules
+
+1. Bind source, edition, bit limit and layout explicitly. For physical use
+   check port identity, route, exact profile and both connection and
+   configuration generations. On 1-Wire also bind the bus binding epoch
+   and ROM. Recheck them at transfer boundaries, before publication and at
+   use. Serialize source changes or detect content revisions. A failed
+   transfer leaves its output view unchanged. Discard dirty scratch and
+   never treat an older view as fresh. Preserve a completely captured but
+   corrupt original separately for diagnosis.
 2. Keep raw storage, logical payload and semantic fields distinct. Check all
    selected page checksums before exposing payload. Preserve originals, unused
    bits, record order, units, exceptional values, raw codes and unknown content.

@@ -31,8 +31,8 @@ normative definition and permitted use are confirmed.
 - Implement the listing widths and ranges, not the Annex B example. Record independent
   limit cases and the applicable rule for each.
 - Validate each nested count using the remaining bits and caller limits. Accumulate total size
-  with checked arithmetic. Preserve coefficients, powers and intervals without evaluating a
-  sensor correction.
+  through the shared traversal with checked arithmetic. Preserve coefficients,
+  powers and intervals without evaluating a sensor correction.
 - Encode only representable combinations and reject an over-budget record before any output
   change. Avoid assuming that individual maxima can coexist.
 
@@ -40,7 +40,10 @@ normative definition and permitted use are confirmed.
 
 Check independent single and multiple segment records, adjacent boundaries, truncated last
 terms, an excessive total count, invalid powers and out-of-range coefficients. Verify exact
-consumed bits for unequal segment sizes.
+consumed bits for unequal segment sizes. Use the [representation bounds](../templates.md)
+to test large counts on the host. Verify a small caller budget fails cleanly
+without reserving space for 255 segments of 127 terms each. Stage 57
+measures actual target resources.
 
 ## Documentation and delegation
 

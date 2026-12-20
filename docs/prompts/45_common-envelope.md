@@ -26,6 +26,8 @@ Stage 77 owns 2024 topology and module captures, neither of which gates this mod
 - Own checked length arithmetic, checksum, identifier handling and bounded
   tuple iteration for stages 77, 46–49 and 52 (TEDS-D042, TEDS-S041). Implement
   both directions with explicit version, byte order, width, count and depth limits.
+  Use the existing byte views and diagnostics. Keep the byte cursor local
+  to this family and independent of the 1451.4 descriptor runtime.
 - Bound the image from the first length octet through the checksum. Supply
   D043's companion access code, channel, text attribute and reported size.
   Report missing metadata and reject conflicting extents without inference.

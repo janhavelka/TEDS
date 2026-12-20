@@ -27,26 +27,25 @@ that is not 1451.4 (TEDS-S030, TEDS-D036).
 
 ## Complete implementation work
 
-- Add the optional target `TEDS::onewire` in `adapters/onewire`, namespace
-  `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default. Reuse
-  [stage 39](39_storage-contract.md)'s 8-byte ROM identity type, driver error
-  translation to `ReadStatus`, repeated-read comparison and blank-device definition
-  per chip profile (TEDS-D054). Keep driver headers out of the core. Exclude EPROM
-  devices. Share the caller's single reviewed driver provider.
+- Bind [stage 39](39_storage-contract.md)'s region contract to the real
+  driver in the optional `TEDS::onewire` target (TEDS-D054). Reuse its
+  ROM type, error translation, comparison and blank rules. Share the
+  caller's single reviewed driver provider.
   Reject conflicting revisions or duplicate providers at build
   time. Use the same revision's fake transport only in tests. No automatic downloads.
 - Run callbacks in the port owner's serialized context or through its bounded interface.
   Do not bypass the owner, recursively acquire its lease, block on its own queue or extend
   the deadline. Bind one exact ordinary region and carry stage 39's route, binding
   epoch and both generations. Check fresh target participation on each acquisition.
+  Use the driver's bounded range read for each callback. Size the transfer
+  for the worst legal offset. Never assume a callback fits one chip unit.
   Require two independent complete reads and compare them before publishing.
   Propagate actual counts, ROM or transport errors and the driver's original diagnostics.
-- For 1451.4 read from address 0 through the final data page. Verify every checksum,
-  even on unused pages that writers fill with zero payload and valid checksums.
-  Preserve nonzero user data. Never silently narrow a capture to a partition.
-  Supply available mapped bits and compare them with the codec's required bits.
-  Validate the entire mapping and decode only supported logical content. Test raw
-  extraction independently of template availability. Retain complete unsupported images.
+- For 1451.4 read from address 0 through the final page. Use 39's capacity
+  comparison. Pass the agreed capture to `decodePagedImage` to check every
+  page, including unused ones. Preserve nonzero user data and complete
+  unsupported images. Never narrow the capture to a partition. Exercise
+  supported decoding in the client. Keep template dispatch out of the adapter.
   Keep the adapter read-only in this stage. Stage 68 owns multiple nodes. For a node
   with an application register use [stage 72](72_legacy-register-adapter.md)'s separate
   read path with the register first (5.1.2, TEDS-S037).
@@ -58,8 +57,11 @@ profile, absence, corruption, short read, failed cleanup, cancellation, unplug, 
 reattachment and a configuration change after the last read. Interleave two ports and
 verify that failure on one leaves the other valid. Trace ROM selection and bus
 release on success, cancellation and replacement for the bench campaigns.
-Repeat stage 39's error and count
-cases with driver diagnostics. Detect unequal repeated reads. Check
+Repeat 39's error, count and prefix cases with driver diagnostics.
+Test a two-byte callback across a programming-unit boundary on each
+profile. Compare the same record client on RAM and both captures. A
+change of edition on retained bytes issues no new I/O. Detect unequal
+repeated reads. Check
 [ordinary read integrity and blank state](../consumer-integration.md#identity-and-write-safety).
 Keep a valid ROM CRC separate from payload integrity. Trace both acquisitions.
 Remove the selected target while another node still responds and test a route

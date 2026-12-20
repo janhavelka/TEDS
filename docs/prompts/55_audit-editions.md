@@ -36,7 +36,9 @@ Identify evidence gaps before evaluating claims.
 With only stage 54 delivered, check opaque export, source lifetime, missing
 fields and explicit refusal of unsupported editions. List the missing codec
 tests as exclusions. For each delivered codec run enabled and disabled builds,
-cross-edition negative cases, truncation and excessive-length tests. A successful
+cross-edition negative cases, truncation and excessive-length tests. Where
+both families exist, verify a 1451.0-only client can omit mixed-mode
+definitions and a mixed-mode client can omit all tuple code. A successful
 subset audit establishes only the tested scope. Flag missing sources and unverified
 interoperability.
 

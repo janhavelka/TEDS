@@ -28,8 +28,10 @@ normative definition and permitted use are confirmed.
   diagnostics. Limit input bytes, tokens, declarations, symbols and nesting.
 - Resolve identities, references, units, properties, control flow, constants, arrays and
   access rules. Reject ambiguous references, cycles and unsupported constructs explicitly.
-- Keep template-file integrity checks separate from storage checksums. Emit a versioned
-  intermediate representation only after whole-file validation.
+- Keep template-file integrity checks separate from storage checksums.
+  Hand a versioned, validated representation to 24 only after whole-file
+  validation. An internal host data structure suffices. Keep parsing,
+  import resolution and source diagnostics out of the portable library.
 - Select the declared TDL version (7.2.6, Table 5: 0 beta, 1 draft 0.9, 2 the 2004 edition)
   and check the exact grammar and definition controls against the applicable clauses and
   annexes. Track normative constructs and informative examples separately. Resolve imports

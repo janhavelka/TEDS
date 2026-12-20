@@ -28,9 +28,11 @@ fields pending until the relevant normative definition and permitted use are con
 
 ## Complete implementation work
 
-- Express ordinary Basic in Descriptor v1 outside the registry. Compare its
-  fields and stop points with stage 10. Route special starts through stage 75.
-  Use stage 74 for scalars. Expose DecodedResult v1 without a parallel result type.
+- Call 10 for ordinary Basic at the record root. Reference its result
+  directly. Keep the fixed layout in the raw codec, outside the descriptor
+  registry (TEDS-D061). Route special starts through 75. Replace mock
+  bodies with 13's selected descriptors and 74's scalar rules. Return
+  DecodedResult v1 without a parallel result type.
 - Apply 7.2.4 and 7.4.13 per occurrence. Validate counted arrays and zero-bit
   assignments. Implement Align per the 7.3 formula, including a full word at an
   aligned position (TEDS-D034).
@@ -40,8 +42,9 @@ fields pending until the relevant normative definition and permitted use are con
 - Bind the reviewed access roles, field widths and units to stage 13's checked
   traversal. Report the first failing field and bit offset. Preserve the source
   and distinguish earlier valid sections from an invalid complete record.
-  Document how partial inspection exposes the validated prefix while a
-  failed complete decode leaves its destination unchanged.
+  Use the same traversal for inspection and complete decode. Commit only
+  completed sections to an inspection. A failed complete decode changes
+  no destination. Keep the raw prefix API independent of both.
 
 ## Verification and exit criteria
 
@@ -49,6 +52,8 @@ Verify ordinary and special starts, both alignment cases, equal tags across
 sections, undefined selects and earlier-section validity against independent
 vectors. Confirm Basic never occupies a registry key. Check that the first
 14 bits and each selector and template ID advance the cursor exactly once.
+Compare ordinary fields with 10. Fail the second of two unaligned sections
+and check earlier inspection results and unchanged full output separately.
 Test a counted array at its maximum stored count and a zero-bit assignment
 before an unaligned selector. Repeat the stage 13
 resource, sizing, mutation and unchanged-output tests through the reviewed binding.

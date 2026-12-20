@@ -27,7 +27,9 @@ fields pending until the relevant normative definition and permitted use are con
 - Consume 23's validated intermediate representation, 13's `descriptor-schema-v1`
   and 14's reviewed runtime verdict. Emit only Descriptor v1. Use the same
   registry and DecodedResult v1 as reviewed transcriptions. Reject duplicate
-  keys across origins and compare alternatives in separate builds.
+  keys across origins and compare alternatives in separate builds. Reuse
+  13's descriptor checks on the emitted tables. Do not generate a parser,
+  a separate set of field operations or a runtime TDL dependency.
 - Lower branches, constants, identities, units, access restrictions and counted fields into
   checked descriptor data. Record source revision, compiler version, definition digest and
   required runtime capabilities.

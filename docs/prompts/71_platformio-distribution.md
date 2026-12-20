@@ -38,8 +38,10 @@ and license terms.
 - Verify the core builds and tests with no adapter or driver. If shipped, check that
   the optional binding matches `TEDS::onewire` in `adapters/onewire`, namespace
   `teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
-  Check source selection and dependency isolation in the packed client. Keep driver
-  headers out of the core. Reject a second provider in the enabled configuration.
+  For each claimed adapter build compile and link a real call from the
+  packed client. Verify its source selection separately from archive
+  membership. Keep driver headers out of the core and check the disabled
+  link map. Reject a second provider in the enabled configuration.
 - Verify version parity, public API documentation, licensing and target
   source selection. When the Arduino SDK is available, link the ESP32-S3
   example against the PlatformIO archive and distinguish that check from

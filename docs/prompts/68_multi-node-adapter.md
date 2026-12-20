@@ -31,12 +31,15 @@ the last listed node. There is no terminator (TEDS-D035).
   ROM type for every node. Retain its `ReadStatus`, count, original diagnostics and
   repeated-read comparison per binding. Keep node-list URNs and ROM associations
   separate from Basic identity.
-- Define a bounded plan mapping each logical extent to the owner, port, route,
-  binding epoch, ROM, exact profile, region, offset and expected connection
-  and configuration generations. Reject missing or duplicate bindings,
+- Bind each captured region to the owner, port, route, binding epoch, ROM,
+  exact profile, offset and expected connection and configuration generations.
+  Pass the captures and associations to 37's assembly plan. Keep node-list
+  parsing, logical order and selector removal there. Reject missing or duplicate bindings,
   cycles, aliases and illegal page ranges before publishing any result.
   Reject any node requiring an unsupported region or checksum mapping.
-  Never treat a node with an application register as ordinary memory alone.
+  A node with an application register requires the verified register
+  path in 72. If unavailable, reject that layout. Keep ordinary nodes
+  usable independently.
 - Run in the existing owner context. Use one absolute time budget, bounded locks in a
   documented order and no recursive acquisition. Keep one stable capture of each region.
   Recheck all generations including the first after the last transfer. Require a coherent
@@ -52,8 +55,10 @@ the last listed node. There is no terminator (TEDS-D035).
 
 ## Verification and exit criteria
 
-Alternate two separate sensors and a split record. Discover the list node first
-and last. Verify identical assembly in list order and exclude a plausible
+Replay the same captures offline through 37. Compare meaningful bits,
+node order, checksums and failures. Alternate two separate sensors and a
+split record. Discover the list node first and last. Verify identical
+assembly in list order and exclude a plausible
 payload after the list. Change node one during the last read.
 Inject a bad final page, reused ROM on another port, exhausted budget, reconfiguration
 and a checksum-valid node with a pending or unreadable owner record.

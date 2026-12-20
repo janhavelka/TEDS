@@ -39,16 +39,21 @@ Keep disputed fields pending until confirmed.
   reproduce its independent fixtures. Record the encode row for each branch
   actually sized. A calibration alone cannot size a sensor record. Add extension
   sizing only for definitions verified by [stage 31](31_extensions-user-data.md).
-- Count Basic identity, selectors, identifiers, dynamic properties, arrays, extensions and
-  termination exactly once. Reuse the same bounded traversal for sizing and writing.
-- The codec computes required bits, rounded bytes, residual bits and minimum pages.
-  Use caller limits offline. The [adapter](39_storage-contract.md) supplies available
+- Measure with 75–76's framing and body traversal. Include Basic,
+  selectors, IDs, dynamic properties, arrays, extensions and termination
+  exactly once. Recheck the actual input before writing. Keep this logical
+  pass usable with an exact bit limit and no page geometry. Keep independent
+  size formulas in the tests.
+- Pass the resulting bit count and caller page count to `planPagedStorage`
+  for rounded bytes, residual bits and minimum pages. Use caller limits
+  offline. The [adapter](39_storage-contract.md) supplies available
   mapped bits and compares them with required bits on a device. Reject overflow
   or an unresolved extent before writing.
-- Distinguish minimum size from full 1451.4 output. Preserve deliberate user data,
-  zero-fill the remaining bits and give every unused page zero payload and a valid
-  checksum. Never count the tail as free for a reader or reserve recovery bytes on
-  media. Keep the raw page helpers independent of this writer policy.
+- Distinguish minimum size from full 1451.4 output. Use 75's terminal
+  text and zero fill to the selected logical capacity, then `encodePagedImage`
+  for every complete block, including unused pages. Never count the tail as
+  free for a reader or reserve recovery bytes on media. Keep the raw page
+  helpers independent of this writer policy.
 - Support arbitrary caller capacity and statically selected subsets. Add cases for further
   templates as they become available.
 - Report minimum and maximum legal sizes for the verified subset, including mutually exclusive

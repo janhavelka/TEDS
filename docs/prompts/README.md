@@ -5,8 +5,14 @@ Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual 
 Begin with [START_HERE.md](START_HERE.md). The 77 prompts follow the
 `prompts` array in [SEQUENCE.json](SEQUENCE.json). IDs are stable. Use the
 first eligible unfinished stage, preserving open evidence requirements.
-See [progress](PROGRESS.md) for stage status and the [audit record](AUDIT.md)
-for the completed preparation work.
+See [progress](PROGRESS.md) for stage status and the
+[architecture review](AUDIT.md#architecture-review-20-december-2026)
+for the design changes and remaining limits.
+
+For a change to an existing path, find the [responsible layer](../architecture.md#what-changes-together)
+and [its implementation and tests](ENGINEERING.md#where-to-extend-the-code).
+The stages describe how to deliver and verify that code. Several stages
+extend the same functions.
 
 ## Shared contracts
 
@@ -20,7 +26,7 @@ for the completed preparation work.
 | [SOURCE_MAP.md](SOURCE_MAP.md) | Pinned peer files and design precedents |
 | [CONVENTIONS.md](CONVENTIONS.md) | Public API and build conventions |
 | [SILICON.md](SILICON.md) | Device profiles and physical storage boundaries |
-| [ENGINEERING.md](ENGINEERING.md) | Behavior and failure handling |
+| [ENGINEERING.md](ENGINEERING.md) | Reusable operations, tests, ownership and failure handling |
 | [EVIDENCE.md](EVIDENCE.md) | Primary sources and independent fixtures |
 | [COVERAGE.md](COVERAGE.md) | Implementation paths |
 | [FULL_COVERAGE.md](FULL_COVERAGE.md) | Requirement ownership |

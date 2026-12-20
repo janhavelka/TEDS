@@ -36,14 +36,17 @@ both tags (TEDS-D039, TEDS-D059).
   Decode parity alone leaves encoding disabled. Rerun affected pairs when
   inputs change. Require 34's `audit-2004-codec` with full coverage only when
   using its full verdict.
-- Map obligations to raw layout, templates, storage and interface roles. Route the ISO tag
-  through an explicit edition dispatch to the shared decoder and encoder. Share verified
-  identical operations only.
+- Map obligations to raw layout, templates, storage and interface roles.
+  Share verified internals per operation and direction. Preserve the ISO
+  tag at the boundary and in definition lookup. Avoid an edition-wide
+  alias that would enable unpaired readers, writers or mappings.
 - Capture the clause differences above and permitted templates. Carry unsupported regions
   unchanged and track each missing definition as an open obligation.
 
 ## Verification and exit criteria
 
+Split the ISO cases out of `testPrefix` in `tests/test_reader.cpp` as
+operations qualify. Keep rejection tests for every unpaired operation.
 Before sharing each operation, run the same independent positive and malformed
 vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
 statuses, offsets and unchanged failure outputs. Preserve distinct provenance.

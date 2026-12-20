@@ -14,8 +14,9 @@ inside a stateless parser.
   selector at an API boundary; namespaces only group code (TEDS-D050). Record
   exact consumed extent, residual capacity, stop reason and output validity.
   Preserve the numeric code of unknown values.
-- Maintain direct RAM use, a bounded read source and optional file or hardware
-  adapters as independent entry points. Keep chip commands out of the core.
+- Use direct RAM, captured bytes or a bounded source as appropriate. Follow
+  the [operation owners](ENGINEERING.md#where-to-extend-the-code). Keep host
+  files, scheduling, physical commands and application policy outside the core.
 - Use statically selectable descriptors. No hidden allocations, logging, tasks,
   exceptions, network requests or interpreter scripts in embedded code.
 - Keep one portable source inventory in `cmake/TEDSSources.cmake`. Verify
@@ -38,8 +39,23 @@ interface, `Descriptor` v1 and caller-owned `DecodedResult` v1 (TEDS-D052).
 Only a reviewed transcription or stage 24's compiled TDL may supply a
 production definition. The registry admits one entry per edition, owner and
 template ID across both origins. Preserve its revision and digest. Reject
-duplicates and incompatible schema versions. Stage 76 uses the same layout
-machinery for Basic outside the template registry.
+duplicates and incompatible schema versions. A registry can be a small
+immutable array of selected definitions. A bounded lookup suffices. Keep
+registration out of startup and avoid a mandatory reference to every template.
+
+For 1451.4, use the same bit positions for reading, sizing and writing
+(TEDS-D061). Keep the following contract inside the family.
+
+| Owner | Extent |
+| --- | --- |
+| Basic (10) | Classify the first 14 bits. For an ordinary identity use the existing raw layout for all 64 bits, including those 14. Keep Basic outside the template registry. |
+| Framing (12, 75) | Own each selector, owner change, template ID and the final user-data rules. Obtain any owner-specific ID width from 31 before reading the ID. |
+| Template (13, 76) | Start at the first body bit after the ID. Return the next bit position in the same logical stream. Leave the following selector to framing. |
+| Record sizing (32) | Measure through that same path. [Catalogue sizes](../templates.md) include the IEEE ID. Do not add it again. |
+
+An unproven width stops before that field. A known ID with an unknown body
+length stops at the body. Retain the source and exact stop reason in both cases.
+Keep the [raw prefix](../reader-api.md) usable without these stages.
 
 A result preserves field and occurrence identity, raw values, physical values
 and units, selected branches, enumeration codes and meanings, precision,
@@ -57,6 +73,8 @@ phrase “selector of descriptor” retains its original meaning.
   Generic bit operations and region transfers are edition independent.
 - Borrow input through `Bytes`, output through `Buffer` and meaningful bits
   through `Bits{bytes, validBits}`. Count from the low bit of byte zero.
+  `LogicalImage` carries only whole bytes. Preserve `Edition` and the bit
+  limit across every handoff when padding is present.
   Keep fixed arrays for exact format sizes only. Ordinary one-page calls
   delegate to multi-page transforms. The application-register mapping
   checksums both regions together (TEDS-D037).
@@ -76,6 +94,10 @@ phrase “selector of descriptor” retains its original meaning.
   checksum. The first 1451.0 API must accept a companion structure filled
   by the caller with access code, channel, text attribute and reported size.
   Report missing metadata without inference (TEDS-D043).
+- Use stable, documented identifiers and units for CLI, durable and remote
+  data. Never serialize enum ordinals, pointers or C++ object layouts.
+  A local borrowed view requires live immutable backing. Copy the needed
+  facts for a separate lifetime. The owner chooses persistence and transport.
 
 ## Package version
 

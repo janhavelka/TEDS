@@ -46,28 +46,18 @@ path closed until both owners have tested its exact transitions.
   committed extension. For both paths the owner must confirm that no recovery
   is pending. Refuse third-party, unknown, corrupt or uncommitted inputs on
   normal paths.
-- Use [stage 41](41_maintenance-plan.md)'s plan and stage 42's executor for both
-  geometries. Preflight every physical footprint, including both page 0 operations
-  even for changes confined to pages 2 and 3. Check allocation, permission, protection,
-  power, time and wear. Reject unavailable page 0 or unsupported order before mutation.
-- Require durable acknowledgement of the [owner record](../consumer-integration.md#identity-and-write-safety)
-  before mutation. Keep the port, route, binding epoch, ROM, profile, region,
-  both generations, complete original and approved bytes and pending plan across
-  restarts. Persist every possible attempt, whole unit range and possible
-  wear debit before issue. Record outcomes, including uncertain effects
-  and restoration attempts, before advancing. On persistence
-  failure stop new work and retain the record.
-- For multiple pages write the planned invalid page 0 and verify all its bytes and
-  checksum failure. Then write and verify each other changed page and finally the
-  approved page 0. For a single page write and verify it without invalidation. Match
-  the entire physical readback byte for byte to the immutable approved copy in one
-  stable generation (TEDS-D054). Never substitute a digest or recomputed image.
-  Require integrity and format checks for formatted outcomes and resolution of
-  driver effects before durable owner closure.
-- Model an explicit, authorized recovery route that revalidates the original target and
-  backup. A moved or changed device cannot silently inherit a transaction. An unreadable
-  owner-held recovery record leaves all affected ports unverified until resolved. Never
-  auto-replay. Keep durable storage and policy out of the codec.
+- Apply the full [41 preflight](41_maintenance-plan.md#complete-implementation-work)
+  and [42 execution and recovery rules](42_onewire-write.md#complete-implementation-work)
+  on both geometries. Use the same ordered plan, executor, fault tests
+  and [owner record](../consumer-integration.md#identity-and-write-safety).
+  Keep extension validation and enrollment outside the executor.
+  Require durable acknowledgement before mutation, persist each possible
+  attempt and outcome, and stop new work on persistence failure. Preserve
+  pending evidence across restart. Never replay automatically.
+- Verify the planned page order, both page 0 operations on multi-page
+  changes and the full immutable approved image byte for byte (TEDS-D054).
+  Require integrity and format checks for formatted outcomes and resolution
+  of driver effects before durable owner closure.
 - An open owner-held recovery record blocks normal admission even if a torn last unit
   decodes. Reconcile only the exact approved or original image after fresh authorization
   and binding checks. Verify the complete physical readback in one fresh, stable

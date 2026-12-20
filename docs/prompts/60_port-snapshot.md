@@ -20,18 +20,23 @@ for this example. Keep private code and product policy out of the library.
 
 ## Complete implementation work
 
-- Compare raw results against 43's `host-inspector`. For template fields consume
-  13's `decoded-result-v1` via the verified [decode handoff](HANDOFFS.md#template-evidence).
+- Compare raw results with 43's `host-inspector` in tests only. Use
+  54's [read-only projection when available](HANDOFFS.md#conditional-paths).
+  For template fields consume 13's `decoded-result-v1` via the verified
+  [decode handoff](HANDOFFS.md#template-evidence).
   Require the specific calibration member for calibration fields. Keep manual,
   raw and remote demonstrations independent of those definitions.
 - Distinguish stage 8's raw identity fields from semantic identity through
   stage 10. Add named container imports through 35 and offline multi-node
   assembly through 37 when available. Verify that an incomplete node set
   cannot publish a shorter single-node snapshot.
-- Deliver a standalone host example with an immutable port snapshot per sensor port. Carry
-  raw evidence, provenance, explicit edition, meaningful length, ROM, Basic identity,
-  connection and configuration generations. Keep channel keys separate. A manual profile
-  bypasses the parser. A virtual import remains declared even with a valid checksum.
+- Deliver a standalone host example. Keep the immutable snapshot in the
+  owner, outside the codec. Share one backing record per port across
+  channel keys. Carry provenance and connection and configuration
+  generations. For TEDS retain raw evidence, explicit edition, meaningful
+  length and available Basic identity. Include a ROM only when observed.
+  A manual profile bypasses the parser. A virtual import remains declared
+  even with a valid checksum. Leave absent facts absent.
 - Show supported fields with units, electrical and physical ranges, excitation limits,
   bridge settings and calibration metadata when present. Distinguish no memory, unsupported
   profile, edition or template, partial decode, transfer failure, integrity failure,
@@ -46,24 +51,34 @@ for this example. Keep private code and product policy out of the library.
   is pending, unreadable or unexpectedly missing, withhold normal admission across restart, including for
   matching bytes (TEDS-D058). Use synthetic state without requiring the write adapter.
   Leave unrelated channels valid. The application owns invalidation and re-admission.
-- Show a local owner operating outside acquisition and control deadlines. A remote client
-  uses an immutable port snapshot, sequence, freshness, health and calibration revision from
-  the remote owner. It links neither local driver nor parser and cannot access remote
-  memory. Record missing codec or adapter cases for rerun as features land.
+- Show a local owner operating outside acquisition and control deadlines.
+  Build a separate remote client without TEDS or the driver. Supply copied
+  module, port and channel facts, source session ID, sequence, acquisition
+  freshness, validity, health and calibration revision. No borrowed views,
+  remote memory access or local bus fallback. Use a test handoff without
+  designing a transport. Record missing codec or adapter cases for rerun
+  as features land.
 - Produce a readiness matrix, without editing a consuming repository. For SensorCore
   distinguish 142 (reviewed tagged codec, edition and two independent editors per
   supported template), 143 (reviewed tagged driver, selected board and read-only binding),
   144 (tagged read adapter with the same driver revision and port snapshot retests) and
   145 (registered identity, reviewed extension, verified writes and recovery). Mark
-  unmet requirements explicitly. For FieldCore document exact source-manifest pins,
-  regeneration and enabled versus omitted builds. Never hand-edit generated files.
+  unmet requirements explicitly. For FieldCore document exact source-manifest
+  pins, regeneration and enabled versus omitted builds. Never hand-edit
+  generated files. For MachineCore separate local ownership and remote-only
+  consumption. Use the same public examples to assess each path.
 
 ## Verification and exit criteria
 
 Run manual, absent, raw and opaque cases without a board, production tag or private checkout.
-Include a valid full decode when supported. Confirm a stale remote update and a partial
-prefix cannot become trusted control feedback, apply calibration, enable excitation or
-authorize writes. Keep product acceptance and physical evidence separate from this example.
+Include a valid full decode when supported. Keep in-flight storage reserved
+through completion even if the client times out. Reuse released scratch and
+verify that published facts remain intact. Test a late completion after
+timeout, a previous session's message and a higher sequence carrying
+an expired observation. Reject each without affecting other ports.
+Confirm a stale remote update and a partial prefix cannot become trusted
+control feedback, apply calibration, enable excitation or authorize writes.
+Keep product acceptance and physical evidence separate from this example.
 
 ## Documentation and delegation
 

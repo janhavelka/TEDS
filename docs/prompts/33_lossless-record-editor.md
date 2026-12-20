@@ -25,27 +25,32 @@ until the relevant normative definition and permitted use are confirmed.
   for each tested branch. Include a sensor whose encode row was used in stage 32.
   Bind each edited field to its section occurrence and array path in stage 13's
   `decoded-result-v1`. Repeated tags cannot identify a field on their own.
-- Keep unchanged opaque export independent of edit admission and full validation.
-  Compare bit positions as well as values outside the authorized source fields.
-  Reject length changes that move even identical neighboring bits.
-- Retain the immutable source, edition and meaningful bit length. Support an unchanged export
-  containing every opaque span, unused bit and original encoding choice.
+- Retain the immutable source, edition and meaningful bit length. Export
+  unchanged bytes directly, including opaque spans and unused bits.
+  Require no edit admission or re-encoding for unchanged export.
+- Derive the authorized bit ranges from the original field occurrences.
+  Expose these ranges with a successful edit for 41. Compare positions
+  and values outside them. Reject shifts even across identical bits.
 - Preflight permissions, field validity, precision loss, branch changes, capacity, scratch and
   overlap. Reject edits that could relocate or overwrite unresolved data. Keep physical
   programming outside this API.
 - Write to a distinct destination only after complete validation. Return the final extent and
   explicit diagnostics when a change cannot be represented.
-- Apply each edit to a copy, re-encode the complete record and decode it again with the full
-  validator. Verify the selected fields against the requested values and approved
-  quantization. Return the new image only when every section is valid and every bit
-  outside the edited fields is unchanged (TEDS-D057). Reject edits that would
-  require guessing the semantics of an opaque section.
+- Apply each edit to a copy. Use 32's logical writer at the original bit
+  limit, preserve backing padding and decode the complete result again
+  with 76's full validator. Verify the selected fields against the
+  requested values and approved quantization. Return the new image only
+  when every section is valid and every bit outside the edited fields
+  is unchanged (TEDS-D057). Reject edits that would require guessing
+  the semantics of an opaque section.
 
 ## Verification and exit criteria
 
-Compare before and after bit masks for a permitted single-field edit. Reject an edit that is
-valid in its own section and breaks a dependent one. Check read-only
-fields, unknown tails, cancellation where available and one-bit shortages. Test changes
+Compare before and after bit masks for a permitted single-field edit.
+Include a record ending mid-byte with nonzero backing padding and no
+page or chip information. Reject an edit that is valid in its own
+section and breaks a dependent one. Check read-only fields, unknown
+tails, cancellation where available and one-bit shortages. Test changes
 of length with a reviewed branch or an explicitly synthetic descriptor if the current
 sensor has no such alternatives. Reject changes that shift or alter any bit outside the
 authorized fields, even if the resulting record decodes. Verify unchanged failures and

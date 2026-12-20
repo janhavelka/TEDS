@@ -51,6 +51,13 @@ One verified member never supplies another ID or branch.
 
 ## Conditional paths
 
+- Share bounded host file operations between 35 and 43. Whichever lands
+  first supplies them. Named wrappers still need 35's verified inputs.
+- Stages 43, 57 and 60 can use raw or family results directly. When 54
+  and a consumer both expose the same properties, reuse 54's projection
+  and retest them together. The later delivery owns that comparison.
+  Keep 43 as a test reference for 60. Firmware never links the CLI.
+  These comparisons add no prerequisite to the raw paths.
 - Stage 22 requires 19–21. For `sensor-dispatch`, use independent prefixes
   and complete fixtures while sensor codecs are pending. Review every
   delivered sensor from 15–17 and 25–29, including partial groups. Test full
@@ -83,7 +90,12 @@ One verified member never supplies another ID or branch.
   Stage 66 reviews the current campaign reports and their selected template
   rows, including editor exchanges from 58 and 59. A raw Class 1 campaign
   needs no bridge row.
-- Stage 70 can review the driver before 60 delivers a port snapshot.
+- Stage 68 uses 37's assembly plan for ordinary nodes. Adding a node
+  with an application register also requires 36's mapper and 72's capture
+  tested with the driver used by 68. Reject that combination until tested.
+  Retest it when either path changes.
+- Every alternative for 70 includes 40's driver, directly or through its
+  prerequisites. Stage 70 can review the driver before 60 delivers a port snapshot.
   When 60 supplies evidence, compare the snapshot with the physical
   regions and logical records. Revisit 70 when that evidence changes.
 - For other decoded records 43, 54, 57 and 60 require the matching output

@@ -18,9 +18,11 @@ tests/test_reader.cpp. Confirm the documented scratch-buffer validity rules.
 
 ## Complete implementation work
 
-- Implement a scripted region source with short and excess transfers, cancellation, timeout,
-  invalid intervals and replacement at every callback boundary. Check the last ownership test
-  even when the final block was complete.
+- Extend the fake region and request trace in `tests/test_reader.cpp` with
+  scripted failures at every callback boundary. Cover short and excess
+  transfers, cancellation, timeout, invalid intervals and replacement.
+  Keep the chunk loop in `readSnapshot`. Its synchronous callbacks offer
+  no scheduling point. Check ownership even after the last complete chunk.
 - Seed the output view with distinct live storage. On every failure, including a failed
   final owner check, preserve the original pointer and size. Discard dirty scratch and never
   expose it as a new snapshot. The owner invalidates admission of stale observations and
@@ -28,6 +30,9 @@ tests/test_reader.cpp. Confirm the documented scratch-buffer validity rules.
 - Verify callback errors take precedence over a contradictory transfer count. On success
   check the exact count and owner checks before returning the new view. Never retry
   implicitly.
+- Use two independent contexts with different capacities and transfer
+  limits. Interleave calls through the same reader. Prove a failed check
+  in one leaves the other usable without requiring chip or bus types.
 
 ## Verification and exit criteria
 

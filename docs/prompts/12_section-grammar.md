@@ -13,16 +13,20 @@ Traverse bounded sections and report stop offsets using caller-supplied test rul
 
 ## Source audit
 
-Use stage 8's bounded reader and stop diagnostics. Label synthetic transition
-tables and mock body handlers non-normative. Stage 13 integrates them with
+Use stage 8's bounded reader and stop diagnostics. Label synthetic rules
+and mock body handlers non-normative. Stage 13 integrates them with
 descriptors. No publication or Basic layout is required. Stage 75 supplies
 real selectors, order and ending rules.
 
 ## Complete implementation work
 
-- Take an explicit bit limit, bounded transition table and handler set. Report
-  each section's kind, start, consumed extent and stop reason. Define ownership
-  of dispatch bits so the handler never counts them again.
+- Implement one internal loop with a checked bit position, explicit limit
+  and bounded section count. Use small test rules for transitions and
+  mock bodies. Keep invented markers and tables in tests. Stage 75 can
+  express reviewed transitions directly. Avoid a public grammar language.
+- Report each section's kind, start, consumed extent and stop reason.
+  Framing advances past dispatch bits. A body receives the first body
+  position and returns the next position in the same stream.
 - Bound work and section counts even for empty bodies. Reject cycles without
   progress, invalid targets, overrun and inconsistent handler lengths.
 - Retain known opaque spans. At an unknown boundary stop without scanning for

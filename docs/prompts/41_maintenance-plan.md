@@ -39,12 +39,17 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
   and supported order separate. Never infer them from page geometry or an erased byte.
   An unknown erased value rules out blank provisioning. Test ordinary edits
   against the verified existing image without assuming an erased byte.
-- Compute an exact logical bit mask for the approved change. Merge only those bits into
-  the original payload, preserving neighboring bits, unselected pages, padding and opaque
-  tails. Refuse ambiguous boundaries or shifts across unknown content. Recompute the
-  affected checksums. For 1451.4 require the whole memory from address 0, including
-  zero payload and valid checksums on unused pages. Reject a required fill that would
-  overwrite unapproved bits. Never erase user data as padding.
+- For ordinary edits take the validated edit and authorized bit ranges
+  from 33. Check actual differences against those ranges and owner
+  permission. Keep field lookup and re-encoding in 33. Merge only approved
+  bits into the original payload, preserving neighbors, unselected pages,
+  padding and opaque tails. Refuse ambiguous boundaries or shifts across
+  unknown content. Only 69 may supply a separately approved initial image
+  over a proven blank preimage to the same physical planner.
+- Use the page mapper for affected checksums. For 1451.4 require the whole
+  memory from address 0, including zero payload and valid checksums on
+  unused pages. Reject a required fill that would overwrite unapproved bits.
+  Never erase user data as padding.
 - Validate the complete result and show the final physical diff including checksums.
   Approval binds an immutable copy of the complete physical post-image and the ordered
   plan (TEDS-D054). [Stage 42](42_onewire-write.md) must compare readback byte for
@@ -58,10 +63,12 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
   media. Require an exact full page match and checksum failure before writing
   and verifying each other changed page. Write and verify the approved page 0
   last (TEDS-D038, TEDS-D058).
-  Derive each footprint from the transition at that step. In particular, plan
-  the final page 0 write from the temporary page, even if the approved page 0
-  equals the backup.
-- Preflight every footprint, including rewritten neighbors, against allocation,
+  Reference immutable image ranges and the temporary page by offset and
+  length. Avoid an image copy per step. Derive each footprint from the
+  transition at that step. Plan the final page 0 write from the temporary
+  page, even if the approved page 0 equals the backup.
+- Use one traffic-free preflight here and again with fresh inputs in 42.
+  Check every footprint, including rewritten neighbors, against allocation,
   permission, protection, power, time and wear. Count both page 0 operations in the
   totals even when absent from the final diff. Include durable saves, verification
   and cleanup in the time budget. Reserve wear per potential copy. For multi-page
@@ -80,9 +87,10 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
 
 Run 128-byte and 512-byte cases with exact fit, a one-bit excess, a separate nonzero origin,
 an edit crossing a page boundary, protected checksum, unknown extension, nonzero padding,
-stale generation and insufficient backup. Check bit-for-bit preservation outside the mask
-and allowed checksums. Change the working buffer after approval and prove the approved
-copy stays unchanged. Check no-op, single-page multi-unit and multi-page plans,
+stale generation and insufficient backup. Check bit-for-bit preservation outside
+the authorized bit ranges and allowed checksums. Change the working buffer
+after approval and prove the approved copy stays unchanged. Check no-op,
+single-page multi-unit and multi-page plans,
 including edits to page 0 itself. Change only pages 2 and 3 and require both page 0
 operations. Deny each independently by permission, protection, allocation, power, time
 or wear, then deny the order. Include a partition missing physical page 0, a unit

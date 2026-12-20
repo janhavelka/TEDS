@@ -21,14 +21,16 @@ If the pin changes, repeat stage 40 before accepting the write results.
 ## Complete implementation work
 
 - Accept only a separately enabled, owner-authorized maintenance operation. Reject expired
-  permissions, invalid masks, insufficient power or time, unsupported regions, missing
+  permissions, invalid bit ranges, insufficient power or time, unsupported regions, missing
   backup and stale plans before bus traffic when detectable from the supplied inputs.
   Refuse a new transaction if recovery is pending or an expected record
   is missing or unreadable.
   Exclude third-party provisioning and writes to controls, OTP, locks or secrets.
   Require driver evidence of current protection before staging.
-- Recheck [stage 41](41_maintenance-plan.md)'s entire ordered plan against current
-  footprints, allocation, permission, protection, power, time and wear before mutation.
+- Run [stage 41](41_maintenance-plan.md)'s preflight again with current
+  footprints, allocation, permission, protection, power, time and wear
+  before mutation. Execute the exact approved order. Refuse stale steps
+  instead of recomputing a different plan from the final image.
   For multi-page edits include invalidation and final page 0 even if only pages 2 and
   3 change. Refuse an unavailable page 0, unsupported order or a driver that cannot
   bound and report each possible attempt before issue. No on-media commit marker.
@@ -46,7 +48,9 @@ If the pin changes, repeat stage 40 before accepting the write results.
   operation ID, target binding, both generations, complete original and approved bytes and
   ordered plan. For each possible copy persist the request ID, phase, attempt number,
   whole unit range and possible wear debit before issue. Persist the outcome,
-  verified progress, cleanup and unresolved effects before advancing. If persistence fails,
+  verified progress, cleanup and unresolved effects before advancing.
+  Persist values and image offsets with stable identities. Keep borrowed
+  pointers and raw object layouts out of durable records. If persistence fails,
   stop new work and retain the last durable state across restarts. Treat an attempt
   without a durable outcome as possibly issued, even if the device reads as expected.
 - After each durable acknowledgement revalidate the lease, binding, both
@@ -60,7 +64,8 @@ If the pin changes, repeat stage 40 before accepting the write results.
   Write and verify each other changed page against the approved copy, then write and
   verify the approved page 0 last. For a single-page change write and verify only
   that page, without invalidation. A no-op issues no write (TEDS-D038, TEDS-D058).
-- Read the entire ordinary image twice under the same binding and generations.
+- Use 40's repeated capture for the entire ordinary image under the same
+  binding and generations.
   Compare both captures byte for byte with the immutable approved copy
   (TEDS-D054). Check integrity and independently validate formatted images.
   Never compare with a digest or recomputed image.
@@ -69,6 +74,8 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - Block admission while pending or if an expected record is missing or unreadable.
   After interruption require explicit reconciliation under fresh authorization,
   target revalidation and repeated complete reads in one stable generation.
+  Keep the original binding in the record. Check for pending work across
+  ports. Moving a part cannot clear its history or transfer it to a replacement.
   Only OneWireEEPROM can resolve chip-specific uncertainty, even when bytes
   match. Close only for the exact approved
   or original bytes with applicable integrity and format checks. Otherwise stay pending.
@@ -115,7 +122,10 @@ hold. For single- and multi-page changes exercise the following TEDS-D058 cases.
   independently of 69. Include an uncertain single-page copy with exact approved
   bytes and no invalidation.
   Confirm admission stays blocked despite matching checksums, bytes or successful decode.
-- Trace explicit reconciliation of original, approved and neither outcome. Deny fresh
+- Reload from durable bytes with fresh buffers. Move the part to another
+  port and put a replacement on the old port. Reject ambiguous ownership
+  and expired authorization. Trace explicit reconciliation of original,
+  approved and neither outcome. Deny fresh
   authority, change the target, lose the record or leave driver effects unresolved and
   require continued refusal. Check exact traces, retained backups and zero automatic
   replay. Interrupt an authorized restoration and verify that both the initial

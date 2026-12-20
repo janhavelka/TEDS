@@ -21,6 +21,11 @@ provider configuration.
 - Validate raw exports, capacity plans, source checks and all delivered adapters against
   independent fixtures. Check for accidental SDK or OneWireEEPROM includes, double linking and
   mutation paths reachable from read-only entry points.
+- Change only the source or chip profile for the same logical prefix.
+  Compare the direct, saved and captured results under the same bit limit.
+  Check that capacity and provenance stay source-specific. Trace one
+  mapping per layout, including failed integrity checks. Require the
+  adapter to reuse the offline mapper without template-specific code.
 - Where a dependent stage remains blocked, record its missing evidence. Revisit this review
   after every newly enabled mapper or adapter and repeat its failure campaign.
 - Review available multi-node, transaction, application-register and draft paths from 68,

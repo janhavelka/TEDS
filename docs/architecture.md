@@ -1,32 +1,72 @@
 # Architecture
 
-Status: portable foundation plus accepted dependency boundaries.
+**The common input to a decoder is an immutable logical image.** A PC and
+an MCU can call the same function on the same bytes. The caller chooses how
+to obtain them, which mapping applies and which edition to interpret.
+The decoder cannot open a file, operate a chip or fetch more bytes.
+
+Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains five source files.
+It supports bounded transfer, bit access, raw Basic fields, page transforms,
+capacity and [partial prefix inspection](reader-api.md). Only the 2004
+mixed-mode tag works for format operations. The development API can change
+by [decision](decisions.md). Complete codecs, file tools, the chip adapter
+and firmware bindings are planned.
+
+## Read paths
+
+Arrows show data flow. Enter at the first step needed for the input.
 
 ```mermaid
 flowchart TD
-  FW["Consumer firmware / PC application"] --> T["TEDS format codec"]
-  FW --> M["Image/file adapter"]
-  FW --> A["Optional TEDS::onewire"]
-  M --> S["Bounded storage interface"]
-  A --> S
-  T --> S
-  A --> E["OneWireEEPROM exact chip profile"]
-  E --> B["Caller-owned 1-Wire transport and programming power"]
+  chip["OneWireEEPROM + owner"] --> adapter["Optional TEDS::onewire"]
+  adapter --> read["Bounded capture"]
+  source["Other bound region"] --> read
+  read --> map["Selected mapping"]
+  dump["Saved physical dump"] --> map
+  map --> logical["Logical input + edition"]
+  ram["Logical buffer or file payload"] --> logical
+  logical --> family["Selected family reader"]
+  family --> facts["Fields and diagnostics"]
+  facts --> tool["PC inspection"]
+  facts --> owner["Local application"]
+  owner -->|Copied port facts| remote["Remote consumer"]
 ```
 
-## Boundaries
+In the build, the optional adapter uses both public libraries. Neither core
+links the adapter. A remote consumer can use the owner's published facts
+without either library. A manual profile enters the application directly.
+See [consumer paths](consumer-integration.md#build-and-ownership-audit).
 
-| Component | Owns |
-| --- | --- |
-| Core bit/byte utilities | Bounded reads, writes, status, arithmetic and integrity helpers |
-| Edition-specific codecs | Field types, layout, selectors, validation, templates and semantic interpretation |
-| TEDS physical mapping | Page checksums, node list and OTP application-register placement (IEEE 1451.4-2004, 5.1.2 and 6.2.2); logical-to-physical transformation |
-| Optional memory adapter | Bounded region requests, physical capabilities, capacity comparison and driver result mapping |
-| OneWireEEPROM | Chip commands, programming units, power intervals, verification and chip-specific recovery |
-| Consumer | Resource ownership, exact board/chip selection, identity association, authorization, durable recovery records, calibration and admission |
+## What changes together
 
-The codec consumes an explicit edition and an immutable logical image or a
-caller-provided storage interface. Only logical bytes enter the tagged prefix API. Physical mapping is explicit.
+| Change | Where it belongs | What the next caller receives |
+| --- | --- | --- |
+| File, RAM, callback or different bus | Pass a buffer directly or bind one region to [`ReadSource`](../include/TEDS/ReadSource.h). Host code owns file I/O. | Complete borrowed bytes, with transfer status separate from interpretation |
+| Chip or board | The owner binds transport, route, identity and generations and supplies power control. The driver owns commands, programming units, required holds and cleanup. The adapter translates region capabilities and outcomes. | The same capture path for a compatible region, with its own capacity and provenance |
+| Page layout, application register, node list or file wrapper | The corresponding mapper checks placement, extents and integrity. Preserve the source. | Bounded logical bytes and any supplied bit limit. Capacity alone cannot establish record length. |
+| Format or edition | Call the appropriate family operation with an explicit [`Edition`](../include/TEDS/Image.h) and required metadata. Reject unsupported operations. | Family-specific fields, extents, stop reason and diagnostics |
+| Mixed-mode template | Select a reviewed definition by edition, owner and ID after reading its framing. | The same bounded field result for every enabled definition |
+| Display, firmware channel or remote use | Project only evidenced fields. The owner adds port identity, freshness, health and application decisions. | Read-only observations with provenance and explicit gaps |
+
+These are responsibilities within ordinary calls (TEDS-D060). Add a new
+mapping only when layout changes. A different capacity alone changes the
+input to the existing mapper. A new sensor definition can reuse the same
+capture, mapper and reader. Neither choice implies a new product wrapper.
+See the [implementation owners and tests](prompts/ENGINEERING.md#where-to-extend-the-code).
+
+For example, a device on a different bus can supply a completed dump or
+one bounded region callback. Keep its addressing, identity and integrity
+checks in that binding. Reuse an existing mapper only for a matching
+layout. There is no need to emulate a 1-Wire ROM or expose a write path.
+
+For whole logical bytes use `LogicalImage`. For packed input ending inside
+a byte keep `Edition` and `Bits` together through inspection. With the
+[worked prefix](../tests/test_boundaries.cpp), the same ten bytes yield
+`BasicOnly` at 64 bits, `Truncated` at 73 and `StandardTemplate` at 74.
+Rounding the input up to bytes would hide a missing ID bit.
+
+## Physical mapping
+
 For IEEE 1451.4-2004 use the whole data memory from address 0. Verify every
 32-byte page before extracting payload, including unused pages. Writers fill
 unused pages with zero payload and valid checksums. Page subsets, partitions
@@ -44,27 +84,21 @@ command after image verification. Tests never lock (TEDS-D037).
 
 ## Planned format engine
 
-- Bit reader/writer and error statuses, raw identity (implemented).
-- Static [edition tags](../include/TEDS/Image.h) and an explicit prefix check are implemented. Additional codecs remain planned.
-- Typed scalar values, units and calibration data; explicit conversion/rounding
-  rules and reserved codes from each reviewed edition. 1451.4 encoders round
-  to the nearest code, ties to even, and never clamp (TEDS-D031).
-- Bounded compiled template descriptors, selector dispatch and array validation.
-- The [partial prefix](reader-api.md) reports a bit boundary and stop reason.
-  Keep the original bytes and stop at any unknown-length template.
-- Capacity planning and offline construction from complete logical blocks are
-  implemented. Full record encoding and virtual-file containers remain open.
-  A codec operation never programs a device.
+For mixed mode, keep the raw Basic layout in [BasicTEDS.cpp](../src/BasicTEDS.cpp).
+Add semantic checks around it. The record loop handles selectors, owner and
+ID, then delegates the body to a single bounded descriptor traversal
+(TEDS-D061). Share field and branch rules across validation, measurement,
+decoding and encoding. Preserve raw codes and report rounding at conversion
+(TEDS-D031). The small [prefix reader](../src/Prefix.cpp) remains independently
+usable. At an unknown length stop and retain the original tail.
 
-The 1451.0 family will use its own byte-oriented record framing, type/length/value
-structures, checksum and edition rules. Do not reuse the 1451.4 bit grammar by
-assumption. Generic utilities may be shared only when their semantics match.
-The length and checksum envelope is common to 1451.0-2007, 1451.0-2024 and
-1451.5-2007, but the TEDS identifier has 4 octets in 2007 and 5 in 2024, and
-text-based TEDS hold a directory with untagged blocks rather than a flat
-tuple run ([1451.0 notes](ieee1451-0.md)). One envelope module handles
-length, checksum, tuple iteration and both identifier shapes, selected by the
-caller's edition; each TEDS class keeps its own grammar (TEDS-D042).
+For [1451.0](ieee1451-0.md), one byte-oriented envelope handles length,
+checksum, bounded tuple spans and the identifier shape selected by edition
+(four octets for 2007, 21450 and 1451.5, five for 2024). Supply access
+metadata separately. Each class keeps its own grammar, including text
+directories and untagged blocks (TEDS-D042, D043). Other families share
+only operations with matching semantics. A read-only view over family
+results gives tools common fields without requiring a universal parser.
 
 ## Embedded and host use
 

@@ -23,13 +23,15 @@ Stage 71 owns the actual PlatformIO and ESP-IDF archives and their consumers.
 
 ## Complete implementation work
 
-- Add a host-only archive test using the explicit distribution inventory and a disposable
+- Extend `prepare`, `verify` and `check_regressions` in
+  `tests/test_distribution.py` for a host-only archive and a disposable
   dirty checkout. Independently compare selected paths with the intended tracked, non-hidden
   distribution files. Reject missing, duplicate, unsafe or extra paths and byte differences.
   Exclude untracked sources, private inputs and build outputs. Retain all existing PlatformIO
   checks and negative metadata tests.
-- Build and run an external CMake client from the unpacked archive. Exercise subdirectory,
-  reviewed source list, installed package and disabled modes. Isolate the client from
+- Reuse `tests/consumers.cmake` for the external CMake client, dirty install
+  and version probes. Run subdirectory, reviewed source list, installed
+  package and disabled modes from the unpacked archive. Isolate the client from
   the original checkout and system package fallbacks. Check the installed headers,
   license and relocatable target with the build tree out of reach. Repeat
   the [version probes](CONVENTIONS.md#package-version) from the installation.
@@ -48,7 +50,9 @@ Stage 71 owns the actual PlatformIO and ESP-IDF archives and their consumers.
   current reports for every delivered path from 40, 42, 68, 69 and 72.
   The comparison snapshots lack chip access. Record the missing provider or tests
   for that combination and continue the independent core builds.
-- Inspect link maps for disabled, codec-only and integrated clients. A driver-only owner
+- Inspect link maps for disabled, raw, selected-template and integrated
+  clients as available. Require an actual call through each selected API.
+  Confirm omitted definitions stay out of the binary. A driver-only owner
   must omit TEDS. A remote port snapshot consumer must need neither library. Keep the test
   transport outside production targets. Record unavailable optional combinations and
   rerun this matrix when each becomes available.

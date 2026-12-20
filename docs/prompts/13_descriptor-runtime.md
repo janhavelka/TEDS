@@ -25,7 +25,8 @@ registered identity, compiler or actual Basic or selector semantics are needed.
   type and scale parameters, unit and enumeration tables, constants, access,
   branch targets and count references. Specify field IDs, bounds, workspace,
   schema compatibility and rejection of unsupported versions before traversal.
-- Key the static registry by edition, owner and template ID. Record exactly one
+- Use a bounded lookup in a caller-selected table of immutable descriptors
+  keyed by edition, owner and template ID. Record exactly one
   origin (reviewed transcription or compiled TDL), revision and definition digest.
   Reject a duplicate key even across origins or revisions. Replacements require
   re-review. Keep synthetic inputs out of the production registry.
@@ -34,8 +35,13 @@ registered identity, compiler or actual Basic or selector semantics are needed.
   selected branch path, enumeration code and meaning, physical value and unit,
   precision and validity, including absent, exceptional and unknown states.
   Keep ordered opaque bit spans and the original image with explicit lifetimes.
-- Integrate the stage 11 field operations and stage 12 section traversal
-  with synthetic descriptors. Support static subsets without global registration.
+  Borrow static metadata and input spans. Size caller slots for actual
+  occurrences. Avoid copying tables or reserving worst-case arrays per field.
+- Use stage 11 for field operations. Plug one body traversal into stage 12
+  using synthetic descriptors. Share branch, count and position decisions
+  across operations. Measurement and validation need only their working
+  state. They must work without a full decoded output. Allow a preflight
+  pass before writing. Support static subsets without global registration.
 - Validate references, branch targets, widths, counts, recursion and arithmetic before
   indexing. Bound work even for zero-bit constants. Require caller-owned workspace and
   document its lifetime.
@@ -52,6 +58,10 @@ a nested count that exceeds its enclosing span. Test the same maximum code
 as an ordinary value and as an exclusion under different synthetic types.
 Inject cycles, invalid indices, excessive counts, exhausted scratch and short
 outputs. Confirm all successful size predictions equal actual bit advancement.
+Run the same input with its definition selected and omitted. Check that
+omission leaves the body opaque. Measure a nested case without output
+slots, then decode with exact capacity and one slot short. Distinguish an
+exhausted caller limit from malformed input.
 
 Mutate an early branch after a successful sizing pass and verify that the final encoder checks
 its actual input again. Test aliasing between workspace and destination and allow no committed
