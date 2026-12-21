@@ -109,19 +109,19 @@ pp. 20–21). Its values (6.5.1, pp. 21–22):
   with a distinct status and keeps the remaining bits raw; writers never
   emit it (TEDS-D028).
 
-A.2 (p. 127) makes the Basic TEDS, the selector before the template, the
-template ID, the selector after it and the extended selector a required
-minimum. There is no other terminator. User data after extended selector 1
-has no length field and runs to the end of the memory (Figure 7, 7.4.12.1).
-Writers end every record with selector 3 and extended selector 1 and fill
-the rest of the memory with zero bits. A reader takes the remaining bits as
-7-bit user text, drops trailing zero characters and a final zero group
-shorter than 7 bits, and reports any other remainder as user data
-(TEDS-D029). The standard calls a sequence of templates template
-concatenation (7.2.3), for example an IEEE template, then a manufacturer
-template, then a user template. A parsing error invalidates that template
-and all later ones; earlier templates stay valid (7.2.4). Equally tagged
-properties in different concatenated templates stay separate (7.4.13).
+A.2 (p. 127) makes the Basic TEDS, the selector before the template, the template
+ID, the selector after it and the extended selector a required minimum. There is
+no other terminator. User data after extended selector 1 has no length field and
+runs to the end of the memory (Figure 7, 7.4.12.1). Writers end every record with
+selector 3 and extended selector 1, add any requested user text and fill the rest
+of the memory with zero bits (TEDS-D064). A reader takes the remaining bits as
+7-bit user text, drops trailing zero characters and a final zero group shorter
+than 7 bits, and reports any other remainder as user data (TEDS-D029). The
+standard calls a sequence of templates template concatenation (7.2.3), for example
+an IEEE template, then a manufacturer template, then a user template. A parsing
+error invalidates that template and all later ones; earlier templates stay valid
+(7.2.4). Equally tagged properties in different concatenated templates stay
+separate (7.4.13).
 
 A property with an assigned value reads no bits, whatever its bit count
 (7.4.8). Stored fields can cross byte boundaries. SelectCase reads its width
@@ -156,7 +156,7 @@ nearest code, ties to even, and report the quantization error. A value
 outside the range or requiring a reserved code returns `OutOfRange`
 without clamping. For UnInt, Date, ConRes, ConRelRes and Single, decode
 all ones as not used or NaN and write that code only on explicit request
-(TEDS-D031). Interpret enumerations, text, lengths and Bit_Digit under
+(TEDS-D031, TEDS-D065). Interpret enumerations, text, lengths and Bit_Digit under
 their own definitions. None of these type mappings is implemented yet. The [template catalogue](templates.md)
 lists the Annex A templates. The
 [clause map](ieee1451-4.md) records corrected tutorial ranges and the open

@@ -44,7 +44,7 @@ fields pending until the relevant normative definition and permitted use are con
   and distinguish earlier valid sections from an invalid complete record.
   Use the same traversal for inspection and complete decode. Commit only
   completed sections to an inspection. A failed complete decode changes
-  no destination. Keep the raw prefix API independent of both.
+  no destination (TEDS-D063). Keep the raw prefix API independent of both.
 
 ## Verification and exit criteria
 

@@ -42,7 +42,10 @@ on the selected profile.
   association against independent bench records. Include swapped sensors and duplicated
   identities in replay. A matching ROM, CRC and checksum cannot prove authenticity or grant
   calibration admission. Require reviewed normative electrical clauses and measurements for
-  Class 2 claims. Leave the two-editor product gate with 58–59.
+  Class 2 claims. Observe the analog signal during digital traffic, since Class 2 provides
+  both at once. A 3.3 V bus or a programming bypass outside the cited levels and current
+  limit yields setup-specific read evidence only. Leave the two-editor product gate with
+  58–59.
 
 ## Verification and exit criteria
 

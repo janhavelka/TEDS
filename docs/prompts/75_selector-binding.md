@@ -15,23 +15,22 @@ the deliberately partial prefix API.
 ## Source audit
 
 Review include/TEDS/Prefix.h, src/Prefix.cpp, docs/reader-api.md and docs/ieee1451-4.md.
-IEEE 1451.4-2004 settles selectors and termination (TEDS-S010, TEDS-S011). The first 14
-bits are a manufacturer or special use selector (6.3.1, Table 4); only a manufacturer value
-is followed by the 50-bit Basic remainder (6.5, p. 20). A 2-bit selector of descriptor
-follows the Basic TEDS and every template (6.5, 6.5.1, p. 21): 0 an IEEE template, 1 a
-template of the Basic manufacturer, 2 a new 14-bit selector and that owner's template, 3 a
-1-bit extended selector. Extended 1 is 7-bit ASCII user data in the remaining bits
-(Figure 7). Extended 0 is “free-form” in 6.5.1 but an Embedded Template in 6.5 and
-Figure 7; a reader stops there with a distinct status and keeps the remaining bits raw,
-and writers never emit it (TEDS-D028). A.2 (p. 127) requires the closing
-selector and extended selector. For one IEEE template the minimum is
-`T + 69` bits, where T includes the 8-bit template ID. There is no other
-terminator. Writers emit selector 3 and extended selector 1, any requested
-7-bit user text, then zero-fill the remaining memory. A reader takes the
-remaining bits after extended selector 1 as 7-bit
-user text, drops trailing zero characters and a final zero group shorter than 7 bits, and
-reports any other remainder as user data (TEDS-D029). Keep disputed fields pending until the
-relevant normative definition and permitted use are confirmed.
+IEEE 1451.4-2004 settles selectors and termination (TEDS-S010, TEDS-S011). The first 14 bits
+are a manufacturer or special use selector (6.3.1, Table 4); only a manufacturer value is
+followed by the 50-bit Basic remainder (6.5, p. 20). A 2-bit selector of descriptor follows
+the Basic TEDS and every template (6.5, 6.5.1, p. 21): 0 an IEEE template, 1 a template of
+the Basic manufacturer, 2 a new 14-bit selector and that owner's template, 3 a 1-bit
+extended selector. Extended 1 is 7-bit ASCII user data in the remaining bits (Figure 7).
+Extended 0 is “free-form” in 6.5.1 but an Embedded Template in 6.5 and Figure 7; a reader
+stops there with a distinct status and keeps the remaining bits raw, and writers never emit
+it (TEDS-D028). A.2 (p. 127) requires the closing selector and extended selector. For one
+IEEE template the minimum is `T + 69` bits, where T includes the 8-bit template ID. There is
+no other terminator. Writers emit selector 3 and extended selector 1, any requested 7-bit
+user text, then zero-fill the remaining memory. A reader takes the remaining bits after
+extended selector 1 as 7-bit user text, drops trailing zero characters and a final zero
+group shorter than 7 bits, and reports any other remainder as user data (TEDS-D029,
+TEDS-D064). Keep disputed fields pending until the relevant normative definition and
+permitted use are confirmed.
 
 ## Complete implementation work
 

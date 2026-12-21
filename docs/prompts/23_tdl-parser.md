@@ -19,7 +19,8 @@ reviewed Clause 7 grammar, applicable annexes, corrections and file usage rights
 assigning semantics. Annex C gives the formal TDL grammar but is informative. The 2004 TDL
 startup kit's `Annex A Templates.tdl` matches the 2004 listings except Template 28, where it
 adds a 15-bit calibration-initials field that neither edition has; the kit carries no
-licence beyond a disclaimer (TEDS-S026). Keep disputed fields pending until the relevant
+licence beyond a disclaimer (TEDS-S026). Register the kit file with its digest in the
+source register before citing it as evidence. Keep disputed fields pending until the relevant
 normative definition and permitted use are confirmed.
 
 ## Complete implementation work

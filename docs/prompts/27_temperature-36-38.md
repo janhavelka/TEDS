@@ -16,7 +16,8 @@ and thermistors. Preserve the identity and interpretation of each temperature te
 ## Source audit
 
 Consult docs/templates.md, docs/standards-map.md and data/templates-1451-4-2004.json. Require
-the corresponding authorized 2004 definitions, including type codes and temperature domains,
+the corresponding authorized 2004 definitions (Tables A.13–A.16 and their listings),
+including type codes and temperature domains,
 for each ID. Keep disputed fields pending until the relevant normative definition and
 permitted use are confirmed.
 

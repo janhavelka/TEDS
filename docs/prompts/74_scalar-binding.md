@@ -15,19 +15,19 @@ raw codes available whenever engineering units lose precision.
 ## Source audit
 
 Inspect include/TEDS/BitStream.h, src/BitStream.cpp and docs/ieee1451-4.md. IEEE 1451.4-2004
-7.4.5 (pp. 32–38) defines the type rules (TEDS-S014). All ones means “property not used”
-for UnInt and Date and NaN for ConRes, ConRelRes and Single. ConRes maps codes 0 to 2^b−2
-linearly from the start value in steps of the tolerance; ConRelRes is geometric with ratio
-1 + 2 × tolerance; Single is the IEEE 754 single format. Date counts days from 1 January
-1998 as day 0; its note understates the 14-bit range. StringN reads a b-bit character
-count, then that many Chr5, ASCII or Unicode characters (7.4.5.2.8). Bit_Digit uses two
-bits per digit for 0, 1, x and comma (Table 8). Encoder rounding is not specified.
-Encoders round to the nearest code, ties to even, and report the quantization
-error. A value outside the range or requiring a reserved code returns
-`OutOfRange` without clamping. For the five numeric types above, report
-the all-ones code as not used or NaN and write it only on explicit request
-(TEDS-D031). Apply this rule by type. Keep disputed fields pending until the
-relevant normative definition and permitted use are confirmed.
+7.4.5 (pp. 32–38) defines the type rules (TEDS-S014). All ones means “property not used” for
+UnInt and Date and NaN for ConRes, ConRelRes and Single. ConRes maps codes 0 to 2^b−2
+linearly from the start value in steps of the tolerance; ConRelRes is geometric with ratio 1
++ 2 × tolerance; Single is the IEEE 754 single format. Date counts days from 1 January 1998
+as day 0; its note understates the 14-bit range. StringN reads a b-bit character count, then
+that many Chr5, ASCII or Unicode characters (7.4.5.2.8). Bit_Digit uses two bits per digit
+for 0, 1, x and comma (Table 8). Encoder rounding is not specified. Encoders round to the
+nearest code, ties to even, and report the quantization error. A value outside the range or
+requiring a reserved code returns `OutOfRange` without clamping. For the five numeric types
+above, report the all-ones code as not used or NaN and write it only on explicit request
+(TEDS-D031, TEDS-D065). Apply this rule by type. Record the source for each count whose
+stated range includes its all-ones code (Tables A.18–A.20). Keep disputed fields pending
+until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
@@ -49,7 +49,9 @@ Compare unaligned fields to independent byte vectors. Exercise ties, adjacent re
 values, minimum and maximum dates, reserved codes, non-finite inputs, and truncation at every
 bit. Preserve Chr5 code 31, the Bit_Digit comma and String5 length 31 as
 ordinary codes in their own types. Test their all-ones patterns alongside
-the numeric exceptions and stage 10's stricter Basic letter rule.
+the numeric exceptions and stage 10's stricter Basic letter rule. Confirm from
+7.4.5.2.8 that a StringN count has no all-ones exception; otherwise revisit
+Template 28's 355-bit maximum (TEDS-D026) and TEDS-D065.
 
 Compare exact output bytes from native and available embedded builds for signed extremes,
 negative zero, special floating-point patterns, invalid character codes and scale ties.

@@ -13,7 +13,8 @@ Traverse bounded sections and report stop offsets using caller-supplied test rul
 
 ## Source audit
 
-Use stage 8's bounded reader and stop diagnostics. Label synthetic rules
+Use the bounded reader and `CodecResult` diagnostics reviewed in stage 8.
+Define and document section-count and work limits here. Label synthetic rules
 and mock body handlers non-normative. Stage 13 integrates them with
 descriptors. No publication or Basic layout is required. Stage 75 supplies
 real selectors, order and ending rules.

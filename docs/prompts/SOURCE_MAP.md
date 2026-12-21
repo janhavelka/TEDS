@@ -20,11 +20,14 @@ Use the applicable primary document for protocol and format semantics.
 
 ## OneWireEEPROM evidence
 
-The [comparison of eleven revisions](https://github.com/janhavelka/TEDS/blob/00445b8364d636f5eb38e5ef9bd342769850f352/docs/reports/pre/P6.md#driver-and-campaign-inputs)
-found only ROM and CRC helpers in `include/OneWireEEPROM` and `src` through
-`9c7181d` on 19 December 2026. The [checker](../../scripts/check_promptset.py)
-lists those commits in `COMPARISON_ONLY_DRIVERS` and rejects them as
-`onewire-driver`. Use the [published contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md)
+The
+[comparison of eleven revisions](https://github.com/janhavelka/TEDS/blob/00445b8364d636f5eb38e5ef9bd342769850f352/docs/reports/pre/P6.md#driver-and-campaign-inputs)
+found only ROM and CRC helpers in `include/OneWireEEPROM` and `src` through `9c7181d` on 19
+December 2026. A local check on 21 December found the same through `5bdcab4`; the eight
+commits after `5152e44` changed only comments. The
+[checker](../../scripts/check_promptset.py) lists those commits in `COMPARISON_ONLY_DRIVERS`
+and rejects them as `onewire-driver`. Use the
+[published contract](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md)
 for the planned blank-state rules, per-unit handoff and release checklist.
 
 The 20 December architecture review also compared `4a87962`, `ccd9932`

@@ -14,17 +14,18 @@ Use one bounded traversal to validate, measure, decode and encode.
 
 ## Source audit
 
-Use stage 8's limits and the mechanisms from 11 and 12. Follow
+Use the primitives reviewed in stage 8 and the mechanisms from 11 and 12.
+Define and document workspace, depth and iteration limits here. Follow
 [conventions](CONVENTIONS.md#template-interface) and TEDS-D052. Exercise only
 non-normative synthetic descriptors in an isolated test catalogue. No text,
 registered identity, compiler or actual Basic or selector semantics are needed.
 
 ## Complete implementation work
 
-- Define `Descriptor` schema version 1 with immutable indexed spans for fields,
-  type and scale parameters, unit and enumeration tables, constants, access,
-  branch targets and count references. Specify field IDs, bounds, workspace,
-  schema compatibility and rejection of unsupported versions before traversal.
+- Define `Descriptor` schema version 1 with immutable indexed spans for fields, type and
+  scale parameters, unit and enumeration tables, constants, access, branch targets, count
+  references and alignment directives (7.3, TEDS-D034). Specify field IDs, bounds,
+  workspace, schema compatibility and rejection of unsupported versions before traversal.
 - Use a bounded lookup in a caller-selected table of immutable descriptors
   keyed by edition, owner and template ID. Record exactly one
   origin (reviewed transcription or compiled TDL), revision and definition digest.
@@ -34,6 +35,9 @@ registered identity, compiler or actual Basic or selector semantics are needed.
   section occurrence, field ID and array path. Retain raw code or bit span,
   selected branch path, enumeration code and meaning, physical value and unit,
   precision and validity, including absent, exceptional and unknown states.
+  Reserve per-section status and stop reason, a reference to a root result
+  decoded outside the registry, such as Basic, and a trailing user-data span
+  with its residual bits.
   Keep ordered opaque bit spans and the original image with explicit lifetimes.
   Borrow static metadata and input spans. Size caller slots for actual
   occurrences. Avoid copying tables or reserving worst-case arrays per field.
@@ -46,7 +50,11 @@ registered identity, compiler or actual Basic or selector semantics are needed.
   indexing. Bound work even for zero-bit constants. Require caller-owned workspace and
   document its lifetime.
 - Publish output only after full preflight. Expose consumed bits and precise errors for
-  unsupported or malformed descriptors.
+  unsupported or malformed descriptors. Apply TEDS-D063: an inspection commits validated
+  sections and a complete decode is transactional. Update the `CodecResult` comment in
+  `Status.h`, which promises unchanged outputs on every failure. List which stops are
+  `Status` values and which are result flags
+  ([diagnostics](CONVENTIONS.md#public-api-and-diagnostics)).
 
 ## Verification and exit criteria
 

@@ -63,11 +63,11 @@ One verified member never supplies another ID or branch.
   delivered sensor from 15–17 and 25–29, including partial groups. Test full
   dispatch for each compatible combination and cite the reviewed definition
   for exclusions. Refresh 22 when these deliveries or their evidence change.
-- Stages 30 and 34 inventory 25–43 and cite the selected rows. Stage 30
-  keeps 18, 22 and 24 as its minimum. Include delivered members of 25–29
-  without waiting for unfinished siblings. Stage 34 retains 30, 31 and 33
-  and reconciles the role matrix against the current reports from 3 and 9.
-  A scoped verdict lists exclusions. Full coverage needs complete evidence.
+- Stages 30 and 34 inventory 25–43 and cite the selected rows. Stage 30 keeps 18
+  and 22 as its minimum and reviews 24 when it is COMPLETE. Include delivered
+  members of 25–29 without waiting for unfinished siblings. Stage 34 retains 30,
+  31 and 33 and reconciles the role matrix against the current reports from 3 and
+  9. A scoped verdict lists exclusions. Full coverage needs complete evidence.
 - Stages 38, 43, 54, 57, 60 and 64 can start from raw evidence. For mixed-mode
   semantic identity use 10's `basic-identity`. Template decoding additionally
   needs stage 13's `decoded-result-v1`, 14's reviewed bindings and an exact
@@ -100,7 +100,8 @@ One verified member never supplies another ID or branch.
   regions and logical records. Revisit 70 when that evidence changes.
 - For other decoded records 43, 54, 57 and 60 require the matching output
   from 73, 38, 77, 46–49 or 50–53 below. Stage 45 alone supplies no class
-  decoder. The four-octet paths in 48, 49 and 52 need no 2024 topology.
+  decoder. The four-octet paths in 48, 49 and 52 need no 2024 topology
+  from 77, but stage 45 itself needs `1451-0-2024` and five-octet vectors.
   Isolated PHY parsing in 52 consumes no module fields from 48.
 
 ## Stage outputs
@@ -139,7 +140,7 @@ One verified member never supplies another ID or branch.
 | 27 | `temperature-36-38` | Provide separate bidirectional definitions for thermocouples, resistance temperature detectors and thermistors. Preserve the identity and interpretation of each temperature technology. |
 | 28 | `dynamic-force-25-26-43` | Support IEPE acceleration and force sensors, charge amplifiers with accelerometers and charge amplifiers with force transducers as separately identified definitions. |
 | 29 | `acoustic-27-29` | Support a microphone with built-in preamplifier, a preamplifier with microphone and a capacitive microphone as three distinct sensor arrangements. |
-| 30 | `audit-template-catalogue` | Audit the delivered subset and the TDL compiler. Inventory all 19 IDs and record exclusions separately from the verified branches. |
+| 30 | `audit-template-catalogue` | Audit the delivered subset and, when delivered, the TDL compiler. Inventory all 19 IDs and record exclusions separately from the verified branches. |
 | 31 | `extensions-user-data` | Extend section handling to user content and separately identified template definitions. Keep unknown data recoverable even when semantic interpretation must stop. |
 | 32 | `exact-record-sizing` | Compute exact sizes for selected 2004 records and expose the difference between logical data, rounded bytes and the physical space needed for a chosen simple mapping. |
 | 33 | `lossless-record-editor` | Add a bounded offline editor that changes selected fields only when their identity, access role, representation and section extent are known. |

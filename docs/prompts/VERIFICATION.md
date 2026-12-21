@@ -83,12 +83,14 @@ Stage 4 reviews the runner and stage 61 integrates the full host run with CI.
 Stage 56 checks the host archive and consumer modes without requiring
 PlatformIO. Stage 71 runs `python tests/test_distribution.py` with PlatformIO
 and `python tests/test_distribution.py --component build-component` in the
-pinned IDF Python environment. Require the packed distributions and external
-consumer results for that claim. Run the IDF target builds against the unpacked
-component. Keep the sanitizer, SDK, target and metadata checks. The
-`native-32` job uses `-m32`, asserts a four-byte `std::size_t` in the boundary
-test and executes CTest. The `clang` job builds and runs the same host suite.
-External editor evidence is a separate result.
+pinned IDF Python environment. On Windows use `C:\esp\idf.cmd <version>` with
+the version `ci.yml` pins and a short build folder outside the checkout.
+Require the packed distributions and external consumer results for that claim.
+Run the IDF target builds against the unpacked component. Keep the sanitizer,
+SDK, target and metadata checks. The `native-32` job uses `-m32`, asserts a
+four-byte `std::size_t` in the boundary test and executes CTest. The `clang`
+job builds and runs the same host suite. External editor evidence is a separate
+result.
 
 Follow `.github/workflows/ci.yml` for current compiler flags, toolchain pins
 and job commands. Use the managed PlatformIO installation. On Windows prefer
@@ -141,25 +143,25 @@ portions or template handoffs, including branch, direction and fixture.
 List each physical campaign explicitly (62–65).
 Do not advertise unreviewed features under a broader label.
 
-The D053 gate requires current completed reports for 34, 61, 70 and 71
-on that SHA. Every route to 70 requires stage 40 and its reviewed driver
-pin, even for a core-only candidate. Any physical claim also requires
-66 on that SHA with the actual campaign in its reviewed subjects.
-When an implementation report or selected handoff changes, repeat the
-affected [campaign checks](../reports/index.md#campaign-inputs) and
-refresh 66. Changes to node mapping (37) require a new multi-node test
-(65). Changes to the plan (41) or Class 2 report (62) reopen maintenance
-(63). Repeat the [bridge exchange](../reports/index.md#bridge-editor-exchange)
-and any edited re-import from 59 after changes to the tested editor
-report from 33. Refresh the adapter review (70) when port snapshot
-evidence from 60 changes.
-Both checkpoint reports must identify the same PlatformIO and ESP-IDF
-archive digests from the tested jobs and exactly the
-requested reports at the proposed revision. Confirm the current driver
-pin and [consumed report digests](../reports/index.md#remote-checkpoints)
-at both checkpoints. After a change, refresh affected reviews and repeat
-71 before 61. A stale audit invalidates dependent gates even when the
-status cell still says COMPLETE.
+The D053 gate requires current completed reports for 34, 61, 70 and 71 on that
+SHA. Every route to 70 requires stage 40 and its reviewed driver pin, even for
+a core-only candidate. Stage 34 transitively requires 9–22, 30–33 and 74–76
+with their inputs, so every release waits for them. Any physical claim also
+requires 66 on that SHA with the actual campaign in its reviewed subjects. When
+an implementation report or selected handoff changes, repeat the affected
+[campaign checks](../reports/index.md#campaign-inputs) and refresh 66. Changes
+to node mapping (37) require a new multi-node test (65). Changes to the plan
+(41) or Class 2 report (62) reopen maintenance (63). Repeat the
+[bridge exchange](../reports/index.md#bridge-editor-exchange) and any edited
+re-import from 59 after changes to the tested editor report from 33. Refresh
+the adapter review (70) when port snapshot evidence from 60 changes. Both
+checkpoint reports must identify the same PlatformIO and ESP-IDF archive
+digests from the tested jobs and exactly the requested reports at the proposed
+revision. Confirm the current driver pin and
+[consumed report digests](../reports/index.md#remote-checkpoints) at both
+checkpoints. After a change, refresh affected reviews and repeat 71 before 61.
+A stale audit invalidates dependent gates even when the status cell still says
+COMPLETE.
 
 The offline checker compares recorded evidence. Independently inspect
 job results, the published scope, actual package, licensed inputs and

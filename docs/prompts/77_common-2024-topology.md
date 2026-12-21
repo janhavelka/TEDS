@@ -25,7 +25,7 @@ and reported size travel beside the image in a caller-filled structure; missing 
 is reported, never inferred (TEDS-D043). The TEDS identifier is 5 octets (6.3, Table 11),
 against 4 in 2007 (TEDS-S041). The envelope module owned by stage 45 handles
 length, checksum, tuple iteration and both identifier shapes; the caller's edition selects
-the shape, never the content, and stages 48, 49 and 52 use it (TEDS-D042). Text-based TEDS
+the shape, never the content, and stages 77, 46–49 and 52 use it (TEDS-D042). Text-based TEDS
 hold a language directory and untagged blocks located by offset (6.9.2, Table 40); the
 User's Transducer Name TEDS can hold raw text (6.11.2). Keep manufacturer-defined
 content opaque here. Stage 47 reviews the text-based exception in 6.12
@@ -47,7 +47,9 @@ Table 44 and both annex examples do and read either set (TEDS-D046). The Annex Q
   dispatch, binary and text framing, inventory and topology here. Stages 46
   and 47 extend those classes. Do not fork the cursor or checksum.
 - Use the shared cursor only inside declared tuple spans. Frame text-based
-  TEDS by their directory and offsets. Preserve raw names and opaque data. Check
+  TEDS by their directory and offsets. Report each block's Compress code. Never
+  expand Zip or GZip content in the portable codec: keep the block opaque, check
+  its checksums and report its text as unsupported. Preserve raw names and opaque data. Check
   identifier, version, byte order, extent, tuple length width, nesting, counts and checksum
   before publishing fields. Preserve ordered unknown tuples with known extents.
 - For [text-based TEDS](../ieee1451-0.md#text-based-teds), include the
@@ -73,6 +75,8 @@ Check the directory checksum, individual block checksums and whole-image
 checksum independently. Test out-of-range offsets, a declared block shorter
 than its checksum, both SubSum types, and text with and without a final null.
 Verify that an absent EUAS record is reported without failing the module.
+Decode a valid 2007 image under `Ieee1451_0_2024` and require an explicit identifier
+mismatch, unchanged output and no call into the 2007 codec. Test each Compress code.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

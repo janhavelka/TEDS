@@ -25,7 +25,10 @@ TEDS have binary layouts in 6.14 and 6.16, filled in by member standards. The in
 annexes show XML (TEDS-S046).
 Codes 14, 16 and 17 are decoded as text or binary according to the text attribute from
 Query TEDS or the caller, and without it the decoder refuses; writers emit the binary
-layouts of 6.14–6.16 (TEDS-D045).
+layouts of 6.14–6.16 (TEDS-D045). A writer refuses a code 14 location whose coordinate
+system the binary layout cannot carry. Table 72 marks code 15 text-based, yet 6.9 does
+not list it; record the clause that frames it before implementing it, otherwise keep it
+opaque.
 
 ## Complete implementation work
 

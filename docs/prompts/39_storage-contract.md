@@ -37,14 +37,15 @@ CRC helpers only. Use a host fake here without requiring a driver release.
   and count handling. An application register needs a separate read-only
   binding with observed lock state.
   Neither the core nor the adapter exposes a lock operation (TEDS-D037).
-- Distinguish the IEEE 1451.4 profile, the whole data memory from address 0 with
-  every 32-byte page checksummed, from the explicitly selected non-1451.4 profile
-  for page subsets, partitions and nonzero origins (TEDS-D036). Include unused pages
-  with zero payload and valid checksums in writer fixtures. The adapter supplies the
-  available mapped bits after overhead and compares them with the codec's required
-  bits. Call `planPagedStorage` with the verified ordinary page count and
-  a supplied bit count. Check conversions to bits for overflow. No sensor
-  codec is needed.
+- Distinguish the IEEE 1451.4 profile, the whole data memory from address 0 with every
+  32-byte page checksummed, from the explicitly selected non-1451.4 profile for page
+  subsets, partitions and nonzero origins (TEDS-D036). Add the explicit profile value. The
+  existing transforms and planner are profile-agnostic; update the tests and comments that
+  label windows non-1451.4 under the 1451.4 tag. Include unused pages with zero payload and
+  valid checksums in writer fixtures. The adapter supplies the available mapped bits after
+  overhead and compares them with the codec's required bits. Call `planPagedStorage` with
+  the verified ordinary page count and a supplied bit count. Check conversions to bits for
+  overflow. No sensor codec is needed.
 
 ### Region capabilities for stage 41
 
@@ -60,7 +61,8 @@ to the requested range.
 | Physical footprint | For each requested write, all bytes one operation can rewrite, including unchanged neighbors. Expose bounded ranges per unit without issuing a command. |
 | Erased value | Sourced erased byte for the exact region or unknown. A blank-device result requires a known value, verified presence and matching repeated captures of the complete ordinary memory. |
 | One-time-programmable status | Identify OTP regions and exclude them from ordinary writes. |
-| Lock state | Report observed protection over the affected ranges, including unknown state. Never change it. |
+| Lock state | Report observed protection per affected page: open, write-protected, add-only (EPROM mode) or unknown. For a profile without protection controls, such as the original DS24B33, report that absence. Never change it. |
+| Checksum scope | Bytes outside the region that enter a page checksum, such as a DS2430A application register. Planners reject a nonempty scope. |
 
 Keep allocation, authorization, supported operation order and power, time and wear
 limits explicit in the owner's preflight inputs. Include the constraints and costs

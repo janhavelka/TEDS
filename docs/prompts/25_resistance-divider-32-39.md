@@ -16,7 +16,8 @@ dividers. Keep each template independently selectable.
 ## Source audit
 
 Review docs/templates.md, data/templates-1451-4-2004.json and docs/format-baseline.md. Require
-the exact authorized 2004 definition and independent vectors for each ID before claiming its
+the exact authorized 2004 definition (Tables A.9 and A.17 and their listings) and
+independent vectors for each ID before claiming its
 branches. Keep disputed fields pending until the relevant normative definition and permitted
 use are confirmed.
 

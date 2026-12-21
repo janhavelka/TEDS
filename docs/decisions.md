@@ -6,7 +6,8 @@ Preserve decision IDs and explicitly refine them when needed.
 D026–D057 are engineering defaults chosen on 2026-12-16, at the owner's
 request, where the standards leave a choice or the audits left one open.
 Replace one with a new decision when a normative source or interoperability
-evidence contradicts it.
+evidence contradicts it. D063–D065, added on 2026-12-21 after a promptset
+audit, refine D032, D029 and D031 where the prompts and baseline disagreed.
 
 | ID | Status | Decision |
 | --- | --- | --- |
@@ -38,10 +39,10 @@ evidence contradicts it.
 | TEDS-D026 | Accepted | Resolve conflicts inside a standard in a fixed order: an Annex A listing governs its summary table (A.2), clause text governs a figure label, an explicit formula governs prose. Record each use. Where no rule applies, a reader stops with an explicit status and preserves the raw bits; it never guesses. |
 | TEDS-D027 | Accepted | Refine D025 for first value 16382: stop and preserve the node raw. Decode it only with a caller-supplied user description file and its validation code. Writers emit 16382 only through an explicit user-template path. |
 | TEDS-D028 | Accepted | Extended selector 0: a reader stops with a distinct status and keeps the remaining bits raw. Writers never emit it. |
-| TEDS-D029 | Accepted | End every written record with selector 3 and extended selector 1 and fill the rest of the TEDS memory with zero bits. A reader takes the remaining bits as 7-bit user text, drops trailing zero characters and a final zero group shorter than 7 bits, and reports any other remainder as user data. |
+| TEDS-D029 | Refined by D064 | End every written record with selector 3 and extended selector 1 and fill the rest of the TEDS memory with zero bits. A reader takes the remaining bits as 7-bit user text, drops trailing zero characters and a final zero group shorter than 7 bits, and reports any other remainder as user data. |
 | TEDS-D030 | Accepted | Version letter: the raw API keeps any Chr5 code. Semantic decoding reports a code outside A–Z as a warning, not a failure. Semantic encoding accepts A–Z only. |
-| TEDS-D031 | Accepted | Scalar encoding rounds to the nearest code with ties to even and reports the quantization error. A value outside the range, or one that needs the all-ones code, returns `OutOfRange`; nothing is clamped. NaN or not-used is written only on explicit request. Decoders report all-ones as not used or NaN, never as a value. |
-| TEDS-D032 | Accepted | An undefined select code fails that template with an explicit status. That template and later ones are invalid; earlier ones stay valid (7.2.4). Raw bits are preserved. Writers reject undefined codes. |
+| TEDS-D031 | Refined by D065 | Scalar encoding rounds to the nearest code with ties to even and reports the quantization error. A value outside the range, or one that needs the all-ones code, returns `OutOfRange`; nothing is clamped. NaN or not-used is written only on explicit request. Decoders report all-ones as not used or NaN, never as a value. |
+| TEDS-D032 | Refined by D063 | An undefined select code fails that template with an explicit status. That template and later ones are invalid; earlier ones stay valid (7.2.4). Raw bits are preserved. Writers reject undefined codes. |
 | TEDS-D033 | Accepted | A calibration array with count 0 decodes as structurally valid and is flagged as an empty table that must not be applied. Encoders require a count of at least 1. |
 | TEDS-D034 | Accepted | Align follows the formula in 7.3: it skips a full word when the position is already aligned. Test both positions. |
 | TEDS-D035 | Accepted | Node-List: the count is the number of listed URNs, excluding the list node (4.2.2); a mismatch fails. Data after the list in the list node is preserved and not assembled. Writers put no TEDS data in the list node. |
@@ -72,5 +73,8 @@ evidence contradicts it.
 | TEDS-D060 | Accepted | Refine D002, D018 and D050. Compose [capture, mapping and interpretation](architecture.md#read-paths) at the caller. A decoder takes immutable logical input with an exact extent and edition. Chip selection, layout, edition and enabled definitions are independent choices checked for compatibility. A read-only projection can expose common fields. Port state, durable records and remote publication stay with the owner. |
 | TEDS-D061 | Accepted | Refine D052. Keep one raw Basic layout outside the registry. The 1451.4 record loop consumes selectors and IDs. A selected immutable table supplies template bodies to one bounded traversal. Share that traversal across validation, measurement, decoding and encoding. Synthetic rules stay in tests. Neither Basic nor the raw prefix requires a template runtime. |
 | TEDS-D062 | Accepted | Bind each [evidence claim](reports/evidence-register.md) to its edition, role, direction, feature and branch. Pin its reachable references, inventory rows and test inputs. Recheck affected claims on change. A current digest establishes consistency only. |
+| TEDS-D063 | Accepted | Refine D032 and D049. One traversal serves two record operations. An inspection commits each template section only after it validates; on a later failure it returns that status and coordinates, marks the record incomplete and keeps earlier sections valid. A complete decode, including the D057 revalidation, is transactional: failure leaves every output unchanged, as for raw and single-template operations. Stage 13 documents both in `CodecResult` and `DecodedResult` v1; stage 76 binds them. |
+| TEDS-D064 | Accepted | Refine D029. A writer emits selector 3 and extended selector 1, then any requested 7-bit user text, then zero bits to the end of the TEDS memory. Without user text the zero fill follows extended selector 1. A lossless edit (D057) keeps the existing tail unless the edit targets user data. |
+| TEDS-D065 | Accepted | Refine D031. The all-ones exception applies only to UnInt, Date, ConRes, ConRelRes and Single. Chr5, ASCII and Unicode characters, string lengths, enumerations and Bit_Digit keep all-ones as an ordinary code; stage 74 confirms the string count type in 7.4.5.2.8. Where a count's stated range includes its all-ones code (Tables A.18–A.20), stage 74 records the governing source before that field decodes; until then it stops under D026. Raw bit operations never reserve all-ones. |
 
 See [requirements](requirements.md), [roadmap](roadmap.md), [coverage register](../data/coverage.json) and [standards process](standards-and-conformance.md).

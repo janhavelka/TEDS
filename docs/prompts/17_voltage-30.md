@@ -15,10 +15,10 @@ electrical and physical ranges.
 
 ## Source audit
 
-Read docs/format-baseline.md, docs/templates.md and data/templates-1451-4-2004.json. Check the
-authorized voltage template for field order, unit choices, alternate resolutions and reserved
-values. Keep disputed fields pending until the relevant normative definition and permitted use
-are confirmed.
+Read docs/format-baseline.md, docs/templates.md and data/templates-1451-4-2004.json. Check
+the authorized voltage template (Table A.7 and its Annex A listing) for field order, unit
+choices, alternate resolutions and reserved values. Keep disputed fields pending until the
+relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

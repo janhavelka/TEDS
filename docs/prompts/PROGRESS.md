@@ -131,13 +131,13 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | driver-multi | UNKNOWN | UNKNOWN | UNKNOWN | — | Multi-region support |
 | driver-register | UNKNOWN | UNKNOWN | UNKNOWN | — | DS2430A register and lock status |
 | driver-write | UNKNOWN | UNKNOWN | UNKNOWN | — | Powered verified writes |
-| ds2430a | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | DS2430A datasheet and register captures |
+| ds2430a | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent register, status and lock captures; datasheet public |
 | envelope-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Both identifier widths, envelope only |
 | iso-mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Paired 2004 and ISO captures |
 | mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent expectations for selected branches |
 | node-list | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent multi-node image |
 | onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
-| onewire-profile | UNKNOWN | UNKNOWN | UNKNOWN | — | OneWireEEPROM device profile and result contracts |
+| onewire-profile | UNKNOWN | UNKNOWN | UNKNOWN | — | Reviewed OneWireEEPROM profile and result contract documents at a pinned commit |
 | onewire-tag | UNKNOWN | UNKNOWN | UNKNOWN | — | No verified OneWireEEPROM release tag for bench firmware |
 | peer-at21cs11 | YES | YES | YES | — | [AT21CS11 MIT](https://github.com/janhavelka/AT21CS11/blob/7c940041a16d85d68128a1c33f4e931a13fc22d5/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |

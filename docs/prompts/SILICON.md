@@ -17,14 +17,14 @@ and valid checksums. Page subsets, partitions and nonzero origins require a
 separate, explicitly selected non-1451.4 profile (TEDS-D036).
 
 The optional adapter is `TEDS::onewire` in `adapters/onewire`, namespace
-`teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default
-(TEDS-D054). The core builds and tests without it or driver headers.
-The adapter owns the 8-byte ROM type, driver error translation to `ReadStatus`,
-repeated-read comparison and blank-device definition per chip profile.
-EPROM devices are out of scope. Use [stage 39](39_storage-contract.md) for
-page size, write granularity, bytes physically affected per write, erased
-value, OTP and lock state. The codec computes required bits. The adapter
-supplies the available mapped bits and compares them.
+`teds::onewire`, option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
+The core builds and tests without it or driver headers. The adapter owns the
+8-byte ROM type, in the driver's `RomId` byte order, driver error translation to
+`ReadStatus`, repeated-read comparison and blank-device definition per chip
+profile. EPROM devices are out of scope. Use [stage 39](39_storage-contract.md)
+for page size, write granularity, bytes physically affected per write, erased
+value, OTP and lock state. The codec computes required bits. The adapter supplies
+the available mapped bits and compares them.
 
 Use 128 and 512 bytes as initial DS2431 and original DS24B33 test cases.
 Never infer format or allocation from raw capacity. A TEDS page and a programming
@@ -51,8 +51,11 @@ and [its adapter](72_legacy-register-adapter.md). A checksum alone cannot
 establish persistence. Report unlocked data as outside 1451.4. The library
 builds register images and plans only. The adapter reads the regions and
 reports lock state. Neither it nor the core exposes a lock operation. Only
-the owner may issue the irreversible OneWireEEPROM command after verifying
-the image. Tests never lock (TEDS-D037).
+the owner may issue the irreversible OneWireEEPROM command, under one lease
+with no intervening reset, after matching repeated register reads with unlocked
+status equal the approved bytes and the combined image validates. Afterwards
+require locked status and the same bytes; report a mismatch, never retry.
+Tests never lock (TEDS-D037).
 
 For multiple ROMs distinguish independent sensors from one logical record
 mapped across devices. A bus-wide presence indication gives no assurance that
@@ -72,7 +75,8 @@ reuse or extend that example. Each supplies its own build instructions,
 board configuration and capture procedure. Keep observation read-only.
 Use `TEDS::onewire` for chip access and leave line control with the port
 owner. Stage 63 alone adds separately authorized maintenance to the
-stage 62 setup. Stage 66 audits the delivered builds and captures.
+stage 62 setup as a build option, off by default. Builds for 62, 64 and 65
+link no write entry point. Stage 66 audits the delivered builds and captures.
 
 Before a run pin an actual OneWireEEPROM tag in the example and resolve
 it to the full commit. Record `onewire-tag` and `target-sdk` in the
@@ -90,7 +94,7 @@ unqualified. No comparison pin supplies a bench release.
 | Producer | Driver evidence required at the resolved commit |
 | --- | --- |
 | [62](62_hil-class-two.md), Class 2 bridge | Stage 40 ordinary reads on the selected DS2431 or original DS24B33, ROM selection, exact counts, repeated captures and disconnect detection. |
-| [64](64_hil-class-one.md), Class 1 constant-current node | Stage 40 reads for the exact profile, cancellation and safe bus release across owner-controlled mode changes. |
+| [64](64_hil-class-one.md), Class 1 constant-current node | Stage 40 reads for the exact profile, cancellation and safe bus release across owner-controlled mode changes. Stage 72 and `driver-register` for an application-register node. |
 | [65](65_hil-multi-node.md), multiple nodes | Stage 68 and `driver-multi` tests for selection and bounded region reads per ROM, missing members and replacement during capture. |
 | [63](63_hil-maintenance.md), scratch fixture | Stage 42 and `driver-write` tests for per-unit attempts, programming power, hold, verified readback, uncertain outcomes and recovery. |
 

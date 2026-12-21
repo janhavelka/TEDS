@@ -35,8 +35,8 @@ provider configuration.
 ## Verification and exit criteria
 
 Build the driver-free inspector and run the fake owner failure suite. When available, run the
-real-driver simulation for both geometries and prove no interrupted operation returns a
-complete port snapshot.
+real-driver simulation for both geometries and prove no interrupted operation publishes a
+complete capture or logical image. Stage 70 checks port snapshots once 60 delivers them.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

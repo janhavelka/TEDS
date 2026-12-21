@@ -51,7 +51,7 @@ For 1451.4, use the same bit positions for reading, sizing and writing
 | Basic (10) | Classify the first 14 bits. For an ordinary identity use the existing raw layout for all 64 bits, including those 14. Keep Basic outside the template registry. |
 | Framing (12, 75) | Own each selector, owner change, template ID and the final user-data rules. Obtain any owner-specific ID width from 31 before reading the ID. |
 | Template (13, 76) | Start at the first body bit after the ID. Return the next bit position in the same logical stream. Leave the following selector to framing. |
-| Record sizing (32) | Measure through that same path. [Catalogue sizes](../templates.md) include the IEEE ID. Do not add it again. |
+| Record sizing (32) | Measure through that same path. [Catalogue sizes](../templates.md) include the 8-bit IEEE ID; a descriptor body is 8 bits shorter. Do not add the ID again. |
 
 An unproven width stops before that field. A known ID with an unknown body
 length stops at the body. Retain the source and exact stop reason in both cases.
@@ -80,14 +80,19 @@ phrase “selector of descriptor” retains its original meaning.
   checksums both regions together (TEDS-D037).
 - Use `Status::Truncated` for missing input and `Status::BufferTooSmall`
   for insufficient output capacity, including all future encoders.
+  The first stage that needs an outcome outside the raw `Status` set, such
+  as unsupported content, a malformed sequence or an exhausted caller limit,
+  records one decision adding the shared values. Later stages reuse them.
+  Stop reasons stay result fields.
   Reject precision loss in raw operations. Document units, any rounding,
   truncation and the state of each output after failure in Doxygen.
 - Use `CodecResult` for errors inside a record. Give the failing field or
   block's start bit relative to the supplied stream and its zero-based index.
   Use `CodecResult::absent` for either unavailable coordinate and both on
-  success. Codec failures preserve output. For concatenated templates,
-  keep any earlier successfully decoded sections valid when a later one
-  fails (TEDS-D032). Never publish a partial result as a complete record.
+  success. Raw, single-template and complete record decodes preserve output on
+  failure. A record inspection commits each template only after it validates. A
+  later failure keeps earlier templates valid and marks the record incomplete
+  (TEDS-D032, TEDS-D063). Never publish a partial result as a complete record.
   Transfer callbacks keep `ReadStatus` and the byte count in `ReadResult`.
   Discard partial scratch on failure.
 - For 1451.0, `LogicalImage` includes the first length octet through the

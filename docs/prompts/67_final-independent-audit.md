@@ -33,8 +33,8 @@ for any hardware claim (TEDS-D053).
   consumers.
 - Include stages 68–77 wherever delivered. Check optional reviews, physical campaigns and
   independent editors explicitly. Require a reviewed candidate pin, real package test,
-  applicable target results and separate physical evidence for each advertised capability. A
-  completed audit alone grants no release or downstream approval.
+  applicable target results and separate physical evidence for each advertised physical
+  capability. A completed audit alone grants no release or downstream approval.
 
 ## Verification and exit criteria
 

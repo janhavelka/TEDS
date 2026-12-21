@@ -35,6 +35,10 @@ profile. Keep polarity switching with the port owner.
   bytes first. Never infer a template from wiring. Any decoded claim requires the
   matching implementation and [decode handoff](HANDOFFS.md#template-evidence).
   The Class 2 bridge codec from 15 is unnecessary for the raw Class 1 campaign.
+  For a node with an application register also require stage 72 and
+  `driver-register` at the same commit; otherwise record the fixture as unsupported.
+  Where the design uses diode steering, check the terminating pulldown (8.3.1).
+  Withhold measurement readiness until the documented safe state is confirmed.
 - Keep switching, timing, power and analog settling with the port owner. Observe entry to
   digital mode, read the expected identity and verify return to the documented measurement
   state. Capture interrupted-operation cleanup using approved methods.

@@ -26,7 +26,8 @@ If the pin changes, repeat stage 40 before accepting the write results.
   Refuse a new transaction if recovery is pending or an expected record
   is missing or unreadable.
   Exclude third-party provisioning and writes to controls, OTP, locks or secrets.
-  Require driver evidence of current protection before staging.
+  Refuse application-register nodes. Require driver evidence of current protection
+  before staging, or the profile's declared absence of protection controls.
 - Run [stage 41](41_maintenance-plan.md)'s preflight again with current
   footprints, allocation, permission, protection, power, time and wear
   before mutation. Execute the exact approved order. Refuse stale steps
@@ -55,12 +56,14 @@ If the pin changes, repeat stage 40 before accepting the write results.
   without a durable outcome as possibly issued, even if the device reads as expected.
 - After each durable acknowledgement revalidate the lease, binding, both
   generations, authority, protection, cancellation, deadline and budgets.
-  Include persistence time. Confirm the full unit still matches this step's
-  preimage. Require the driver's final conditional comparison before skipping
+  Include persistence time. Before a dispatch confirm the full unit still
+  matches this step's preimage. After an outcome compare it with the verified
+  post-state instead. Require the driver's final conditional comparison before skipping
   or staging. For repeated units use the last verified bytes, including the
   temporary page 0. Keep persistence outside the protected driver interval.
 - For multiple pages write the planned invalid page 0. Match the complete readback to
   that temporary page and confirm checksum failure before touching other pages.
+  Apply the driver's read evidence rule to every intermediate check.
   Write and verify each other changed page against the approved copy, then write and
   verify the approved page 0 last. For a single-page change write and verify only
   that page, without invalidation. A no-op issues no write (TEDS-D038, TEDS-D058).

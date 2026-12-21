@@ -30,8 +30,8 @@ definition and permitted use are confirmed.
   and `decoded-result-v1` through the binding reviewed in stage 14. Define only
   the body here. Let the record loop consume the selector and ID once. Use the
   same traversal for sizing, validation, decoding and encoding.
-- Implement all defined alternatives with explicit precision, units and raw point access.
-  Apply only the documented ordering, range and validity constraints.
+- Implement the listing's fixed point layout with explicit precision, units and raw point
+  access. Apply only the documented ordering, range and validity constraints.
 - Compute array extent and scratch requirements before reading or writing points. Preserve the
   section after a valid table even when its start is unaligned.
 - Expose unsupported and malformed representations separately from a legal record whose point
@@ -43,7 +43,7 @@ Run the same caller with each definition enabled alone and then omitted.
 For an omitted body of unknown length, stop at its start and preserve the original bits.
 
 Compare independent branch examples and endpoint values. Test a malformed count, missing final
-point, invalid response code, a one-bit shortage and a following section. Verify exact size
+point, exceptional point codes, a one-bit shortage and a following section. Verify exact size
 and output preservation.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

@@ -21,7 +21,8 @@ wrong (TEDS-S016). Annex I also shows the beta layout. Beta and draft 0.9 data a
 by 64 ones or sit in an unlocked application register. TDL_Version_Number 0 marks beta, 1
 draft 0.9 and 2 the 2004 edition (7.2.6, Table 5, which points to Annex J instead of I).
 Require the exact draft revision of each sample and independent known-answer samples before
-implementing field semantics.
+implementing field semantics. State from Annex I where the draft Basic fields start relative
+to the 64-one-bit preamble; the 2004 path keeps reading those bits as value 16383.
 
 Track [TEDS-Q014](../open-questions.md) by draft revision and ID in
 `draft-records`. The [tutorial](../ieee1451-4.md#tutorial-discrepancies-resolved)
@@ -33,6 +34,7 @@ example or a low ID alone cannot select the draft or supply its layout.
 ## Complete implementation work
 
 - Keep a separate historical-format selector outside the list of published edition tags.
+  It is not an edition: never accept it where an `Edition` is required (TEDS-D050).
   Apply the Annex I widths, which total 64 bits; the 63-bit total and 24-bit serial come
   from the tutorial.
   Preserve unresolved bytes and return unsupported when evidence is missing.

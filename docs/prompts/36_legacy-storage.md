@@ -44,10 +44,12 @@ application-register names; “legacy” stays for pre-2004 drafts (TEDS-D037).
   contradictory or unknown status explicit even on a valid checksum. Report unlocked
   data as outside 1451.4 (TEDS-S033, TEDS-D037).
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage` for offline
-  images and plans only. [Stage 72](72_legacy-register-adapter.md) supplies read-only
-  evidence through `TEDS::onewire`. Neither the core nor the adapter exposes a lock
-  operation. Only the owner may issue the explicit irreversible OneWireEEPROM command
-  after verifying the image.
+  images and plans only. They check only the edition and combined checksum of fixed arrays.
+  Add a bounded assembly step above them that validates span lengths, source identity,
+  generation and status before conversion. [Stage 72](72_legacy-register-adapter.md)
+  supplies read-only evidence through `TEDS::onewire`. Neither the core nor the adapter
+  exposes a lock operation. Only the owner may issue the explicit irreversible OneWireEEPROM
+  command after verifying the image.
 - Track draft revision and container provenance separately from the published Edition tags.
   Never infer a draft from DS2430A geometry or retry a failed current-format parse as a draft.
   Preserve unknown bytes even when no semantic view can be published.

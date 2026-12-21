@@ -25,8 +25,8 @@ template use `T + 69` logical bits, where T includes the 8-bit template ID.
 Account for physical checksum bytes separately (TEDS-S010). After extended selector 1, user
 data fills the remaining memory with no length or terminator, so spare bits are not free
 for a reader (Figure 7, 6.5, 7.4.12.1; TEDS-S012). Writers zero-fill the bits
-remaining after extended selector 1 and any user text (TEDS-D029). The
-[standards audit](../audit-2026-12-16-standards.md) lists body lengths for every template;
+remaining after extended selector 1 and any user text (TEDS-D029, TEDS-D064). The
+[standards audit](../audit-2026-12-16-standards.md) lists ID-inclusive template extents;
 the largest single-sensor record is Template 28 at 424 bits, 53 bytes (TEDS-S023). Under
 1451.4 the whole data memory belongs to the TEDS from address 0, with a checksum on
 every 32-byte page (5.1.2, 6.2.2, 6.3.1, TEDS-S030). Page subsets, partitions and
@@ -49,6 +49,11 @@ Keep disputed fields pending until confirmed.
   offline. The [adapter](39_storage-contract.md) supplies available
   mapped bits and compares them with required bits on a device. Reject overflow
   or an unresolved extent before writing.
+- For full 1451.4 output take an explicit storage description: profile,
+  complete data-memory page count and origin. `planPagedStorage` sees only a
+  page count. Reject a nonzero origin, a count below the declared complete
+  memory or an undeclared extent as 1451.4 before planning. Accept them only
+  under the separate profile (TEDS-D036).
 - Distinguish minimum size from full 1451.4 output. Use 75's terminal
   text and zero fill to the selected logical capacity, then `encodePagedImage`
   for every complete block, including unused pages. Never count the tail as

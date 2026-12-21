@@ -13,10 +13,10 @@ Provide bounded raw and scaled field operations with synthetic parameters only.
 
 ## Source audit
 
-Use stage 8's bit boundaries, `BitStream.h` and the [conventions](CONVENTIONS.md).
-No restricted source is required. Label synthetic field parameters non-normative.
-Stage 13 exercises them in descriptors. Stage 74 owns actual type codes,
-units and edition rules.
+Use the bit primitives reviewed in stage 8, `BitStream.h` and the
+[conventions](CONVENTIONS.md). No restricted source is required. Label synthetic field
+parameters non-normative. Stage 13 exercises them in descriptors. Stage 74 owns actual type
+codes, units and edition rules.
 
 ## Complete implementation work
 

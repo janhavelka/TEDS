@@ -19,7 +19,8 @@ Read docs/templates.md, docs/ieee1451-4.md and data/templates-1451-4-2004.json. 
 1451.4-2004 Annex A defines all three IDs in Tables A.2, A.3 and A.21 and their listings
 (TEDS-S023). Templates 26 and 43 each have an amplifier-only branch in which no attached
 transducer is specified (TEDS-S027). Phase correction appears in all three. The audit
-evaluates body lengths of 111–194, 112–240 and 111–252 bits, including the 8-bit ID. Keep
+evaluates template extents of 111–194, 112–240 and 111–252 bits including the 8-bit ID;
+each descriptor body is 8 bits shorter. Keep
 disputed fields pending until the relevant normative definition and permitted use are
 confirmed.
 

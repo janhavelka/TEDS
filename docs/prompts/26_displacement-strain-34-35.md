@@ -16,9 +16,9 @@ metadata as separate template definitions.
 ## Source audit
 
 Read docs/templates.md, docs/ieee1451-4.md and data/templates-1451-4-2004.json. Require the
-authorized 2004 field definitions, selectors and independent records for each sensor type.
-Keep disputed fields pending until the relevant normative definition and permitted use are
-confirmed.
+authorized 2004 field definitions (Tables A.11 and A.12 and their listings), selectors and
+independent records for each sensor type. Keep disputed fields pending until the relevant
+normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 

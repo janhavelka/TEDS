@@ -41,7 +41,8 @@ Stage 77 owns 2024 topology and module captures, neither of which gates this mod
 
 ## Verification and exit criteria
 
-Use independent envelope vectors for both shapes. Test every header cut,
+Use independent envelope vectors for both shapes. Annex Q images cannot supply
+the five-octet vectors (TEDS-D047). Test every header cut,
 wrong widths, length overflow, bad checksum, malformed tuple extent, unknown
 ordered tuples, unavailable metadata and short output. Prove content cannot
 switch editions, failed operations preserve outputs and the module builds

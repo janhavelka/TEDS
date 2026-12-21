@@ -49,7 +49,9 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
 - Use the page mapper for affected checksums. For 1451.4 require the whole
   memory from address 0, including zero payload and valid checksums on
   unused pages. Reject a required fill that would overwrite unapproved bits.
-  Never erase user data as padding.
+  Never erase user data as padding. Reject a region whose page checksum
+  covers bytes outside it, such as a DS2430A data page with its application
+  register (5.1.2, 6.2.2). No stage plans writes to application-register nodes.
 - Validate the complete result and show the final physical diff including checksums.
   Approval binds an immutable copy of the complete physical post-image and the ordered
   plan (TEDS-D054). [Stage 42](42_onewire-write.md) must compare readback byte for
@@ -75,7 +77,8 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
   changes require physical page 0 at data-memory address 0. Reject an unavailable page 0 or
   unsupported order, including any footprint that prevents separate page
   operations. Reject unknown footprints and any write footprint that includes
-  control, reserved or OTP bytes. Stage 42 uses the driver to read applicable
+  control, reserved or OTP bytes or touches a write-protected, add-only
+  (EPROM mode) or unknown-protection page. Stage 42 uses the driver to read applicable
   protection state before staging. Leave unit splitting and merging to the driver.
 - Budget working storage and the durable [owner record](../consumer-integration.md#identity-and-write-safety)
   separately from device capacity. Supply the target, original and approved bytes and
@@ -87,16 +90,17 @@ origins require a separate, explicitly selected non-1451.4 profile (TEDS-S030, T
 
 Run 128-byte and 512-byte cases with exact fit, a one-bit excess, a separate nonzero origin,
 an edit crossing a page boundary, protected checksum, unknown extension, nonzero padding,
-stale generation and insufficient backup. Check bit-for-bit preservation outside
-the authorized bit ranges and allowed checksums. Change the working buffer
-after approval and prove the approved copy stays unchanged. Check no-op,
-single-page multi-unit and multi-page plans,
-including edits to page 0 itself. Change only pages 2 and 3 and require both page 0
-operations. Deny each independently by permission, protection, allocation, power, time
-or wear, then deny the order. Include a partition missing physical page 0, a unit
-spanning pages that must be written separately and a wear budget sufficient for only
-one page 0 copy. Test a deadline that covers programming alone but expires
-during persistence. Reject each plan. Assert zero bus activity throughout.
+stale generation and insufficient backup. Check bit-for-bit preservation outside the
+authorized bit ranges and allowed checksums. Change the working buffer after approval and
+prove the approved copy stays unchanged. Check no-op, single-page multi-unit and multi-page
+plans, including edits to page 0 itself. Change only pages 2 and 3 and require both page 0
+operations, using a verified record whose editable content reaches those pages or, for the
+planner alone, a test-only fixture with independently approved ranges. Deny each
+independently by permission, protection, allocation, power, time or wear, then deny the
+order. Include a partition missing physical page 0, a unit spanning pages that must be
+written separately and a wear budget sufficient for only one page 0 copy. Test a deadline
+that covers programming alone but expires during persistence. Reject each plan. Assert zero
+bus activity throughout.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

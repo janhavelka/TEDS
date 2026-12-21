@@ -48,7 +48,8 @@ evidence. Use the actual pinned driver, including the test transport, for suppor
   with an unknown erased value, even with repeated reads and a valid ROM CRC.
   For delivered writers verify that known valid records remain editable
   under separate authorization.
-- Audit multi-node, application-register and draft paths independently when available.
+- Audit multi-node and application-register paths independently when available.
+  Stage 44 covers the offline draft path from 73.
   Prove read-only paths cannot escalate. Inspect both public APIs and command traces.
   Neither the core nor adapter exposes a lock operation, stage 72 is read-only and
   no test locks a device. Run isolated provider and disabled builds.

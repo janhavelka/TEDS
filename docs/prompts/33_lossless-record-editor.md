@@ -29,7 +29,7 @@ until the relevant normative definition and permitted use are confirmed.
   unchanged bytes directly, including opaque spans and unused bits.
   Require no edit admission or re-encoding for unchanged export.
 - Derive the authorized bit ranges from the original field occurrences.
-  Expose these ranges with a successful edit for 41. Compare positions
+  Expose these ranges with a successful edit for stage 41's maintenance plan. Compare positions
   and values outside them. Reject shifts even across identical bits.
 - Preflight permissions, field validity, precision loss, branch changes, capacity, scratch and
   overlap. Reject edits that could relocate or overwrite unresolved data. Keep physical

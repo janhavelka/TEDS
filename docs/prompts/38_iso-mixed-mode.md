@@ -27,7 +27,7 @@ both tags (TEDS-D039, TEDS-D059).
 - Record [parity inputs](../reports/index.md#parity-inputs) for stage 8 even
   for raw parity alone. For each additional operation identify the matching
   IEEE output, revision, report digest, direction and independent paired tests.
-  Use 10 for identity, 74–76 and 14 for the reviewed core, 24 for compilation,
+  Use 10 for identity, 74–76 and 14 for the reviewed core, 23–24 for TDL,
   31–33 for extensions, sizing or editing, and 36 or 37 for special mappings.
 - For a template body include stage 14, its template producer and the exact
   [handoff](HANDOFFS.md#template-evidence) for each tested branch and direction.
@@ -39,7 +39,10 @@ both tags (TEDS-D039, TEDS-D059).
 - Map obligations to raw layout, templates, storage and interface roles.
   Share verified internals per operation and direction. Preserve the ISO
   tag at the boundary and in definition lookup. Avoid an edition-wide
-  alias that would enable unpaired readers, writers or mappings.
+  alias that would enable unpaired readers, writers or mappings. Map each
+  public entry point to the guarded helpers it calls, such as
+  `inspectPrefixBits` to `isOrdinaryManufacturerId` and `decodeBasicRaw`.
+  Qualifying one operation must not enable an unqualified public helper.
 - Capture the clause differences above and permitted templates. Carry unsupported regions
   unchanged and track each missing definition as an open obligation.
 
@@ -54,11 +57,13 @@ Keep unpaired features disabled under the ISO tag. Test raw parity with
 template support omitted. When testing a template, also exercise a branch
 with only one direction paired.
 
-Run independent ISO vectors. Reject objectively invalid fields or conflicting explicit
-metadata under the selected edition. When the same bytes are legal in both editions, retain
-the caller’s selection, apply only its semantics and record the original provenance. Do not
-promise automatic detection of a wrong label or retry with another edition. Cite the
-TEDS-S060 text comparison as equivalence evidence; it does not replace ISO vectors.
+Run ISO-labelled vectors produced independently of the IEEE set. Without them keep the ISO
+claim open; IEEE vectors run under both tags show dispatch only. Reject objectively invalid
+fields or conflicting explicit metadata under the selected edition. When the same bytes are
+legal in both editions, retain the caller’s selection, apply only its semantics and record
+the original provenance. Do not promise automatic detection of a wrong label or retry with
+another edition. Cite the TEDS-S060 text comparison as equivalence evidence; it does not
+replace ISO vectors.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

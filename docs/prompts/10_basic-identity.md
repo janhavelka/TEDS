@@ -21,16 +21,20 @@ and Table 9 (p. 35): 32 codes, space, A–Z, comma, period, slash, underscore an
 (TEDS-S013). Table 2 limits the version letter to A–Z while the Annex J example uses a
 space. The raw API keeps any Chr5 code; semantic decoding reports a letter outside A–Z as a
 warning, not a failure, and semantic encoding accepts A–Z only (TEDS-D030). IEEE maintains
-the manufacturer list (6.3.1, Annex J); require its reviewed revision. Keep disputed fields
+the manufacturer list (6.3.1, Annex J). A registration lookup requires its reviewed
+revision; numeric identity decoding does not. Keep disputed fields
 pending until the relevant normative definition and permitted use are confirmed.
 
 ## Complete implementation work
 
-- Reuse `isOrdinaryManufacturerId`, `decodeBasicRaw` and `encodeBasicRaw`.
-  Keep offsets and widths in `BasicTEDS.cpp`. Layer semantic checks and a
-  reusable Chr5 mapping over the raw values. Retain the five-bit code and
-  expose a character only where defined. Keep the raw model, version and
-  serial available separately even when semantic validation fails.
+- Reuse `isOrdinaryManufacturerId`, `decodeBasicRaw` and `encodeBasicRaw`. Keep offsets and
+  widths in `BasicTEDS.cpp`. `Prefix.cpp` repeats the 14-bit selector width and 64-bit
+  extent; share them from one internal source. Put semantic identity and the Chr5 table in a
+  separate source file so a raw prefix client links neither. Add it to
+  `cmake/TEDSSources.cmake` and both package manifests. Layer semantic checks and a reusable
+  Chr5 mapping over the raw values. Retain the five-bit code and expose a character only
+  where defined. Keep the raw model, version and serial available separately even when
+  semantic validation fails.
 - Separate field validity, registration evidence and sensor authenticity. Keep lookups
   optional and offline. Leave special layouts outside the ordinary sensor path.
 - Validate the full request before generating identity bytes. Keep raw APIs available for

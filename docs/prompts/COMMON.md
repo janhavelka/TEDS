@@ -58,8 +58,9 @@ capability tests. A release tag is required only for bench firmware.
 Every claimed class requires its prerequisites and applicable inputs,
 including on unfinished reports.
 
-An audit's `audits` list names possible subjects. Review every completed
-subject, verified portion and verified member of a partial template group.
+An audit's `audits` list names possible subjects. Review every subject whose
+report lists evidence classes, including blocked, failed or closed reports,
+and every verified portion and verified member of a partial template group.
 Record [passing results](../reports/index.md#passing-results) for each
 `minimum_review` check. Include subject references, exclusions, gaps and
 template handoffs in the [report](../reports/index.md#audit-scope). Stage 67 reviews

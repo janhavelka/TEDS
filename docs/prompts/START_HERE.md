@@ -7,7 +7,8 @@ For a fresh sequence begin at [stage 1](1_ecosystem-core-audit.md).
 For an existing run, check [progress](PROGRESS.md) and the linked reports.
 
 The offline baseline ends at 8. Stages 11–13 use non-normative synthetic data.
-Stages 9–10 and 74–76 require the reviewed 2004 sources. Stage 15 is the first bridge implementation.
+Stage 9 needs the reviewed 2004 text; 10 and 74–76 also need independent
+mixed-mode vectors. Stage 15 is the first bridge implementation.
 Missing normative text leaves dependent codecs open. Continue independent
 storage, tooling and consumer work with verified inputs.
 
@@ -17,7 +18,9 @@ Select `docs/prompts`. Refresh saved selections if they still point to the
 completed [preparation work](AUDIT.md). With AgentCore 0.6.1 check the
 following before confirming the selection.
 
-1. Compare the proposed files with `python scripts/check_promptset.py --next`,
+1. Stages 1–8 ran without AgentCore trailers. Deselect every COMPLETE stage
+   and start at the `--next` candidate.
+   Compare the proposed files with `python scripts/check_promptset.py --next`,
    [progress](PROGRESS.md) and actual reports. AgentCore reads array order
    and Git trailers. It does not evaluate external inputs, alternative
    prerequisites, template handoffs or stale downstream reviews. Queue only
@@ -26,7 +29,8 @@ following before confirming the selection.
 2. Check the branch, upstream and all local changes. The runner stages every
    change after a session, including failures, and may push earlier commits.
    Keep unrelated work out of runner commits. Use a scoped manual run when
-   other changes are present. Never discard concurrent edits.
+   other changes are present or another agent may edit the worktree
+   during the session. Never discard concurrent edits.
 3. During the session leave commits and pushes to AgentCore. Verify new
    files with the [source inventory procedure](VERIFICATION.md#plan-documentation-and-package-inventory).
    Record a partial or blocked result when inputs are missing. Never mark
@@ -67,12 +71,15 @@ review the diff, run applicable checks, update its report and linked records,
 then stop at the checkpoint. Record a precise blocker if work cannot finish.
 ~~~
 
-## Review the foundation only
+## Re-audit the foundation
+
+Stages 1–4 are COMPLETE. Use this only for a fresh review that leaves
+their progress unchanged unless it finds stale evidence.
 
 ~~~text
-Work in TEDS. Execute only prompts 1–4 using docs/prompts/COMMON.md.
-Review the original sources and existing foundation. Produce the comparison,
-evidence and independent review records. Stop before implementation prompt 5.
+Work in TEDS. Re-audit prompts 1–4 using docs/prompts/COMMON.md.
+Review the original sources and existing foundation against their reports.
+Reopen a stage only for confirmed stale evidence. Stop before prompt 5.
 ~~~
 
 For a specific range, name the stage IDs and apply the same dependency rules.

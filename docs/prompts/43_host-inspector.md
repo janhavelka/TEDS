@@ -26,7 +26,9 @@ stages delivered so far and the virtual format adapter if available.
   Add named containers through 35's `virtual-containers` and semantic identity
   through 10. For template inspection consume 13's `decoded-result-v1` and
   the exact verified [decode handoff](HANDOFFS.md#template-evidence).
-- Accept explicit edition, layout, bit count and source. Report available identity, integrity,
+- Accept explicit edition, layout, bit count and source, plus the
+  [CLI contract](CLI_CONTRACT.md)'s 1451.0 metadata and draft selector when
+  those codecs are available. Report available identity, integrity,
   exact stop offset, unknowns, decoded units and capacity without applying calibration. Keep
   raw and validated outputs distinct.
 - For edits and dry runs require 33's `lossless-record-editor` on the selected

@@ -36,7 +36,8 @@ path once a test shows identical results under both tags (TEDS-D039, TEDS-D059).
 Before sharing each operation, run the same independent positive and malformed
 vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
 statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
-Keep unpaired features disabled under the ISO tag.
+Keep unpaired features disabled under the ISO tag. Parity needs ISO-labelled vectors
+produced independently of the IEEE set; IEEE vectors under both tags show dispatch only.
 
 Use independently captured blocks per edition. Test a missing channel, duplicate identity,
 malformed text length, unknown extension, truncated final block and failed edits. Confirm that

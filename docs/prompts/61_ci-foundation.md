@@ -22,8 +22,9 @@ evidence where present.
   report. Match the exact revision, tool pins, client results and
   [two archive digests](../reports/index.md#remote-checkpoints) from the
   PlatformIO and ESP-IDF jobs. Keep the report digest in `distribution_sha256`
-  separate from `archive_sha256` and `component_sha256`. Repeat 71 before 61
-  if either archive or the tested revision changes.
+  separate from `archive_sha256` and `component_sha256`. Packing is not
+  byte-reproducible, so take both digests from 71's recorded run. A new run
+  requires repeating 71 on that run before 61.
 - Preserve current native, sanitizer, metadata, distribution and target checks. CI
   includes a 32-bit host build and Clang (TEDS-D055). Register the new fixture and
   negative tests with explicit inputs. Keep licensed data, proprietary editors

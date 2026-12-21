@@ -34,14 +34,14 @@ confirmed.
   reviewed stage 14 binding. Check the revision after lookup by edition,
   owner and template ID. Reject ambiguity and conflicting registrations.
   Never allocate a purported IEEE identity locally.
-- Supply stage 75 with the manufacturer template ID width from the
-  reviewed owner's description file (7.2.2). Stop before an unproven ID.
-  For 16382 require the caller's user definition and matching validation
-  code, including at a special start. Emit 16382 only on an explicit user
-  path (TEDS-D027).
+- Supply stage 75 with the manufacturer template ID width from the reviewed owner's
+  description file (7.2.2). Stop before an unproven ID. For 16382 require the caller's user
+  definition, supplied as a Descriptor v1 compiled on the host by stage 24 or a reviewed
+  transcription, and its matching validation code, including at a special start. Never parse
+  TDL in the portable library. Emit 16382 only on an explicit user path (TEDS-D027).
 - Decode and encode reviewed manufacturer and user sections with their
   access rules. Reuse [stage 75](75_selector-binding.md) for all framing,
-  termination, 7-bit text, residual bits and padding (TEDS-D029). Preserve
+  termination, 7-bit text, residual bits and padding (TEDS-D029, TEDS-D064). Preserve
   original bytes for unsupported sections.
 - Permit traversal beyond opaque content only when the reviewed framing independently proves
   the next boundary. Keep lookup offline.
@@ -58,6 +58,9 @@ lengths, special endings and embedded selector-like bits. Exercise a
 manufacturer template ID whose width differs from eight bits, a missing
 or mismatched user definition or code and nonempty user text before
 zero fill. Use isolated synthetic cases for mechanism tests where needed.
+Enabling a production manufacturer or user definition also needs the
+`tdl-files` input; without it deliver the mechanism and record that
+definition as blocked.
 Verify opaque records export byte-for-byte
 without silent conversion.
 

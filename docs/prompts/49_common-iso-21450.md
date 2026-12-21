@@ -20,7 +20,9 @@ ISO/IEC/IEEE 21450:2010 text and corrections. A direct comparison now exists (TE
 IEEE pages and adds a participants annex. Corrigenda were not checked. Cite this text
 comparison as equivalence evidence; it does not replace ISO-labelled vectors. 21450 shares
 the IEEE 1451.0-2007 codec; its tag stays distinct as provenance and is accepted on the
-same code path once a test shows identical results under both tags (TEDS-D039, TEDS-D059).
+same code path once ISO-labelled vectors, produced independently of the IEEE vectors, give
+identical results under both tags (TEDS-D039, TEDS-D059). IEEE vectors run through shared
+code show only dispatch and provenance handling.
 
 ## Complete implementation work
 

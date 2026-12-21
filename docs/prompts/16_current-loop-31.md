@@ -17,8 +17,9 @@ between electrical current and the physical quantity it represents.
 
 Review docs/templates.md, docs/ieee1451-4.md and data/templates-1451-4-2004.json with the
 2004 current-loop definition in Table A.8 and its Annex A listing. Units differ by branch
-(TEDS-S027): electrical precision Case 0 assigns 4 and 20 mA as constants that read no
-TEDS bits; Case 1 stores 32-bit Single values in A. The 6-bit physical measurand defines
+(TEDS-S027): the 4–20 mA branch assigns 4 and 20 mA as constants that read no
+TEDS bits; the full-precision branch stores 32-bit Single values in A. Take case
+numbers and any other branches from the listing. The 6-bit physical measurand defines
 codes 0–45 only (TEDS-S028). Derive independent expected encodings. Keep disputed fields
 pending until the relevant normative definition and permitted use are confirmed.
 

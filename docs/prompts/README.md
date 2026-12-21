@@ -4,7 +4,8 @@ Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual 
 
 Begin with [START_HERE.md](START_HERE.md). The 77 prompts follow the
 `prompts` array in [SEQUENCE.json](SEQUENCE.json). IDs are stable. Use the
-first eligible unfinished stage, preserving open evidence requirements.
+first eligible NOT_STARTED or PARTIAL stage, preserving open evidence
+requirements. Revisit BLOCKED stages under [COMMON](COMMON.md#checkpoint-and-resume-rules).
 See [progress](PROGRESS.md) for stage status and the
 [architecture review](AUDIT.md#architecture-review-20-december-2026)
 for the design changes and remaining limits.
@@ -76,7 +77,7 @@ Check the actual capability, evidence and external conditions in the prompt.
 | 27 | [Implement temperature sensor templates 36 through 38](27_temperature-36-38.md) | 14 | software |
 | 28 | [Implement acceleration and force templates 25, 26 and 43](28_dynamic-force-25-26-43.md) | 14 | software |
 | 29 | [Implement microphone templates 27 through 29](29_acoustic-27-29.md) | 14 | software |
-| 30 | [Audit template coverage and the TDL compiler](30_audit-template-catalogue.md) | 18, 22, 24 | audit |
+| 30 | [Audit template coverage and the TDL compiler](30_audit-template-catalogue.md) | 18, 22 | audit |
 | 31 | [Handle registered extensions, manufacturer sections and user data](31_extensions-user-data.md) | 14 | software |
 | 32 | [Measure complete logical records before encoding](32_exact-record-sizing.md) | 14 + template (sensor) | software |
 | 33 | [Edit and re-encode complete logical records offline](33_lossless-record-editor.md) | 32 | software |
@@ -159,14 +160,14 @@ The [release check](VERIFICATION.md#release-scope) runs separately from 67.
 | Gate 27 | 1451-4-2004, mixed-vectors | — | — | — |
 | Gate 28 | 1451-4-2004, mixed-vectors | — | — | — |
 | Gate 29 | 1451-4-2004, mixed-vectors | — | — | — |
-| Gate 30 | 1451-4-2004, mixed-vectors | 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 | member-coverage, tdl-compiler | — |
+| Gate 30 | 1451-4-2004, mixed-vectors | 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 | member-coverage | — |
 | Gate 31 | 1451-4-2004, mixed-vectors | — | — | — |
 | Gate 32 | 1451-4-2004, mixed-vectors | — | — | — |
 | Gate 33 | 1451-4-2004, mixed-vectors | — | — | — |
 | Gate 34 | 1451-4-2004, mixed-vectors | 3, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 | catalogue, extensions, sizing, editing | — |
 | Gate 35 | virtual-container | — | — | — |
 | Gate 36 | 1451-4-2004, ds2430a | — | — | — |
-| Gate 73 | draft-records | — | — | — |
+| Gate 73 | 1451-4-2004, draft-records | — | — | — |
 | Gate 37 | 1451-4-2004, node-list | — | — | — |
 | Gate 38 | 1451-4-2004, 21451-4-2010, iso-mixed-vectors | — | — | — |
 | Gate 39 | onewire-profile | — | — | — |
@@ -194,10 +195,10 @@ The [release check](VERIFICATION.md#release-scope) runs separately from 67.
 | Gate 58 | bridge-editors | — | — | — |
 | Gate 59 | template-editors | — | — | — |
 | Gate 61 | remote-ci | — | — | Required |
-| Gate 62 | onewire-driver, reference-reader, bench-class-2, onewire-tag, target-sdk | — | — | — |
-| Gate 63 | onewire-driver, reference-reader, bench-maintenance, onewire-tag, target-sdk | — | — | — |
+| Gate 62 | 1451-4-2004, onewire-driver, reference-reader, bench-class-2, onewire-tag, target-sdk | — | — | — |
+| Gate 63 | onewire-driver, driver-write, reference-reader, bench-maintenance, onewire-tag, target-sdk | — | — | — |
 | Gate 64 | 1451-4-2004, onewire-driver, reference-reader, bench-class-1, onewire-tag, target-sdk | — | — | — |
-| Gate 65 | onewire-driver, reference-reader, bench-multi, onewire-tag, target-sdk | — | — | — |
+| Gate 65 | onewire-driver, driver-multi, reference-reader, bench-multi, onewire-tag, target-sdk | — | — | — |
 | Gate 66 | bench-records | 40, 57, 58, 59, 60, 62, 63, 64, 65 | reader-captures, firmware-binding | — |
 | Gate 67 | — | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 73, 37, 38, 39, 40, 68, 72, 41, 42, 69, 43, 44, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 71, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 | storage-verdict, edition-verdict, packaging, consumer-handoff | — |
 
