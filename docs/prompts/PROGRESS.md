@@ -11,7 +11,7 @@ stable even where a later addition appears earlier in the sequence.
 | [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | COMPLETE [report](../reports/prompt_2.md) |
 | [3](3_evidence-register.md) | Build a clause and independent fixture register | COMPLETE [report](../reports/prompt_3.md) |
 | [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | COMPLETE [report](../reports/prompt_4.md) |
-| [5](5_primitive-boundaries.md) | Harden the bit stream and partial reader | NOT_STARTED |
+| [5](5_primitive-boundaries.md) | Harden the bit stream and partial reader | PARTIAL [report](../reports/prompt_5.md) |
 | [6](6_snapshot-safety.md) | Test source lifetime and replacement throughout capture | NOT_STARTED |
 | [7](7_raw-image-safety.md) | Preserve raw images and prove physical capacity arithmetic | NOT_STARTED |
 | [8](8_audit-raw-foundation.md) | Review offline robustness and fault coverage | NOT_STARTED |

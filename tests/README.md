@@ -41,9 +41,18 @@ It injects a short success, an impossible count, a source change and distinct
 read failures. Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
 Both prefix entry points preserve each raw ID from 0 to 255 and its stop,
-flagging IDs below 25 or above 43 (Table A.1). Other selectors, early truncation,
-every special first value with 13 and 14 bits and all nonmatching edition
-tags are tested. A special value stops at bit 14 (IEEE 1451.4-2004, Table 4).
+flagging IDs below 25 or above 43 (Table A.1). Every other successful stop
+clears the flag. Empty input truncates at bit zero. An all-zero page passes
+the checksum and its payload stops at the special value zero.
+
+For all 16,384 first values, place the low eight bits in byte zero and
+the high six in byte one. Set bits 14–63 to one. The raw fields after the
+first value are therefore 32767, 31, 63 and 16777215. Check both raw
+decoders and compare the guarded encoder output with those eight bytes.
+At 13 bits the first field is incomplete. At 14 bits the 19 special values
+stop (IEEE 1451.4-2004, Table 4). Values 17–16381 still need the model at
+bit 14. At 64 bits these ordinary values stop before selector 3 in the
+backing buffer. These synthetic patterns imply no registered identity.
 The [consumer](../examples/consumer/src/InspectExample.h) uses 0x94 for template 37.
 These vectors exercise prefix extraction only. They are not complete sensors.
 

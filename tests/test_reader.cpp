@@ -243,44 +243,118 @@ void testPrefix() {
     }
     for (std::uint8_t ds : {std::uint8_t{1}, std::uint8_t{2}, std::uint8_t{3}}) {
         raw[8] = ds;
-        check(inspectPrefix({edition,{raw,9}},p).status == Status::Ok &&
-              p.stop == PrefixStop::OtherSelector && p.selector == ds &&
-              !p.templateIdOutOfRange && p.templateId == 0 && p.consumedBits == 66, "opaque selector");
+        for (bool bitLimit : {false, true}) {
+            p.templateId = 255;
+            p.templateIdOutOfRange = true;
+            const auto outcome = bitLimit ? inspectPrefixBits(edition, {{raw, sizeof(raw)}, 66}, p)
+                                          : inspectPrefix({edition, {raw, 9}}, p);
+            check(outcome.status == Status::Ok && p.stop == PrefixStop::OtherSelector &&
+                  p.selector == ds && !p.templateIdOutOfRange && p.templateId == 0 &&
+                  p.consumedBits == 66, "opaque selector clears old template");
+        }
     }
-    raw[0] = raw[1] = raw[8] = 0;
-    check(inspectPrefix({edition,{raw,9}},p).status == Status::Ok &&
-          p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14,
-          "reserved manufacturer blocks ordinary template path");
-    // IEEE 1451.4-2004, Table 4: every value outside 17-16381 is a special
-    // use selector. The bits after it are not model, version or serial.
+
+    const Page32 zeroPage{};
+    Payload31 payload{};
+    payload.fill(0xFF);
+    check(decodePage(edition, zeroPage, payload).status == Status::Ok && payload == Payload31{},
+          "all-zero page passes the additive checksum");
+    const Bytes zeros{payload.data(), payload.size()};
+    for (bool bitLimit : {false, true}) {
+        p.templateId = 255;
+        p.templateIdOutOfRange = true;
+        const auto empty = bitLimit ? inspectPrefixBits(edition, {zeros, 0}, p)
+                                    : inspectPrefix({edition, {zeros.data, 0}}, p);
+        check(empty.status == Status::Truncated && empty.bitOffset == 0 && empty.index == 0 &&
+              p.templateId == 255 && p.templateIdOutOfRange, "empty input preserves result");
+        const auto outcome = bitLimit ? inspectPrefixBits(edition, {zeros, 74}, p)
+                                      : inspectPrefix({edition, zeros}, p);
+        check(outcome.status == Status::Ok && p.stop == PrefixStop::SpecialManufacturer &&
+              p.basic.manufacturerId == 0 && p.consumedBits == 14 && p.templateId == 0 &&
+              !p.templateIdOutOfRange, "zero checksum does not establish ordinary identity");
+    }
+}
+
+bool sameBasic(const BasicRaw& a, const BasicRaw& b) {
+    return a.manufacturerId == b.manufacturerId && a.modelNumber == b.modelNumber &&
+           a.versionLetterCode == b.versionLetterCode && a.versionNumber == b.versionNumber &&
+           a.serialNumber == b.serialNumber;
+}
+
+void testManufacturerPatterns() {
+    constexpr auto edition = Edition::Ieee1451_4_2004;
+    // Fill bits 14-63 with ones. The next byte starts with selector 3.
     std::uint8_t node[]{0,0,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};
+    const Bytes bytes{node, sizeof(node)};
+    const Prefix previous{{65535, 1, 2, 3, 4}, PrefixStop::StandardTemplate, 74, 2, 255, true};
+    const auto unchanged = [&previous](const Prefix& p) {
+        return sameBasic(p.basic, previous.basic) && p.stop == previous.stop &&
+               p.consumedBits == previous.consumedBits && p.selector == previous.selector &&
+               p.templateId == previous.templateId &&
+               p.templateIdOutOfRange == previous.templateIdOutOfRange;
+    };
     for (unsigned value = 0; value < 16384; ++value) {
-        if (value == 17) value = 16382;
+        const auto before = failures;
         node[0] = static_cast<std::uint8_t>(value);
         node[1] = static_cast<std::uint8_t>(0xC0u | (value >> 8));
-        p = Prefix{};
-        p.templateId = 99;
-        check(inspectPrefixBits(edition, {{node,sizeof(node)}, 13}, p).status == Status::Truncated &&
-              p.templateId == 99, "thirteen bits cannot classify the first value");
-        check(inspectPrefix({edition,{node,2}}, p).status == Status::Ok &&
-              p.stop == PrefixStop::SpecialManufacturer && p.basic.manufacturerId == value &&
-              p.basic.modelNumber == 0 && p.basic.versionLetterCode == 0 &&
-              p.basic.versionNumber == 0 && p.basic.serialNumber == 0 &&
-              p.selector == 0 && p.templateId == 0 && p.consumedBits == 14,
-              "special value publishes no Basic fields");
-        check(inspectPrefix({edition,{node,sizeof(node)}}, p).status == Status::Ok &&
-              p.consumedBits == 14 && p.basic.serialNumber == 0,
-              "special value ignores following bits");
+        const BasicRaw expected{static_cast<std::uint16_t>(value), 32767, 31, 63, 0xFFFFFF};
+        std::array<std::uint8_t, 10> encoded{};
+        encoded.fill(0xA5);
+        check(encodeBasicRaw(edition, expected, {encoded.data() + 1, 8}).status == Status::Ok &&
+              encoded.front() == 0xA5 && encoded.back() == 0xA5 &&
+              std::equal(node, node + 8, encoded.begin() + 1), "raw identity bytes and guards");
+
+        // IEEE 1451.4-2004 Table 4 applies to inspection only.
+        const bool ordinary = value >= 17 && value <= 16381;
+        bool classified = !ordinary;
+        check(isOrdinaryManufacturerId(edition, expected.manufacturerId, classified) == Status::Ok &&
+              classified == ordinary, "manufacturer numeric range");
+        auto p = previous;
+        const auto shortId = inspectPrefixBits(edition, {bytes, 13}, p);
+        check(shortId.status == Status::Truncated && shortId.bitOffset == 0 && shortId.index == 0 &&
+              unchanged(p), "thirteen bits cannot classify identity");
+        for (bool bitLimit : {false, true}) {
+            BasicRaw fields{};
+            const auto decoded = bitLimit ? decodeBasicRaw(edition, {bytes, 64}, fields)
+                                          : decodeBasicRaw({edition, bytes}, fields);
+            check(decoded.status == Status::Ok && sameBasic(fields, expected),
+                  "raw layout retains all patterns");
+            p = previous;
+            const auto first = bitLimit ? inspectPrefixBits(edition, {bytes, 14}, p)
+                                        : inspectPrefix({edition, {node, 2}}, p);
+            if (ordinary) {
+                check(first.status == Status::Truncated && first.bitOffset == 14 && first.index == 1 &&
+                      unchanged(p), "ordinary ID needs model bits");
+                const auto basic = bitLimit ? inspectPrefixBits(edition, {bytes, 64}, p)
+                                            : inspectPrefix({edition, {node, 8}}, p);
+                check(basic.status == Status::Ok && p.stop == PrefixStop::BasicOnly &&
+                      p.consumedBits == 64 && sameBasic(p.basic, expected) && p.selector == 0 &&
+                      p.templateId == 0 && !p.templateIdOutOfRange, "Basic ignores trailing selector");
+            } else {
+                const auto special = [&p, value] {
+                    return p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14 &&
+                           sameBasic(p.basic, BasicRaw{static_cast<std::uint16_t>(value)}) &&
+                           p.selector == 0 && p.templateId == 0 &&
+                           !p.templateIdOutOfRange;
+                };
+                check(first.status == Status::Ok && special(), "only special value published");
+                p = previous;
+                const auto full = bitLimit ? inspectPrefixBits(edition, {bytes, 74}, p)
+                                           : inspectPrefix({edition, bytes}, p);
+                check(full.status == Status::Ok && special(), "special value ignores following bits");
+            }
+        }
+        if (failures != before) {
+            std::fprintf(stderr, "First failing manufacturer pattern: %u\n", value);
+            return;
+        }
     }
-    node[0] = 17;
-    node[1] = 0xC0;
-    check(inspectPrefix({edition,{node,2}}, p).status == Status::Truncated,
-          "ordinary manufacturer still needs 64 bits");
 }
 } // namespace
 
 int main() {
     testRead();
     testPrefix();
+    testManufacturerPatterns();
     return failures == 0 ? 0 : 1;
 }
