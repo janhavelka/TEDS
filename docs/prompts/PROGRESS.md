@@ -13,7 +13,7 @@ stable even where a later addition appears earlier in the sequence.
 | [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | COMPLETE [report](../reports/prompt_4.md) |
 | [5](5_primitive-boundaries.md) | Harden the bit stream and partial reader | COMPLETE [report](../reports/prompt_5.md) |
 | [6](6_snapshot-safety.md) | Test source lifetime and replacement throughout capture | COMPLETE [report](../reports/prompt_6.md) |
-| [7](7_raw-image-safety.md) | Preserve raw images and prove physical capacity arithmetic | PARTIAL [report](../reports/prompt_7.md) |
+| [7](7_raw-image-safety.md) | Preserve raw images and prove physical capacity arithmetic | COMPLETE [report](../reports/prompt_7.md) |
 | [8](8_audit-raw-foundation.md) | Review offline robustness and fault coverage | NOT_STARTED |
 | [11](11_scalar-codecs.md) | Build bounded scalar conversion mechanisms | NOT_STARTED |
 | [12](12_section-grammar.md) | Build bounded section traversal mechanisms | NOT_STARTED |

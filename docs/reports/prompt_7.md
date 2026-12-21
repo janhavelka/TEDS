@@ -3,13 +3,39 @@
 | Field | Value |
 | --- | --- |
 | Stage | 7 |
-| Status | PARTIAL |
-| Revision | 00f89b4397cd1d80e3da6cd6e986dc5c04dd6341 |
+| Status | COMPLETE |
+| Revision | 1aaf6465743465ef625c8bed8f3bd88098bad867 |
 | Outputs | `raw-image-safety` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, acceptance, 2026-12-21
+
+The wrapper verified main and origin/main at `1aaf6465`. Acceptance
+receipt `20261221-054335-acceptance-22572` passed all nine checks on
+that clean commit. Release CTest passed foundation, reader, boundaries
+and consumers (4/4) with GCC 15.1.0, CMake 4.0.1 and Ninja 1.12.1.
+The offline example reported model 9029, serial 11259375, Chr5 code 18
+and 84 free bytes for 40 logical bytes.
+
+Git whitespace, prompt selection, repository validation (1,931 links),
+781 prompt checks and repository regressions passed. Separately,
+`python -B tests/test_host_runner.py` passed the path, registration and
+failure propagation checks with Python 3.12.10.
+
+All six jobs in [push run 50730085571](https://github.com/janhavelka/TEDS/actions/runs/50730085571)
+passed. Each job log identifies the accepted commit.
+
+| Job | Result |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50730085571/job/156541743127) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4 and ASan/UBSan 3/3. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50730085571/job/156541743204) | GCC 13.3.0 with `-m32`, 4/4. |
+| [Clang](https://github.com/janhavelka/TEDS/actions/runs/50730085571/job/156541742795) | Clang 18.1.3, 4/4. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50730085571/job/156541743101) | Doxygen 1.9.8 built the public API guide. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50730085571/job/156541743221) | Core 6.1.19 passed native, isolated distribution and Arduino ESP32-S3 build checks. |
+| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50730085571/job/156541743153) | IDF 6.1.1 at `051e4c4e` passed the component check and built isolated ESP32-S2, S3, P4 and S31 consumers. |
 
 ### Phase c, 2026-12-21
 
@@ -169,6 +195,20 @@ the worked 74-bit prefix before refreshing the three affected
 
 ## Review
 
+### Acceptance review, 2026-12-21
+
+Reread prompt 7 against the integrated changes. Only the reader guide,
+this report and its index changed from `00f89b43` to `1aaf6465`.
+Two fresh parallel reviews found no remaining defect. One verified the
+corrected export reference against the complete snapshot copy, selected
+windows and paired corruptions. The other confirmed the span counts,
+capacity limits, one-page parity, register fixture and clean receipt.
+The separate host runner and CI checks above cover the receipt's omissions.
+
+Rechecked the six stage 4 hashes, shared test pins for stages 5–7 and
+all 16 comparison paths with their four MIT notices. The phase b
+comparison results and permission limits still apply.
+
 ### Independent review, 2026-12-21
 
 Two concurrent read-only reviews covered `3228617f..00f89b43`.
@@ -221,6 +261,8 @@ test registration or D055 inventory change.
 
 ## Next action
 
-Phase d must verify the wrapper's clean acceptance receipt and push CI
-for the commit containing these documentation changes. Keep lock and
-status evidence with stage 36. All 65 product gaps remain open.
+Verify the wrapper's closure commit and push separately. [Stage 8](../prompts/8_audit-raw-foundation.md)
+reviews raw images alongside primitive boundaries and snapshot safety.
+Stage 36 owns lock and status evidence and stage 43 owns file export.
+All 65 product gaps remain open. No physical, interoperability or
+conformance claim.
