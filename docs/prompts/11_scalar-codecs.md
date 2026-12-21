@@ -23,8 +23,9 @@ codes, units and edition rules.
 - Use `readUnsigned` and `writeUnsigned` for packed codes. Keep conversions
   in small internal functions with explicit widths, scales, units and
   exclusions. Cover integer, floating-point, linear and geometric cases.
-  Preserve original codes. Keep synthetic parameters in tests. Stage 74
-  supplies reviewed parameters to these same functions.
+  Round to the code whose decoded value is nearest, ties to even, on both
+  scales (TEDS-D066). Preserve original codes. Keep synthetic parameters in
+  tests. Stage 74 supplies reviewed parameters to these same functions.
 - Bound character spans, counts and enumeration lookups. Report unsupported formats,
   non-finite inputs, representability and quantization loss without clamping.
 - Preflight every read and write against meaningful bits, numeric range and capacity.

@@ -57,10 +57,14 @@ If the pin changes, repeat stage 40 before accepting the write results.
 - After each durable acknowledgement revalidate the lease, binding, both
   generations, authority, protection, cancellation, deadline and budgets.
   Include persistence time. Before a dispatch confirm the full unit still
-  matches this step's preimage. After an outcome compare it with the verified
-  post-state instead. Require the driver's final conditional comparison before skipping
-  or staging. For repeated units use the last verified bytes, including the
-  temporary page 0. Keep persistence outside the protected driver interval.
+  matches this step's preimage. After a verified write or proven skip
+  compare it with the verified post-state instead. After any other outcome
+  stop without a deciding read. Only the
+  [DS24B33 recovery](../consumer-integration.md#driver-handoff-and-recovery)
+  may continue, under its own conditions. Require the driver's final
+  conditional comparison before skipping or staging. For repeated units use
+  the last verified bytes, including the temporary page 0. Keep persistence
+  outside the protected driver interval.
 - For multiple pages write the planned invalid page 0. Match the complete readback to
   that temporary page and confirm checksum failure before touching other pages.
   Apply the driver's read evidence rule to every intermediate check.
@@ -73,7 +77,7 @@ If the pin changes, repeat stage 40 before accepting the write results.
   (TEDS-D054). Check integrity and independently validate formatted images.
   Never compare with a digest or recomputed image.
   Only the owner may durably close and retire the backup after verified completion
-  with no uncertain effects.
+  with no uncertain effects. Retire it only after the close is acknowledged.
 - Block admission while pending or if an expected record is missing or unreadable.
   After interruption require explicit reconciliation under fresh authorization,
   target revalidation and repeated complete reads in one stable generation.
@@ -112,28 +116,33 @@ hold. For single- and multi-page changes exercise the following TEDS-D058 cases.
 - Fail the initial save or lose its acknowledgement. Require zero mutation in
   both cases. Fail persistence before a unit, after a possible copy and at closure.
   Restart from the last durable state. Assert no unrecorded attempt, no further
-  writes and retention of pending evidence. Charge each possible copy across
+  writes and retention of pending evidence. Commit the close but lose its
+  acknowledgement: keep the backup and block admission until the reloaded
+  record proves the close. Charge each possible copy across
   restart unless a durable outcome proves a skip or no trigger.
 - Change a neighbor under the same ROM while awaiting acknowledgement
   and again in a separate case just before the driver's final comparison.
   Also test replacement, changed route or epoch, cancellation and expired
   authority during the wait.
-  Require no staging or copy of the affected unit, no advance and a retained
+  Require no further staging or copy, no advance and a retained
   record. Repeat with the approved page 0 equal to the original.
 - Restart after a [checksum-valid partial copy](69_extension-recovery.md#verification-and-exit-criteria)
   and after losing the final copy acknowledgement. Use the synthetic vectors
   independently of 69. Include an uncertain single-page copy with exact approved
   bytes and no invalidation.
   Confirm admission stays blocked despite matching checksums, bytes or successful decode.
-- Reload from durable bytes with fresh buffers. Move the part to another
-  port and put a replacement on the old port. Reject ambiguous ownership
-  and expired authorization. Trace explicit reconciliation of original,
-  approved and neither outcome. Deny fresh
-  authority, change the target, lose the record or leave driver effects unresolved and
-  require continued refusal. Check exact traces, retained backups and zero automatic
-  replay. Interrupt an authorized restoration and verify that both the initial
-  and recovery attempts survive restart. No pending state may publish a trusted
-  snapshot.
+- Reload from durable bytes with fresh buffers. Move the part to another port and put
+  a replacement on the old port. Reject ambiguous ownership and expired authorization.
+  Trace explicit reconciliation of original, approved and neither outcome. For
+  neither, use a third complete record that passes every page and format check, so
+  only the comparison with both saved copies can refuse it. For the other two require
+  a durable verified, skipped or unsent outcome, or a completed driver recovery, for
+  every issued unit write. An uncertain DS2431 copy has no reviewed recovery procedure
+  and must stay open. Deny fresh authority, change the target, lose the record or
+  leave driver effects unresolved and require continued refusal. Check exact traces,
+  retained backups and zero automatic replay. Interrupt an authorized restoration and
+  verify that both the initial and recovery attempts survive restart. No pending state
+  may publish a trusted snapshot.
 - For the original DS24B33, interrupt the temporary page 0 copy. Refuse
   ordinary replay, a different intended page or an unsupported recovery
   procedure. Where supported, test success on the first attempt and a

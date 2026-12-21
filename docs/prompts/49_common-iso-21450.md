@@ -22,7 +22,8 @@ comparison as equivalence evidence; it does not replace ISO-labelled vectors. 21
 the IEEE 1451.0-2007 codec; its tag stays distinct as provenance and is accepted on the
 same code path once ISO-labelled vectors, produced independently of the IEEE vectors, give
 identical results under both tags (TEDS-D039, TEDS-D059). IEEE vectors run through shared
-code show only dispatch and provenance handling.
+code show only dispatch and provenance handling. The Annex O images are informative
+(TEDS-D047) and cannot meet this condition.
 
 ## Complete implementation work
 
@@ -40,7 +41,7 @@ statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
 Keep unpaired features disabled under the ISO tag.
 
 Verify ISO-labelled external vectors, malformed nested records, unsupported versions and an
-input accepted under more than one layout. Require explicit selection and stable ISO
+input valid under both paired tags. Require explicit selection and stable ISO
 provenance even when the bytes coincide.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable

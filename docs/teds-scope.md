@@ -44,12 +44,12 @@ on EEPROM size or ROM family code.
 The initial complete-format target is IEEE 1451.4-2004 and the corresponding
 ISO/IEC/IEEE 21451-4:2010 scope. The ISO edition is a fast-track reprint of the
 IEEE text with the same printed pages; the known deltas are listed in the
-[standards catalogue](teds-standards-catalog.md). Both share one codec; the
-ISO tag stays distinct as provenance and is accepted on the same code path
-once a test shows identical results under both tags (TEDS-D039).
-Common-function formats such as IEEE 1451.0-2007 and IEEE 1451.0-2024 require
-separate versioned modules. Their fields and validity rules must not be
-inferred from the compact 1451.4 format. See
+[standards catalogue](teds-standards-catalog.md). Both share one codec; the ISO
+tag stays distinct as provenance and is accepted on the same code path once
+independently produced ISO-labelled vectors give identical results under both
+tags (TEDS-D039, TEDS-D059). Common-function formats such as IEEE 1451.0-2007
+and IEEE 1451.0-2024 require separate versioned modules. Their fields and
+validity rules must not be inferred from the compact 1451.4 format. See
 [standards and conformance](standards-and-conformance.md).
 
 ## Complete mixed-mode TEDS target

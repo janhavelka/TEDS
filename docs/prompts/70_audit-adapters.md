@@ -63,19 +63,20 @@ detection, one lost source, unavailable storage and an invalid checksum. A succe
 review cannot close missing extension, physical, release or external-editor evidence.
 
 For each available writer independently inject persistence failure before and after a
-possible copy, lost final acknowledgement and an uncertain single-page copy with
-matching readback. Reproduce the [single- and multi-page checksum collisions](69_extension-recovery.md#verification-and-exit-criteria)
-even without extension support. Check no unrecorded write, no automatic replay and
-no admission while pending or when expected evidence is missing or unreadable.
-Require fresh authorization, target checks, resolution of driver effects and
-explicit reconciliation of the exact approved or original image after
-interruption (TEDS-D058). Check separate authorization for
-restoration. Interrupt it and check both sets of attempts survive restart.
-Only when 69 is available test a proven blank restoration. Verify that
-it never becomes a trusted snapshot. Otherwise require refusal of that path.
-Check the [driver recovery limits](../consumer-integration.md#driver-handoff-and-recovery)
-against the exact interrupted unit, including a temporary page 0. Trace each
-request and wear debit. Check that reboot cannot reset a recovery limit.
+possible copy, lost final copy and lost close acknowledgements, and an uncertain
+single-page copy with matching readback. Reproduce the
+[single- and multi-page checksum collisions](69_extension-recovery.md#verification-and-exit-criteria)
+even without extension support. Check no unrecorded write, no automatic replay and no
+admission while pending or when expected evidence is missing or unreadable. Require
+fresh authorization, target checks, resolution of driver effects and explicit
+reconciliation of the exact approved or original image after interruption (TEDS-D058).
+Check separate authorization for restoration. Interrupt it and check both sets of
+attempts survive restart. Only when 69 is available test a proven blank restoration.
+Verify that it never becomes a trusted snapshot. Otherwise require refusal of that
+path. Check the
+[driver recovery limits](../consumer-integration.md#driver-handoff-and-recovery)
+against the exact interrupted unit, including a temporary page 0. Trace each request
+and wear debit. Check that reboot cannot reset a recovery limit.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

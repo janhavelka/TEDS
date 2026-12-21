@@ -125,13 +125,15 @@ Check the actual capability, evidence and external conditions in the prompt.
 
 ## Evidence gates
 
-Check [operator availability](PROGRESS.md#external-inputs) before starting.
-Stages 1, 2, 35, 39, 50 and 53 allow [partial starts](COMMON.md). In
-groups 25–29 record a [blocked remainder](../reports/index.md#template-handoffs)
-to keep verified members available while later fixtures are missing. Reviews cover every
-delivered subject below. Only the Requires column above defines prerequisites.
-Use the [report format](../reports/index.md) to record minimum checks and gaps.
-The [release check](VERIFICATION.md#release-scope) runs separately from 67.
+Check [operator availability](PROGRESS.md#external-inputs) before starting. Stages 1, 2,
+35, 39, 50 and 53 allow [partial starts](COMMON.md). Stage 57's host cases can also run
+before `target-sdk` is available. Select it explicitly, because `--next` skips it until
+then. In groups 25–29 record a
+[blocked remainder](../reports/index.md#template-handoffs) to keep verified members
+available while later fixtures are missing. Reviews cover every delivered subject below.
+Only the Requires column above defines prerequisites. Use the
+[report format](../reports/index.md) to record minimum checks and gaps. The
+[release check](VERIFICATION.md#release-scope) runs separately from 67.
 
 | Gate | External inputs | Audits | Minimum review | Remote CI |
 | --- | --- | --- | --- | --- |

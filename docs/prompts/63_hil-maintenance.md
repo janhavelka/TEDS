@@ -63,13 +63,13 @@ when testing extensions. A generic scratch test requires neither report.
 
 Check before, intended, observed and restored images byte for byte, including untouched pages
 and padding. Record electrical margins for the measured setup, results from an independent
-reader and separate editor coverage where available. Compare the stage 42 traces for
-pages 2 and 3, denied page 0, failed persistence, a checksum-valid partial copy, lost
-final acknowledgement and an uncertain single-page copy. Label simulated cases.
-Require blocked admission across restart until fresh authorization, target revalidation,
-driver resolution and explicit reconciliation of the exact approved or original image.
-Matching bytes alone cannot clear uncertainty. Never replay automatically. Report any
-stage 69 extension evidence separately from generic scratch maintenance.
+reader and separate editor coverage where available. Compare the stage 42 traces for pages 2
+and 3, denied page 0, failed persistence, a checksum-valid partial copy, lost final copy
+acknowledgement and an uncertain single-page copy. Label simulated cases. Require blocked
+admission across restart until fresh authorization, target revalidation, driver resolution
+and explicit reconciliation of the exact approved or original image. Matching bytes alone
+cannot clear uncertainty. Never replay automatically. Report any stage 69 extension evidence
+separately from generic scratch maintenance.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

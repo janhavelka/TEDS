@@ -39,7 +39,8 @@ CRC helpers only. Use a host fake here without requiring a driver release.
   Neither the core nor the adapter exposes a lock operation (TEDS-D037).
 - Distinguish the IEEE 1451.4 profile, the whole data memory from address 0 with every
   32-byte page checksummed, from the explicitly selected non-1451.4 profile for page
-  subsets, partitions and nonzero origins (TEDS-D036). Add the explicit profile value. The
+  subsets, partitions and nonzero origins (TEDS-D036). Reuse the
+  [shared profile value](HANDOFFS.md#conditional-paths) or add it to the core. The
   existing transforms and planner are profile-agnostic; update the tests and comments that
   label windows non-1451.4 under the 1451.4 tag. Include unused pages with zero payload and
   valid checksums in writer fixtures. The adapter supplies the available mapped bits after
@@ -81,22 +82,23 @@ the reviewed driver. Only the driver splits, merges and programs actual units.
 - The adapter translates driver read errors to `ReadStatus`. Map absence to
   `NoDevice`, unsupported profile to `UnsupportedProfile`, transport failure to
   `TransportError`, ROM or transfer CRC failure to `IntegrityError`, stale binding to
-  `SourceChanged`, deadline expiry to `Timeout` and cancellation to `Cancelled`.
-  Keep the exact byte count in `ReadResult::transferred`. Retain that count,
-  the driver's cause and cleanup result in adapter diagnostics because
-  `readSnapshot` returns only a status. Preserve a primary error even if cleanup
-  also fails. A cleanup failure alone must prevent publication. A driver error
-  takes precedence over its count. For `Ok`, `readSnapshot` maps short and excess
-  counts to `ShortRead` and `TransportError` respectively. Keep page checksums in
-  codec results.
+  `SourceChanged`, deadline expiry to `Timeout` and cancellation to `Cancelled`. Keep
+  the exact byte count in `ReadResult::transferred`. Retain that count, the driver's
+  cause and cleanup result in adapter diagnostics because `readSnapshot` returns only
+  a status. Preserve a primary error even if cleanup also fails. A cleanup failure
+  alone returns `TransportError` and prevents publication. A driver error takes
+  precedence over its count. For `Ok`, `readSnapshot` maps short and excess counts to
+  `ShortRead` and `TransportError` respectively. Keep page checksums in codec
+  results.
 - For DS2431 and original DS24B33 keep each successful `readSnapshot`
   private until two fresh complete captures agree byte for byte under one
   binding and lease, cleanup succeeds and final owner checks pass. Use
   scratch disjoint from the published bytes. Model targeted participation
   and cleanup for each acquisition. A repeated buffer or bus-wide presence
-  cannot establish a second observation. Reject disagreement without a retry.
-  Model programming separately, including phase, possible attempts,
-  verified units, uncertain ranges and cleanup for the
+  cannot establish a second observation. Return `IntegrityError` for
+  unequal captures, without a retry. Model programming separately,
+  including phase, possible attempts, verified units, uncertain ranges and
+  cleanup for the
   [owner record](../consumer-integration.md#identity-and-write-safety).
 
 ## Verification and exit criteria

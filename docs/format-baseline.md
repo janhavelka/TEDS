@@ -151,14 +151,16 @@ Clause 7.4.5 and Table 7 (pp. 32–38) define the data types:
   (7.4.5.4).
 
 The standard does not specify how an encoder rounds a physical value to a
-code, or what it does with an out-of-range value. Encoders round to the
-nearest code, ties to even, and report the quantization error. A value
-outside the range or requiring a reserved code returns `OutOfRange`
-without clamping. For UnInt, Date, ConRes, ConRelRes and Single, decode
-all ones as not used or NaN and write that code only on explicit request
-(TEDS-D031, TEDS-D065). Interpret enumerations, text, lengths and Bit_Digit under
-their own definitions. None of these type mappings is implemented yet. The [template catalogue](templates.md)
-lists the Annex A templates. The
+code, or what it does with an out-of-range value. Encoders choose the code
+whose decoded value is nearest the request, ties to even, and report the
+quantization error (TEDS-D066). A value outside the range or requiring a
+reserved code returns `OutOfRange` without clamping. For UnInt, Date,
+ConRes, ConRelRes and Single, decode all ones as not used or NaN and write
+that code only on explicit request (TEDS-D031, TEDS-D065). TEDS-D067
+covers UnInt fields whose stated range includes that code. Interpret
+enumerations, text, lengths and Bit_Digit under their own definitions.
+None of these type mappings is implemented yet. The
+[template catalogue](templates.md) lists the Annex A templates. The
 [clause map](ieee1451-4.md) records corrected tutorial ranges and the open
 points in the text with their decisions.
 

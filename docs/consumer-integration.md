@@ -120,8 +120,8 @@ readers may see an intermediate image that passes every checksum.
 | --- | --- |
 | Before mutation | The serialized owner rechecks the binding and complete preimage. It durably records the operation ID, port, route, binding epoch, ROM, exact chip and storage profiles, physical ranges, edition, connection and configuration generations, complete original and approved bytes and ordered plan. Without acknowledgement the adapter must issue no mutation. |
 | Pending | The owner blocks admission and new transactions for the target. Before each possible copy it durably records the request ID under the operation, phase, attempt number, whole unit and possible wear debit. Persist the outcome, verified progress, failure, cleanup and uncertain effects before advancing. On failure, timeout or cancellation stop new work. OneWireEEPROM retains the bus and power through any admitted copy. |
-| Verified completion | The adapter reads the full region in the same stable generation, compares every byte with the immutable approved copy and checks integrity and format with the codec. Only with all driver effects resolved may the owner durably close the record and retire the backup. |
-| Interrupted or uncertain | A lost final acknowledgement, failed close or restart with pending work leaves admission blocked. The owner retains both images and every possible driver effect across restarts. Treat an attempt without a durable outcome as possibly issued. A missing expected record or unreadable state blocks all potentially affected ports. Never replay a write automatically. |
+| Verified completion | The adapter reads the full region in the same stable generation, compares every byte with the immutable approved copy and checks integrity and format with the codec. Only with all driver effects resolved may the owner durably close the record. Retire the backup only after that close is acknowledged. If the acknowledgement is lost, the reloaded durable record decides. Anything other than a closed record is still pending. |
+| Interrupted or uncertain | A lost final copy acknowledgement, failed close or restart with pending work leaves admission blocked. The owner retains both images and every possible driver effect across restarts. Treat an attempt without a durable outcome as possibly issued. A missing expected record or unreadable state blocks all potentially affected ports. Never replay a write automatically. |
 | Reconciliation | Under fresh authorization the owner revalidates the original target and binding. OneWireEEPROM alone resolves chip-specific uncertainty. Matching bytes cannot clear it. Require a full readback in one fresh stable generation and applicable integrity and format checks. The owner may durably close only for the exact approved or original bytes, recording which outcome occurred. Otherwise keep recovery open. |
 
 Any restorative or driver-required recovery write needs separate
@@ -148,18 +148,18 @@ skip or an unsent trigger. Link each new request to the pending operation.
 
 For the original DS24B33, require evidence of the driver's
 [interrupted copy procedure](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/device-profile-contract.md#interrupted-copy-recovery)
-before attempting chip recovery. Its input is the full intended 32-byte page of
-the interrupted step, which can be the deliberately invalid temporary
-page 0. Keep it distinct from the final image and the backup. The driver
-limits recovery to two additional copies per original interruption.
-Reserve time and wear for both before starting. Stop on success.
-Only a first attempt with confirmed completion and two agreeing reads
-that differ from the intended page allows a separately authorized
-second attempt under the same lease and deadline. Wait for
-durable acknowledgement of the first outcome and second reservation.
-Loss of either acknowledgement, lost continuity or restart during recovery
-ends the sequence. Never reset the count or substitute an ordinary write.
-Resolving one unit leaves the owner record pending until full reconciliation.
+before attempting chip recovery. Its input is the full intended 32-byte page of the interrupted
+step, which can be the deliberately invalid temporary page 0. Keep it distinct from the final image
+and the backup. The driver limits recovery to two additional copies per original interruption.
+Reserve time and wear for both before starting. Stop on success. Only a first attempt with confirmed
+completion and two agreeing reads that differ from the intended page allows a separately authorized
+second attempt under the same lease and deadline. Wait for durable acknowledgement of the first
+outcome and second reservation. Loss of either acknowledgement, lost continuity or restart during
+recovery ends the sequence. Never reset the count or substitute an ordinary write. Resolving one
+unit leaves the owner record pending until full reconciliation. The driver contract gives no such
+procedure for the DS2431. An uncertain copy there keeps the record open until a reviewed driver
+revision supplies one. The owner can reconcile once every issued unit write has a durable verified,
+skipped or unsent outcome, or a completed driver recovery.
 
 The [SensorCore proposal](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/consumer-integration.md#sensorcore)
 assumes first and last block transitions. Temporary page 0 preserves its

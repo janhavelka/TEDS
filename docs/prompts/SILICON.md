@@ -45,17 +45,18 @@ matching bytes cannot resolve uncertain driver effects. Keep chip recovery
 with the driver and never replay automatically.
 
 A DS2430A application-register read can return volatile scratchpad data before
-lock. Preserve observed lock status, both generations and region provenance
-through the optional binding. Refer to [the register mapping](36_legacy-storage.md)
-and [its adapter](72_legacy-register-adapter.md). A checksum alone cannot
-establish persistence. Report unlocked data as outside 1451.4. The library
-builds register images and plans only. The adapter reads the regions and
-reports lock state. Neither it nor the core exposes a lock operation. Only
-the owner may issue the irreversible OneWireEEPROM command, under one lease
-with no intervening reset, after matching repeated register reads with unlocked
-status equal the approved bytes and the combined image validates. Afterwards
-require locked status and the same bytes; report a mismatch, never retry.
-Tests never lock (TEDS-D037).
+lock. Preserve observed lock status, both generations and region provenance through
+the optional binding. Refer to [the register mapping](36_legacy-storage.md) and
+[its adapter](72_legacy-register-adapter.md). A checksum alone cannot establish
+persistence. Report unlocked data as outside 1451.4. The library builds register
+images and plans only. The adapter reads the regions and reports lock state.
+Neither it nor the core exposes a lock operation. Only the owner may issue the
+irreversible OneWireEEPROM command, after matching repeated register reads with
+unlocked status equal the approved bytes and the combined image validates. Hold one
+lease throughout with no other traffic, register write or loss of power or
+presence. Each command still starts with its own reset and ROM selection.
+Afterwards require locked status and the same bytes; report a mismatch, never
+retry. Tests never lock (TEDS-D037).
 
 For multiple ROMs distinguish independent sensors from one logical record
 mapped across devices. A bus-wide presence indication gives no assurance that
@@ -95,7 +96,7 @@ unqualified. No comparison pin supplies a bench release.
 | --- | --- |
 | [62](62_hil-class-two.md), Class 2 bridge | Stage 40 ordinary reads on the selected DS2431 or original DS24B33, ROM selection, exact counts, repeated captures and disconnect detection. |
 | [64](64_hil-class-one.md), Class 1 constant-current node | Stage 40 reads for the exact profile, cancellation and safe bus release across owner-controlled mode changes. Stage 72 and `driver-register` for an application-register node. |
-| [65](65_hil-multi-node.md), multiple nodes | Stage 68 and `driver-multi` tests for selection and bounded region reads per ROM, missing members and replacement during capture. |
+| [65](65_hil-multi-node.md), multiple nodes | Stage 68 and `driver-multi` tests for selection and bounded region reads per ROM, missing members and replacement during capture. Stage 72 and `driver-register` for an application-register node. |
 | [63](63_hil-maintenance.md), scratch fixture | Stage 42 and `driver-write` tests for per-unit attempts, programming power, hold, verified readback, uncertain outcomes and recovery. |
 
 For interface limits use IEEE 1451.4-2004, 8.1–8.5, Figures 10–14 and

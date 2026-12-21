@@ -20,7 +20,9 @@ unsupported editions independently blocked. ISO/IEC/IEEE 21451-7:2011 is a redra
 1451.7-2010 with moved clauses and stale cross-references, not a reprint, so each edition
 needs its own evidence (TEDS-S065) and 21451-7 keeps its own codec (TEDS-D039). Both use
 bit-packed records, not the 1451.0 TLV framing (TEDS-S041), and neither uses the 1451.0
-envelope module (TEDS-D042).
+envelope module (TEDS-D042). Record the bit order within octets and fields from each
+publication before reading a field. `readUnsigned` and `Bits` are LSB-first. If a format
+differs, keep its bit reader local to this family.
 
 ## Complete implementation work
 

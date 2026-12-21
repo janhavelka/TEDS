@@ -33,6 +33,13 @@ that is not 1451.4 (TEDS-S030, TEDS-D036).
   caller's single reviewed driver provider.
   Reject conflicting revisions or duplicate providers at build
   time. Use the same revision's fake transport only in tests. No automatic downloads.
+- Make the binding selectable in ESP-IDF and PlatformIO as well. The bench
+  firmware and 71 need it there. The root component returns before CMake
+  options are read and PlatformIO compiles only `src`, so register
+  `adapters/onewire` separately and document its selection. The package
+  inventory rejects a nested manifest there. If one is needed, extend that
+  rule and its test in the same change. Keep the core sources unchanged.
+  Record any build whose SDK is unavailable as a gap.
 - Run callbacks in the port owner's serialized context or through its bounded interface.
   Do not bypass the owner, recursively acquire its lease, block on its own queue or extend
   the deadline. Bind one exact ordinary region and carry stage 39's route, binding

@@ -20,16 +20,17 @@ each definition at its recorded revision.
 
 ## Complete implementation work
 
-- Start with the verdicts from 18 and 22. Review 24's compiler when it is COMPLETE;
-  otherwise record `tdl-compiler` as an exclusion with its missing input. Include verified
+- Start with the verdicts from 18 and 22. Review 23's parser and 24's compiler whenever
+  their reports list evidence classes, even on a PARTIAL report. Otherwise record each
+  as an exclusion with its missing input. Include verified
   [member handoffs](HANDOFFS.md#template-evidence) from 25–29 even when a group remains
   PARTIAL. Record selected rows, revisions and every gap. Review completion covers only that
   scope. Reserve full coverage for complete evidence for all IDs.
 - Cross-check every ID from 25 through 43 for selection, decoding, encoding, exact sizing,
   access roles, malformed examples and provenance. Keep additional registrations separate.
-- Compare generated descriptors with independently calculated expectations. Test a reduced
-  static build and the complete selected set. Check the full grammar against the construct
-  inventory.
+- Test a reduced static build and the complete selected set. Where 23 is in scope, check
+  the grammar against the construct inventory. Where 24 is in scope, compare generated
+  descriptors with independently calculated expectations.
 - Fix unsupported claims and defects. Preserve distinct planned, partial and implemented
   states and meaningful corruption tests when summary values change.
 - Record a minimum and a worst-case legal bit count for each reviewed branch. Identify which

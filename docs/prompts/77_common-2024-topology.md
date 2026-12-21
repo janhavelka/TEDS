@@ -20,24 +20,23 @@ before using its examples as comparisons.
 
 IEEE 1451.0-2024 settles the framing facts. An image starts at the 4-octet length field and
 ends with a 2-octet checksum; the channel number and the text flag of a manufacturer TEDS
-come from the access, not the bytes (TEDS-S048). The access code, channel, text attribute
-and reported size travel beside the image in a caller-filled structure; missing metadata
-is reported, never inferred (TEDS-D043). The TEDS identifier is 5 octets (6.3, Table 11),
-against 4 in 2007 (TEDS-S041). The envelope module owned by stage 45 handles
-length, checksum, tuple iteration and both identifier shapes; the caller's edition selects
-the shape, never the content, and stages 77, 46–49 and 52 use it (TEDS-D042). Text-based TEDS
-hold a language directory and untagged blocks located by offset (6.9.2, Table 40); the
-User's Transducer Name TEDS can hold raw text (6.11.2). Keep manufacturer-defined
-content opaque here. Stage 47 reviews the text-based exception in 6.12
-([class boundaries](../ieee1451-0.md#envelope), TEDS-S040).
-Meta, TransducerChannel, User's Transducer
-Name and PHY TEDS are required (5.6); the tables also mark the EUAS TEDS required while its
-clause calls it optional (TEDS-S044). A missing EUAS TEDS is reported, not fatal
-(TEDS-D044). Where table and subclause widths differ (TEDS-S050), write the subclause
-width and read any documented width by its tuple length, reporting the other form. Write
-SubSum as type 12 and read 14 only when 12 is absent, reporting it; count text offsets from
-the first length octet and check every extent and checksum; write Name TEDS field types as
-Table 44 and both annex examples do and read either set (TEDS-D046). The Annex Q images mix
+come from the access, not the bytes (TEDS-S048). The access code, channel, text attribute and
+reported size travel beside the image in a caller-filled structure; missing metadata is
+reported, never inferred (TEDS-D043). The TEDS identifier is 5 octets (6.3, Table 11),
+against 4 in 2007 (TEDS-S041). The envelope module owned by stage 45 handles length,
+checksum, tuple iteration and both identifier shapes; the caller's edition selects the shape,
+never the content, and stages 77, 46–49 and 52 use it (TEDS-D042). Text-based TEDS hold a
+language directory and untagged blocks located by offset (6.9.2, Table 40); the User's
+Transducer Name TEDS can hold raw text (6.11.2). Keep manufacturer-defined content opaque
+here. Stage 47 reviews the text-based exception in 6.12
+([class boundaries](../ieee1451-0.md#envelope), TEDS-S040). Meta, TransducerChannel, User's
+Transducer Name and PHY TEDS are required (5.6); the tables also mark the EUAS TEDS required
+while its clause calls it optional (TEDS-S044). A missing EUAS TEDS is reported, not fatal
+(TEDS-D044). Where table and subclause widths differ (TEDS-S050), write the subclause width
+and read any documented width by its tuple length, reporting the other form. Write SubSum as
+type 12 and read 14 only when 12 is absent, reporting it; count text offsets from the first
+length octet and check every extent and checksum (TEDS-D046). Stage 47 owns the Name TEDS
+fields. Here check that the record is present and preserve its bytes. The Annex Q images mix
 2007 fields and cannot count as a 2024 pass; 2024 needs independently produced vectors
 (TEDS-S047, TEDS-D047).
 

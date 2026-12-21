@@ -49,8 +49,9 @@ descriptors with the portable core. Test invalid references, unsupported languag
 impossible sizes and static subset selection.
 
 Verify a stale descriptor, unsupported runtime schema and mismatched template identity cannot
-silently select another definition. Compare human-reviewed literal branch vectors to both host
-and compiled paths.
+silently select another definition. Run the generated tables through stage 13 against
+human-reviewed literal branch vectors. Check 23's intermediate representation structurally
+against the reviewed definition. It has no evaluator of its own.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

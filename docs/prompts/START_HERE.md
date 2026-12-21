@@ -15,7 +15,7 @@ storage, tooling and consumer work with verified inputs.
 ## Using AgentCore
 
 Select `docs/prompts`. Refresh saved selections if they still point to the
-completed [preparation work](AUDIT.md). With AgentCore 0.6.1 check the
+completed [preparation work](AUDIT.md). With AgentCore 0.7.0 check the
 following before confirming the selection.
 
 1. Stages 1–8 ran without AgentCore trailers. Deselect every COMPLETE stage
@@ -36,8 +36,14 @@ following before confirming the selection.
    Record a partial or blocked result when inputs are missing. Never mark
    a review complete just to advance the queue. An incomplete review can
    stop the runner. Resume independent work by selecting the next eligible
-   file after checking the ledger.
-4. The runner pushes after a completed review. For 71 and 61 select an
+   file after checking the ledger. AgentCore starts Claude without an agent
+   tool, so those sessions cannot run the concurrent reviewers that an audit
+   stage requires. Run audit stages in a session that can delegate.
+4. The runner pushes after a completed review or a `CI_PENDING` result.
+   After `CI_PENDING` verify that exact SHA and choose **Review fixes**, so a
+   session records the run, jobs and digests in the report. **Record CI pass**
+   creates no commit and leaves the stage open here. Use it only when the
+   committed report already holds that evidence. For 71 and 61 select an
    already pushed and tested candidate or use the [manual CI procedure](VERIFICATION.md#remote-ci-and-release-readiness).
    If a change needs a new remote run, keep the checkpoint open, sync
    the candidate outside the session when authorized and resume with its

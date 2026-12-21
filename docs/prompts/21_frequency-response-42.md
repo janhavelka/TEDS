@@ -21,8 +21,9 @@ and amplitude only; there is no phase field. Phase correction exists only in Tem
 26 and 43 (TEDS-S025). The tables say “1 to N” points but print minima for a count of 0,
 and StructArray reads any count (7.3.4; TEDS-S024). A count of 0 decodes as structurally
 valid and is flagged as an empty table that must not be applied; encoders require a count
-of at least 1 (TEDS-D033). Keep disputed fields pending until the relevant normative
-definition and permitted use are confirmed.
+of at least 1 (TEDS-D033). A retained count of 0 re-encodes unchanged (TEDS-D068). Keep
+disputed fields pending until the relevant normative definition and permitted use are
+confirmed.
 
 ## Complete implementation work
 

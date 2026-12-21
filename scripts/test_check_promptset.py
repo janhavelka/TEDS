@@ -214,7 +214,7 @@ def main():
 
         def history(states, partial=(), selections=None, unavailable=(), keep=(), revisions=None,
                     claims=(), portions=None, classes=None, results=None, driver=DRIVER, locators=None,
-                    blocked=None, parity=(), extension=False):
+                    blocked=None, parity=(), extension=False, register=False):
             portions = portions or {}
             templates = json.loads((ROOT / catalogue).read_text(encoding="utf-8"))
             inventory = {t["id"]: t for t in templates["templates"]}
@@ -314,6 +314,8 @@ def main():
                         inputs.update((43, 60))
                     if n == 63 and extension:
                         inputs.update((31, 69))
+                    if n in (64, 65) and register:
+                        inputs.update((36, 72))
                     for row in campaigns[n]:
                         inputs.update((14, row["producer"]))
                         if "editor_revision" in row:
@@ -1361,6 +1363,20 @@ def main():
                 history(states, keep=[63, 66], claims=[n], revisions={62: "e" * 40})
                 run("maintenance depends on exact Class 2 report", args=args,
                     diagnostics=["63: review campaign inputs 62", "66: review subject evidence 62, 63"])
+            if n in (64, 65):
+                registers = {**states, 36: "COMPLETE", 72: "COMPLETE"}
+                history(registers, claims=[n])
+                run(f"{n}: ordinary memory beside a register adapter", "PASS: release evidence", args)
+                history(registers, register=True, claims=[n])
+                run(f"{n}: campaign with register evidence", "PASS: release evidence", args)
+                for d in (36, 72):
+                    reject(path_for(n), f'"{d}": {{', '"999": {', f"{n}: missing register input {d}",
+                           [f"{n}: review campaign inputs", "66: review subject evidence"], args)
+                    reject(path_for(d), "Synthetic fixture", "Revised register evidence",
+                           f"{n}: stale register input {d}", [f"{n}: review campaign inputs {d}"], args)
+                history({**registers, 72: "PARTIAL"}, register=True, claims=[n])
+                run(f"{n}: unfinished register adapter", args=args,
+                    diagnostics=[f"{n}: incomplete register input 72"])
         # Replace only the mapping or plan proof. Refresh software reviews and CI
         # while retaining the intermediate implementation and the bench verdicts.
         for source, adapter, n, claims in ((37, 68, 65, [37, 65]), (41, 42, 63, [63])):

@@ -25,7 +25,9 @@ definition and permitted use are confirmed.
 ## Complete implementation work
 
 - Map Basic identity, selectors, field ordering, termination, reserved values and access
-  categories to precise locators, interpretations and expected diagnostics.
+  categories to precise locators, interpretations and expected diagnostics. Record
+  whether the all-ones codes of the Basic model, version number and serial are ordinary
+  or not used. Stage 10 treats them as ordinary without such a rule (TEDS-D067).
 - Separate obligations for stored bytes, interfaces and Transducer Block services. Record
   unresolved questions against the smallest affected feature and preserve the rights record
   for each source.

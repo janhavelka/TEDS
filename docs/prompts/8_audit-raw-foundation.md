@@ -32,9 +32,10 @@ capacity and prefix contracts plus all new failure cases.
 
 ## Verification and exit criteria
 
-Run negative metadata tests, sanitizer builds and independent client checks. Demonstrate a
-corrupt page, a stale final transfer and an unknown-length record cannot yield valid decoded
-output. This audit needs no licensed template text.
+Run negative metadata tests, sanitizer builds and independent client checks. Demonstrate that
+a page with a checksum mismatch, an owner-reported change after the final transfer and an
+unknown-length record cannot yield valid decoded output. An additive checksum misses balanced
+changes, so claim no wider corruption detection. This audit needs no licensed template text.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

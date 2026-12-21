@@ -36,14 +36,20 @@ opaque.
   Extend 77's text directory and block checks for language-specific content.
   Keep one implementation of offsets, checksums and null handling.
 - Implement bounded codecs for name, text, meta-id, channel-id, calibration-id,
-  location-title, location and units. Preserve language, coordinate system, quantity
-  qualifiers and identity. Disable network and external entity resolution.
+  location-title, location and units. Write Name TEDS field types as Table 44
+  does and read either set (TEDS-D046). Establish from 6.11 when a name is
+  tagged. Keep an untagged name raw, even if it starts like a tuple. Preserve
+  language, coordinate system, quantity qualifiers and identity. Disable
+  network and external entity resolution.
 - Handle application, manufacturer, PHY, security and time metadata by exact owner and
-  version. Retain opaque bytes for unsupported profiles. For manufacturer-defined
-  TEDS, consider the [6.12 text exception](../ieee1451-0.md#envelope) only
-  with an explicit text-based attribute and a reviewed layout. Otherwise
-  preserve opaque content. Keep live trust, clock quality and radio operation
-  outside the codec.
+  version. Retain opaque bytes for unsupported profiles. A 1451.5-2007 PHY record has
+  a four-octet identifier (TEDS-S049). Under `Ieee1451_0_2024` report the mismatch and
+  keep that record opaque without failing the module's other records. Decode it only
+  as a separate `Ieee1451_5_2007` image through stage 52 (TEDS-D042). For
+  manufacturer-defined TEDS, consider the
+  [6.12 text exception](../ieee1451-0.md#envelope) only with an explicit text-based
+  attribute and a reviewed layout. Otherwise preserve opaque content. Keep live trust,
+  clock quality and radio operation outside the codec.
 - Verify language directories, encodings, aliases, byte extents and schema versions
   independently. Bound the total text budget across nested content. Preserve unrecognized
   language blocks and original text bytes. Check schema provenance, generator permissions and
@@ -52,11 +58,13 @@ opaque.
 ## Verification and exit criteria
 
 Test independent multilingual records, malformed text, excess nesting, renaming without
-identity changes, conflicting interface references and unknown vendor bytes.
-Test missing and conflicting text attributes. Interpret no coordinate system
-from the binary location alone. For codes 14, 16 and 17 verify binary output
-and exact unchanged export of the original text. Reconcile all topic statuses
-with actual evidence, including work still open in stage 46.
+identity changes, conflicting interface references and unknown vendor bytes. Test a
+missing text attribute and one that contradicts the content. Refuse both without trying
+the other layout. Interpret no coordinate system from the binary location alone. For
+codes 14, 16 and 17 verify binary output from representable values and exact unchanged
+export of the original text. Refuse to convert a code 14 text location with its
+`srsName` to binary. Reconcile all topic statuses with actual evidence, including work
+still open in stage 46.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

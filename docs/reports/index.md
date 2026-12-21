@@ -407,6 +407,8 @@ For 63 include 60 and 43 once the port snapshot is complete. An extension
 campaign must also include 69 and 31. The 69 reference selects that
 additional scope. Without it only generic maintenance may be claimed.
 Check the separate authorization and layout against the actual captures.
+For a node with an application register in 64 or 65 also include 72 and 36.
+The 72 reference selects that scope. Without it claim ordinary memory only.
 
 Add the reports for any additional template producers used. Copy the
 exact [handoffs](#template-handoffs) into the campaign report. Stage 66

@@ -64,10 +64,14 @@ One verified member never supplies another ID or branch.
   dispatch for each compatible combination and cite the reviewed definition
   for exclusions. Refresh 22 when these deliveries or their evidence change.
 - Stages 30 and 34 inventory 25–43 and cite the selected rows. Stage 30 keeps 18
-  and 22 as its minimum and reviews 24 when it is COMPLETE. Include delivered
-  members of 25–29 without waiting for unfinished siblings. Stage 34 retains 30,
-  31 and 33 and reconciles the role matrix against the current reports from 3 and
+  and 22 as its minimum and reviews 23 and 24 once their reports list evidence
+  classes. Include delivered members of 25–29 without waiting for unfinished
+  siblings. Stage 34 retains 30, 31 and 33 and reconciles the role matrix against
+  the current reports from 3 and
   9. A scoped verdict lists exclusions. Full coverage needs complete evidence.
+- Stages 32, 37 and 39 share one storage profile value: the whole 1451.4
+  memory or a separate non-1451.4 selection. Whichever lands first adds it
+  beside `planPagedStorage` in the core. The adapter reuses it.
 - Stages 38, 43, 54, 57, 60 and 64 can start from raw evidence. For mixed-mode
   semantic identity use 10's `basic-identity`. Template decoding additionally
   needs stage 13's `decoded-result-v1`, 14's reviewed bindings and an exact

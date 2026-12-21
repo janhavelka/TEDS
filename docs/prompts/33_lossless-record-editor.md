@@ -36,31 +36,34 @@ until the relevant normative definition and permitted use are confirmed.
   programming outside this API.
 - Write to a distinct destination only after complete validation. Return the final extent and
   explicit diagnostics when a change cannot be represented.
-- Apply each edit to a copy. Use 32's logical writer at the original bit
-  limit, preserve backing padding and decode the complete result again
-  with 76's full validator. Verify the selected fields against the
-  requested values and approved quantization. Return the new image only
-  when every section is valid and every bit outside the edited fields
-  is unchanged (TEDS-D057). Reject edits that would require guessing
-  the semantics of an opaque section.
+- Apply each edit to a copy. Use 32's logical writer at the original bit limit.
+  Write Basic and every unedited field from its retained raw code, including
+  codes that a new semantic encode refuses, such as a version letter outside
+  A–Z, an empty calibration table or a not-used value. Apply the encoder limits
+  (TEDS-D030, TEDS-D031, TEDS-D033) to edited fields only (TEDS-D068). Copy the
+  existing tail bit for bit unless the edit targets user data (TEDS-D064).
+  Preserve backing padding and decode the complete result again with 76's full
+  validator. Verify the selected fields against the requested values and
+  approved quantization. Return the new image only when every section is valid
+  and every bit outside the edited fields is unchanged (TEDS-D057). Reject
+  edits that would require guessing the semantics of an opaque section.
 
 ## Verification and exit criteria
 
-Compare before and after bit masks for a permitted single-field edit.
-Include a record ending mid-byte with nonzero backing padding and no
-page or chip information. Reject an edit that is valid in its own
-section and breaks a dependent one. Check read-only fields, unknown
-tails, cancellation where available and one-bit shortages. Test changes
-of length with a reviewed branch or an explicitly synthetic descriptor if the current
-sensor has no such alternatives. Reject changes that shift or alter any bit outside the
-authorized fields, even if the resulting record decodes. Verify unchanged failures and
-exact no-op export, including opaque data.
-Test a changed field beside an identical tag in another section. Use an
-isolated synthetic case for cross-section tests if necessary. Reject a
-valid but unchanged candidate when the approved edit requires a different code.
-If another sensor arrived first, repeat stages 32 and 33 for the bridge when
-available. Refresh the tested branches before claiming their edited exchanges
-in stages 58 or 59.
+Compare before and after bit masks for a permitted single-field edit. Include a record
+ending mid-byte with nonzero backing padding and no page or chip information. Edit one field
+of a record with a space version letter, an empty calibration table and a nonzero short
+tail. Use a synthetic array descriptor if no calibration codec is delivered. Reject an edit
+that is valid in its own section and breaks a dependent one. Check read-only fields, unknown
+tails, cancellation where available and one-bit shortages. Test changes of length with a
+reviewed branch or an explicitly synthetic descriptor if the current sensor has no such
+alternatives. Reject changes that shift or alter any bit outside the authorized fields, even
+if the resulting record decodes. Verify unchanged failures and exact no-op export, including
+opaque data. Test a changed field beside an identical tag in another section. Use an
+isolated synthetic case for cross-section tests if necessary. Reject a valid but unchanged
+candidate when the approved edit requires a different code. If another sensor arrived first,
+repeat stages 32 and 33 for the bridge when available. Refresh the tested branches before
+claiming their edited exchanges in stages 58 or 59.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

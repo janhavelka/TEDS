@@ -34,7 +34,9 @@ pending until the relevant normative definition and permitted use are confirmed.
   `cmake/TEDSSources.cmake` and both package manifests. Layer semantic checks and a reusable
   Chr5 mapping over the raw values. Retain the five-bit code and expose a character only
   where defined. Keep the raw model, version and serial available separately even when
-  semantic validation fails.
+  semantic validation fails. The published ranges of model, version number and serial
+  include their all-ones codes. Treat those as ordinary values unless stage 9 records a
+  not-used rule for these fields (TEDS-D067).
 - Separate field validity, registration evidence and sensor authenticity. Keep lookups
   optional and offline. Leave special layouts outside the ordinary sensor path.
 - Validate the full request before generating identity bytes. Keep raw APIs available for
@@ -56,7 +58,8 @@ pending until the relevant normative definition and permitted use are confirmed.
 
 ## Verification and exit criteria
 
-Sweep all 32 letter codes and manufacturer boundaries. Test independent eight-byte vectors,
+Sweep all 32 letter codes and manufacturer boundaries. Test the maximum model, version
+number and serial. Test independent eight-byte vectors,
 serial overflow, a short destination and an invalid letter. Verify trailing bytes and failure
 outputs remain unchanged.
 

@@ -33,8 +33,9 @@ and exact edition evidence.
 
 ## Verification and exit criteria
 
-Require independent branch coverage, matching measured lengths and unchanged output on invalid
-records. Record any missing external editor evidence separately from host verification.
+Require independent branch coverage, matching measured lengths and TEDS-D063's failure outputs
+on invalid records: an inspection keeps earlier valid sections, every other failed operation
+changes nothing. Record any missing external editor evidence separately from host verification.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

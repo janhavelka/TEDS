@@ -37,6 +37,7 @@ profile. Keep polarity switching with the port owner.
   The Class 2 bridge codec from 15 is unnecessary for the raw Class 1 campaign.
   For a node with an application register also require stage 72 and
   `driver-register` at the same commit; otherwise record the fixture as unsupported.
+  Bind 72 and 36 in the [campaign inputs](../reports/index.md#campaign-inputs).
   Where the design uses diode steering, check the terminating pulldown (8.3.1).
   Withhold measurement readiness until the documented safe state is confirmed.
 - Keep switching, timing, power and analog settling with the port owner. Observe entry to

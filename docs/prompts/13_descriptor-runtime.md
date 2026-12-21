@@ -32,7 +32,8 @@ registered identity, compiler or actual Basic or selector semantics are needed.
   Reject a duplicate key even across origins or revisions. Replacements require
   re-review. Keep synthetic inputs out of the production registry.
 - Define caller-owned `DecodedResult` v1. Identify each field by definition,
-  section occurrence, field ID and array path. Retain raw code or bit span,
+  section occurrence, field ID and array path. Retain the raw code or bit span
+  and, for each stored occurrence, its bit offset and width. Add the
   selected branch path, enumeration code and meaning, physical value and unit,
   precision and validity, including absent, exceptional and unknown states.
   Reserve per-section status and stop reason, a reference to a root result
@@ -41,6 +42,12 @@ registered identity, compiler or actual Basic or selector semantics are needed.
   Keep ordered opaque bit spans and the original image with explicit lifetimes.
   Borrow static metadata and input spans. Size caller slots for actual
   occurrences. Avoid copying tables or reserving worst-case arrays per field.
+- Define the encoder input in the same contract. Each occurrence takes either
+  a retained raw code or a requested value, with an explicit request for
+  not-used or NaN. A retained code skips rounding and the semantic limits of
+  TEDS-D030, TEDS-D031 and TEDS-D033, including the minimum count, but never
+  width, structure or capacity checks (TEDS-D068). Stage 33 uses it for
+  unedited fields.
 - Use stage 11 for field operations. Plug one body traversal into stage 12
   using synthetic descriptors. Share branch, count and position decisions
   across operations. Measurement and validation need only their working
@@ -60,16 +67,17 @@ registered identity, compiler or actual Basic or selector semantics are needed.
 
 Test duplicate keys across both origins, distinct owners and editions, a bad
 schema version and exact decoded fields, branches, units, enums and opaque spans.
-Use hand-calculated nested examples. Distinguish repeated field IDs by
-section and array path. Exercise an assigned constant, an empty array and
-a nested count that exceeds its enclosing span. Test the same maximum code
-as an ordinary value and as an exclusion under different synthetic types.
-Inject cycles, invalid indices, excessive counts, exhausted scratch and short
-outputs. Confirm all successful size predictions equal actual bit advancement.
-Run the same input with its definition selected and omitted. Check that
-omission leaves the body opaque. Measure a nested case without output
-slots, then decode with exact capacity and one slot short. Distinguish an
-exhausted caller limit from malformed input.
+Use hand-calculated nested examples. Distinguish repeated field IDs by section
+and array path. Exercise an assigned constant, an empty array and a nested count
+that exceeds its enclosing span. Test the same maximum code as an ordinary value
+and as an exclusion under different synthetic types. Re-encode a retained
+excluded code unchanged and reject the same code as a requested value. Inject
+cycles, invalid indices, excessive counts, exhausted scratch and short outputs.
+Confirm all successful size predictions equal actual bit advancement. Run the
+same input with its definition selected and omitted. Check that omission leaves
+the body opaque. Measure a nested case without output slots, then decode with
+exact capacity and one slot short. Distinguish an exhausted caller limit from
+malformed input.
 
 Mutate an early branch after a successful sizing pass and verify that the final encoder checks
 its actual input again. Test aliasing between workspace and destination and allow no committed

@@ -18,9 +18,11 @@ Use a supported bridge record for the initial test. Inspect the tested multi-nod
 implementation and require a permitted topology, trusted independent image and a suitable
 external reader. Stage 65 supplies the multi-node setup in `examples/onewire-bench/`.
 Create it if first, otherwise extend the [bench firmware](SILICON.md#bench-firmware)
-through `TEDS::onewire` (TEDS-D056). Record the OneWireEEPROM tag and resolved
-commit with stage 68 `driver-multi` results for per-ROM region reads,
-missing nodes and replacement.
+through `TEDS::onewire` (TEDS-D056). Record the OneWireEEPROM tag and resolved commit
+with stage 68 `driver-multi` results for per-ROM region reads, missing nodes and
+replacement. For a node with an application register also require stage 72 and
+`driver-register` at the same commit; otherwise record the fixture as unsupported. Bind
+72 and 36 in the [campaign inputs](../reports/index.md#campaign-inputs).
 
 ## Complete implementation work
 

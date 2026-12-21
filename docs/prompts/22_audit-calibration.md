@@ -43,7 +43,9 @@ normative limits.
 
 Verify positive and malformed arrays for each template, including legal records beyond typical
 EEPROM capacity. Confirm resource-limit failures are distinguishable from invalid records and
-leave all destinations unchanged.
+follow TEDS-D063. Exhaust a limit in a calibration after a valid sensor: an inspection keeps
+the sensor and marks the record incomplete, a complete decode or encode changes nothing. Use a
+synthetic sensor descriptor if no sensor codec is delivered.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

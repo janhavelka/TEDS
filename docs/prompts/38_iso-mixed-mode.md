@@ -19,8 +19,8 @@ comparison now exists (TEDS-S060): ISO/IEC/IEEE 21451-4:2010 was prepared as IEE
 printed page numbers. It only redates the ISO/IEC 10646-1 reference (2002 to 2000) and adds
 a participants annex. Corrigenda were not checked. Record feature identity from this
 comparison. 21451-4 shares the IEEE 1451.4-2004 codec; its tag stays distinct as
-provenance and is accepted on the same code path once a test shows identical results under
-both tags (TEDS-D039, TEDS-D059).
+provenance and is accepted on the same code path once independently produced ISO-labelled
+vectors give identical results under both tags (TEDS-D039, TEDS-D059).
 
 ## Complete implementation work
 
@@ -48,13 +48,14 @@ both tags (TEDS-D039, TEDS-D059).
 
 ## Verification and exit criteria
 
-Split the ISO cases out of `testPrefix` in `tests/test_reader.cpp` as
-operations qualify. Keep rejection tests for every unpaired operation.
-Before sharing each operation, run the same independent positive and malformed
-vectors under both explicit tags. Compare bytes, decoded values, consumed extent,
-statuses, offsets and unchanged failure outputs. Preserve distinct provenance.
-Keep unpaired features disabled under the ISO tag. Test raw parity with
-template support omitted. When testing a template, also exercise a branch
+Split the ISO cases out of `testPrefix` in `tests/test_reader.cpp` as operations
+qualify. Keep rejection tests for every unpaired operation. Before sharing each
+operation, run the same independent positive and malformed vectors under both
+explicit tags. Compare bytes, decoded values, consumed extent, statuses, offsets
+and failure outputs. A failed inspection keeps the same earlier sections under
+both tags. Other failures change nothing (TEDS-D063). Preserve distinct
+provenance. Keep unpaired features disabled under the ISO tag. Test raw parity
+with template support omitted. When testing a template, also exercise a branch
 with only one direction paired.
 
 Run ISO-labelled vectors produced independently of the IEEE set. Without them keep the ISO

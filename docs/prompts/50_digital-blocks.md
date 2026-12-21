@@ -17,10 +17,12 @@ the same codec. Keep transducer access and addressing in consumers.
 Inspect `docs/standards-map.md` and `docs/teds-standards-catalog.md`. Verify each authorized
 publication and its block definitions independently. Treat the historical NIST diagram as
 inventory guidance. ISO/IEC/IEEE 21451-2:2010 was prepared as IEEE 1451.2-1997 and adopted
-by fast track; its body reproduces the IEEE pages (TEDS-S060). Cite this text comparison
-as equivalence evidence; it does not replace per-edition captures. 21451-2 shares the IEEE
-1451.2-1997 codec; its tag stays distinct as provenance and is accepted on the same code
-path once a test shows identical results under both tags (TEDS-D039, TEDS-D059).
+by fast track; its body reproduces the IEEE pages (TEDS-S060). The audit could not read
+the 1997 text layer. Take block layouts from the page images, never from extracted text, and
+compare each block table before citing equivalence. That comparison does not replace
+per-edition captures. 21451-2 shares the IEEE 1451.2-1997 codec; its tag stays distinct as
+provenance and is accepted on the same code path once independently produced ISO-labelled
+vectors give identical results under both tags (TEDS-D039, TEDS-D059).
 
 ## Complete implementation work
 

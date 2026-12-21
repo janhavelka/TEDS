@@ -110,7 +110,7 @@ assuming a chip programming order.
 Repeat [stage 42's persistence and restart cases](42_onewire-write.md#verification-and-exit-criteria)
 for the extension (TEDS-D058). Fail initial save, per-unit persistence and final close.
 Verify zero mutation before durable acknowledgement and no new work after failure.
-Lose the final acknowledgement on single- and multi-page changes. Include an uncertain
+Lose the final copy acknowledgement on single- and multi-page changes. Include an uncertain
 single-page copy whose bytes match the approved copy. Require retained images and
 possible effects, blocked admission and no automatic replay across restarts. Keep
 admission blocked on an unreadable record, mismatched target or unresolved driver

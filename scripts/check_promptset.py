@@ -45,6 +45,7 @@ ADAPTER_TESTS = {40: "onewire-driver", 42: "driver-write", 68: "driver-multi",
                  69: "driver-write", 72: "driver-register"}
 PARITY_STAGES = {8, 10, 74, 75, 76, 14, 23, 24, 31, 32, 33, 34, 36, 37}
 MAINTENANCE_OPTIONS = {60, 69}
+REGISTER_CAMPAIGNS = {64, 65}  # 72 selects a node with an application register.
 CI_CHECKPOINTS = {71, 61}
 RELEASE_GATE = {"depends_on": [34, 61, 70, 71], "hardware": 66}
 FEATURE_CLASSES = {"software": ("host-test",),
@@ -579,6 +580,9 @@ def check_campaign(stage, report, producers, selected, subjects, stages, status,
             if str(d) in report.campaign or (d == 60 and status[d] == "COMPLETE"):
                 require(status[d] == "COMPLETE", f"63: incomplete maintenance input {d}")
                 pending.add(d)
+    if n in REGISTER_CAMPAIGNS and "72" in report.campaign:
+        require(status[72] == "COMPLETE", f"{n}: incomplete register input 72")
+        pending.add(72)
     inputs = {}
     while pending:
         d = pending.pop()
@@ -833,6 +837,8 @@ def validate(root, release=None, claims_for_release=None, stale=None):
             evidence_order.add(n, *PARITY_STAGES)
         if n == 63:
             evidence_order.add(n, *MAINTENANCE_OPTIONS)
+        if n in REGISTER_CAMPAIGNS:
+            evidence_order.add(n, 72)
         if report.records and "template_ids" not in stage:
             evidence_order.add(n, *template_producers)
             if n == 59 and 33 in links:

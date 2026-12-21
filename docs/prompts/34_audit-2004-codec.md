@@ -39,8 +39,9 @@ distribution inventories.
 ## Verification and exit criteria
 
 Require reproducible tests and traces for each supported branch, accurate exclusions and
-unchanged failure outputs. Leave unverified claims open and document the evidence needed to
-revisit them.
+TEDS-D063's failure outputs. Fail the same later section under inspection, complete
+decode and stage 33's revalidation. Only the inspection may publish the earlier
+sections. Leave unverified claims open and document the evidence needed to revisit them.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

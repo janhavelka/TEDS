@@ -83,8 +83,10 @@ Stage 4 reviews the runner and stage 61 integrates the full host run with CI.
 Stage 56 checks the host archive and consumer modes without requiring
 PlatformIO. Stage 71 runs `python tests/test_distribution.py` with PlatformIO
 and `python tests/test_distribution.py --component build-component` in the
-pinned IDF Python environment. On Windows use `C:\esp\idf.cmd <version>` with
-the version `ci.yml` pins and a short build folder outside the checkout.
+pinned IDF Python environment. On Windows run that test in a PowerShell process
+that first runs `. C:\esp\activate.ps1 <version>`, because `idf.cmd` only
+starts `idf.py`. Use `C:\esp\idf.cmd <version>` for the target builds. Both
+take the version `ci.yml` pins. Keep a short build folder outside the checkout.
 Require the packed distributions and external consumer results for that claim.
 Run the IDF target builds against the unpacked component. Keep the sanitizer,
 SDK, target and metadata checks. The `native-32` job uses `-m32`, asserts a

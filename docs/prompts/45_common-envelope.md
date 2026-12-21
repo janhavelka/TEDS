@@ -31,6 +31,8 @@ Stage 77 owns 2024 topology and module captures, neither of which gates this mod
 - Bound the image from the first length octet through the checksum. Supply
   D043's companion access code, channel, text attribute and reported size.
   Report missing metadata and reject conflicting extents without inference.
+  First record from each edition's Query TEDS clause what the reported size
+  counts and whether it includes the four length octets.
 - Check the [envelope](../ieee1451-0.md#envelope) length before adding the
   four length octets. It already includes the two checksum octets. Cover the
   length field in the checksum. Read the identifier's own one-octet length

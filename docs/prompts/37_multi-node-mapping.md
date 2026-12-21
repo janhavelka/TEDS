@@ -37,14 +37,14 @@ primitive.
 - Cap node count and traversal length. Detect a missing or duplicate device, loops, overlap,
   out-of-range links and replacement. Validate the entire selected set before publishing or
   planning edits.
-- Own the offline assembly plan used by 68. Take immutable captures and
-  association evidence without driver or bus types. Use the existing page
-  mapper for ordinary regions. Preserve exact bit extents through unaligned
-  continuation. Bind each span to node identity, physical offset and length,
-  generation, logical order and checksum scope. Validate list overhead and
-  excluded regions. Under TEDS-D036 check
-  the whole data memory of each 1451.4 node from address 0, including checksums on every
-  32-byte page, even where logical assembly skips data. Keep ordinary multidrop
+- Own the offline assembly plan used by 68. Take immutable captures and association
+  evidence without driver or bus types. Use the existing page mapper for ordinary
+  regions. Preserve exact bit extents through unaligned continuation. Bind each span to
+  node identity, physical offset and length, generation, logical order and checksum
+  scope. Validate list overhead and excluded regions. Select the profile through the
+  [shared value](HANDOFFS.md#conditional-paths) or add it to the core. Under TEDS-D036
+  check the whole data memory of each 1451.4 node from address 0, including checksums on
+  every 32-byte page, even where logical assembly skips data. Keep ordinary multidrop
   discovery separate from the topology of one logical transducer.
 - Provide independent fixture tests using this plan without the hardware driver. Include a
   crossed ROM association, overlapping metadata, a duplicate logical extent and two unrelated
