@@ -77,6 +77,14 @@ cannot be represented or does not apply is `CodecResult::absent`. Both
 are absent on success, invalid arguments, unsupported editions and short
 output buffers.
 
+Both bit-limited readers check the edition, data pointer and full declared
+bit count before reading fields. For example, with nine backing bytes,
+73 meaningful bits exceed the buffer. Both readers return `Truncated`
+with both coordinates absent. With ten backing bytes and the same 73-bit
+limit, the [worked example](../tests/test_boundaries.cpp) yields a complete
+raw Basic value. Prefix inspection still needs one ID bit and reports
+`Truncated` at bit 66, index 6.
+
 `Truncated` means missing input, including a partial block passed to an
 encoder. `BufferTooSmall` means insufficient output capacity. All codec
 failures preserve the destination and result. Raw fields are exact.

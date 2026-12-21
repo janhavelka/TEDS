@@ -84,6 +84,15 @@ in the test buffer are artificial ones. This read-only diagnostic fixture
 checks field placement and truncated inputs. It grants no manufacturer ID
 and provides no evidence about the rest of the template.
 
+For each backing length from zero through ten bytes, the test supplies
+each meaningful bit count from zero through 81 and also `SIZE_MAX`.
+Both readers reject a count beyond the backing bytes before locating a
+field. Within the buffer, Basic succeeds from bit count 64 onward.
+Prefix inspection stops at exactly 64 or needs at least 74 bits for this
+selector. Each failure checks the field coordinates and every member of
+the previous output. A separate special value checks that its early stop
+cannot hide a missing backing byte.
+
 Check the MMF source digest in the [clause map](../docs/ieee1451-4.md)
 against `MMF-STORAGE` before updating the worked example. The five
 full-format review rows also depend on the map's contents. Keep reader,

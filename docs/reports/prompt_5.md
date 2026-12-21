@@ -4,12 +4,48 @@
 | --- | --- |
 | Stage | 5 |
 | Status | PARTIAL |
-| Revision | 86d7b57faf56df7e4ac8a261dae9cd309991a047 |
+| Revision | 3412d06166184bd60d0be5e179df4e9bee4888a0 |
 | Outputs | `primitive-boundaries` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase b, meaningful bits and backing bytes, 2026-12-21
+
+PASS covers the focused checks on the working diff over `3412d061`.
+The wrapper verified main against origin/main at that packed-bit commit.
+Receipt `20261221-033145-native-81120` passed eight checks including four
+Release tests on the previous changes over `86d7b57f`.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "ae11f7645a91e5a9001e49d3fe9702424cc9dfb3b036afb3901fff7b9a4340f5"}
+}
+~~~
+
+[prefixes](../../tests/test_boundaries.cpp) exercises R003, R009, R018
+and R020. Both readers check the edition, pointer and final backing byte
+in the same order. The existing last-byte calculation subtracts one only
+for nonzero counts. No production change was needed. The
+[reader guide](../reader-api.md#reading-diagnostics) and both public
+headers distinguish missing bytes from incomplete fields.
+
+The [worked prefix](../../tests/README.md#boundary-and-independent-checks)
+now covers 913 pairs per reader. Check each result coordinate and every
+output member. Additional cases cover null data, edition precedence and
+a special value with 17 declared bits in two bytes. The local MMF digest
+in the [clause map](../ieee1451-4.md) matches `MMF-STORAGE`. Its publication
+rights and corrections remain unresolved. Python 3.12.10 recovered the
+seven fields and six padding ones by successive division. The ten bytes
+and both mapping and capacity tests still match `27526a2`. Refreshed the
+same three boundary file pins and rechecked all 84 claims.
+
+Used the packed-bit commands below with MinGW GCC 15.1.0 and Doxygen
+1.13.2. The boundary suite returned 0 and both API descriptions rendered.
+Six isolated mutations returned 1. They bypassed the backing check in
+Basic or for a special value, changed a Basic or Prefix member on failure,
+mislocated the incomplete ID or rejected 64 bits with extra backing.
 
 ### Phase b, packed bits, 2026-12-21
 
@@ -18,12 +54,6 @@ The wrapper verified main against origin/main at that six-file reader
 commit. Native receipt `20261221-032728-native-85756` passed eight checks
 on the reader changes over `25ca2965`. All four Release tests passed,
 including `teds_consumers`. That receipt predates the packed-bit changes.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "9334c2e8ffd1036ae489449229df3c8132b87848ddc7fd23c01954a7547234a0"}
-}
-~~~
 
 [packedBits](../../tests/test_boundaries.cpp) extends R002. The
 [sweep](../../tests/README.md#boundary-and-independent-checks) covers
@@ -112,11 +142,9 @@ gaps remain open, including rights, corrections and independent fixtures.
 
 ## Next action
 
-Check the wrapper's commit, push and native receipt. Continue phase b in
-[prefixes](../../tests/test_boundaries.cpp). Vary backing bytes independently
-of each meaningful bit limit and verify the full output on every failure.
-Check the common extent rules and distinct field diagnostics in Basic
-and Prefix. Add bounded fuzzing and retained seeds outside the core.
+Check the wrapper's commit, push and native receipt. Continue phase b with
+bounded fuzzing and retained seeds outside the core. Vary meaningful bits
+and backing lengths independently and check repeatable diagnostics.
 Recheck affected pins. Sanitizers NOT RUN here. MinGW did not locate
 libasan or libubsan. Verify the [native sanitizer job](../../.github/workflows/ci.yml)
 on the integrated commit before acceptance. No target, editor or bench claim.

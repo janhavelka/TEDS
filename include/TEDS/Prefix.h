@@ -29,8 +29,11 @@ struct Prefix {
 [[nodiscard]] CodecResult inspectPrefix(LogicalImage image, Prefix& result) noexcept;
 
 /// Inspect only meaningful bits with the same exact fields and indices as inspectPrefix.
-/// Incomplete fields or missing backing bytes return Truncated. Padding is ignored.
-/// Failures leave result unchanged.
+/// UnsupportedEdition takes precedence over InvalidArgument for a null pointer.
+/// A bit count beyond the backing bytes
+/// returns Truncated without a field location, even for an early stop. Within
+/// the buffer, missing bits return Truncated at the incomplete field.
+/// Padding is ignored. Failures leave result unchanged.
 [[nodiscard]] CodecResult inspectPrefixBits(Edition edition, Bits input, Prefix& result) noexcept;
 } // namespace ieee1451_4
 } // namespace teds

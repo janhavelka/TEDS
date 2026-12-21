@@ -25,7 +25,10 @@ struct BasicRaw {
 /// On failure result is unchanged. Field indices run from 0 to 4.
 [[nodiscard]] CodecResult decodeBasicRaw(LogicalImage image, BasicRaw& result) noexcept;
 
-/// Decode the first 64 meaningful bits exactly. Missing bits return Truncated
+/// Decode the first 64 meaningful bits exactly. UnsupportedEdition takes
+/// precedence over InvalidArgument for a null pointer.
+/// A bit count beyond the backing bytes returns Truncated
+/// without a field location. Within the buffer, missing bits return Truncated
 /// at the incomplete field. Any failure leaves result unchanged.
 [[nodiscard]] CodecResult decodeBasicRaw(Edition edition, Bits input, BasicRaw& result) noexcept;
 

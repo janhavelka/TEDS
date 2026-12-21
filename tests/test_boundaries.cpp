@@ -22,43 +22,84 @@ void check(bool ok, const char* message) {
     }
 }
 
+bool sameBasic(const BasicRaw& a, const BasicRaw& b) {
+    return a.manufacturerId == b.manufacturerId && a.modelNumber == b.modelNumber &&
+           a.versionLetterCode == b.versionLetterCode && a.versionNumber == b.versionNumber &&
+           a.serialNumber == b.serialNumber;
+}
+
+bool sameResult(CodecResult a, CodecResult b) {
+    return a.status == b.status && a.bitOffset == b.bitOffset && a.index == b.index;
+}
+
+void checkWorkedExtent(Edition tag, Bits input, CodecResult basicExpected, CodecResult prefixExpected) {
+    constexpr BasicRaw worked{61, 70, 1, 2, 514};
+    constexpr Prefix previous{{17, 81, 3, 4, 99}, PrefixStop::OtherSelector, 66, 3, 255, true};
+    auto basic = previous.basic;
+    auto prefix = previous;
+    const auto decoded = decodeBasicRaw(tag, input, basic);
+    const auto inspected = inspectPrefixBits(tag, input, prefix);
+
+    const auto& expectedFields = basicExpected.status == Status::Ok ? worked : previous.basic;
+    auto expected = previous;
+    if (prefixExpected.status == Status::Ok) {
+        expected = input.validBits == 64 ? Prefix{worked, PrefixStop::BasicOnly, 64}
+                                         : Prefix{worked, PrefixStop::StandardTemplate, 74, 0, 25};
+    }
+    const auto before = failures;
+    check(sameResult(decoded, basicExpected), "Basic extent diagnostic");
+    check(sameBasic(basic, expectedFields), "Basic extent output");
+    check(sameResult(inspected, prefixExpected), "prefix extent diagnostic");
+    check(sameBasic(prefix.basic, expected.basic) && prefix.stop == expected.stop &&
+          prefix.consumedBits == expected.consumedBits && prefix.selector == expected.selector &&
+          prefix.templateId == expected.templateId &&
+          prefix.templateIdOutOfRange == expected.templateIdOutOfRange, "prefix extent output");
+    if (failures != before && before < 10)
+        std::fprintf(stderr, "Backing bytes: %zu, meaningful bits: %zu\n", input.bytes.size, input.validBits);
+}
+
 void prefixes() {
     // Independently calculated from MMF AN11E pp. 1, 6-7. Only 74 bits are
     // relevant. Set all six remaining bits to 1 as artificial padding.
     std::uint8_t raw[]{0x3D,0x80,0x11,0x20,0x08,0x02,0x02,0x00,0x64,0xFC};
-    const LogicalImage image{Edition::Ieee1451_4_2004, {raw, sizeof(raw)}};
-    Prefix p{};
-    check(inspectPrefixBits(edition, {image.bytes, 74}, p).status == Status::Ok &&
-          p.basic.manufacturerId == 61 && p.basic.modelNumber == 70 &&
-          p.basic.versionLetterCode == 1 && p.basic.versionNumber == 2 &&
-          p.basic.serialNumber == 514 && p.stop == PrefixStop::StandardTemplate &&
-          p.templateId == 25 && p.consumedBits == 74, "vendor worked example");
+    constexpr CodecResult ok{Status::Ok};
+    constexpr CodecResult missingBytes{Status::Truncated};
+    constexpr CodecResult invalid{Status::InvalidArgument};
+    constexpr CodecResult unsupported{Status::UnsupportedEdition};
     constexpr std::size_t starts[]{0, 14, 29, 34, 40, 64, 66};
-    for (std::size_t bits = 0; bits < 74; ++bits) {
-        if (bits == 64) continue;
-        std::size_t index = 0;
-        while (index < 6 && starts[index + 1] <= bits) ++index;
-        const auto failure = inspectPrefixBits(edition, {image.bytes, bits}, p);
-        check(failure.status == Status::Truncated && failure.bitOffset == starts[index] &&
-              failure.index == index &&
-              p.templateId == 25 && p.consumedBits == 74, "padding never supplies missing bits");
+    for (std::size_t size = 0; size <= sizeof(raw); ++size) {
+        const Bytes backing{raw, size};
+        for (std::size_t bits = 0; bits <= 81; ++bits) {
+            if (bits > size * 8) {
+                checkWorkedExtent(edition, {backing, bits}, missingBytes, missingBytes);
+                continue;
+            }
+            std::size_t index = 0;
+            while (index < 6 && starts[index + 1] <= bits) ++index;
+            const CodecResult incomplete{Status::Truncated, starts[index], index};
+            checkWorkedExtent(edition, {backing, bits}, bits >= 64 ? ok : incomplete,
+                              bits == 64 || bits >= 74 ? ok : incomplete);
+        }
+        checkWorkedExtent(edition, {backing, std::numeric_limits<std::size_t>::max()},
+                          missingBytes, missingBytes);
     }
-    check(inspectPrefixBits(edition, {image.bytes, 64}, p).status == Status::Ok &&
-          p.stop == PrefixStop::BasicOnly && p.consumedBits == 64, "exact Basic in larger image");
-    check(inspectPrefixBits(edition, {image.bytes, 81}, p).status == Status::Truncated &&
-          inspectPrefixBits(edition, {image.bytes, std::numeric_limits<std::size_t>::max()}, p).status == Status::Truncated,
-          "reject valid extent beyond image");
+    checkWorkedExtent(edition, {}, invalid, invalid);
+    checkWorkedExtent(edition, {{nullptr, 0}, 74}, invalid, invalid);
+    checkWorkedExtent(Edition::Ieee1451_0_2024, {}, unsupported, unsupported);
+    const Bytes bytes{raw, sizeof(raw)};
+    checkWorkedExtent(Edition::Ieee1451_0_2024, {bytes, 74}, unsupported, unsupported);
+
+    Prefix p{};
     raw[8] = 3;
-    check(inspectPrefixBits(edition, {image.bytes, 66}, p).status == Status::Ok && p.selector == 3 &&
+    check(inspectPrefixBits(edition, {bytes, 66}, p).status == Status::Ok && p.selector == 3 &&
           p.stop == PrefixStop::OtherSelector, "two available selector bits");
     raw[0] = 0;
-    check(inspectPrefixBits(edition, {image.bytes, 65}, p).status == Status::Ok &&
+    checkWorkedExtent(edition, {{raw, 2}, 17}, missingBytes, missingBytes);
+    check(inspectPrefixBits(edition, {bytes, 65}, p).status == Status::Ok &&
           p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14 &&
           p.basic.modelNumber == 0 && p.basic.serialNumber == 0, "stop after special selector");
-    check(inspectPrefixBits(edition, {image.bytes, 14}, p).status == Status::Ok && p.consumedBits == 14,
+    check(inspectPrefixBits(edition, {bytes, 14}, p).status == Status::Ok && p.consumedBits == 14,
           "fourteen bits classify a special value");
-    check(inspectPrefixBits(Edition::Ieee1451_0_2024, {image.bytes, 74}, p).status
-          == Status::UnsupportedEdition, "explicit bit limit never implies edition");
 }
 
 void imageMapping() {
