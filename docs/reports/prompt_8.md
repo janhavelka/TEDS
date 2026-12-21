@@ -4,12 +4,47 @@
 | --- | --- |
 | Stage | 8 |
 | Status | PARTIAL |
-| Revision | 48bbf136d44a4d0620e93356670a88323d118e39 |
+| Revision | 7687132b5a6ec4525c69d1a0f818976989af1239 |
 | Outputs | `audit-raw-foundation` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase c, independent review, 2026-12-21
+
+Reviewed all ten changed files from `cdb73a2b` through
+`7687132b5a6ec4525c69d1a0f818976989af1239`. The latter commit matches
+the three paths in request `20261221-061638`. Documentation receipt
+`20261221-062416-docs-67456` passed 7/7 over `48bbf136`. The wrapper
+verified main and origin/main at `7687132b`. Rechecked the three
+producer acceptance receipts (9/9 each), current test digests and
+the 16 comparison paths and four licenses listed below. No input changed
+the scope of the review.
+
+Repeated the [manual replay](raw-reader-replay.md#replay) at `7687132b`
+with Python 3.12.10, MinGW GCC 15.1.0, `$BUILD/raw8-c-063704` and the
+wrapper's Release archive at `$BUILD/local-verification/host/libteds.a`.
+Both the published caller and a separate build counting calls returned
+0. The counts matched the phase b table. Default statuses alone cannot
+distinguish a skipped call from one rejected for invalid input.
+
+| Minimum review | Result on the reviewed revision |
+| --- | --- |
+| `bit-boundaries` | PASS. Recomputed the ten bytes and checksum `01`. Checked all three routes at 64, 73 and 74 bits, refusal on the retained capture and independent fuzz expectations. |
+| `snapshot-faults` | PASS. Traced callback errors and count checks through publication. Replacement during the final 11 bytes prevented both mapping and inspection. |
+| `raw-images` | PASS. Recounted 26,752 faults across 146 windows. Page 3 corruption prevented inspection. ID 255 stopped at bit 74 with all 918 remaining bits preserved. |
+
+Verified the full SHA in each log of [push 50735312191](https://github.com/janhavelka/TEDS/actions/runs/50735312191).
+All six jobs passed. The manual replay ran separately.
+
+| Job | Passing result |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50735312191/job/156558176528) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, ASan/UBSan 3/3, 781 prompt checks, host runner and negative metadata regressions, offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50735312191/job/156558176522) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50735312191/job/156558176644) | GCC multilib and Clang 18.1.3 each passed 4/4 including consumers. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50735312191/job/156558176496) | Doxygen 1.9.8 built the public headers. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50735312191/job/156558176380) | Core 6.1.19, native consumer, isolated distribution and Arduino ESP32-S3 build. |
+| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50735312191/job/156558176621) | IDF 6.1.1 at `051e4c4e`, component verification and isolated S2, S3, P4 and S31 builds. |
 
 ### Phase b, independent caller, 2026-12-21
 
@@ -53,10 +88,10 @@ return separately from the counted caller caused exits 2 and 3.
 The nine paths in request `20261221-060704` match commit `48bbf136`.
 Receipt `20261221-061613-native-34432` passed eight checks including
 Release 4/4 on the working changes over `cdb73a2b`. The wrapper verified
-main and origin/main at `48bbf136`. Checked the full revision above in
-all six job logs of [push 50733969230](https://github.com/janhavelka/TEDS/actions/runs/50733969230).
-These jobs include `workedRoutes`. The manual replay and this report
-update follow that push.
+main and origin/main at `48bbf136d44a4d0620e93356670a88323d118e39`.
+Checked that revision in all six job logs of [push 50733969230](https://github.com/janhavelka/TEDS/actions/runs/50733969230).
+Native, 32-bit and Clang run `workedRoutes` in `teds_boundaries`.
+The phase b manual replay followed that push.
 
 | Job | Passing result |
 | --- | --- |
@@ -186,9 +221,19 @@ an empty view. Confirmed the early returns in the guide and measured
 the calls separately as recorded above. Neither found a production
 defect. Reread prompt 8 against both slices.
 
+Two fresh read-only reviewers worked in parallel on the full phase c
+diff through `7687132b`. The source reviewer independently derived the
+field encodings, checksums and fault counts. The consumer reviewer
+traced failure outputs, edition selection and build coverage. Neither
+found a defect or a weakened test. Confirmed the consumer reviewer's
+CI wording concern against CMake registration and the workflow. The
+phase b record now names the three jobs that run the boundary test.
+Rechecked both reviewers' concern about skipped calls with the counted
+replay above. No production or test change was needed.
+
 ## Next action
 
-Phase c should independently review the entire stage from `cdb73a2b`,
-verify the replay checkpoint and its push, and repeat the caller check.
-Reserve acceptance and the three audit checks with current subject
-digests for phase d. No physical or interoperability claim is made.
+In phase d verify the review commit, sync and push results. Require a
+passing wrapper acceptance receipt on committed source before recording
+the audit scope with current report digests for stages 5–7. All 65
+product gaps remain open. No physical or interoperability claim is made.
