@@ -19,8 +19,9 @@ operates a bus, writes storage, approves calibration or changes excitation.
 
 ## Selected paged example
 
-The example below expects a source already bound to one region. The caller
-owns the two buffers and keeps them separate. The checked-in
+The example below reads and maps the same preselected region, starting
+at offset zero of the bound source. The caller owns the two buffers
+and keeps them separate. The checked-in
 [reader tests](../tests/test_reader.cpp) run this path with two capacities,
 nonzero offsets and injected transport faults. The [minimal consumer](../examples/consumer/src/InspectExample.h)
 reads a simulated page, checks source generation and checksum, then inspects
@@ -57,9 +58,12 @@ the raw scratch buffer may be incomplete. Discard it. On a mapping error the
 complete physical capture still exists for diagnostics. A successful prefix
 inspection yields partial data only.
 
-For unchanged export, keep the complete successful snapshot alive and copy
-exactly its original bytes before reusing scratch. Pass only the selected
-window to the mapper. Export the entire capture, including foreign pages,
+For unchanged export of a larger dump, capture the whole source region
+first. Keep the successful snapshot alive and pass only the selected
+window to the mapper. Under the 1451.4 profile, select all data pages
+from address zero. Subsets, partitions and nonzero origins require an
+explicit non-1451.4 profile. Before reusing the raw buffer, copy the
+entire original capture, including foreign pages,
 unused bytes, stored checksums and any unparsed bits in the last inspected
 byte. Rebuilding pages from the logical workspace can lose that information.
 

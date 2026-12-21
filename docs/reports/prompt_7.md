@@ -4,12 +4,33 @@
 | --- | --- |
 | Stage | 7 |
 | Status | PARTIAL |
-| Revision | 1c8d27753c053feb3dec1d6046cf62e6addc10e0 |
+| Revision | 00f89b4397cd1d80e3da6cd6e986dc5c04dd6341 |
 | Outputs | `raw-image-safety` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase c, 2026-12-21
+
+The wrapper verified main and origin/main at `00f89b43`. All seven
+requested paths match that commit. Receipt `20261221-052208-native-71828`
+passed eight checks on the capture diff over `1c8d2775` before commit.
+Release CTest passed foundation, reader, boundaries and consumers (4/4).
+
+The earlier pushes [f3e37c62](https://github.com/janhavelka/TEDS/actions/runs/50726364583)
+and [1c8d2775](https://github.com/janhavelka/TEDS/actions/runs/50726896045)
+passed. All six [push jobs](https://github.com/janhavelka/TEDS/actions/runs/50727617842)
+passed and their logs identify the reviewed commit `00f89b43`.
+
+| Job | Result |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50727617842/job/156533941070) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4 and sanitizers 3/3. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50727617842/job/156533941045) | GCC 13.3.0 with `-m32`, 4/4. |
+| [Clang](https://github.com/janhavelka/TEDS/actions/runs/50727617842/job/156533940960) | Clang 18.1.3, 4/4. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50727617842/job/156533940663) | Doxygen built the public headers. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50727617842/job/156533941052) | Core 6.1.19 passed native, isolated distribution and ESP32-S3 build checks. |
+| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50727617842/job/156533940972) | IDF 6.1.1 at `051e4c4e` passed component and four target builds. |
 
 ### Phase b, capture and export, 2026-12-21
 
@@ -29,7 +50,7 @@ R007, R017 and R021. The caller captures four or sixteen pages from
 address zero, then selects one of 146 contiguous windows. The 144 proper
 subsets use an explicit non-1451.4 profile. The [synthetic fixtures](../../tests/README.md#read-only-integration-cases)
 include invalid foreign pages, ID 255, six opaque bits and a spare byte.
-After reuse of the logical workspace, the [caller](../reader-api.md#selected-paged-example)
+After reuse of the logical workspace, [testPageWindow](../../tests/test_reader.cpp)
 exports the original capture byte for byte. This exercises an in-memory
 copy. Stage 43 owns file export.
 
@@ -148,6 +169,33 @@ the worked 74-bit prefix before refreshing the three affected
 
 ## Review
 
+### Independent review, 2026-12-21
+
+Two concurrent read-only reviews covered `3228617f..00f89b43`.
+The fixture review independently confirmed the four checksum values,
+the 74-bit and 66-bit stops, span and window counts, the 497-bit example
+and all 248 near-limit requests for 32- and 64-bit sizes. The caller
+review traced capture, window selection, original export, validation
+before copying, error coordinates, overlap, test registration and package
+boundaries. Neither review found a code or test defect.
+
+Both reviews found that this report linked the export operation to an
+inspection example. Verified the copy from `dump.data` in `testPageWindow`
+and corrected the link above. The [reader guide](../reader-api.md#selected-paged-example)
+now distinguishes the preselected example from capture of a larger dump.
+
+Reread prompt 7 and checked all three slices against the mapper and
+foundation fixtures. Python 3.12.10 confirmed the counts and checksums,
+the six stage 4 hashes at `ca422639` and `00f89b43`, and the shared
+test pins for stages 5–7. The earlier cases outside the changed functions
+match the stage 5 and 6 revisions. Only seven review digests changed in
+the register. `check_evidence` passed all 84 claims. Read-only Git checks
+of all 16 source map paths and four MIT notices found the same local
+upstream differences recorded in phase b. No new source rights or
+independent interoperability evidence.
+
+### Capture review
+
 Reread prompt 7 against the capture diff over `1c8d2775`. Checked
 the previous two slices and [foundation vectors](../../tests/test_foundation.cpp).
 The stage 6 tests outside the mapping section match `ce504f3c` byte for
@@ -169,11 +217,10 @@ page count. The previous sweep omitted available bytes and checked only
 one field after overflow. Only `capacity()` differs in the shared test
 from stage 5 revision `9bbbb8b5`. Refreshed its [file pin](prompt_5.md)
 after verifying the rest byte for byte and running the suite. No runtime,
-test registration or D055 inventory change. Independent review is pending.
+test registration or D055 inventory change.
 
 ## Next action
 
-Verify the wrapper receipt and resulting commit. Phase c independently
-reviews all three slices from `3228617f` through that commit. Keep lock
-and status evidence with stage 36. Committed acceptance and applicable
-CI results remain pending. All 65 product gaps remain open.
+Phase d must verify the wrapper's clean acceptance receipt and push CI
+for the commit containing these documentation changes. Keep lock and
+status evidence with stage 36. All 65 product gaps remain open.
