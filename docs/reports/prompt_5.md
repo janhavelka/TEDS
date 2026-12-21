@@ -4,12 +4,38 @@
 | --- | --- |
 | Stage | 5 |
 | Status | PARTIAL |
-| Revision | eaf3250492553bb5ddf7008073dfef8c9bfdd85a |
+| Revision | 95991c1d6908715f4b79624cf2cd79259edc04c1 |
 | Outputs | `primitive-boundaries` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase c, integrated review, 2026-12-21
+
+The wrapper verified main and origin/main at `95991c1d`. Native receipt
+`20261221-034108-native-57228` passed eight checks including all four
+Release tests on the working fuzz changes over `eaf32504`. The five files
+landed in `95991c1d`. Phase d acceptance on committed source remains open.
+
+All six jobs in [push run 50716009894](https://github.com/janhavelka/TEDS/actions/runs/50716009894)
+passed on the revision above. Checked each job log against the full SHA.
+
+| Job | Result |
+| --- | --- |
+| [native](https://github.com/janhavelka/TEDS/actions/runs/50716009894/job/156497225835) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, offline example and metadata checks passed. Debug ASan and UBSan passed 3/3 including the fuzz replay. The sanitizer step excludes `teds_consumers`. |
+| [native-32](https://github.com/janhavelka/TEDS/actions/runs/50716009894/job/156497226052) | GCC 13.3.0 with `-m32`, 4/4. |
+| [clang](https://github.com/janhavelka/TEDS/actions/runs/50716009894/job/156497226048) | Clang 18.1.3, 4/4. |
+| [api-docs](https://github.com/janhavelka/TEDS/actions/runs/50716009894/job/156497226128) | Doxygen 1.9.8 built the public API guide. |
+| [platformio](https://github.com/janhavelka/TEDS/actions/runs/50716009894/job/156497226011) | Core 6.1.19, native consumer, isolated distribution and Arduino ESP32-S3 build passed. |
+| [esp-idf](https://github.com/janhavelka/TEDS/actions/runs/50716009894/job/156497226130) | IDF 6.1.1 at `051e4c4e`, component check and four isolated builds passed. |
+
+Rechecked the three subject report hashes and three check artifacts in
+[audit-foundations](prompt_4.md). The 16 pinned comparison paths, MIT
+notices and differences against local upstream refs match the phase b
+review. Only seven review digests changed in the register. Python
+`check_evidence` passed for all 84 entries. The local boundary test
+digest still matches. No changes to fixture provenance or product claims.
 
 ### Phase b, bounded fuzzing, 2026-12-21
 
@@ -160,20 +186,35 @@ and reran `python scripts/check_promptset.py --next`.
 
 ## Review
 
+Two independent read-only reviews covered `25ca2965..95991c1d` in
+parallel. The reader review checked both APIs, every manufacturer
+pattern, all 256 IDs and the 913 extent pairs per reader. The packed
+bit and fuzz review checked shift bounds, offset overflow, guards,
+failure outputs, repeatability and sanitizer registration. Neither
+found a defect requiring a repair or invalidated earlier evidence.
+
+The lead reread the full prompt and checked the eleven-file diff against
+the three implementations and native suites. Independent division of the
+worked word recovered 61, 70, 1, 2, 514, selector 0, ID 25 and six padding
+ones. A 65-bit limit truncates the selector at bit 64, index 5. Limits
+66–73 truncate the ID at bit 66, index 6. The prefix retains unknown IDs
+and stops before their bodies (R007). Fuzzing stays in the test executable
+and adds no core dependency (R001).
+
+### Phase b review
+
 Reread [stage 5](../prompts/5_primitive-boundaries.md) against the diff,
 BitStream, BasicTEDS, Prefix and all three native suites. The old loop
 skipped ordinary values and the packed sweep stopped at offset 63.
 No codec defect surfaced. Rechecked the comparison paths and local
 upstream differences on the second pass. Public signatures, coverage
 status, CTest registration and D055 inventory are unchanged.
-Independent review awaits the integrated phase c candidate. All 65 product
-gaps remain open, including rights, corrections and independent fixtures.
 
 ## Next action
 
-Check the wrapper's commit, push and native receipt. Phase c should
-independently review the full stage diff since `25ca2965`, including
-the retained inputs, diagnostic checks and evidence pins.
-Sanitizers NOT RUN here. MinGW did not locate
-libasan or libubsan. Verify the [native sanitizer job](../../.github/workflows/ci.yml)
-on the integrated commit before acceptance. No target, editor or bench claim.
+Phase d should check the wrapper's review commit, push and acceptance
+receipt, including the offline example and regression suites. Check the
+[workflow](../../.github/workflows/ci.yml) separately on the delivered SHA.
+Local MinGW lacks libasan and libubsan. Use the native CI sanitizer step
+for those checks. All 65 product gaps remain open, including source rights,
+corrections and independent fixtures. No local SDK, editor or bench claim.
