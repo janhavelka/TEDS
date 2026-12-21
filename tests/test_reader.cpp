@@ -244,6 +244,98 @@ void testReadOwners(Change change) {
           "rebinding never revives a stale observation");
 }
 
+void testPageWindow(std::size_t total, std::size_t first, std::size_t count) {
+    constexpr auto edition = Edition::Ieee1451_4_2004;
+    Device device{};
+    device.bytes.fill(0xA5); // Foreign pages fail the simple checksum.
+    const auto offset = first * 32;
+    auto* const page = device.bytes.data() + offset;
+    // Unknown ID 255, six opaque high bits and a nonzero spare byte.
+    // 1200 + 252 + 191 + 165 = 1808, so the checksum is 240.
+    Page32 header{{0xF0,0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0xFC,0xBF}};
+    header.back() = 0xA5;
+    std::copy(header.begin(), header.end(), page);
+    for (std::size_t i = 1; i < count; ++i) {
+        auto* const next = page + i * 32;
+        std::fill_n(next, 32, 0);
+        next[0] = static_cast<std::uint8_t>(256 - i);
+        next[31] = static_cast<std::uint8_t>(i);
+    }
+
+    const auto original = device.bytes;
+    const auto size = total * 32;
+    ReadSource source{&device, read, size, 13};
+    std::array<std::uint8_t, 512> scratch{};
+    Bytes dump{};
+    if (readSnapshot(source, 0, size, {scratch.data(), scratch.size()}, dump) != ReadStatus::Ok ||
+        dump.data != scratch.data() || dump.size != size) {
+        check(false, "capture the entire region before selecting pages");
+        return;
+    }
+    const Bytes selected{dump.data + offset, count * 32};
+    std::array<std::uint8_t, 497> dest{};
+    dest.fill(0xCD);
+    const auto untouched = dest;
+    const Buffer output{dest.data(), dest.size()};
+    Bytes logical{};
+    if (decodePagedImage(edition, selected, output, logical).status != Status::Ok ||
+        logical.data != dest.data() || logical.size != count * 31) {
+        check(false, "map only selected pages");
+        return;
+    }
+    auto expected = untouched;
+    for (std::size_t i = 0; i < count; ++i)
+        std::copy_n(original.data() + offset + i * 32 + 1, 31, expected.data() + i * 31);
+    Prefix prefix{};
+    check(inspectPrefixBits(edition, {logical, 74}, prefix).status == Status::Ok &&
+          prefix.stop == PrefixStop::StandardTemplate && prefix.templateId == 255 &&
+          prefix.templateIdOutOfRange && prefix.consumedBits == 74 && dest == expected,
+          "inspection leaves opaque bits, spare bytes and output guard intact");
+
+    // Corrupt a copy. Coordinates count from the selected input, even at a nonzero origin.
+    dest = untouched;
+    auto damaged = scratch;
+    auto* const start = damaged.data() + offset;
+    const Bytes window{start, selected.size};
+    const std::uint8_t marker = 0xFE;
+    const auto rejectedAt = [&](std::size_t index) {
+        const auto before = damaged;
+        Bytes previous{&marker, 1};
+        const auto failure = decodePagedImage(edition, window, output, previous);
+        return failure.status == Status::ChecksumMismatch && failure.index == index &&
+               failure.bitOffset == index * 256 && previous.data == &marker && previous.size == 1 &&
+               damaged == before && dest == untouched;
+    };
+    for (std::size_t i = 0; i < window.size; ++i) {
+        start[i] ^= 1u;
+        if (!rejectedAt(i / 32)) {
+            std::fprintf(stderr, "Window start %zu, pages %zu, byte %zu\n", first, count, i);
+            check(false, "window checksum failure preserves both spans");
+            return;
+        }
+        start[i] ^= 1u;
+    }
+    ++start[9];
+    if (count > 1) {
+        --start[63]; // The total still balances, but each affected page fails.
+        check(rejectedAt(0), "opposite changes on distinct pages fail at the first page");
+        ++start[63];
+    }
+    --start[31]; // Within one page the two changes cancel and alter the selector.
+    check(decodePagedImage(edition, window, output, logical).status == Status::Ok &&
+          logical.data == dest.data() && logical.size == count * 31 &&
+          inspectPrefix({edition, logical}, prefix).status == Status::Ok &&
+          prefix.stop == PrefixStop::OtherSelector && prefix.selector == 1 && prefix.consumedBits == 66,
+          "a balanced page can carry a different prefix");
+
+    // The logical workspace now describes different bytes. Export the original capture.
+    std::array<std::uint8_t, 513> exported{};
+    exported.fill(0xCD);
+    std::copy_n(dump.data, dump.size, exported.data());
+    check(std::equal(original.begin(), original.begin() + size, exported.begin()) &&
+          exported[size] == 0xCD, "unchanged export includes checksums and unselected pages");
+}
+
 void testRead() {
     constexpr auto edition = Edition::Ieee1451_4_2004;
     Device device{};
@@ -252,7 +344,7 @@ void testRead() {
     Buffer space{scratch.data(), scratch.size()};
     const std::uint8_t marker = 0xFE;
 
-    // Four offset bytes outside the selected region. Synthetic first page
+    // Explicit non-1451.4 profile at byte offset 4. Synthetic first page
     // checksum = -(1200 + 132 + 188) mod 256 = 16. Template 33.
     constexpr std::uint8_t fixed[]{0x10,0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0x84,0xBC};
     std::copy_n(fixed, sizeof(fixed), device.bytes.data() + 4);
@@ -302,6 +394,13 @@ void testRead() {
               result.stop == PrefixStop::StandardTemplate && result.templateId == 33 &&
               result.basic.serialNumber == 0xABCDEF && result.consumedBits == 74 &&
               scratch == backup, "end-to-end prefix with original dump intact");
+
+        // Full data memory starts at address zero. Every proper subset uses an
+        // explicitly selected non-1451.4 profile, independent of dump contents.
+        const auto total = size / 32;
+        for (std::size_t first = 0; first < total; ++first)
+            for (std::size_t pages = 1; pages <= total - first; ++pages)
+                testPageWindow(total, first, pages);
     }
 }
 

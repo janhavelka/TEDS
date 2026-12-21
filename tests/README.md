@@ -55,6 +55,23 @@ The second region remains usable until its own generation changes.
 
 Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
+
+`testPageWindow` covers every contiguous window in four and sixteen pages.
+The whole-memory profile starts at address zero. Every proper subset and
+the offset-4 example above use an explicitly selected non-1451.4 profile.
+Unselected pages contain 32 copies of 0xA5, which sum to 160 modulo 256.
+The selected first page uses the eight example bytes followed by FC BF
+for selector 0, ID 255 and six unparsed bits. With 0xA5 in the last byte
+and zeros between, the sum is 1808 and the checksum is 0xF0. The remaining
+pages use indices relative to the window.
+
+Changing FC to FD and A5 to A4 in that page preserves the sum but changes
+the selector to 1. Subtracting one on the next page instead leaves the
+aggregate unchanged and fails the first page check. Each single-byte fault
+must preserve input, destination and view. After the logical buffer has
+been reused, exporting the original snapshot must reproduce every byte of
+the source, including the foreign pages.
+
 Both prefix entry points preserve each raw ID from 0 to 255 and its stop,
 flagging IDs below 25 or above 43 (Table A.1). Every other successful stop
 clears the flag. Empty input truncates at bit zero. An all-zero page passes

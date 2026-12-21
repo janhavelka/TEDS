@@ -57,6 +57,18 @@ the raw scratch buffer may be incomplete. Discard it. On a mapping error the
 complete physical capture still exists for diagnostics. A successful prefix
 inspection yields partial data only.
 
+For unchanged export, keep the complete successful snapshot alive and copy
+exactly its original bytes before reusing scratch. Pass only the selected
+window to the mapper. Export the entire capture, including foreign pages,
+unused bytes, stored checksums and any unparsed bits in the last inspected
+byte. Rebuilding pages from the logical workspace can lose that information.
+
+For example, the [window tests](../tests/README.md#read-only-integration-cases)
+change a selector and a spare byte by opposite amounts. The same page
+checksum still passes even though inspection stops at a different bit.
+The checksum alone establishes neither record structure, semantic validity
+nor authenticated identity.
+
 ## Reading diagnostics
 
 Check `CodecResult::status` for Basic, prefix and page operations. Only

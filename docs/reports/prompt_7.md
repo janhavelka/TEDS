@@ -4,12 +4,64 @@
 | --- | --- |
 | Stage | 7 |
 | Status | PARTIAL |
-| Revision | f3e37c62737c9efab623bd9f91a239036733938a |
+| Revision | 1c8d27753c053feb3dec1d6046cf62e6addc10e0 |
 | Outputs | `raw-image-safety` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase b, capture and export, 2026-12-21
+
+The wrapper passed eight checks including four Release tests on the
+mapping diff over `f3e37c62` in receipt `20261221-051611-native-75832`.
+All seven files landed in `1c8d2775`, verified on main and origin/main.
+PASS covers focused checks on the working diff over that commit.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "f5aee98e05890e81a25b68c0eabd345203fabc3933a2860951ae97a99d07d026"}
+}
+~~~
+
+[testRead and testPageWindow](../../tests/test_reader.cpp) cover R004,
+R007, R017 and R021. The caller captures four or sixteen pages from
+address zero, then selects one of 146 contiguous windows. The 144 proper
+subsets use an explicit non-1451.4 profile. The [synthetic fixtures](../../tests/README.md#read-only-integration-cases)
+include invalid foreign pages, ID 255, six opaque bits and a spare byte.
+After reuse of the logical workspace, the [caller](../reader-api.md#selected-paged-example)
+exports the original capture byte for byte. This exercises an in-memory
+copy. Stage 43 owns file export.
+
+Each of 26,752 single-byte flips checks the relative page and bit offset,
+unchanged input, previous view and entire destination. Opposite changes
+on separate pages fail in all 126 multi-page windows. Within one page
+the sum still passes with a different selector and a stop at bit 66
+instead of 74. Neither result proves structural or semantic validity,
+authenticated identity or calibration suitability.
+
+MinGW GCC 15.1.0 passed the reader with the recipe below, substituting
+`tests/test_reader.cpp`, `reader.o` and `p7-windows-051636` for the
+boundary test, object and output directory. Four temporary mapper
+variants each returned 1. They accepted cross-page cancellation, cleared
+residual bits, dropped the spare byte or copied a byte before rejecting a
+later page. After limiting single-byte failure logs to the first failing
+offset per window, repeated the suite and all four variants.
+
+The foundation check passed with the same flags and archive.
+
+~~~powershell
+g++ @flags tests/test_foundation.cpp "$BUILD/local-verification/host/libteds.a" -o "$OUT/foundation.exe"
+& "$OUT/foundation.exe"
+~~~
+
+Both one-page wrappers matched their multi-page transforms. The fixed application-register
+image verified all 39 logical bytes and rejected damage at each of the 40
+input positions. Python 3.12.10 independently recomputed 0x2F from 465
+and 0x7F from 465 + 1200, checked the prefix and page sums, transfer
+counts and six stage 4 hashes. The four [reader claims](../../data/evidence.json)
+retain their original fixtures. Refreshed their file digests and checked
+all 84 entries. No new package files or production behavior.
 
 ### Phase b, mapping boundaries, 2026-12-21
 
@@ -17,12 +69,6 @@ The wrapper passed eight checks including four Release tests on the
 capacity diff over `3228617f` in receipt `20261221-051149-native-77916`.
 The eight requested files landed in `f3e37c62`, verified on main and
 origin/main. PASS here covers focused checks on the next working diff.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "265819f3e7fd135af15bee1fc5b377980273e6a72efc79e26cec3d76a315f236"}
-}
-~~~
 
 For R004 and R021, [imageMapping](../../tests/test_boundaries.cpp)
 compares both transforms with [synthetic blocks](../../tests/README.md#boundary-and-independent-checks)
@@ -102,6 +148,14 @@ the worked 74-bit prefix before refreshing the three affected
 
 ## Review
 
+Reread prompt 7 against the capture diff over `1c8d2775`. Checked
+the previous two slices and [foundation vectors](../../tests/test_foundation.cpp).
+The stage 6 tests outside the mapping section match `ce504f3c` byte for
+byte. Refreshed the [shared reader pin](prompt_6.md) after the focused run.
+The [boundary pin](prompt_5.md) still covers the other two slices.
+
+### Mapping review
+
 Reread prompt 7 against the mapping diff over `f3e37c62`. The prior
 tests sampled overlap and omitted short-output coordinates. The mapper
 already met both contracts. Verified the test file outside `imageMapping`
@@ -119,11 +173,7 @@ test registration or D055 inventory change. Independent review is pending.
 
 ## Next action
 
-Check the wrapper receipt for this diff. Continue phase b in
-[testRead](../../tests/test_reader.cpp). Verify unchanged export from
-original four- and sixteen-page captures, selected windows with foreign
-pages and nonzero spare data, cancelling errors and corruption at each
-selected byte. Recheck both wrappers and the fixed
-cross-region vector in [foundation](../../tests/test_foundation.cpp).
-Keep lock evidence with stage 36. Wrapper Release checks, committed
-acceptance and any applicable CI results for this work remain pending.
+Verify the wrapper receipt and resulting commit. Phase c independently
+reviews all three slices from `3228617f` through that commit. Keep lock
+and status evidence with stage 36. Committed acceptance and applicable
+CI results remain pending. All 65 product gaps remain open.

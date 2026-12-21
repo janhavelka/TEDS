@@ -67,9 +67,13 @@ was pending at this checkpoint. Phase c confirmed it passed.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "350cc9f95269128223c2322c3690d916b0fec637792c901bd9665d4b7a62db24"}
+  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "f5aee98e05890e81a25b68c0eabd345203fabc3933a2860951ae97a99d07d026"}
 }
 ~~~
+
+On 2026-12-21 [stage 7](prompt_7.md) refreshed the shared file digest
+after adding page windows and rerunning the reader suite. The stage 6
+transfer and owner cases are unchanged from `ce504f3c`.
 
 `testReadOwners` follows the [owner rules](../consumer-integration.md)
 and [walkthrough](reader-walkthrough.md). Two fake regions start with
