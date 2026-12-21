@@ -62,6 +62,8 @@ pins the PlatformIO project. Embedded and distribution checks both pin
 the ESP-IDF project and component registrations. Compare these build
 scripts with LF line endings. Repeat the affected builds after a change.
 The embedded claim covers compilation only.
+Check actual CTest registration and results separately. The client
+digests do not cover the root build configuration or workflow.
 
 ## Boundary and independent checks
 
@@ -79,6 +81,16 @@ full-format review rows also depend on the map's contents. Keep reader,
 writer, assignment and gateway gaps separate. When resolving a branch in
 `REQUIRED_GAPS` in [the validator](../scripts/check_evidence.py), replace
 its gap check with a check for the evidence required by that role.
+
+Keep the manufacturer guide with assignment and the registration service
+with later templates. The template tutorial informs the language and
+draft reviews. The DS2430A source also belongs to adapter capture.
+For [2024 records](../docs/ieee1451-0.md#text-based-teds), keep the schema
+project reference on each text branch and the unresolved GML reference
+on geographic text. These references identify work still to review.
+Keep the [edition-specific references](../docs/teds-standards-catalog.md)
+with their original publications. Check the XML editions, UCS dates and
+draft versus published GML citations before updating any review digest.
 
 The same suite covers 69,632 combinations of offset, width and buffer length,
 the first invalid value for each Basic field, multi-page overlap and adjacency,

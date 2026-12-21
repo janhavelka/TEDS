@@ -13,6 +13,21 @@ KEY = ("edition", "role", "direction", "feature", "branch")
 MIXED = "Ieee1451_4_2004"
 COMMON = "Ieee1451_0_2024"
 RFID_SUPPLEMENT = "TEDS-REF-0057BECC27"
+# Minimum reviewed links, including unresolved and excluded obligations.
+# Keep the dated references distinct even for fast-track adoptions.
+MIXED_REFERENCES = {"missing/ascii", "missing/float", "missing/si",
+                    "TEDS-REF-B89A27D2C2", "TEDS-REF-38370E30CE"}
+REQUIRED_DEPENDENCIES = {
+    "TEDS-REF-B46A6629BD": {"missing/xml2", "missing/language", "missing/gml-draft"},
+    "IEEE1451-0": {"missing/xml5", "missing/language"},
+    "TEDS-REF-4656957033": {"missing/xml2", "missing/language", "missing/gml"},
+    "IEEE1451-4": MIXED_REFERENCES | {"missing/ucs-2002"},
+    "ISO21451-4": MIXED_REFERENCES | {"missing/ucs-2000"},
+    "TEDS-REF-9CB1C0FF97": {"TEDS-REF-B46A6629BD"},
+    "TEDS-REF-BBC0F686E6": {"IEEE1451-0"},
+    "TEDS-REF-F9AD082D91": {"missing/p1451-2"},
+    "missing/si": {"missing/si-supplement"},
+}
 INVENTORIES = {"1451-4-2004-full": "docs/ieee1451-4.md",
                "tdl-and-all-templates": TEMPLATES, "1451-0-2024": RECORDS}
 # Each build starts with its test entry and includes the client it exercises.
@@ -48,6 +63,16 @@ REQUIRED_GAPS = {
     ("class-2-physical", "device", "review", "bench"),
     ("external-reader", "reader", "review", "exchange"),
     ("consumer-target-builds", "consumer", "review", "adoption"),
+}
+
+# Another branch can cite the same document. Its presence in the graph alone
+# does not establish that the reviewed role will see a revision change.
+GAP_SOURCES = {
+    ("1451-4-2004-full", "assignment"): "TEDS-REF-7026C9531C",
+    ("tdl-and-all-templates", "language"): "IEEE-TEMPLATES",
+    ("tdl-and-all-templates", "later-registrations"): "IEEE-TDL-REGISTRATION",
+    ("legacy-draft-and-multi-node", "draft"): "IEEE-TEMPLATES",
+    ("onewireeeprom-adapter", "capture"): "DS2430A",
 }
 
 # Independent of the stored digests. See tests/README.md and docs/format-baseline.md.
@@ -105,6 +130,8 @@ def reference_graph(docs):
                     f"wrong publication revision for {name}")
         for target, reason in ref["dependencies"].items():
             require(target in refs and reason.strip(), f"unresolved reference link {name} -> {target}")
+        missing = REQUIRED_DEPENDENCIES.get(name, set()) - ref["dependencies"].keys()
+        require(not missing, f"missing dependencies for {name}: {sorted(missing)}")
 
     def closure(source):
         # A publication can cite another that refers back to it.
@@ -329,6 +356,10 @@ def review_digests(root, docs, handoffs):
             record = feature.removeprefix("record-")
             require(edition == COMMON and cid == "1451-0-2024" and ids
                     and set(ids) <= RECORD_TOPICS.get(record, set()), f"wrong record link {key}")
+            if "text" in ids:
+                require("TEDS-REF-FCB268348B" in supporting, f"missing text schema reference {key}")
+                if record == "14":
+                    require("missing/gml-2024" in supporting, f"missing geographic text reference {key}")
             linked.setdefault(record, set()).update(ids)
             inventory.append(docs[RECORDS]["scope"])
             for name in ids:
@@ -341,6 +372,8 @@ def review_digests(root, docs, handoffs):
 
         if status in {"gap", "excluded"}:
             if status == "gap":
+                reference = GAP_SOURCES.get((feature, branch))
+                require(not reference or reference in supporting, f"wrong gap source {key}")
                 gaps.discard((feature, role, direction, branch))
             require(vector is None and (status == "excluded") == (claim["applicability"] == "excluded")
                     and (not item or not item["status"].startswith(("implemented", "compiled"))),

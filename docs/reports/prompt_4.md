@@ -4,16 +4,21 @@
 | --- | --- |
 | Stage | 4 |
 | Status | PARTIAL |
-| Revision | 2cffce68de378499b229099d2e0f6f0cc3c39dd4 |
+| Revision | 68390d9d1ac226026ef1263de8c6587843aeae5e |
 | Outputs | `audit-foundations` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase b, 2026-12-21. The base above includes the three stage 3 closure
-records. The wrapper verified main against origin/main. PASS covers
-the focused checks below. The uncommitted changes strengthen the
+Phase c, 2026-12-21. The revision above contains the seven phase b files.
+The current verified portion includes the working changes to source
+validation and regressions described below. Clean acceptance remains open.
+
+Phase b, 2026-12-21. Base `2cffce68de378499b229099d2e0f6f0cc3c39dd4`
+includes the three stage 3 closure records. The wrapper verified main
+against origin/main. PASS covers
+the focused checks below. Phase b strengthened the
 [validator](../../scripts/check_evidence.py), [register](../../data/evidence.json),
 [regressions](../../tests/test_repository.py) and [fixture notes](../../tests/README.md).
 This report, the index and progress record the audit. No public type,
@@ -21,7 +26,7 @@ codec, build or package path changed.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "364adbc955e0007485c64738ccbb6cfd835e74168002d3bc79cb368aad3c751d"}
+  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "c882c0a1b7abcbae2a695945ba4b294eeeee3e69e29adcd1a50a919bf269ce57"}
 }
 ~~~
 
@@ -114,7 +119,26 @@ Changed each of the 38 reference notes separately in memory and compared
 stale keys with an independent traversal including the template tutorial.
 All sets agreed. Restoring inputs left zero stale keys.
 
+### Phase c baseline
+
+The wrapper's native receipt `20261221-021916-native-60640` passed eight
+checks on the phase b changes over `2cffce68`. Release CTest passed
+`teds_foundation`, `teds_reader`, `teds_boundaries` and `teds_consumers`.
+The wrapper then verified main against origin/main at `68390d9d`.
+All six [push jobs](https://github.com/janhavelka/TEDS/actions/runs/50706720612)
+passed. Verified `68390d9d1ac226026ef1263de8c6587843aeae5e` in each
+checkout log. These results precede the phase c changes.
+
+| Job | Result at 68390d9d |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791338) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, sanitizers 3/3, 781 prompt cases, runner and repository regressions and offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791228) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791252) | GCC 13.3.0 with multilib and Clang 18.1.3 passed 4/4 each. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791418) | Doxygen 1.9.8 and Graphviz 2.42.2. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791295) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791093) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
+
 ## Review
+
+### Phase b
 
 Two independent read-only reviews ran in parallel on the base. Reproduced
 the following findings before changing the checker.
@@ -171,11 +195,126 @@ Reread prompt 4 against the seven-file change. The repository checker
 passed with 1853 local links and 96 sources. The prompt checker validated
 77 stages and selected 4. Both Git whitespace checks passed.
 
+### Phase c
+
+Two fresh independent read-only reviews ran in parallel on
+`2cffce68..68390d9d` and subjects 1–3. The source reviewer checked the
+clause maps, peer permissions, fixture arithmetic, missing claims and
+reference dependencies. The consumer reviewer checked the public
+headers, implementation, failures, runner and client inputs.
+
+Reproduced the consumer reviewer's registration limit in a disposable
+copy. Disabling `teds_consumers` in the root CMake file left all 84
+digests current. The runner rejects an empty suite but cannot detect
+one missing test in a nonempty suite. Kept native registration in CMake
+as required by stage 2. Documented the separate check in the fixture
+notes and verified the four generated registrations and four passing
+results in the wrapper build.
+
+Rechecked all 16 peer paths and licenses against the immutable pins
+and local upstream refs. The differences above still apply. Verified
+the three producer digests and compared their tested files with HEAD.
+Recomputed the eight changed digests from Git blobs and compared 17
+distinct test, fixture, client and implementation files across 15
+vectors with their recorded revisions. Recovered IDs 33, 37 and 25
+and checksums 0x10, 0x04, 0x2F and 0x7F independently.
+
+During integration, swapping the assignment and later-registration
+citations still allowed digest refresh. A manufacturer source change
+then affected only the registry. Swapping capture and draft moved
+DS2430A drift from capture to draft. Removing a shared schema citation
+could also hide a changed source from one text branch. Checked the
+[manufacturer and draft references](../ieee1451-4.md#tutorial-discrepancies-resolved),
+[registration route](../ieee1451-4.md#scope-by-clause),
+[register mapping](../format-baseline.md#physical-image-rules) and
+[text](../ieee1451-0.md#text-based-teds) and
+[geographic](../ieee1451-0.md#location-security-and-time-synchronization)
+routes against the source catalogue. The validator now requires the
+reviewed citations for these branches before issuing replacement digests.
+Additional supporting citations remain possible.
+
+On the working diff over `68390d9d`, both swaps, each omitted gap
+citation and all 84 single claim removals failed validation. Split
+records 10 and 14 in memory. All 86 rows passed after review. Changing
+the schema revision affected only the six text branches. GML drift
+affected only geographic text. Independent traversal matched the stale
+keys for all 38 reference changes in both inventories. Restoring inputs
+cleared all stale keys. No register digest, producer result, downstream
+selection or permission changed.
+
+Repeated the external client recipe above with MinGW GCC 15.1.0.
+The four exits remained 0, 2, 2 and 3. With Python 3.12.10 and CTest
+4.0.1, `python -B tests/test_host_runner.py`,
+`python -B scripts/generate_version.py --check` and
+`python -B tests/test_repository.py` passed, including the new negatives
+in all three inventory states. The Git ignore warning recurred.
+
+Two fresh parallel reviewers then challenged the working changes.
+The source reviewer swapped XML Second and Fifth Edition, UCS 2000
+and 2002, and draft and published GML references between publications.
+Reproduced all three swaps. After refresh, XML Fifth Edition drift
+affected only the 2007 common-function and wireless claims. Checked the
+[text rules](../ieee1451-0.md#text-based-teds), owner findings S060–S061
+and [publication catalogue](../teds-standards-catalog.md). The validator
+now checks the minimum recorded dependencies before digest refresh.
+This preserves the existing review routes pending authorized source review.
+
+The consumer reviewer found two valid inputs that the regressions rejected.
+Reproduced a missing-topic mutation that changed nothing on split record
+10 and an incorrect stale set when both branches of record 14 cited the
+schema. The tests now remove each topic across all branches and derive
+expected drift from actual citations. The template 31 control exercises both
+splits. The independent missing-citation checks still apply to every
+text branch.
+
+Two further parallel reviewers checked the edition and split fixes.
+The source reviewer confirmed all 25 dependency deletions and 74
+permission or correction promotions failed. Repeated those checks.
+Swapping just the unresolved XML, GML or UCS revision labels under
+unchanged reference IDs made 24, 3 or 45 rows stale respectively.
+The validator allows new digests after a revision change. D062 still
+requires reviewers to verify the replacement labels against sources.
+
+The consumer reviewer confirmed both splits and identified three
+regression failures with extra citations. Reproduced all three in
+disposable copies. Identical citation lists made a swap ineffective.
+An extra XML reference was lost on restoration. An indirect schema
+dependency affected more rows than the direct citations predicted.
+The tests now supply a specific wrong citation, swap dependency keys
+on copies and follow references backwards from a changed source.
+
+The next parallel source and consumer reviews confirmed those repairs,
+including cyclic dependencies. Both identified the same assumptions
+in older fixture and source tests. Reproduced shared Basic and MMF
+citations, an SI link on record 10 and a common-function reference
+from the template tutorial. The source review also reproduced a
+publication reference on bit I/O. Used explicit wrong citations for
+the fixtures and the same reverse traversal for the supplement,
+catalogue and publication scope. These synthetic links exercise
+validation only. The checkout register retains its original references.
+
+Two final parallel read-only reviews of the integrated diff over
+`68390d9d` found no remaining blocker. Source review matched the
+reference traversal on the original, shared and split inputs. Consumer
+review verified restoration, missing topics and the registration limit.
+Repeated the four additional citation cases in disposable copies.
+All passed. On the final test file, `python -B tests/test_repository.py`
+passed. A counted run of `check_inventories` passed 36 controls and
+rejected 299 mutations across the three states. Publication scope,
+IEEE 1451.0-2024, the SI supplement and the Basic tutorial affected
+77, 21, 45 and one of the 84 current claims respectively.
+
+Reread prompt 4 against the integrated changes. The five phase c
+files are the validator, repository tests, fixture notes, report and
+index. The progress row remains PARTIAL. The prompt checker validated
+77 stages and selected 4. Git whitespace checks passed.
+
 ## Next action
 
-Review the committed diff against [prompt 4](../prompts/4_audit-foundations.md)
-and verify the wrapper receipt and pushed SHA. Keep the audit open for
-independent review and clean acceptance. Record the audit scope at closure.
+The wrapper owns the phase c commit and push. In phase d check the new
+SHA, its CI jobs and clean acceptance receipt. Review the committed
+diff against [prompt 4](../prompts/4_audit-foundations.md) before recording
+the audit scope. Keep the stage partial until acceptance passes.
 
 For the 65 gaps follow the [publisher check](evidence-register.md#publisher-check-on-21-december-2026)
 and obtain the exact authorized text, applicable corrections, permissions

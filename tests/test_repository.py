@@ -42,9 +42,9 @@ def check_inventories(base):
             raise
         raise RuntimeError(f"invalid inventory passed: {description}")
 
-    def stale_only(features):
+    def stale_rows(affected):
         expected = {"/".join(r[k] for k in ("edition", "role", "direction", "feature", "branch"))
-                    for r in rows if r["feature"] in features}
+                    for r in affected}
         try:
             check_evidence(base, docs, proofs)
         except ValueError as exc:
@@ -52,11 +52,28 @@ def check_inventories(base):
             if str(exc).startswith(prefix) and set(str(exc)[len(prefix):].split(", ")) == expected:
                 return
             raise
-        raise RuntimeError(f"expected stale claims for {features}")
+        raise RuntimeError(f"expected stale claims for {expected}")
+
+    def stale_only(features):
+        stale_rows(r for r in rows if r["feature"] in features)
+
+    def stale_reference(*sources, features=()):
+        # Walk backwards from the changed document, independently of the
+        # validator's traversal from each claim. References can be cyclic.
+        affected = set(sources)
+        while True:
+            parents = {name for name, ref in refs.items() if affected.intersection(ref["dependencies"])}
+            if parents <= affected:
+                break
+            affected.update(parents)
+        stale_rows(r for r in rows if r["feature"] in features or r["source"] in affected
+                   or affected.intersection(r["supporting"])
+                   or ("IEEE-TEMPLATES" in affected and r["feature"].startswith("template-")))
 
     for state, first, reviewed in [("planned", set(), False), ("partial", {31}, False),
                                    ("implemented", set(owner), True)]:
         docs = deepcopy(original)
+        refs = docs[REGISTER]["references"]
         manifest = docs[TEMPLATES]
         manifest["all_codecs_status"] = state
         topics = docs[RECORDS]["topics"]
@@ -67,6 +84,17 @@ def check_inventories(base):
                 topic.update(status="reviewed", evidence=review)
         rows = docs[REGISTER]["claims"]
         rows[:] = [r for r in rows if not r["feature"].startswith("template-")]
+        # Exercise separate text branches both with and without shared citations.
+        if state == "partial":
+            for code in (10, 14):
+                group = [r for r in rows if r["feature"] == f"record-{code}"]
+                if len(group) != 1:
+                    continue
+                other = group[0]
+                rows.append(dict(other, branch="synthetic-text", topics=["text"]))
+                other.update(branch="synthetic-other", topics=[t for t in other["topics"] if t != "text"])
+                if code == 10:
+                    other["supporting"] = []
         proofs = {}
         for t in manifest["templates"]:
             n = t["id"]
@@ -130,7 +158,11 @@ def check_inventories(base):
         change(manifest, "source", "https://example.org", "wrong template tutorial")
         change(manifest, "normative_source", "IEEE 1451.0-2024", "wrong inventory edition")
         change(manifest, "source_scope", "other", "stale evidence", "record-10")
-        change(docs["data/standards.json"], "scope", "all conform", "stale evidence", "bit-io")
+        standards = docs["data/standards.json"]
+        scope = standards["scope"]
+        standards["scope"] = "all conform"
+        stale_reference(*(p["source"] for p in standards["entries"]))
+        standards["scope"] = scope
         topic["conformance"] = "certified"
         rejected("unsupported fields")
         del topic["conformance"]
@@ -153,23 +185,57 @@ def check_inventories(base):
         inventory = full.pop("inventory")
         rejected("wrong coverage inventory")
         full["inventory"] = inventory
-        record = next(r for r in rows if r["feature"] == "record-10")
+        commands = [r for r in rows if r["feature"] == "record-10"]
+        record = commands[0]
         change(record, "feature", "record-9999", "wrong record link")
         change(record, "topics", ["meta-id", "text"], "wrong record link")
-        change(record, "topics", ["commands"], "missing topics for record-10")
+        for missing in ("text", "commands"):
+            saved = rows[:]
+            rows[:] = [r for r in rows if r["feature"] != "record-10"]
+            for r in commands:
+                topics_left = [t for t in r["topics"] if t != missing]
+                if topics_left:
+                    rows.append(dict(r, topics=topics_left))
+            rejected("missing topics for record-10")
+            rows[:] = saved
         change(record, "source", "TEDS-REF-B46A6629BD", "wrong edition")
         change(record, "edition", "Ieee1451_0_2007", "wrong edition")
-        change(record, "topics", ["text"], "missing topics")
         change(record, "coverage", "1451-0-2007", "wrong codec reference")
         change(record, "verification", "conformant", "wrong codec reference")
-        refs = docs[REGISTER]["references"]
+        text_records = {f"record-{code}" for code in (2, 4, 6, 10, 11, 14)}
+        for text in (r for r in rows if r["feature"] in text_records and "text" in r["topics"]):
+            change(text, "supporting", [], "missing text schema reference")
+        location = next(r for r in rows if r["feature"] == "record-14" and "text" in r["topics"])
+        change(location, "supporting", ["TEDS-REF-FCB268348B"], "missing geographic text reference")
+
+        # A citation can still be present elsewhere when the wrong role claims it.
+        gaps = {r["branch"]: r for r in rows if r["verification"] == "gap"
+                and r["edition"] == "Ieee1451_4_2004" and not r["feature"].startswith("template-")}
+        change(gaps["assignment"], "supporting", ["IEEE-TDL-REGISTRATION"], "wrong gap source")
+        change(gaps["capture"], "supporting", ["IEEE-TEMPLATES"], "wrong gap source")
+        for branch in ("assignment", "later-registrations", "language", "draft", "capture"):
+            change(gaps[branch], "supporting", [], "wrong gap source")
+        for left, right, first_ref, second_ref in (
+                ("TEDS-REF-B46A6629BD", "IEEE1451-0", "missing/xml2", "missing/xml5"),
+                ("IEEE1451-4", "ISO21451-4", "missing/ucs-2002", "missing/ucs-2000"),
+                ("TEDS-REF-B46A6629BD", "TEDS-REF-4656957033", "missing/gml-draft", "missing/gml")):
+            original_left, original_right = refs[left]["dependencies"], refs[right]["dependencies"]
+            a, b = original_left.copy(), original_right.copy()
+            a[second_ref], b[first_ref] = a.pop(first_ref), b.pop(second_ref)
+            refs[left]["dependencies"], refs[right]["dependencies"] = a, b
+            rejected("missing dependencies")
+            refs[left]["dependencies"], refs[right]["dependencies"] = original_left, original_right
+        for name in ("TEDS-REF-FCB268348B", "IEEE-MMI-TUTORIAL", "missing/si-supplement"):
+            old = refs[name]["revision"]
+            refs[name]["revision"] = old + " changed"
+            stale_reference(name)
+            refs[name]["revision"] = old
         fixtures = {(r["feature"], r["branch"]): r for r in rows if r["verification"] == "regression"}
         basic = fixtures["basic-raw-1451-4", "raw"]
         worked = fixtures["bit-limited-prefix", "worked-example"]
         register = fixtures["application-register-ds2430a-single-node", "register"]
-        basic["supporting"], worked["supporting"] = worked["supporting"], basic["supporting"]
-        rejected("wrong fixture source")
-        basic["supporting"], worked["supporting"] = worked["supporting"], basic["supporting"]
+        change(basic, "supporting", ["MMF-STORAGE"], "wrong fixture source")
+        change(worked, "supporting", ["IEEE-MMI-TUTORIAL"], "wrong fixture source")
         for claim in (basic, worked, register):
             change(claim, "supporting", [], "wrong fixture source")
         change(worked["vector"], "kind", "synthetic", "wrong fixture source")
@@ -187,22 +253,19 @@ def check_inventories(base):
         clause_map.write_bytes(saved.replace(revision.split(":")[1].encode(), replacement.encode()))
         rejected("MMF revision disagrees")
         mmf["revision"] = "sha256:" + replacement
-        stale_only({"1451-4-2004-full", "bit-limited-prefix"})
+        stale_reference("MMF-STORAGE", features={"1451-4-2004-full"})
         clause_map.write_bytes(saved)
         mmf["revision"] = revision
-        tutorial = refs["IEEE-MMI-TUTORIAL"]
-        old = tutorial["revision"]
-        tutorial["revision"] = "new revision"
-        stale_only({"basic-raw-1451-4"})
-        tutorial["revision"] = old
-        change(refs["missing/si-supplement"], "revision", "other", "stale evidence", "record-10")
         change(refs["IEEE1451-4"], "corrections", "cleared", "unsupported permission")
         change(refs["missing/si"], "dependencies", {"unknown": "missing"}, "unresolved reference")
         change(refs["IEEE1451-4"], "revision", "IEEE 1451.0-2024", "wrong publication")
         change(refs["TEDS-REF-0057BECC27"], "dependencies", {}, "missing RFID download terms")
         source = next(s for s in docs["docs/references/sources.json"]["sources"]
                       if s["id"] == "IEEE1451-0")
-        change(source, "edition", "2007", "stale evidence", "template-31")
+        edition = source["edition"]
+        source["edition"] = "2007"
+        stale_reference("IEEE1451-0")
+        source["edition"] = edition
         regression = next(r for r in rows if r["feature"] == "bit-io")
         change(regression, "applicability", "excluded", "unsupported verification")
         regression["verification"] = "build"
