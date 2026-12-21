@@ -3,18 +3,17 @@
 | Field | Value |
 | --- | --- |
 | Stage | 4 |
-| Status | PARTIAL |
-| Revision | 128d44371ddf46247288eadae71a20e8878cb2c1 |
+| Status | COMPLETE |
+| Revision | ca4226398ea55d58f9e62c7fd49552a1b41b08a0 |
 | Outputs | `audit-foundations` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase d, 2026-12-21. The revision above passed clean acceptance with
-the gap selection repair. Review then exposed a split fixture case.
-The local portion covers the revised regression file. Closure requires
-fresh acceptance on the committed fixture test repair.
+Phase d, 2026-12-21. The foundation audit passed on the committed
+split fixture repair. The three checks below cover the offline client,
+host runner and evidence register. The 65 product gaps remain open.
 
 Phase c, 2026-12-21. The seven phase b files landed in `68390d9d`.
 Phase c extended source validation and the regressions.
@@ -28,9 +27,45 @@ the focused checks below. Phase b strengthened the
 This report, the index and progress record the audit. No public type,
 codec, build or package path changed.
 
-~~~verified-portions
+~~~audit-scope
 {
-  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "b22e3fd4ceef310251c98b78a93af38b685ed20dd13283eab42fc71a1daafa41"}
+  "subjects": {
+    "1": {
+      "revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c",
+      "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"
+    },
+    "2": {
+      "revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e",
+      "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"
+    },
+    "3": {
+      "revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90",
+      "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"
+    }
+  },
+  "checks": {
+    "peer-api": {
+      "result": "PASS",
+      "path": "docs/reports/reader-walkthrough.md",
+      "sha256": "4d989629e6697a3dd019e8da062869890db60f3a79cf25a2b2dae6774be67db5"
+    },
+    "host-runner": {
+      "result": "PASS",
+      "path": "tests/test_host_runner.py",
+      "sha256": "46de270395f8c4e3e8aa7a242c87cdde68c432069129bd46f1c5fb34fab443aa"
+    },
+    "evidence-register": {
+      "result": "PASS",
+      "path": "tests/test_repository.py",
+      "sha256": "b22e3fd4ceef310251c98b78a93af38b685ed20dd13283eab42fc71a1daafa41"
+    }
+  },
+  "exclusions": [],
+  "gaps": [
+    "The register still has 65 open claims. Exact publication rights, applicable corrections and independent fixtures need review per branch.",
+    "Prefix inspection stops before template bodies. No verified template members, complete edition codecs or conformance claims.",
+    "Chip access, product adoption, independent editor exchange and physical qualification need separate evidence."
+  ]
 }
 ~~~
 
@@ -188,6 +223,34 @@ The receipt and jobs precede the split fixture test repair.
 | [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136878) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136895) | GCC 13.3.0 multilib and Clang 18.1.3 passed 4/4 each. |
 | [API docs](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136821) | Doxygen 1.9.8 and Graphviz 2.42.2. |
 | [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136658) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136908) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
+
+### Final acceptance on ca422639
+
+The wrapper passed eight checks on the fixture test repair over
+`128d4437` in native receipt `20261221-025817-native-85524`. It committed
+the test, report and index and verified main against origin/main at
+`ca4226398ea55d58f9e62c7fd49552a1b41b08a0`.
+
+Clean acceptance receipt `20261221-025842-acceptance-63996` passed all
+nine [commands](prompt_1.md#phase-d-acceptance-on-a7b6ced-2026-12-20)
+with the same Windows tool versions. Checked the generated CTest file
+and the four passing Release results separately. Both list
+`teds_foundation`, `teds_reader`, `teds_boundaries` and `teds_consumers`.
+The example reported model 9029, serial 11259375, Chr5 code 18 and
+84 free bytes. The checks covered 77 stages, 1864 local links, 781
+prompt cases and the repository regressions.
+
+Verified the checkout SHA in each successful job of
+[push run 50711015430](https://github.com/janhavelka/TEDS/actions/runs/50711015430).
+These results cover the accepted source revision. The closure records
+follow it.
+
+| Job | Result at ca422639 |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50711015430/job/156481305377) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, sanitizers 3/3, runner and repository regressions, 781 prompt checks and offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50711015430/job/156481305411) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50711015430/job/156481305081) | GCC 13.3.0 multilib and Clang 18.1.3 passed 4/4 each. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50711015430/job/156481305334) | Doxygen 1.9.8 and Graphviz 2.42.2. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50711015430/job/156481305275) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50711015430/job/156481305328) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
 
 ## Review
 
@@ -434,12 +497,49 @@ local links. Git warned about the inaccessible user ignore file.
 Reread prompt 4 against the integrated changes. Only the regression
 file, this report and its index change in this checkpoint.
 
+### Final review of ca422639
+
+Two fresh independent read-only reviews ran in parallel on all seven
+files in `2cffce68..ca422639` and the original subjects 1 through 3.
+Neither found a remaining defect. Reread [prompt 4](../prompts/4_audit-foundations.md)
+against the integrated diff. Rechecked the three producer reports,
+their verified portions, the repaired test digest and all 15 implemented
+or compiled coverage entries. The 16 peer paths and four MIT notices
+still match the comparisons above.
+
+Source review independently confirmed the bit positions, checksums
+and citation requirements for each direction. Rechecked 17 distinct
+files at the vector revisions and recovered IDs 33, 37 and 25. Removing
+each claim individually failed in all 84 cases. Changes to each of
+38 reference notes affected exactly the claims reached by the independent
+traversal. The checksum-preserving fixture change affected only the
+three builds. Restoring inputs cleared all stale claims.
+
+Consumer review confirmed the final generation check, unknown ID
+preservation, package boundaries and the registration limit described
+above. Repeated the external walkthrough with the wrapper Release
+library and observed exits 0, 2, 2 and 3. The host runner negatives
+and generated version check passed from outside the checkout.
+
+Repeated the reviewer's inventory checks with `check_inventories` on
+disposable copies. The original passed 36 controls and rejected 301
+mutations across planned, template 31 first and fully implemented
+synthetic states. The reversed copy split Basic directions and records
+10 and 14, added roles to all three fixtures and occupied both
+`unrelated` and `unrelated-other`. It passed 36 controls and rejected
+326 mutations. Neither input granted template or publication credit.
+
+On the three closure records, `python scripts/check_promptset.py --next`
+validated 77 stages and selected stage 5. `python -B scripts/check_repository.py`
+checked 1866 local links with zero errors. Working and cached Git
+whitespace checks passed despite the user ignore file warning.
+
 ## Next action
 
-The wrapper owns the phase d repair commit and push. Check the new
-SHA, its CI jobs and clean acceptance receipt. Review the committed
-diff against [prompt 4](../prompts/4_audit-foundations.md) before recording
-the audit scope. Keep the stage partial until acceptance passes.
+The wrapper owns the closure commit and push for this report, its
+index and the progress row. Check that revision separately after push.
+[Stage 5](../prompts/5_primitive-boundaries.md) consumes `audit-foundations`
+for bit stream and partial reader boundary tests.
 
 For the 65 gaps follow the [publisher check](evidence-register.md#publisher-check-on-21-december-2026)
 and obtain the exact authorized text, applicable corrections, permissions
