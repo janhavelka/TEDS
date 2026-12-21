@@ -4,16 +4,19 @@
 | --- | --- |
 | Stage | 4 |
 | Status | PARTIAL |
-| Revision | 68390d9d1ac226026ef1263de8c6587843aeae5e |
+| Revision | 43adb68a9132f31c74dfef3f56d4b8b1a879e5fc |
 | Outputs | `audit-foundations` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase c, 2026-12-21. The revision above contains the seven phase b files.
-The current verified portion includes the working changes to source
-validation and regressions described below. Clean acceptance remains open.
+Phase d, 2026-12-21. The revision above passed clean acceptance before
+the test repair below. The local portion covers the working regression
+file. Closure requires fresh acceptance on the committed repair.
+
+Phase c, 2026-12-21. The seven phase b files landed in `68390d9d`.
+Phase c extended source validation and the regressions.
 
 Phase b, 2026-12-21. Base `2cffce68de378499b229099d2e0f6f0cc3c39dd4`
 includes the three stage 3 closure records. The wrapper verified main
@@ -26,7 +29,7 @@ codec, build or package path changed.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "c882c0a1b7abcbae2a695945ba4b294eeeee3e69e29adcd1a50a919bf269ce57"}
+  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "efbaf5469b700546c1e28f675c54893e724052d0ca71521b0ad6154fcfa4f6f4"}
 }
 ~~~
 
@@ -135,6 +138,31 @@ checkout log. These results precede the phase c changes.
 | [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791228) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791252) | GCC 13.3.0 with multilib and Clang 18.1.3 passed 4/4 each. |
 | [API docs](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791418) | Doxygen 1.9.8 and Graphviz 2.42.2. |
 | [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791295) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50706720612/job/156467791093) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
+
+### Phase d acceptance on 43adb68a
+
+The wrapper's native receipt `20261221-023835-native-83004` passed on
+the phase c changes over `68390d9d`. The wrapper committed five files
+and verified main against origin/main. Clean acceptance receipt
+`20261221-023911-acceptance-72956` covers
+`43adb68a9132f31c74dfef3f56d4b8b1a879e5fc`. All nine commands in the
+[acceptance recipe](prompt_1.md#phase-d-acceptance-on-a7b6ced-2026-12-20)
+passed with the same Windows tool versions. Confirmed both registration
+and execution of the four Release tests including `teds_consumers`.
+The example reported model 9029, serial 11259375 and 84 free bytes.
+The checks covered 77 stages, 1862 local links, 781 prompt cases and
+the original repository regressions.
+
+Verified the exact checkout SHA in all six successful
+[push jobs](https://github.com/janhavelka/TEDS/actions/runs/50708882512).
+These results precede the phase d test repair.
+
+| Job | Result at 43adb68a |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617514) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, sanitizers 3/3, runner and repository regressions, 781 prompt checks and offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617416) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617422) | GCC 13.3.0 multilib and Clang 18.1.3 passed 4/4 each. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617208) | Doxygen 1.9.8 and Graphviz 2.42.2. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617528) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617441) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
 
 ## Review
 
@@ -309,9 +337,46 @@ files are the validator, repository tests, fixture notes, report and
 index. The progress row remains PARTIAL. The prompt checker validated
 77 stages and selected 4. Git whitespace checks passed.
 
+### Phase d review of 43adb68a
+
+Two fresh independent read-only reviews ran in parallel on
+`2cffce68..43adb68a` and subjects 1–3. Source review confirmed the
+edition and role references, fixture arithmetic and permission limits.
+Rechecked all 16 peer paths and notices, the producer digests and the
+unchanged public API. The comparison results above still apply.
+Repeated the external client recipe with exits 0, 2, 2 and 3.
+`python -B tests/test_host_runner.py` from outside the checkout and
+`python -B scripts/generate_version.py --check` passed. Independently
+recovered IDs 33, 37 and 25. All 84 single deletions failed, all 38
+reference changes affected the expected rows and the checksum-preserving
+client change invalidated exactly three builds.
+
+Consumer review confirmed the offline and runner boundaries but found
+three valid inventories rejected by the regression suite. Reproduced
+each after refreshing the disposable inventory's digests. A record 14
+text branch named `language` came first and the deletion test removed
+it instead of the TDL branch. A legacy branch of that name displaced
+the TDL citation test. A second Class 1 gap failed the coverage status
+check before the promotion test reached its expected diagnostic.
+The tests now select gaps by all five key fields, isolate the promoted
+row while changing feature status and restore its siblings afterward.
+The template 31 control includes all three cases. No validator,
+register, producer or consumer evidence changed.
+
+Two fresh parallel reviewers rechecked the working test repair over
+`43adb68a`. Source review confirmed the five-field identities against
+the register. Implementation review verified the exact diagnostics and
+restoration of sibling claims and row order. Both passed 36 controls
+and rejected 299 mutations per inventory, including reordered inputs.
+Repeated all three reproductions separately with `check_inventories`
+on disposable copies. All passed. `python -B tests/test_repository.py`
+passed on the repair with 1863 local links. Git again warned about
+the user-level ignore file. Reread prompt 4 against the integrated
+diff. Only the test, this report and its index change in this checkpoint.
+
 ## Next action
 
-The wrapper owns the phase c commit and push. In phase d check the new
+The wrapper owns the phase d repair commit and push. Check the new
 SHA, its CI jobs and clean acceptance receipt. Review the committed
 diff against [prompt 4](../prompts/4_audit-foundations.md) before recording
 the audit scope. Keep the stage partial until acceptance passes.

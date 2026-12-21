@@ -42,9 +42,15 @@ def check_inventories(base):
             raise
         raise RuntimeError(f"invalid inventory passed: {description}")
 
+    def claim_key(row):
+        return tuple(row[k] for k in ("edition", "role", "direction", "feature", "branch"))
+
+    def gap(feature, role, direction, branch, edition="Ieee1451_4_2004"):
+        key = (edition, role, direction, feature, branch)
+        return next(r for r in rows if r["verification"] == "gap" and claim_key(r) == key)
+
     def stale_rows(affected):
-        expected = {"/".join(r[k] for k in ("edition", "role", "direction", "feature", "branch"))
-                    for r in affected}
+        expected = {"/".join(claim_key(r)) for r in affected}
         try:
             check_evidence(base, docs, proofs)
         except ValueError as exc:
@@ -91,10 +97,18 @@ def check_inventories(base):
                 if len(group) != 1:
                     continue
                 other = group[0]
-                rows.append(dict(other, branch="synthetic-text", topics=["text"]))
+                # A record and a TDL claim may use the same branch name.
+                rows.insert(0, dict(other, branch="language", topics=["text"]))
                 other.update(branch="synthetic-other", topics=[t for t in other["topics"] if t != "text"])
                 if code == 10:
                     other["supporting"] = []
+            # Keep valid siblings around the claims targeted by the negative cases.
+            draft = gap("legacy-draft-and-multi-node", "reader", "review", "draft")
+            bench = gap("class-1-physical", "device", "review", "bench")
+            for sibling in (dict(draft, branch="language", supporting=[]),
+                            dict(bench, branch="synthetic-bench")):
+                if not any(claim_key(r) == claim_key(sibling) for r in rows):
+                    rows.append(sibling)
         proofs = {}
         for t in manifest["templates"]:
             n = t["id"]
@@ -209,12 +223,15 @@ def check_inventories(base):
         change(location, "supporting", ["TEDS-REF-FCB268348B"], "missing geographic text reference")
 
         # A citation can still be present elsewhere when the wrong role claims it.
-        gaps = {r["branch"]: r for r in rows if r["verification"] == "gap"
-                and r["edition"] == "Ieee1451_4_2004" and not r["feature"].startswith("template-")}
-        change(gaps["assignment"], "supporting", ["IEEE-TDL-REGISTRATION"], "wrong gap source")
-        change(gaps["capture"], "supporting", ["IEEE-TEMPLATES"], "wrong gap source")
-        for branch in ("assignment", "later-registrations", "language", "draft", "capture"):
-            change(gaps[branch], "supporting", [], "wrong gap source")
+        assignment = gap("1451-4-2004-full", "device", "verify", "assignment")
+        capture = gap("onewireeeprom-adapter", "adapter", "review", "capture")
+        language = gap("tdl-and-all-templates", "compiler", "review", "language")
+        change(assignment, "supporting", ["IEEE-TDL-REGISTRATION"], "wrong gap source")
+        change(capture, "supporting", ["IEEE-TEMPLATES"], "wrong gap source")
+        for claim in (assignment, capture, language,
+                      gap("tdl-and-all-templates", "registry", "review", "later-registrations"),
+                      gap("legacy-draft-and-multi-node", "reader", "review", "draft")):
+            change(claim, "supporting", [], "wrong gap source")
         for left, right, first_ref, second_ref in (
                 ("TEDS-REF-B46A6629BD", "IEEE1451-0", "missing/xml2", "missing/xml5"),
                 ("IEEE1451-4", "ISO21451-4", "missing/ucs-2002", "missing/ucs-2000"),
@@ -305,20 +322,29 @@ def check_inventories(base):
         change(embedded, "fixture", embedded["test"], "wrong build inputs")
         change(next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == target),
                "status", "implemented", "wrong build inputs")
-        for feature in ("class-1-physical", "class-2-physical", "external-reader",
-                        "consumer-target-builds", "onewireeeprom-adapter", "virtual-file-containers"):
+        for claim in (gap("class-1-physical", "device", "review", "bench"),
+                      gap("class-2-physical", "device", "review", "bench"),
+                      gap("external-reader", "reader", "review", "exchange"),
+                      gap("consumer-target-builds", "consumer", "review", "adoption", "project"),
+                      capture, gap("virtual-file-containers", "reader", "review", "appended")):
+            feature = claim["feature"]
             item = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == feature)
-            claim = next(r for r in rows if r["feature"] == feature)
-            saved_item, saved_claim = item.copy(), claim.copy()
+            # Coverage status applies to every branch. Isolate this promotion
+            # so another gap cannot fail the status check first.
+            saved_item, saved_rows = item.copy(), rows[:]
+            rows[:] = [r for r in rows if r["feature"] != feature]
             item.update(status="implemented", test=embedded["test"], implementation=["src/Prefix.cpp"])
-            claim.update(applicability="applicable", verification="regression",
-                         vector=dict(embedded, kind="synthetic", fixture=embedded["test"]))
+            rows.append(dict(claim, applicability="applicable", verification="regression",
+                             vector=dict(embedded, kind="synthetic", fixture=embedded["test"])))
             rejected("missing required gaps")
             item.clear()
             item.update(saved_item)
-            claim.update(saved_claim)
-        for branch in ("selectors", "termination", "services", "language", "topology"):
-            index = next(i for i, r in enumerate(rows) if r["branch"] == branch)
+            rows[:] = saved_rows
+        for claim in (gap("1451-4-2004-full", "reader", "decode", "selectors"),
+                      gap("1451-4-2004-full", "writer", "encode", "termination"),
+                      gap("1451-4-2004-full", "gateway", "review", "services"), language,
+                      gap("legacy-draft-and-multi-node", "device", "review", "topology")):
+            index = rows.index(claim)
             missing = rows.pop(index)
             rejected("missing required gaps")
             rows.insert(index, missing)
