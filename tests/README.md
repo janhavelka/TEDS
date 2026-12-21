@@ -45,6 +45,14 @@ check N. A failed transfer stops there. A complete transfer requires check
 N+1, even at the end. Cancellation, timeout and replacement are injected at
 each check. Every failure preserves the previous view over separate storage.
 
+`testReadOwners` alternates two regions starting at offset 4. In the
+16-byte region a five-byte limit gives requests of 5, 5 and 2 bytes.
+In the 11-byte region a four-byte limit gives 4 and 3. Replacement during
+the final read of the first region leaves identical bytes in scratch.
+Reconfiguration during its first read leaves a partial copy. Both prevent
+publication and invalidate the previous observation for that source.
+The second region remains usable until its own generation changes.
+
 Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
 Both prefix entry points preserve each raw ID from 0 to 255 and its stop,

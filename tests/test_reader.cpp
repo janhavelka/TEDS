@@ -17,6 +17,14 @@ void check(bool condition, const char* message) {
     }
 }
 
+struct Generations {
+    unsigned connection{}, configuration{};
+
+    bool matches(Generations other) const noexcept {
+        return connection == other.connection && configuration == other.configuration;
+    }
+};
+
 struct Device {
     std::array<std::uint8_t, 516> bytes{};
     struct Request {
@@ -29,11 +37,14 @@ struct Device {
     ReadResult fault{};
     std::size_t failCheck{};
     ReadStatus ownerFault{};
+    Generations current{}, bound{};
+    std::size_t replaceOn{}, reconfigureOn{};
 };
 
 ReadStatus checkOwner(void* ctx) noexcept {
     auto& d = *static_cast<Device*>(ctx);
     ++d.checks;
+    if (!d.current.matches(d.bound)) return ReadStatus::SourceChanged;
     return d.checks == d.failCheck ? d.ownerFault : ReadStatus::Ok;
 }
 
@@ -49,16 +60,19 @@ ReadResult read(void* ctx, std::size_t offset, Buffer out) noexcept {
         return d.fault;
     }
     std::copy_n(d.bytes.data() + offset, out.size, out.data);
+    if (d.calls == d.replaceOn) ++d.current.connection;
+    if (d.calls == d.reconfigureOn) ++d.current.configuration;
     return {ReadStatus::Ok, out.size};
 }
 
 bool requested(const Device& device, std::size_t count, std::size_t lastLength,
-               std::size_t checks = 0) {
+               std::size_t checks = 0, std::size_t limit = 13) {
     if (device.calls != count || device.checks != checks || count > device.requests.size())
         return false;
     for (std::size_t i = 0; i < count; ++i) {
         const auto& request = device.requests[i];
-        if (request.offset != 4 + i * 13 || request.length != (i + 1 == count ? lastLength : 13) ||
+        if (request.offset != 4 + i * limit ||
+            request.length != (i + 1 == count ? lastLength : limit) ||
             request.checksBefore != (checks ? i + 1 : 0)) return false;
     }
     return true;
@@ -154,6 +168,82 @@ void testReadCallbacks(std::size_t size, std::size_t chunks, std::size_t tail, C
     }
 }
 
+// A binding can be refreshed for a new read. Earlier observations retain
+// the generations of their own capture until the owner checks them at use.
+struct Observation {
+    const Device& source;
+    Generations captured;
+    Bytes bytes;
+
+    Bytes admit(const Device& owner) const {
+        if (&owner != &source || !owner.current.matches(captured)) return {};
+        return bytes;
+    }
+};
+
+enum class Change { Replacement, Reconfiguration };
+
+void testReadOwners(Change change) {
+    Device a{}, b{};
+    a.current = a.bound = {7, 11};
+    b.current = b.bound = {7, 11};
+    a.bytes.fill(0xA1);
+    b.bytes.fill(0xB2);
+    const ReadSource first{&a, read, 16, 5, checkOwner};
+    const ReadSource second{&b, read, 11, 4, checkOwner};
+    std::array<std::uint8_t, 12> original{}, pending{}, fresh{};
+    std::array<std::uint8_t, 7> other{}, next{};
+    const std::uint8_t marker = 0xFE;
+    Bytes view{&marker, 1}, peer{&marker, 1};
+    check(readSnapshot(first, 4, 12, {original.data(), 12}, view) == ReadStatus::Ok &&
+          requested(a, 3, 2, 4, 5) && view.data == original.data() && view.size == 12 &&
+          std::equal(original.begin(), original.end(), a.bytes.begin() + 4), "first owner capture");
+    const Observation previous{a, a.bound, view};
+    check(readSnapshot(second, 4, 7, {other.data(), 7}, peer) == ReadStatus::Ok &&
+          requested(b, 2, 3, 3, 4) && peer.data == other.data() && peer.size == 7 &&
+          std::equal(other.begin(), other.end(), b.bytes.begin() + 4), "second owner capture");
+    const Observation independent{b, b.bound, peer};
+    check(previous.admit(a).data == original.data() && !previous.admit(b).data,
+          "equal generations do not make different sources interchangeable");
+
+    a.calls = a.checks = 0;
+    const bool replace = change == Change::Replacement;
+    if (replace) a.replaceOn = 3;
+    else a.reconfigureOn = 1;
+    const auto status = readSnapshot(first, 4, 12, {pending.data(), 12}, view);
+    check(status == ReadStatus::SourceChanged && view.data == original.data() && view.size == 12,
+          "generation change preserves the old view");
+    if (replace) {
+        check(a.current.matches({8, 11}) && requested(a, 3, 2, 4, 5) && pending == original,
+              "replacement on the final transfer rejects byte-identical scratch");
+    } else {
+        check(a.current.matches({7, 12}) && requested(a, 1, 5, 2, 5),
+              "configuration change stops the read after one chunk");
+    }
+    check(!previous.admit(a).data && independent.admit(b).data == other.data() &&
+          requested(b, 2, 3, 3, 4), "only the changed source loses admission");
+
+    b.calls = b.checks = 0;
+    check(readSnapshot(second, 4, 7, {next.data(), 7}, peer) == ReadStatus::Ok &&
+          requested(b, 2, 3, 3, 4) && peer.data == next.data() && peer.size == 7 && next == other,
+          "second owner can still read after the first owner's failure");
+    const Observation latest{b, b.bound, peer};
+    if (replace) ++b.current.configuration;
+    else ++b.current.connection;
+    check(!latest.admit(b).data && !independent.admit(b).data,
+          "change after a successful final check invalidates observations before use");
+
+    a.calls = a.checks = 0;
+    a.replaceOn = a.reconfigureOn = 0;
+    a.bound = a.current;
+    check(readSnapshot(first, 4, 12, {fresh.data(), 12}, view) == ReadStatus::Ok &&
+          requested(a, 3, 2, 4, 5) && view.data == fresh.data() && view.size == 12 &&
+          fresh == original, "fresh capture after rebinding");
+    const Observation rebound{a, a.bound, view};
+    check(rebound.admit(a).data == fresh.data() && !previous.admit(a).data,
+          "rebinding never revives a stale observation");
+}
+
 void testRead() {
     constexpr auto edition = Edition::Ieee1451_4_2004;
     Device device{};
@@ -161,7 +251,6 @@ void testRead() {
     std::array<std::uint8_t, 512> scratch{};
     Buffer space{scratch.data(), scratch.size()};
     const std::uint8_t marker = 0xFE;
-    Bytes view{&marker, 1};
 
     // Four offset bytes outside the selected region. Synthetic first page
     // checksum = -(1200 + 132 + 188) mod 256 = 16. Template 33.
@@ -173,6 +262,7 @@ void testRead() {
     }
     for (std::size_t size : {128u, 512u}) {
         device.calls = 0;
+        Bytes view{&marker, 1};
         check(readSnapshot(source, 4, size, space, view) == ReadStatus::Ok &&
               view.data == scratch.data() && view.size == size &&
               (size == 128 ? requested(device, 10, 11) : requested(device, 40, 5)),
@@ -405,6 +495,8 @@ int main() {
         testReadCallbacks(128, 10, 11, owner);
         testReadCallbacks(512, 40, 5, owner);
     }
+    testReadOwners(Change::Replacement);
+    testReadOwners(Change::Reconfiguration);
     testRead();
     testPrefix();
     testManufacturerPatterns();

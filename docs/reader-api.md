@@ -117,8 +117,10 @@ bit offset, width in bits and value. They return `Status` directly.
   The first failure ends the call immediately. The snapshot keeps its
   previous pointer and size. Discard scratch even if the last transfer
   filled it before the owner check failed. The previous view carries no
-  guarantee of freshness. Recheck both connection and configuration
-  generations before using an observation.
+  guarantee of freshness. Keep the source identity and both connection
+  and configuration generations with each observation. Compare them with
+  the current binding before use. Rebinding for a new read must leave
+  earlier observations tied to their original source and generations.
 - `decodePagedImage` needs complete selected pages with the simple checksum
   mapping. It verifies every page before copying any payload. Both destination
   and view remain unchanged on error. Per page budget 32 raw and 31 logical
