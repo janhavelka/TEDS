@@ -145,26 +145,31 @@ void capacity() {
           plan.freePartialBits == 4 && plan.physicalBytesRequired == 512, "98-point budget");
 }
 
-void packedBits() {
-    constexpr std::uint64_t pattern = UINT64_C(0x5EADF00DA1739C27);
-    std::array<std::uint8_t, 16> data{};
-    for (std::size_t start = 0; start < 64; ++start) {
+void packedPositions(std::uint64_t pattern) {
+    constexpr std::size_t capacity = 16;
+    std::array<std::uint8_t, capacity + 2> arena{};
+    auto* const data = arena.data() + 1;
+    for (std::size_t start = 0; start <= capacity * 8; ++start) {
         for (unsigned width = 1; width <= 64; ++width) {
             const auto value = pattern >> (64u - width);
-            for (std::size_t len = 0; len <= data.size(); ++len) {
-                data.fill(0xA5);
-                const auto before = data;
+            for (std::size_t len = 0; len <= capacity; ++len) {
+                arena.fill(0xA5);
+                arena.front() = 0x3C;
+                arena.back() = 0xC3;
+                const auto before = arena;
                 const bool fits = start + width <= len * 8;
                 const auto expected = fits ? Status::Ok : Status::BufferTooSmall;
-                check(writeUnsigned({data.data(), len}, start, width, value) == expected, "write bound");
+                check(writeUnsigned({data, len}, start, width, value) == expected, "write bound");
                 std::uint64_t read = 123;
-                check(readUnsigned({data.data(), len}, start, width, read) == (fits ? Status::Ok : Status::Truncated) &&
+                check(readUnsigned({data, len}, start, width, read) == (fits ? Status::Ok : Status::Truncated) &&
                       read == (fits ? value : 123), "read bound");
                 if (!fits) {
-                    check(data == before, "short write preserves data");
+                    check(arena == before, "short write preserves data and guards");
                     continue;
                 }
-                for (std::size_t i = 0; i < 128; ++i) {
+                check(arena.front() == before.front() && arena.back() == before.back(),
+                      "packed write preserves guards");
+                for (std::size_t i = 0; i < capacity * 8; ++i) {
                     const auto bit = (data[i/8] >> (i%8)) & 1u;
                     const auto ref = (i >= start && i < start+width)
                         ? (value >> (i-start)) & 1u : (0xA5u >> (i%8)) & 1u;
@@ -173,6 +178,45 @@ void packedBits() {
             }
         }
     }
+}
+
+void packedBits() {
+    packedPositions(UINT64_C(0x5EADF00DA1739C27));
+    packedPositions(std::numeric_limits<std::uint64_t>::max());
+
+    std::array<std::uint8_t, 16> data{};
+    data.fill(0xA5);
+    const auto rejected = [&data](std::size_t start, unsigned width, Status onRead, Status onWrite) {
+        const auto before = data;
+        std::uint64_t result = 123;
+        check(readUnsigned({data.data(), data.size()}, start, width, result) == onRead &&
+              result == 123, "rejected bit read preserves output");
+        check(writeUnsigned({data.data(), data.size()}, start, width, 0) == onWrite &&
+              data == before, "rejected bit write preserves buffer");
+    };
+    for (unsigned width : {0u, 65u, std::numeric_limits<unsigned>::max()}) {
+        rejected(7, width, Status::InvalidArgument, Status::InvalidArgument);
+    }
+    check(writeUnsigned({}, 0, 1, 0) == Status::InvalidArgument, "null bit output");
+
+    constexpr auto top = std::numeric_limits<std::size_t>::max();
+    for (unsigned width = 1; width <= 64; ++width) {
+        // A field ending at SIZE_MAX has a representable last bit, but no backing byte here.
+        const auto lastStart = top - (width - 1u);
+        rejected(lastStart, width, Status::Truncated, Status::BufferTooSmall);
+        if (width > 1)
+            rejected(lastStart + 1, width, Status::OutOfRange, Status::OutOfRange);
+        if (width < 64) {
+            const auto before = data;
+            const auto excess = UINT64_C(1) << width;
+            const auto shortSize = (7u + width - 1u) / 8u;
+            check(writeUnsigned({data.data(), shortSize}, 7, width, excess) == Status::BufferTooSmall &&
+                  data == before, "short output takes precedence over excess value bits");
+            check(writeUnsigned({data.data(), data.size()}, 7, width, excess) == Status::OutOfRange &&
+                  data == before, "first excess bit rejects the entire write");
+        }
+    }
+
     BasicRaw original{17, 1, 2, 3, 4};
     for (std::size_t size = 0; size < 8; ++size) {
         const auto before = data;

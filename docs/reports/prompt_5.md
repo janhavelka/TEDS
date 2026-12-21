@@ -4,26 +4,61 @@
 | --- | --- |
 | Stage | 5 |
 | Status | PARTIAL |
-| Revision | 25ca2965dfa3f51904a8373f33c40da3162a3d65 |
+| Revision | 86d7b57faf56df7e4ac8a261dae9cd309991a047 |
 | Outputs | `primitive-boundaries` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase b, 2026-12-21. PASS covers the focused reader checks on the working
-diff over the base above. The wrapper verified main against origin/main.
+### Phase b, packed bits, 2026-12-21
+
+PASS covers the focused checks on the working diff over `86d7b57f`.
+The wrapper verified main against origin/main at that six-file reader
+commit. Native receipt `20261221-032728-native-85756` passed eight checks
+on the reader changes over `25ca2965`. All four Release tests passed,
+including `teds_consumers`. That receipt predates the packed-bit changes.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "9334c2e8ffd1036ae489449229df3c8132b87848ddc7fd23c01954a7547234a0"}
+}
+~~~
+
+[packedBits](../../tests/test_boundaries.cpp) extends R002. The
+[sweep](../../tests/README.md#boundary-and-independent-checks) covers
+129 offsets × 64 widths × 17 lengths for each of two patterns. It checks
+both guards, neighboring bits and failed outputs. For widths 1–64 a last
+bit at `SIZE_MAX` is representable but outside the buffer. For widths
+2–64 the next start overflows the last bit index. Invalid widths include
+0, 65 and `UINT_MAX`. For widths 1–63 check the first excess value with
+short and sufficient space. [API comments](../../include/TEDS/BitStream.h)
+document the corresponding statuses.
+
+Used the reader recipe below with MinGW GCC 15.1.0, substituting
+`tests/test_boundaries.cpp` and `boundaries.o`. The suite returned 0.
+Five temporary BitStream mutations each returned 1. They rejected a
+representable last index, allowed excess bits at width 63, misreported
+zero width, checked the value before capacity or changed the trailing
+guard at offset 127. Doxygen 1.13.2 passed with `tests/Doxyfile` and only
+the output directory redirected to temporary storage. Verified both
+function descriptions in `namespaceteds.html`.
+
+Python 3.12.10 independently recovered the seven worked prefix values
+from the ten literal bytes, four free bits at 3964 bits in 16 pages and
+checksums FF and FE for the two blocks. Refreshed only the three
+`review_digests` affected by the boundary test file. The fixture inputs
+remain unchanged. `check_evidence` passed for all 84 claims.
+
+### Phase b, reader, 2026-12-21
+
+The focused reader checks covered the working diff over
+`25ca2965dfa3f51904a8373f33c40da3162a3d65`.
 Only the three closure records changed since [stage 4](prompt_4.md)
 acceptance at `ca422639`. Rechecked the three subject report hashes and
 three check artifacts of `audit-foundations`. The stage 1 API and stage 2
 runner inputs still match. Stage 4 updated the stage 3 register, validator
 and regressions. No alternatives, external inputs or template handoffs apply.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "d8dee871da6ee7fa6990b1285b2d84266feddb16eb739329fad93743b7f66f22"}
-}
-~~~
 
 Read all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four MIT
 licenses at the pinned commits with read-only Git. Local origin/main
@@ -68,16 +103,18 @@ and reran `python scripts/check_promptset.py --next`.
 
 Reread [stage 5](../prompts/5_primitive-boundaries.md) against the diff,
 BitStream, BasicTEDS, Prefix and all three native suites. The old loop
-skipped ordinary values. No codec defect surfaced in this slice. Public
-API, coverage status, CTest registration and D055 inventory are unchanged.
+skipped ordinary values and the packed sweep stopped at offset 63.
+No codec defect surfaced. Rechecked the comparison paths and local
+upstream differences on the second pass. Public signatures, coverage
+status, CTest registration and D055 inventory are unchanged.
 Independent review awaits the integrated phase c candidate. All 65 product
 gaps remain open, including rights, corrections and independent fixtures.
 
 ## Next action
 
 Check the wrapper's commit, push and native receipt. Continue phase b in
-[packedBits and prefixes](../../tests/test_boundaries.cpp). Exercise
-widths, overflow, invalid writes and independent bit and byte limits.
+[prefixes](../../tests/test_boundaries.cpp). Vary backing bytes independently
+of each meaningful bit limit and verify the full output on every failure.
 Check the common extent rules and distinct field diagnostics in Basic
 and Prefix. Add bounded fuzzing and retained seeds outside the core.
 Recheck affected pins. Sanitizers NOT RUN here. MinGW did not locate

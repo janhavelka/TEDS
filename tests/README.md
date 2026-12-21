@@ -101,8 +101,17 @@ Keep the [edition-specific references](../docs/teds-standards-catalog.md)
 with their original publications. Check the XML editions, UCS dates and
 draft versus published GML citations before updating any review digest.
 
-The same suite covers 69,632 combinations of offset, width and buffer length,
-the first invalid value for each Basic field, multi-page overlap and adjacency,
+The packed-bit sweep checks 140,352 combinations of start (0–128), width
+(1–64) and byte count (0–16) for each of two patterns. A mixed pattern
+tests bit order and all ones exercise the largest value at each width.
+The test checks both guards and every bit outside the field. For each width
+below 64, the first excess value leaves the buffer intact. A short buffer
+fails the capacity check before the value check. A field ending
+at `SIZE_MAX` exceeds the small test buffer. Moving that field one bit
+further, where the start still fits, overflows the last bit index.
+
+The same suite covers the first invalid value for each Basic field,
+multi-page overlap and adjacency,
 zero-length checksum verification, a 19-page transform, capacities from 0 to
 32 pages and arithmetic near the size limit. Reader tests check cancellation,
 deadlines, inconsistent transfer counts and replacement on the final check.
