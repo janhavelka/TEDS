@@ -4,16 +4,17 @@
 | --- | --- |
 | Stage | 4 |
 | Status | PARTIAL |
-| Revision | 43adb68a9132f31c74dfef3f56d4b8b1a879e5fc |
+| Revision | 128d44371ddf46247288eadae71a20e8878cb2c1 |
 | Outputs | `audit-foundations` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase d, 2026-12-21. The revision above passed clean acceptance before
-the test repair below. The local portion covers the working regression
-file. Closure requires fresh acceptance on the committed repair.
+Phase d, 2026-12-21. The revision above passed clean acceptance with
+the gap selection repair. Review then exposed a split fixture case.
+The local portion covers the revised regression file. Closure requires
+fresh acceptance on the committed fixture test repair.
 
 Phase c, 2026-12-21. The seven phase b files landed in `68390d9d`.
 Phase c extended source validation and the regressions.
@@ -29,7 +30,7 @@ codec, build or package path changed.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "efbaf5469b700546c1e28f675c54893e724052d0ca71521b0ad6154fcfa4f6f4"}
+  "local": {"result": "PASS", "path": "tests/test_repository.py", "sha256": "b22e3fd4ceef310251c98b78a93af38b685ed20dd13283eab42fc71a1daafa41"}
 }
 ~~~
 
@@ -163,6 +164,30 @@ These results precede the phase d test repair.
 | [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617416) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617422) | GCC 13.3.0 multilib and Clang 18.1.3 passed 4/4 each. |
 | [API docs](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617208) | Doxygen 1.9.8 and Graphviz 2.42.2. |
 | [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617528) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50708882512/job/156474617441) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
+
+### Phase d acceptance on 128d4437
+
+Native receipt `20261221-024900-native-8452` passed eight checks over
+`43adb68a`. The wrapper committed the test, report and index and verified
+main against origin/main at `128d44371ddf46247288eadae71a20e8878cb2c1`.
+Clean receipt `20261221-024925-acceptance-82432` passed all nine commands
+in the [acceptance recipe](prompt_1.md#phase-d-acceptance-on-a7b6ced-2026-12-20)
+with the same Windows tool versions. Verified the four generated CTest
+registrations separately and all four passing results including
+`teds_consumers`. The example reported model 9029, serial 11259375,
+Chr5 code 18 and 84 free bytes. Checks covered 77 stages, 1863 local
+links, 781 prompt cases and repository regressions.
+
+Verified the exact checkout SHA in each of the six successful
+[push jobs](https://github.com/janhavelka/TEDS/actions/runs/50710002942).
+The receipt and jobs precede the split fixture test repair.
+
+| Job | Result at 128d4437 |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136812) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, sanitizers 3/3, runner and repository regressions, 781 prompt checks and offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136878) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136895) | GCC 13.3.0 multilib and Clang 18.1.3 passed 4/4 each. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136821) | Doxygen 1.9.8 and Graphviz 2.42.2. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136658) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50710002942/job/156478136908) | Core 6.1.19 and IDF 6.1.1 at the workflow pin, component manager 3.1.3. Verified 32 members per archive, native consumers, Arduino S3 and isolated IDF builds for S2, S3, P4 and S31. |
 
 ## Review
 
@@ -373,6 +398,41 @@ on disposable copies. All passed. `python -B tests/test_repository.py`
 passed on the repair with 1863 local links. Git again warned about
 the user-level ignore file. Reread prompt 4 against the integrated
 diff. Only the test, this report and its index change in this checkpoint.
+
+### Phase d review of 128d4437
+
+Two fresh parallel read-only reviews covered `2cffce68..128d4437`
+and subjects 1 through 3. Source review confirmed the fixture arithmetic,
+source limits and dependency checks. Rechecked all 16 peer paths,
+four MIT notices, producer digests and 17 distinct files for the 15
+vectors against their revisions. Independently extracted IDs 33, 37
+and 25. Rejected all 84 single deletions and matched stale claims
+for all 38 reference changes. The checksum-preserving fixture change
+again affected exactly the three builds. Repeated the walkthrough
+outside the checkout with exits 0, 2, 2 and 3. The host runner
+regressions and generated version check above passed.
+
+Consumer review confirmed the gap repair and found that separate
+Basic raw decode and encode claims shared one lookup slot. Reproduced
+on a disposable copy with refreshed digests. Renaming one left the
+other present and reported stale evidence. Reversing the rows and
+adding an existing `unrelated` branch produced a duplicate key.
+The tests now check each matching fixture, choose an unused branch
+and rename all Basic raw rows together for the missing branch check.
+The template 31 control splits Basic by direction. Repeated both
+copies with `check_inventories`, including additional worked prefix
+and register roles in the reversed copy. Both passed. The validator,
+register, public API and all 65 gaps are unchanged.
+
+Two fresh parallel reviewers rechecked the repair over `128d4437`.
+Source review confirmed both directions reject wrong citations and
+that moving both produces the missing branch diagnostic. Consumer
+review verified additional roles with two occupied branch names and
+confirmed restoration of values, order and row identities.
+`python -B tests/test_repository.py` passed on the repair with 1864
+local links. Git warned about the inaccessible user ignore file.
+Reread prompt 4 against the integrated changes. Only the regression
+file, this report and its index change in this checkpoint.
 
 ## Next action
 

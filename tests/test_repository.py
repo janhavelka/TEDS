@@ -49,6 +49,10 @@ def check_inventories(base):
         key = (edition, role, direction, feature, branch)
         return next(r for r in rows if r["verification"] == "gap" and claim_key(r) == key)
 
+    def fixtures(feature, branch):
+        return [r for r in rows if r["verification"] == "regression"
+                and r["feature"] == feature and r["branch"] == branch]
+
     def stale_rows(affected):
         expected = {"/".join(claim_key(r)) for r in affected}
         try:
@@ -92,6 +96,10 @@ def check_inventories(base):
         rows[:] = [r for r in rows if not r["feature"].startswith("template-")]
         # Exercise separate text branches both with and without shared citations.
         if state == "partial":
+            basic = fixtures("basic-raw-1451-4", "raw")
+            if len(basic) == 1 and basic[0]["direction"] == "decode-encode":
+                basic[0]["direction"] = "decode"
+                rows.append(dict(deepcopy(basic[0]), direction="encode"))
             for code in (10, 14):
                 group = [r for r in rows if r["feature"] == f"record-{code}"]
                 if len(group) != 1:
@@ -247,17 +255,25 @@ def check_inventories(base):
             refs[name]["revision"] = old + " changed"
             stale_reference(name)
             refs[name]["revision"] = old
-        fixtures = {(r["feature"], r["branch"]): r for r in rows if r["verification"] == "regression"}
-        basic = fixtures["basic-raw-1451-4", "raw"]
-        worked = fixtures["bit-limited-prefix", "worked-example"]
-        register = fixtures["application-register-ds2430a-single-node", "register"]
-        change(basic, "supporting", ["MMF-STORAGE"], "wrong fixture source")
-        change(worked, "supporting", ["IEEE-MMI-TUTORIAL"], "wrong fixture source")
-        for claim in (basic, worked, register):
+        basic = fixtures("basic-raw-1451-4", "raw")
+        worked = fixtures("bit-limited-prefix", "worked-example")
+        register = fixtures("application-register-ds2430a-single-node", "register")
+        other_branch = "unrelated"
+        while any(r["branch"] == other_branch for r in rows):
+            other_branch += "-other"
+        for claim in basic:
+            change(claim, "supporting", ["MMF-STORAGE"], "wrong fixture source")
+        for claim in worked:
+            change(claim, "supporting", ["IEEE-MMI-TUTORIAL"], "wrong fixture source")
+            change(claim["vector"], "kind", "synthetic", "wrong fixture source")
+            change(claim, "branch", other_branch, "wrong fixture source")
+        for claim in basic + worked + register:
             change(claim, "supporting", [], "wrong fixture source")
-        change(worked["vector"], "kind", "synthetic", "wrong fixture source")
-        change(worked, "branch", "unrelated", "wrong fixture source")
-        change(basic, "branch", "unrelated", "missing fixture branches")
+        # A branch is missing only when no direction or role still supplies it.
+        saved_rows = rows[:]
+        rows[:] = [dict(r, branch=other_branch) if r in basic else r for r in rows]
+        rejected("missing fixture branches")
+        rows[:] = saved_rows
         # A conflicting document cannot be approved by recomputing the register.
         mmf = refs["MMF-STORAGE"]
         revision = mmf["revision"]
