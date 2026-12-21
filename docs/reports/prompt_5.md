@@ -69,9 +69,13 @@ Release tests for the preceding extent changes over `3412d061`.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "f778539cfd29e70dc4b72ddf1721b5a0c7d3bc828ab811b2b141d9591ed6eb04"}
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "64d51a177c8a639cd41133b3099288cbd4b91f4ac64486a2e718c24b5239b431"}
 }
 ~~~
+
+On 2026-12-21 [stage 7](prompt_7.md) refreshed the shared file digest
+after rerunning the boundary suite. Only `capacity()` changed from
+`9bbbb8b5`. The stage 5 cases and their acceptance revision are unchanged.
 
 [fuzzBoundaries](../../tests/test_boundaries.cpp) runs inside the registered
 `teds_boundaries` test. [Replay instructions](../../tests/README.md#bounded-fuzz-replay)

@@ -33,6 +33,20 @@ free for a reader. Writers fill them with zero bits, which a reader drops as
 trailing zero characters or a final zero group shorter than 7 bits
 (TEDS-D029).
 
+For a separate, explicitly selected non-1451.4 profile, suppose a four-page
+dump contains a foreign page at address 0. Selecting only pages 1 and 2
+gives 62 payload bytes in 64 physical bytes. A 497-bit request exceeds that
+window by one bit. The planner returns `Ok` with `fits == false`, 63 logical
+bytes and three required pages (96 physical bytes). If the caller also
+allocates page 3, the same request leaves 30 whole bytes and seven bits.
+Neither calculation uses the dump length to decide which pages are available.
+
+Check the status before reading the plan. A page count above `SIZE_MAX / 32`
+returns `OutOfRange` and preserves the previous result. To find the extra
+pages needed after a successful non-fit, subtract the selected page count
+from `pagesRequired`. Converting the entire payload capacity to bits can
+overflow even when the byte counts fit.
+
 ## 1. Physical capacity and usable payload
 
 Use bytes, not kilobits, when comparing encoded images. The

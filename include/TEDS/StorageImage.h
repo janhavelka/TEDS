@@ -72,9 +72,13 @@ struct CapacityPlan {
     std::size_t physicalBytesRequired{}; ///< Required whole pages in bytes including checksums.
 };
 
-/// Plan logicalBits bits in pageCount pages. Round storage up to whole bytes
-/// and pages, retaining exact spare bits. Non-fit is a valid result.
-/// Overflow or unsupported edition leaves result unchanged.
+/// Plan logicalBits bits in pageCount caller-selected pages. For 1451.4
+/// count all data pages from address zero. A subset or nonzero origin
+/// requires a separate non-1451.4 profile. No allocation is inferred.
+/// Round up to whole bytes and pages, retaining exact spare bits. On Ok
+/// with fits false, pagesRequired - pageCount gives the shortfall in pages.
+/// A page count above SIZE_MAX / 32 returns OutOfRange. Any error leaves
+/// result unchanged.
 [[nodiscard]] Status planPagedStorage(Edition edition, std::size_t logicalBits,
                                       std::size_t pageCount, CapacityPlan& result) noexcept;
 } // namespace ieee1451_4

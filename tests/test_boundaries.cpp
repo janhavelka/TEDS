@@ -299,21 +299,50 @@ void capacity() {
     CapacityPlan plan{};
     for (std::size_t pages = 0; pages <= 32; ++pages) {
         const auto capacityBits = pages * 248;
-        for (std::size_t bits = 0; bits <= capacityBits + 9; ++bits) {
+        for (std::size_t bits = 0; bits <= 32 * 248 + 9; ++bits) {
             const bool fits = bits <= capacityBits;
+            const auto required = (bits + 247) / 248;
+            const auto spare = fits ? capacityBits - bits : 0u;
             check(planPagedStorage(edition, bits, pages, plan) == Status::Ok && plan.fits == fits &&
-                  plan.logicalBytes == (bits+7)/8 && plan.pagesRequired == (bits+247)/248 &&
-                  plan.physicalBytesRequired == ((bits+247)/248)*32 &&
-                  plan.freeWholeBytes*8 + plan.freePartialBits == (fits ? capacityBits-bits : 0u)
-                  && plan.freePartialBits < 8, "capacity bit sweep");
+                  plan.logicalBytes == (bits + 7) / 8 && plan.payloadBytes == pages * 31 &&
+                  plan.pagesRequired == required && plan.physicalBytesRequired == required * 32 &&
+                  plan.freeWholeBytes == spare / 8 && plan.freePartialBits == spare % 8,
+                  "capacity bit sweep");
         }
     }
-    const auto top = std::numeric_limits<std::size_t>::max();
-    check(planPagedStorage(edition, top, top/32, plan) == Status::Ok && plan.fits &&
-          plan.logicalBytes == top/8+1 && plan.freePartialBits == 1 &&
-          plan.physicalBytesRequired == plan.pagesRequired*32, "largest logical size");
-    check(planPagedStorage(edition, 0, top/32+1, plan) == Status::OutOfRange &&
-          plan.logicalBytes == top/8+1, "reject physical overflow before publication");
+
+    // Explicit non-1451.4 windows in a four-page dump. Page zero belongs to another user.
+    check(planPagedStorage(edition, 497, 2, plan) == Status::Ok && !plan.fits &&
+          plan.payloadBytes == 62 && plan.logicalBytes == 63 && plan.pagesRequired == 3 &&
+          plan.physicalBytesRequired == 96, "pages 1 and 2 fall one bit short");
+    check(planPagedStorage(edition, 497, 3, plan) == Status::Ok && plan.fits &&
+          plan.payloadBytes == 93 && plan.freeWholeBytes == 30 && plan.freePartialBits == 7 &&
+          plan.physicalBytesRequired == 96, "pages 1 through 3 leave 247 bits");
+
+    constexpr auto top = std::numeric_limits<std::size_t>::max();
+    constexpr auto maxPages = top / 32;
+    // Count from the last occupied bit. Adding 247 to round up would overflow.
+    for (std::size_t delta = 0; delta < 248; ++delta) {
+        const auto bits = top - delta;
+        const auto bytes = (bits - 1) / 8 + 1;
+        const auto required = (bits - 1) / 248 + 1;
+        check(planPagedStorage(edition, bits, maxPages, plan) == Status::Ok && plan.fits &&
+              plan.logicalBytes == bytes && plan.payloadBytes == maxPages * 31 &&
+              plan.pagesRequired == required && plan.physicalBytesRequired == required * 32 &&
+              plan.freeWholeBytes == maxPages * 31 - bytes && plan.freePartialBits == (delta + 1) % 8,
+              "largest allocation and logical sizes");
+        check(planPagedStorage(edition, bits, required - 1, plan) == Status::Ok && !plan.fits &&
+              plan.logicalBytes == bytes && plan.payloadBytes == (required - 1) * 31 &&
+              plan.pagesRequired == required && plan.physicalBytesRequired == required * 32 &&
+              plan.freeWholeBytes == 0 && plan.freePartialBits == 0, "one page short near SIZE_MAX");
+    }
+    for (auto pages : {maxPages + 1, top}) {
+        plan = {41, 124, 2, 83, true, 7, 64};
+        check(planPagedStorage(edition, 0, pages, plan) == Status::OutOfRange &&
+              plan.logicalBytes == 41 && plan.payloadBytes == 124 && plan.pagesRequired == 2 &&
+              plan.freeWholeBytes == 83 && plan.fits && plan.freePartialBits == 7 &&
+              plan.physicalBytesRequired == 64, "physical overflow preserves the entire plan");
+    }
     check(planPagedStorage(edition, 3964,16,plan) == Status::Ok && plan.freeWholeBytes == 0 &&
           plan.freePartialBits == 4 && plan.physicalBytesRequired == 512, "98-point budget");
 }
