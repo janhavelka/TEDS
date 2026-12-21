@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdio>
 #include <limits>
+#include <random>
 
 #ifdef TEDS_TEST_REQUIRE_32_BIT
 static_assert(sizeof(std::size_t) == 4, "Boundary tests must run with a 32-bit size_t");
@@ -32,6 +33,12 @@ bool sameResult(CodecResult a, CodecResult b) {
     return a.status == b.status && a.bitOffset == b.bitOffset && a.index == b.index;
 }
 
+bool samePrefix(const Prefix& a, const Prefix& b) {
+    return sameBasic(a.basic, b.basic) && a.stop == b.stop && a.consumedBits == b.consumedBits &&
+           a.selector == b.selector && a.templateId == b.templateId &&
+           a.templateIdOutOfRange == b.templateIdOutOfRange;
+}
+
 void checkWorkedExtent(Edition tag, Bits input, CodecResult basicExpected, CodecResult prefixExpected) {
     constexpr BasicRaw worked{61, 70, 1, 2, 514};
     constexpr Prefix previous{{17, 81, 3, 4, 99}, PrefixStop::OtherSelector, 66, 3, 255, true};
@@ -50,10 +57,7 @@ void checkWorkedExtent(Edition tag, Bits input, CodecResult basicExpected, Codec
     check(sameResult(decoded, basicExpected), "Basic extent diagnostic");
     check(sameBasic(basic, expectedFields), "Basic extent output");
     check(sameResult(inspected, prefixExpected), "prefix extent diagnostic");
-    check(sameBasic(prefix.basic, expected.basic) && prefix.stop == expected.stop &&
-          prefix.consumedBits == expected.consumedBits && prefix.selector == expected.selector &&
-          prefix.templateId == expected.templateId &&
-          prefix.templateIdOutOfRange == expected.templateIdOutOfRange, "prefix extent output");
+    check(samePrefix(prefix, expected), "prefix extent output");
     if (failures != before && before < 10)
         std::fprintf(stderr, "Backing bytes: %zu, meaningful bits: %zu\n", input.bytes.size, input.validBits);
 }
@@ -100,6 +104,134 @@ void prefixes() {
           p.basic.modelNumber == 0 && p.basic.serialNumber == 0, "stop after special selector");
     check(inspectPrefixBits(edition, {bytes, 14}, p).status == Status::Ok && p.consumedBits == 14,
           "fourteen bits classify a special value");
+}
+
+struct FuzzSeed {
+    static constexpr std::size_t capacity = 12;
+    std::size_t bytes;
+    std::size_t bits;
+    std::array<std::uint8_t, capacity> data;
+};
+
+void fuzzOne(const FuzzSeed& seed) {
+    // The full array is test-owned. Only the declared view goes to the readers.
+    const auto& data = seed.data;
+    if (seed.bytes > data.size()) {
+        check(false, "fuzz seed exceeds storage");
+        return;
+    }
+    std::uint64_t word{};
+    for (unsigned i = 0; i < 8; ++i)
+        word |= static_cast<std::uint64_t>(data[i]) << (8u * i);
+    const BasicRaw fields{static_cast<std::uint16_t>(word & 0x3FFFu),
+                          static_cast<std::uint16_t>((word >> 14) & 0x7FFFu),
+                          static_cast<std::uint8_t>((word >> 29) & 31u),
+                          static_cast<std::uint8_t>((word >> 34) & 63u),
+                          static_cast<std::uint32_t>(word >> 40)};
+    const auto selector = static_cast<std::uint8_t>(data[8] & 3u);
+    const auto id = static_cast<std::uint8_t>((data[8] >> 2) | (data[9] << 6));
+    const bool backed = seed.bits <= seed.bytes * 8;
+    const bool special = fields.manufacturerId < 17 || fields.manufacturerId > 16381;
+    const bool basicFits = backed && seed.bits >= 64;
+
+    constexpr Prefix previous{{99, 88, 7, 6, 5}, PrefixStop::OtherSelector, 66, 2, 255, true};
+    Prefix expected{};
+    if (special)
+        expected = {{fields.manufacturerId}, PrefixStop::SpecialManufacturer, 14};
+    else if (seed.bits == 64)
+        expected = {fields, PrefixStop::BasicOnly, 64};
+    else if (selector != 0)
+        expected = {fields, PrefixStop::OtherSelector, 66, selector};
+    else
+        expected = {fields, PrefixStop::StandardTemplate, 74, 0, id, id < 25 || id > 43};
+    const bool prefixFits = backed && seed.bits >= expected.consumedBits;
+
+    CodecResult firstBasic{}, firstPrefix{};
+    auto input = data;
+    for (unsigned pass = 0; pass < 3; ++pass) {
+        // Repeat exactly, then invert all padding and bytes beyond the view.
+        if (pass == 2) {
+            for (auto bit = std::min(seed.bits, seed.bytes * 8); bit < input.size() * 8; ++bit)
+                input[bit / 8] ^= static_cast<std::uint8_t>(1u << (bit % 8));
+        }
+        const auto before = input;
+        const Bits view{{input.data(), seed.bytes}, seed.bits};
+        auto basic = previous.basic;
+        auto prefix = previous;
+        const auto decoded = decodeBasicRaw(edition, view, basic);
+        const auto inspected = inspectPrefixBits(edition, view, prefix);
+        check(decoded.status == (basicFits ? Status::Ok : Status::Truncated) &&
+              sameBasic(basic, basicFits ? fields : previous.basic), "fuzz Basic result");
+        check(inspected.status == (prefixFits ? Status::Ok : Status::Truncated) &&
+              samePrefix(prefix, prefixFits ? expected : previous), "fuzz prefix result");
+        check(input == before, "fuzz input unchanged");
+        if (pass == 0) {
+            firstBasic = decoded;
+            firstPrefix = inspected;
+        } else {
+            check(sameResult(decoded, firstBasic) && sameResult(inspected, firstPrefix),
+                  "fuzz stable diagnostics");
+        }
+    }
+
+    std::array<std::uint8_t, FuzzSeed::capacity + 2> output{};
+    output.fill(0xA5);
+    auto wanted = output;
+    if (seed.bytes >= 8) std::copy_n(data.begin(), 8, wanted.begin() + 1);
+    const auto written = encodeBasicRaw(edition, fields, {output.data() + 1, seed.bytes});
+    check(written.status == (seed.bytes >= 8 ? Status::Ok : Status::BufferTooSmall) &&
+          output == wanted, "fuzz Basic write and guards");
+
+    // Choose a window in the first word. Inverting it must change exactly those bits.
+    const unsigned start = data[10] % 64u;
+    const unsigned width = 1u + data[11] % (64u - start);
+    const bool fits = start + width <= seed.bytes * 8;
+    const auto mask = std::numeric_limits<std::uint64_t>::max() >> (64u - width);
+    const auto value = (word >> start) & mask;
+    std::uint64_t read = 123;
+    check(readUnsigned({data.data(), seed.bytes}, start, width, read) ==
+          (fits ? Status::Ok : Status::Truncated) && read == (fits ? value : 123),
+          "fuzz packed read");
+    std::copy(data.begin(), data.end(), output.begin() + 1);
+    wanted = output;
+    if (fits) {
+        const auto flipped = word ^ (mask << start);
+        for (unsigned i = 0; i < 8; ++i)
+            wanted[i + 1] = static_cast<std::uint8_t>(flipped >> (8u * i));
+    }
+    check(writeUnsigned({output.data() + 1, seed.bytes}, start, width, value ^ mask) ==
+          (fits ? Status::Ok : Status::BufferTooSmall) && output == wanted,
+          "fuzz packed write and guards");
+}
+
+void fuzzBoundaries() {
+    // Minimal inputs at the special, Basic, selector and ID boundaries.
+    constexpr FuzzSeed seeds[]{
+        {2, 13, {}}, {2, 14, {}}, {2, 17, {}}, {8, 64, {17}}, {9, 65, {17}},
+        {9, 66, {17,0,0,0,0,0,0,0,1}}, {10, 73, {17}}, {10, 74, {17}},
+        // Reduced mutation cases: high model bit and a 13-bit packed write.
+        {8, 64, {0,0,0,0x10}}, {12, 0, {0,0,0,0,0,0,0,0,0,0,0,12}}
+    };
+    std::mt19937 random{0x145104u};
+    constexpr auto count = sizeof(seeds) / sizeof(seeds[0]);
+    for (std::size_t i = 0; i < count + 4096; ++i) {
+        FuzzSeed seed{};
+        if (i < count) {
+            seed = seeds[i];
+        } else {
+            seed.bytes = random() % (seed.data.size() + 1);
+            seed.bits = random() % (seed.data.size() * 8 + 2);
+            for (auto& byte : seed.data) byte = static_cast<std::uint8_t>(random());
+        }
+        const auto before = failures;
+        fuzzOne(seed);
+        if (failures != before) {
+            std::fprintf(stderr, "Fuzz case %zu: {%zu, %zu, {", i, seed.bytes, seed.bits);
+            for (auto byte : seed.data) std::fprintf(stderr, "0x%02X,", static_cast<unsigned>(byte));
+            std::fprintf(stderr, "}}\n");
+            return;
+        }
+    }
 }
 
 void imageMapping() {
@@ -286,6 +418,7 @@ void packedBits() {
 
 int main() {
     prefixes();
+    fuzzBoundaries();
     imageMapping();
     capacity();
     packedBits();

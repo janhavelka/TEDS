@@ -125,6 +125,27 @@ zero-length checksum verification, a 19-page transform, capacities from 0 to
 32 pages and arithmetic near the size limit. Reader tests check cancellation,
 deadlines, inconsistent transfer counts and replacement on the final check.
 
+## Bounded fuzz replay
+
+Run `ctest --test-dir build -C Release -R "^teds_boundaries$" --output-on-failure --no-tests=error`
+after building the native tests. The same test runs in the sanitizer job.
+[fuzzBoundaries](test_boundaries.cpp) replays ten small synthetic cases
+and generates 4,096 more using `std::mt19937` seeded with `0x145104`.
+Separate draws select 0–12 backing bytes and 0–97 meaningful bits.
+Each case runs both readers twice, then again with padding and bytes
+beyond the view inverted. Compare diagnostics, all fields and input bytes.
+An independent little-endian word supplies the expected raw fields and
+packed bits. Check the entire guarded output after Basic encoding and
+after inverting a bit range selected by bytes 10 and 11 of the test array.
+
+On failure, copy the printed initializer to the front of `seeds` and
+rebuild to replay it first. Keep the byte count, bit count and twelve
+array bytes separate. Reduce the counts and clear irrelevant bits while
+the same check still fails. Retain the reduced case with the repair.
+The high model bit and 13-bit write cases came from injected test faults.
+
+## Repository checks
+
 [Repository tests](test_repository.py) alter a disposable copy to verify
 that malformed inventory and sizing data fail validation. The separate
 [distribution test](test_distribution.py) checks for unexpected files and

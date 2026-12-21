@@ -4,12 +4,47 @@
 | --- | --- |
 | Stage | 5 |
 | Status | PARTIAL |
-| Revision | 3412d06166184bd60d0be5e179df4e9bee4888a0 |
+| Revision | eaf3250492553bb5ddf7008073dfef8c9bfdd85a |
 | Outputs | `primitive-boundaries` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase b, bounded fuzzing, 2026-12-21
+
+PASS covers focused host checks on the working diff over `eaf32504`.
+The wrapper verified main against origin/main at that eight-file commit.
+Receipt `20261221-033559-native-37124` passed eight checks including four
+Release tests for the preceding extent changes over `3412d061`.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "f778539cfd29e70dc4b72ddf1721b5a0c7d3bc828ab811b2b141d9591ed6eb04"}
+}
+~~~
+
+[fuzzBoundaries](../../tests/test_boundaries.cpp) runs inside the registered
+`teds_boundaries` test. [Replay instructions](../../tests/README.md#bounded-fuzz-replay)
+cover the ten retained inputs and 4,096 generated cases. Each case checks
+both readers on identical input twice and with padding inverted once.
+The expected fields come from a little-endian word assembled from the
+synthetic bytes. The harness also checks guarded Basic encoding and
+packed reads and writes. No change to the portable core or package files.
+
+Using the packed-bit recipe below with MinGW GCC 15.1.0, ran the focused
+suite twice. Both runs returned 0. Five separate temporary mutations
+each returned 1 twice with identical diagnostics. They made the ID error
+depend on padding, dropped the high model bit, changed a selector on
+failure, overwrote a guard or rejected a valid 13-bit write. Replayed
+the generated packed failure first from its printed initializer. Reduced
+the model and packed cases to one nonzero byte each and verified failures
+at cases 8 and 9 respectively. No production failure surfaced.
+
+Python 3.12.10 confirmed the original worked bytes, MMF digest reference,
+capacity and page expectations. Refreshed the three boundary test pins
+and rechecked all 84 claims. Comparison paths and local upstream
+differences still match the reader review.
 
 ### Phase b, meaningful bits and backing bytes, 2026-12-21
 
@@ -17,12 +52,6 @@ PASS covers the focused checks on the working diff over `3412d061`.
 The wrapper verified main against origin/main at that packed-bit commit.
 Receipt `20261221-033145-native-81120` passed eight checks including four
 Release tests on the previous changes over `86d7b57f`.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "ae11f7645a91e5a9001e49d3fe9702424cc9dfb3b036afb3901fff7b9a4340f5"}
-}
-~~~
 
 [prefixes](../../tests/test_boundaries.cpp) exercises R003, R009, R018
 and R020. Both readers check the edition, pointer and final backing byte
@@ -142,9 +171,9 @@ gaps remain open, including rights, corrections and independent fixtures.
 
 ## Next action
 
-Check the wrapper's commit, push and native receipt. Continue phase b with
-bounded fuzzing and retained seeds outside the core. Vary meaningful bits
-and backing lengths independently and check repeatable diagnostics.
-Recheck affected pins. Sanitizers NOT RUN here. MinGW did not locate
+Check the wrapper's commit, push and native receipt. Phase c should
+independently review the full stage diff since `25ca2965`, including
+the retained inputs, diagnostic checks and evidence pins.
+Sanitizers NOT RUN here. MinGW did not locate
 libasan or libubsan. Verify the [native sanitizer job](../../.github/workflows/ci.yml)
 on the integrated commit before acceptance. No target, editor or bench claim.
