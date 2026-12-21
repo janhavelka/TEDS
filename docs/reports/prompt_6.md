@@ -3,20 +3,46 @@
 | Field | Value |
 | --- | --- |
 | Stage | 6 |
-| Status | PARTIAL |
-| Revision | 7a3a51723a7fcebdd93d0be9b9db06f7e6573805 |
+| Status | COMPLETE |
+| Revision | ce504f3c2614547c4c56709e74949be760b5f055 |
 | Outputs | `snapshot-safety` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase d, acceptance, 2026-12-21
+
+The wrapper verified main and origin/main at `ce504f3c`. Acceptance
+receipt `20261221-044320-acceptance-81084` passed all nine checks on
+that clean commit. The Release build used MinGW GCC 15.1.0, CMake 4.0.1
+and Ninja 1.12.1. CTest passed foundation, reader, boundaries and
+consumers (4/4). The offline example reported model 9029, serial
+11259375, Chr5 code 18 and 84 free bytes.
+
+Git whitespace, prompt selection, repository validation (1,904 links),
+781 prompt checks and repository regressions passed. Separately,
+`python -B tests/test_host_runner.py` passed the path, registration and
+failure propagation checks with Python 3.12.10.
+
+All six jobs in [push run 50723100003](https://github.com/janhavelka/TEDS/actions/runs/50723100003)
+passed. Each job log identifies the accepted commit.
+
+| Job | Result |
+| --- | --- |
+| [native](https://github.com/janhavelka/TEDS/actions/runs/50723100003/job/156519669256) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, ASan and UBSan 3/3 including the reader, host runner regressions and offline example passed. |
+| [native-32](https://github.com/janhavelka/TEDS/actions/runs/50723100003/job/156519669718) | GCC 13.3.0 with `-m32`, 4/4. |
+| [clang](https://github.com/janhavelka/TEDS/actions/runs/50723100003/job/156519669659) | Clang 18.1.3, 4/4. |
+| [api-docs](https://github.com/janhavelka/TEDS/actions/runs/50723100003/job/156519669550) | Doxygen 1.9.8 built the public API guide. |
+| [platformio](https://github.com/janhavelka/TEDS/actions/runs/50723100003/job/156519669597) | Core 6.1.19 passed the native consumer, isolated distribution and Arduino ESP32-S3 build checks. |
+| [esp-idf](https://github.com/janhavelka/TEDS/actions/runs/50723100003/job/156519669652) | IDF 6.1.1 at `051e4c4e` passed the component check and built isolated ESP32-S2, S3, P4 and S31 consumers. |
+
 ### Phase c, 2026-12-21
 
 The wrapper verified main and origin/main at `7a3a5172`. Native receipt
 `20261221-043203-native-56984` passed all eight checks on the owner
 changes over `267a96a3` before commit. Release CTest passed foundation,
-reader, boundaries and consumers. Committed acceptance remains open.
+reader, boundaries and consumers. Committed acceptance followed in phase d.
 
 All six jobs passed on both [267a96a3](https://github.com/janhavelka/TEDS/actions/runs/50721302749)
 and [7a3a5172](https://github.com/janhavelka/TEDS/actions/runs/50721867511).
@@ -158,9 +184,24 @@ match. Rechecked the 16 pinned comparison paths and four MIT licenses
 with the same local upstream differences recorded above. The review
 leaves all 65 product gaps open.
 
+### Final review of d34e62e5..ce504f3c
+
+Two fresh independent read-only reviews ran in parallel. The test
+review verified callback traces, final owner checks and rejection of
+stale observations after rebinding. The caller and evidence review
+matched the scratch rules, four fixture entries and clean acceptance
+receipt. The separate host runner check above covers the suite outside
+the receipt. Neither review found a defect requiring a source change.
+
+Reread prompt 6 against the integrated changes. Only this report and
+its index changed after `7a3a5172`. Rechecked the reader digest, all
+six stage 4 digests and the 16 comparison paths and four MIT notices.
+The comparison results and evidence limits above still apply.
+
 ## Next action
 
-In phase d verify the wrapper's review commit and push separately.
-Require a passing acceptance receipt for the committed source, including
-the offline example and regression suites, before closing stage 6.
-No hardware, interoperability or conformance claim.
+The wrapper owns the closure commit and push. Verify that revision
+separately. [Stage 7](../prompts/7_raw-image-safety.md) covers raw
+image preservation and capacity arithmetic. Stage 8 reviews snapshot
+safety alongside the other offline tests. No hardware, interoperability
+or conformance claim.
