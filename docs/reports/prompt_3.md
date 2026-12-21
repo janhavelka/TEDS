@@ -4,16 +4,16 @@
 | --- | --- |
 | Stage | 3 |
 | Status | PARTIAL |
-| Revision | 3aa60eb949cc8be21655c6edd354d169e3ad9e80 |
+| Revision | 5229fb1b988adc39d78d1235dcb252c67c1a742d |
 | Outputs | `evidence-register` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase c, 2026-12-21. The revision above is the reviewed phase b commit.
-PASS covers the review and focused checks on the phase c working diff.
-The wrapper owns the next commit and phase d acceptance.
+Phase d, 2026-12-21. The revision above is the tested phase c commit.
+PASS covers its local and remote checks and the focused retest of the
+fixture source fix. Fresh acceptance is pending on the corrected commit.
 The phase b base was `27526a233b34e62b132fb2ec88693a589bf6430b`.
 [Push run 50696262652](https://github.com/janhavelka/TEDS/actions/runs/50696262652)
 passed native, native-32, Clang, API docs, PlatformIO and ESP-IDF on the
@@ -22,7 +22,7 @@ base with the three stage 2 closure records. This is separate from the
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "docs/reports/evidence-register.md", "sha256": "25a8ff4d7f9d6a66764cfbb3014f03dd810a74ddad9e79a0705d1253437fff26"}
+  "local": {"result": "PASS", "path": "docs/reports/evidence-register.md", "sha256": "75e509c4794074b816e178acde7eb50acbeca57a10cf9956cd1862d5041315d2"}
 }
 ~~~
 
@@ -84,13 +84,14 @@ existing host and native CI entry points.
 The wrapper's native receipt `20261221-010814-native-64872` passed eight
 checks including four CTests on the phase b working diff over `27526a2`.
 The wrapper then committed the checked paths and verified main against
-origin/main at `3aa60eb`. The receipt is separate from clean acceptance.
+origin/main at `3aa60eb949cc8be21655c6edd354d169e3ad9e80`.
+The receipt is separate from clean acceptance.
 Rechecked prompt 1's walkthrough, comparison, test files and all 16
 source map paths. The local upstream differences still match the peer
 snapshots. No producer or input status changed.
 
 All six [push jobs](https://github.com/janhavelka/TEDS/actions/runs/50698868504)
-passed. Checked the full revision above in each checkout log.
+passed. Checked `3aa60eb949cc8be21655c6edd354d169e3ad9e80` in each checkout log.
 
 | Job | Evidence for the phase b commit only |
 | --- | --- |
@@ -98,6 +99,45 @@ passed. Checked the full revision above in each checkout log.
 | [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50698868504/job/156442870517) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50698868504/job/156442870438) | Four tests each. Clang 18.1.3. |
 | [API docs](https://github.com/janhavelka/TEDS/actions/runs/50698868504/job/156442870122) | Doxygen 1.9.8. |
 | [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50698868504/job/156442870703) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50698868504/job/156442870445) | Workflow pins 6.1.19 and 6.1.1. Archive checks and consumer builds. |
+
+### Phase d acceptance on 5229fb1
+
+The wrapper passed native checks on the phase c diff over `3aa60eb`
+(`20261221-012934-native-79264`), committed the seven checked files and
+verified main against origin/main. Clean acceptance receipt
+`20261221-012959-acceptance-64120` matches `5229fb1b988adc39d78d1235dcb252c67c1a742d`.
+All nine commands passed on Windows with CMake and CTest 4.0.1, Ninja
+1.12.1, MinGW GCC 15.1.0, Git 2.52.0.windows.1 and Python 3.12.10.
+`$build` denotes the wrapper's existing Release host directory.
+
+```powershell
+git diff --check HEAD
+cmake -S . -B $build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti"
+cmake --build $build --config Release --parallel 4
+ctest --test-dir $build -C Release -j 4 --output-on-failure --no-tests=error
+& "$build/teds_basic_example.exe"
+python -B scripts/check_promptset.py --next
+python -B scripts/check_repository.py
+python -B scripts/test_check_promptset.py
+python -B tests/test_repository.py
+```
+
+Ninja found the build up to date. CTest passed `teds_foundation`,
+`teds_reader`, `teds_boundaries` and `teds_consumers`. The example
+reported synthetic model 9029 and serial 11259375. The checkers validated
+77 stages, 1812 local links, 781 prompt checks and the disposable inventory
+regressions. Rechecked the 16 comparison paths and prompt 1 artifacts.
+The revisions and differences still match the peer snapshots above.
+
+All six [push jobs](https://github.com/janhavelka/TEDS/actions/runs/50701206965)
+passed. Verified `5229fb1b988adc39d78d1235dcb252c67c1a742d` in each job log.
+
+| Job | Evidence for 5229fb1 |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50701206965/job/156450281521) | GCC 13.3.0, CMake 3.31.6 and Python 3.12.3. Four Release tests, three sanitizer tests, host runner and repository regressions, 781 prompt checks and offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50701206965/job/156450281411) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50701206965/job/156450281338) | Four tests each. Clang 18.1.3. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50701206965/job/156450281008) | Doxygen 1.9.8. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50701206965/job/156450281222) and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50701206965/job/156450281420) | Workflow pins 6.1.19 and 6.1.1. Each archive had 32 verified members. Consumer builds passed. |
 
 ## Review
 
@@ -167,11 +207,46 @@ distinct features needed review. Unrelated controls retained their pins.
 `python scripts/check_promptset.py --next`, `python -B scripts/check_repository.py`
 and `git diff --check` passed. Prompt 3 remains the candidate.
 
+### Phase d review of 5229fb1
+
+Two independent read-only reviews ran in parallel on `27526a2..5229fb1`.
+Source review confirmed all 34 coverage entries, 15 publication routes,
+19 template tables, 25 topic links and 15 vectors. Independently recomputed
+all 84 claim digests from Git blobs and repeated the prefix and checksum
+arithmetic. Changes to the SI supplement, UCS 2000, draft GML, XML Fifth
+Edition, RFID terms and the excluded 1451.1 model affected exactly the
+expected claims. Confirmed the record 10 split across two branches.
+
+The implementation reviewer found that swapping the MMF and IEEE tutorial
+references survived digest refresh. Reproduced the swap in memory. An MMF
+revision change then invalidated only the Basic fixture. Checked
+[test provenance](../../tests/README.md) and the [register mapping](../format-baseline.md).
+Bound each of the three externally referenced regression branches to its
+source and vector kind before digest refresh. Updated the guide and its
+verified digest. No register claim, fixture, permission or consumer changed.
+
+Two fresh parallel read-only reviews rechecked the working diff. The source
+reviewer verified all three mappings, the guide digest and the native
+literals. Clarified the earlier CI revision in this report. The checker
+reviewer verified the new negatives and restored positive controls in all
+three inventory states. Both confirmed the scope of source changes.
+Additional supporting citations remain possible alongside the required one.
+
+Repeated all three pairwise reference swaps in memory. Each failed in
+`review_digests` before a new set of pins could be issued. MMF drift
+affected only the worked prefix, and tutorial drift affected only Basic.
+DS2430A drift affected both the register case and the adapter capture gap.
+Reversing claim order preserved every digest. Reread prompt 3 against the
+integrated diff. `python -B tests/test_repository.py` passed on the fix,
+including template 31 first and all topics reviewed. The repository and
+prompt checks and Git whitespace checks passed. The wrapper still needs
+to test the committed fix.
+
 ## Next action
 
-In phase d verify the wrapper's checked commit, push and exact revision CI.
-Require a clean acceptance receipt for that revision including the offline
-example and regressions. The phase b run cannot verify these fixes.
+Stay in phase d. Verify the wrapper commit, push, exact revision CI and
+fresh clean acceptance including the offline example and regressions.
+The passing runs on `5229fb1` predate the fixture source fix.
 For source-dependent work, obtain authorized editions, applicable
 corrections, referenced documents and independently produced fixtures
 for each claimed branch. Follow the [publisher check](evidence-register.md#publisher-check-on-21-december-2026)

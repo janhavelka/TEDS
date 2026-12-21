@@ -151,6 +151,20 @@ def check_inventories(base):
         change(record, "coverage", "1451-0-2007", "wrong codec reference")
         change(record, "verification", "conformant", "wrong codec reference")
         refs = docs[REGISTER]["references"]
+        fixtures = {(r["feature"], r["branch"]): r for r in rows if r["verification"] == "regression"}
+        basic = fixtures["basic-raw-1451-4", "raw"]
+        worked = fixtures["bit-limited-prefix", "worked-example"]
+        register = fixtures["application-register-ds2430a-single-node", "register"]
+        basic["supporting"], worked["supporting"] = worked["supporting"], basic["supporting"]
+        rejected("wrong fixture source")
+        basic["supporting"], worked["supporting"] = worked["supporting"], basic["supporting"]
+        for claim in (basic, worked, register):
+            change(claim, "supporting", [], "wrong fixture source")
+        change(worked["vector"], "kind", "synthetic", "wrong fixture source")
+        change(worked, "branch", "unrelated", "wrong fixture source")
+        change(basic, "branch", "unrelated", "missing fixture branches")
+        change(refs["MMF-STORAGE"], "revision", "other",
+               "stale evidence: Ieee1451_4_2004/reader/decode/bit-limited-prefix/", "basic-raw-1451-4")
         change(refs["missing/si-supplement"], "revision", "other", "stale evidence", "record-10")
         change(refs["IEEE1451-4"], "corrections", "cleared", "unsupported permission")
         change(refs["missing/si"], "dependencies", {"unknown": "missing"}, "unresolved reference")

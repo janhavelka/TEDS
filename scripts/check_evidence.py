@@ -19,6 +19,13 @@ BUILDS = {"native-consumer-builds", "standalone-embedded-builds", "distribution-
 PROJECT_FEATURES = BUILDS | {"bit-io", "bounded-read-snapshot", "snapshot-owner-check",
                              "consumer-target-builds"}
 
+# Independent of the stored digests. See tests/README.md and docs/format-baseline.md.
+FIXTURE_SOURCES = {
+    ("basic-raw-1451-4", "raw"): ("synthetic", "IEEE-MMI-TUTORIAL"),
+    ("application-register-ds2430a-single-node", "register"): ("synthetic", "DS2430A"),
+    ("bit-limited-prefix", "worked-example"): ("worked-prefix", "MMF-STORAGE"),
+}
+
 # Review routes in docs/ieee1451-0.md, including the shared 6.9 container.
 RECORD_TOPICS = {
     "envelope": {"framing"}, "1": {"meta"}, "2": {"meta-id", "text"},
@@ -191,6 +198,7 @@ def review_digests(root, docs, handoffs):
     codecs = {p["full_codec"]: s for s, p in publications.items() if p["full_codec"]}
     keys, covered, linked = set(), set(), {}
     members, used, companions = set(), set(), set()
+    pending_fixtures = set(FIXTURE_SOURCES)
     # Pin sibling branches without coupling unrelated templates or records.
     groups = {}
     for row in register["claims"]:
@@ -315,6 +323,14 @@ def review_digests(root, docs, handoffs):
                 require(vector["kind"] == "synthetic", f"missing independent expectation {key}")
             pin(vector["test"], ("tests/", "examples/"))
             if status == "regression":
+                provenance = FIXTURE_SOURCES.get((feature, branch))
+                if provenance:
+                    kind, reference = provenance
+                    require(vector["kind"] == kind and reference in supporting,
+                            f"wrong fixture source {key}: expected {kind} with {reference}")
+                    pending_fixtures.discard((feature, branch))
+                else:
+                    require(vector["kind"] != "worked-prefix", f"wrong fixture source {key}")
                 code = item.get("implementation")
                 require(isinstance(code, list) and code, f"missing implementation {key}")
                 for path in code:
@@ -325,6 +341,7 @@ def review_digests(root, docs, handoffs):
         data = json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False)
         yield key, hashlib.sha256(data.encode("utf-8")).hexdigest()
 
+    require(not pending_fixtures, f"missing fixture branches {sorted(pending_fixtures)}")
     require(covered == coverage.keys(), f"missing coverage {coverage.keys() - covered}")
     for record, required in RECORD_TOPICS.items():
         missing = required - linked.get(record, set())

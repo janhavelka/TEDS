@@ -76,6 +76,12 @@ Check each inventory path and the [access code and text routes](../ieee1451-0.md
 before updating the validator's `RECORD_TOPICS`. All branches for a code
 together must cover its review topics. Only the three consumer and
 distribution checks use `build`. A regression needs implementation files.
+Before refreshing a digest, check the [native fixture provenance](../../tests/README.md)
+and [register mapping](../format-baseline.md). The validator requires the
+IEEE interface tutorial for the synthetic Basic layout, the DS2430A
+reference for the synthetic register case and MMF AN11E for the worked
+prefix. Keep these sources with their respective branches. Review a
+replacement against the test and update `FIXTURE_SOURCES` with it.
 The [validator](../../scripts/check_evidence.py) checks identities and
 computes `review_sha256` for each claim from its fields except that digest,
 the reachable reference graph and source and publication rows, coverage
