@@ -180,6 +180,7 @@
       "id": "bit-limited-prefix",
       "status": "implemented_primitive",
       "test": "tests/test_boundaries.cpp",
+      "evidence": "docs/verification.md",
       "implementation": [
         "src/Prefix.cpp",
         "src/BasicTEDS.cpp",

@@ -116,6 +116,14 @@ in the test buffer are artificial ones. This read-only diagnostic fixture
 checks field placement and truncated inputs. It grants no manufacturer ID
 and provides no evidence about the rest of the template.
 
+`workedRoutes` uses that ten-byte reconstruction directly, via a
+six-byte read followed by four bytes, and after extraction from a
+synthetic page. The ten bytes sum to 602. Twenty zero bytes and a final
+0xA5 bring the payload sum to 767, so the checksum at byte zero is 1.
+Only the first ten extracted bytes enter the comparison. The test
+retains the page, payload, callback source, snapshot and direct input
+separately and checks them after inspection.
+
 For each backing length from zero through ten bytes, the test supplies
 each meaningful bit count from zero through 81 and also `SIZE_MAX`.
 Both readers reject a count beyond the backing bytes before locating a

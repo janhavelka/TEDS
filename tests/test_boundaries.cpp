@@ -62,17 +62,70 @@ void checkWorkedExtent(Edition tag, Bits input, CodecResult basicExpected, Codec
         std::fprintf(stderr, "Backing bytes: %zu, meaningful bits: %zu\n", input.bytes.size, input.validBits);
 }
 
+// MMF AN11E pp. 1, 6-7. Only 74 bits are relevant. The six high bits are artificial ones.
+constexpr std::array<std::uint8_t, 10> workedBytes{0x3D,0x80,0x11,0x20,0x08,0x02,0x02,0x00,0x64,0xFC};
+
+void workedRoutes() {
+    auto direct = workedBytes;
+    struct Region {
+        std::array<std::uint8_t, 10> bytes;
+        unsigned calls{};
+    } region{workedBytes};
+    const auto read = [](void* context, std::size_t offset, Buffer out) noexcept -> ReadResult {
+        auto& source = *static_cast<Region*>(context);
+        ++source.calls;
+        if (offset > source.bytes.size() || out.size > source.bytes.size() - offset)
+            return {ReadStatus::OutOfRange, 0};
+        std::copy_n(source.bytes.data() + offset, out.size, out.data);
+        return {ReadStatus::Ok, out.size};
+    };
+    std::array<std::uint8_t, 10> scratch{};
+    Bytes captured{};
+    const ReadSource source{&region, read, region.bytes.size(), 6};
+    if (readSnapshot(source, 0, scratch.size(), {scratch.data(), scratch.size()}, captured) != ReadStatus::Ok ||
+        captured.data != scratch.data() || captured.size != scratch.size() || scratch != workedBytes) {
+        check(false, "capture ten logical bytes");
+        return;
+    }
+
+    // Synthetic page. The prefix sums to 602. Adding 0xA5 and checksum 1 gives 768.
+    Page32 page{};
+    page[0] = 1;
+    std::copy(workedBytes.begin(), workedBytes.end(), page.begin() + 1);
+    page.back() = 0xA5;
+    const auto original = page;
+    Payload31 payload{};
+    Bytes mapped{};
+    const auto result = decodePagedImage(edition, {page.data(), page.size()},
+                                         {payload.data(), payload.size()}, mapped);
+    if (!sameResult(result, {Status::Ok}) || mapped.data != payload.data() || mapped.size != payload.size() ||
+        !std::equal(payload.begin(), payload.end(), original.begin() + 1)) {
+        check(false, "extract complete worked page");
+        return;
+    }
+
+    constexpr CodecResult ok{Status::Ok};
+    constexpr CodecResult refused{Status::UnsupportedEdition};
+    checkWorkedExtent(Edition::Iso21451_4_2010, {captured, 74}, refused, refused);
+    for (const Bytes view : {Bytes{direct.data(), direct.size()}, captured, Bytes{mapped.data, direct.size()}}) {
+        checkWorkedExtent(edition, {view, 64}, ok, ok);
+        checkWorkedExtent(edition, {view, 73}, ok, {Status::Truncated, 66, 6});
+        checkWorkedExtent(edition, {view, 74}, ok, ok);
+    }
+    check(region.calls == 2 && region.bytes == workedBytes && scratch == workedBytes &&
+          direct == workedBytes && page == original && std::equal(payload.begin(), payload.end(), original.begin() + 1),
+          "edition change and inspection preserve originals without another read");
+}
+
 void prefixes() {
-    // Independently calculated from MMF AN11E pp. 1, 6-7. Only 74 bits are
-    // relevant. Set all six remaining bits to 1 as artificial padding.
-    std::uint8_t raw[]{0x3D,0x80,0x11,0x20,0x08,0x02,0x02,0x00,0x64,0xFC};
+    auto raw = workedBytes;
     constexpr CodecResult ok{Status::Ok};
     constexpr CodecResult missingBytes{Status::Truncated};
     constexpr CodecResult invalid{Status::InvalidArgument};
     constexpr CodecResult unsupported{Status::UnsupportedEdition};
     constexpr std::size_t starts[]{0, 14, 29, 34, 40, 64, 66};
-    for (std::size_t size = 0; size <= sizeof(raw); ++size) {
-        const Bytes backing{raw, size};
+    for (std::size_t size = 0; size <= raw.size(); ++size) {
+        const Bytes backing{raw.data(), size};
         for (std::size_t bits = 0; bits <= 81; ++bits) {
             if (bits > size * 8) {
                 checkWorkedExtent(edition, {backing, bits}, missingBytes, missingBytes);
@@ -90,7 +143,7 @@ void prefixes() {
     checkWorkedExtent(edition, {}, invalid, invalid);
     checkWorkedExtent(edition, {{nullptr, 0}, 74}, invalid, invalid);
     checkWorkedExtent(Edition::Ieee1451_0_2024, {}, unsupported, unsupported);
-    const Bytes bytes{raw, sizeof(raw)};
+    const Bytes bytes{raw.data(), raw.size()};
     checkWorkedExtent(Edition::Ieee1451_0_2024, {bytes, 74}, unsupported, unsupported);
 
     Prefix p{};
@@ -98,7 +151,7 @@ void prefixes() {
     check(inspectPrefixBits(edition, {bytes, 66}, p).status == Status::Ok && p.selector == 3 &&
           p.stop == PrefixStop::OtherSelector, "two available selector bits");
     raw[0] = 0;
-    checkWorkedExtent(edition, {{raw, 2}, 17}, missingBytes, missingBytes);
+    checkWorkedExtent(edition, {{raw.data(), 2}, 17}, missingBytes, missingBytes);
     check(inspectPrefixBits(edition, {bytes, 65}, p).status == Status::Ok &&
           p.stop == PrefixStop::SpecialManufacturer && p.consumedBits == 14 &&
           p.basic.modelNumber == 0 && p.basic.serialNumber == 0, "stop after special selector");
@@ -472,6 +525,7 @@ void packedBits() {
 
 int main() {
     prefixes();
+    workedRoutes();
     fuzzBoundaries();
     imageMapping();
     capacity();

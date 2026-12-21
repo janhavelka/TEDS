@@ -31,6 +31,24 @@ read failures, cross-edition refusal and raw first IDs. The
 See the [conformance process](standards-and-conformance.md) for the
 additional evidence required for each claim.
 
+## Offline prefix comparison
+
+The [boundary suite](../tests/test_boundaries.cpp) passes the same ten
+logical bytes to `checkWorkedExtent` from RAM, a two-transfer snapshot
+and a checked page. Each path uses an explicit bit limit. The five raw
+Basic fields agree at all three limits.
+
+| Meaningful bits | Expected prefix result |
+| ---: | --- |
+| 64 | `BasicOnly`, 64 bits consumed |
+| 73 | `Truncated` at bit 66, field 6. Every prior output field survives. |
+| 74 | `StandardTemplate`, selector 0, ID 25, 74 bits consumed |
+
+The capture needs no edition. On the same snapshot both readers reject
+`Iso21451_4_2010` before the caller selects `Ieee1451_4_2004`. No extra
+read occurs. The [fixture calculation](../tests/README.md#boundary-and-independent-checks)
+covers a synthetic page and a partial prefix. No template body is decoded.
+
 ## Standalone build evidence
 
 All six jobs passed on the [reviewed foundation](https://github.com/janhavelka/TEDS/commit/00445b8364d636f5eb38e5ef9bd342769850f352)
