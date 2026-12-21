@@ -126,9 +126,11 @@ Check the actual capability, evidence and external conditions in the prompt.
 ## Evidence gates
 
 Check [operator availability](PROGRESS.md#external-inputs) before starting. Stages 1, 2,
-35, 39, 50 and 53 allow [partial starts](COMMON.md). Stage 57's host cases can also run
-before `target-sdk` is available. Select it explicitly, because `--next` skips it until
-then. In groups 25–29 record a
+35, 39, 50 and 53 allow [partial starts](COMMON.md). Two other partial starts need
+explicit selection, because `--next` skips them while the input is missing. Stage 57's
+host cases can run before `target-sdk`. The bench part of 62–65 can run before
+`reference-reader` once every other input is YES and the run is authorized
+([rules](SILICON.md#bench-firmware)). In groups 25–29 record a
 [blocked remainder](../reports/index.md#template-handoffs) to keep verified members
 available while later fixtures are missing. Reviews cover every delivered subject below.
 Only the Requires column above defines prerequisites. Use the

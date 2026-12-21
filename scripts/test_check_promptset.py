@@ -90,6 +90,7 @@ def check_exports():
              "adapters/onewire/CMakeLists.txt", "adapters/onewire/cmake/OneWire.cmake",
              "adapters/onewire/include/TEDS/onewire/Region.h", "adapters/onewire/src/Adapter.cpp"}
     excluded = {"examples/new/test/test.cpp", "examples/new/scripts/tool.cpp", "cmake/helper.py.in",
+                "examples/new/fixtures/Image.h", "examples/new/src/fakes/Transport.cpp",
                 "src/.private.cpp", "examples/new/build-s3/main.cpp", "docs/reports/prompt_5.md",
                 "adapters/other/src/Adapter.cpp", "adapters/onewire/tests/Fake.cpp",
                 "adapters/onewire/src/fakes/Transport.cpp", "adapters/onewire/include/fixtures/Mock.h",
@@ -1209,6 +1210,8 @@ def main():
                        [f"{n}: review consumed evidence {k}"])
         reject(path_for(71), "b" * 64, "0" * 64, "zero archive digest", ["71: invalid distribution evidence"])
         reject(path_for(61), "b" * 64, "c" * 64, "archive mismatch", ["61: stale stage 71 evidence"])
+        reject(path_for(61), "actions/runs/123", "actions/runs/124", "digests from another run",
+               ["61: stale stage 71 evidence"])
         for n in (71, 61):
             reject(path_for(n), '"component_sha256"', '"other"', "missing component digest",
                    [f"{n}: need a successful remote run"])

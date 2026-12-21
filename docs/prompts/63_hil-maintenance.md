@@ -52,12 +52,14 @@ when testing extensions. A generic scratch test requires neither report.
   observed data independently. When stage 60 is available, also validate the
   updated port snapshot and include reports 60 and 43 in the campaign inputs.
   Otherwise leave snapshot evidence open without blocking scratch maintenance.
-- Restore the original only after a known successful test, with separate authorization,
-  a new plan, the same safeguards and remaining wear budget. Verify the full restored
-  bytes and account for restoration attempts.
-  Stop on any mismatch, target change or uncertain outcome. Preserve the backup for
-  explicit recovery. Use simulation for deliberate interruptions unless approved separately
-  on sacrificial hardware.
+- Restore the original only after a known successful test, with separate authorization, a
+  new plan, the same safeguards and remaining wear budget. Verify the full restored bytes
+  and account for restoration attempts. Before the first mutation record either that
+  authorization with enough remaining wear and power budget, or the owner's approval to
+  leave the scratch fixture modified and out of service. Without a restoration record it as
+  NOT RUN and keep the stage PARTIAL. Stop on any mismatch, target change or uncertain
+  outcome. Preserve the backup for explicit recovery. Use simulation for deliberate
+  interruptions unless approved separately on sacrificial hardware.
 
 ## Verification and exit criteria
 

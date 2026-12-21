@@ -38,9 +38,10 @@ evidence where present.
 ## Verification and exit criteria
 
 Verify terminal results for the exact SHA. In isolated cases break a
-metadata link, omit each archive digest and change each digest separately
-at the same SHA. Prove each invalidates the affected checkpoint. No skipped
-test, old build or hypothetical target qualifies a new feature.
+metadata link, omit each archive digest, change each digest separately and
+name another run at the same SHA. Prove each invalidates the affected
+checkpoint. No skipped test, old build or hypothetical target qualifies a
+new feature.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
 check with its exact missing input and a reproducible way to resume.

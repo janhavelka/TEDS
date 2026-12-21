@@ -36,8 +36,10 @@ data/coverage.json, the fixture register and the consumer evidence requirements.
   partial.
 - Compare bridge results with stage 58 when available. Do not count an imported
   verdict as an exchange performed here. Record separate read, export and edited
-  re-import verdicts by branch. A missing tool leaves the affected evidence open
-  while other templates proceed.
+  re-import verdicts by branch. List every template, branch and direction in the
+  stated scope with its result or a named exclusion. The checker validates only
+  the rows you select and cannot find a missing one. A missing tool leaves the
+  affected evidence open while other templates proceed.
 
 ## Verification and exit criteria
 

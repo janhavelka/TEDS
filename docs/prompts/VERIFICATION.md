@@ -145,6 +145,13 @@ portions or template handoffs, including branch, direction and fixture.
 List each physical campaign explicitly (62–65).
 Do not advertise unreviewed features under a broader label.
 
+The release candidate is the tested SHA that the reports name. The commits
+that record its evidence come later. Run the check from their tree and pass
+the candidate SHA. Never propose an evidence commit, since it cannot contain
+its own CI record. Freeze the candidate before the run that 71 and 61 record.
+Any later change to code, examples, packaging, tests or workflows needs a new
+candidate and a new run.
+
 The D053 gate requires current completed reports for 34, 61, 70 and 71 on that
 SHA. Every route to 70 requires stage 40 and its reviewed driver pin, even for
 a core-only candidate. Stage 34 transitively requires 9–22, 30–33 and 74–76

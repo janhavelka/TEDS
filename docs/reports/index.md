@@ -422,10 +422,10 @@ campaign before reviewing it again.
 Stages 71 and 61 require one `~~~remote-ci` block in `## Evidence` on
 completion. Replace the placeholders below with the tested SHA, actual
 Actions run ID and lowercase SHA-256 of each tested archive. Copy
-`archive_sha256` from the PlatformIO log and `component_sha256` from
-the ESP-IDF component log of the same run. Include all
-required jobs and link their terminal results in the report. This example
-shows checkpoint 71 before delivery of the driver binding.
+`archive_sha256` from the PlatformIO log and `component_sha256` from the
+ESP-IDF component log of the same run. Both checkpoints name that run.
+Include all required jobs and link their terminal results in the report.
+This example shows checkpoint 71 before delivery of the driver binding.
 
 ````text
 ~~~remote-ci

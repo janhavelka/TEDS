@@ -652,7 +652,7 @@ def check_checkpoint(stage, ci, producers, delivered, driver, features):
     if n == 61:
         require(71 in delivered and run["distribution_sha256"] == delivered[71]["sha256"]
                 and all(run[key] == ci[71][key] for key in
-                        ("revision", "archive_sha256", "component_sha256", "claims")),
+                        ("revision", "run", "archive_sha256", "component_sha256", "claims")),
                 "61: stale stage 71 evidence")
     check_references(n, "review consumed evidence", run["consumed"],
                      {str(d): delivered[d] for d in inputs})
@@ -977,6 +977,7 @@ PACKAGE_REQUIRED = PACKAGE_ROOT_FILES | {
     "cmake/TEDSSources.cmake", "include/TEDS/TEDS.h", "include/TEDS/Version.h",
     "cmake/TEDSConfig.cmake.in", "cmake/TEDSConfigVersion.cmake.in",
 }
+TEST_SOURCES = {"fixtures", "fakes", "fake", "mocks"}
 PACKAGE_SUFFIXES = {
     "include": {".h", ".hpp"},
     "src": {".c", ".cpp", ".h", ".hpp"},
@@ -1005,10 +1006,12 @@ def package_inventory(tracked):
             if parts[2:] == ["CMakeLists.txt"]:
                 names.add(name)
                 continue
-            if len(parts) < 4 or parts[2] not in {"include", "src", "cmake"} or any(
-                    part in {"fixtures", "fakes", "fake", "mocks"} for part in parts[3:-1]):
+            if (len(parts) < 4 or parts[2] not in {"include", "src", "cmake"}
+                    or TEST_SOURCES.intersection(parts[3:-1])):
                 continue
             top = parts[2]
+        if top == "examples" and TEST_SOURCES.intersection(parts[1:-1]):
+            continue
         if (Path(file).suffix in PACKAGE_SUFFIXES.get(top, set())
                 or top == "cmake" and file.endswith(".cmake.in")
                 or top == "examples" and (file in {"README.md", "CMakeLists.txt", "sdkconfig.defaults"}

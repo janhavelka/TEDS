@@ -45,10 +45,12 @@ and license terms.
 - Verify version parity, public API documentation, licensing and target
   source selection. When the Arduino SDK is available, link the ESP32-S3
   example against the PlatformIO archive and distinguish that check from
-  the checkout build. Check the CI builds of the isolated ESP-IDF client
-  against the unpacked component for S2, S3, P4 and S31. Confirm which
-  source tree each client uses. Record local SDK gaps separately.
-  Stage 57 owns the feature matrix and resource measurements.
+  the checkout build. `tests/test_distribution.py` builds only `native`
+  and then deletes its client, so extend it and the `platformio` job for
+  this link. Check the CI builds of the isolated ESP-IDF client against
+  the unpacked component for S2, S3, P4 and S31. Confirm which source
+  tree each client uses. Record local SDK gaps separately. Stage 57 owns
+  the feature matrix and resource measurements.
 
 ## Verification and exit criteria
 
