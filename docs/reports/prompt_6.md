@@ -4,25 +4,40 @@
 | --- | --- |
 | Stage | 6 |
 | Status | PARTIAL |
-| Revision | 267a96a3cd5665f5f0d50e61469a35e70f1b3a2b |
+| Revision | 7a3a51723a7fcebdd93d0be9b9db06f7e6573805 |
 | Outputs | `snapshot-safety` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, 2026-12-21
+
+The wrapper verified main and origin/main at `7a3a5172`. Native receipt
+`20261221-043203-native-56984` passed all eight checks on the owner
+changes over `267a96a3` before commit. Release CTest passed foundation,
+reader, boundaries and consumers. Committed acceptance remains open.
+
+All six jobs passed on both [267a96a3](https://github.com/janhavelka/TEDS/actions/runs/50721302749)
+and [7a3a5172](https://github.com/janhavelka/TEDS/actions/runs/50721867511).
+The reviewed revision passed [native](https://github.com/janhavelka/TEDS/actions/runs/50721867511/job/156515748411),
+[native-32](https://github.com/janhavelka/TEDS/actions/runs/50721867511/job/156515748010),
+[Clang](https://github.com/janhavelka/TEDS/actions/runs/50721867511/job/156515748367),
+[API docs](https://github.com/janhavelka/TEDS/actions/runs/50721867511/job/156515748301),
+[PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50721867511/job/156515748317)
+and [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50721867511/job/156515748305).
+
 ### Phase b, owner lifetime, 2026-12-21
 
-The wrapper verified main against origin/main at the revision above.
+The wrapper verified main against origin/main at
+`267a96a3cd5665f5f0d50e61469a35e70f1b3a2b`.
 Native receipt `20261221-042714-native-69112` passed eight checks including
 four Release tests on the preceding diff over `d34e62e5`. Those seven
 files landed in `267a96a3`. PASS here covers focused tests of the new
 working changes over that commit.
 
-At this checkpoint [push run 50721302749](https://github.com/janhavelka/TEDS/actions/runs/50721302749)
-for `267a96a3` had passed native, native-32, Clang, API docs and PlatformIO.
-Check the pending [ESP-IDF job](https://github.com/janhavelka/TEDS/actions/runs/50721302749/job/156513957765)
-separately from the next push.
+The [ESP-IDF job](https://github.com/janhavelka/TEDS/actions/runs/50721302749/job/156513957765)
+was pending at this checkpoint. Phase c confirmed it passed.
 
 ~~~verified-portions
 {
@@ -123,11 +138,29 @@ owner tests. During integration the prompt validator rejected the changed
 reader file against the previous local digest. Refreshed the tested pin
 after rerunning the reader and all six owner variants with distinct
 initial views. Each mapping iteration now ends the old view's lifetime
-before reusing scratch. Independent review is pending.
+before reusing scratch.
+
+### Independent review of d34e62e5..7a3a5172
+
+Two independent read-only reviews ran in parallel. The test review
+confirmed the request order, error precedence and immediate stop at
+each fault. Both owner changes block stale observations after rebinding
+while the other context remains usable. The caller and evidence review
+confirmed the scratch lifetime rules, fixture arithmetic and four
+evidence entries. Both found no implementation defects. The phase b
+record now names its base commit to keep the receipt unambiguous.
+
+Reread prompt 6 against all seven changed files. Checked the loop and
+test registration, reproduced the fault counts and page arithmetic and
+traced the tenth-transfer replacement case to `27526a23`. Python
+`check_evidence` passed all 84 claims. All six stage 4 digests still
+match. Rechecked the 16 pinned comparison paths and four MIT licenses
+with the same local upstream differences recorded above. The review
+leaves all 65 product gaps open.
 
 ## Next action
 
-Check the wrapper receipt and pushed revision. In phase c independently
-review the entire stage from `d34e62e5`, including callback order and
-admission after rebinding. Committed acceptance remains pending.
+In phase d verify the wrapper's review commit and push separately.
+Require a passing acceptance receipt for the committed source, including
+the offline example and regression suites, before closing stage 6.
 No hardware, interoperability or conformance claim.
