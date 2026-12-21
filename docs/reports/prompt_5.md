@@ -3,20 +3,43 @@
 | Field | Value |
 | --- | --- |
 | Stage | 5 |
-| Status | PARTIAL |
-| Revision | 95991c1d6908715f4b79624cf2cd79259edc04c1 |
+| Status | COMPLETE |
+| Revision | 9bbbb8b5a89c194839db5f7c5e790b5371d7e74f |
 | Outputs | `primitive-boundaries` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase d, acceptance, 2026-12-21
+
+The wrapper verified main and origin/main at `9bbbb8b5`. Acceptance
+receipt `20261221-035854-acceptance-60584` passed all nine checks on
+that clean revision. With MinGW GCC 15.1.0, CMake 4.0.1 and Python
+3.12.10, the wrapper configured and built Release with Ninja, ran all
+four CTest suites and ran the offline example. The example reported
+model 9029, serial 11259375, Chr5 code 18 and 84 free bytes.
+Git whitespace, prompt selection, repository validation (1,889 links),
+781 prompt checks and the repository regressions passed.
+
+All six jobs in [push run 50717918048](https://github.com/janhavelka/TEDS/actions/runs/50717918048)
+passed. Each job log identifies the accepted revision.
+
+| Job | Result |
+| --- | --- |
+| [native](https://github.com/janhavelka/TEDS/actions/runs/50717918048/job/156503245062) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4, host runner regressions and example passed. ASan and UBSan passed foundation, reader and boundaries (3/3), including all 4,106 fuzz cases. |
+| [native-32](https://github.com/janhavelka/TEDS/actions/runs/50717918048/job/156503244996) | GCC 13.3.0 with `-m32`, 4/4. |
+| [clang](https://github.com/janhavelka/TEDS/actions/runs/50717918048/job/156503245111) | Clang 18.1.3, 4/4. |
+| [api-docs](https://github.com/janhavelka/TEDS/actions/runs/50717918048/job/156503244815) | Doxygen 1.9.8 built the public API guide. |
+| [platformio](https://github.com/janhavelka/TEDS/actions/runs/50717918048/job/156503245024) | Core 6.1.19, native consumer, isolated distribution and Arduino ESP32-S3 build passed. |
+| [esp-idf](https://github.com/janhavelka/TEDS/actions/runs/50717918048/job/156503245103) | IDF 6.1.1 at `051e4c4e`, component check and four isolated builds passed. |
+
 ### Phase c, integrated review, 2026-12-21
 
 The wrapper verified main and origin/main at `95991c1d`. Native receipt
 `20261221-034108-native-57228` passed eight checks including all four
 Release tests on the working fuzz changes over `eaf32504`. The five files
-landed in `95991c1d`. Phase d acceptance on committed source remains open.
+landed in `95991c1d`.
 
 All six jobs in [push run 50716009894](https://github.com/janhavelka/TEDS/actions/runs/50716009894)
 passed on the revision above. Checked each job log against the full SHA.
@@ -186,6 +209,12 @@ and reran `python scripts/check_promptset.py --next`.
 
 ## Review
 
+At acceptance, reread the prompt and rechecked the three implementations,
+native tests, worked fields and boundary test digest. Only this report
+and its index changed between `95991c1d` and `9bbbb8b5`. Both reviews
+still apply. The 16 comparison paths and four MIT licenses still match
+the recorded snapshots. No source repair was needed.
+
 Two independent read-only reviews covered `25ca2965..95991c1d` in
 parallel. The reader review checked both APIs, every manufacturer
 pattern, all 256 IDs and the 913 extent pairs per reader. The packed
@@ -212,9 +241,10 @@ status, CTest registration and D055 inventory are unchanged.
 
 ## Next action
 
-Phase d should check the wrapper's review commit, push and acceptance
-receipt, including the offline example and regression suites. Check the
-[workflow](../../.github/workflows/ci.yml) separately on the delivered SHA.
-Local MinGW lacks libasan and libubsan. Use the native CI sanitizer step
-for those checks. All 65 product gaps remain open, including source rights,
-corrections and independent fixtures. No local SDK, editor or bench claim.
+The wrapper owns the closure commit and push. Check its
+[workflow](../../.github/workflows/ci.yml) separately after push.
+[Stage 6](../prompts/6_snapshot-safety.md) covers snapshot lifetime and
+replacement. Repeat the native CI sanitizer step for changed primitives
+because local MinGW lacks libasan and libubsan. All 65 product gaps
+remain open, including source rights, corrections and independent fixtures.
+No local SDK, editor or bench claim.
