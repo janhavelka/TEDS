@@ -9,7 +9,7 @@ stable even where a later addition appears earlier in the sequence.
 | --- | --- | --- |
 | [1](1_ecosystem-core-audit.md) | Compare codec APIs and consumer boundaries | COMPLETE [report](../reports/prompt_1.md) |
 | [2](2_tooling-peer-audit.md) | Reproduce existing builds and package checks | COMPLETE [report](../reports/prompt_2.md) |
-| [3](3_evidence-register.md) | Build a clause and independent fixture register | PARTIAL [report](../reports/prompt_3.md) |
+| [3](3_evidence-register.md) | Build a clause and independent fixture register | COMPLETE [report](../reports/prompt_3.md) |
 | [4](4_audit-foundations.md) | Audit the existing foundation and evidence boundaries | NOT_STARTED |
 | [5](5_primitive-boundaries.md) | Harden the bit stream and partial reader | NOT_STARTED |
 | [6](6_snapshot-safety.md) | Test source lifetime and replacement throughout capture | NOT_STARTED |
