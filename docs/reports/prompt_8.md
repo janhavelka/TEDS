@@ -4,17 +4,72 @@
 | --- | --- |
 | Stage | 8 |
 | Status | PARTIAL |
-| Revision | cdb73a2b8f5ad3108beffbbaabaca26309854c26 |
+| Revision | 48bbf136d44a4d0620e93356670a88323d118e39 |
 | Outputs | `audit-raw-foundation` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-### Phase b, 2026-12-21
+### Phase b, independent caller, 2026-12-21
 
-PASS covers the focused checks on the working diff over the revision
-above. The first part of `audit-raw-foundation` compares the same prefix
+The [fault replay](raw-reader-replay.md) completes the focused host
+checks for `audit-raw-foundation`. It compiles the published
+[reader example](../reader-api.md#selected-paged-example) with the
+[simulated port](reader-walkthrough.md#client). This manual audit uses
+the public header and the wrapper's Release archive. The registered
+tests remain unchanged in this slice.
+
+Ran the [replay commands](raw-reader-replay.md#replay) with Python
+3.12.10 and MinGW GCC 15.1.0. Used `$BUILD/raw8-781cb551` for `$work`
+and `$BUILD/local-verification/host/libteds.a` for `$archive`.
+`replay.exe` returned 0 for all four cases together. The table gives
+the observed results. Call counts come from a second build with counters
+reset before each call to `inspectSelectedPages` and incremented just
+before its `decodePagedImage` and `inspectPrefix` calls.
+
+| Four-page input | Maps | Inspections | Observation |
+| --- | ---: | ---: | --- |
+| Control | 1 | 1 | ID 33 at bit 74, range flag clear |
+| Replacement after bytes 117–127 | 0 | 0 | `SourceChanged` despite a byte-identical copy. The old generation also fails at use. |
+| Last byte damaged | 1 | 0 | Read succeeds. `ChecksumMismatch` at bit 768, index 3. Payload untouched. |
+| Unknown body length | 1 | 1 | ID 255 flagged at bit 74. All 918 remaining bits survive, including a pattern for ID 33. |
+
+Both failed paths left the prefix uninspected. An ID in range also
+supplies no decoded body. Python integer packing independently gave
+the control and unknown page checksums `BA` and `3F`. Summing the
+example consumer's Basic bytes with `94 B8` gives 1532 and checksum
+`04`. Rechecked the comparison pins, producer test hashes and all 84
+register claims. All 65 product gaps remain open.
+
+For fault injection, compiled one temporary modified source at a time
+before the archive in the replay link command. Omitting the final owner
+check, skipping the final page checksum and replacing ID 255 with ID 33
+at bit 84 caused exits 2, 3 and 4 respectively. Removing each early
+return separately from the counted caller caused exits 2 and 3.
+
+### Checks on the integrated revision
+
+The nine paths in request `20261221-060704` match commit `48bbf136`.
+Receipt `20261221-061613-native-34432` passed eight checks including
+Release 4/4 on the working changes over `cdb73a2b`. The wrapper verified
+main and origin/main at `48bbf136`. Checked the full revision above in
+all six job logs of [push 50733969230](https://github.com/janhavelka/TEDS/actions/runs/50733969230).
+These jobs include `workedRoutes`. The manual replay and this report
+update follow that push.
+
+| Job | Passing result |
+| --- | --- |
+| [Native](https://github.com/janhavelka/TEDS/actions/runs/50733969230/job/156553999013) | GCC 13.3.0, CMake 3.31.6, Python 3.12.3. Release 4/4 including consumers, ASan/UBSan 3/3, 781 prompt checks, host runner and negative metadata regressions, offline example. |
+| [32-bit](https://github.com/janhavelka/TEDS/actions/runs/50733969230/job/156553999569) and [Clang](https://github.com/janhavelka/TEDS/actions/runs/50733969230/job/156553999411) | GCC multilib and Clang 18.1.3 each passed 4/4. |
+| [API docs](https://github.com/janhavelka/TEDS/actions/runs/50733969230/job/156553999399) | Doxygen 1.9.8 built the public headers. |
+| [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50733969230/job/156553999547) | Core 6.1.19, native consumer, isolated distribution and Arduino ESP32-S3 build. |
+| [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50733969230/job/156553999332) | IDF 6.1.1 at `051e4c4e`, component verification and isolated S2, S3, P4 and S31 builds. |
+
+### Phase b, three input paths, 2026-12-21
+
+The first slice passed focused checks over base
+`cdb73a2b8f5ad3108beffbbaabaca26309854c26`. It compares the same prefix
 across three inputs in [workedRoutes](../../tests/test_boundaries.cpp).
 The [verification guide](../verification.md#offline-prefix-comparison)
 and [coverage entry](../../data/coverage.json) describe that comparison.
@@ -73,7 +128,12 @@ is used. The conflicting full images and redistribution rights remain open.
   intervals before I/O, returns callback errors before testing counts
   and publishes only after the final owner check. At offset 4 and limit
   13 the final requests are 121/11 and 511/5 (offset/length). The owner
-  test rejects even byte-identical scratch after replacement.
+  test rejects even byte-identical scratch after replacement. The 50
+  transfer positions each get 16 faults with and without owner checks
+  (1,600 cases). Three errors at each of 52 owner checks add 156 cases.
+  A short success becomes `ShortRead`, an excess becomes `TransportError`
+  and callback errors survive contradictory counts. Every failure ends
+  the trace and preserves the previous view.
 - **raw-images**. [StorageImage](../../src/StorageImage.cpp) checks all
   selected pages before copying. The 146 contiguous windows account for
   26,752 single-byte faults. A balanced change within one page can alter
@@ -81,7 +141,7 @@ is used. The conflicting full images and redistribution rights remain open.
   one bit. [Prefix](../../src/Prefix.cpp) stops before the unknown body
   even for ID 255. No success here establishes record validity.
 
-### Checks
+### Checks on the first slice
 
 The wrapper verified main against origin/main at the base. All six jobs
 in [push 50731076422](https://github.com/janhavelka/TEDS/actions/runs/50731076422)
@@ -115,15 +175,20 @@ reviewer traced publication, edition refusal, fuzz limits and CMake
 clients. Neither found a production defect. Both identified the missing
 comparison. Confirmed that `prefixes` used direct input while the reader
 windows and example used other IDs and extents. Reused the field and
-diagnostic comparisons without removing prior sweeps. Reread prompt 8
-against the diff. Independent review of the integrated changes remains open.
+diagnostic comparisons without removing prior sweeps.
+
+Two fresh parallel reviewers checked `48bbf136` and the replay. The
+source reviewer reproduced both literals, the final read extent and
+the apparent second ID. The consumer reviewer checked the composed
+caller, generation guard, checksum order and partial prefix contract.
+Both noted that a default `InvalidArgument` could also mean a call with
+an empty view. Confirmed the early returns in the guide and measured
+the calls separately as recorded above. Neither found a production
+defect. Reread prompt 8 against both slices.
 
 ## Next action
 
-Continue phase b with a separate client exercising stale final transfer,
-corrupt page and opaque unknown length through the caller's admission
-checks. Verify the wrapper receipt and the new push's metadata, consumers
-and sanitizer results using the [workflow](../../.github/workflows/ci.yml).
-Then obtain fresh concurrent reviews in phase c. Record the three audit
-checks and subject digests at acceptance. No physical or interoperability
-claim is made.
+Phase c should independently review the entire stage from `cdb73a2b`,
+verify the replay checkpoint and its push, and repeat the caller check.
+Reserve acceptance and the three audit checks with current subject
+digests for phase d. No physical or interoperability claim is made.
