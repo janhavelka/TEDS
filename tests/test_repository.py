@@ -42,6 +42,18 @@ def check_inventories(base):
             raise
         raise RuntimeError(f"invalid inventory passed: {description}")
 
+    def stale_only(features):
+        expected = {"/".join(r[k] for k in ("edition", "role", "direction", "feature", "branch"))
+                    for r in rows if r["feature"] in features}
+        try:
+            check_evidence(base, docs, proofs)
+        except ValueError as exc:
+            prefix = "stale evidence: "
+            if str(exc).startswith(prefix) and set(str(exc)[len(prefix):].split(", ")) == expected:
+                return
+            raise
+        raise RuntimeError(f"expected stale claims for {features}")
+
     for state, first, reviewed in [("planned", set(), False), ("partial", {31}, False),
                                    ("implemented", set(owner), True)]:
         docs = deepcopy(original)
@@ -163,8 +175,26 @@ def check_inventories(base):
         change(worked["vector"], "kind", "synthetic", "wrong fixture source")
         change(worked, "branch", "unrelated", "wrong fixture source")
         change(basic, "branch", "unrelated", "missing fixture branches")
-        change(refs["MMF-STORAGE"], "revision", "other",
-               "stale evidence: Ieee1451_4_2004/reader/decode/bit-limited-prefix/", "basic-raw-1451-4")
+        # A conflicting document cannot be approved by recomputing the register.
+        mmf = refs["MMF-STORAGE"]
+        revision = mmf["revision"]
+        change(mmf, "revision", "other", "MMF revision disagrees")
+        clause_map = base / "docs/ieee1451-4.md"
+        saved = clause_map.read_bytes()
+        clause_map.write_bytes(saved + b"\n")
+        stale_only({"1451-4-2004-full"})
+        replacement = "1" * 64
+        clause_map.write_bytes(saved.replace(revision.split(":")[1].encode(), replacement.encode()))
+        rejected("MMF revision disagrees")
+        mmf["revision"] = "sha256:" + replacement
+        stale_only({"1451-4-2004-full", "bit-limited-prefix"})
+        clause_map.write_bytes(saved)
+        mmf["revision"] = revision
+        tutorial = refs["IEEE-MMI-TUTORIAL"]
+        old = tutorial["revision"]
+        tutorial["revision"] = "new revision"
+        stale_only({"basic-raw-1451-4"})
+        tutorial["revision"] = old
         change(refs["missing/si-supplement"], "revision", "other", "stale evidence", "record-10")
         change(refs["IEEE1451-4"], "corrections", "cleared", "unsupported permission")
         change(refs["missing/si"], "dependencies", {"unknown": "missing"}, "unresolved reference")
@@ -189,16 +219,55 @@ def check_inventories(base):
         code.write_bytes(original_code + b"\n")
         rejected("stale evidence", "record-10")
         code.write_bytes(original_code)
-        cmake = base / "tests/consumers.cmake"
-        script = cmake.read_bytes()
-        for ending in (b"\n", b"\r\n"):
-            cmake.write_bytes(script.replace(b"\r\n", b"\n").replace(b"\n", ending))
-            check_evidence(base, docs, proofs)
-        cmake.write_bytes(script)
+        host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
+        for path, affected in (
+                ("tests/consumers.cmake", {host}),
+                ("examples/consumer/CMakeLists.txt", {host}),
+                ("examples/consumer/platformio.ini", {archive}),
+                ("examples/consumer/src/InspectExample.h", {host, target, archive}),
+                ("examples/consumer/src/main.cpp", {host, archive}),
+                ("examples/esp-idf/main/main.cpp", {target, archive}),
+                ("examples/esp-idf/CMakeLists.txt", {target, archive}),
+                ("examples/esp-idf/main/CMakeLists.txt", {target, archive})):
+            file = base / path
+            saved = file.read_bytes()
+            if file.suffix in {".cmake", ".txt", ".ini"}:
+                for ending in (b"\n", b"\r\n"):
+                    file.write_bytes(saved.replace(b"\r\n", b"\n").replace(b"\n", ending))
+                    check_evidence(base, docs, proofs)
+            file.write_bytes(saved + b"\n")
+            stale_only(affected)
+            file.write_bytes(saved)
+        embedded = next(r["vector"] for r in rows if r["feature"] == target)
+        change(embedded, "fixture", embedded["test"], "wrong build inputs")
+        change(next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == target),
+               "status", "implemented", "wrong build inputs")
+        for feature in ("class-1-physical", "class-2-physical", "external-reader",
+                        "consumer-target-builds", "onewireeeprom-adapter", "virtual-file-containers"):
+            item = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == feature)
+            claim = next(r for r in rows if r["feature"] == feature)
+            saved_item, saved_claim = item.copy(), claim.copy()
+            item.update(status="implemented", test=embedded["test"], implementation=["src/Prefix.cpp"])
+            claim.update(applicability="applicable", verification="regression",
+                         vector=dict(embedded, kind="synthetic", fixture=embedded["test"]))
+            rejected("missing required gaps")
+            item.clear()
+            item.update(saved_item)
+            claim.update(saved_claim)
+        for branch in ("selectors", "termination", "services", "language", "topology"):
+            index = next(i for i, r in enumerate(rows) if r["branch"] == branch)
+            missing = rows.pop(index)
+            rejected("missing required gaps")
+            rows.insert(index, missing)
         rows.append(rows[0])
         rejected("duplicate claim")
         rows.pop()
         if first:
+            index = next(i for i, r in enumerate(rows)
+                         if r["feature"] == "template-31" and r["direction"] == "encode")
+            missing = rows.pop(index)
+            rejected("missing template evidence")
+            rows.insert(index, missing)
             proof = proofs.pop((31, "case-0", "encode"))
             rejected("wrong handoff")
             proofs[31, "case-0", "encode"] = proof

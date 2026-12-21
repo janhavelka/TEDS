@@ -15,9 +15,40 @@ COMMON = "Ieee1451_0_2024"
 RFID_SUPPLEMENT = "TEDS-REF-0057BECC27"
 INVENTORIES = {"1451-4-2004-full": "docs/ieee1451-4.md",
                "tdl-and-all-templates": TEMPLATES, "1451-0-2024": RECORDS}
-BUILDS = {"native-consumer-builds", "standalone-embedded-builds", "distribution-build"}
-PROJECT_FEATURES = BUILDS | {"bit-io", "bounded-read-snapshot", "snapshot-owner-check",
-                             "consumer-target-builds"}
+# Each build starts with its test entry and includes the client it exercises.
+CLIENT = "examples/consumer/src/main.cpp"
+IDF_CLIENT = ("examples/esp-idf/main/main.cpp", "examples/esp-idf/main/CMakeLists.txt",
+              "examples/esp-idf/CMakeLists.txt")
+BUILD_INPUTS = {
+    "native-consumer-builds": ("tests/consumers.cmake", CLIENT, "examples/consumer/CMakeLists.txt"),
+    "standalone-embedded-builds": IDF_CLIENT,
+    "distribution-build": ("tests/test_distribution.py", CLIENT, "examples/consumer/platformio.ini",
+                           *IDF_CLIENT),
+}
+PROJECT_FEATURES = {*BUILD_INPUTS, "bit-io", "bounded-read-snapshot", "snapshot-owner-check",
+                    "consumer-target-builds"}
+
+# Keep role-specific gaps visible even when a sibling branch has a fresh digest.
+# Replace a route only with the corresponding implementation or qualification check.
+REQUIRED_GAPS = {
+    ("1451-4-2004-full", "codec", "review", "edition"),
+    ("1451-4-2004-full", "reader", "decode", "selectors"),
+    ("1451-4-2004-full", "writer", "encode", "termination"),
+    ("1451-4-2004-full", "device", "verify", "assignment"),
+    ("1451-4-2004-full", "gateway", "review", "services"),
+    ("tdl-and-all-templates", "compiler", "review", "language"),
+    ("tdl-and-all-templates", "registry", "review", "later-registrations"),
+    ("tdl-and-all-templates", "reader", "decode", "private-definitions"),
+    ("legacy-draft-and-multi-node", "reader", "review", "draft"),
+    ("legacy-draft-and-multi-node", "reader", "review", "node-list"),
+    ("legacy-draft-and-multi-node", "device", "review", "topology"),
+    ("virtual-file-containers", "reader", "review", "appended"),
+    ("onewireeeprom-adapter", "adapter", "review", "capture"),
+    ("class-1-physical", "device", "review", "bench"),
+    ("class-2-physical", "device", "review", "bench"),
+    ("external-reader", "reader", "review", "exchange"),
+    ("consumer-target-builds", "consumer", "review", "adoption"),
+}
 
 # Independent of the stored digests. See tests/README.md and docs/format-baseline.md.
 FIXTURE_SOURCES = {
@@ -45,8 +76,9 @@ def file_digest(root, name, prefixes):
     require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
             and path.stat().st_size, f"missing evidence {name}")
     data = path.read_bytes()
-    # Git checks out this text script with native line endings on Windows.
-    if name == "tests/consumers.cmake":
+    # Git checks out these build scripts with native line endings on Windows.
+    if name == "tests/consumers.cmake" or (name.startswith("examples/") and
+                                           path.name in {"CMakeLists.txt", "platformio.ini"}):
         data = data.replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
 
@@ -164,6 +196,11 @@ def review_digests(root, docs, handoffs):
             and isinstance(register["claims"], list), "invalid evidence schema")
     inventory_headers(docs)
     publications, closure = reference_graph(docs)
+    mixed_map = INVENTORIES["1451-4-2004-full"]
+    text = (root / mixed_map).read_text(encoding="utf-8")
+    hashes = re.findall(r"MMF AN11E comparison[^()]*\(SHA-256 `([a-f0-9]{64})`\)", text)
+    require(len(hashes) == 1 and register["references"]["MMF-STORAGE"]["revision"] ==
+            "sha256:" + hashes[0], "MMF revision disagrees with mixed-mode map")
     coverage = {c["id"]: c for c in docs["data/coverage.json"]["entries"]}
     for cid, path in INVENTORIES.items():
         require(coverage[cid].get("inventory") == path, f"wrong coverage inventory {cid}")
@@ -199,6 +236,7 @@ def review_digests(root, docs, handoffs):
     keys, covered, linked = set(), set(), {}
     members, used, companions = set(), set(), set()
     pending_fixtures = set(FIXTURE_SOURCES)
+    gaps = REQUIRED_GAPS.copy()
     # Pin sibling branches without coupling unrelated templates or records.
     groups = {}
     for row in register["claims"]:
@@ -251,6 +289,8 @@ def review_digests(root, docs, handoffs):
                 require(edition == expected_edition, f"wrong coverage edition {key}")
             if item.get("evidence"):
                 pin(item["evidence"], ("docs/",))
+            if cid == "1451-4-2004-full":
+                pin(mixed_map, ("docs/",))
 
         inventory = []
         if feature.startswith("template-"):
@@ -300,13 +340,15 @@ def review_digests(root, docs, handoffs):
             require(not ids, f"unexpected topic link {key}")
 
         if status in {"gap", "excluded"}:
+            if status == "gap":
+                gaps.discard((feature, role, direction, branch))
             require(vector is None and (status == "excluded") == (claim["applicability"] == "excluded")
                     and (not item or not item["status"].startswith(("implemented", "compiled"))),
                     f"unsupported status {key}")
         else:
             require(status in {"regression", "build", "member"} and item and isinstance(vector, dict)
                     and claim["applicability"] in {"applicable", "conditional"}
-                    and (status == "build") == (cid in BUILDS)
+                    and (status == "build") == (cid in BUILD_INPUTS)
                     and (status == "member" or item["status"].startswith(("implemented", "compiled")))
                     and set(vector) == {"kind", "producer", "revision", "test", "fixture",
                                         "input", "expected", "negative", "permission"}
@@ -316,7 +358,18 @@ def review_digests(root, docs, handoffs):
                         "synthetic", "worked-prefix", "build", "self-roundtrip"}
                     and (status == "build") == (vector["kind"] == "build"),
                     f"unsupported verification {key}")
-            if status != "member":
+            if status == "build":
+                test, *client = BUILD_INPUTS[cid]
+                expected_status = ("compiled_examples_only" if cid == "standalone-embedded-builds"
+                                   else "implemented")
+                require(vector["test"] == item["test"] == test and
+                        item["status"] == expected_status and
+                        vector["fixture"] == "examples/consumer/src/InspectExample.h",
+                        f"wrong build inputs {key}")
+                pin(vector["fixture"], ("examples/",))
+                for path in client:
+                    pin(path, ("examples/",))
+            elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")
             else:
@@ -342,6 +395,7 @@ def review_digests(root, docs, handoffs):
         yield key, hashlib.sha256(data.encode("utf-8")).hexdigest()
 
     require(not pending_fixtures, f"missing fixture branches {sorted(pending_fixtures)}")
+    require(not gaps, f"missing required gaps {sorted(gaps)}")
     require(covered == coverage.keys(), f"missing coverage {coverage.keys() - covered}")
     for record, required in RECORD_TOPICS.items():
         missing = required - linked.get(record, set())
