@@ -174,15 +174,7 @@ def main():
     enum = re.search(r"enum class Edition\s*\{([^}]*)\}", re.sub(r"//.*", "", header))
     if not enum or {t.strip() for t in enum[1].split(",")} != tags | {"Unspecified"}:
         errors.append("public Edition tags disagree with publication index")
-    common = docs.get("data/records-1451-0-2024.json", {})
-    topics = common.get("topics", [])
-    keys = {row["id"] for row in topics}
-    if (common.get("edition_tag") != "Ieee1451_0_2024" or len(keys) != len(topics) or
-            not {"framing", "meta", "channel", "name", "phy", "calibration",
-                 "frequency", "transfer", "commands", "text", "meta-id", "channel-id",
-                 "calibration-id", "location-title", "location", "units", "time",
-                 "security", "manufacturer", "application"} <= keys):
-        errors.append("incomplete or duplicate common-function review topics")
+    topics = docs["data/records-1451-0-2024.json"].get("topics", [])
     try:
         check_evidence(ROOT, docs, handoffs)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:

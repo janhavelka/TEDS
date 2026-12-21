@@ -100,6 +100,18 @@ def check_inventories(base):
         change(topic, "review", "stale review", "stale evidence", "template-31")
         if reviewed:
             change(topic, "evidence", "docs/reports/prompt_1.md", "wrong topic evidence")
+        meta = next(t for t in topics if t["id"] == "meta")
+        saved_meta = meta.copy()
+        meta.update(status="reviewed", evidence="docs/reports/example.md")
+        prefix = "| Ieee1451_0_2024 | IEEE1451-0 | meta |"
+        for invalid in (prefix + "  | fifth cell |", prefix + "   |",
+                        f"<!--\n{prefix} hidden |\n-->",
+                        f"~~~text\n{prefix} sample |\n~~~",
+                        f"````\n```\n{prefix} nested sample |\n````"):
+            (base / meta["evidence"]).write_text(invalid + "\n", encoding="utf-8")
+            rejected("wrong topic evidence")
+        meta.clear()
+        meta.update(saved_meta)
         docs[RECORDS]["all_codecs_status"] = "implemented"
         rejected("invalid inventory schema")
         del docs[RECORDS]["all_codecs_status"]
@@ -125,7 +137,14 @@ def check_inventories(base):
         change(rfid, "supporting", ["TEDS-REF-0057BECC27"], "wrong RFID supplement")
         full = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "1451-0-2024")
         change(full, "status", "implemented", "unsupported edition-wide claim")
+        change(full, "inventory", TEMPLATES, "wrong coverage inventory")
+        inventory = full.pop("inventory")
+        rejected("wrong coverage inventory")
+        full["inventory"] = inventory
         record = next(r for r in rows if r["feature"] == "record-10")
+        change(record, "feature", "record-9999", "wrong record link")
+        change(record, "topics", ["meta-id", "text"], "wrong record link")
+        change(record, "topics", ["commands"], "missing topics for record-10")
         change(record, "source", "TEDS-REF-B46A6629BD", "wrong edition")
         change(record, "edition", "Ieee1451_0_2007", "wrong edition")
         change(record, "topics", ["text"], "missing topics")
@@ -141,6 +160,13 @@ def check_inventories(base):
                       if s["id"] == "IEEE1451-0")
         change(source, "edition", "2007", "stale evidence", "template-31")
         regression = next(r for r in rows if r["feature"] == "bit-io")
+        change(regression, "applicability", "excluded", "unsupported verification")
+        regression["verification"] = "build"
+        change(regression["vector"], "kind", "build", "unsupported verification")
+        regression["verification"] = "regression"
+        regression["source"] = "IEEE1451-4"
+        change(regression, "edition", "Ieee1451_4_2004", "wrong coverage edition")
+        regression["source"] = "project"
         change(regression["vector"], "expected", "different", "stale evidence", "record-10")
         change(regression["vector"], "test", "tests/test_reader.cpp", "wrong test identity")
         change(regression, "vector", {}, "unsupported verification")

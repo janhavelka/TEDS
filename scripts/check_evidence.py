@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-from check_promptset import require
+from check_promptset import require, rows
 
 REGISTER = "data/evidence.json"
 TEMPLATES = "data/templates-1451-4-2004.json"
@@ -13,6 +13,21 @@ KEY = ("edition", "role", "direction", "feature", "branch")
 MIXED = "Ieee1451_4_2004"
 COMMON = "Ieee1451_0_2024"
 RFID_SUPPLEMENT = "TEDS-REF-0057BECC27"
+INVENTORIES = {"1451-4-2004-full": "docs/ieee1451-4.md",
+               "tdl-and-all-templates": TEMPLATES, "1451-0-2024": RECORDS}
+BUILDS = {"native-consumer-builds", "standalone-embedded-builds", "distribution-build"}
+PROJECT_FEATURES = BUILDS | {"bit-io", "bounded-read-snapshot", "snapshot-owner-check",
+                             "consumer-target-builds"}
+
+# Review routes in docs/ieee1451-0.md, including the shared 6.9 container.
+RECORD_TOPICS = {
+    "envelope": {"framing"}, "1": {"meta"}, "2": {"meta-id", "text"},
+    "3": {"channel"}, "4": {"channel-id", "text"}, "5": {"calibration"},
+    "6": {"calibration-id", "text"}, "7": {"application"}, "8": {"frequency"},
+    "9": {"transfer"}, "10": {"commands", "text"}, "11": {"location-title", "text"},
+    "12": {"name"}, "13": {"phy"}, "14": {"location", "text"}, "15": {"units"},
+    "16": {"security"}, "17": {"time"}, "128-255": {"manufacturer"},
+}
 
 
 def file_digest(root, name, prefixes):
@@ -96,6 +111,21 @@ def inventory_headers(docs):
             require(row.keys() <= fields, f"unsupported fields in {path}: {row.keys() - fields}")
 
 
+def report_prose(text):
+    """Keep Markdown examples out of topic evidence, including unclosed fences."""
+    prose = []
+    fence = None
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence + fence[0] + r"*[ \t]*", line):
+                fence = None
+        elif match := re.match(r" {0,3}(`{3,}|~{3,})", line):
+            fence = match[1]
+        else:
+            prose.append(line)
+    return re.sub(r"<!--.*?(?:-->|\Z)", "", "\n".join(prose), flags=re.S)
+
+
 def topic_reviews(root, topics):
     reviewed = {}
     for name, topic in topics.items():
@@ -107,14 +137,14 @@ def topic_reviews(root, topics):
             continue
         path = topic["evidence"]
         reviewed[path] = file_digest(root, path, ("docs/audit-", "docs/reports/"))
-        text = (root / path).read_text(encoding="utf-8")
+        text = report_prose((root / path).read_text(encoding="utf-8"))
         # The original fact audit predates the topic table.
         if path == "docs/audit-2026-12-16-standards.md":
-            identified = name == "framing" and "TEDS-S041" in text and "TEDS-S048" in text
+            findings = {r[0] for r in rows(text, "TEDS-S04[18]") if len(r) == 5 and r[3]}
+            identified = name == "framing" and findings == {"TEDS-S041", "TEDS-S048"}
         else:
-            prefix = f"| {COMMON} | {topic['source']} | {name} | "
-            identified = any(line.startswith(prefix) and line[len(prefix):].strip(" |")
-                             for line in text.splitlines())
+            identified = any(len(r) == 4 and r[1:3] == [topic["source"], name] and r[3]
+                             for r in rows(text, COMMON))
         require(identified, f"wrong topic evidence: {name}")
     return reviewed
 
@@ -128,6 +158,8 @@ def review_digests(root, docs, handoffs):
     inventory_headers(docs)
     publications, closure = reference_graph(docs)
     coverage = {c["id"]: c for c in docs["data/coverage.json"]["entries"]}
+    for cid, path in INVENTORIES.items():
+        require(coverage[cid].get("inventory") == path, f"wrong coverage inventory {cid}")
     for p in publications.values():
         if p["full_codec"]:
             item = coverage[p["full_codec"]]
@@ -151,10 +183,13 @@ def review_digests(root, docs, handoffs):
         "implemented" if states == {"implemented"} else "partial")
     require(manifest["all_codecs_status"] == summary, "template summary disagrees with entries")
     topics = {t["id"]: t for t in docs[RECORDS]["topics"]}
+    require(len(topics) == len(docs[RECORDS]["topics"])
+            and topics.keys() == set().union(*RECORD_TOPICS.values()),
+            "incomplete or duplicate common-function review topics")
     reviews = topic_reviews(root, topics)
 
     codecs = {p["full_codec"]: s for s, p in publications.items() if p["full_codec"]}
-    keys, covered, linked = set(), set(), set()
+    keys, covered, linked = set(), set(), {}
     members, used, companions = set(), set(), set()
     # Pin sibling branches without coupling unrelated templates or records.
     groups = {}
@@ -203,8 +238,9 @@ def review_digests(root, docs, handoffs):
                 covered.add(cid)
             if cid in codecs:
                 require(source == codecs[cid] and status == "gap", f"wrong codec reference {key}")
-            elif pub:
-                require(edition == MIXED, f"wrong coverage edition {key}")
+            else:
+                expected_edition = "project" if cid in PROJECT_FEATURES else MIXED
+                require(edition == expected_edition, f"wrong coverage edition {key}")
             if item.get("evidence"):
                 pin(item["evidence"], ("docs/",))
 
@@ -242,9 +278,10 @@ def review_digests(root, docs, handoffs):
         ids = claim["topics"]
         require(isinstance(ids, list) and len(ids) == len(set(ids)), f"invalid topics {key}")
         if feature.startswith("record-"):
+            record = feature.removeprefix("record-")
             require(edition == COMMON and cid == "1451-0-2024" and ids
-                    and set(ids) <= topics.keys(), f"wrong record link {key}")
-            linked.update(ids)
+                    and set(ids) <= RECORD_TOPICS.get(record, set()), f"wrong record link {key}")
+            linked.setdefault(record, set()).update(ids)
             inventory.append(docs[RECORDS]["scope"])
             for name in ids:
                 topic = topics[name]
@@ -260,6 +297,8 @@ def review_digests(root, docs, handoffs):
                     f"unsupported status {key}")
         else:
             require(status in {"regression", "build", "member"} and item and isinstance(vector, dict)
+                    and claim["applicability"] in {"applicable", "conditional"}
+                    and (status == "build") == (cid in BUILDS)
                     and (status == "member" or item["status"].startswith(("implemented", "compiled")))
                     and set(vector) == {"kind", "producer", "revision", "test", "fixture",
                                         "input", "expected", "negative", "permission"}
@@ -287,7 +326,9 @@ def review_digests(root, docs, handoffs):
         yield key, hashlib.sha256(data.encode("utf-8")).hexdigest()
 
     require(covered == coverage.keys(), f"missing coverage {coverage.keys() - covered}")
-    require(linked == topics.keys(), f"missing topics {topics.keys() - linked}")
+    for record, required in RECORD_TOPICS.items():
+        missing = required - linked.get(record, set())
+        require(not missing, f"missing topics for record-{record}: {sorted(missing)}")
     require(not pending and members == handoffs.keys() and
             {n for n, t in templates.items() if t["status"] == "implemented"} ==
             {n for n, _, _ in members}, "missing template evidence")

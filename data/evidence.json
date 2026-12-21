@@ -535,14 +535,14 @@
       "branch": "service",
       "coverage": null,
       "source": "TEDS-REF-BBC0F686E6",
-      "locator": "6.4.10 and 7.3.5",
-      "interpretation": "MQTT is a carrier. Simplified D-OP content has no codec dispatch.",
+      "locator": "6.4.10, 7.3.5 and 8.2.4",
+      "interpretation": "MQTT is a carrier. Follow 7.3.5 for framed C-OP text. Exclude simplified D-OP content and the unframed 6.4.10 form from codec dispatch.",
       "applicability": "excluded",
       "verification": "excluded",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3fc3df7af23609f9724811dbcf8c5d242e4fcc00773a5a4947c023a96a6aa7ab"
+      "review_sha256": "542a900e8022d461df3fa48929da34b4213e1c9a64b4a3d44be15592b333226f"
     },
     {
       "edition": "IEEE 21451-001-2017",
@@ -1801,7 +1801,7 @@
       "branch": "first-id",
       "coverage": "1451-4-2004-prefix",
       "source": "IEEE1451-4",
-      "locator": "6.3.1, 6.5.1 and 7.2.2",
+      "locator": "6.3.1, 6.5.1, 6.5.2 and 7.2.2",
       "interpretation": "Stop before the template body.",
       "applicability": "applicable",
       "verification": "regression",
@@ -1818,7 +1818,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "a4f068d37dad296b79d152f8e021e9366172fe576abd53be687a3e3e41371378"
+      "review_sha256": "0e1037ba8d23339b98d06a15833dc8968bdc989a3dd683e19ecf92af49ff7606"
     },
     {
       "edition": "Ieee1451_4_2004",

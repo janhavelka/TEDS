@@ -41,9 +41,10 @@ link text. This association indexes review work. It does not settle a
 disputed text attribute, grant permission to execute a command or promote
 a topic. Only framing carries the existing owner review (S041 and S048).
 For a new topic review, link its report in the topic's `evidence` field.
-Use a table row with four cells in that report. Begin with the exact
-edition, source and topic, then give the finding. For example, the first
-three cells for module metadata are `| Ieee1451_0_2024 | IEEE1451-0 | meta |`.
+Use a four-cell table row outside code fences and comments. Begin with
+the exact edition, source and topic, then give a nonempty finding and
+close the row with a pipe. For example, the first three cells for module
+metadata are `| Ieee1451_0_2024 | IEEE1451-0 | meta |`.
 
 ## Rights and independent expectations
 
@@ -71,6 +72,10 @@ points only at reviewed public material.
 ## Changing a claim
 
 Run `python scripts/check_repository.py` and `python tests/test_repository.py`.
+Check each inventory path and the [access code and text routes](../ieee1451-0.md#access-codes-and-required-teds)
+before updating the validator's `RECORD_TOPICS`. All branches for a code
+together must cover its review topics. Only the three consumer and
+distribution checks use `build`. A regression needs implementation files.
 The [validator](../../scripts/check_evidence.py) checks identities and
 computes `review_sha256` for each claim from its fields except that digest,
 the reachable reference graph and source and publication rows, coverage
