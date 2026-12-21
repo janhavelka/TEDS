@@ -242,41 +242,66 @@ void imageMapping() {
           checksum8Valid(edition, {&sum, 0}, valid) == Status::InvalidArgument && !valid,
           "cannot verify an absent checksum");
 
-    std::array<std::uint8_t, 192> arena{};
-    auto* const page = arena.data() + 64;
-    page[0] = 255; page[1] = 1;
-    page[32] = 254; page[33] = 2;
-    const auto original = arena;
-    Bytes result{page, 1};
-    for (auto off : {3, 32, 63, 64, 65, 96, 127}) {
-        check(decodePagedImage(edition, {page,64}, {arena.data()+off,62}, result).status
-              == Status::InvalidArgument && arena == original && result.size == 1,
-              "overlapping decode preserves both pages");
+    // Independent pairs. Each page sums to 256, with all but two bytes zero.
+    constexpr std::size_t blocks = 32;
+    std::array<std::uint8_t, blocks * 31> payload{};
+    std::array<std::uint8_t, blocks * 32> pages{};
+    for (std::size_t i = 0; i < blocks; ++i) {
+        payload[i * 31] = static_cast<std::uint8_t>(i + 1);
+        pages[i * 32] = static_cast<std::uint8_t>(255 - i);
+        pages[i * 32 + 1] = payload[i * 31];
     }
-    for (auto off : {1, 32, 63, 64, 65, 96, 125}) {
-        check(encodePagedImage(edition, {page,62}, {arena.data()+off,64}, result).status
-              == Status::InvalidArgument && arena == original && result.size == 1,
-              "overlapping encode preserves input");
-    }
-    check(decodePagedImage(edition, {page,64}, {page+64,62}, result).status == Status::Ok &&
-          result.data[0] == 1 && result.data[31] == 2, "adjacent output");
-    check(decodePagedImage(edition, {page,64}, {page-62,62}, result).status == Status::Ok &&
-          result.data == page-62 && result.size == 62, "adjacent input");
-    const auto prior = arena;
-    Bytes packed{};
-    const auto partial = encodePagedImage(edition, {result.data, 61}, {page, 64}, packed);
-    check(partial.status == Status::Truncated && partial.index == 1 && partial.bitOffset == 248 &&
-          !packed.data && !packed.size && arena == prior, "incomplete second input block");
-    check(encodePagedImage(edition, result, {page, 63}, packed).status == Status::BufferTooSmall &&
-          !packed.data && !packed.size && arena == prior, "short physical output");
-    check(encodePagedImage(edition, {}, {page, 64}, packed).status == Status::InvalidArgument &&
-          !packed.data && arena == prior, "no implicit fill");
-    std::fill_n(page, 64, 0);
-    check(encodePagedImage(edition, result, {page,64}, packed).status == Status::Ok &&
-          packed.data == page && packed.size == 64 &&
-          std::equal(page, page+64, original.data()+64), "independent expected checksums");
+
+    const auto checkSpans = [](auto transform, const auto& input, const auto& expected) {
+        const auto inBlock = input.size() / blocks;
+        const auto outBlock = expected.size() / blocks;
+        constexpr std::size_t origin = blocks * 32 + 1;
+        std::array<std::uint8_t, 3 * blocks * 32 + 2> arena{};
+        arena.fill(0xCD);
+        auto* const source = arena.data() + origin;
+        std::copy(input.begin(), input.end(), source);
+        const auto before = arena;
+        const auto reject = [&](Bytes bytes, Buffer output, CodecResult error, const char* message) {
+            Bytes view{arena.data(), 7};
+            const auto result = transform(edition, bytes, output, view);
+            const bool ok = sameResult(result, error) && view.data == arena.data() &&
+                            view.size == 7 && arena == before;
+            if (!ok && failures < 10)
+                std::fprintf(stderr, "Block %zu, input %zu, output %zu at offset %td\n",
+                             inBlock, bytes.size, output.size, output.data - source);
+            check(ok, message);
+        };
+        reject({}, {arena.data(), expected.size()}, {Status::InvalidArgument}, "null input");
+        reject({source, 0}, {arena.data(), expected.size()}, {Status::InvalidArgument}, "empty input");
+        for (std::size_t n = 1; n <= blocks; ++n) {
+            const Bytes full{source, n * inBlock};
+            const auto written = n * outBlock;
+            auto* const after = source + full.size;
+            for (std::size_t missing = 1; missing < inBlock; ++missing) {
+                reject({source, full.size - missing}, {after, written},
+                       {Status::Truncated, (n - 1) * inBlock * 8, n - 1}, "partial input block");
+            }
+            for (std::size_t size = 0; size < written; ++size)
+                reject(full, {after, size}, {Status::BufferTooSmall}, "short output has no location");
+            for (auto* start = source - written + 1; start < after; ++start)
+                reject(full, {start, written}, {Status::InvalidArgument}, "overlap preserves both spans");
+
+            for (auto* start : {source - written, after}) {
+                auto wanted = before;
+                std::copy_n(expected.data(), written, wanted.data() + (start - arena.data()));
+                Bytes view{};
+                const auto result = transform(edition, full, {start, written}, view);
+                check(sameResult(result, {Status::Ok}) && view.data == start && view.size == written &&
+                      arena == wanted, "adjacent transform writes exactly the expected bytes");
+                arena = before;
+            }
+        }
+    };
+    checkSpans(encodePagedImage, payload, pages);
+    checkSpans(decodePagedImage, pages, payload);
 
     // Exercise a capture larger than either initial EEPROM profile.
+    Bytes packed{}, result{};
     std::array<std::uint8_t, 31*19> logical{};
     for (std::size_t i = 0; i < logical.size(); ++i)
         logical[i] = static_cast<std::uint8_t>(i * 13u + 71u);

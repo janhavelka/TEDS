@@ -4,16 +4,50 @@
 | --- | --- |
 | Stage | 7 |
 | Status | PARTIAL |
-| Revision | 3228617fa4c6f5b081c2f1bafd3a2dd3d11d1e14 |
+| Revision | f3e37c62737c9efab623bd9f91a239036733938a |
 | Outputs | `raw-image-safety` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase b, mapping boundaries, 2026-12-21
+
+The wrapper passed eight checks including four Release tests on the
+capacity diff over `3228617f` in receipt `20261221-051149-native-77916`.
+The eight requested files landed in `f3e37c62`, verified on main and
+origin/main. PASS here covers focused checks on the next working diff.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "265819f3e7fd135af15bee1fc5b377980273e6a72efc79e26cec3d76a315f236"}
+}
+~~~
+
+For R004 and R021, [imageMapping](../../tests/test_boundaries.cpp)
+compares both transforms with [synthetic blocks](../../tests/README.md#boundary-and-independent-checks)
+for 1–32 pages. It checks 66,464 overlapping placements, 128 adjacent
+placements, 33,264 short destinations and 1,952 incomplete inputs.
+Failures preserve the full backing array and the prior view. A partial
+second block starts at bit 248 on encode and 256 on decode. Short output
+has neither coordinate. [API comments](../../include/TEDS/StorageImage.h)
+now describe these diagnostics.
+
+The GCC recipe below passed with `$OUT` set to `p7-spans-051215` under
+the same build directory. Five temporary mapper variants each returned 1.
+They added coordinates to short output, swapped the block width on decode
+or encode, cleared the view pointer on overlap or rejected a preceding
+adjacent output. Doxygen 1.13.2 passed with the same output override.
+Both rendered functions describe the missing coordinates.
+
+Python 3.12.10 confirmed the six audit hashes, the 32 checksum values,
+the worked prefix and 3964-bit budget. Only the same three review digests
+changed. `check_evidence` passed all 84 entries. The 16 peer paths still
+resolve at the original comparison pins.
+
 ### Phase b, capacity, 2026-12-21
 
-PASS covers the focused checks on the working diff over the revision above.
+PASS covers the focused checks on the working diff over `3228617f`.
 The wrapper verified main against origin/main at that base. Stage 7 has
 one prerequisite and no alternative, template or external fixture gate.
 The three subject reports and three check files in
@@ -22,12 +56,6 @@ The three subject reports and three check files in
 [StorageImage](../../src/StorageImage.cpp), its header, the foundation
 tests and both mapping guides were unchanged between those commits.
 Stages 5 and 6 extended the boundary and reader suites.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "64d51a177c8a639cd41133b3099288cbd4b91f4ac64486a2e718c24b5239b431"}
-}
-~~~
 
 For R005 and R023, [capacity](../../tests/test_boundaries.cpp) checks
 all seven plan fields across 262,218 combinations of 0–32 selected pages
@@ -74,6 +102,13 @@ the worked 74-bit prefix before refreshing the three affected
 
 ## Review
 
+Reread prompt 7 against the mapping diff over `f3e37c62`. The prior
+tests sampled overlap and omitted short-output coordinates. The mapper
+already met both contracts. Verified the test file outside `imageMapping`
+byte for byte and refreshed the shared file pins after the focused run.
+
+### Capacity review
+
 Reread [prompt 7](../prompts/7_raw-image-safety.md) against the working
 diff. The planner already reports the shortfall through its required
 page count. The previous sweep omitted available bytes and checked only
@@ -84,11 +119,11 @@ test registration or D055 inventory change. Independent review is pending.
 
 ## Next action
 
-Check the wrapper receipt for this diff. Continue phase b in `imageMapping`
-and [testRead](../../tests/test_reader.cpp). Verify unchanged export from
+Check the wrapper receipt for this diff. Continue phase b in
+[testRead](../../tests/test_reader.cpp). Verify unchanged export from
 original four- and sixteen-page captures, selected windows with foreign
-pages and nonzero spare data, cancelling errors, corruption, adjacency,
-overlap and failure coordinates. Recheck both wrappers and the fixed
+pages and nonzero spare data, cancelling errors and corruption at each
+selected byte. Recheck both wrappers and the fixed
 cross-region vector in [foundation](../../tests/test_foundation.cpp).
 Keep lock evidence with stage 36. Wrapper Release checks, committed
 acceptance and any applicable CI results for this work remain pending.

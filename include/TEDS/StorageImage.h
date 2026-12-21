@@ -23,18 +23,20 @@ using Logical39 = std::array<std::uint8_t, 39>;
 /// Empty input is invalid. Failure leaves valid unchanged. No bytes are dropped.
 [[nodiscard]] Status checksum8Valid(Edition edition, Bytes input, bool& valid) noexcept;
 
-/// Decode complete 32-byte pages into exactly 31 bytes each. Check all pages
-/// before copying. Truncated identifies an incomplete page. Checksum errors
-/// locate the page start in physical bits and its zero-based page index.
-/// Reject overlap or short capacity. On success logical borrows destination.
-/// On failure both outputs are unchanged.
+/// Decode one or more complete 32-byte pages into exactly 31 bytes each.
+/// Check all pages before copying. Truncated and ChecksumMismatch identify
+/// the zero-based page index and start bit in the supplied physical input.
+/// A short destination returns BufferTooSmall with both coordinates absent.
+/// Input and written output may be adjacent. Overlap returns InvalidArgument.
+/// On success logical borrows destination. Failure preserves both outputs.
 [[nodiscard]] CodecResult decodePagedImage(Edition edition, Bytes physical,
                                            Buffer destination, Bytes& logical) noexcept;
 
-/// Encode complete 31-byte blocks into exactly 32 bytes each without padding.
-/// Truncated identifies an incomplete block by logical start bit and block index.
-/// Reject overlap or short capacity. On success physical borrows destination.
-/// On failure both outputs are unchanged.
+/// Encode one or more complete 31-byte blocks into 32 bytes each without padding.
+/// Truncated identifies the zero-based block index and start bit in the logical input.
+/// A short destination returns BufferTooSmall with both coordinates absent.
+/// Input and written output may be adjacent. Overlap returns InvalidArgument.
+/// On success physical borrows destination. Failure preserves both outputs.
 [[nodiscard]] CodecResult encodePagedImage(Edition edition, Bytes logical,
                                            Buffer destination, Bytes& physical) noexcept;
 

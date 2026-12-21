@@ -134,8 +134,16 @@ fails the capacity check before the value check. A field ending
 at `SIZE_MAX` exceeds the small test buffer. Moving that field one bit
 further, where the start still fits, overflows the last bit index.
 
+In `imageMapping`, the first payload byte increases from 1 to 32 across
+the fixture. All other payload bytes are zero. Subtract
+that first byte from 256 to obtain the checksum. For each prefix of 1–32
+pages, both transforms check every overlap, both adjacent placements,
+every short destination and every nonempty partial final block. A 61-byte
+logical input stops at bit 248, index 1. A 63-byte physical input stops
+at bit 256, index 1. Short destinations have neither coordinate. Failures
+preserve the complete arena and both fields of the previous view.
+
 The same suite covers the first invalid value for each Basic field,
-multi-page overlap and adjacency,
 zero-length checksum verification, a 19-page transform, capacities from 0 to
 32 pages and arithmetic near the size limit. Reader tests check cancellation,
 deadlines, inconsistent transfer counts and replacement on the final check.
