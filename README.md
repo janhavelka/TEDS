@@ -53,6 +53,9 @@ and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table
 Additional registrations and manufacturer templates require separate review.
 These entries describe planned codecs. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
+Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
+for clause locators, test expectations and gaps. The [guide](https://github.com/janhavelka/TEDS/blob/main/docs/reports/evidence-register.md)
+explains fixture provenance and review limits.
 
 The public header exposes the full package string as `teds::VERSION`.
 After editing `library.json`, regenerate `include/TEDS/Version.h` with

@@ -6,6 +6,7 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 from check_budgets import check_budgets
+from check_evidence import check_evidence
 from generate_version import check_header
 
 from check_promptset import tracked_paths, validate as validate_promptset, validate_exports
@@ -18,7 +19,7 @@ REQUIRED = ["README.md", "AGENTS.md", "CLAUDE.md", "START_HERE.md", "LICENSE", "
             "docs/format-baseline.md", "docs/teds-memory-budget.md",
             "docs/teds-standards-catalog.md", "docs/templates.md",
             "docs/verification.md", "docs/references/sources.json",
-            "data/templates-1451-4-2004.json", "data/coverage.json",
+            "data/templates-1451-4-2004.json", "data/coverage.json", "data/evidence.json",
             "data/standards.json", "data/records-1451-0-2024.json",
             "docs/standards-map.md", "docs/reader-api.md", "docs/ieee1451-0.md",
             "docs/ieee1451-4.md", "scripts/check_budgets.py", "tests/test_boundaries.cpp",
@@ -44,7 +45,7 @@ def no_duplicates(pairs):
 def main():
     errors = []
     try:
-        validate_promptset(ROOT)
+        _, _, handoffs, _ = validate_promptset(ROOT)
     except (OSError, ValueError) as error:
         errors.append(f"promptset: {error}")
     docs = {}
@@ -120,11 +121,6 @@ def main():
             errors.append("template kind or status mismatch")
         if row.get("status") != "planned" and not valid_reference(row.get("evidence")):
             errors.append("non-planned template needs evidence")
-    states = {row.get("status") for row in entries}
-    summary = "planned" if states == {"planned"} else (
-        "implemented" if states == {"implemented"} else "partial")
-    if manifest.get("all_codecs_status") != summary:
-        errors.append("template summary disagrees with entries")
     if not errors:
         check_budgets(ROOT, entries, errors)
     sources = docs.get("docs/references/sources.json", {}).get("sources", [])
@@ -187,11 +183,10 @@ def main():
                  "calibration-id", "location-title", "location", "units", "time",
                  "security", "manufacturer", "application"} <= keys):
         errors.append("incomplete or duplicate common-function review topics")
-    for row in topics:
-        reviewed = row.get("status") == "reviewed" and valid_reference(row.get("evidence"))
-        if (row["source"] not in by_source or not row.get("review") or
-                (row.get("status") != "unverified" and not reviewed)):
-            errors.append("unresolved common-function topic: " + row["id"])
+    try:
+        check_evidence(ROOT, docs, handoffs)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        errors.append(f"evidence: {error}")
     cmake = (ROOT / "cmake/TEDSSources.cmake").read_text(encoding="utf-8")
     listed = re.findall(r"/\.\./(src/[^\" ]+\.cpp)", cmake)
     actual = [p.relative_to(ROOT).as_posix() for p in (ROOT / "src").rglob("*.cpp")]

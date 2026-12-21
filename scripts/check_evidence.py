@@ -1,0 +1,304 @@
+"""Validate the checkout's clause and fixture register, without fetching inputs."""
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from check_promptset import require
+
+REGISTER = "data/evidence.json"
+TEMPLATES = "data/templates-1451-4-2004.json"
+RECORDS = "data/records-1451-0-2024.json"
+KEY = ("edition", "role", "direction", "feature", "branch")
+MIXED = "Ieee1451_4_2004"
+COMMON = "Ieee1451_0_2024"
+RFID_SUPPLEMENT = "TEDS-REF-0057BECC27"
+
+
+def file_digest(root, name, prefixes):
+    require(isinstance(name, str) and name.startswith(prefixes)
+            and ".." not in Path(name).parts and Path(name).as_posix() == name
+            and ":" not in name and "\\" not in name, f"invalid evidence path {name}")
+    path = root / name
+    require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
+            and path.stat().st_size, f"missing evidence {name}")
+    data = path.read_bytes()
+    # Git checks out this text script with native line endings on Windows.
+    if name == "tests/consumers.cmake":
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def reference_graph(docs):
+    """Include excluded and unresolved edges in each source's review boundary."""
+    sources = {s["id"]: s for s in docs["docs/references/sources.json"]["sources"]}
+    publications = {p["source"]: p for p in docs["data/standards.json"]["entries"]}
+    refs = docs[REGISTER]["references"]
+    require(isinstance(refs, dict) and publications.keys() <= refs.keys(), "missing publication")
+    for name, ref in refs.items():
+        require(set(ref) == {"revision", "permission", "corrections", "dependencies", "remaining"}
+                and ref["remaining"].strip() and ref["revision"].strip()
+                and isinstance(ref["dependencies"], dict), f"incomplete reference {name}")
+        if name == "project":
+            require(ref["permission"] == "MIT" and ref["corrections"] == "inapplicable",
+                    "invalid project permission")
+        else:
+            require(ref["permission"] == "unknown" and ref["corrections"] == "unresolved",
+                    f"unsupported permission or correction clearance for {name}")
+            require(name in sources or name.startswith("missing/"), f"unknown reference {name}")
+        if name in publications:
+            require(ref["revision"] == publications[name]["publication"],
+                    f"wrong publication revision for {name}")
+        for target, reason in ref["dependencies"].items():
+            require(target in refs and reason.strip(), f"unresolved reference link {name} -> {target}")
+
+    def closure(source):
+        # A publication can cite another that refers back to it.
+        pending, found = [source], {}
+        while pending:
+            name = pending.pop()
+            if name not in found:
+                found[name] = [refs[name], sources.get(name), publications.get(name)]
+                if name in publications:
+                    found[name].append(docs["data/standards.json"]["scope"])
+                pending.extend(refs[name]["dependencies"])
+        return found
+
+    require(docs[TEMPLATES]["source"] == sources["IEEE-TEMPLATES"]["url"],
+            "wrong template tutorial reference")
+    require("TEDS-REF-368D739101" in refs[RFID_SUPPLEMENT]["dependencies"],
+            "missing RFID download terms")
+    return publications, closure
+
+
+def inventory_headers(docs):
+    for path, fields in (
+            (TEMPLATES, {"standard", "source", "normative_source", "source_scope",
+                         "all_codecs_status", "templates"}),
+            (RECORDS, {"edition_tag", "scope", "topics"}),
+            ("data/coverage.json", {"as_of", "register", "entries"}),
+            ("data/standards.json", {"as_of", "scope", "entries"})):
+        doc = docs[path]
+        require(set(doc) == fields | {"schema_version"} and type(doc["schema_version"]) is int
+                and doc["schema_version"] == 1, f"invalid inventory schema {path}")
+    require(docs["data/coverage.json"]["register"] == REGISTER, "wrong evidence register")
+    require(docs[TEMPLATES]["standard"] == "IEEE 1451.4-2004" and
+            docs[TEMPLATES]["normative_source"].startswith("IEEE 1451.4-2004,") and
+            docs[RECORDS]["edition_tag"] == COMMON, "wrong inventory edition")
+    for path, group, allowed in (
+            (TEMPLATES, "templates", "id name kind annex_a_table public_summary_max_bits "
+             "annex_a_min_bits annex_a_max_bits review_focus status evidence"),
+            (RECORDS, "topics", "id name group source review status evidence"),
+            ("data/coverage.json", "entries", "id status test implementation inventory evidence"),
+            ("data/standards.json", "entries", "publication source role edition_tag full_codec scope")):
+        fields = set(allowed.split())
+        for row in docs[path][group]:
+            require(row.keys() <= fields, f"unsupported fields in {path}: {row.keys() - fields}")
+
+
+def topic_reviews(root, topics):
+    reviewed = {}
+    for name, topic in topics.items():
+        require(topic["source"] == "IEEE1451-0" and topic["review"].strip()
+                and ((topic["status"] == "unverified" and "evidence" not in topic)
+                     or (topic["status"] == "reviewed" and topic.get("evidence"))),
+                f"unresolved common-function topic: {name}")
+        if topic["status"] == "unverified":
+            continue
+        path = topic["evidence"]
+        reviewed[path] = file_digest(root, path, ("docs/audit-", "docs/reports/"))
+        text = (root / path).read_text(encoding="utf-8")
+        # The original fact audit predates the topic table.
+        if path == "docs/audit-2026-12-16-standards.md":
+            identified = name == "framing" and "TEDS-S041" in text and "TEDS-S048" in text
+        else:
+            prefix = f"| {COMMON} | {topic['source']} | {name} | "
+            identified = any(line.startswith(prefix) and line[len(prefix):].strip(" |")
+                             for line in text.splitlines())
+        require(identified, f"wrong topic evidence: {name}")
+    return reviewed
+
+
+def review_digests(root, docs, handoffs):
+    """Yield claim keys and current input digests. Only a reviewer updates stored pins."""
+    register = docs[REGISTER]
+    require(set(register) == {"schema_version", "references", "claims"}
+            and type(register["schema_version"]) is int and register["schema_version"] == 1
+            and isinstance(register["claims"], list), "invalid evidence schema")
+    inventory_headers(docs)
+    publications, closure = reference_graph(docs)
+    coverage = {c["id"]: c for c in docs["data/coverage.json"]["entries"]}
+    for p in publications.values():
+        if p["full_codec"]:
+            item = coverage[p["full_codec"]]
+            require(item["status"] in {"planned", "planned_normative_access_required",
+                                       "planned_normative_review_required",
+                                       "planned_normative_comparison_required"},
+                    f"unsupported edition-wide claim {p['publication']}")
+
+    manifest = docs[TEMPLATES]
+    templates = {t["id"]: t for t in manifest["templates"]}
+    owners = {n: p["id"] for p in docs["docs/prompts/SEQUENCE.json"]["prompts"]
+              for n in p.get("template_ids", [])}
+    for n, t in templates.items():
+        if t["status"] == "planned":
+            require("evidence" not in t, f"unexpected planned template evidence {n}")
+        else:
+            require(t.get("evidence") == f"docs/reports/prompt_{owners[n]}.md",
+                    f"wrong template evidence {n}")
+    states = {t["status"] for t in templates.values()}
+    summary = "planned" if states == {"planned"} else (
+        "implemented" if states == {"implemented"} else "partial")
+    require(manifest["all_codecs_status"] == summary, "template summary disagrees with entries")
+    topics = {t["id"]: t for t in docs[RECORDS]["topics"]}
+    reviews = topic_reviews(root, topics)
+
+    codecs = {p["full_codec"]: s for s, p in publications.items() if p["full_codec"]}
+    keys, covered, linked = set(), set(), set()
+    members, used, companions = set(), set(), set()
+    # Pin sibling branches without coupling unrelated templates or records.
+    groups = {}
+    for row in register["claims"]:
+        groups.setdefault(row["feature"], []).append(tuple(row[k] for k in KEY))
+    pending = {n for n, t in templates.items() if t["status"] != "implemented"}
+    for claim in register["claims"]:
+        key = tuple(claim[k] for k in KEY)
+        edition, role, direction, feature, branch = key
+        require(all(isinstance(x, str) and x and x.strip() == x for x in key), "invalid claim key")
+        require(key not in keys, f"duplicate claim {key}")
+        keys.add(key)
+        require(set(claim) == set(KEY) | {"coverage", "source", "locator", "interpretation",
+                "applicability", "verification", "vector", "topics", "supporting", "review_sha256"}
+                and claim["locator"].strip() and claim["interpretation"].strip()
+                and claim["applicability"] in {"applicable", "conditional", "external",
+                                              "excluded", "unresolved"}, f"invalid claim {key}")
+        source, cid = claim["source"], claim["coverage"]
+        status, vector = claim["verification"], claim["vector"]
+        pub = publications.get(source)
+        expected = (pub["edition_tag"] or pub["publication"]) if pub else "project"
+        require(edition == expected and (pub or source == "project"),
+                f"wrong edition or reference {key}")
+        refs = closure(source)
+        supporting = claim["supporting"]
+        require(isinstance(supporting, list) and len(set(supporting)) == len(supporting),
+                f"invalid supporting references {key}")
+        for name in supporting:
+            refs.update(closure(name))
+        require((RFID_SUPPLEMENT in refs) == (edition == "Iso21451_7_2011"),
+                f"wrong RFID supplement edition {key}")
+        files = {}
+
+        def pin(name, prefixes):
+            files[name] = file_digest(root, name, prefixes)
+
+        item = coverage.get(cid)
+        if pub and not pub["edition_tag"]:
+            require(cid is None and feature == "companion" and role == pub["role"]
+                    and status == "excluded", f"companion registered as format {key}")
+            companions.add(source)
+        else:
+            require(item and (feature == cid or feature.startswith(("template-", "record-"))),
+                    f"invalid coverage link {key}")
+            if feature == cid:
+                covered.add(cid)
+            if cid in codecs:
+                require(source == codecs[cid] and status == "gap", f"wrong codec reference {key}")
+            elif pub:
+                require(edition == MIXED, f"wrong coverage edition {key}")
+            if item.get("evidence"):
+                pin(item["evidence"], ("docs/",))
+
+        inventory = []
+        if feature.startswith("template-"):
+            number = int(feature.removeprefix("template-"))
+            entry = templates[number]
+            require(edition == MIXED and cid == "tdl-and-all-templates"
+                    and feature == f"template-{number}" and role == entry["kind"]
+                    and claim["locator"].removeprefix("Table ").partition(" and ")[0]
+                    == entry["annex_a_table"], f"wrong template link {key}")
+            refs.update(closure("IEEE-TEMPLATES"))
+            inventory.extend([{k: manifest[k] for k in ("standard", "source", "normative_source",
+                                                        "source_scope")}, entry])
+            if entry["status"] == "implemented":
+                member = (number, branch, direction)
+                proof = handoffs.get(member)
+                require(status == "member" and proof and isinstance(vector, dict)
+                        and entry["evidence"] ==
+                        f"docs/reports/prompt_{proof['producer']}.md"
+                        and vector["revision"] == proof["revision"]
+                        and vector["fixture"] == proof["fixture"], f"wrong handoff {key}")
+                pin(proof["fixture"], ("tests/", "data/fixtures/"))
+                require(files[proof["fixture"]] == proof["sha256"], f"stale fixture {key}")
+                members.add(member)
+                inventory.append(proof)
+            else:
+                require(status == "gap" and direction == "review", f"unsupported template {key}")
+                pending.discard(number)
+            if entry.get("evidence"):
+                pin(entry["evidence"], ("docs/reports/",))
+        else:
+            require(status != "member", f"unexpected member {key}")
+
+        ids = claim["topics"]
+        require(isinstance(ids, list) and len(ids) == len(set(ids)), f"invalid topics {key}")
+        if feature.startswith("record-"):
+            require(edition == COMMON and cid == "1451-0-2024" and ids
+                    and set(ids) <= topics.keys(), f"wrong record link {key}")
+            linked.update(ids)
+            inventory.append(docs[RECORDS]["scope"])
+            for name in ids:
+                topic = topics[name]
+                inventory.append(topic)
+                if topic["status"] == "reviewed":
+                    files[topic["evidence"]] = reviews[topic["evidence"]]
+        else:
+            require(not ids, f"unexpected topic link {key}")
+
+        if status in {"gap", "excluded"}:
+            require(vector is None and (status == "excluded") == (claim["applicability"] == "excluded")
+                    and (not item or not item["status"].startswith(("implemented", "compiled"))),
+                    f"unsupported status {key}")
+        else:
+            require(status in {"regression", "build", "member"} and item and isinstance(vector, dict)
+                    and (status == "member" or item["status"].startswith(("implemented", "compiled")))
+                    and set(vector) == {"kind", "producer", "revision", "test", "fixture",
+                                        "input", "expected", "negative", "permission"}
+                    and all(isinstance(v, str) and v.strip() for v in vector.values())
+                    and re.fullmatch("[0-9a-f]{40}", vector["revision"])
+                    and vector["permission"] == "MIT" and vector["kind"] in {
+                        "synthetic", "worked-prefix", "build", "self-roundtrip"}
+                    and (status == "build") == (vector["kind"] == "build"),
+                    f"unsupported verification {key}")
+            if status != "member":
+                require(vector["test"] == item["test"] == vector["fixture"],
+                        f"wrong test identity {key}")
+            else:
+                require(vector["kind"] == "synthetic", f"missing independent expectation {key}")
+            pin(vector["test"], ("tests/", "examples/"))
+            if status == "regression":
+                code = item.get("implementation")
+                require(isinstance(code, list) and code, f"missing implementation {key}")
+                for path in code:
+                    pin(path, ("src/", "include/"))
+        used.update(refs)
+        inputs = [{k: v for k, v in claim.items() if k != "review_sha256"},
+                  refs, item, inventory, files, sorted(groups[feature])]
+        data = json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        yield key, hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+    require(covered == coverage.keys(), f"missing coverage {coverage.keys() - covered}")
+    require(linked == topics.keys(), f"missing topics {topics.keys() - linked}")
+    require(not pending and members == handoffs.keys() and
+            {n for n, t in templates.items() if t["status"] == "implemented"} ==
+            {n for n, _, _ in members}, "missing template evidence")
+    require(companions == {s for s, p in publications.items() if not p["edition_tag"]},
+            "missing companion exclusion")
+    require(used == register["references"].keys(), "unused reference")
+
+
+def check_evidence(root, docs, handoffs):
+    stale = []
+    for index, (key, digest) in enumerate(review_digests(root, docs, handoffs)):
+        if docs[REGISTER]["claims"][index]["review_sha256"] != digest:
+            stale.append("/".join(key))
+    require(not stale, "stale evidence: " + ", ".join(stale))

@@ -9,6 +9,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | --- | --- | --- | --- |
 | 1 | [report](prompt_1.md) | 43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c | COMPLETE |
 | 2 | [report](prompt_2.md) | faa5b0433e747bd1b918038ccecd66e8b688bc6e | COMPLETE |
+| 3 | [report](prompt_3.md) | 27526a233b34e62b132fb2ec88693a589bf6430b | PARTIAL |
 
 ## Checkpoint format
 

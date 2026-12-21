@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Check that the audit actually rejects contradictory metadata and sizing."""
+from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -10,6 +12,178 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_promptset import tracked_paths
+from check_evidence import REGISTER, RECORDS, TEMPLATES, check_evidence, review_digests
+
+
+def check_inventories(base):
+    """Exercise the same evidence validator with disposable, synthetic producer results."""
+    paths = (REGISTER, TEMPLATES, RECORDS, "data/coverage.json", "data/standards.json",
+             "docs/references/sources.json", "docs/prompts/SEQUENCE.json")
+    original = {p: json.loads((base / p).read_text(encoding="utf-8")) for p in paths}
+    stages = original["docs/prompts/SEQUENCE.json"]
+    owner = {n: p["id"] for p in stages["prompts"] for n in p.get("template_ids", [])}
+    # These are inputs to the register only. No prompt or audit is marked complete.
+    fixture = "tests/synthetic.txt"
+    (base / fixture).write_bytes(b"synthetic case 0, code 7\n")
+    sha = hashlib.sha256((base / fixture).read_bytes()).hexdigest()
+    review = "docs/reports/synthetic.md"
+    (base / review).write_text("".join(
+        f"| Ieee1451_0_2024 | IEEE1451-0 | {t['id']} | Synthetic review |\n"
+        for t in original[RECORDS]["topics"]), encoding="utf-8")
+    for n in set(owner.values()):
+        (base / f"docs/reports/prompt_{n}.md").write_bytes(f"Synthetic review {n}\n".encode())
+
+    def rejected(description, unrelated=None):
+        try:
+            check_evidence(base, docs, proofs)
+        except ValueError as exc:
+            if description in str(exc) and (not unrelated or unrelated not in str(exc)):
+                return
+            raise
+        raise RuntimeError(f"invalid inventory passed: {description}")
+
+    for state, first, reviewed in [("planned", set(), False), ("partial", {31}, False),
+                                   ("implemented", set(owner), True)]:
+        docs = deepcopy(original)
+        manifest = docs[TEMPLATES]
+        manifest["all_codecs_status"] = state
+        topics = docs[RECORDS]["topics"]
+        for topic in topics:
+            topic.pop("evidence", None)
+            topic["status"] = "unverified"
+            if reviewed or (state == "partial" and topic["id"] == "framing"):
+                topic.update(status="reviewed", evidence=review)
+        rows = docs[REGISTER]["claims"]
+        rows[:] = [r for r in rows if not r["feature"].startswith("template-")]
+        proofs = {}
+        for t in manifest["templates"]:
+            n = t["id"]
+            t.pop("evidence", None)
+            t["status"] = "planned"
+            row = dict(edition="Ieee1451_4_2004", role=t["kind"], direction="review",
+                       feature=f"template-{n}", branch="pending", coverage="tdl-and-all-templates",
+                       source="IEEE1451-4", locator=t["annex_a_table"], interpretation="Synthetic",
+                       applicability="unresolved", verification="gap", supporting=[], topics=[],
+                       vector=None, review_sha256="")
+            if n not in first:
+                if state == "partial" and n == 25:
+                    t.update(status="partial", evidence=f"docs/reports/prompt_{owner[n]}.md")
+                rows.append(row)
+                continue
+            t.update(status="implemented", evidence=f"docs/reports/prompt_{owner[n]}.md")
+            for direction in ("decode", "encode"):
+                key = (n, "case-0", direction)
+                proofs[key] = dict(template=n, branch="case-0", direction=direction,
+                                   producer=owner[n], revision="1"*40, fixture=fixture, sha256=sha)
+                vector = dict(kind="synthetic", test=fixture, fixture=fixture, permission="MIT",
+                              revision="1"*40, producer="hand calculation", input="07",
+                              expected="7", negative="empty input truncates")
+                rows.append(dict(row, direction=direction, branch="case-0", applicability="applicable",
+                                 verification="member", vector=vector))
+        for i, (_, digest) in enumerate(review_digests(base, docs, proofs)):
+            rows[i]["review_sha256"] = digest
+        check_evidence(base, docs, proofs)
+
+        def change(obj, field, value, diagnostic, unrelated=None):
+            old = obj[field]
+            obj[field] = value
+            rejected(diagnostic, unrelated)
+            obj[field] = old
+
+        change(manifest, "all_codecs_status", wrong_summary(state), "template summary disagrees")
+        topic = promotion_target(topics)
+        backup = topic.copy()
+        promote_without_evidence(topic)
+        rejected("unresolved common-function topic")
+        topic.update(backup)
+        change(topic, "source", "IEEE1451-4", "unresolved common-function topic")
+        change(topic, "review", "stale review", "stale evidence", "template-31")
+        if reviewed:
+            change(topic, "evidence", "docs/reports/prompt_1.md", "wrong topic evidence")
+        docs[RECORDS]["all_codecs_status"] = "implemented"
+        rejected("invalid inventory schema")
+        del docs[RECORDS]["all_codecs_status"]
+        change(manifest, "source", "https://example.org", "wrong template tutorial")
+        change(manifest, "normative_source", "IEEE 1451.0-2024", "wrong inventory edition")
+        change(manifest, "source_scope", "other", "stale evidence", "record-10")
+        change(docs["data/standards.json"], "scope", "all conform", "stale evidence", "bit-io")
+        topic["conformance"] = "certified"
+        rejected("unsupported fields")
+        del topic["conformance"]
+        row25 = next(r for r in rows if r["feature"] == "template-25")
+        change(row25, "locator", "Table A.20", "wrong template link")
+        row28 = next(r for r in rows if r["feature"] == "template-28")
+        change(row28, "locator", "Table A.20 and A.5 listings", "wrong template link")
+        entry = next(t for t in manifest["templates"] if t["id"] == 25)
+        if state == "planned":
+            entry["evidence"] = "docs/reports/prompt_1.md"
+            rejected("unexpected planned template evidence")
+            del entry["evidence"]
+        else:
+            change(entry, "evidence", "docs/reports/prompt_1.md", "wrong template evidence")
+        rfid = next(r for r in rows if r["feature"] == "1451-7-2010")
+        change(rfid, "supporting", ["TEDS-REF-0057BECC27"], "wrong RFID supplement")
+        full = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "1451-0-2024")
+        change(full, "status", "implemented", "unsupported edition-wide claim")
+        record = next(r for r in rows if r["feature"] == "record-10")
+        change(record, "source", "TEDS-REF-B46A6629BD", "wrong edition")
+        change(record, "edition", "Ieee1451_0_2007", "wrong edition")
+        change(record, "topics", ["text"], "missing topics")
+        change(record, "coverage", "1451-0-2007", "wrong codec reference")
+        change(record, "verification", "conformant", "wrong codec reference")
+        refs = docs[REGISTER]["references"]
+        change(refs["missing/si-supplement"], "revision", "other", "stale evidence", "record-10")
+        change(refs["IEEE1451-4"], "corrections", "cleared", "unsupported permission")
+        change(refs["missing/si"], "dependencies", {"unknown": "missing"}, "unresolved reference")
+        change(refs["IEEE1451-4"], "revision", "IEEE 1451.0-2024", "wrong publication")
+        change(refs["TEDS-REF-0057BECC27"], "dependencies", {}, "missing RFID download terms")
+        source = next(s for s in docs["docs/references/sources.json"]["sources"]
+                      if s["id"] == "IEEE1451-0")
+        change(source, "edition", "2007", "stale evidence", "template-31")
+        regression = next(r for r in rows if r["feature"] == "bit-io")
+        change(regression["vector"], "expected", "different", "stale evidence", "record-10")
+        change(regression["vector"], "test", "tests/test_reader.cpp", "wrong test identity")
+        change(regression, "vector", {}, "unsupported verification")
+        code = base / "src/BitStream.cpp"
+        original_code = code.read_bytes()
+        code.write_bytes(original_code + b"\n")
+        rejected("stale evidence", "record-10")
+        code.write_bytes(original_code)
+        cmake = base / "tests/consumers.cmake"
+        script = cmake.read_bytes()
+        for ending in (b"\n", b"\r\n"):
+            cmake.write_bytes(script.replace(b"\r\n", b"\n").replace(b"\n", ending))
+            check_evidence(base, docs, proofs)
+        cmake.write_bytes(script)
+        rows.append(rows[0])
+        rejected("duplicate claim")
+        rows.pop()
+        if first:
+            proof = proofs.pop((31, "case-0", "encode"))
+            rejected("wrong handoff")
+            proofs[31, "case-0", "encode"] = proof
+            change(proof, "revision", "2"*40, "wrong handoff")
+            path = base / fixture
+            saved = path.read_bytes()
+            path.write_bytes(b"changed\n")
+            rejected("stale fixture")
+            path.unlink()
+            rejected("missing evidence")
+            path.write_bytes(saved)
+        check_evidence(base, docs, proofs)
+
+
+def wrong_summary(current):
+    return "planned" if current == "implemented" else "implemented"
+
+
+def promotion_target(topics):
+    return next((t for t in topics if t["status"] == "unverified"), topics[0])
+
+
+def promote_without_evidence(topic):
+    topic["status"] = "reviewed"
+    topic.pop("evidence", None)
 
 
 def main():
@@ -20,12 +194,26 @@ def main():
         new_reports = subprocess.check_output(
             ["git", "ls-files", "-z", "--others", "--exclude-standard", "--", "docs/reports"],
             cwd=ROOT).decode("utf-8").split("\0")
-        for path in set(tracked_paths(ROOT)) | (set(new_reports) - {""}):
+        extra = {REGISTER, "scripts/check_evidence.py"}
+        for path in set(tracked_paths(ROOT)) | (set(new_reports) - {""}) | extra:
             dst = base / path
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, dst)
         command = [sys.executable, "scripts/check_repository.py"]
         subprocess.run(command, cwd=base, check=True)
+
+        def reject_json(path, mutate, diagnostic):
+            p = base / path
+            saved = p.read_bytes()
+            doc = json.loads(saved)
+            mutate(doc)
+            p.write_text(json.dumps(doc) + "\n", encoding="utf-8")
+            try:
+                run = subprocess.run(command, cwd=base, capture_output=True, text=True)
+                if not run.returncode or diagnostic not in run.stderr:
+                    raise RuntimeError(f"expected {diagnostic!r} in {run.stderr!r}")
+            finally:
+                p.write_bytes(saved)
 
         def reject(path, old, new, diagnostic):
             p = base / path
@@ -83,9 +271,13 @@ def main():
         subprocess.run(generate, cwd=base, check=True)
         subprocess.run(command, cwd=base, check=True)
 
-        reject("data/coverage.json", '"status": "implemented"', '"status": "certified"',
-               "unknown coverage status")
-        reject("data/coverage.json", 'tests/test_foundation.cpp', '../outside', "coverage target missing")
+        def bit_io(doc):
+            return next(row for row in doc["entries"] if row["id"] == "bit-io")
+
+        reject_json("data/coverage.json", lambda d: bit_io(d).update(status="certified"),
+                    "unknown coverage status")
+        reject_json("data/coverage.json", lambda d: bit_io(d).update(test="../outside"),
+                    "coverage target missing")
         reject("data/coverage.json", '"schema_version": 1', '"schema_version": 1, "schema_version": 2',
                "duplicate JSON key")
         reject("data/standards.json", '"1451-0-2007"', '"1451-0-2024"', "different publication")
@@ -96,13 +288,17 @@ def main():
         reject("docs/teds-memory-budget.md", "98 points**, 4 spare", "98 points**, 0 spare",
                "bridge fit count mismatch")
         reject("idf_component.yml", 'license: "MIT"', 'license: "other"', "license differs")
-        reject("data/templates-1451-4-2004.json", '"all_codecs_status": "planned"',
-               '"all_codecs_status": "implemented"', "template summary disagrees")
+        reject_json(TEMPLATES, lambda d: d.update(all_codecs_status=wrong_summary(d["all_codecs_status"])),
+                    "template summary disagrees")
         reject("docs/templates.md", "| 33 | Bridge sensor",
                "| 33 | Wrong width | 252 | Test |\n| 33 | Bridge sensor", "duplicate template sizing")
-        reject("data/records-1451-0-2024.json", '"status": "unverified"',
-               '"status": "reviewed"', "unresolved common-function topic")
-        print("Passed version, link, inventory and budget regressions.")
+        reject_json(RECORDS, lambda d: promote_without_evidence(promotion_target(d["topics"])),
+                    "unresolved common-function topic")
+        reject_json(REGISTER, lambda d: d["claims"].append(d["claims"][0]), "duplicate claim")
+        reject_json(REGISTER, lambda d: d["claims"][0].update(edition="Unspecified"), "wrong edition")
+        reject_json(REGISTER, lambda d: d.update(conformance=True), "invalid evidence schema")
+        check_inventories(base)
+        print("Passed version, link, inventory, evidence and budget regressions.")
 
 
 if __name__ == "__main__":

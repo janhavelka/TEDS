@@ -34,6 +34,9 @@
 
 ### Standards and implementation plan
 
+- Link coverage, source revisions, template IDs and common-function topics
+  to the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json).
+  Check stale references and unsupported claims in the source checkout.
 - Record the [standards findings](https://github.com/janhavelka/TEDS/blob/main/docs/audit-2026-12-16-standards.md),
   template inventory, memory budgets and integration contracts.
 - Complete the [preparation review](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/AUDIT.md)

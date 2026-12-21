@@ -1,36 +1,56 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-21",
+  "register": "data/evidence.json",
   "entries": [
     {
       "id": "bit-io",
       "status": "implemented",
-      "test": "tests/test_foundation.cpp"
+      "test": "tests/test_foundation.cpp",
+      "implementation": [
+        "src/BitStream.cpp"
+      ]
     },
     {
       "id": "basic-raw-1451-4",
       "status": "implemented_raw_only",
-      "test": "tests/test_foundation.cpp"
+      "test": "tests/test_foundation.cpp",
+      "implementation": [
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp"
+      ]
     },
     {
       "id": "checksum-8",
       "status": "implemented",
-      "test": "tests/test_foundation.cpp"
+      "test": "tests/test_foundation.cpp",
+      "implementation": [
+        "src/StorageImage.cpp"
+      ]
     },
     {
       "id": "page-32-31",
       "status": "implemented_primitive",
-      "test": "tests/test_foundation.cpp"
+      "test": "tests/test_foundation.cpp",
+      "implementation": [
+        "src/StorageImage.cpp"
+      ]
     },
     {
       "id": "application-register-ds2430a-single-node",
       "status": "implemented_image_primitive",
-      "test": "tests/test_foundation.cpp"
+      "test": "tests/test_foundation.cpp",
+      "implementation": [
+        "src/StorageImage.cpp"
+      ]
     },
     {
       "id": "paged-capacity",
       "status": "implemented_primitive",
-      "test": "tests/test_boundaries.cpp"
+      "test": "tests/test_boundaries.cpp",
+      "implementation": [
+        "src/StorageImage.cpp"
+      ]
     },
     {
       "id": "1451-4-2004-full",
@@ -114,17 +134,28 @@
     {
       "id": "bounded-read-snapshot",
       "status": "implemented_primitive",
-      "test": "tests/test_reader.cpp"
+      "test": "tests/test_reader.cpp",
+      "implementation": [
+        "src/ReadSource.cpp"
+      ]
     },
     {
       "id": "selected-page-series",
       "status": "implemented_primitive",
-      "test": "tests/test_reader.cpp"
+      "test": "tests/test_reader.cpp",
+      "implementation": [
+        "src/StorageImage.cpp"
+      ]
     },
     {
       "id": "1451-4-2004-prefix",
       "status": "implemented_primitive",
-      "test": "tests/test_reader.cpp"
+      "test": "tests/test_reader.cpp",
+      "implementation": [
+        "src/Prefix.cpp",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp"
+      ]
     },
     {
       "id": "native-consumer-builds",
@@ -140,17 +171,28 @@
     {
       "id": "paged-image-encode",
       "status": "implemented_primitive",
-      "test": "tests/test_boundaries.cpp"
+      "test": "tests/test_boundaries.cpp",
+      "implementation": [
+        "src/StorageImage.cpp"
+      ]
     },
     {
       "id": "bit-limited-prefix",
       "status": "implemented_primitive",
-      "test": "tests/test_boundaries.cpp"
+      "test": "tests/test_boundaries.cpp",
+      "implementation": [
+        "src/Prefix.cpp",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp"
+      ]
     },
     {
       "id": "snapshot-owner-check",
       "status": "implemented_primitive",
-      "test": "tests/test_reader.cpp"
+      "test": "tests/test_reader.cpp",
+      "implementation": [
+        "src/ReadSource.cpp"
+      ]
     },
     {
       "id": "distribution-build",
