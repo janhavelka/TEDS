@@ -114,7 +114,11 @@ bit offset, width in bits and value. They return `Status` directly.
   recheck freshness at admission. This API cannot make a changing source atomic.
 - A non-`Ok` transfer status takes precedence over its byte count. For `Ok`,
   a short count returns `ShortRead` and an excess returns `TransportError`.
-  On any failure the snapshot view remains unchanged.
+  The first failure ends the call immediately. The snapshot keeps its
+  previous pointer and size. Discard scratch even if the last transfer
+  filled it before the owner check failed. The previous view carries no
+  guarantee of freshness. Recheck both connection and configuration
+  generations before using an observation.
 - `decodePagedImage` needs complete selected pages with the simple checksum
   mapping. It verifies every page before copying any payload. Both destination
   and view remain unchanged on error. Per page budget 32 raw and 31 logical

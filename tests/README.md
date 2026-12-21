@@ -36,9 +36,16 @@ is 1520 before the 0x10 checksum. The next six bits remain unparsed.
 Each subsequent page uses a last byte equal to its page index and the
 corresponding additive inverse at the start.
 
-The fake source returns at most 13 bytes per call with a four-byte offset.
-It injects a short success, an impossible count, a source change and distinct
-read failures. Both 128-byte and 512-byte captures are corrupted one byte at
+At offset 4 with a 13-byte limit, 128 bytes need nine full reads and 11
+more bytes. For 512 bytes the split is 39 full reads and five more bytes.
+`testReadCallbacks` injects short and excess counts and seven errors with
+both counts at every read, with and without owner checks. Each request
+records how many checks preceded it. With checks enabled, read N follows
+check N. A failed transfer stops there. A complete transfer requires check
+N+1, even at the end. Cancellation, timeout and replacement are injected at
+each check. Every failure preserves the previous view over separate storage.
+
+Both 128-byte and 512-byte captures are corrupted one byte at
 a time. The mapping must leave the entire destination unchanged on failure.
 Both prefix entry points preserve each raw ID from 0 to 255 and its stop,
 flagging IDs below 25 or above 43 (Table A.1). Every other successful stop

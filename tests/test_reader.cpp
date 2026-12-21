@@ -19,30 +19,139 @@ void check(bool condition, const char* message) {
 
 struct Device {
     std::array<std::uint8_t, 516> bytes{};
-    std::array<std::array<std::size_t, 2>, 40> requests{};
+    struct Request {
+        std::size_t offset, length, checksBefore;
+    };
+    std::array<Request, 40> requests{};
     std::size_t calls{};
+    std::size_t checks{};
     std::size_t faultOn{};
     ReadResult fault{};
+    std::size_t failCheck{};
+    ReadStatus ownerFault{};
 };
+
+ReadStatus checkOwner(void* ctx) noexcept {
+    auto& d = *static_cast<Device*>(ctx);
+    ++d.checks;
+    return d.checks == d.failCheck ? d.ownerFault : ReadStatus::Ok;
+}
 
 ReadResult read(void* ctx, std::size_t offset, Buffer out) noexcept {
     auto& d = *static_cast<Device*>(ctx);
-    if (d.calls < d.requests.size()) d.requests[d.calls] = {offset, out.size};
+    if (d.calls < d.requests.size()) d.requests[d.calls] = {offset, out.size, d.checks};
     ++d.calls;
-    if (d.calls == d.faultOn) return d.fault;
     if (out.size > 13 || offset > d.bytes.size() || out.size > d.bytes.size() - offset)
         return {ReadStatus::OutOfRange, 0};
+    if (d.calls == d.faultOn) {
+        // Even a broken count must never let the fake overrun the destination.
+        std::copy_n(d.bytes.data() + offset, std::min(out.size, d.fault.transferred), out.data);
+        return d.fault;
+    }
     std::copy_n(d.bytes.data() + offset, out.size, out.data);
     return {ReadStatus::Ok, out.size};
 }
 
-bool requested(const Device& device, std::size_t count, std::size_t lastLength = 13) {
-    if (device.calls != count) return false;
+bool requested(const Device& device, std::size_t count, std::size_t lastLength,
+               std::size_t checks = 0) {
+    if (device.calls != count || device.checks != checks || count > device.requests.size())
+        return false;
     for (std::size_t i = 0; i < count; ++i) {
-        const std::array<std::size_t, 2> expected{4 + i * 13, i + 1 == count ? lastLength : 13};
-        if (device.requests[i] != expected) return false;
+        const auto& request = device.requests[i];
+        if (request.offset != 4 + i * 13 || request.length != (i + 1 == count ? lastLength : 13) ||
+            request.checksBefore != (checks ? i + 1 : 0)) return false;
     }
     return true;
+}
+
+void testReadBounds() {
+    Device device{};
+    ReadSource source{&device, read, device.bytes.size(), 13, checkOwner};
+    std::array<std::uint8_t, 512> scratch{};
+    Buffer space{scratch.data(), scratch.size()};
+    const std::uint8_t marker[]{0xFE, 0xDC};
+    const auto reject = [&](ReadSource input, std::size_t offset, std::size_t count,
+                            Buffer buffer, ReadStatus expected) {
+        Bytes view{marker, sizeof(marker)};
+        check(readSnapshot(input, offset, count, buffer, view) == expected &&
+              device.calls == 0 && device.checks == 0 &&
+              view.data == marker && view.size == sizeof(marker), "reject before any callback");
+    };
+    reject(source, 5, 512, space, ReadStatus::OutOfRange);
+    reject(source, source.capacity, 1, space, ReadStatus::OutOfRange);
+    reject(source, source.capacity + 1, 1, space, ReadStatus::OutOfRange);
+    reject(source, 0, 513, space, ReadStatus::BufferTooSmall);
+    reject(source, 0, 0, space, ReadStatus::InvalidArgument);
+    reject(source, 0, 1, {}, ReadStatus::InvalidArgument);
+    auto bad = source;
+    bad.read = nullptr;
+    reject(bad, 0, 1, space, ReadStatus::InvalidArgument);
+    bad = source;
+    bad.maxTransfer = 0;
+    reject(bad, 0, 1, space, ReadStatus::InvalidArgument);
+    bad = source;
+    bad.capacity = std::numeric_limits<std::size_t>::max();
+    reject(bad, bad.capacity - 2, 4, space, ReadStatus::OutOfRange);
+
+    device.bytes.back() = 0xA7;
+    Bytes view{marker, sizeof(marker)};
+    check(readSnapshot(source, 515, 1, space, view) == ReadStatus::Ok &&
+          device.calls == 1 && device.checks == 2 && device.requests[0].checksBefore == 1 &&
+          device.requests[0].offset == 515 && device.requests[0].length == 1 &&
+          view.data == scratch.data() && view.size == 1 && scratch[0] == 0xA7,
+          "last byte with initial and final owner checks");
+}
+
+void testReadCallbacks(std::size_t size, std::size_t chunks, std::size_t tail, CheckSource owner) {
+    Device device{};
+    for (std::size_t i = 0; i < device.bytes.size(); ++i)
+        device.bytes[i] = static_cast<std::uint8_t>(i);
+    const ReadSource source{&device, read, device.bytes.size(), 13, owner};
+    const std::uint8_t marker = 0xFE;
+    const auto capture = [&](ReadStatus expected, std::size_t reads, std::size_t checks) {
+        if (!owner) checks = 0;
+        device.calls = device.checks = 0;
+        std::array<std::uint8_t, 512> scratch{};
+        Bytes view{&marker, 1};
+        const auto result = readSnapshot(source, 4, size, {scratch.data(), scratch.size()}, view);
+        const bool valid = expected == ReadStatus::Ok
+            ? view.data == scratch.data() && view.size == size &&
+              std::equal(scratch.begin(), scratch.begin() + size, device.bytes.begin() + 4)
+            : view.data == &marker && view.size == 1;
+        if (result != expected || !valid ||
+            !requested(device, reads, reads == chunks ? tail : 13, checks)) {
+            std::fprintf(stderr, "Capture %zu bytes, expected %zu reads, %zu checks, status %d, "
+                         "got %zu reads, %zu checks, status %d\n", size, reads, checks,
+                         static_cast<int>(expected), device.calls, device.checks, static_cast<int>(result));
+            check(false, "callback order, exact status and publication");
+        }
+    };
+    capture(ReadStatus::Ok, chunks, chunks + 1);
+    for (std::size_t i = 1; i <= chunks; ++i) {
+        device.faultOn = i;
+        const auto length = i == chunks ? tail : 13;
+        device.fault = {ReadStatus::Ok, length - 1};
+        capture(ReadStatus::ShortRead, i, i);
+        device.fault = {ReadStatus::Ok, length + 1};
+        capture(ReadStatus::TransportError, i, i);
+        for (auto error : {ReadStatus::Timeout, ReadStatus::Cancelled, ReadStatus::NoDevice,
+                           ReadStatus::SourceChanged, ReadStatus::UnsupportedProfile,
+                           ReadStatus::TransportError, ReadStatus::IntegrityError}) {
+            device.fault = {error, 3};
+            capture(error, i, i);
+            device.fault = {error, length + 1};
+            capture(error, i, i);
+        }
+    }
+    if (!owner) return;
+    device.faultOn = 0;
+    for (std::size_t i = 0; i <= chunks; ++i) {
+        device.failCheck = i + 1;
+        for (auto error : {ReadStatus::Cancelled, ReadStatus::Timeout, ReadStatus::SourceChanged}) {
+            device.ownerFault = error;
+            capture(error, i, i + 1);
+        }
+    }
 }
 
 void testRead() {
@@ -53,67 +162,6 @@ void testRead() {
     Buffer space{scratch.data(), scratch.size()};
     const std::uint8_t marker = 0xFE;
     Bytes view{&marker, 1};
-    check(readSnapshot(source, 5, 512, space, view) == ReadStatus::OutOfRange, "cross region");
-    check(readSnapshot(source, 0, 513, space, view) == ReadStatus::BufferTooSmall, "small scratch");
-    check(readSnapshot(source, 0, 0, space, view) == ReadStatus::InvalidArgument, "empty request");
-    check(readSnapshot(source, 0, 1, {}, view) == ReadStatus::InvalidArgument, "null scratch");
-    check(readSnapshot({}, 0, 1, space, view) == ReadStatus::InvalidArgument, "null callback");
-    auto bad = source;
-    bad.maxTransfer = 0;
-    check(readSnapshot(bad, 0, 1, space, view) == ReadStatus::InvalidArgument, "zero transfer");
-    bad = source;
-    bad.capacity = std::numeric_limits<std::size_t>::max();
-    check(readSnapshot(bad, bad.capacity - 2, 4, space, view) == ReadStatus::OutOfRange,
-          "offset overflow");
-    check(device.calls == 0 && view.data == &marker && view.size == 1, "reject before I/O");
-
-    for (auto error : {ReadStatus::Timeout, ReadStatus::Cancelled, ReadStatus::NoDevice,
-                       ReadStatus::SourceChanged, ReadStatus::UnsupportedProfile,
-                       ReadStatus::TransportError, ReadStatus::IntegrityError}) {
-        device.calls = 0;
-        device.faultOn = 2;
-        device.fault = {error, 3};
-        check(readSnapshot(source, 4, 512, space, view) == error &&
-              requested(device, 2) && view.data == &marker && view.size == 1,
-              "stop on exact failure without publishing or retry");
-    }
-    device.calls = 0;
-    device.faultOn = 1;
-    device.fault = {ReadStatus::Ok, 12};
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::ShortRead &&
-          requested(device, 1) && view.data == &marker, "short success rejected");
-    device.calls = 0;
-    device.fault = {ReadStatus::Ok, 14};
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::TransportError &&
-          requested(device, 1) && view.data == &marker, "over-report rejected");
-
-    device.calls = 0;
-    device.fault = {ReadStatus::Timeout, 14};
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Timeout &&
-          requested(device, 1) && view.data == &marker, "explicit error takes precedence");
-    device.calls = 0;
-    device.faultOn = 10;
-    device.fault = {ReadStatus::Ok, 10};
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::ShortRead &&
-          requested(device, 10, 11) && view.data == &marker, "short final chunk");
-    device.calls = 0;
-    device.faultOn = 0;
-    source.check = [](void*) noexcept { return ReadStatus::Cancelled; };
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Cancelled &&
-          device.calls == 0 && view.data == &marker, "cancel before first read");
-    source.check = [](void* ctx) noexcept {
-        return static_cast<Device*>(ctx)->calls == 10 ? ReadStatus::SourceChanged : ReadStatus::Ok;
-    };
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::SourceChanged &&
-          requested(device, 10, 11) && view.data == &marker && view.size == 1,
-          "replacement during last transfer blocks publication");
-    device.calls = 0;
-    source.check = [](void* ctx) noexcept {
-        return static_cast<Device*>(ctx)->calls == 2 ? ReadStatus::Timeout : ReadStatus::Ok;
-    };
-    check(readSnapshot(source, 4, 128, space, view) == ReadStatus::Timeout &&
-          requested(device, 2) && view.data == &marker, "owner deadline between chunks");
-    source.check = nullptr;
 
     // Four offset bytes outside the selected region. Synthetic first page
     // checksum = -(1200 + 132 + 188) mod 256 = 16. Template 33.
@@ -123,7 +171,6 @@ void testRead() {
         device.bytes[4 + i * 32] = static_cast<std::uint8_t>(256u - i);
         device.bytes[4 + i * 32 + 31] = static_cast<std::uint8_t>(i);
     }
-    device.faultOn = 0;
     for (std::size_t size : {128u, 512u}) {
         device.calls = 0;
         check(readSnapshot(source, 4, size, space, view) == ReadStatus::Ok &&
@@ -353,6 +400,11 @@ void testManufacturerPatterns() {
 } // namespace
 
 int main() {
+    testReadBounds();
+    for (CheckSource owner : {CheckSource{checkOwner}, CheckSource{}}) {
+        testReadCallbacks(128, 10, 11, owner);
+        testReadCallbacks(512, 40, 5, owner);
+    }
     testRead();
     testPrefix();
     testManufacturerPatterns();
