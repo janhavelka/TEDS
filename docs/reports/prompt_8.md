@@ -3,13 +3,89 @@
 | Field | Value |
 | --- | --- |
 | Stage | 8 |
-| Status | PARTIAL |
-| Revision | 7687132b5a6ec4525c69d1a0f818976989af1239 |
+| Status | COMPLETE |
+| Revision | 25cdde3577223568bddbb1369bcfe7d421814306 |
 | Outputs | `audit-raw-foundation` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, acceptance, 2026-12-22
+
+The offline audit passed on `25cdde35`, synchronized with origin/main.
+All three subjects contributed raw operations and host tests. No subject
+was excluded and none supplies a template handoff. The prior local result
+for `workedRoutes` is included in `bit-boundaries` below.
+
+~~~audit-scope
+{
+  "subjects": {
+    "5": {
+      "revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f",
+      "sha256": "75b76d5cd6c4650c1cbfd344484f1003294d771f6913d2fa31d2daab7091a4b0"
+    },
+    "6": {
+      "revision": "ce504f3c2614547c4c56709e74949be760b5f055",
+      "sha256": "b387ca227430607d73dea139db85d487a8bafba3446d96b59bd81982db45af84"
+    },
+    "7": {
+      "revision": "1aaf6465743465ef625c8bed8f3bd88098bad867",
+      "sha256": "17f8624c424744857abfd008e5be90b1aee49946ff13f8333c752423eb58e3a5"
+    }
+  },
+  "checks": {
+    "bit-boundaries": {
+      "result": "PASS",
+      "path": "tests/test_boundaries.cpp",
+      "sha256": "13a5e22f7be8481f1cbc78aa616c926901dc12a5b04812f4f95d77bf8d15dc8d"
+    },
+    "snapshot-faults": {
+      "result": "PASS",
+      "path": "tests/test_reader.cpp",
+      "sha256": "f5aee98e05890e81a25b68c0eabd345203fabc3933a2860951ae97a99d07d026"
+    },
+    "raw-images": {
+      "result": "PASS",
+      "path": "docs/reports/raw-reader-replay.md",
+      "sha256": "bb9b11089e85c3bf8903c9d07a6b12887fb932d941b4930d51293caec1c500ba"
+    }
+  },
+  "exclusions": [],
+  "gaps": [
+    "Balanced changes within one page can pass its checksum. Source freshness depends on the owner.",
+    "A prefix supplies no body, record validation or identity authentication. All 65 product gaps remain open.",
+    "Independent editor exchange, physical qualification and conformance need separate evidence."
+  ]
+}
+~~~
+
+Wrapper receipt `20261222-100836-acceptance-25484` passed 9/9 on clean
+committed source. CMake 4.0.1 and Ninja 1.12.1 built Release with MinGW
+GCC 15.1.0. CTest passed foundation, reader, boundaries and consumers
+(4/4). The offline example reported model 9029, serial 11259375, Chr5
+code 18 and 84 free bytes. Git whitespace, prompt selection, repository
+validation (1,971 links), 795 prompt checks and repository regressions
+passed. Separately, `python -B tests/test_host_runner.py` passed with
+Python 3.12.10.
+
+Repeated the [replay](raw-reader-replay.md#replay) with
+`$BUILD/raw8-d-100836` and the accepted Release archive. The published
+and counted clients both returned 0. The final owner failure skipped
+mapping and inspection. The last page checksum mismatch skipped inspection
+and left the payload untouched. The control and unknown cases each called
+both operations once. ID 255 left 918 opaque bits after bit 74.
+
+The phase c request `20261221-063704` matches the two report paths in
+`5b2a46de925431675c4a16d2093e034297558fd4`. Its documentation receipt
+`20261221-065203-docs-22636` passed 7/7 over `7687132b`.
+[Push 50738873801](https://github.com/janhavelka/TEDS/actions/runs/50738873801)
+passed six jobs on `5b2a46de` only. The core, headers, native tests,
+caller snippets and CMake configuration match the sanitizer-tested
+`7687132b` below. Local MinGW lacks libasan and libubsan. No sanitizer
+or remote result is claimed for `25cdde35`. The owner deferred new
+remote checks until the promptset ends. Repeat the native sanitizer
+step in [ci.yml](../../.github/workflows/ci.yml) on Ubuntu 24.04.
 
 ### Phase c, independent review, 2026-12-21
 
@@ -110,12 +186,6 @@ The [verification guide](../verification.md#offline-prefix-comparison)
 and [coverage entry](../../data/coverage.json) describe that comparison.
 No core, public API, package or test registration changed.
 
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "13a5e22f7be8481f1cbc78aa616c926901dc12a5b04812f4f95d77bf8d15dc8d"}
-}
-~~~
-
 ### Subjects and provenance
 
 Compared the producer prompts, reports and tests at their accepted
@@ -204,6 +274,26 @@ All 65 product gaps remain open.
 
 ## Review
 
+### Acceptance review, 2026-12-22
+
+Two fresh read-only reviewers worked in parallel on `25cdde35`.
+The source reviewer independently derived the literals, checksums and
+fault counts. The consumer reviewer traced publication, failed outputs,
+edition refusal, fuzz limits and package boundaries. Neither found a
+defect. Reread prompt 8 against the ten-file audit diff and intervening
+changes. Recomputed the fixture values and counts, checked the producer
+receipts and digests, and confirmed the revised exit criteria in the
+replay and `testPageWindow`. Balanced changes in one page changed the
+selector while preserving the sum. No source repair was needed.
+
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+MIT notices at their pins. The local upstream refs for AT21CS11 and TMP1x2
+still match. TMP11x `f92ebf0c` differs in COMMON, SEQUENCE and the checker.
+OneWireEEPROM `7b90b158` differs in all three documents. Comparison only.
+No new publication rights, driver capability or external fixture is claimed.
+
+### Earlier reviews, 2026-12-21
+
 Two concurrent read-only reviews covered the base. The source reviewer
 recomputed field placement, sums and callback bounds. The consumer
 reviewer traced publication, edition refusal, fuzz limits and CMake
@@ -233,7 +323,7 @@ replay above. No production or test change was needed.
 
 ## Next action
 
-In phase d verify the review commit, sync and push results. Require a
-passing wrapper acceptance receipt on committed source before recording
-the audit scope with current report digests for stages 5–7. All 65
-product gaps remain open. No physical or interoperability claim is made.
+The wrapper owns the pending closure commit and push.
+[Stage 11](../prompts/11_scalar-codecs.md) uses the reviewed bit operations
+with synthetic parameters. Rerun the boundary and reader tests after
+changes to these primitives. Release gates remain open.
