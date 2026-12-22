@@ -3,13 +3,31 @@
 | Field | Value |
 | --- | --- |
 | Stage | 11 |
-| Status | PARTIAL |
-| Revision | c1f96807e79c20bf9bf689b6a1b91cb39ee124c8 |
+| Status | COMPLETE |
+| Revision | 3e16eecf38ced5568fe38dcab712eaf8e301596c |
 | Outputs | `scalar-mechanisms` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, local acceptance, 2026-12-23
+
+The wrapper verified main and origin/main at `3e16eecf`. Clean acceptance
+receipt `20261223-002828-acceptance-83888` passed 9/9 on that commit.
+CMake 4.0.1 and Ninja 1.12.1 used MinGW GCC 15.1.0 in C++17 Release
+with warnings as errors, exceptions and RTTI disabled. CTest passed
+5/5 including foundation, reader, boundaries, scalar and consumers.
+The offline example reported model 9029, serial 11259375, Chr5 code 18
+and 84 free bytes. Git whitespace, prompt selection, repository checks
+(2,003 local links), 795 prompt checks and repository regressions passed.
+
+Separately, `python -B tests/test_host_runner.py` passed with Python
+3.12.10. Doxygen 1.13.2 passed with `tests/Doxyfile` and output directed
+to the temporary build directory. Linked the phase b probe against the
+accepted Release `libteds.a` and repeated the comparisons described
+below. All 23,342 requests and 4,584 binary32 boundary cases matched.
+The scalar test digest and both 34-path package lists matched.
 
 ### Phase c, 2026-12-23
 
@@ -18,8 +36,8 @@ request `20261223-000705`. Native receipt `20261223-001855-native-1632`
 passed all eight checks on the working changes over
 `1e40530f0989ecdb6e456c2269f6114b00bf2331` before commit. The build log
 includes Scalar.cpp and the scalar test executable. Release CTest passed
-5/5 including `teds_scalar` and `teds_consumers`. Clean acceptance for
-the changes below remains pending.
+5/5 including `teds_scalar` and `teds_consumers`. Clean acceptance
+followed in phase d.
 
 Rechecked the stage 8 receipt, three audit digests, unchanged bit primitives
 and comparison pins below. The scalar vector now identifies `c1f96807`,
@@ -126,6 +144,17 @@ separately. All 65 product gaps remain open.
 
 ## Review
 
+### Phase d, 2026-12-23
+
+Reread prompt 11 against the 26-file change from `1e40530f`. All five
+paths in request `20261223-002204` match the commit after
+`c1f96807e79c20bf9bf689b6a1b91cb39ee124c8`. Native receipt
+`20261223-002759-native-49936` passed 8/8 on those working changes
+before commit. Checked the added spacing and count cases against the
+implementation reviewed in phase c. No production code changed after
+that review. Rechecked the stage 8 digests, bit operations and comparison
+pins. No acceptance fixes were needed.
+
 ### Phase c, 2026-12-23
 
 Two fresh read-only reviewers worked in parallel on `1e40530f..c1f96807`.
@@ -164,9 +193,8 @@ the new test with exit 1. Both focused builds above passed after the fix.
 
 ## Next action
 
-The wrapper owns the phase c checks, commit and sync. In phase d verify
-the delivered diff and clean acceptance receipt on that exact commit,
-including all five CTest entries, the offline example and regressions.
+The wrapper owns the report commit and sync. Stage 12 can proceed from
+the same raw foundation with synthetic section rules.
 Stage 13 exercises these operations through synthetic descriptors. Stage 74
 needs authorized definitions, independent fixtures and target math checks.
 Remote CI is deferred by owner until the promptset ends. No new sanitizer,
