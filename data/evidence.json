@@ -1593,12 +1593,12 @@
         "input": "11 FC at offset 5, width 6. Geometric codes 0 to 6 starting at 1 with ratio 4.",
         "expected": "Signed -32. Requests 2.25, 2.5 and 10 select codes 0, 0 and 2, with errors -1.25, -1.5 and 6.",
         "negative": "Ten valid bits truncate the signed field. Excluded code 7 survives export but a request for 16384 fails.",
-        "revision": "1e40530f0989ecdb6e456c2269f6114b00bf2331",
+        "revision": "c1f96807e79c20bf9bf689b6a1b91cb39ee124c8",
         "permission": "MIT",
         "test": "tests/test_scalar.cpp",
         "fixture": "tests/test_scalar.cpp"
       },
-      "review_sha256": "99b435f23b8f2b4f7a47f774e21fabf0809f73990013e9071165802827ef1f59"
+      "review_sha256": "7de5b2e01b00ed2ab8350f6e4479bf0cbbe459b0b409c12ae902f5ce3d016336"
     },
     {
       "edition": "Ieee1451_4_2004",

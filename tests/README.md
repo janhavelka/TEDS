@@ -17,10 +17,18 @@ the request exceeds 2. Both scales also test the nearest doubles on
 each side of every midpoint. With three bits and the exclusion selected,
 code 6 ends the range. Code 7 survives unchanged export.
 
+With four linear codes starting at 1 and a step of one double epsilon,
+the gap below the last value equals the step. The spacing check rejects
+that step and accepts the next larger one. A geometric ratio of 1 plus
+three epsilons fails and 1 plus four epsilons passes. With ratio 2, the
+smallest normal start passes and half of it fails.
+
 For three 3-bit characters starting at bit 6, the indices 2, 5 and 7
 contribute 0x0080, 0x0A00 and 0x7000. Adding guard bits 0x802A gives
 `AA FA`. The suite checks all shorter bit limits and byte capacities,
 including an attempt to write just the first character of a short span.
+A count of 2^63 + 1 would become 1 if narrowed to 32 bits. At three bits
+per character even the 64-bit extent overflows.
 
 ## Raw foundation
 

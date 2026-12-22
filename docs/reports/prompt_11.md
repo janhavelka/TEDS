@@ -4,15 +4,46 @@
 | --- | --- |
 | Stage | 11 |
 | Status | PARTIAL |
-| Revision | 1e40530f0989ecdb6e456c2269f6114b00bf2331 |
+| Revision | c1f96807e79c20bf9bf689b6a1b91cb39ee124c8 |
 | Outputs | `scalar-mechanisms` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase b, 2026-12-23. PASS covers the focused checks on the working
-changes over the base above. The wrapper verified main against origin/main.
+### Phase c, 2026-12-23
+
+The wrapper synchronized `c1f96807` with origin/main. The 26 paths match
+request `20261223-000705`. Native receipt `20261223-001855-native-1632`
+passed all eight checks on the working changes over
+`1e40530f0989ecdb6e456c2269f6114b00bf2331` before commit. The build log
+includes Scalar.cpp and the scalar test executable. Release CTest passed
+5/5 including `teds_scalar` and `teds_consumers`. Clean acceptance for
+the changes below remains pending.
+
+Rechecked the stage 8 receipt, three audit digests, unchanged bit primitives
+and comparison pins below. The scalar vector now identifies `c1f96807`,
+which contains its implementation and original hand calculations. The
+current test digest includes the additional phase c regressions.
+
+Repeated both GCC commands below with `$work` set to `scalar11-c-002204`
+under the assigned build directory. Both passed on the expanded suite.
+Rebuilt the temporary caller with the reviewed source and repeated the
+23,342 comparisons. Another 4,584 binary32 codes matched. For each
+exponent field 0–254, use the magnitude code with zero fraction and
+its immediate neighbors, skipping negative codes. For each code and
+its successor, test the midpoint and both adjacent doubles with both
+signs. Expect the lower code below the midpoint in magnitude, the
+upper above it and the even code on equality.
+
+Python 3.12.10 validated both 34-path exports and all 85 evidence claims.
+`check_inventories` passed in a disposable copy. Changing each scalar
+input separately invalidated the claim for the test and all four listed
+implementation files. All 65 product gaps remain open.
+
+### Phase b, 2026-12-23
+
+Focused checks ran on the working changes over `1e40530f`.
 The three paths in the stage 8 closure request match the commit. The
 [stage 8 audit](prompt_8.md) accepted `audit-raw-foundation` at
 `25cdde3577223568bddbb1369bcfe7d421814306` (receipt
@@ -54,7 +85,7 @@ restricted text or edition binding was used.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "48dbd64077f5a1e894050b4a1fed6a5c195ef76ae245df21b03e2cae179eeea2"}
+  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "3ef2a40693ad8a7aaf45a3d2feb291112ece954b1eb1ff5a1657c97fa883dad3"}
 }
 ~~~
 
@@ -87,13 +118,38 @@ Python `check_inventories` passed in a disposable copy with the new
 [edition rejection](../../tests/test_repository.py). Refreshed the
 [stage 4](prompt_4.md) shared test digest. The [coverage](../../data/coverage.json)
 and [register](../../data/evidence.json) add one project regression.
-Its revision identifies the inspected base pending the first source commit.
+The initial revision identified the inspected base pending the first source commit.
 Three build digests changed for a comment in the shared example. Their
 historical results cover only their original revisions. `check_evidence`
 passed 85 claims and detected a change to each of the five scalar inputs
 separately. All 65 product gaps remain open.
 
 ## Review
+
+### Phase c, 2026-12-23
+
+Two fresh read-only reviewers worked in parallel on `1e40530f..c1f96807`.
+The numeric review checked signed limits, exact distances for 36 requests
+at and around 12 scale midpoints, and six binary32 codes. It found
+that a collapsed range could mask a missing spacing check. Confirmed
+with separate temporary changes admitting a linear step equal to the
+endpoint gap, reducing the minimum geometric ratio to one plus three
+epsilons and allowing subnormal starts. All three passed the old suite.
+The [new cases](../../tests/README.md#synthetic-scalar-fields) check both
+sides of each limit. Each modified build now exits 1.
+
+The consumer review traced bounds, failed outputs, exact export,
+character and enumeration access, package contents and registration.
+It identified a count that could narrow to one before validation.
+Used `2^63 + 1` so the three-bit extent overflows on both host widths.
+Confirmed unchanged read and write outputs. A temporary cast to
+`uint32_t` before the span check failed the suite on the 64-bit host.
+
+Reread the prompt against the integrated 26-file diff. Both findings
+concerned test coverage. Production behavior and the stage 8 handoff
+remain unchanged.
+
+### Phase b, 2026-12-23
 
 Reread [prompt 11](../prompts/11_scalar-codecs.md) against the integrated
 diff. Two independent read-only reviews ran in parallel on the phase b
@@ -108,9 +164,9 @@ the new test with exit 1. Both focused builds above passed after the fix.
 
 ## Next action
 
-The wrapper owns the pending local checks, commit and sync. In phase c
-verify its receipt and delivered diff, review independently and pin the
-new regression to the committed source. Phase d needs clean acceptance.
+The wrapper owns the phase c checks, commit and sync. In phase d verify
+the delivered diff and clean acceptance receipt on that exact commit,
+including all five CTest entries, the offline example and regressions.
 Stage 13 exercises these operations through synthetic descriptors. Stage 74
 needs authorized definitions, independent fixtures and target math checks.
 Remote CI is deferred by owner until the promptset ends. No new sanitizer,

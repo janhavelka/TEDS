@@ -150,6 +150,17 @@ void scales() {
     request({Format::Linear, 1, 1, false, -1, 2}, 0x1p-70, 1, 1, 1);
     request({Format::Linear, 1, 1, true, 3, 1}, 3, 0, 3, 0);
     request({Format::Linear, 32, 1, false, 0, 1}, 4294967294.5, 4294967294u, 4294967294.0, -0.5);
+
+    // All four codes are distinct even on the rejected side of each spacing limit.
+    constexpr auto epsilon = std::numeric_limits<double>::epsilon();
+    constexpr auto normal = std::numeric_limits<double>::min();
+    reject({Format::Linear, 2, 1, false, 1, epsilon}, 1, Status::OutOfRange);
+    request({Format::Linear, 2, 1, false, 1, std::nextafter(epsilon, infinity)}, 1, 0, 1, 0);
+    reject({Format::Geometric, 2, 1, false, 1, 1 + 3 * epsilon}, 1, Status::OutOfRange);
+    request({Format::Geometric, 2, 1, false, 1, 1 + 4 * epsilon}, 1, 0, 1, 0);
+    reject({Format::Geometric, 2, 1, false, normal / 2, 2}, normal / 2, Status::OutOfRange);
+    request({Format::Geometric, 2, 1, false, normal, 2}, normal, 0, normal, 0);
+
     reject({Format::Linear, 3, 1, false, 0, 0}, 0, Status::InvalidArgument);
     reject({Format::Linear, 3, 1, false, 1e30, 1}, 1e30, Status::OutOfRange);
     reject({Format::Geometric, 3, 1, false, 0, 2}, 0, Status::InvalidArgument);
@@ -225,7 +236,10 @@ void characters() {
         CHECK(writeCharacter({bytes.data(), size}, 15, span, 0, 0) == Status::BufferTooSmall);
         CHECK(bytes == before);
     }
-    for (const auto bad : {Characters{0, largest, 3, 7}, Characters{maxSize - 2, 1, 3, 7}}) {
+    // The second count overflows the bit extent but would narrow to one on 32-bit hosts.
+    for (const auto bad : {Characters{0, largest, 3, 7},
+                           Characters{0, UINT64_C(0x8000000000000001), 3, 7},
+                           Characters{maxSize - 2, 1, 3, 7}}) {
         CHECK(readCharacter(input, bad, 0, value) == Status::OutOfRange && value == 99);
         CHECK(writeCharacter(output, 15, bad, 0, 0) == Status::OutOfRange && bytes == before);
     }
