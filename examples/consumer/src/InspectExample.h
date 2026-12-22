@@ -38,6 +38,7 @@ static int inspectExample() {
     if (decodePagedImage(edition, dump, {payload.data(),payload.size()}, logical).status != Status::Ok)
         return 2;
     Prefix prefix{};
+    // Accept only Ok. Even on success the prefix supplies no converted fields.
     if (inspectPrefix({edition, logical}, prefix).status != Status::Ok)
         return 3;
     // No RTD body or calibration is available. Diagnostic inspection only.

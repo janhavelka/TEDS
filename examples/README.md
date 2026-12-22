@@ -9,6 +9,11 @@ Arduino and [ESP-IDF](esp-idf/main/main.cpp) entry points.
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+The Basic and shared inspection examples accept only `Status::Ok` before
+using a result. If replacing those checks with exhaustive switches, include
+`UnsupportedFormat` and `NonFinite`. These outcomes belong to internal
+scalar conversions. None of the example entry points decodes a template.
+
 ## External CMake project
 
 The default provider uses `add_subdirectory` and links `TEDS::teds`.

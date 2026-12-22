@@ -4,6 +4,7 @@
 set(TEDS_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/../include")
 set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/BitStream.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Scalar.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/BasicTEDS.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/StorageImage.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/ReadSource.cpp"

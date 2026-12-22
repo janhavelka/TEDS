@@ -1,5 +1,29 @@
 # Native test provenance
 
+## Synthetic scalar fields
+
+[teds_scalar](test_scalar.cpp) uses original, non-normative parameters.
+Numeric fixtures start at bit 5 with low guard bits 0x11 or all ones.
+At width six the signed limits have codes 32 and 31. Shifting by five
+and preserving the high five guard bits gives `11 FC` and `F1 FB`.
+The sign of binary32 negative zero lands at bit 36, changing the fifth
+byte from A0 to B0. A signaling NaN payload of one sets bit 5 and the
+eight exponent bits at 28–35, giving `31 00 00 F0 AF`.
+
+The linear sequence −4, −2, 0, … gives codes 0 and 2 at −3 and −1.
+The geometric sequence 1, 4, 16, … gives codes 0 and 2 at 2.5 and 10.
+At 2.25 the distances are 1.25 and 1.75, so select code 0 even though
+the request exceeds 2. Both scales also test the nearest doubles on
+each side of every midpoint. With three bits and the exclusion selected,
+code 6 ends the range. Code 7 survives unchanged export.
+
+For three 3-bit characters starting at bit 6, the indices 2, 5 and 7
+contribute 0x0080, 0x0A00 and 0x7000. Adding guard bits 0x802A gives
+`AA FA`. The suite checks all shorter bit limits and byte capacities,
+including an attempt to write just the first character of a short span.
+
+## Raw foundation
+
 The fixed Basic TEDS fixture uses the public bit map in
 [IEEE interface tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/1451d4.pdf),
 printed page 8. The example is synthetic; it does not claim an assigned

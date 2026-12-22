@@ -5,7 +5,7 @@ an MCU can call the same function on the same bytes. The caller chooses how
 to obtain them, which mapping applies and which edition to interpret.
 The decoder cannot open a file, operate a chip or fetch more bytes.
 
-Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains five source files.
+Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains six source files.
 It supports bounded transfer, bit access, raw Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
@@ -114,6 +114,25 @@ unlocked data as outside 1451.4. The codec builds register images and plans
 only. The adapter reads the regions and reports lock state. Neither exposes
 a lock operation. Only the owner issues the irreversible OneWireEEPROM
 command after image verification. Tests never lock (TEDS-D037).
+
+## Internal field conversions
+
+[Scalar.h](../src/Scalar.h) separates conversion from the packed write.
+`readScalar` keeps the original code and unit ID. The caller checks the
+state before using a number. For an edit, prepare the requested code with
+`encodeUnsigned`, `encodeSigned` or `encodeReal`. For unchanged export,
+pass the retained code directly to `writeCode` with the validated width
+and exact output bit limit. The caller keeps the original padding and
+unknown spans. Each write changes one field. A future record writer must
+preflight the entire record separately.
+
+The [implementation](../src/Scalar.cpp) uses constant space. It checks
+integer requests without going through floating point. For binary32 it
+works with magnitude codes and restores the sign, including negative zero.
+For scales it searches increasing decoded values in at most 32 bisections
+and compares the final distances in field units (D066). See the
+[conversion limits](format-baseline.md#internal-scalar-limits).
+Stage 13 supplies synthetic descriptors. Edition binding belongs to stage 74.
 
 ## Planned format engine
 

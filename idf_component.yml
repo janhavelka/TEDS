@@ -36,4 +36,6 @@ files:
     - "src/BitStream.cpp"
     - "src/Prefix.cpp"
     - "src/ReadSource.cpp"
+    - "src/Scalar.cpp"
+    - "src/Scalar.h"
     - "src/StorageImage.cpp"

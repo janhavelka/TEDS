@@ -131,6 +131,35 @@ undefined code fails that template with an explicit status, which
 invalidates it and later templates while earlier ones stay valid (7.2.4).
 The raw bits are preserved, and writers reject the code (TEDS-D032).
 
+## Internal scalar limits
+
+The [internal operations](architecture.md#internal-field-conversions) have
+only [synthetic test parameters](../tests/test_scalar.cpp). They assign no
+type numbers, unit definitions, character mapping or edition semantics.
+The caller selects unsigned or two's complement (1–64 bits), binary32
+or an increasing scale (1–32 bits). An explicit flag excludes the maximum
+raw code. Reads retain that pattern as `Excluded` and other binary32
+infinities and NaNs as `NonFinite`. Only `Numeric` supplies a number.
+
+Real conversions require IEC 60559 arithmetic with at least 53 bits of
+double precision, round to nearest and gradual underflow. Linear decoding
+uses a fused multiply-add with a positive step. Geometric decoding uses
+a positive normal start times the host power function with ratio above
+one. Reject non-finite endpoints, collapsed ranges and scales too fine
+for reliable separation. With more than two linear codes, require a step
+larger than the gap below the largest endpoint magnitude. For multiple
+geometric codes require a ratio at least four double epsilons above one.
+Check target math behavior before binding production parameters.
+
+An unsupported conversion returns `UnsupportedFormat`. Non-finite
+requests and scale parameters return `NonFinite`. A finite request
+outside the usable interval returns `OutOfRange`. For a successful real
+request, `error` is the decoded value minus the request, in the supplied
+unit. Use the raw code for exact export. Character access checks the full
+declared extent, then the index and selected code. Enumeration lookup
+returns `OutOfRange` for a missing entry and leaves the original code
+available to the caller. All failures preserve outputs.
+
 ## Scalar types
 
 Clause 7.4.5 and Table 7 (pp. 32–38) define the data types:

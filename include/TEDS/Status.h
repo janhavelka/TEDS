@@ -13,7 +13,9 @@ enum class Status {
     Truncated,          ///< Required input bits or bytes are missing.
     ChecksumMismatch,   ///< Stored checksum failed verification.
     UnsupportedEdition, ///< No implementation for the supplied tag.
-    BufferTooSmall      ///< Caller supplied insufficient output capacity.
+    BufferTooSmall,     ///< Caller supplied insufficient output capacity.
+    UnsupportedFormat,  ///< No conversion for this representation or target.
+    NonFinite           ///< A numeric request or scale parameter is NaN or infinite.
 };
 
 /// Exact diagnostic for a codec operation. On failure all codec outputs are unchanged.

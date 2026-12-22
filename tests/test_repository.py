@@ -307,6 +307,12 @@ def check_inventories(base):
         regression["source"] = "IEEE1451-4"
         change(regression, "edition", "Ieee1451_4_2004", "wrong coverage edition")
         regression["source"] = "project"
+        # The synthetic conversion cases must stay independent of any edition.
+        scalar = next(r for r in rows if r["feature"] == "scalar-mechanisms")
+        scalar["source"] = "IEEE1451-4"
+        change(scalar, "edition", "Ieee1451_4_2004", "wrong coverage edition")
+        scalar["source"] = "project"
+        check_evidence(base, docs, proofs)
         change(regression["vector"], "expected", "different", "stale evidence", "record-10")
         change(regression["vector"], "test", "tests/test_reader.cpp", "wrong test identity")
         change(regression, "vector", {}, "unsupported verification")

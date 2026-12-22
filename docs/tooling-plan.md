@@ -27,7 +27,7 @@ does not change a single-configuration generator's build type.
 
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
-  It runs the foundation, reader and boundary programs and, for native
+  It runs the foundation, reader, boundary and scalar programs and, for native
   builds, the [consumer matrix](../tests/consumers.cmake). Each program
   reports failures through its exit status even with Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
@@ -52,7 +52,7 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and `TEDS_SOURCES` to BitStream, BasicTEDS,
+to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar, BasicTEDS,
 StorageImage, ReadSource and Prefix in `src` (all `.cpp`). Include
 `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
@@ -63,7 +63,7 @@ and runs `example_consumer` for each `PROVIDER` in a fresh Release tree.
 | Provider | Where the client gets TEDS |
 | --- | --- |
 | `subdirectory` (default) | `add_subdirectory` on `TEDS_ROOT` creates static `teds`. Link `TEDS::teds`, inheriting the build include root. |
-| `sources` | Include the shared list from `TEDS_ROOT`, add the five sources directly once and set the include root and C++17 on the client. |
+| `sources` | Include the shared list from `TEDS_ROOT`, add the sources directly once and set the include root and C++17 on the client. |
 | `package` | Install with `TEDS_INSTALL=ON`. In the test, use only `TEDS_PACKAGE_PREFIX` and version `0.1` with an absent source root. The imported target exposes only the prefix's `include`. |
 | `disabled` | Define `READER_DISABLED` with an absent root. Reject linked libraries, include directories or TEDS targets. The executable needs no TEDS header. |
 
@@ -99,7 +99,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 32 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
+D055 selects 34 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -109,7 +109,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ including Version.h | 9 |
-| Five portable sources under src/ | 5 |
+| Six portable sources and internal Scalar.h under src/ | 7 |
 | Under examples/ — README.md, host/basic.cpp, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 9 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,

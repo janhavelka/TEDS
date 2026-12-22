@@ -6,6 +6,7 @@ int main() {
     constexpr auto edition = teds::Edition::Ieee1451_4_2004;
     const std::uint8_t image[]{0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB};
     BasicRaw basic{};
+    // Only Ok publishes fields. Raw Basic decoding performs no scalar conversion.
     if (decodeBasicRaw({edition, {image, sizeof(image)}}, basic).status != teds::Status::Ok) return 1;
     std::printf("Synthetic raw model=%u serial=%lu Chr5 code=%u\n",
                 static_cast<unsigned>(basic.modelNumber),

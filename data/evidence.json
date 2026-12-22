@@ -1574,6 +1574,33 @@
       "review_sha256": "e6a6c535b38033a85511f357a5f07b36ce8321582fbe33625a7d651d38615fc8"
     },
     {
+      "edition": "project",
+      "role": "scalar",
+      "direction": "decode-encode",
+      "feature": "scalar-mechanisms",
+      "branch": "synthetic",
+      "coverage": "scalar-mechanisms",
+      "source": "project",
+      "locator": "TEDS-R001, TEDS-R002, TEDS-R007, TEDS-D066, TEDS-D068",
+      "interpretation": "Internal conversions preserve raw codes and compare distances in field units. No edition binding.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS hand calculation",
+        "input": "11 FC at offset 5, width 6. Geometric codes 0 to 6 starting at 1 with ratio 4.",
+        "expected": "Signed -32. Requests 2.25, 2.5 and 10 select codes 0, 0 and 2, with errors -1.25, -1.5 and 6.",
+        "negative": "Ten valid bits truncate the signed field. Excluded code 7 survives export but a request for 16384 fails.",
+        "revision": "1e40530f0989ecdb6e456c2269f6114b00bf2331",
+        "permission": "MIT",
+        "test": "tests/test_scalar.cpp",
+        "fixture": "tests/test_scalar.cpp"
+      },
+      "review_sha256": "99b435f23b8f2b4f7a47f774e21fabf0809f73990013e9071165802827ef1f59"
+    },
+    {
       "edition": "Ieee1451_4_2004",
       "role": "codec",
       "direction": "decode-encode",
@@ -1901,7 +1928,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "dcd927978d3089b41e2836932ce028634cd93901997efe4271e41ddc9c1bae96"
+      "review_sha256": "b45cf5c1068dfe5fcaeb95929a4dca4f2821f57b16c6164c0cbbfad5c8fda347"
     },
     {
       "edition": "project",
@@ -1928,7 +1955,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "9f819dd3d6816eeb39f1b95347302e6bf2a56a869976f5e1d975b5eacbd5090f"
+      "review_sha256": "cfc1caeac71ec2ecfd64a02c394ca4edafff1ea6419d91afa8978e37ca340b1f"
     },
     {
       "edition": "project",
@@ -1955,7 +1982,7 @@
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "6dee403f5d33301e86dc42c6535852d3b4d777b182a2de254187760938aa1fc9"
+      "review_sha256": "3d1b975df84cced52fc9f178fc1421b0eeb05e00590cc165c05f4f1712b05f85"
     }
   ]
 }

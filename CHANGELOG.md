@@ -4,6 +4,9 @@
 
 ### Portable library
 
+- Add internal scalar conversions with retained raw codes and signed
+  quantization error. Only synthetic fields are tested. Exhaustive
+  `Status` switches must handle `UnsupportedFormat` and `NonFinite`.
 - Add bounded bit access, raw Basic TEDS encoding and decoding, additive
   checksums, page transforms, capacity planning and a snapshot reader.
 - Pass an explicit `Edition` and `Bytes`, `Buffer` or `Bits` views to format

@@ -128,9 +128,9 @@ until explicit reconciliation of pending effects. Never replay automatically.
 
 ## Compatibility decisions
 
-Keep the five [portable sources](../cmake/TEDSSources.cmake) and
+Keep the [portable sources](../cmake/TEDSSources.cmake) and
 `TEDS::teds` independent of chip headers, GPIO, firmware and network clients.
-The replay links just those sources and standard C++17. The optional
+The raw replay needs only the original five sources and standard C++17. The optional
 `TEDS::onewire` target remains a design (D054). Preserve the current
 development API under D049–D051 and D060–D061.
 

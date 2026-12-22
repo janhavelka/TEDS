@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "b22e3fd4ceef310251c98b78a93af38b685ed20dd13283eab42fc71a1daafa41"
+      "sha256": "ac3a7cd93407fc719406111422764c899727f849d468d85d29cca697ada9d665"
     }
   },
   "exclusions": [],
@@ -68,6 +68,10 @@ codec, build or package path changed.
   ]
 }
 ~~~
+
+On 2026-12-23 [stage 11](prompt_11.md) refreshed the shared regression
+file digest after running `check_inventories` with the added synthetic
+scalar case. The stage 4 cases and acceptance revision remain unchanged.
 
 ### Subjects
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-23",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -9,6 +9,17 @@
       "test": "tests/test_foundation.cpp",
       "implementation": [
         "src/BitStream.cpp"
+      ]
+    },
+    {
+      "id": "scalar-mechanisms",
+      "status": "implemented_primitive",
+      "test": "tests/test_scalar.cpp",
+      "implementation": [
+        "src/Scalar.cpp",
+        "src/Scalar.h",
+        "src/BitStream.cpp",
+        "include/TEDS/Status.h"
       ]
     },
     {
