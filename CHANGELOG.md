@@ -1,14 +1,39 @@
 # Changelog
 
-## Unreleased
+All notable changes are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-### Portable library
+## [Unreleased]
 
+Full template codecs, hardware transport, qualified readers and a release
+remain pending.
+
+### Added
+
+- Add bounded bit access, raw Basic TEDS encoding and decoding, additive
+  checksums, page transforms, capacity planning and a snapshot reader.
 - Add internal scalar conversions with retained raw codes and signed
   quantization error. Only synthetic fields are tested. Exhaustive
   `Status` switches must handle `UnsupportedFormat` and `NonFinite`.
-- Add bounded bit access, raw Basic TEDS encoding and decoding, additive
-  checksums, page transforms, capacity planning and a snapshot reader.
+- Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
+  for the register and page checksum. Reject empty checksum verification
+  and overlapping multi-page transforms. Empty checksum generation returns zero.
+- Run CTest and the Python checkout checks with `python scripts/test_host.py`
+  after building the host tests.
+- Generate `TEDS/Version.h` from `library.json`. Preserve the full prerelease
+  string in `teds::VERSION` and check installed CMake version requests.
+- Test four CMake consumer modes, a literal DS2430A image, metadata and
+  sizing failures, strict native and 32-bit builds, Clang, sanitizers,
+  API documentation, Arduino ESP32-S3 and four ESP-IDF targets.
+- Link coverage, source revisions, template IDs and common-function topics
+  to the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json).
+  Check stale references and unsupported claims in the source checkout.
+- Record the [standards findings](https://github.com/janhavelka/TEDS/blob/main/docs/audit-2026-12-16-standards.md),
+  template inventory, memory budgets and integration contracts.
+
+### Changed
+
 - Pass an explicit `Edition` and `Bytes`, `Buffer` or `Bits` views to format
   operations. Check `.status` on the `CodecResult` returned by Basic,
   prefix and page calls.
@@ -16,35 +41,13 @@
   returns `BufferTooSmall`. Short input returns `Truncated`.
 - Stop at bit 14 for special first values. Both prefix inspectors preserve
   the raw template ID and flag values outside 25–43.
-- Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
-  for the register and page checksum. Reject empty checksum verification
-  and overlapping multi-page transforms. Empty checksum generation returns zero.
 - Rebuild consumers together. `ReadSource` adds an optional trailing `check`
   callback. `CapacityPlan` adds `freePartialBits` and `physicalBytesRequired`.
   Check all `[[nodiscard]]` results.
-
-### Packaging and verification
-
-- Run CTest and the Python checkout checks with `python scripts/test_host.py`
-  after building the host tests.
-- Generate `TEDS/Version.h` from `library.json`. Preserve the full prerelease
-  string in `teds::VERSION` and check installed CMake version requests.
 - Install only exported headers. Validate the PlatformIO and ESP-IDF
   archives against the source inventory and report both SHA-256 digests.
-- Test four CMake consumer modes, a literal DS2430A image, metadata and
-  sizing failures, strict native and 32-bit builds, Clang, sanitizers,
-  API documentation, Arduino ESP32-S3 and four ESP-IDF targets.
-
-### Standards and implementation plan
-
-- Link coverage, source revisions, template IDs and common-function topics
-  to the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json).
-  Check stale references and unsupported claims in the source checkout.
-- Record the [standards findings](https://github.com/janhavelka/TEDS/blob/main/docs/audit-2026-12-16-standards.md),
-  template inventory, memory budgets and integration contracts.
 - Complete the [preparation review](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/AUDIT.md)
   and consolidate development work into one 77-stage sequence. Check
   evidence for template branches, edition parity, maintenance and CI.
 
-Full template codecs, hardware transport, qualified readers and a release
-remain pending.
+[Unreleased]: https://github.com/janhavelka/TEDS/tree/main
