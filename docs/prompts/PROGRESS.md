@@ -16,7 +16,7 @@ stable even where a later addition appears earlier in the sequence.
 | [7](7_raw-image-safety.md) | Preserve raw images and prove physical capacity arithmetic | COMPLETE [report](../reports/prompt_7.md) |
 | [8](8_audit-raw-foundation.md) | Review offline robustness and fault coverage | COMPLETE [report](../reports/prompt_8.md) |
 | [11](11_scalar-codecs.md) | Build bounded scalar conversion mechanisms | COMPLETE [report](../reports/prompt_11.md) |
-| [12](12_section-grammar.md) | Build bounded section traversal mechanisms | PARTIAL [report](../reports/prompt_12.md) |
+| [12](12_section-grammar.md) | Build bounded section traversal mechanisms | COMPLETE [report](../reports/prompt_12.md) |
 | [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | NOT_STARTED |
 | [9](9_mixed-mode-evidence.md) | Resolve the shared IEEE 1451.4-2004 grammar | NOT_STARTED |
 | [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | NOT_STARTED |

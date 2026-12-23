@@ -3,13 +3,39 @@
 | Field | Value |
 | --- | --- |
 | Stage | 12 |
-| Status | PARTIAL |
-| Revision | ffa790c15f1be47c8d9a6081de14cb43ce0f1142 |
+| Status | COMPLETE |
+| Revision | 5ff91d9e6cffa29f19b19f741927468f212c1d4e |
 | Outputs | `section-traversal` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, local acceptance, 2026-12-24
+
+The wrapper verified main and origin/main at `5ff91d9e`. Clean acceptance
+receipt `20261224-002735-acceptance-94296` passed 9/9 on that commit.
+CMake 4.0.1 and Ninja 1.12.1 used MinGW GCC 15.1.0 in C++17 Release
+with warnings as errors, exceptions and RTTI disabled. CTest passed 6/6
+including `teds_sections` and `teds_consumers`. The offline example reported
+model 9029, serial 11259375, Chr5 code 18 and 84 free bytes. Git whitespace,
+prompt selection, repository checks (2,031 local links), 795 prompt checks
+and repository regressions passed.
+
+Separately, `python -B tests/test_host_runner.py` passed with Python 3.12.10.
+Doxygen 1.13.2 passed using the command below. Both 36-path manifests and
+the section test digest matched. The vector stays pinned to its original
+fixture at `ffa790c1`. All 65 product gaps remain open.
+
+Ran `python -B "$work/sweep.py"` in the checkout with `$work` set to
+`sections12-d-002735` under the temporary build directory. The probe linked
+the [test rules](../../tests/test_sections.cpp) against the accepted Release
+`libteds.a`. It crossed 0–40 meaningful bits, both padding patterns,
+0–5 section slots and 0–15 work units. A separate Python calculation
+charged each operation before checking the required span. All 7,872 cases
+matched on status, coordinates, next bit, accepted count and callback
+counts. Input stayed unchanged. Only the two exact 39-bit cases with
+both budgets sufficient completed.
 
 ### Phase c, 2026-12-24
 
@@ -18,7 +44,7 @@ request `20261224-000705`. Native receipt `20261224-001624-native-39960`
 passed 8/8 on the working changes over `56ca157b` before commit. The
 [Release checks](../prompts/VERIFICATION.md#native-code-and-consumers)
 used CMake 4.0.1 and MinGW GCC 15.1.0. CTest passed 6/6 including
-`teds_sections` and `teds_consumers`. Clean acceptance remains pending.
+`teds_sections` and `teds_consumers`. Clean acceptance followed in phase d.
 
 Rechecked the stage 8 receipt, three audit digests, bit reader, raw prefix
 and comparison pins below. The vector now names `ffa790c1`, which contains
@@ -110,6 +136,23 @@ Refreshed the [stage 4](prompt_4.md) shared test digest.
 
 ## Review
 
+### Phase d, 2026-12-24
+
+All four paths in request `20261224-002206` match commit `5ff91d9e`.
+Native receipt `20261224-002707-native-92492` passed 8/8 on the working
+changes over `ffa790c1`, including a rebuild of the section test and
+CTest 6/6. Only the budget assertions changed in that test.
+
+Two fresh read-only reviewers worked in parallel on `56ca157b..5ff91d9e`.
+The traversal reviewer independently checked all budget rows, bit cuts
+and unknown tails. The writer reviewer verified all short capacities,
+both starting images, the unaligned 64-bit write, package boundaries
+and evidence digests. Neither found an acceptance defect. Reread
+[prompt 12](../prompts/12_section-grammar.md) against the integrated
+changes and verified the combined limits above. Rechecked the stage 8
+receipt, three audit digests, unchanged bit and prefix code and all
+comparison pins. No repair or earlier evidence update was needed.
+
 ### Phase c, 2026-12-24
 
 Two fresh read-only reviewers worked in parallel on `56ca157b..ffa790c1`.
@@ -147,10 +190,9 @@ clearing each caused exit 1. No production behavior changed after review.
 
 ## Next action
 
-The wrapper owns native checks, commit and sync for the phase c changes.
-Phase d must verify those paths and receipts and pass clean acceptance
-on the committed revision before closing this stage. Stage 13
-will integrate synthetic descriptors. Stage 75 needs authorized rules and
+The wrapper owns the closure commit and sync. [Stage 13](../prompts/13_descriptor-runtime.md)
+will integrate synthetic descriptors and retest body offsets, limits and
+publication on failure. Stage 75 needs authorized rules and
 independent fixtures. Remote CI is deferred by owner until the promptset
 ends. Run the [workflow jobs](../../.github/workflows/ci.yml) on the
 synchronized candidate then. No new sanitizer, 32-bit, Clang, distribution,
