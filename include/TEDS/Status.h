@@ -15,10 +15,15 @@ enum class Status {
     UnsupportedEdition, ///< No implementation for the supplied tag.
     BufferTooSmall,     ///< Caller supplied insufficient output capacity.
     UnsupportedFormat,  ///< No conversion for this representation or target.
-    NonFinite           ///< A numeric request or scale parameter is NaN or infinite.
+    NonFinite,          ///< A numeric request or scale parameter is NaN or infinite.
+    UnsupportedContent, ///< No supported interpretation at the current boundary.
+    Malformed,          ///< Input violates a structural or ordering rule.
+    LimitExceeded       ///< Caller-defined processing budget exhausted.
 };
 
-/// Exact diagnostic for a codec operation. On failure all codec outputs are unchanged.
+/// Exact diagnostic for a codec operation. Failed raw operations, complete
+/// decodes and writes preserve outputs. A section inspection can retain
+/// earlier validated sections on failure. Its record remains incomplete.
 /// Success and errors outside a specific field or block have no location.
 struct CodecResult {
     /// Sentinel for each absent or unrepresentable coordinate.

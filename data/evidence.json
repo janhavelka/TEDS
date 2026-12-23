@@ -1598,7 +1598,34 @@
         "test": "tests/test_scalar.cpp",
         "fixture": "tests/test_scalar.cpp"
       },
-      "review_sha256": "7de5b2e01b00ed2ab8350f6e4479bf0cbbe459b0b409c12ae902f5ce3d016336"
+      "review_sha256": "be7cd194ee13cfbe2971c2acf16480b7f27a01bffee4df81c82b6f8b94abbe2b"
+    },
+    {
+      "edition": "project",
+      "role": "framing",
+      "direction": "read-write",
+      "feature": "section-traversal",
+      "branch": "synthetic",
+      "coverage": "section-traversal",
+      "source": "project",
+      "locator": "TEDS-R002, TEDS-R007, TEDS-R020, TEDS-D070",
+      "interpretation": "Bound framing and body handoffs separately. Retain opaque spans and stop before unknown lengths. No edition binding.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS hand calculation",
+        "input": "6B DA DA FA F3 at bit 3, 39 meaningful bits. Write framing over 03 58 C0 F8 81.",
+        "expected": "Sections end at 15, 24, 33, 36 and 39. Retain opaque bits 27 through 32. Framing writes recover all five bytes.",
+        "negative": "Omitting the second body stops at 22. A 38-bit write fails at 36 without changing any byte.",
+        "revision": "56ca157b34f1a19d21b3b62253c8eebab07d3ad7",
+        "permission": "MIT",
+        "test": "tests/test_sections.cpp",
+        "fixture": "tests/test_sections.cpp"
+      },
+      "review_sha256": "5c28b53986441dda930659724cf34c204aab3caf70e786f0564cb103f5c7bc43"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1928,7 +1955,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "b45cf5c1068dfe5fcaeb95929a4dca4f2821f57b16c6164c0cbbfad5c8fda347"
+      "review_sha256": "1510e3aa0aa59806f5c6b955695e5a811228c2fbf3da64a570f90ca06e222e3e"
     },
     {
       "edition": "project",
@@ -1955,7 +1982,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "cfc1caeac71ec2ecfd64a02c394ca4edafff1ea6419d91afa8978e37ca340b1f"
+      "review_sha256": "05bd30ce4d2a125685266ff917c522947b7455042b0dd60fcf0f2e08b0875b74"
     },
     {
       "edition": "project",
@@ -1982,7 +2009,7 @@
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "3d1b975df84cced52fc9f178fc1421b0eeb05e00590cc165c05f4f1712b05f85"
+      "review_sha256": "03ee4e3b750690cecbde81251ab302f24ec4e6ce5cbb3e1e37fe1e6e397ec940"
     }
   ]
 }

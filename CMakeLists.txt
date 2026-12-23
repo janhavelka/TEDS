@@ -83,6 +83,10 @@ if(TEDS_BUILD_TESTS)
     target_include_directories(teds_scalar_tests PRIVATE src)
     target_link_libraries(teds_scalar_tests PRIVATE TEDS::teds)
     add_test(NAME teds_scalar COMMAND teds_scalar_tests)
+    add_executable(teds_section_tests tests/test_sections.cpp)
+    target_include_directories(teds_section_tests PRIVATE src)
+    target_link_libraries(teds_section_tests PRIVATE TEDS::teds)
+    add_test(NAME teds_sections COMMAND teds_section_tests)
     if(NOT CMAKE_CROSSCOMPILING)
         add_test(NAME teds_consumers COMMAND "${CMAKE_COMMAND}"
             "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/consumers"

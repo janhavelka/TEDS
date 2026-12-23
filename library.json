@@ -70,6 +70,8 @@
       "src/ReadSource.cpp",
       "src/Scalar.cpp",
       "src/Scalar.h",
+      "src/Sections.cpp",
+      "src/Sections.h",
       "src/StorageImage.cpp"
     ]
   }

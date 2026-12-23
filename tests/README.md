@@ -1,5 +1,27 @@
 # Native test provenance
 
+## Synthetic section traversal
+
+[teds_sections](test_sections.cpp) uses invented three-bit markers, four-bit
+IDs and mock bodies. Count bits from zero, low bit first. For the literal
+`6B DA DA FA F3`, bit 39 and bits 0–2 are guards.
+
+| Start | Framing values | Body start | Body | Next |
+| ---: | --- | ---: | --- | ---: |
+| 3 | 5, ID 9 | 10 | 22 in five bits | 15 |
+| 15 | 5, ID 6 | 22 | 3 in two bits | 24 |
+| 24 | 2 | 27 | Six opaque ones | 33 |
+| 33 | 1 | 36 | Empty | 36 |
+| 36 | 7 | 39 | Exact end | 39 |
+
+With just guards and bodies the bytes are `03 58 C0 F8 81`. Setting
+all framing bits gives `FB DB FF FF FF`. For either starting image,
+place 5, 9, 5, 6, 2, 1 and 7 at bits 3, 6, 15, 18, 24, 33 and 36.
+Five dispatches, seven framing reads and three body calls cost 15 units.
+Changing byte index 2 to E6 repeats ID 9. Omitting ID 6 stops at 22 even
+when the remaining bits look like an ending. A marker of 6 stops before
+an ID of unknown width. None of these rules defines a publication layout.
+
 ## Synthetic scalar fields
 
 [teds_scalar](test_scalar.cpp) uses original, non-normative parameters.

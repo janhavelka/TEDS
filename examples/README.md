@@ -11,8 +11,10 @@ unpacked package root. The distribution checks need a Git checkout.
 
 The Basic and shared inspection examples accept only `Status::Ok` before
 using a result. If replacing those checks with exhaustive switches, include
-`UnsupportedFormat` and `NonFinite`. These outcomes belong to internal
-scalar conversions. None of the example entry points decodes a template.
+`UnsupportedFormat` and `NonFinite` for scalar conversions, plus
+`UnsupportedContent`, `Malformed` and `LimitExceeded` for section
+inspection. These mechanisms are internal. None of the example entry
+points decodes a template.
 
 ## External CMake project
 

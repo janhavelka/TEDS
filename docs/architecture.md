@@ -5,7 +5,7 @@ an MCU can call the same function on the same bytes. The caller chooses how
 to obtain them, which mapping applies and which edition to interpret.
 The decoder cannot open a file, operate a chip or fetch more bytes.
 
-Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains six source files.
+Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains seven source files.
 It supports bounded transfer, bit access, raw Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
@@ -133,6 +133,38 @@ For scales it searches increasing decoded values in at most 32 bisections
 and compares the final distances in field units (D066). See the
 [conversion limits](format-baseline.md#internal-scalar-limits).
 Stage 13 supplies synthetic descriptors. Edition binding belongs to stage 74.
+
+## Internal section traversal
+
+[`sections::inspect`](../src/Sections.h) starts at a caller-selected bit in
+one immutable `Bits` view. The framing rule reads complete fields through
+`Framing` and returns a kind and action. The [loop](../src/Sections.cpp)
+checks each next state before handing off a body or skipping a known
+opaque span. The handler starts after dispatch and returns an absolute
+next position and a body length. Both must agree within the view.
+
+The optional acceptance callback sees only complete sections. It can
+retain their start, body and exclusive end positions while the caller
+keeps the original bytes alive. An opaque body occupies `[body, next)`.
+If the next width is unknown, the loop stops there. The caller retains
+`[last.next, validBits)` without searching for another marker. The returned
+count excludes a failed section. Its diagnostic can identify a field
+inside a body even though the entire body remains uncommitted (D063).
+
+The caller supplies two limits (D070). One section slot covers one
+dispatch, including an opaque span or the exact ending. Charge one work
+unit before each dispatch, framing field read (1–64 bits) and body call.
+Even an empty body needs framing progress. No section can trigger more
+than one acceptance callback. The loop needs constant space. Callbacks
+are trusted synchronous code and must bound their own work and storage.
+Stage 13 owns the descriptor budget and complete decode transaction.
+
+`writeFraming` checks the entire ordered field list before writing any
+bits. The list must stay readable, stable and disjoint from the destination.
+Each field costs at most 64 bit writes. Bodies, gaps and padding stay
+intact. A record writer still needs to preflight its bodies and ordering.
+Only [synthetic rules](../tests/test_sections.cpp) exercise this mechanism.
+Stage 75 owns the edition rules. The raw prefix uses no callbacks.
 
 ## Planned format engine
 

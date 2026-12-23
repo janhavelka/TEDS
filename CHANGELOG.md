@@ -16,6 +16,9 @@ remain pending.
 - Add internal scalar conversions with retained raw codes and signed
   quantization error. Only synthetic fields are tested. Exhaustive
   `Status` switches must handle `UnsupportedFormat` and `NonFinite`.
+- Add internal section inspection and preflight framing writes for
+  synthetic rules. Exhaustive `Status` switches must also handle
+  `UnsupportedContent`, `Malformed` and `LimitExceeded`.
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
   for the register and page checksum. Reject empty checksum verification
   and overlapping multi-page transforms. Empty checksum generation returns zero.
