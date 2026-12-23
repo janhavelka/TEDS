@@ -153,13 +153,25 @@ void unknownAndRepeat() {
 }
 
 void limits() {
-    constexpr std::size_t stops[]{3, 3, 6, 10, 15, 15, 18, 22, 24, 24, 33, 33, 36, 36, 36};
+    // Each row starts before dispatch, then before each field and any body.
+    struct BudgetStop {
+        std::size_t bit, dispatches, bodies, accepted;
+    };
+    constexpr BudgetStop stops[]{
+        {3, 0, 0, 0}, {3, 1, 0, 0}, {6, 1, 0, 0}, {10, 1, 0, 0},
+        {15, 1, 1, 1}, {15, 2, 1, 1}, {18, 2, 1, 1}, {22, 2, 1, 1},
+        {24, 2, 2, 2}, {24, 3, 2, 2},
+        {33, 3, 2, 3}, {33, 4, 2, 3}, {36, 4, 2, 3},
+        {36, 4, 3, 4}, {36, 5, 3, 4}
+    };
+    static_assert(std::size(stops) == exact.work);
     for (std::size_t work = 0; work < exact.work; ++work) {
         Trace trace{};
         const auto r = run(trace, original, 39, {maxSize, work});
-        CHECK(r.result.status == Status::LimitExceeded && r.result.bitOffset == stops[work]);
-        CHECK(r.last.next == stops[work] && r.result.index == r.count);
-        CHECK(trace.dispatches + trace.bodies <= work);
+        const auto [bit, dispatches, bodies, accepted] = stops[work];
+        CHECK(r.result.status == Status::LimitExceeded && r.result.bitOffset == bit);
+        CHECK(r.last.next == bit && r.result.index == accepted && r.count == accepted);
+        CHECK(trace.dispatches == dispatches && trace.bodies == bodies);
     }
     for (std::size_t count = 0; count < exact.sections; ++count) {
         Trace trace{};

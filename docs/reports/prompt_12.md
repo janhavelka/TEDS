@@ -4,16 +4,38 @@
 | --- | --- |
 | Stage | 12 |
 | Status | PARTIAL |
-| Revision | 56ca157b34f1a19d21b3b62253c8eebab07d3ad7 |
+| Revision | ffa790c15f1be47c8d9a6081de14cb43ce0f1142 |
 | Outputs | `section-traversal` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, 2026-12-24
+
+The wrapper synchronized `ffa790c1` with origin/main. All 24 paths match
+request `20261224-000705`. Native receipt `20261224-001624-native-39960`
+passed 8/8 on the working changes over `56ca157b` before commit. The
+[Release checks](../prompts/VERIFICATION.md#native-code-and-consumers)
+used CMake 4.0.1 and MinGW GCC 15.1.0. CTest passed 6/6 including
+`teds_sections` and `teds_consumers`. Clean acceptance remains pending.
+
+Rechecked the stage 8 receipt, three audit digests, bit reader, raw prefix
+and comparison pins below. The vector now names `ffa790c1`, which contains
+the fixture and implementation. Its review digest and the local test digest
+include the additional budget assertions over that commit.
+
+Repeated the focused GCC build and test below in `sections12-c-002206`
+before and after the test change. Both passed. Python 3.12.10 extracted
+the seven fields from the little-endian fixture, counted each operation
+and matched all 15 budget stops and callback counts. `validate_exports`
+matched both 36-path lists. `check_evidence` passed 86 claims and rejected
+the previous vector revision with the new digest. All 65 gaps remain open.
+
 ### Phase b, 2026-12-24
 
-Focused results cover the working changes over the revision above. The
+Focused results cover working changes over
+`56ca157b34f1a19d21b3b62253c8eebab07d3ad7`. The
 wrapper supplied clean main at origin/main. The three stage 11 closure
 paths match `c14afd2`. The following commit changed only the changelog.
 
@@ -37,7 +59,7 @@ driver, private input or edition rule was used.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_sections.cpp", "sha256": "24ec6940e8f12e37bf7f839037d7075846393d6faefb4b33e8558d191583c69c"}
+  "local": {"result": "PASS", "path": "tests/test_sections.cpp", "sha256": "c736ea819fe9bd8de7ea6ac92cafe78456aa7e8962077320766fff43ac8dec21"}
 }
 ~~~
 
@@ -88,6 +110,26 @@ Refreshed the [stage 4](prompt_4.md) shared test digest.
 
 ## Review
 
+### Phase c, 2026-12-24
+
+Two fresh read-only reviewers worked in parallel on `56ca157b..ffa790c1`.
+The traversal reviewer reconstructed the section extents, cut positions,
+unknown stops and work limits. The writer and consumer reviewer reproduced
+both framing images, all 39 short writes and the unaligned 64-bit result,
+and checked package registration and edition isolation. Neither found a
+production defect.
+
+The traversal reviewer flagged the loose callback bound in
+[`limits`](../../tests/test_sections.cpp). In separate temporary builds,
+calling the body before checking its budget or allowing a later dispatch
+with zero work left the stop offsets unchanged. Both passed the old test.
+The revised test checks dispatches, body calls and accepted sections at
+each budget. Both variants now exit 1, as do the four phase b mutations.
+Reread the prompt against the integrated diff. No production change or
+earlier consumer evidence needs revision.
+
+### Phase b, 2026-12-24
+
 Reread [prompt 12](../prompts/12_section-grammar.md) against the integrated
 diff. Two independent read-only reviewers worked in parallel on the
 phase b sources over `56ca157b`. Both reproduced the fixture and found
@@ -105,9 +147,9 @@ clearing each caused exit 1. No production behavior changed after review.
 
 ## Next action
 
-The wrapper owns native checks, commit and sync. Phase c must verify the
-receipt and committed diff, pin the vector to its source commit and
-repeat independent review. Phase d requires clean acceptance. Stage 13
+The wrapper owns native checks, commit and sync for the phase c changes.
+Phase d must verify those paths and receipts and pass clean acceptance
+on the committed revision before closing this stage. Stage 13
 will integrate synthetic descriptors. Stage 75 needs authorized rules and
 independent fixtures. Remote CI is deferred by owner until the promptset
 ends. Run the [workflow jobs](../../.github/workflows/ci.yml) on the

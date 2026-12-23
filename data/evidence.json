@@ -1620,12 +1620,12 @@
         "input": "6B DA DA FA F3 at bit 3, 39 meaningful bits. Write framing over 03 58 C0 F8 81.",
         "expected": "Sections end at 15, 24, 33, 36 and 39. Retain opaque bits 27 through 32. Framing writes recover all five bytes.",
         "negative": "Omitting the second body stops at 22. A 38-bit write fails at 36 without changing any byte.",
-        "revision": "56ca157b34f1a19d21b3b62253c8eebab07d3ad7",
+        "revision": "ffa790c15f1be47c8d9a6081de14cb43ce0f1142",
         "permission": "MIT",
         "test": "tests/test_sections.cpp",
         "fixture": "tests/test_sections.cpp"
       },
-      "review_sha256": "5c28b53986441dda930659724cf34c204aab3caf70e786f0564cb103f5c7bc43"
+      "review_sha256": "0cce5237490ec308740d6e2ba2ee08b3cdc8ed5c9624023772c59627d9fe966c"
     },
     {
       "edition": "Ieee1451_4_2004",
