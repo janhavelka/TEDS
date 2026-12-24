@@ -19,6 +19,8 @@ remain pending.
 - Add internal section inspection and preflight framing writes for
   synthetic rules. Exhaustive `Status` switches must also handle
   `UnsupportedContent`, `Malformed` and `LimitExceeded`.
+- Add internal Descriptor v1 and DecodedResult v1 with bounded sizing,
+  inspection, decode and body encoding. Only synthetic layouts are tested.
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
   for the register and page checksum. Reject empty checksum verification
   and overlapping multi-page transforms. Empty checksum generation returns zero.

@@ -307,8 +307,8 @@ def check_inventories(base):
         regression["source"] = "IEEE1451-4"
         change(regression, "edition", "Ieee1451_4_2004", "wrong coverage edition")
         regression["source"] = "project"
-        # Neither synthetic mechanism establishes an edition binding.
-        for feature in ("scalar-mechanisms", "section-traversal"):
+        # Synthetic mechanisms cannot establish an edition binding.
+        for feature in ("scalar-mechanisms", "section-traversal", "descriptor-runtime"):
             synthetic = next(r for r in rows if r["feature"] == feature)
             synthetic["source"] = "IEEE1451-4"
             change(synthetic, "edition", "Ieee1451_4_2004", "wrong coverage edition")

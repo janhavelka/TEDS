@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "6cda3b0ff18535998b31847fbdea3c15721b918ddf92f698051b8a56e6f00816"
+      "sha256": "47c906bfd19f1d65cad1f6c61cf1ec2f85cd335f471e0145b009ac3952bf8152"
     }
   },
   "exclusions": [],
@@ -76,6 +76,9 @@ scalar case. The stage 4 cases and acceptance revision remain unchanged.
 On 2026-12-24 [stage 12](prompt_12.md) reran `check_inventories` and
 refreshed the same digest. The edition rejection now covers both synthetic
 mechanisms. The original audit still covers only its recorded revision.
+
+On 2026-12-25 [stage 13](prompt_13.md) extended the same rejection to
+the synthetic descriptor runtime and refreshed the shared test digest.
 
 ### Subjects
 

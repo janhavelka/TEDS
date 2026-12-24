@@ -21,9 +21,10 @@ enum class Status {
     LimitExceeded       ///< Caller-defined processing budget exhausted.
 };
 
-/// Exact diagnostic for a codec operation. Failed raw operations, complete
-/// decodes and writes preserve outputs. A section inspection can retain
-/// earlier validated sections on failure. Its record remains incomplete.
+/// Exact diagnostic for a codec operation. Failed raw operations, single
+/// template and complete record decodes, and writes preserve outputs.
+/// Record inspection commits validated sections only. A later error keeps
+/// those sections and marks the record incomplete. Discard working scratch.
 /// Success and errors outside a specific field or block have no location.
 struct CodecResult {
     /// Sentinel for each absent or unrepresentable coordinate.

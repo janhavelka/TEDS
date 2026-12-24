@@ -1598,7 +1598,7 @@
         "test": "tests/test_scalar.cpp",
         "fixture": "tests/test_scalar.cpp"
       },
-      "review_sha256": "be7cd194ee13cfbe2971c2acf16480b7f27a01bffee4df81c82b6f8b94abbe2b"
+      "review_sha256": "59591a98caadcc320d487964fa2ec57de80e77cb58aba52de77fb7c01fa2ad50"
     },
     {
       "edition": "project",
@@ -1625,7 +1625,34 @@
         "test": "tests/test_sections.cpp",
         "fixture": "tests/test_sections.cpp"
       },
-      "review_sha256": "0cce5237490ec308740d6e2ba2ee08b3cdc8ed5c9624023772c59627d9fe966c"
+      "review_sha256": "ca16d569cd6775f2364fe0cca9ae19f1d245ccf9d40c92539d06f514e8a6da12"
+    },
+    {
+      "edition": "project",
+      "role": "descriptor",
+      "direction": "decode-encode",
+      "feature": "descriptor-runtime",
+      "branch": "synthetic",
+      "coverage": "descriptor-runtime",
+      "source": "project",
+      "locator": "TEDS-R001, TEDS-R002, TEDS-R005, TEDS-R007, TEDS-R010, TEDS-D071",
+      "interpretation": "One bounded body traversal with immutable definitions and transactional output. No edition binding.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS hand calculation",
+        "input": "A5 3A FA A2 B3 AB, 42 bits. Write the first body at bit 2 over 01 00 8A A2 B3 AB.",
+        "expected": "12 fields, six paths. Bodies end at 23 and 35. Code 7 gives 10 at bit 11 and an exclusion at bit 20. Recover all six bytes.",
+        "negative": "Omission leaves 40 opaque bits. A 13-bit view truncates field 8 at bit 11. Reject a request for excluded 7.",
+        "revision": "e711ac65fbad080f9d78380ef5b482162c7e6c5c",
+        "permission": "MIT",
+        "test": "tests/test_descriptor.cpp",
+        "fixture": "tests/test_descriptor.cpp"
+      },
+      "review_sha256": "d0fa10009a79e418c02e9570131ff2b27456a1fcbb3a361ba9fbfd0590aaf8fb"
     },
     {
       "edition": "Ieee1451_4_2004",

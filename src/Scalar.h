@@ -26,6 +26,11 @@ struct Scalar {
     double error{};       // decoded minus requested in field units, zero on read
 };
 
+/// Validate a descriptor type even when its branch is inactive.
+[[nodiscard]] Status checkField(Field field) noexcept;
+/// Interpret a width-checked code of a validated type, including assignments.
+Scalar interpret(Field field, std::uint64_t raw) noexcept;
+
 /// Read a complete field, retaining excluded and non-finite codes without
 /// interpreting them as numbers. Missing backing or meaningful bits truncate.
 [[nodiscard]] Status readScalar(Bits input, std::size_t offset, Field field, Scalar& out) noexcept;

@@ -55,6 +55,8 @@ std::uint64_t lastIndex(Field field) noexcept {
     return mask(field.width) - (field.excludeMax ? 1u : 0u);
 }
 
+} // namespace
+
 Status checkField(Field field) noexcept {
     if (!validWidth(field.width)) return Status::InvalidArgument;
     if (field.format == Format::Unsigned || field.format == Format::TwosComplement)
@@ -89,6 +91,7 @@ Status checkField(Field field) noexcept {
     return end > field.start ? Status::Ok : Status::OutOfRange;
 }
 
+namespace {
 bool excluded(Field field, std::uint64_t code) noexcept {
     return field.excludeMax && code == mask(field.width);
 }
@@ -135,6 +138,11 @@ Status readScalar(Bits input, std::size_t offset, Field field, Scalar& out) noex
     std::uint64_t raw{};
     status = readUnsigned(input.bytes, offset, field.width, raw);
     if (status != Status::Ok) return status;
+    out = interpret(field, raw);
+    return Status::Ok;
+}
+
+Scalar interpret(Field field, std::uint64_t raw) noexcept {
     Scalar next{raw, field.unit, State::Numeric};
     if (excluded(field, raw)) {
         next.state = State::Excluded;
@@ -152,8 +160,7 @@ Status readScalar(Bits input, std::size_t offset, Field field, Scalar& out) noex
     } else if (field.format != Format::Unsigned) {
         next.real = decoded(field, raw);
     }
-    out = next;
-    return Status::Ok;
+    return next;
 }
 
 Status encodeUnsigned(Field field, std::uint64_t value, Scalar& out) noexcept {

@@ -34,6 +34,8 @@ files:
     - "library.json"
     - "src/BasicTEDS.cpp"
     - "src/BitStream.cpp"
+    - "src/Descriptor.cpp"
+    - "src/Descriptor.h"
     - "src/Prefix.cpp"
     - "src/ReadSource.cpp"
     - "src/Scalar.cpp"

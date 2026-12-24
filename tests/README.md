@@ -1,5 +1,37 @@
 # Native test provenance
 
+## Synthetic descriptor catalogue
+
+[teds_descriptor](test_descriptor.cpp) uses an invented two-bit marker.
+One selects a body, two skips three opaque bits and three ends the view.
+All codes are LSB first. The tags, owners, unit and meaning IDs carry no
+publication semantics. The example digest covers the UTF-8 test declarations
+from `constexpr std::uint32_t units` up to but excluding
+`constexpr Descriptor definition`, with LF endings.
+
+For `A5 3A FA A2 B3 AB` use the low 42 bits. Start the two bodies after
+markers at bits 0 and 23. Both select case 1 with meaning 88. The outer
+and inner counts have width two. Each inner item assigns code 1 without
+reading a bit, then reads three bits scaled by −4 + 2 × code in unit 200.
+
+| Start | Width | Value or operation |
+| ---: | ---: | --- |
+| 2, 4, 6 | 2 each | Case 1, outer count 2, first inner count 2 |
+| 8, 11 | 3 each | Codes 2 and 7 give 0 and 10 |
+| 14 | 2 | Second inner count 0 |
+| 16, 20 | 4, 3 | Skip a full word, then excluded code 7 |
+| 25, 27 | 2 each | Case 1, outer count 0 |
+| 29, 32 | 3, 3 | Skip to bit 32, then ordinary code 3 |
+| 35, 37, 40 | 2, 3, 2 | Opaque marker, code 5, end |
+
+The bodies use 18 and 6 work units, 9 and 3 property slots, 5 and 1
+path nodes. The four markers and two body calls cost ten framing units
+including dispatch. Omission stops at bit 2. A 13-bit view ends inside
+field 8 at bit 11. Writing the first body over `01 00 8A A2 B3 AB`
+recovers the original. A request for 1 ties between codes 2 and 3,
+giving code 2 with error −1. In case 0 the two three-bit codes 1 and 2
+follow the two-bit case at bit 2. From `FF FF` this gives `13 FD`.
+
 ## Synthetic section traversal
 
 [teds_sections](test_sections.cpp) uses invented three-bit markers, four-bit

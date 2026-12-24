@@ -41,7 +41,8 @@ BUILD_INPUTS = {
                            *IDF_CLIENT),
 }
 PROJECT_FEATURES = {*BUILD_INPUTS, "bit-io", "scalar-mechanisms", "section-traversal",
-                    "bounded-read-snapshot", "snapshot-owner-check", "consumer-target-builds"}
+                    "descriptor-runtime", "bounded-read-snapshot", "snapshot-owner-check",
+                    "consumer-target-builds"}
 
 # Keep role-specific gaps visible even when a sibling branch has a fresh digest.
 # Replace a route only with the corresponding implementation or qualification check.

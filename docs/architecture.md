@@ -5,7 +5,7 @@ an MCU can call the same function on the same bytes. The caller chooses how
 to obtain them, which mapping applies and which edition to interpret.
 The decoder cannot open a file, operate a chip or fetch more bytes.
 
-Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains seven source files.
+Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains eight source files.
 It supports bounded transfer, bit access, raw Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
@@ -165,6 +165,98 @@ Each field costs at most 64 bit writes. Bodies, gaps and padding stay
 intact. A record writer still needs to preflight its bodies and ordering.
 Only [synthetic rules](../tests/test_sections.cpp) exercise this mechanism.
 Stage 75 owns the edition rules. The raw prefix uses no callbacks.
+
+## Internal descriptor runtime
+
+[Descriptor v1](../src/Descriptor.h) and [its traversal](../src/Descriptor.cpp)
+are the internal body interface. Only the [test catalogue](../tests/test_descriptor.cpp)
+supplies definitions. The public prefix reader remains independent. Stages
+74–76 own edition binding. No production template or TDL parser ships here.
+
+### Definition and resource limits
+
+Select an immutable table. Lookup compares edition, owner and ID. Metadata
+can distinguish the two mixed-mode edition tags. Execution accepts only
+`Ieee1451_4_2004` as a key today. A key has one reviewed or compiled origin,
+a nonzero revision and a borrowed 32-byte definition digest. A replacement
+requires a new review. The runtime checks shape and uniqueness. It cannot
+establish provenance or authenticate the digest. The version check covers
+every row before any body layout is followed. Only schema 1 is supported.
+
+Each static span has at most 256 entries. Field IDs are zero-based indices
+local to that definition. A stored or assigned property indexes a scalar
+type with a unit index and optional dense unsigned enum. Its access role
+is metadata for the editor. An assignment has a checked raw constant and
+occupies zero bits. Array and select directives refer to an earlier unsigned
+property in the same scope. Child ranges follow their control and end at
+exclusive indices. Cases are in increasing code order and partition the
+range. Check inactive cases too. Align advances by
+`word - position % word` bits for words of 1–64 bits, including a full
+word at an aligned position (D034). Writers preserve the skipped bits.
+
+The static checks compare keys pairwise and scan earlier siblings for
+references. Each body lookup or branch search takes at most 256 probes.
+Validation and execution allow eight nested controls below the root.
+Use one caller-owned `Code` per field ID in the largest selected body,
+reused across sections. Treat scratch as dirty after every call. Each pass
+charges one unit of `Workspace::work` per executed directive or property
+and one per array iteration. Counts also obey their structural maxima.
+Even a body of assignments costs work. Framing has its own limits above.
+
+### Calls and publication
+
+1. Supply a `Record` with the original bit view, table and a pure framing
+   function. It must return identical transitions and owners on replay.
+   The transition kind supplies the ID. Keep inputs stable throughout the
+   call. All writable ranges including scratch must be mutually disjoint
+   and separate from inputs. Provide actual arrays of the declared sizes
+   on a flat address space.
+2. Call `measure` without result slots. On success allocate exactly the
+   reported sections, fields and path nodes. Subtract the starting bit
+   from `next` for the consumed bit count. On record failure these sizes
+   cover the accepted prefix. The diagnostic can point into a later body.
+3. Call `decode` for a transaction or `inspect` to keep complete sections
+   on a later failure. Both preflight the input and capacities, then replay
+   only the accepted sections. A failed decode or setup error leaves all
+   result storage intact. Keep the image, definitions and slots alive and
+   immutable through use of `DecodedResult` v1. The root reference and user
+   data with residual bits are reserved for the edition binding.
+4. For one body supply `Value` entries in stored traversal order. Each must
+   match the expected field ID. Repeated IDs follow array order. Measure
+   and encode start at the first body bit. Encode repeats preflight on the
+   actual requests and destination before emitting. Pass a copy of the
+   original for unchanged gaps. Framing and whole-record write admission
+   remain separate. Use retained codes from validated input for unedited
+   occurrences (D068). They bypass rounding, requested ranges, enum
+   membership and count minima. Width, selected case, maximum count and
+   capacity still apply. New numbers use the [scalar rules](format-baseline.md#internal-scalar-limits).
+   Explicit not-used needs an exclusion on a non-binary32 type. Explicit
+   binary32 NaN emits all ones when excluded, otherwise `0x7fc00000`.
+   Optional errors are decoded minus requested in field units.
+
+A field occurrence references the definition, section, field ID and a
+parent-linked path of branch codes and array indices. Look up precision
+through its scalar format, width and scale. The occurrence retains raw
+code, resolved unit, numeric state, enum meaning where known and the
+absolute stored extent. Inactive properties have no slot. A default
+occurrence is `Absent`. Unknown enum, excluded, non-finite, outside-range
+and below-minimum count flags preserve observations without admitting
+them for use. Ordered opaque sections retain their exact body ranges.
+
+| Diagnostic | Meaning |
+| --- | --- |
+| `UnsupportedEdition`, `UnsupportedFormat` | Unsupported execution tag, schema or conversion |
+| `InvalidArgument`, `Malformed` | Invalid call or framing target, or a structural violation such as duplicate key, bad reference, excessive count or undefined case |
+| `UnsupportedContent` | Unresolved boundary, including omitted definition. Keep the opaque suffix from the first unknown bit. |
+| `Truncated`, `BufferTooSmall` | Short input or insufficient output bits or slots |
+| `LimitExceeded` | Insufficient working scratch or exhausted processing budget |
+| `NonFinite`, `OutOfRange` | Non-finite numeric request or scale, or a range or arithmetic failure |
+
+`Body`, `Opaque`, `End`, `Unknown` and `Failed` are section stop reasons.
+Only exact ending yields a complete record. Accepted sections have status
+`Ok`. The last attempt and its status are in `inspection`. Body errors
+name the field or control index and its start bit. Static errors have no
+bit position and can identify the table row, type or field index.
 
 ## Planned format engine
 

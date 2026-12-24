@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -30,6 +30,22 @@
         "src/Sections.cpp",
         "src/Sections.h",
         "src/BitStream.cpp",
+        "include/TEDS/Status.h"
+      ]
+    },
+    {
+      "id": "descriptor-runtime",
+      "status": "implemented_primitive",
+      "test": "tests/test_descriptor.cpp",
+      "implementation": [
+        "src/Descriptor.cpp",
+        "src/Descriptor.h",
+        "src/Sections.cpp",
+        "src/Sections.h",
+        "src/Scalar.cpp",
+        "src/Scalar.h",
+        "src/BitStream.cpp",
+        "include/TEDS/Image.h",
         "include/TEDS/Status.h"
       ]
     },

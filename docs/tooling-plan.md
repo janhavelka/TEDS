@@ -27,7 +27,7 @@ does not change a single-configuration generator's build type.
 
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
-  It runs the foundation, reader, boundary, scalar and section programs and, for native
+  It runs the foundation, reader, boundary, scalar, section and descriptor programs and, for native
   builds, the [consumer matrix](../tests/consumers.cmake). Each program
   reports failures through its exit status even with Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
@@ -52,7 +52,7 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar, Sections, BasicTEDS,
+to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar, Sections, Descriptor, BasicTEDS,
 StorageImage, ReadSource and Prefix in `src` (all `.cpp`). Include
 `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
@@ -99,7 +99,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 36 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
+D055 selects 38 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -109,7 +109,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ including Version.h | 9 |
-| Seven portable sources and internal Scalar.h and Sections.h under src/ | 9 |
+| Eight portable sources and internal Scalar.h, Sections.h and Descriptor.h under src/ | 11 |
 | Under examples/ — README.md, host/basic.cpp, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 9 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
