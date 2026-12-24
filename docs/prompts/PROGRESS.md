@@ -17,7 +17,7 @@ stable even where a later addition appears earlier in the sequence.
 | [8](8_audit-raw-foundation.md) | Review offline robustness and fault coverage | COMPLETE [report](../reports/prompt_8.md) |
 | [11](11_scalar-codecs.md) | Build bounded scalar conversion mechanisms | COMPLETE [report](../reports/prompt_11.md) |
 | [12](12_section-grammar.md) | Build bounded section traversal mechanisms | COMPLETE [report](../reports/prompt_12.md) |
-| [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | PARTIAL [report](../reports/prompt_13.md) |
+| [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | COMPLETE [report](../reports/prompt_13.md) |
 | [9](9_mixed-mode-evidence.md) | Resolve the shared IEEE 1451.4-2004 grammar | NOT_STARTED |
 | [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | NOT_STARTED |
 | [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | NOT_STARTED |

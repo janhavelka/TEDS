@@ -3,13 +3,43 @@
 | Field | Value |
 | --- | --- |
 | Stage | 13 |
-| Status | PARTIAL |
-| Revision | aa05e905a674fa993a52be8556fe98b159ef52bf |
+| Status | COMPLETE |
+| Revision | a289d809552f5a7c82b806ece52d6a90da6d841c |
 | Outputs | `descriptor-runtime`, `descriptor-schema-v1`, `decoded-result-v1` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, local acceptance, 2026-12-25
+
+The wrapper verified main and origin/main at `a289d809`. The seven
+changed paths match request `20261225-002205`. Native receipt
+`20261225-002909-native-60656` passed 8/8 on the working repair over
+`aa05e905`. Clean acceptance receipt `20261225-003013-acceptance-45300`
+passed **9/9 on the committed repair** at the revision above.
+
+CMake 4.0.1 and Ninja 1.12.1 used MinGW GCC 15.1.0 in C++17 Release
+with warnings as errors, exceptions and RTTI disabled. CTest passed
+7/7 including the descriptor and consumer tests. The offline example
+reported model 9029, serial 11259375, Chr5 code 18 and 84 free bytes.
+Git whitespace, prompt selection, repository checks (2,069 local links),
+795 prompt checks and repository regressions passed.
+
+Separately, `python -B tests/test_host_runner.py` and the Doxygen command
+below passed with Python 3.12.10 and Doxygen 1.13.2. Both 38-path manifests,
+the test and definition digests and all 87 evidence claims passed validation.
+The synthetic fixture remains pinned to `aa05e905`. All 65 product gaps
+remain open.
+
+Linked the three phase b probes and phase c sweep against the accepted
+Release `libteds.a` using the GCC flags below plus `-Itests`. All passed.
+In temporary directory `descriptor13-d-003013`, `transaction.cpp` repeated
+the same 489,125 combinations with complete decode and separate scratch.
+Only the full image with sufficient work and all slots succeeded. Each of
+the 489,124 failures left the result and all slots byte-for-byte unchanged.
+Shortages returned `BufferTooSmall`. With enough slots, status and
+coordinates matched measurement.
 
 ### Phase c, 2026-12-25
 
@@ -18,7 +48,7 @@ match request `20261225-000704`. Native receipt
 `20261225-001949-native-50144` passed 8/8 on the working changes over
 `e711ac65` before commit. Release CTest passed 7/7 including
 `teds_descriptor` and `teds_consumers`. That receipt predates the fix
-below. Clean acceptance of the repaired commit is pending.
+below. Clean acceptance followed in phase d.
 
 Rechecked all three prerequisite receipts and the stage 8 audit digests.
 The bit primitives, raw prefix, section loop and producer tests still
@@ -136,6 +166,21 @@ rejection. Refreshed the [stage 4](prompt_4.md) shared test digest.
 
 ## Review
 
+### Phase d, 2026-12-25
+
+Two independent read-only reviewers checked `e711ac65..a289d809` in
+parallel. The runtime review traced exact prefix capacity, diagnostics,
+replay and transactional writes. The evidence review reconstructed the
+fixture, checked the definition and claim digests and verified test and
+package registration. Neither found a blocker.
+
+Reread [prompt 13](../prompts/13_descriptor-runtime.md) against the
+integrated changes. Rechecked the stage 8 audit pins, the scalar extraction,
+the unchanged section loop and the phase b comparison paths. The repair
+preserves the error at bit 27 with exact prefix slots and keeps 17 opaque
+bits when the second definition is omitted. No acceptance edits to source
+or tests were needed.
+
 ### Phase c, 2026-12-25
 
 Two fresh read-only reviewers worked in parallel on `e711ac65..aa05e905`.
@@ -193,10 +238,9 @@ two invalid targets.
 
 ## Next action
 
-The wrapper owns native checks, commit and sync. In phase d verify the
-committed repair and require a clean acceptance receipt on that revision.
-Repeat the focused checks if any source or fixture changes. Stages
-74–76 need authorized text and independent vectors for edition binding.
+The wrapper owns the closure commit and sync. Stage 76 can bind this
+runtime after its prerequisites, authorized text and independent vectors
+are available. Stage 13 covers synthetic definitions only.
 Remote CI is deferred by owner until the promptset ends. Run the
 [workflow](../../.github/workflows/ci.yml) then on the synchronized
 candidate. No new sanitizer, 32-bit, Clang, distribution, SDK, hardware,
