@@ -4,7 +4,7 @@
 #include "Sections.h"
 
 // Internal template contract. No production definitions or edition rules.
-// All views borrow live arrays. Inputs must stay immutable through both passes
+// All views borrow live arrays. Inputs must stay immutable through all passes
 // and as long as results refer to them. Never serialize these object layouts.
 namespace teds::descriptor {
 template<class T> struct Span {
@@ -131,7 +131,8 @@ struct Size {
     CodecResult result;
     std::size_t next{}, fields{}, paths{}, sections{}; // exclusive bit and slot counts
 };
-/// Validate and count without output slots. On failure report accepted prefix.
+/// Validate and count without output slots. On traversal failure the counts
+/// suffice to inspect the accepted prefix and recover the same diagnostic.
 [[nodiscard]] Size measure(Record record, Workspace workspace) noexcept;
 /// Decode publishes only on success. Inspection publishes the validated prefix
 /// on traversal failure. Invalid setup or metadata leaves both unchanged.

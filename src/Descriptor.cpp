@@ -377,9 +377,18 @@ Size readRecord(Record record, Workspace workspace, const Slots* slots,
     if (checked.status != Status::Ok) return {checked};
 
     Reader reader{record, {workspace}};
-    reader.walk.slots = slots;
     auto replay = reader;
+    replay.walk.slots = slots;
+    // A failed attempt needs no slots. Check capacity against the validated
+    // prefix, so its exact allocation preserves the original stop and tail.
     auto inspection = reader.pass();
+    const auto& accepted = reader.walk.size;
+    if (slots && (accepted.sections > slots->sections.size ||
+                  accepted.fields > slots->fields.size || accepted.paths > slots->paths.size)) {
+        // Locate the first shortage and the last section that fits.
+        reader = replay;
+        inspection = reader.pass();
+    }
     auto size = reader.walk.size;
     size.result = inspection.result;
     const bool complete = size.result.status == Status::Ok;

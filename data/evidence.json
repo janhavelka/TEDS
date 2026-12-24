@@ -1647,12 +1647,12 @@
         "input": "A5 3A FA A2 B3 AB, 42 bits. Write the first body at bit 2 over 01 00 8A A2 B3 AB.",
         "expected": "12 fields, six paths. Bodies end at 23 and 35. Code 7 gives 10 at bit 11 and an exclusion at bit 20. Recover all six bytes.",
         "negative": "Omission leaves 40 opaque bits. A 13-bit view truncates field 8 at bit 11. Reject a request for excluded 7.",
-        "revision": "e711ac65fbad080f9d78380ef5b482162c7e6c5c",
+        "revision": "aa05e905a674fa993a52be8556fe98b159ef52bf",
         "permission": "MIT",
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "d0fa10009a79e418c02e9570131ff2b27456a1fcbb3a361ba9fbfd0590aaf8fb"
+      "review_sha256": "b8b58ed883dff1d80b5cc9ebdd355bde24cd4b03c3a5ecd19ca769fadaa40866"
     },
     {
       "edition": "Ieee1451_4_2004",

@@ -120,6 +120,8 @@ void nested() {
     CHECK(inspect(omitted, s.work(), s.slots(), out).status == Status::UnsupportedContent);
     CHECK(!out.complete && out.inspection.last.stop == Stop::Unknown && !out.sections.size);
     CHECK(out.opaque.offset == 2 && out.opaque.bits == 40 && out.image.bytes.data == original.data());
+    CHECK(inspect(omitted, s.work(), {}, out).status == Status::UnsupportedContent);
+    CHECK(out.opaque.offset == 2 && out.opaque.bits == 40 && !out.sections.size);
     omitted.dispatch = [](std::size_t state, sections::Framing& frame, sections::Transition& step,
                           std::uint32_t& owner) noexcept {
         const auto result = dispatch(state, frame, step, owner);
@@ -127,6 +129,55 @@ void nested() {
         return result;
     };
     CHECK(measure(omitted, s.work()).result.status == Status::InvalidArgument);
+}
+
+void exactPrefix() {
+    Storage s;
+    auto r = record;
+    const auto checkPrefix = [&](Status expected, std::size_t count) {
+        const auto size = measure(r, s.work());
+        CHECK(size.result.status == expected);
+        constexpr std::size_t properties[]{0, 9, 12, 12};
+        constexpr std::size_t paths[]{0, 5, 6, 6};
+        constexpr std::size_t ends[]{0, 23, 35, 40};
+        CHECK(size.sections == count && size.fields == properties[count] &&
+              size.paths == paths[count] && size.next == ends[count]);
+        const Slots slots{{s.sections, count}, {s.values, properties[count]}, {s.paths, paths[count]}};
+        DecodedResult out{};
+        const auto error = inspect(r, s.work(), slots, out);
+        CHECK(error.status == expected && error.bitOffset == size.result.bitOffset &&
+              error.index == size.result.index);
+        CHECK(!out.complete && out.sections.size == size.sections &&
+              out.fields.size == size.fields && out.paths.size == size.paths);
+        if (count) CHECK(s.sections[count - 1].extent.next == ends[count]);
+        return out;
+    };
+    for (std::size_t bits = 0; bits < record.image.validBits; ++bits) {
+        r.image.validBits = bits;
+        checkPrefix(Status::Truncated, bits < 23 ? 0u : bits < 35 ? 1u : bits < 40 ? 2u : 3u);
+    }
+    r = record;
+    Image image = original;
+    image[3] |= 4; // undefined case in the second body
+    r.image.bytes.data = image.data();
+    const auto bad = checkPrefix(Status::Malformed, 1);
+    CHECK(bad.sections.size == 1 && bad.fields.size == 9 && bad.paths.size == 5);
+    CHECK(bad.inspection.last.body == 25 && bad.inspection.result.bitOffset == 27);
+    auto shortSlots = s.slots();
+    shortSlots.paths.size = 4;
+    DecodedResult out{};
+    CHECK(inspect(r, s.work(), shortSlots, out).status == Status::BufferTooSmall);
+    CHECK(!out.complete && !out.sections.size && !out.fields.size && !out.paths.size);
+    CHECK(out.inspection.result.bitOffset == 14 && out.inspection.result.index == 4);
+    r = record;
+    r.dispatch = [](std::size_t state, sections::Framing& frame, sections::Transition& step,
+                    std::uint32_t& owner) noexcept {
+        const auto status = dispatch(state, frame, step, owner);
+        if (frame.position() == 25) owner = 18; // omit only the second definition
+        return status;
+    };
+    const auto unknown = checkPrefix(Status::UnsupportedContent, 1);
+    CHECK(unknown.sections.size == 1 && unknown.opaque.offset == 25 && unknown.opaque.bits == 17);
 }
 
 void failuresAndLimits() {
@@ -359,8 +410,17 @@ void constants() {
     work.work = 5;
     CHECK(measure(body, work).result.status == Status::LimitExceeded);
     work.work = 6;
-    auto size = measure(body, work);
-    CHECK(size.result.status == Status::Ok && size.fields == 3 && size.paths == 2 && size.next == 9);
+    const auto checkEmptyWrite = [&](Workspace budget, std::size_t properties, std::size_t paths) {
+        const auto size = measure(body, budget);
+        CHECK(size.result.status == Status::Ok && size.fields == properties &&
+              size.paths == paths && size.next == 9);
+        std::uint8_t bytes[]{0xa5, 0x5a};
+        const auto written = encode(body, budget, {bytes, 2}, 9);
+        CHECK(written.result.status == Status::Ok && written.next == size.next &&
+              written.fields == size.fields && written.paths == size.paths);
+        CHECK(bytes[0] == 0xa5 && bytes[1] == 0x5a);
+    };
+    checkEmptyWrite(work, 3, 2);
     Field deep[19]{};
     for (std::size_t i = 0; i < 18; i += 2) {
         deep[i] = pair[0];
@@ -373,7 +433,8 @@ void constants() {
     CHECK(measure(body, s.work()).result.status == Status::Malformed);
     deep[17] = pair[2];
     Code codes[19]{};
-    CHECK(measure(body, {{codes, 19}, 4096}).result.status == Status::Ok);
+    // Eight binary levels have 255 controllers and 256 leaves of three assignments each.
+    checkEmptyWrite({{codes, 19}, 4096}, 255 + 256 * 3, 510);
 }
 
 void specialValues() {
@@ -414,6 +475,7 @@ void specialValues() {
 int main() {
     catalogue();
     nested();
+    exactPrefix();
     failuresAndLimits();
     writing();
     constants();

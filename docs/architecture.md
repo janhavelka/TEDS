@@ -211,16 +211,20 @@ Even a body of assignments costs work. Framing has its own limits above.
    call. All writable ranges including scratch must be mutually disjoint
    and separate from inputs. Provide actual arrays of the declared sizes
    on a flat address space.
-2. Call `measure` without result slots. On success allocate exactly the
-   reported sections, fields and path nodes. Subtract the starting bit
-   from `next` for the consumed bit count. On record failure these sizes
-   cover the accepted prefix. The diagnostic can point into a later body.
+2. Call `measure` without result slots. Allocate exactly the reported
+   sections, fields and path nodes. Subtract the starting bit from `next`
+   for the consumed bit count. On traversal failure these sizes suffice
+   to inspect the accepted prefix, including a prefix of zero sections.
+   The failed attempt needs no slots. Its diagnostic can point into a
+   later body.
 3. Call `decode` for a transaction or `inspect` to keep complete sections
    on a later failure. Both preflight the input and capacities, then replay
-   only the accepted sections. A failed decode or setup error leaves all
-   result storage intact. Keep the image, definitions and slots alive and
-   immutable through use of `DecodedResult` v1. The root reference and user
-   data with residual bits are reserved for the edition binding.
+   only the accepted sections. If the validated prefix exceeds capacity,
+   one extra bounded pass locates the first shortage before publication.
+   A failed decode or setup error leaves all result storage intact. Keep
+   the image, definitions and slots alive and immutable through use of
+   `DecodedResult` v1. The root reference and user data with residual bits
+   are reserved for the edition binding.
 4. For one body supply `Value` entries in stored traversal order. Each must
    match the expected field ID. Repeated IDs follow array order. Measure
    and encode start at the first body bit. Encode repeats preflight on the
