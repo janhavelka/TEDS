@@ -44,7 +44,7 @@ stable even where a later addition appears earlier in the sequence.
 | [32](32_exact-record-sizing.md) | Measure complete logical records before encoding | NOT_STARTED |
 | [33](33_lossless-record-editor.md) | Edit and re-encode complete logical records offline | NOT_STARTED |
 | [34](34_audit-2004-codec.md) | Audit the complete IEEE 1451.4-2004 logical codec | NOT_STARTED |
-| [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | PARTIAL [report](../reports/prompt_35.md) |
+| [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | BLOCKED [report](../reports/prompt_35.md) |
 | [36](36_legacy-storage.md) | Verify DS2430A application-register mapping and lock evidence | NOT_STARTED |
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | NOT_STARTED |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |

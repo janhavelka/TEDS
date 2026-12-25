@@ -3,13 +3,51 @@
 | Field | Value |
 | --- | --- |
 | Stage | 35 |
-| Status | PARTIAL |
-| Revision | cdbb46b06909b9d595b3b825fbf8177434edbaa2 |
+| Status | BLOCKED |
+| Revision | 1ba5b793d2022ba90760295c84c6a55369ca2f2d |
 | Outputs | `virtual-containers` |
 | Checks | BLOCKED |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, raw file acceptance, 2026-12-25
+
+The logical image and raw dump portions of `virtual-containers` passed
+on `1ba5b793`. [Stage 43](../prompts/43_host-inspector.md) can use
+[RawFile](../../examples/host/RawFile.h) for both and export opaque
+files unchanged. The named container portion needs the inputs below.
+
+~~~verified-portions
+{
+  "logical-image": {"result": "PASS", "path": "tests/test_raw_file.cpp", "sha256": "8c22955816e1f626fb2aaca0ab5b27313c3d99e8bab11f2670d4c09806a7deba"},
+  "raw-dump": {"result": "PASS", "path": "tests/test_raw_file.cpp", "sha256": "8c22955816e1f626fb2aaca0ab5b27313c3d99e8bab11f2670d4c09806a7deba"}
+}
+~~~
+
+The wrapper verified main and origin/main at the revision above. The
+three paths match request `20261225-180717`. Native receipt
+`20261225-181319-native-95624` passed 8/8 on the working changes over
+`cdbb46b0`. Acceptance receipt `20261225-181413-acceptance-99860`
+passed 9/9 on clean committed source at `1ba5b793`.
+
+- CMake 4.0.1, Ninja 1.12.1 and MinGW GCC 15.1.0 built Release.
+  CTest passed 8/8 including `teds_raw_file` and consumers. The offline
+  example reported model 9029, serial 11259375, Chr5 code 18 and 84 free
+  bytes. MinGW skipped the three symbolic link cases. Repeat the file
+  test on a host with symbolic link support.
+- Git whitespace, prompt eligibility, repository validation (2,105
+  local links), 795 prompt checks and repository regressions passed.
+  Separately, Python 3.12.10 passed `python -B tests/test_host_runner.py`,
+  `python -B scripts/generate_version.py --check`, 88 evidence claims and
+  both 40-path manifest checks. Doxygen 1.13.2 passed with the command below.
+- Rebuilt the [stage 8 replay](raw-reader-replay.md#replay) and phase c
+  probes under `files35-d-181413` against the accepted Release archive.
+  The four replay cases, 580 bit limits, six edition refusals, 64 corrupt
+  dumps, seven rejected destinations and six injected faults passed.
+  Compared all 67 exports and their sources with the input bytes saved
+  before running the probes. All matched. The physical inputs were
+  synthetic pages assembled independently of the library.
 
 ### Phase c, 2026-12-25
 
@@ -17,7 +55,7 @@ The wrapper verified main and origin/main at `cdbb46b0`. All 23 paths
 match request `20261225-175213`. Receipt `20261225-175949-native-73100`
 passed all eight checks on the working changes over
 `19b4ee3a532c2ca2cdb1186648a381de349af09f`, including Release CTest
-8/8 and repository validation. Clean acceptance remains pending.
+8/8 and repository validation.
 
 Rechecked stage 8 at `25cdde35`. Its reader and boundary tests, replay,
 prefix implementation and page mapper still match byte for byte. The
@@ -93,16 +131,9 @@ the preceding capture. Mapping never goes through a device. Only explicit
 The host guide requires a trusted stable directory and hard-link support.
 Both manifests include the host sources outside the portable build.
 
-The logical result below covers the independent 74-bit worked prefix and
-exact file export. The physical checks below use synthetic pages. Review
-their mapping and fault evidence against the committed build at acceptance
-before recording the `raw-dump` portion.
-
-~~~verified-portions
-{
-  "logical-image": {"result": "PASS", "path": "tests/test_raw_file.cpp", "sha256": "8c22955816e1f626fb2aaca0ab5b27313c3d99e8bab11f2670d4c09806a7deba"}
-}
-~~~
+The first verified portion covered the independently reconstructed
+74-bit logical prefix and exact file export. Phase d verified the
+physical mapping and fault cases on committed source.
 
 ### Checkpoint repair, 2026-12-25
 
@@ -181,6 +212,19 @@ Pop-Location
 
 ## Review
 
+### Phase d
+
+Two fresh read-only reviewers worked in parallel on `19b4ee3a..1ba5b793`.
+The source reviewer independently derived the prefix, both checksums,
+496-bit capacity and the second-page diagnostic. The consumer reviewer
+traced exact reads, alias refusal, publication, preservation on failure
+and separation of the host helper from portable builds. Neither found
+a defect. Rechecked the diff against stage 35, the stage 8 artifacts,
+the fixture digest and the source map pins. The comparison differences
+remain as recorded in phase b. Reproduced checksums 01 and FF in Python
+and confirmed the mapper rejects damage beyond the selected bit limit.
+No code or test repair was needed.
+
 ### Phase c
 
 Two independent read-only reviews ran in parallel on `19b4ee3a..cdbb46b0`.
@@ -217,18 +261,15 @@ snippet still matches the stage 8 caller.
 
 ## Next action
 
-In phase d verify the wrapper's commit, synchronization and clean local
-acceptance on the resulting revision. Check the physical dump cases
-before recording `raw-dump`. Keep the named portion open.
-Stage 43 owns arguments, rendering and command tests.
-
 Named formats remain BLOCKED. The [input ledger](../prompts/PROGRESS.md#external-inputs)
 lists access, use, redistribution and fixtures as UNKNOWN. The
 [evidence register](../../data/evidence.json) entry for
 `virtual-file-containers` at 3.1.4 and 4.3.4 supplies no wrapper layout.
-Obtain a named versioned specification, permitted use and independent
-sample before testing header truncation, embedded edition conflicts and
-lossless exchange. The invented opaque fragment tests refusal only.
+Obtain a named versioned specification, permitted use and an independent
+sample. Record the permitted references, implement that layout and test
+header truncation, embedded edition conflicts and lossless exchange.
+The invented opaque fragment tests refusal and exact export only.
+Stage 43 owns arguments, rendering and command tests.
 No independent device capture, reader interoperability, calibration,
 conformance or hardware claim. All 65 product gaps and release gates
 remain open. Remote CI is deferred by owner until the promptset ends.
