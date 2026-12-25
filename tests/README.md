@@ -20,6 +20,14 @@ before simulating the first copy.
 Only invented key 3 has a known erased byte. A partial selection cannot
 prove blank state. No fixture here establishes chip behavior.
 
+On native hosts the same option enables [teds_storage_routes](test_storage_routes.cpp).
+Compare the [worked prefix](#boundary-and-independent-checks) in RAM, a saved
+dump and two fresh reads of each geometry at 64, 73 and 74 bits. The first
+payload ends in A5, bringing its sum to 767 and its checksum to 01. Zero
+pages separate it from the final page with checksum FF and last byte 01.
+Changing only that byte to 02 must block both mappings at bit 768 or 3840.
+The raw capture and exact file export must still include the damaged byte.
+
 ## Host files
 
 [teds_inspector](test_inspector.py) runs the executable with a temporary

@@ -1,0 +1,180 @@
+# Prompt 44 — Review physical mappings and optional dependency isolation
+
+| Field | Value |
+| --- | --- |
+| Stage | 44 |
+| Status | PARTIAL |
+| Revision | f9a5427cfee22a59b1ba33d22da85942a6d33214 |
+| Outputs | `audit-storage` |
+| Checks | PASS |
+| Classes | source-review, host-test |
+
+## Evidence
+
+### Phase b, 2026-12-25
+
+The available paths agree on raw prefix results. Corruption outside the
+requested prefix blocks mapping while preserving a complete raw capture.
+The host inspector built without the adapter tree. This `audit-storage`
+checkpoint covers the working test and CMake changes over the synchronized
+revision above. No production source changed.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "fd04fdab3940d2916632c13d68843836b6b818d0432d2d708659f276940da367"}
+}
+~~~
+
+### Inputs
+
+Reread the [storage prompts](../prompts/README.md#ordered-prompts) and
+checked all 13 possible subjects. Three have evidence. No alternative
+or template handoff applies. Matched each verified test digest and
+compared the files at the reported commits with this checkout.
+
+| Subject | Reviewed contribution |
+| --- | --- |
+| [35](prompt_35.md) at `1ba5b793` | Both verified portions, `logical-image` and `raw-dump`. The [file helper](../../examples/host/RawFile.cpp) and [file tests](../../tests/test_raw_file.cpp) match. Later stages added page selection and the CLI. Named containers remain blocked. |
+| [39](prompt_39.md) at `d2dc4c1d` | `storage-contract`. The [optional target](../../adapters/onewire/CMakeLists.txt), Region header and source, [fake owner](../../tests/RegionOwner.h), reader, mapper and [failure suite](../../tests/test_region.cpp) match. Stage 43 added host targets outside the adapter. |
+| [43](prompt_43.md) at `7603b20d` | `host-inspector`. Only its report, index and progress changed through the base. Request `20261225-201351` matches. Wrapper acceptance `20261225-201351-acceptance-54424` passed 9/9 on that clean source. Receipt `20261225-202056-docs-39812` passed 7/7 for closure. Neither covers the new test. |
+
+The five raw implementations and [replay](raw-reader-replay.md) match
+[stage 8](prompt_8.md) at `25cdde35`. Used the project's [format notes](../format-baseline.md)
+for IEEE 1451.4-2004 §5.1.1 Tables 2–3, §§5.1.2, 6.2.2 and 6.3.1,
+and D036, D037, D054 and D072–D074. The [worked fields](../../tests/README.md#boundary-and-independent-checks)
+from MMF AN11E support only the first 74 bits. The remaining bits and
+pages are original synthetic fixtures. Access and use rights for the
+licensed texts remain unknown. No new correction review or physical
+capture was performed.
+
+Read all 16 paths and four MIT notices at the [comparison pins](../prompts/SOURCE_MAP.md)
+with read-only Git. Original peer materials permit comparison and reuse
+with notices. No peer code was imported. Local upstream refs match
+AT21CS11 and TMP1x2. All four TMP11x paths differ at `2e9861a9`.
+All three OneWireEEPROM documents differ at `3668f2bf`. Checked
+`033b45dd` profile and result distinctions against the bounded operations
+and coherent capture guidance at `5152e445` and the local upstream ref
+[recorded by 39](prompt_39.md#comparison-sources). The trees inspected
+at those revisions, `27713de` and `9c7181d` expose only ROM and CRC helpers.
+No driver provider is configured.
+
+### Focused checks
+
+Windows, MinGW GCC 15.1.0, CMake 4.0.1, Ninja 1.12.1 and Python 3.12.10.
+Used `storage44-b-203705` in the assigned build directory. From the
+checkout set `$out` to a separate optional build directory.
+
+~~~powershell
+$flags = '-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti'
+cmake -S . -B $out -G Ninja -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_ONEWIRE_ADAPTER=ON -DTEDS_INSTALL=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=$flags"
+cmake --build $out --parallel 3 --target teds_storage_routes teds_region_tests teds_tests teds_reader_tests teds_boundary_tests teds_file_tests teds_inspect
+ctest --test-dir $out -C Release --output-on-failure --no-tests=error -R '^teds_(storage_routes|region|foundation|reader|boundaries|raw_file|inspector)$'
+~~~
+
+PASS 7/7, including the final replay revision. The new
+[test](../../tests/test_storage_routes.cpp) is registered in
+[CMake](../../CMakeLists.txt) only for native tests with the adapter
+enabled. [Fixture notes](../../tests/README.md#optional-region-contract)
+describe the independent page construction.
+
+| Route | Capacity and provenance | Observed result |
+| --- | --- | --- |
+| Direct and saved logical | Ten bytes, 80 bits. File path, explicit layout, edition and limit. No page integrity evidence. | At 64 bits, Basic only. At 73, truncated at bit 66, field 6. At 74, selector 0 and raw ID 25. |
+| Saved paged | 64, 128 and 512 physical bytes yield 496, 992 and 3968 bits. File origin only. | Same prefix. At 74 bits one physical page is required. Failure on the final page locates bit 256, 768 or 3840 respectively. |
+| Simulated DS2431 and original DS24B33 | 128 and 512 bytes from address zero. Opaque ROM, chip key, port, route, epoch 7 and generations 11 and 13 retained. | Two fresh acquisitions, 20 and 80 reads respectively. Same logical bytes as the corresponding dumps. Exact capacity fits and one extra bit needs another page. |
+| Application register primitive | [Foundation test](../../tests/test_foundation.cpp) uses eight literal bytes followed by payload 0 through 30. | Sum 1200 + 465 needs checksum 7F. All 39 logical bytes match. Each of 40 single-byte corruptions preserves the prior output. No lock or association verdict. |
+
+- **Storage contract, PASS** (R004, R005, R012, R016, R022).
+  [Capture](../../adapters/onewire/src/Region.cpp) uses [readSnapshot](../../src/ReadSource.cpp)
+  twice. The caller maps only a successful capture. Both it and the
+  saved dump use [decodePagedImage](../../src/StorageImage.cpp) before
+  prefix inspection. Capacity uses the same offline planner. No template
+  handling, programming or locking callback exists in this binding.
+  The region suite checked counts, cleanup, unequal reads, cached replies,
+  replacement, cancellation, deadline, reentry, blank evidence and
+  nonzero allocation. Passive preflight checked protected neighbors
+  and budgets. The interrupted second unit remained uncertain in the fake.
+  No durable transaction was executed.
+- **Raw inspector, PASS** (R007, R011, R025). The [command suite](../../tests/test_inspector.py)
+  checked raw stops, unknown content, tag refusal, diff, aliases, limits
+  and unchanged export. The file suite checked opaque input and failed
+  reads. The replay matched all four exports including both damaged dumps.
+  Independently packed 61, 70, 1, 2, 514, 0, 25 and 63 at bits 0, 14,
+  29, 34, 40, 64, 66 and 74 in Python. The ten bytes sum to 602.
+  With the A5 tail and final 01 the respective page checksums are 01
+  and FF. In 71 additional offline invocations checked the three limits
+  above, exact capacity and one bit over on all four file sizes.
+  Incrementing byte 0 or 31 of each physical page separately gave 44
+  failures at the page start with exit 5 and no fields. All seven exports
+  matched their originals. In 27 further checks the 2004 reader kept
+  IDs 0–24 and 255 out of range and stopped at 74 despite a following
+  ID 33 pattern. A 64-one preamble stopped at manufacturer code 16383
+  after 14 bits. No draft fallback occurred.
+- **Isolation, PASS for native builds** (R011, R024). `validate_exports`
+  matched both 44-path manifests. Copied those files except the three
+  adapter paths. Configured that copy with the flags above, install and
+  examples enabled, tests and adapter off. Built `teds_inspect` alone
+  and passed `python -B tests/test_inspector.py <executable>` again.
+  Checked source includes, Ninja dependencies and link lists. Each
+  executable links one core. Only the two optional tests link the
+  adapter in the enabled build. No SDK or OneWireEEPROM dependency.
+  Installed both builds into separate prefixes with `cmake --install`.
+  All nine and ten headers respectively matched the source files.
+  Separate `find_package(TEDS 0.1 CONFIG REQUIRED)` callers reported
+  `0.1.0-dev.1` and rejected a 993-bit fit in four pages. Only the
+  enabled client could select `TEDS::onewire`.
+- **Installed adapter with test-only fake, PASS**. In the enabled caller, start afresh with
+  [RegionOwner](../../tests/RegionOwner.h) for each injection. Return
+  transport failure with an exact count at every read (20 + 80), change
+  only the epoch at every owner observation (28 + 88), then fail each
+  cleanup separately (2 + 2). All 220 cases returned the expected error,
+  paired starts and finishes and preserved the old binding, bytes and
+  view. Discard dirty scratch and treat the old result as stale.
+- **Local checks, PASS**. `check_evidence` validated 89 claims.
+  `python -B tests/test_host_runner.py`, `python -B scripts/generate_version.py --check`,
+  `git diff --check` and `python scripts/check_promptset.py --next`
+  passed. The checker selected 44.
+
+## Review
+
+Two concurrent read-only reviews on `f9a5427c` independently derived
+the fixture expectations and traced integrated capture, mapping, file
+publication and linking. Neither found a production defect. The separate
+tests used different page tails. Added one common replay for both chip
+profiles and the saved dumps.
+
+Two fresh parallel reviewers checked the working test, its registration
+and fixture notes. The source reviewer confirmed both checksums and
+failure offsets. The consumer reviewer identified stale workspace reuse
+between successful limits. Reproduced in a temporary file helper by
+redirecting the 73-bit decode into private scratch while returning the
+caller's unwritten buffer. The original replay passed that faulty copy.
+Resetting the workspace at each limit rejected it with exit 1. The
+unmodified helper passed the seven tests above. Reread [44](../prompts/44_audit-storage.md)
+against the integrated diff. No producer evidence was invalidated.
+
+## Next action
+
+The wrapper owns checks, commit and sync. Independently review the
+committed change in phase c. Repeat focused checks and require acceptance
+on committed source in phase d before recording the audit scope.
+
+The remaining subjects have no reports. Reopen this audit on every newly
+enabled mapping or adapter and repeat its failure cases and the common replay.
+
+| Open work | Evidence needed and retest |
+| --- | --- |
+| 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
+| 36, 72 | Authorized 2004 text and independent DS2430A register, page and status captures. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
+| 73 | Authorized 2004 and exact historical draft texts with independent draft records. Replay ambiguous layouts under explicit selection. |
+| 37, 68 | Stages 9 and 75, authorized 2004 rules and independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
+| 38 | Authorized 2004 and ISO/IEC/IEEE 21451-4:2010 texts, corrections review and independent ISO-labelled pairs. Compare success and failure per operation. |
+| 40 | Reviewed `onewire-driver` commit and transport tests for both chips. Repeat the failure sweep, target participation, conflicting provider and zero-mutation checks on the real driver. |
+| 41, 42, 69 | Stage 33 edited branch, 2004 text and mixed vectors for planning. Require 40 and same-pin `driver-write` for execution, plus 31 for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
+
+Repeat file and CLI suites on POSIX for symlinks and file-size limits.
+Stage 70 needs actual driver integration and checks port snapshots when
+60 supplies them. Archive, SDK and target checks remain with 71 and 61.
+Remote CI, including Linux sanitizer, 32-bit and Clang jobs, is deferred
+by the owner until promptset end. Hardware, editor interoperability,
+conformance, calibration and release gates remain open.

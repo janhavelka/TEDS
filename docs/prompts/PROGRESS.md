@@ -57,7 +57,7 @@ stable even where a later addition appears earlier in the sequence.
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
 | [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | COMPLETE [report](../reports/prompt_43.md) |
-| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | NOT_STARTED |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | PARTIAL [report](../reports/prompt_44.md) |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
 | [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
