@@ -4,26 +4,61 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | f9a5427cfee22a59b1ba33d22da85942a6d33214 |
+| Revision | b93301ec586a81cf86504bc8f2c2a90cd76e0a39 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, 2026-12-25
+
+The wrapper synchronized main and origin/main at `b93301ec`. The title
+and six paths match request `20261225-203705`. Native receipt
+`20261225-204647-native-96076` passed 8/8 checks including Release CTest
+9/9 on the working changes over `f9a5427c` with the adapter off.
+The results below cover the reviewed commit and the working
+[replay repair](../../tests/test_storage_routes.cpp) described under
+[Review](#review). Acceptance of the repair is pending.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"}
+}
+~~~
+
+Rechecked the 13 subjects, [inputs](#inputs) and test digests.
+Stages 35, 39 and 43 have passing acceptance receipts at their listed
+revisions. Both raw portions of 35 remain applicable. Its named format
+is still blocked. The 16 peer paths, four licenses and local upstream
+differences match phase b. No additional provider or handoff applies.
+
+Repeated the [focused checks](#focused-checks) with the same tools in
+`storage44-c-205205` under the assigned build directory.
+
+- PASS 7/7 with the adapter enabled before and after the test repair.
+  The file test reported symbolic links unavailable.
+- PASS for the inspector built from 41 manifest files without the
+  adapter tree, its command suite, 71 file cases and 27 checks for
+  draft fallback. Both 44-path manifests passed `validate_exports`.
+- PASS for both installed clients and all 220 injected failures.
+  Compared all nine core and ten extended installation headers with
+  their sources. Checked Ninja dependencies and link lists again.
+  Only the region test, replay and enabled external client link the
+  adapter. Each executable links one core.
+- PASS for Doxygen 1.13.2 with only `OUTPUT_DIRECTORY` redirected to
+  the build directory, `python -B tests/test_host_runner.py` and
+  `python -B scripts/generate_version.py --check`.
+- PASS for 89 claims in `check_evidence`, `git diff --check f9a5427c`
+  and `python scripts/check_promptset.py --next`. Stage 44 remains next.
+
 ### Phase b, 2026-12-25
 
 The available paths agree on raw prefix results. Corruption outside the
 requested prefix blocks mapping while preserving a complete raw capture.
 The host inspector built without the adapter tree. This `audit-storage`
-checkpoint covers the working test and CMake changes over the synchronized
-revision above. No production source changed.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "fd04fdab3940d2916632c13d68843836b6b818d0432d2d708659f276940da367"}
-}
-~~~
+checkpoint covered the working test and CMake changes over
+`f9a5427cfee22a59b1ba33d22da85942a6d33214`. No production source changed.
 
 ### Inputs
 
@@ -41,7 +76,9 @@ compared the files at the reported commits with this checkout.
 The five raw implementations and [replay](raw-reader-replay.md) match
 [stage 8](prompt_8.md) at `25cdde35`. Used the project's [format notes](../format-baseline.md)
 for IEEE 1451.4-2004 §5.1.1 Tables 2–3, §§5.1.2, 6.2.2 and 6.3.1,
-and D036, D037, D054 and D072–D074. The [worked fields](../../tests/README.md#boundary-and-independent-checks)
+and D036, D037, D054 and D072–D074. The [selector and raw ID](../format-baseline.md#record-structure)
+follow §§6.5.1 and 7.2.2, Table A.1 and D041.
+The [worked fields](../../tests/README.md#boundary-and-independent-checks)
 from MMF AN11E support only the first 74 bits. The remaining bits and
 pages are original synthetic fixtures. Access and use rights for the
 licensed texts remain unknown. No new correction review or physical
@@ -71,7 +108,7 @@ cmake --build $out --parallel 3 --target teds_storage_routes teds_region_tests t
 ctest --test-dir $out -C Release --output-on-failure --no-tests=error -R '^teds_(storage_routes|region|foundation|reader|boundaries|raw_file|inspector)$'
 ~~~
 
-PASS 7/7, including the final replay revision. The new
+PASS 7/7, including the phase b replay. The new
 [test](../../tests/test_storage_routes.cpp) is registered in
 [CMake](../../CMakeLists.txt) only for native tests with the adapter
 enabled. [Fixture notes](../../tests/README.md#optional-region-contract)
@@ -137,6 +174,31 @@ describe the independent page construction.
 
 ## Review
 
+### Phase c
+
+Two independent read-only reviews ran in parallel on `f9a5427c..b93301ec`.
+The source reviewer reproduced the prefix, truncation, page and register
+checksums and physical offsets. Added the selector and ID locators above.
+The consumer reviewer found that the second capture buffer started with
+the expected value A5 at physical byte 31.
+
+Reproduced with a temporary copy of [RegionOwner.h](../../tests/RegionOwner.h).
+On acquisition two at address 26, save byte 5 of the destination before
+the read and restore it afterwards without changing the reported count.
+The original replay exited 0. Each buffer now starts with the fixture
+bytes XORed with a different nonzero mask. The same omission failed
+at capture with exit 1. The phase b skipped file copy also failed with
+exit 1 at the payload comparison. Both unmodified paths passed.
+
+Two fresh parallel reviewers checked the working fix against the source
+and caller contracts. For all 256 byte values both initial bytes differ
+from the expected value and from each other. Confirmed this independently
+and rechecked publication through cleanup and the final owner check.
+Reread [44](../prompts/44_audit-storage.md) against the full diff.
+No production changes or invalidated producer evidence.
+
+### Phase b
+
 Two concurrent read-only reviews on `f9a5427c` independently derived
 the fixture expectations and traced integrated capture, mapping, file
 publication and linking. Neither found a production defect. The separate
@@ -155,9 +217,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-The wrapper owns checks, commit and sync. Independently review the
-committed change in phase c. Repeat focused checks and require acceptance
-on committed source in phase d before recording the audit scope.
+The wrapper owns checks, commit and sync. In phase d verify the repaired
+revision, repeat the optional checks and require a passing acceptance
+receipt on committed source before recording the audit scope.
 
 The remaining subjects have no reports. Reopen this audit on every newly
 enabled mapping or adapter and repeat its failure cases and the common replay.

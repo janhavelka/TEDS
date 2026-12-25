@@ -21,7 +21,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 35 | [report](prompt_35.md) | 1ba5b793d2022ba90760295c84c6a55369ca2f2d | BLOCKED |
 | 39 | [report](prompt_39.md) | d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972 | COMPLETE |
 | 43 | [report](prompt_43.md) | 7603b20da165f0a40ee17f3271726a1514db81c6 | COMPLETE |
-| 44 | [report](prompt_44.md) | f9a5427cfee22a59b1ba33d22da85942a6d33214 | PARTIAL |
+| 44 | [report](prompt_44.md) | b93301ec586a81cf86504bc8f2c2a90cd76e0a39 | PARTIAL |
 
 ## Checkpoint format
 

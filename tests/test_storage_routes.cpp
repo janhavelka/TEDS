@@ -58,8 +58,11 @@ bool replay(const fs::path& path, bool large, bool damaged) {
     std::copy_n(pages.begin(), size, fake.data.bytes.begin());
     Owner owner(fake.callbacks());
     std::array<std::uint8_t, 512> a{}, b{};
-    a.fill(0x5A);
-    b.fill(0xA5);
+    // A skipped byte must differ from the fixture in either acquisition.
+    for (std::size_t i = 0; i < size; ++i) {
+        a[i] = pages[i] ^ 0x5A;
+        b[i] = pages[i] ^ 0xA5;
+    }
     Capture capture{};
     std::array<Diagnostic, 2> trace{};
     REQUIRE(owner.capture(target, budget(), {a.data(), size}, {b.data(), size}, capture, trace)
