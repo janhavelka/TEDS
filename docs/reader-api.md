@@ -146,6 +146,62 @@ An interruption or failed cleanup can leave the sibling behind, possibly
 as another link to a successful export. Check its ownership before cleanup.
 There is no crash durability guarantee. See TEDS-D072.
 
+## Read-only projection
+
+Use [RecordProjection](../include/TEDS/Projection.h) to keep an immutable
+capture available for exact export during inspection. Bind the complete
+original, including unused bytes, padding and physical checksums. Omit
+the logical argument when the mapping is unknown or failed. The original
+remains available under any declared edition, including `Unspecified`.
+A supplied `Bits` with zero meaningful bits is a known empty range.
+
+The owner supplies a matching original and mapping. Keep a separate
+`RecordStamp` at a stable address for as long as any projection can query
+it. The keys identify a source and record in the owner's inventory.
+Keep paths, display names, device identifiers and port state separately.
+
+```cpp
+// One serialized access. The caller owns the stamp, original and mapping.
+teds::CodecResult inspect(teds::RecordStamp& live, teds::Edition edition,
+                          teds::Bytes original, teds::Bits logical,
+                          teds::RecordProjection& projection,
+                          teds::ieee1451_4::Prefix& prefix) {
+    const auto status = projection.bind(live, edition, original, logical);
+    if (status != teds::Status::Ok) return {status};
+    return projection.inspectPrefix(prefix);
+}
+```
+
+Before each use, obtain `const auto* view = projection.current()`.
+A null result means no current borrow. For export, copy all
+`view->original.size` bytes from `view->original.data` during that access.
+Discard the pointer and all borrowed spans before releasing access,
+rebinding or destroying the projection. Set `live.revision = 0` before
+releasing or reusing either buffer. Assign a fresh nonzero revision
+after a new capture, mapping or declaration. Never reuse the same three
+key values while an old handle exists. Copies check the same live slot.
+The library cannot detect an unreported mutation, protect concurrent
+access or establish freshness at application time.
+
+A failed bind leaves the prior projection unchanged. After a successful
+bind, prefix failure leaves the new capture opaque and preserves the
+caller's previous prefix. Use that result only on success. A missing
+mapping gives `UnsupportedFormat`. Only `Ieee1451_4_2004` supports prefix
+inspection. On success the inspected logical range is
+`[0, inspectedBits)`. Keep `[inspectedBits, logical->validBits)` opaque.
+The [prefix](#meaning-of-a-successful-inspection) retains its stop,
+selector, first ID and individual codes. A complete raw Basic exposes
+eight identity bytes. A special first value exposes none.
+
+`Missing` means the producer supplied no property. The raw path leaves
+label, quantity, units, direction, transform, precision and calibration
+missing. After a successful raw inspection, semantic identity is
+`Unknown`. No identity or calibration decision follows. The
+[cross-format rules](standards-map.md#cross-format-projection) distinguish
+multiple interpretations (`Ambiguous`), lost information (`Lossy`) and
+an exact value (`Exact`). No semantic producer is bound yet. There is
+no writeback from a projection.
+
 ## Reading diagnostics
 
 Check `CodecResult::status` for Basic, prefix and page operations. Only

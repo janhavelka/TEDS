@@ -64,6 +64,7 @@
       "include/TEDS/BitStream.h",
       "include/TEDS/Image.h",
       "include/TEDS/Prefix.h",
+      "include/TEDS/Projection.h",
       "include/TEDS/ReadSource.h",
       "include/TEDS/Status.h",
       "include/TEDS/StorageImage.h",

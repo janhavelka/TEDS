@@ -1497,7 +1497,36 @@
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "0aa38a95f73b8e9ae5bc9029036aec1deccbda38e7935f7be75a2ed5cb9ef4a6"
+      "review_sha256": "17c1dbcf23e35d753f7914bd5737a0189c9c4e07ebab0f0764dbcb14da2bb1d1"
+    },
+    {
+      "edition": "project",
+      "role": "reader",
+      "direction": "inspect",
+      "feature": "raw-projection",
+      "branch": "borrowed-original",
+      "coverage": "raw-projection",
+      "source": "project",
+      "locator": "TEDS-D075, TEDS-R028. Raw prefix per IEEE 1451.4-2004 Tables 2, 3, 4 and A.1, 6.3.1 and 6.5. Page sum per 6.2.2.",
+      "interpretation": "Preserve the complete original and project only the inspected range and raw Basic bytes under the current owner stamp. No semantic binding.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS projection tests, literal fields and independent page sum",
+        "input": "9A 11 followed by seven zeros, FC FF 5A and twenty zeros. Select 77 logical bits under Ieee1451_4_2004.",
+        "expected": "Export 32 bytes unchanged. Eight raw identity bytes, unresolved semantics, first ID 255 and three opaque bits after bit 74.",
+        "negative": "At 73 bits report Truncated at bit 66 index 6. Refuse stale source, record or revision and all other editions for inspection.",
+        "revision": "392f4006a2240e8304246f37e4a3c7671936b855",
+        "permission": "MIT",
+        "test": "tests/test_projection.cpp",
+        "fixture": "tests/test_projection.cpp"
+      },
+      "review_sha256": "44f80a11676d9f23dc1cb3f77ec187dae5deeffc43ef5dcb59094871b9a6c9b3"
     },
     {
       "edition": "Ieee1451_4_2004",

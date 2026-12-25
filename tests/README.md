@@ -1,5 +1,17 @@
 # Native test provenance
 
+## Read-only projection
+
+[teds_projection](test_projection.cpp) uses a synthetic eight-byte Basic
+starting with 11 hex and seven zero bytes. The first 14 bits give 17.
+FC FF 5A follows. Its low two bits select zero, the next eight give
+255 and three more bits remain at a 77-bit limit. The 31-byte payload
+ends with twenty zero bytes. Its sum is 614, so checksum 9A brings the
+sum to 768. Export all 32 bytes even at a zero-bit limit or after
+truncation. Compare all other edition selections on the same logical
+bytes. Change the first byte to 02 only after invalidating the borrow.
+The new capture stops at bit 14 without an ordinary identity.
+
 ## Optional region contract
 
 With `TEDS_BUILD_ONEWIRE_ADAPTER=ON`, [teds_region](test_region.cpp)

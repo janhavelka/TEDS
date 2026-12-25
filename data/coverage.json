@@ -127,6 +127,21 @@
         "examples/host/inspect.cpp",
         "examples/host/RawFile.cpp",
         "examples/host/RawFile.h",
+        "include/TEDS/Projection.h",
+        "src/Prefix.cpp",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp",
+        "src/StorageImage.cpp"
+      ]
+    },
+    {
+      "id": "raw-projection",
+      "status": "implemented_raw_only",
+      "test": "tests/test_projection.cpp",
+      "implementation": [
+        "include/TEDS/Projection.h",
+        "include/TEDS/Image.h",
+        "include/TEDS/Prefix.h",
         "src/Prefix.cpp",
         "src/BasicTEDS.cpp",
         "src/BitStream.cpp",

@@ -69,7 +69,7 @@ stable even where a later addition appears earlier in the sequence.
 | [51](51_multidrop-2003.md) | Implement historical IEEE 1451.3-2003 multidrop records | NOT_STARTED |
 | [52](52_wireless-2007.md) | Implement IEEE 1451.5-2007 physical interface records | NOT_STARTED |
 | [53](53_rfid-records.md) | Implement RFID sensor and actuator data by publication | NOT_STARTED |
-| [54](54_record-projection.md) | Project records into read-only views with source provenance | NOT_STARTED |
+| [54](54_record-projection.md) | Project records into read-only views with source provenance | PARTIAL [report](../reports/prompt_54.md) |
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | NOT_STARTED |
 | [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | NOT_STARTED |
 | [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |

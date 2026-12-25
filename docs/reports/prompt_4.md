@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "6d13631e8d5d116c3c7ebb1e83379bd3b24d00dc5a53ccf852e370c389c8335a"
+      "sha256": "f77ece3c69b2f373c65f31f34e449b936b185424d4532c02bc24de96f18efb58"
     }
   },
   "exclusions": [],
@@ -90,6 +90,10 @@ regression digest after `check_inventories` passed in a disposable copy.
 On 2026-12-25 [stage 43](prompt_43.md) extended the host checks to the
 raw inspector and both users of the file helper. Refreshed the shared
 test digest after `check_inventories` passed in a disposable copy.
+
+On 2026-12-25 [stage 54](prompt_54.md) added raw projection checks
+and tested invalidation of both claims that use its header. Refreshed
+the shared test digest after `check_inventories` passed in a disposable copy.
 
 ### Subjects
 

@@ -11,6 +11,9 @@ remain pending.
 
 ### Added
 
+- Add `RecordProjection` for checked access to opaque originals and raw
+  prefix ranges. The inspector uses it with the existing schema 1 output.
+
 - Add the native `teds_inspect` command for raw prefix inspection,
   bit comparison and exact file export. Native command tests use Python 3.9+.
 

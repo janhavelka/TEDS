@@ -10,3 +10,4 @@
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"
 #include "TEDS/Prefix.h"
+#include "TEDS/Projection.h"

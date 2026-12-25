@@ -199,34 +199,43 @@ Exit inspect(const RawFile& file) {
         workspace.reset(new (std::nothrow) std::uint8_t[size]);
         if (!workspace) return fileError(FileStatus::NoMemory);
     }
-    Bits view{};
-    const auto mapping = file.logical({workspace.get(), paged ? size : 0}, view);
+    Bits logical{};
+    const auto mapping = file.logical({workspace.get(), paged ? size : 0}, logical);
     const char* integrity = mapping.status == Status::ChecksumMismatch ? "Mismatch" :
                             paged && mapping.status == Status::Ok ? "Matched" : "Unchecked";
     std::cout << ",\"integrity\":\"" << integrity << '"';
     if (mapping.status != Status::Ok) return diagnostic(mapping, "mapping");
 
-    std::cout << ",\"validBits\":" << view.validBits
-              << ",\"capacityBits\":" << view.bytes.size * 8u;
+    // One immutable file and mapping for this invocation. The path stays in the CLI.
+    RecordStamp owner{0, 0, 1};
+    RecordProjection projection;
+    const auto bound = projection.bind(owner, selection.edition, file.original(), logical);
+    if (bound != Status::Ok) return diagnostic({bound}, "projection");
+    Prefix prefix{};
+    const auto result = projection.inspectPrefix(prefix);
+    const auto* view = projection.current();
+    if (!view) return diagnostic({Status::InvalidArgument}, "projection");
+    const auto validBits = view->logical->validBits;
+    std::cout << ",\"validBits\":" << validBits
+              << ",\"capacityBits\":" << view->logical->bytes.size * 8u;
     if (paged) {
-        const PageSelection pages{StorageProfile::Whole1451_4, size, 0, size};
+        const auto bytes = view->original.size;
+        const PageSelection pages{StorageProfile::Whole1451_4, bytes, 0, bytes};
         CapacityPlan plan{};
-        const auto status = planPagedStorage(selection.edition, view.validBits, pages.pageCount(), plan);
+        const auto status = planPagedStorage(view->edition, validBits, pages.pageCount(), plan);
         if (status != Status::Ok) return diagnostic({status}, "capacity");
         std::cout << ",\"physicalBytesRequired\":" << plan.physicalBytesRequired
                   << ",\"spareBits\":" << plan.freeWholeBytes * 8u + plan.freePartialBits;
     }
-    Prefix prefix{};
-    const auto result = inspectPrefixBits(selection.edition, view, prefix);
     if (result.status != Status::Ok) return diagnostic(result, "prefix");
 
-    const auto remaining = view.validBits - prefix.consumedBits;
+    const auto remaining = validBits - view->inspectedBits;
     const auto& basic = prefix.basic;
     std::cout << ",\"partial\":true,\"stop\":\"" << stopName(prefix.stop)
-              << "\",\"consumedBits\":" << prefix.consumedBits
+              << "\",\"consumedBits\":" << view->inspectedBits
               << ",\"uninspectedBits\":" << remaining
               << ",\"raw\":{\"manufacturerId\":" << basic.manufacturerId;
-    if (prefix.stop != PrefixStop::SpecialManufacturer)
+    if (view->rawIdentity.size)
         std::cout << ",\"modelNumber\":" << basic.modelNumber
                   << ",\"versionLetterCode\":" << unsigned(basic.versionLetterCode)
                   << ",\"versionNumber\":" << unsigned(basic.versionNumber)

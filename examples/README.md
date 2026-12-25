@@ -94,6 +94,9 @@ use physical bits and page indices at `mapping`. A limit beyond the
 selected capacity returns `Truncated` without coordinates and exit 2.
 The parser rejects counts above 8,388,608 before opening the file.
 
+The inspector uses [RecordProjection](../include/TEDS/Projection.h)
+for the mapped extent, inspected range and availability of raw Basic
+bytes. The same prefix call supplies the individual codes and stop.
 On prefix success `status` is `Ok` and `partial` is true. Read `raw`,
 `stop`, `consumedBits` and `uninspectedBits` together. A special first
 value, nonzero selector, out-of-range template ID or any uninspected
