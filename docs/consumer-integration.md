@@ -21,7 +21,7 @@ completed capture. Keep pending buffers private until all required reads,
 comparisons, cleanup and final source checks pass. An old view can remain
 intact and still be stale.
 
-The planned OneWireEEPROM adapter is target
+The [region contract](../adapters/onewire/include/TEDS/onewire/Region.h) is target
 `TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`, selected by
 `TEDS_BUILD_ONEWIRE_ADAPTER` and off by default (TEDS-D054). The core builds
 and tests without the adapter or driver headers. The adapter owns the
@@ -31,6 +31,49 @@ comparison and the blank-device definition for each exact chip profile.
 EPROM devices are out of scope. The [comparison pin](prompts/SOURCE_MAP.md)
 provides ROM and CRC helpers only. Require a reviewed chip-access revision
 before binding a driver.
+
+Use one `Owner` per serialized bus. The caller holds one exclusive lease
+through both acquisitions. Supply an immutable `Binding` with a nonzero
+key for the exact chip and revision. The owner checks that the chip,
+data extent, selected range, address space, ROM and capabilities agree.
+Advance the configuration generation on changes and the content revision
+on mutation. Keep the port, route, epoch and generations unique through
+use. The binding selects one contiguous physical interval. Use a separate
+binding per range and per address space. A register capture always reads
+eight bytes from register offset zero and carries the observed lock state.
+Only the separate mapper can interpret a combined image.
+
+1. Provide nonwrapping microsecond bounds. Reserve fixed overhead plus
+   twice the cost of start, all chunks and finish, including checks.
+   The tighter of the blocking limit and absolute deadline applies to
+   every callback. Supply worst-case uninterrupted wire, CPU, power and
+   upstream windows and enforce them in the backend. A late synchronous
+   callback cannot be preempted by this library.
+2. Call `Owner::capture` with two disjoint buffers as large as the
+   selection. Keep the old view separate. Each start gets a finish even
+   on failure. Every read supplies fresh target participation and one
+   nonzero ID shared by all chunks of that acquisition. Reset requires
+   reselection. Never manufacture freshness by relabelling a cache.
+3. Only `Ok` publishes the first buffer. Keep it immutable, rotate in
+   separate scratch for the next call and recheck the binding at use.
+   Failure preserves the previous view but grants no freshness. Discard
+   both workspaces after diagnosing conflicts. Each diagnostic retains
+   the last driver response and cleanup independently. A failed cleanup
+   prevents publication. Quarantine an unsafe release.
+4. For simple pages call `capacity` with the explicit edition and required
+   bits. Check both the status and `plan.fits`. Decode every selected page
+   separately from capture. A checksum error leaves the raw view available.
+   Only a full matching ordinary capture with a sourced erased value can
+   establish blank state. Keep that value unknown for both initial chips.
+
+For stage 41, ask the driver for the next `Unit` without I/O. Pass the
+current binding, remaining relative request, whole unit and owner policy
+to `preflight`. On success charge the returned time and wear, advance by
+`covered` bytes and repeat until the entire request is covered. Check all
+operations and cumulative limits before any mutation. A unit need not
+be a format page. Protection entries use physical page numbers. Keep
+`ProgramOutcome` for each attempt in the owner's record. Only the driver
+can report actual effects. The contract has no write or lock entry point.
 
 The [region contract](prompts/39_storage-contract.md) reports page size,
 write granularity, the bytes each write physically affects, erased value,

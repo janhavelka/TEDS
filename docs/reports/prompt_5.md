@@ -11,6 +11,9 @@
 
 ## Evidence
 
+On 2026-12-25 [stage 39](prompt_39.md) rechecked the shared test after
+adding explicit allocation checks. The original size expectations remain.
+
 ### Phase d, acceptance, 2026-12-21
 
 The wrapper verified main and origin/main at `9bbbb8b5`. Acceptance
@@ -69,7 +72,7 @@ Release tests for the preceding extent changes over `3412d061`.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "13a5e22f7be8481f1cbc78aa616c926901dc12a5b04812f4f95d77bf8d15dc8d"}
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "365d2071866dae5bdec2f0313926582957dc78fd1e922d2c1debe4e733773d15"}
 }
 ~~~
 

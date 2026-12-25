@@ -41,7 +41,7 @@ jobs:
         run: ctest --test-dir build --output-on-failure --no-tests=error
       - name: Check portable core with sanitizers
         run: |
-          cmake -S . -B build-sanitized -DTEDS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Debug \
+          cmake -S . -B build-sanitized -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_ONEWIRE_ADAPTER=ON -DCMAKE_BUILD_TYPE=Debug \
             -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-exceptions -fno-rtti"
           cmake --build build-sanitized --parallel 2
           ctest --test-dir build-sanitized --output-on-failure --no-tests=error -E teds_consumers
@@ -59,7 +59,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y g++-multilib
       - name: Configure
         run: >-
-          cmake -S . -B build-32 -DTEDS_BUILD_TESTS=ON -DTEDS_TEST_REQUIRE_32_BIT=ON
+          cmake -S . -B build-32 -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_ONEWIRE_ADAPTER=ON
+          -DTEDS_TEST_REQUIRE_32_BIT=ON
           -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF
           -DCMAKE_CXX_FLAGS="-m32 -Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti"
       - name: Build
@@ -79,6 +80,7 @@ jobs:
       - name: Configure
         run: >-
           cmake -S . -B build-clang -DCMAKE_CXX_COMPILER=clang++
+          -DTEDS_BUILD_ONEWIRE_ADAPTER=ON
           -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF
           -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti"

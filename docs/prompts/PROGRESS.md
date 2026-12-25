@@ -49,7 +49,7 @@ stable even where a later addition appears earlier in the sequence.
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | NOT_STARTED |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
-| [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | NOT_STARTED |
+| [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | PARTIAL [report](../reports/prompt_39.md) |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | NOT_STARTED |
 | [68](68_multi-node-adapter.md) | Capture multiple regions through one serialized owner | NOT_STARTED |
 | [72](72_legacy-register-adapter.md) | Preserve DS2430A register provenance through the adapter | NOT_STARTED |
@@ -137,7 +137,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent expectations for selected branches |
 | node-list | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent multi-node image |
 | onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
-| onewire-profile | UNKNOWN | UNKNOWN | UNKNOWN | — | Reviewed OneWireEEPROM profile and result contract documents at a pinned commit |
+| onewire-profile | YES | YES | YES | — | [Original contract documents only](../reports/prompt_39.md#comparison-sources), [MIT with notices](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) |
 | onewire-tag | UNKNOWN | UNKNOWN | UNKNOWN | — | No verified OneWireEEPROM release tag for bench firmware |
 | peer-at21cs11 | YES | YES | YES | — | [AT21CS11 MIT](https://github.com/janhavelka/AT21CS11/blob/7c940041a16d85d68128a1c33f4e931a13fc22d5/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |

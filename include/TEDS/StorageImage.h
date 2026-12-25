@@ -63,6 +63,32 @@ using Logical39 = std::array<std::uint8_t, 39>;
 [[nodiscard]] CodecResult decodeApplicationRegisterImage(Edition edition, const Application8& app,
                                                          const Page32& page, Logical39& logical) noexcept;
 
+/// Physical allocation, independent of the edition used for byte transforms.
+enum class StorageProfile {
+    Unspecified, ///< No selection.
+    Whole1451_4, ///< All data memory from device byte zero.
+    Non1451_4    ///< Explicit project mapping, including partitions.
+};
+
+/// One contiguous interval of complete format pages within data memory.
+struct PageSelection {
+    StorageProfile profile{}; ///< Explicit allocation rule.
+    std::size_t memoryBytes{}; ///< Full device data memory, including unselected bytes.
+    std::size_t address{}; ///< Device address of the first checksum byte.
+    std::size_t size{}; ///< Physical bytes including all selected checksums.
+
+    /// Validate the physical interval only. No edition or content check.
+    /// Return zero for missing, partial, overflowing or incompatible ranges.
+    [[nodiscard]] constexpr std::size_t pageCount() const noexcept {
+        constexpr auto bytes = std::tuple_size<Page32>::value;
+        if (address > memoryBytes || size > memoryBytes - address || size % bytes) return 0;
+        if (profile != StorageProfile::Non1451_4 &&
+            (profile != StorageProfile::Whole1451_4 || address || size != memoryBytes))
+            return 0;
+        return size / bytes;
+    }
+};
+
 /// Simple 32/31 mapping without node framing. Both spare counts are zero on non-fit.
 struct CapacityPlan {
     std::size_t logicalBytes{}; ///< Required logical bytes rounded up.
@@ -74,9 +100,9 @@ struct CapacityPlan {
     std::size_t physicalBytesRequired{}; ///< Required whole pages in bytes including checksums.
 };
 
-/// Plan logicalBits bits in pageCount caller-selected pages. For 1451.4
-/// count all data pages from address zero. A subset or nonzero origin
-/// requires a separate non-1451.4 profile. No allocation is inferred.
+/// Plan logicalBits bits in pageCount caller-selected pages. Like the page
+/// transforms, this checks no allocation. For a bound range first require
+/// a nonzero PageSelection::pageCount() and supply that count here.
 /// Round up to whole bytes and pages, retaining exact spare bits. On Ok
 /// with fits false, pagesRequired - pageCount gives the shortfall in pages.
 /// A page count above SIZE_MAX / 32 returns OutOfRange. Any error leaves

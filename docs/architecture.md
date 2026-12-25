@@ -10,8 +10,9 @@ It supports bounded transfer, bit access, raw Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
 by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
-live under `examples/host`. Complete codecs, the command-line inspector,
-the chip adapter and firmware bindings are planned.
+live under `examples/host`. The optional region adapter has a simulated
+owner. Complete codecs, the command-line inspector, chip access and
+firmware bindings are planned.
 
 ## Read paths
 
@@ -33,8 +34,8 @@ flowchart TD
   owner -->|Copied port facts| remote["Remote consumer"]
 ```
 
-In the build, the optional adapter uses both public libraries. Neither core
-links the adapter. A remote consumer can use the owner's published facts
+The adapter contract uses the public TEDS API. Stage 40 adds a driver
+provider. Neither core links the adapter. A remote consumer can use the owner's published facts
 without either library. A manual profile enters the application directly.
 See [consumer paths](consumer-integration.md#build-and-ownership-audit).
 
@@ -299,14 +300,15 @@ Release archive on Windows with MinGW GCC 15.1. The link map showed
 the [target link map and memory cost](prompts/57_embedded-examples.md)
 before splitting small source files solely to save flash.
 
-## Planned storage adapter
+## Storage adapter
 
-The optional adapter will be target `TEDS::onewire` in `adapters/onewire`,
+The optional [region contract](consumer-integration.md#binding-and-storage-adapter)
+is target `TEDS::onewire` in `adapters/onewire`,
 namespace `teds::onewire`, built only with `TEDS_BUILD_ONEWIRE_ADAPTER`, which
-is off by default (TEDS-D054). The adapter depends on both public interfaces.
+is off by default (TEDS-D054). Tests supply the driver callbacks.
 Neither core imports the other. The TEDS core builds and tests without the
 adapter or driver headers. The [read-only source](reader-api.md) operates on one
-bound region today. The adapter will own the 8-byte ROM identity type,
+bound region today. The adapter owns the 8-byte ROM identity type,
 driver error translation to `ReadStatus`, repeated-read comparison and the
 definition of blank media per chip profile. EPROM devices are out of scope.
 

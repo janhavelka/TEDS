@@ -11,6 +11,10 @@ remain pending.
 
 ### Added
 
+- Add explicit page selections and the optional CMake region contract
+  for repeated reads and passive programming footprint checks. Host tests
+  use a fake owner. No chip driver or programming command is included.
+
 - Add host-only file capture, explicit logical or paged views and
   unchanged export to a new file. Named virtual containers remain open.
 - Add bounded bit access, raw Basic TEDS encoding and decoding, additive

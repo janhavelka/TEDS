@@ -1,5 +1,21 @@
 # Native test provenance
 
+## Optional region contract
+
+With `TEDS_BUILD_ONEWIRE_ADAPTER=ON`, [teds_region](test_region.cpp)
+extends the [stage 6 source](ReaderDevice.h) with a [serialized fake](RegionOwner.h).
+Chip keys 1 and 2 model 128 and 512 data bytes. ROMs are opaque test
+identifiers. The ten stage 8 bytes alone sum to 602, so the first checksum
+is A6. All other bytes are zero. Four and sixteen pages yield 992 and
+3968 bits. Each pass takes 10 or 40 reads at a 13-byte limit.
+
+For four pages inject each transfer cause with short, exact and excess
+counts at all 20 positions. Check the two cleanups and inject changes at
+all 28 owner samples. Costs, protection and clocks are synthetic. Two
+attempts cost 40 microseconds including persistence and six wear units.
+Only invented key 3 has a known erased byte. A partial selection cannot
+prove blank state. No fixture here establishes chip behavior.
+
 ## Host files
 
 [teds_raw_file](test_raw_file.cpp) writes independent literal inputs with

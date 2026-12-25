@@ -330,6 +330,8 @@ def check_inventories(base):
                 ("examples/host/RawFile.cpp", {"raw-file-io"}),
                 ("examples/host/RawFile.h", {"raw-file-io"}),
                 ("tests/test_raw_file.cpp", {"raw-file-io"}),
+                ("tests/ReaderDevice.h", {"bounded-read-snapshot", "snapshot-owner-check",
+                                          "selected-page-series", "1451-4-2004-prefix"}),
                 ("tests/consumers.cmake", {host}),
                 ("examples/consumer/CMakeLists.txt", {host}),
                 ("examples/consumer/platformio.ini", {archive}),

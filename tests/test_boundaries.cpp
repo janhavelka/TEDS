@@ -389,11 +389,19 @@ void capacity() {
         }
     }
 
-    // Explicit non-1451.4 windows in a four-page dump. Page zero belongs to another user.
-    check(planPagedStorage(edition, 497, 2, plan) == Status::Ok && !plan.fits &&
+    // Page zero belongs to another user. The edition alone says nothing about allocation.
+    constexpr PageSelection two{StorageProfile::Non1451_4, 128, 32, 64};
+    constexpr PageSelection three{StorageProfile::Non1451_4, 128, 32, 96};
+    check(!PageSelection{StorageProfile::Whole1451_4, 128, 32, 96}.pageCount() &&
+          !PageSelection{StorageProfile::Whole1451_4, 128, 0, 96}.pageCount() &&
+          !PageSelection{StorageProfile::Unspecified, 128, 0, 128}.pageCount() &&
+          !PageSelection{StorageProfile::Non1451_4, 128, 4, 31}.pageCount() &&
+          !PageSelection{StorageProfile::Non1451_4, 128, 97, 32}.pageCount(),
+          "reject incompatible or incomplete allocations");
+    check(planPagedStorage(edition, 497, two.pageCount(), plan) == Status::Ok && !plan.fits &&
           plan.payloadBytes == 62 && plan.logicalBytes == 63 && plan.pagesRequired == 3 &&
           plan.physicalBytesRequired == 96, "pages 1 and 2 fall one bit short");
-    check(planPagedStorage(edition, 497, 3, plan) == Status::Ok && plan.fits &&
+    check(planPagedStorage(edition, 497, three.pageCount(), plan) == Status::Ok && plan.fits &&
           plan.payloadBytes == 93 && plan.freeWholeBytes == 30 && plan.freePartialBits == 7 &&
           plan.physicalBytesRequired == 96, "pages 1 through 3 leave 247 bits");
 

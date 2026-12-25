@@ -32,7 +32,8 @@ records the completed work.
 
 TEDS handles data interpretation. [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM)
 owns chip-specific discovery, commands, memory regions and verified programming.
-An optional adapter will connect the two. A firmware or application owns the
+The optional region contract has host tests with a simulated owner.
+The physical driver connection remains open. A firmware or application owns the
 physical port, lifetime, access policy and calibration decision.
 
 ## Documentation
@@ -80,6 +81,11 @@ separately as shown in the [verification guide](https://github.com/janhavelka/TE
 CMake exposes `TEDS::teds`, and the same portable source has ESP-IDF component
 registration and PlatformIO package metadata. Hardware/SDK builds are not
 established by a native build. No dependency is fetched by the core build.
+
+For the [region contract](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#binding-and-storage-adapter),
+configure with `-DTEDS_BUILD_ONEWIRE_ADAPTER=ON`, link `TEDS::onewire`
+and include `<TEDS/onewire/Region.h>`. With tests enabled this adds
+`teds_region`. The default build omits the adapter.
 
 ## Packages
 

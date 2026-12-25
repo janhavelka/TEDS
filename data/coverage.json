@@ -87,6 +87,7 @@
       "status": "implemented_primitive",
       "test": "tests/test_boundaries.cpp",
       "implementation": [
+        "include/TEDS/StorageImage.h",
         "src/StorageImage.cpp"
       ]
     },
@@ -137,7 +138,8 @@
     },
     {
       "id": "onewireeeprom-adapter",
-      "status": "planned"
+      "status": "planned",
+      "test": "tests/test_region.cpp"
     },
     {
       "id": "class-1-physical",
@@ -192,6 +194,7 @@
       "status": "implemented_primitive",
       "test": "tests/test_reader.cpp",
       "implementation": [
+        "include/TEDS/StorageImage.h",
         "src/StorageImage.cpp"
       ]
     },

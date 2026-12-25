@@ -11,6 +11,11 @@
 
 ## Evidence
 
+On 2026-12-25 [stage 39](prompt_39.md) refreshed the three report and two
+test digests after the reader and boundary suites passed with explicit
+allocations and the shared fake. The raw operations, original vectors and
+replay are unchanged. Historical acceptance applies to its recorded SHA.
+
 ### Phase d, acceptance, 2026-12-22
 
 The offline audit passed on `25cdde35`, synchronized with origin/main.
@@ -23,27 +28,27 @@ for `workedRoutes` is included in `bit-boundaries` below.
   "subjects": {
     "5": {
       "revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f",
-      "sha256": "75b76d5cd6c4650c1cbfd344484f1003294d771f6913d2fa31d2daab7091a4b0"
+      "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"
     },
     "6": {
       "revision": "ce504f3c2614547c4c56709e74949be760b5f055",
-      "sha256": "b387ca227430607d73dea139db85d487a8bafba3446d96b59bd81982db45af84"
+      "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"
     },
     "7": {
       "revision": "1aaf6465743465ef625c8bed8f3bd88098bad867",
-      "sha256": "17f8624c424744857abfd008e5be90b1aee49946ff13f8333c752423eb58e3a5"
+      "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"
     }
   },
   "checks": {
     "bit-boundaries": {
       "result": "PASS",
       "path": "tests/test_boundaries.cpp",
-      "sha256": "13a5e22f7be8481f1cbc78aa616c926901dc12a5b04812f4f95d77bf8d15dc8d"
+      "sha256": "365d2071866dae5bdec2f0313926582957dc78fd1e922d2c1debe4e733773d15"
     },
     "snapshot-faults": {
       "result": "PASS",
       "path": "tests/test_reader.cpp",
-      "sha256": "f5aee98e05890e81a25b68c0eabd345203fabc3933a2860951ae97a99d07d026"
+      "sha256": "42425ac6bf1451288d56af966ccb082f3b86d322aeb82c649c97d24c2ce96a2a"
     },
     "raw-images": {
       "result": "PASS",

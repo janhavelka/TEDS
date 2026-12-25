@@ -1495,7 +1495,7 @@
       "coverage": "onewireeeprom-adapter",
       "source": "IEEE1451-4",
       "locator": "5.1.2 and 6.2",
-      "interpretation": "Require a reviewed driver, region mapping and lock-state evidence.",
+      "interpretation": "The host contract uses a fake owner. Physical capture still needs a reviewed driver, region mapping and lock-state evidence.",
       "applicability": "external",
       "verification": "gap",
       "supporting": [
@@ -1503,7 +1503,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "8fb24af40d3c1b35de9de6493fbaa6edf20c8c67078d116931aa6e9f29c9ba98"
+      "review_sha256": "3c1c054b30cba4affed3ed99a785d6336c8823c7d4c77a146ae7b3e8f981823a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1818,7 +1818,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "6dceca960f127a0374db7349b9acd830ef20078c34f4fabd67cfd9f8e68e6694"
+      "review_sha256": "9bc3d99265455290a1716993667baec4235549ee54efbe34a24180ab6475820d"
     },
     {
       "edition": "project",
@@ -1845,7 +1845,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "c72088c6b1a744e12cfddc7222ee1fb29eaa0fab840526940dc34b7670538d2c"
+      "review_sha256": "742d0e47f2edf4f2dc8e457eb03645949747cf2cba95d2cca9c3e8fd4897f92e"
     },
     {
       "edition": "project",
@@ -1872,7 +1872,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "b6ed3e3b1aadb33c13795b7d208a918c43ef2dee915e2650e815f7cbe081d0eb"
+      "review_sha256": "25c3e7f1076a4d9fccccb4e573152451b1d5ef8335b3e38c78912864662a7e15"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1899,7 +1899,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "e5ce1d1a5385350a5376cc4918ebc398503735602b0f13cfbb9726d3c52ca504"
+      "review_sha256": "f66c924dd8dc8b165b94b39b2cfe70bd798dd3e15f14cf386a6aa39c1715fd4f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1926,7 +1926,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "eb196b48cb09aa9830c218136e5f3f21b0a933311aa4284a9abd68e6d020f9f1"
+      "review_sha256": "0ab00f2cc73ad6161c92966c14793729c3f2d7968cef5a4a5fa1c9137b38bf73"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1953,7 +1953,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "e0ded6b765f12a200534784d927cfc45e4f11f478cb3673e5195bc18207b6c46"
+      "review_sha256": "e3d39e2c01fa06d143ffda028cd23a0a4dd56cc3ee7e68290f572c5b8247ccb7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1982,7 +1982,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "1f165487d170e16a4edab93c3a274640de0d1df76e1cdd4fc20f82836295416c"
+      "review_sha256": "1b9762801c34857dc349e7f788784b443f1525c83871aa1071fb0fb1fa83cf2f"
     },
     {
       "edition": "project",

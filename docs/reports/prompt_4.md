@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "2741a84216c44affe8ebd878ce6dd8ef4eb1568016442aca0df09e295490f295"
+      "sha256": "3627ae8a046eee09b38ad7872dd3c0cafe078a4d3ea74d01096a6354090ed495"
     }
   },
   "exclusions": [],
@@ -82,6 +82,10 @@ the synthetic descriptor runtime and refreshed the shared test digest.
 
 On 2026-12-25 [stage 35](prompt_35.md) added raw file input and edition
 checks, reran `check_inventories` and refreshed the shared test digest.
+
+On 2026-12-25 [stage 39](prompt_39.md) checked that edits to the shared
+reader fixture invalidate all four dependent claims. Refreshed the
+regression digest after `check_inventories` passed in a disposable copy.
 
 ### Subjects
 

@@ -409,6 +409,8 @@ def review_digests(root, docs, handoffs):
             else:
                 require(vector["kind"] == "synthetic", f"missing independent expectation {key}")
             pin(vector["test"], ("tests/", "examples/"))
+            if vector["test"] == "tests/test_reader.cpp":
+                pin("tests/ReaderDevice.h", ("tests/",))
             if status == "regression":
                 provenance = FIXTURE_SOURCES.get((feature, branch))
                 if provenance:

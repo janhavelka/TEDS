@@ -20,6 +20,14 @@ operates a bus, programs a chip, approves calibration or changes excitation.
 
 ## Selected paged example
 
+For a bound device, validate `ieee1451_4::PageSelection` first. Supply the
+full data capacity and the device address and size of the selected range
+in bytes. Require a nonzero `pageCount()` before using that count in
+`planPagedStorage`. Select `StorageProfile::Whole1451_4` for the whole
+device from zero or `StorageProfile::Non1451_4` for a project allocation.
+The edition alone selects the transform. For repeated reads see the
+[optional owner contract](consumer-integration.md#binding-and-storage-adapter).
+
 The example below reads and maps the same preselected region, starting
 at offset zero of the bound source. The caller owns the two buffers
 and keeps them separate. The checked-in

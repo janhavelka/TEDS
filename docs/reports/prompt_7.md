@@ -11,6 +11,10 @@
 
 ## Evidence
 
+On 2026-12-25 [stage 39](prompt_39.md) rechecked the shared test after
+sharing its device fake and checking explicit allocations. The original
+transfer and fault expectations remain.
+
 ### Phase d, acceptance, 2026-12-21
 
 The wrapper verified main and origin/main at `1aaf6465`. Acceptance
@@ -67,7 +71,7 @@ PASS covers focused checks on the working diff over that commit.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "f5aee98e05890e81a25b68c0eabd345203fabc3933a2860951ae97a99d07d026"}
+  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "42425ac6bf1451288d56af966ccb082f3b86d322aeb82c649c97d24c2ce96a2a"}
 }
 ~~~
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 PROJECT_NAME           = TEDS
 OUTPUT_DIRECTORY       = build-api-docs
-INPUT                  = include/TEDS
+INPUT                  = include/TEDS adapters/onewire/include
 RECURSIVE              = YES
 QUIET                  = YES
 WARN_IF_UNDOCUMENTED   = YES

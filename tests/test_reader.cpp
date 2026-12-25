@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <TEDS/TEDS.h>
+#include "ReaderDevice.h"
 #include <algorithm>
 #include <array>
 #include <cstdio>
@@ -17,52 +18,15 @@ void check(bool condition, const char* message) {
     }
 }
 
-struct Generations {
-    unsigned connection{}, configuration{};
-
-    bool matches(Generations other) const noexcept {
-        return connection == other.connection && configuration == other.configuration;
-    }
-};
-
-struct Device {
-    std::array<std::uint8_t, 516> bytes{};
-    struct Request {
-        std::size_t offset, length, checksBefore;
-    };
-    std::array<Request, 40> requests{};
-    std::size_t calls{};
-    std::size_t checks{};
-    std::size_t faultOn{};
-    ReadResult fault{};
-    std::size_t failCheck{};
-    ReadStatus ownerFault{};
-    Generations current{}, bound{};
-    std::size_t replaceOn{}, reconfigureOn{};
-};
+using reader_test::Device;
+using reader_test::Generations;
+using reader_test::read;
 
 ReadStatus checkOwner(void* ctx) noexcept {
     auto& d = *static_cast<Device*>(ctx);
     ++d.checks;
     if (!d.current.matches(d.bound)) return ReadStatus::SourceChanged;
     return d.checks == d.failCheck ? d.ownerFault : ReadStatus::Ok;
-}
-
-ReadResult read(void* ctx, std::size_t offset, Buffer out) noexcept {
-    auto& d = *static_cast<Device*>(ctx);
-    if (d.calls < d.requests.size()) d.requests[d.calls] = {offset, out.size, d.checks};
-    ++d.calls;
-    if (out.size > 13 || offset > d.bytes.size() || out.size > d.bytes.size() - offset)
-        return {ReadStatus::OutOfRange, 0};
-    if (d.calls == d.faultOn) {
-        // Even a broken count must never let the fake overrun the destination.
-        std::copy_n(d.bytes.data() + offset, std::min(out.size, d.fault.transferred), out.data);
-        return d.fault;
-    }
-    std::copy_n(d.bytes.data() + offset, out.size, out.data);
-    if (d.calls == d.replaceOn) ++d.current.connection;
-    if (d.calls == d.reconfigureOn) ++d.current.configuration;
-    return {ReadStatus::Ok, out.size};
 }
 
 bool requested(const Device& device, std::size_t count, std::size_t lastLength,
@@ -272,7 +236,10 @@ void testPageWindow(std::size_t total, std::size_t first, std::size_t count) {
         check(false, "capture the entire region before selecting pages");
         return;
     }
-    const Bytes selected{dump.data + offset, count * 32};
+    const auto profile = count == total ? StorageProfile::Whole1451_4 : StorageProfile::Non1451_4;
+    const PageSelection selection{profile, dump.size, offset, count * 32};
+    check(selection.pageCount() == count, "explicit allocation before mapping");
+    const Bytes selected{dump.data + selection.address, selection.size};
     std::array<std::uint8_t, 497> dest{};
     dest.fill(0xCD);
     const auto untouched = dest;
@@ -344,7 +311,8 @@ void testRead() {
     Buffer space{scratch.data(), scratch.size()};
     const std::uint8_t marker = 0xFE;
 
-    // Explicit non-1451.4 profile at byte offset 4. Synthetic first page
+    // The edition selects the transform. The allocation starts at byte 4.
+    // Synthetic first page
     // checksum = -(1200 + 132 + 188) mod 256 = 16. Template 33.
     constexpr std::uint8_t fixed[]{0x10,0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0x84,0xBC};
     std::copy_n(fixed, sizeof(fixed), device.bytes.data() + 4);
@@ -355,7 +323,9 @@ void testRead() {
     for (std::size_t size : {128u, 512u}) {
         device.calls = 0;
         Bytes view{&marker, 1};
-        check(readSnapshot(source, 4, size, space, view) == ReadStatus::Ok &&
+        const PageSelection allocation{StorageProfile::Non1451_4, source.capacity, 4, size};
+        check(allocation.pageCount() == size / 32 &&
+              readSnapshot(source, allocation.address, allocation.size, space, view) == ReadStatus::Ok &&
               view.data == scratch.data() && view.size == size &&
               (size == 128 ? requested(device, 10, 11) : requested(device, 40, 5)),
               "bounded read at offset with short last chunk");
@@ -395,8 +365,7 @@ void testRead() {
               result.basic.serialNumber == 0xABCDEF && result.consumedBits == 74 &&
               scratch == backup, "end-to-end prefix with original dump intact");
 
-        // Full data memory starts at address zero. Every proper subset uses an
-        // explicitly selected non-1451.4 profile, independent of dump contents.
+        // A separate device starts at address zero for each window sweep.
         const auto total = size / 32;
         for (std::size_t first = 0; first < total; ++first)
             for (std::size_t pages = 1; pages <= total - first; ++pages)
