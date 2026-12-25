@@ -4,12 +4,29 @@
 | --- | --- |
 | Stage | 55 |
 | Status | PARTIAL |
-| Revision | 37bc5a8469de8bc44fd30757f9d9cd12244666c2 |
+| Revision | 5dc1200f020c52748a0adcc1ff298463268d8ffc |
 | Outputs | `audit-editions` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase c, 2026-12-25
+
+The wrapper verified main equal to origin/main at `5dc1200f`. The title
+and four paths match request `20261225-220708`. Documentation receipt
+`20261225-221345-docs-100836` passed 7/7 on changes over `37bc5a84`.
+Stage 55 acceptance is pending.
+
+PASS on `5dc1200f` with the [focused commands](#focused-checks) and versions
+below in `audit55-c-225253`. Repeated projection, both inspector layouts,
+host runner and all 11 rebindings. Rebuilt the temporary caller with
+`g++ @flags -UNDEBUG "$prev/alternate.cpp" @raw -o "$work/alternate.exe"`,
+where `$prev` is the phase b directory. Python verified the three LF
+digests, synthetic field arithmetic, publication sources, codec statuses,
+tag sets in both tests and all 20 topic keys. Stage 54 remains the only
+subject with evidence. No implementation or test changed since its
+accepted revision.
 
 ### Phase b, 2026-12-25
 
@@ -31,14 +48,39 @@ host files and command tests since `7603b20d`. It now uses the projection.
 
 ### Verified operations
 
+The caller can copy the complete original from the live view, including
+padding, checksums and unknown content. No encoder accepts the reduced
+view. Each binding retains the tag, source, record, revision and any
+supplied bit extent.
+
 | Edition | Profile | Direction | Feature and result |
 | --- | --- | --- | --- |
-| Caller selected, including Unspecified | Opaque original | Bind | PASS. Keep the tag, original, optional bit extent and source, record and revision keys. |
-| Caller selected | Opaque original | Export | PASS. Copy every original byte, including padding, checksum and unknown tail. No reduced-view encoder. |
+| IEEE 1451.4-2004 | Paged original | Bind | PASS. Keep the checked payload and its bit limit separate from the page. |
+| IEEE 1451.4-2004 | Paged original | Export | PASS. Copy all 32 bytes even after prefix truncation. |
 | IEEE 1451.4-2004 | Logical prefix | Inspect | PASS. Publish the inspected range and raw Basic when complete. Stop at a special value or the first selector or ID. |
 | IEEE 1451.4-2004 | Paged input | Inspect | PASS. Map the checked page separately and retain its physical original. |
 | IEEE 1451.4-2004 | Host logical file | Inspect | PASS. Report the exact bit limit and partial prefix or failure. |
 | IEEE 1451.4-2004 | Host paged file | Inspect | PASS. Keep integrity and physical capacity separate from interpretation. |
+
+For the remaining selections, `opaque` binds the 11-byte original with
+77 mapped bits and checks exact export after prefix refusal. The host
+test requests 74 bits and stops earlier, during file mapping. Each
+“Refused” cell passed with `UnsupportedEdition`. The host also returned
+exit 4 without decoded fields. `Unspecified` is a projection case only.
+
+| Selection | Bind original | Export original | Inspect prefix | Map logical file | Map paged file |
+| --- | --- | --- | --- | --- | --- |
+| `Ieee1451_0_2007` | PASS | PASS | Refused | Refused | Refused |
+| `Ieee1451_0_2024` | PASS | PASS | Refused | Refused | Refused |
+| `Iso21450_2010` | PASS | PASS | Refused | Refused | Refused |
+| `Ieee1451_2_1997` | PASS | PASS | Refused | Refused | Refused |
+| `Iso21451_2_2010` | PASS | PASS | Refused | Refused | Refused |
+| `Ieee1451_3_2003` | PASS | PASS | Refused | Refused | Refused |
+| `Iso21451_4_2010` | PASS | PASS | Refused | Refused | Refused |
+| `Ieee1451_5_2007` | PASS | PASS | Refused | Refused | Refused |
+| `Ieee1451_7_2010` | PASS | PASS | Refused | Refused | Refused |
+| `Iso21451_7_2011` | PASS | PASS | Refused | Refused | Refused |
+| `Unspecified` | PASS | PASS | Refused | — | — |
 
 [Projection.h](../../include/TEDS/Projection.h) checks the live slot before
 returning a view. Owners must serialize checks and use, invalidate before
@@ -109,13 +151,11 @@ source IDs with the [source records](../references/sources.json),
 all 11 tags with [Image.h](../../include/TEDS/Image.h) and both refusal
 lists, and each full codec with [coverage](../../data/coverage.json).
 All full codecs are planned. IEEE 1451.1-1999, 21451-1:2010,
-1451.1.6-2025 and 21451-001-2017 have no codec or tag.
-The raw projection and inspector claims are limited to raw operations.
+1451.1.6-2025 and 21451-001-2017 have no codec or tag. No refusal
+test applies to those four publications.
 
 Stages 45, 77, 46, 47, 48, 49, 50, 51, 52 and 53 have no reported
 portions. The following exclusions apply to both decode and encode.
-For each unsupported publication the only verified behavior is
-opaque retention and explicit refusal of interpretation.
 For the [external inputs](../prompts/PROGRESS.md#external-inputs) below,
 exact access, permitted use, redistribution rights and independent fixture
 availability remain unknown. The
@@ -136,6 +176,12 @@ supply historical locators only. No restricted text or images were used.
 | IEEE 1451.7-2010 | Packed RFID sensor and actuator regions, bit order and read restrictions | 53 needs `1451-7-2010` and tag dumps. |
 | ISO/IEC/IEEE 21451-7:2011 | Redraft with separate references, bit order, permissions and overlapping regions | 53 can start separately with `21451-7-2011` and its own dumps. |
 
+The [historical draft](../prompts/73_legacy-draft.md) binding in 54 is
+also unavailable. Stage 73 needs `1451-4-2004` and `draft-records` with
+an exact revision and independent known answers. Retest overlapping
+images using the separate draft selector. A draft has no published
+`Edition` tag. Mixed-mode extensions require stage 31's reviewed definition.
+
 ### 2024 topic reconciliation
 
 All 20 [keys](../../data/records-1451-0-2024.json) reference
@@ -155,6 +201,40 @@ checks from the original prompts and [format notes](../ieee1451-0.md).
 | 47, 52 | `phy` | Preserve a four-octet 2007 PHY mismatch as opaque under 2024. Test separately under the wireless tag. |
 
 ## Review
+
+### Phase c
+
+Two fresh read-only reviewers independently checked the full
+`37bc5a84..5dc1200f` diff in parallel against prompts 45–55 and 77.
+Both found that the guide left the parity threshold implicit. Verified
+D039 and D059 against stages 38, 49 and 50 and made identical results,
+including failure outputs, a condition for sharing each direction.
+
+The source reviewer checked rights, inventory, digests and raw arithmetic
+and flagged the missing draft exclusion. Confirmed it against
+[conditional paths](../prompts/HANDOFFS.md#conditional-paths) and 54.
+The consumer reviewer checked projection lifetime, refusal paths, CMake
+and both package lists. Reproduced the overbroad refusal claim against
+the enum and both test loops. The tables now separate mapped inspection
+from host refusal and exclude untagged publications. No behavior changed
+or consumer evidence expired.
+
+Concurrent commit `7f429fc5` added a separate structure audit. Checked
+its ISO finding against the [template lengths](../audit-2026-12-16-standards.md)
+and [catalogue](../teds-standards-catalog.md). The [memory guide](../teds-memory-budget.md)
+now limits equivalence to the reported template body lengths. The
+changed reference and added annex rule out whole-publication identity.
+On the documentation changes over `7f429fc5`, Python matched all
+refusal rows to the test loops and host tag names. Local links and
+anchors passed. `scripts.check_budgets.check_budgets` passed against
+the template manifest. The sizing tables are unchanged. Reread prompt
+55 against the integrated changes.
+
+Rechecked the 16 pinned paths and four MIT notices below. The same
+paths differ from the pins. OneWireEEPROM local HEAD and upstream now
+both point to `812b680e`. No driver evidence claimed.
+
+### Phase b
 
 Two independent read-only reviewers worked in parallel at `37bc5a84`
 against prompts 45–55 and 77. The source reviewer checked rights, topic
@@ -179,8 +259,8 @@ No sibling implementation or driver evidence used.
 
 ## Next action
 
-Review the complete diff independently in phase c. Reserve the audit
-scope block for phase d after local acceptance on committed source.
+In phase d verify the wrapper's commit and local acceptance on that
+revision before replacing the verified portion with the audit scope.
 Repeat this audit on every edition or projection change.
 
 - For each excluded operation verify the exact edition, inherited
@@ -189,8 +269,9 @@ Repeat this audit on every edition or projection change.
   cross-edition, truncated, excessive-length and unchanged-output cases
   with independent captures. Test each codec enabled and omitted. Once
   both families exist, link each client without the other's definitions.
-- For reprints compare independent ISO and IEEE valid and malformed
-  images under both tags. Check bytes, values, extent, status and offsets.
+- For reprints require [identical results](../standards-and-conformance.md#source-register)
+  under both tags for each operation and direction, including failure outputs.
+  Keep unpaired ISO operations disabled.
   Keep the selected provenance on valid overlap and reject a genuine
   violation under that selection. Never infer the tag from shared bytes.
 - After 46 and 48 compare identical eight-octet calibration intervals

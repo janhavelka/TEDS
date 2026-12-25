@@ -2,11 +2,14 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-memory-budget.md).
 
-Research baseline: 2026-12-14. Template sizes, record framing and page
-checksums were checked against IEEE 1451.4-2004 on 2026-12-16 in the
-[standards fact audit](audit-2026-12-16-standards.md); ISO/IEC/IEEE
-21451-4:2010 is identical. These are planning calculations, not encoder
-output. Full record encoding and physical qualification remain pending.
+The [2026-12-16 audit](audit-2026-12-16-standards.md) checked the
+2026-12-14 sizing assumptions, record framing and page checksums against
+IEEE 1451.4-2004. It reported the same template body lengths for
+ISO/IEC/IEEE 21451-4:2010. The [catalogue](teds-standards-catalog.md)
+records differences between the publications. Sharing codec operations
+requires [paired tests](prompts/38_iso-mixed-mode.md).
+These figures are planning estimates. Full record encoding and physical
+qualification remain pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 

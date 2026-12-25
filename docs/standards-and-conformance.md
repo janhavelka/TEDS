@@ -31,12 +31,15 @@ extracted into requirement matrices before making a conformance claim.
 | [IEEE 1451.5-2007](https://standards.ieee.org/ieee/1451.5/3299/) | Inactive-Reserved; includes radio-specific TEDS | Interface-specific extension investigation. Its TEDS use the IEEE 1451.0-2007 structure (5.3) |
 | [IEEE 1451.7 project and historical editions](https://standards.ieee.org/ieee/1451.7/11450/) | Catalogue distinguishes the revision project and RFID-related published standards | Versioned RFID TEDS investigation. ISO/IEC/IEEE 21451-7:2011 is a redraft of 1451.7-2010, not a reprint, and keeps its own codec (TEDS-D039) |
 
-For each reprint with a codec, test independent ISO-labelled vectors alongside
-the IEEE set. Compare valid and malformed cases under both tags before
-sharing an operation. Retain the selected tag even when bytes and results
-match (TEDS-D039, TEDS-D059). New formats require their own source
-review. A published standard's administrative status and deployed-reader
-interoperability are different facts.
+For 21451-4, 21450 and [21451-2](prompts/50_digital-blocks.md), run the IEEE
+vectors and independently produced ISO-labelled vectors under both tags.
+Share an operation only when valid and malformed cases give identical bytes,
+decoded values, consumed extents, statuses, offsets and failure outputs.
+Qualify each direction separately. Keep unpaired ISO operations disabled
+and preserve the caller's tag (TEDS-D039, TEDS-D059).
+
+New formats require their own source review. A published standard's
+administrative status and deployed-reader interoperability are different facts.
 
 ## Evidence required for each claim
 
