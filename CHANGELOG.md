@@ -11,6 +11,9 @@ remain pending.
 
 ### Added
 
+- Add the native `teds_inspect` command for raw prefix inspection,
+  bit comparison and exact file export. Native command tests use Python 3.9+.
+
 - Add explicit page selections and the optional CMake region contract
   for repeated reads and passive programming footprint checks. Host tests
   use a fake owner. No chip driver or programming command is included.

@@ -26,6 +26,7 @@ files:
     - "examples/host/RawFile.cpp"
     - "examples/host/RawFile.h"
     - "examples/host/basic.cpp"
+    - "examples/host/inspect.cpp"
     - "idf_component.yml"
     - "include/TEDS/BasicTEDS.h"
     - "include/TEDS/BitStream.h"

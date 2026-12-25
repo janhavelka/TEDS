@@ -28,7 +28,8 @@ does not change a single-configuration generator's build type.
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
   It runs the foundation, reader, boundary, scalar, section and descriptor programs and, for native
-  builds, [host files](../tests/test_raw_file.cpp) and the
+  builds, [host files](../tests/test_raw_file.cpp), the
+  [inspector command tests](../tests/test_inspector.py) and the
   [consumer matrix](../tests/consumers.cmake). Each program
   reports failures through its exit status even with Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
@@ -100,7 +101,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 40 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
+D055 selects 44 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -111,7 +112,8 @@ after excluding `**/*`. The two manifests give the full path lists.
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ including Version.h | 9 |
 | Eight portable sources and internal Scalar.h, Sections.h and Descriptor.h under src/ | 11 |
-| Under examples/ — README.md, host/{basic.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 11 |
+| Under examples/ — README.md, host/{basic.cpp,inspect.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 12 |
+| Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
 local headers and generated builds outside both archives. The [distribution test](../tests/test_distribution.py)
@@ -120,10 +122,9 @@ and rejects missing, extra, duplicate, unsafe or altered members. For
 ESP-IDF it also checks parsed manifest equality before comparing the
 manager's serialized bytes. Run clients outside the extracted library.
 
-D054 reserves `adapters/onewire`, target `TEDS::onewire` and the default-off
-`TEDS_BUILD_ONEWIRE_ADAPTER`. These are planned. Only the adapter will
-depend on both public libraries. When added, list its CMakeLists.txt and
-eligible production files under include/, src/ and cmake/ in both manifests.
+D054 places the region contract in `adapters/onewire`, target `TEDS::onewire`
+under the default-off `TEDS_BUILD_ONEWIRE_ADAPTER`. The native inspector
+links only the core. The chip driver remains pending.
 Keep fakes and fixtures separate, include public headers in Doxygen and
 repeat the absent-driver build.
 

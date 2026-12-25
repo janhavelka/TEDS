@@ -42,7 +42,7 @@ BUILD_INPUTS = {
 }
 PROJECT_FEATURES = {*BUILD_INPUTS, "bit-io", "scalar-mechanisms", "section-traversal",
                     "descriptor-runtime", "bounded-read-snapshot", "snapshot-owner-check",
-                    "consumer-target-builds", "raw-file-io"}
+                    "consumer-target-builds", "raw-file-io", "host-inspector"}
 
 # Keep role-specific gaps visible even when a sibling branch has a fresh digest.
 # Replace a route only with the corresponding implementation or qualification check.
@@ -81,6 +81,7 @@ FIXTURE_SOURCES = {
     ("basic-raw-1451-4", "raw"): ("synthetic", "IEEE-MMI-TUTORIAL"),
     ("application-register-ds2430a-single-node", "register"): ("synthetic", "DS2430A"),
     ("bit-limited-prefix", "worked-example"): ("worked-prefix", "MMF-STORAGE"),
+    ("host-inspector", "raw-prefix"): ("worked-prefix", "MMF-STORAGE"),
 }
 
 # Review routes in docs/ieee1451-0.md, including the shared 6.9 container.
@@ -427,6 +428,14 @@ def review_digests(root, docs, handoffs):
                     require(code == ["examples/host/RawFile.cpp", "examples/host/RawFile.h",
                                      "src/StorageImage.cpp"] and vector["test"] == "tests/test_raw_file.cpp"
                             and item["status"] == "implemented_raw_only", f"wrong raw file inputs {key}")
+                    prefixes += ("examples/host/",)
+                elif cid == "host-inspector":
+                    require(code == ["examples/host/inspect.cpp", "examples/host/RawFile.cpp",
+                                     "examples/host/RawFile.h", "src/Prefix.cpp", "src/BasicTEDS.cpp",
+                                     "src/BitStream.cpp", "src/StorageImage.cpp"]
+                            and vector["test"] == "tests/test_inspector.py"
+                            and "IEEE1451-4" in supporting and item["status"] == "implemented_raw_only",
+                            f"wrong inspector inputs {key}")
                     prefixes += ("examples/host/",)
                 for path in code:
                     pin(path, prefixes)

@@ -120,6 +120,20 @@
       ]
     },
     {
+      "id": "host-inspector",
+      "status": "implemented_raw_only",
+      "test": "tests/test_inspector.py",
+      "implementation": [
+        "examples/host/inspect.cpp",
+        "examples/host/RawFile.cpp",
+        "examples/host/RawFile.h",
+        "src/Prefix.cpp",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp",
+        "src/StorageImage.cpp"
+      ]
+    },
+    {
       "id": "virtual-file-containers",
       "status": "planned"
     },

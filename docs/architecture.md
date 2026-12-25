@@ -10,9 +10,10 @@ It supports bounded transfer, bit access, raw Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
 by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
-live under `examples/host`. The optional region adapter has a simulated
-owner. Complete codecs, the command-line inspector, chip access and
-firmware bindings are planned.
+live under `examples/host`. The [offline inspector](../examples/README.md#offline-inspector)
+uses the same file helper for inspection, comparison and unchanged export.
+The optional region adapter has a simulated owner. Complete codecs, chip
+access and firmware bindings are planned.
 
 ## Read paths
 

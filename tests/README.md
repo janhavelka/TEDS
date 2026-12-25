@@ -22,6 +22,16 @@ prove blank state. No fixture here establishes chip behavior.
 
 ## Host files
 
+[teds_inspector](test_inspector.py) runs the executable with a temporary
+directory under the build tree. It reuses the literals below for direct
+comparison with `workedRoutes` and `teds_raw_file`. The ID 255 case
+appends `FC 13 02` to the eight Basic bytes as in the
+[fault replay](../docs/reports/raw-reader-replay.md). The apparent ID 33
+after bit 74 must stay opaque. Changing FC to 7C in the last worked byte
+flips only bit 79. Appending a zero byte makes the first difference bit 80.
+All hosts test an interrupted staging file. POSIX also limits output to
+two bytes and checks that the failed export publishes no destination.
+
 [teds_raw_file](test_raw_file.cpp) writes independent literal inputs with
 binary streams. The [worked prefix](#boundary-and-independent-checks)
 supplies the ten logical bytes. Add the same first-page tail and checksum

@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "3627ae8a046eee09b38ad7872dd3c0cafe078a4d3ea74d01096a6354090ed495"
+      "sha256": "6d13631e8d5d116c3c7ebb1e83379bd3b24d00dc5a53ccf852e370c389c8335a"
     }
   },
   "exclusions": [],
@@ -86,6 +86,10 @@ checks, reran `check_inventories` and refreshed the shared test digest.
 On 2026-12-25 [stage 39](prompt_39.md) checked that edits to the shared
 reader fixture invalidate all four dependent claims. Refreshed the
 regression digest after `check_inventories` passed in a disposable copy.
+
+On 2026-12-25 [stage 43](prompt_43.md) extended the host checks to the
+raw inspector and both users of the file helper. Refreshed the shared
+test digest after `check_inventories` passed in a disposable copy.
 
 ### Subjects
 

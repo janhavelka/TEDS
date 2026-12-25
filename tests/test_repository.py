@@ -308,7 +308,8 @@ def check_inventories(base):
         change(regression, "edition", "Ieee1451_4_2004", "wrong coverage edition")
         regression["source"] = "project"
         # Synthetic mechanisms and file transfers cannot establish an edition binding.
-        for feature in ("scalar-mechanisms", "section-traversal", "descriptor-runtime", "raw-file-io"):
+        for feature in ("scalar-mechanisms", "section-traversal", "descriptor-runtime",
+                        "raw-file-io", "host-inspector"):
             synthetic = next(r for r in rows if r["feature"] == feature)
             synthetic["source"] = "IEEE1451-4"
             change(synthetic, "edition", "Ieee1451_4_2004", "wrong coverage edition")
@@ -316,6 +317,12 @@ def check_inventories(base):
         files = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "raw-file-io")
         change(files, "implementation", ["examples/host/basic.cpp"], "wrong raw file inputs")
         change(files, "status", "implemented", "wrong raw file inputs")
+        cli = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "host-inspector")
+        change(cli, "implementation", files["implementation"], "wrong inspector inputs")
+        change(cli, "status", "implemented", "wrong inspector inputs")
+        inspector = fixtures("host-inspector", "raw-prefix")[0]
+        change(inspector, "supporting", ["IEEE1451-4"], "wrong fixture source")
+        change(inspector, "supporting", ["MMF-STORAGE"], "wrong inspector inputs")
         check_evidence(base, docs, proofs)
         change(regression["vector"], "expected", "different", "stale evidence", "record-10")
         change(regression["vector"], "test", "tests/test_reader.cpp", "wrong test identity")
@@ -327,8 +334,10 @@ def check_inventories(base):
         code.write_bytes(original_code)
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
         for path, affected in (
-                ("examples/host/RawFile.cpp", {"raw-file-io"}),
-                ("examples/host/RawFile.h", {"raw-file-io"}),
+                ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),
+                ("examples/host/RawFile.h", {"raw-file-io", "host-inspector"}),
+                ("examples/host/inspect.cpp", {"host-inspector"}),
+                ("tests/test_inspector.py", {"host-inspector"}),
                 ("tests/test_raw_file.cpp", {"raw-file-io"}),
                 ("tests/ReaderDevice.h", {"bounded-read-snapshot", "snapshot-owner-check",
                                           "selected-page-series", "1451-4-2004-prefix"}),

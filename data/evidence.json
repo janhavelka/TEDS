@@ -1470,6 +1470,36 @@
       "review_sha256": "1130be3d006e9779845ab0164d4df65f967eb331a6ba44b89ee5c60e75593cf3"
     },
     {
+      "edition": "project",
+      "role": "host",
+      "direction": "inspect-diff-export",
+      "feature": "host-inspector",
+      "branch": "raw-prefix",
+      "coverage": "host-inspector",
+      "source": "project",
+      "locator": "TEDS-R025, TEDS-D072, TEDS-D074. Raw reader per IEEE 1451.4-2004 Tables 2, 3, 4 and A.1, 6.2.2 and 6.5.",
+      "interpretation": "Show partial raw results with exact coordinates. Compare and export complete originals independently of interpretation.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "MMF-STORAGE",
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "worked-prefix",
+        "producer": "TEDS command tests using stage 8 reconstructed fields and synthetic padding",
+        "input": "3D 80 11 20 08 02 02 00 64 FC with 64, 73 and 74 meaningful bits under Ieee1451_4_2004.",
+        "expected": "BasicOnly at 64, Truncated at 66 index 6, StandardTemplate ID 25 at 74. Export all ten bytes and detect a change at bit 79.",
+        "negative": "Refuse a corrupt second page, crossed edition, excessive extent, aliases and interrupted staging.",
+        "revision": "6bc56a9e02d06e805608e466cc9a6f2f2c41d5bb",
+        "permission": "MIT",
+        "test": "tests/test_inspector.py",
+        "fixture": "tests/test_inspector.py"
+      },
+      "review_sha256": "a98d305191f461ba1d0288ddf6fe93708a15dbf6c1a8d3601514b0e49fd09e12"
+    },
+    {
       "edition": "Ieee1451_4_2004",
       "role": "reader",
       "direction": "review",

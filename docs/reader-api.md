@@ -84,6 +84,10 @@ nor authenticated identity.
 
 ## Host files
 
+The [offline inspector](../examples/README.md#offline-inspector) calls this
+helper and prints the returned mapping and prefix diagnostics. Its
+comparison and export commands operate on the complete original.
+
 Compile [RawFile.cpp](../examples/host/RawFile.cpp) alongside a host client
 with [RawFile.h](../examples/host/RawFile.h) on its include path and link
 `TEDS::teds`. The [file tests](../tests/test_raw_file.cpp) exercise both

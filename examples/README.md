@@ -25,6 +25,84 @@ shows the separate read, mapping and prefix results. Export needs a new
 destination on a filesystem with hard links. The portable source list
 excludes this host helper.
 
+## Offline inspector
+
+Build [teds_inspect](host/inspect.cpp) on a native C++17 host. These
+commands use a single-configuration generator. For multiple configurations
+add `Release/` before the executable name.
+
+```sh
+cmake -S . -B build-tools -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-tools --config Release --target teds_inspect
+./build-tools/teds_inspect --help
+./build-tools/teds_inspect inspect --source prefix.bin --layout logical --edition Ieee1451_4_2004 --bits 74 --synthetic
+./build-tools/teds_inspect inspect --source dump.bin --layout paged --edition Ieee1451_4_2004
+./build-tools/teds_inspect export --source dump.bin --output backup.bin
+./build-tools/teds_inspect diff --source dump.bin --other backup.bin
+```
+
+Use stable regular files up to 1 MiB each. Write `./--name` for a file
+called `--name`. The source name and size select no format.
+
+- `inspect` requires an explicit layout and an exact
+  [Edition](../include/TEDS/Image.h) name. Only `Ieee1451_4_2004` enables
+  inspection. Other publication tags return `UnsupportedEdition`.
+  `logical` uses the file directly. `paged` declares the complete simple
+  page dump from address zero and checks every page before inspection.
+  `opaque` refuses interpretation, including for unknown wrappers.
+  No named container, draft or common-function reader is enabled.
+- Optional `--bits N` selects the first N logical bits in decimal, including
+  zero. Omit it for all payload bits. It cannot exceed capacity or apply
+  to `opaque`. Use `--synthetic` for a constructed example. Its absence
+  supplies no evidence about origin.
+- `diff` compares every original byte, including checksums and padding.
+  `changedBits` counts differing bits within the common length.
+  `unpairedBytes` counts extra bytes on the longer side. On differences,
+  `firstDifferenceBit` gives the first differing or missing bit, LSB first.
+- `export` copies those same original bytes, even from an unreadable format
+  or a corrupt dump. Choose a new name in a trusted, stable directory
+  with hard links. Existing destinations and aliases are refused. A failed
+  or interrupted export can leave a `.teds-tmp` sibling. Check ownership
+  before cleanup. There is no crash durability guarantee. Neither raw
+  command takes inspection options. Edits and edit dry runs are unavailable.
+
+### Results and exit codes
+
+Except for `--help`, stdout carries one JSON object with `schema` 1 and
+`status`. Usage errors also print help on stderr. Paths in `source`,
+`other` and `output` preserve the supplied spelling. After JSON decoding,
+percent-decode once to recover POSIX bytes or Windows UTF-8. Missing
+fields are unavailable. All offsets and indices start at zero.
+
+| Exit | Meaning |
+| ---: | --- |
+| 0 | Supported raw prefix with no remaining selected bits, equal files, successful export or help |
+| 1 | Different files |
+| 2 | Invalid argument, path, size or bit limit, or existing destination |
+| 3 | Truncated field or physical page |
+| 4 | Unsupported edition, format, edit or content |
+| 5 | Page checksum mismatch |
+| 6 | Transfer, staging, resource or internal failure |
+
+For example, the synthetic bytes `3D 80 11 20 08 02 02 00 64 FC` give
+`BasicOnly` at 64 bits and `StandardTemplate` with ID 25 at 74. At 73
+bits, `stage` is `prefix` and `status` is `Truncated` with `bitOffset` 66
+and `index` 6. No raw fields are published on failure. Page diagnostics
+use physical bits and page indices at `mapping`. A limit beyond the
+selected capacity returns `Truncated` without coordinates and exit 2.
+The parser rejects counts above 8,388,608 before opening the file.
+
+On prefix success `status` is `Ok` and `partial` is true. Read `raw`,
+`stop`, `consumedBits` and `uninspectedBits` together. A special first
+value, nonzero selector, out-of-range template ID or any uninspected
+bits sets `unsupportedContent` and exits 4. In the example, omitting
+`--bits` includes six opaque bits and therefore exits 4.
+`integrity` records only `Matched`, `Mismatch` or `Unchecked` for page
+checksums. `capacityBits` counts available logical bits. For pages,
+`spareBits` and `physicalBytesRequired` budget the selected `validBits`.
+They cannot establish record length. No result validates a complete
+record, authenticates identity, supplies decoded units or applies calibration.
+
 ## External CMake project
 
 The default provider uses `add_subdirectory` and links `TEDS::teds`.
