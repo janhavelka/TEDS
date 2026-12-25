@@ -3,13 +3,73 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | PARTIAL |
-| Revision | b93301ec586a81cf86504bc8f2c2a90cd76e0a39 |
+| Status | COMPLETE |
+| Revision | 834d1554de5f81d8674433c4ce06957cfd087ac0 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, acceptance, 2026-12-25
+
+The `audit-storage` review passed for the available offline and simulated
+paths. The same prefix produced the same result at each bit limit across
+RAM, files and both simulated chips. A bad final page prevented logical
+output even at 64 bits. The complete original remained available for
+export. The inspector built and ran without the adapter tree.
+
+The wrapper verified main equal to origin/main at `834d1554`. Its title
+and three paths match request `20261225-205205`. Native receipt
+`20261225-210302-native-100756` passed 8/8 on working edits over
+`b93301ec`. Acceptance receipt `20261225-210357-acceptance-40412`
+passed 9/9 on clean `834d1554`.
+
+- Release CTest passed 9/9 with the adapter off. The offline example
+  reported model 9029, serial 11259375, Chr5 code 18 and 84 free bytes.
+  Whitespace, prompt selection, repository validation, 795 prompt checks
+  and repository regressions passed.
+- Repeated the [focused checks](#focused-checks) with the listed tools
+  in `storage44-d-210357`. PASS 7/7 with the adapter enabled, including
+  the repaired replay and fake owner failure suite. The two temporary
+  omissions from phases b and c both failed as expected with exit 1.
+  MinGW reported symbolic links unavailable.
+- PASS for the driver-free command suite, 71 additional file cases and
+  27 checks for draft fallback. Both installed clients passed, including
+  all 220 failure injections in the enabled client. Verified both 44-path
+  manifests. The nine installed core headers and the optional adapter
+  header matched their sources. Ninja listed one core per executable.
+  Only the two optional tests and the enabled client linked the adapter.
+- PASS for Doxygen 1.13.2 with output under the build directory,
+  `python -B tests/test_host_runner.py` and
+  `python -B scripts/generate_version.py --check`.
+
+Rechecked the [inputs](#inputs) and producer receipts at their recorded
+revisions. Stage 35 contributes both `logical-image` and `raw-dump`.
+No template handoff or alternative applies. All 16 comparison paths
+and four MIT notices gave the same results as phase b. None of the
+five inspected OneWireEEPROM revisions provides chip access.
+
+~~~audit-scope
+{
+  "subjects": {
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
+  },
+  "checks": {
+    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
+  },
+  "exclusions": [36, 73, 37, 38, 40, 68, 72, 41, 42, 69],
+  "gaps": [
+    "Stage 35 lacks a permitted named container specification and independent sample.",
+    "Register status and association, draft records, multi-node assembly and ISO parity lack qualified inputs.",
+    "No reviewed chip driver, physical adapter, maintenance plan, verified writes or durable recovery.",
+    "POSIX symlink and file-limit cases, target builds, hardware and independent reader exchange remain open."
+  ]
+}
+~~~
 
 ### Phase c, 2026-12-25
 
@@ -19,13 +79,7 @@ and six paths match request `20261225-203705`. Native receipt
 9/9 on the working changes over `f9a5427c` with the adapter off.
 The results below cover the reviewed commit and the working
 [replay repair](../../tests/test_storage_routes.cpp) described under
-[Review](#review). Acceptance of the repair is pending.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"}
-}
-~~~
+[Review](#review). The replay supplied the local portion before acceptance.
 
 Rechecked the 13 subjects, [inputs](#inputs) and test digests.
 Stages 35, 39 and 43 have passing acceptance receipts at their listed
@@ -174,6 +228,21 @@ describe the independent page construction.
 
 ## Review
 
+### Phase d
+
+Two fresh independent read-only reviews ran in parallel on
+`f9a5427c..834d1554`. The source reviewer reproduced the bit boundaries,
+selector and ID ranges, checksums, capacities and failure offsets. The
+consumer reviewer traced publication through both reads, cleanup and
+the final owner check, then checked mapping, export and link isolation.
+Neither found a material defect.
+
+Reread [44](../prompts/44_audit-storage.md) against the full diff.
+Confirmed distinct initial values for all 256 possible bytes. Rebuilt
+both fault probes against the accepted libraries. Skipping physical
+byte 31 failed at capture and skipping the 73-bit file copy failed at
+the payload comparison. No source changes followed acceptance.
+
 ### Phase c
 
 Two independent read-only reviews ran in parallel on `f9a5427c..b93301ec`.
@@ -217,9 +286,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-The wrapper owns checks, commit and sync. In phase d verify the repaired
-revision, repeat the optional checks and require a passing acceptance
-receipt on committed source before recording the audit scope.
+The wrapper owns the documentation checks, commit and sync.
+`git diff --check` passed. `python scripts/check_promptset.py --next`
+validated 77 stages and selected [54](../prompts/54_record-projection.md).
 
 The remaining subjects have no reports. Reopen this audit on every newly
 enabled mapping or adapter and repeat its failure cases and the common replay.
