@@ -3,20 +3,49 @@
 | Field | Value |
 | --- | --- |
 | Stage | 55 |
-| Status | PARTIAL |
-| Revision | 5dc1200f020c52748a0adcc1ff298463268d8ffc |
+| Status | COMPLETE |
+| Revision | 06515c7982a19e913a119ab12218edc0d99bffb8 |
 | Outputs | `audit-editions` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase d, local acceptance, 2026-12-26
+
+The audit passed for [stage 54](prompt_54.md) alone. The wrapper verified
+clean `06515c79` on main equal to origin/main. The title and four paths
+match request `20261225-225253`. Receipt `20261226-000824-docs-103312`
+passed 7/7 on the documentation changes over `2e7fbc63`.
+
+- PASS 9/9 on the committed revision in `20261226-002458-acceptance-41496`.
+  The [native Release checks](../prompts/VERIFICATION.md#native-code-and-consumers)
+  used CMake 4.0.1, Ninja 1.12.1 and MinGW GCC 15.1.0 on Windows.
+  CTest passed 10/10 including projection, inspector and consumers.
+  The offline example reported 84 free bytes. Whitespace, prompt selection,
+  repository validation (2,320 links), 795 prompt checks and repository
+  regressions passed.
+- PASS in `audit55-d-002458` with Python 3.12.10 and the same compiler.
+  Rebuilt the phase c caller with assertions enabled for all 11 rebindings.
+  Ran `python -B tests/test_host_runner.py`. Recomputed the three digests
+  below and checked the literal, 15 publication references, 11 tags, both
+  refusal lists, full codec statuses and all 20 topic rows.
+- PASS 44 additional calls to the acceptance build of `teds_inspect`.
+  Use the 11-byte `sample` from `test_projection.cpp` as logical input
+  and the full `mapped` page as paged input. Run `inspect --source FILE
+  --layout LAYOUT --edition TAG --bits N` for every publication tag at
+  73 and 77 bits. All 40 unsupported cases stopped at mapping with exit 4,
+  `UnsupportedEdition` and no raw fields. On both layouts the 2004 tag
+  gave exit 3 at 73 bits (truncated ID at bit 66, index 6). At 77 bits
+  it gave exit 4 with prefix status `Ok`, ID 255 and three uninspected
+  bits. Every input remained byte-identical.
+
 ### Phase c, 2026-12-25
 
 The wrapper verified main equal to origin/main at `5dc1200f`. The title
 and four paths match request `20261225-220708`. Documentation receipt
 `20261225-221345-docs-100836` passed 7/7 on changes over `37bc5a84`.
-Stage 55 acceptance is pending.
+Stage 55 acceptance was pending at that checkpoint.
 
 PASS on `5dc1200f` with the [focused commands](#focused-checks) and versions
 below in `audit55-c-225253`. Repeated projection, both inspector layouts,
@@ -138,9 +167,21 @@ python -B tests/test_host_runner.py
   handles expired before rebinding. Refusal preserved the new tag, original, extent
   and sentinel ID 44 with no prior identity or inspected range.
 
-~~~verified-portions
+~~~audit-scope
 {
-  "local": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"}
+  "subjects": {
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"}
+  },
+  "checks": {
+    "projection": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"},
+    "unsupported-editions": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
+  },
+  "exclusions": [45, 77, 46, 47, 48, 49, 50, 51, 52, 53],
+  "gaps": [
+    "Exact source permissions, referenced editions, corrections and independent captures remain unverified.",
+    "No class codecs, draft or semantic projection bindings, ISO parity or independent interoperability were tested.",
+    "Cross-family builds, valid overlaps, edition-specific violations and calibration time comparisons await the codecs."
+  ]
 }
 ~~~
 
@@ -202,6 +243,24 @@ checks from the original prompts and [format notes](../ieee1451-0.md).
 
 ## Review
 
+### Phase d
+
+Two fresh read-only reviewers worked in parallel on `37bc5a84..06515c79`
+against prompts 45–55 and 77. The source reviewer checked the exclusions,
+parity conditions, time units, fixture arithmetic and digests. The consumer
+reviewer traced lifetime, bounds, missing fields, refusal, CMake registration
+and package lists. Both found the raw subset ready. Reread [55](../prompts/55_audit-editions.md)
+and checked their findings against the integrated diff and acceptance logs.
+Only documentation changed since `b39628a6`. The Basic layout header also
+matches stage 8, checked directly given the [digest coverage gap](../audit-2026-12-25-structure.md#1-evidence-checks-miss-two-changes).
+No source repair or consumer retest beyond the checks above was needed.
+
+Read all 16 [pinned paths](../prompts/SOURCE_MAP.md) and four MIT notices
+again. AT21CS11 and TMP1x2 match their local upstream refs. All four
+TMP11x paths differ at upstream `7ca35e4d` (local HEAD `2e9861a9`).
+All three OneWireEEPROM documents differ at `cd2e0489` (HEAD and upstream).
+These comparisons supply no driver or format evidence.
+
 ### Phase c
 
 Two fresh read-only reviewers independently checked the full
@@ -259,9 +318,8 @@ No sibling implementation or driver evidence used.
 
 ## Next action
 
-In phase d verify the wrapper's commit and local acceptance on that
-revision before replacing the verified portion with the audit scope.
-Repeat this audit on every edition or projection change.
+Hand off the tested raw subset to [stage 56](../prompts/56_consumer-packaging.md)
+for consumer builds. Repeat this audit on every edition or projection change.
 
 - For each excluded operation verify the exact edition, inherited
   references, corrections and additional normative fields beyond the
