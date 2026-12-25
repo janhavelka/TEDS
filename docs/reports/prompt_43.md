@@ -3,13 +3,47 @@
 | Field | Value |
 | --- | --- |
 | Stage | 43 |
-| Status | PARTIAL |
-| Revision | 50bb92c8a89c6a1cc44eb5dac28cf8ae69528dba |
+| Status | COMPLETE |
+| Revision | 7603b20da165f0a40ee17f3271726a1514db81c6 |
 | Outputs | `host-inspector` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, acceptance, 2026-12-25
+
+The raw `host-inspector` passed on clean `7603b20d`, verified equal
+to origin/main. The six paths and title match request `20261225-200705`.
+Native receipt `20261225-201316-native-89024` passed 8/8 on working
+changes over `50bb92c8`. Acceptance receipt
+`20261225-201351-acceptance-54424` covers the committed fixes.
+
+- PASS 9/9 wrapper checks. Release CTest passed 9/9 including
+  `teds_inspector`, `teds_raw_file` and consumers. The offline example
+  reported model 9029, serial 11259375, Chr5 code 18 and 84 free bytes.
+  Whitespace, prompt selection, repository validation, 795 prompt
+  checks and repository regressions passed.
+- PASS on Windows in `inspect43-d-201351` using the phase b commands
+  and tool versions below. The raw-only executable and the Release
+  build from the 44 manifest paths each passed 88 command cases.
+  All 580 comparisons with the separate library caller matched,
+  including exits 0, 3 and 0 at 64, 73 and 74 bits in both layouts.
+  Checked spare bits and required physical bytes at every extent
+  from 0 through 496. Both injected short transfers returned exit 6,
+  preserved the source and left no output or staging file.
+- PASS both manifest checks, 89 evidence claims, Doxygen and
+  `python -B tests/test_host_runner.py`. The current test digest
+  below matches the committed fixture. The stage 8 implementations,
+  replay and `workedRoutes`, stage 35 file helper and tests, and all
+  16 comparison paths and four MIT notices still match the reviewed
+  inputs below. No new codec, template handoff or external input applies.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
+}
+~~~
 
 ### Phase c, 2026-12-25
 
@@ -35,12 +69,6 @@ and disposable `check_inventories` passed. `check_evidence` passed
 digest. Only the inspector claim changed. Rechecked the stage 8 and
 35 inputs and the 16 comparison paths and MIT notices below. The
 recorded differences from local upstream refs still apply.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
-}
-~~~
 
 ### Phase b, 2026-12-25
 
@@ -84,7 +112,7 @@ The [coverage entry](../../data/coverage.json) and
 [register](../../data/evidence.json) pin the host regression. The
 [validator](../../scripts/check_evidence.py) and [negative tests](../../tests/test_repository.py)
 check the raw scope, references and implementation paths. The initial
-vector revision names the inspected base pending the first fixture commit.
+vector revision named the inspected base until phase c pinned the first fixture commit.
 Refreshed the shared regression digest in [stage 4](prompt_4.md).
 The [fixture notes](../../tests/README.md#host-files) and [raw layout](../format-baseline.md)
 supply the field offsets, page sums and limits. MIT covers the original
@@ -142,6 +170,17 @@ Pop-Location
 
 ## Review
 
+### Phase d, 2026-12-25
+
+Reread stage 43 against the integrated changes from `6bc56a9e` through
+`7603b20d`. Two independent read-only reviews ran in parallel on the
+accepted revision. The raw reviewer passed 367 probes covering all 256
+first IDs, selectors, special manufacturers, extent limits, edition
+refusal and page faults. The file reviewer verified the Release link
+inputs and passed 36 Windows probes including literal wildcards,
+malformed UTF-16, aliases and byte-exact 1 MiB export. Neither found
+a remaining defect. No source changes followed acceptance.
+
 ### Phase c, 2026-12-25
 
 Two independent read-only reviews ran in parallel on `6bc56a9e..50bb92c8`.
@@ -176,9 +215,10 @@ reran the suite in both builds. Neither review found a production defect.
 
 ## Next action
 
-The wrapper owns native checks, commit and sync of the phase c fixes.
-Phase d must verify that commit and its clean acceptance receipt before
-closing the stage. Remote CI is
+The wrapper owns the documentation commit and sync. Stage 44 reviews
+the raw inspector alongside the available storage paths. Repeat
+`teds_inspector` and `teds_raw_file` on POSIX with file-size limits
+and symlink support for the unverified platform cases. Remote CI is
 deferred by owner until promptset end. Actual archive packing and SDK
 checks remain with 71 and 61. All 65 product gaps and release gates remain open.
 
