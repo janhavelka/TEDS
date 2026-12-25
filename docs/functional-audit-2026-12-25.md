@@ -1,0 +1,27 @@
+# TEDS functional bug audit
+
+2026-12-25 · [`main` at `5dc1200f020c`](https://github.com/janhavelka/TEDS/commit/5dc1200f020c52748a0adcc1ff298463268d8ffc)
+
+**1 confirmed functional bug.**
+
+## Scope and evidence
+
+Core bit packing, Basic and prefix fields, scalar conversions, descriptor traversal and transactional encoding, storage mappings and capacity, read-only projection, callback snapshots, optional OneWire region contract, host file mapping and inspection diagnostics.
+
+Static review against format and API contracts and existing tests. A separate native GCC C++17 probe linked Scalar.cpp and BitStream.cpp and executed checkField, readScalar and encodeReal for the exact-power geometric scale described below. Each returned OutOfRange (status 2), with pow producing infinity despite the finite expected endpoint. No hardware evidence or normative interoperability tests were run. The reviewed descriptor and scalar operations currently use synthetic definitions.
+
+A separate Debug build with CMake, Ninja and MinGW GCC 15.1 on Windows passed all 8 selected native CTest cases that directly launch built executables.
+
+[`src/BitStream.cpp:6-51`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/BitStream.cpp#L6-L51) · [`src/BasicTEDS.cpp:15-63`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/BasicTEDS.cpp#L15-L63) · [`src/Prefix.cpp:14-61`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Prefix.cpp#L14-L61) · [`src/Scalar.cpp:40-92`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Scalar.cpp#L40-L92) · [`src/Scalar.cpp:133-204`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Scalar.cpp#L133-L204) · [`src/Descriptor.cpp:58-172`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Descriptor.cpp#L58-L172) · [`src/Descriptor.cpp:218-310`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Descriptor.cpp#L218-L310) · [`src/Descriptor.cpp:364-440`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Descriptor.cpp#L364-L440) · [`src/Sections.cpp:19-89`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Sections.cpp#L19-L89) · [`src/StorageImage.cpp:66-142`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/StorageImage.cpp#L66-L142) · [`src/ReadSource.cpp:6-33`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/ReadSource.cpp#L6-L33) · [`include/TEDS/Projection.h:53-98`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/include/TEDS/Projection.h#L53-L98) · [`adapters/onewire/src/Region.cpp:78-138`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/adapters/onewire/src/Region.cpp#L78-L138) · [`adapters/onewire/src/Region.cpp:142-224`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/adapters/onewire/src/Region.cpp#L142-L224) · [`examples/host/RawFile.cpp:32-104`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/examples/host/RawFile.cpp#L32-L104) · [`examples/host/inspect.cpp:78-120`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/examples/host/inspect.cpp#L78-L120) · [`examples/host/inspect.cpp:236-274`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/examples/host/inspect.cpp#L236-L274)
+
+## 1. Geometric conversion rejects representable values after intermediate overflow
+
+[`docs/format-baseline.md:139-152`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/docs/format-baseline.md#L139-L152) · [`src/Scalar.cpp:40-55`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Scalar.cpp#L40-L55) · [`src/Scalar.cpp:74-91`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Scalar.cpp#L74-L91) · [`src/Scalar.cpp:133-142`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Scalar.cpp#L133-L142) · [`src/Scalar.cpp:186-203`](https://github.com/janhavelka/TEDS/blob/5dc1200f020c52748a0adcc1ff298463268d8ffc/src/Scalar.cpp#L186-L203)
+
+**Reproduction** Use a Geometric field of width 2, no exclusion, start 0x1p-1000 and increment 0x1p400. Read raw code 3 or encode the real value 0x1p200.
+
+**Observed behavior** All four mathematical values are finite, positive, normal, distinct, exactly representable doubles (2^-1000, 2^-600, 2^-200, 2^200). The field satisfies the documented scale constraints. Its intermediate pow(2^400, 3) overflows before multiplication by the start, so validation rejects the descriptor and both reading and encoding fail with OutOfRange, even for code zero. Any descriptor catalogue containing this field also fails validation.
+
+**Recommended fix** Evaluate the scaled power with exponent scaling so the intermediate power cannot overflow when the final result is representable. Keep finite endpoint validation, bounded work and nearest-value rounding.
+
+**Regression test** Add an exact-power field fixture with the indicated parameters. Read each of the four packed codes and encode each expected value, checking exact raw code and zero quantization error. Separately retain a genuine final-endpoint overflow rejection case.
