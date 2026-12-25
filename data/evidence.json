@@ -1462,12 +1462,12 @@
         "input": "FE 00 1A 0D 0A, opaque, five-byte ceiling.",
         "expected": "UnsupportedFormat on extraction. Export all five original bytes to a new name.",
         "negative": "Refuse existing destinations, aliases and occupied staging names without replacing files.",
-        "revision": "19b4ee3a532c2ca2cdb1186648a381de349af09f",
+        "revision": "cdbb46b06909b9d595b3b825fbf8177434edbaa2",
         "permission": "MIT",
         "test": "tests/test_raw_file.cpp",
         "fixture": "tests/test_raw_file.cpp"
       },
-      "review_sha256": "497d9a474571fe2112da8ee8ca77d74e9ba1fb8a0532a87992342f7ac7d6f9af"
+      "review_sha256": "1130be3d006e9779845ab0164d4df65f967eb331a6ba44b89ee5c60e75593cf3"
     },
     {
       "edition": "Ieee1451_4_2004",

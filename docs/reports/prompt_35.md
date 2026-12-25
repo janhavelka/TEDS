@@ -4,16 +4,66 @@
 | --- | --- |
 | Stage | 35 |
 | Status | PARTIAL |
-| Revision | 19b4ee3a532c2ca2cdb1186648a381de349af09f |
+| Revision | cdbb46b06909b9d595b3b825fbf8177434edbaa2 |
 | Outputs | `virtual-containers` |
 | Checks | BLOCKED |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, 2026-12-25
+
+The wrapper verified main and origin/main at `cdbb46b0`. All 23 paths
+match request `20261225-175213`. Receipt `20261225-175949-native-73100`
+passed all eight checks on the working changes over
+`19b4ee3a532c2ca2cdb1186648a381de349af09f`, including Release CTest
+8/8 and repository validation. Clean acceptance remains pending.
+
+Rechecked stage 8 at `25cdde35`. Its reader and boundary tests, replay,
+prefix implementation and page mapper still match byte for byte. The
+guide's first C++ example is unchanged. The 16 comparison paths and four
+MIT notices at the source map pins gave the same differences as phase b.
+The raw start option still applies. No named specification or independent
+container sample was available.
+
+Focused checks passed on `cdbb46b0` with MinGW GCC 15.1.0 and Python
+3.12.10. Used `files35-c-180717` under the assigned build directory,
+the wrapper's `local-verification/host/libteds.a` and the compile flags
+below. The temporary probes used assertions with `-DNDEBUG` omitted.
+
+- The [stage 8 replay](raw-reader-replay.md#replay) and the Release
+  file test returned 0. MinGW reported symbolic links unavailable.
+  The three symbolic link cases below remain unverified.
+- Packed the [worked values](../../tests/README.md#boundary-and-independent-checks)
+  independently in Python and formed the two [literal pages](../../tests/README.md#host-files).
+  Compiled the guide's host example into a separate caller. All 580 bit
+  limits described below passed. Both layouts refused unspecified,
+  IEEE 1451.0-2024 and ISO 21451-4:2010 selections.
+- Flipped the low bit of each of the 64 physical bytes separately.
+  With a zero logical limit all 64 failed at the affected page start
+  (bit 0 or 256). The workspace and prior view stayed intact. Compared
+  all 67 exports byte for byte, including both unsupported-edition
+  inputs, the damaged dumps and the opaque fragment.
+- Refused seven destinations covering aliases, staging conflicts, a
+  missing parent and a Windows alternate data stream. A temporary copy
+  of the implementation repeated the five fault injections below and
+  simulated a read close failure. All three read failures preserved
+  the preceding capture. Neither a short write nor a failed close
+  published a file. A hard link created at the destination before close
+  remained linked to the intact source.
+
+`git log --diff-filter=A -- tests/test_raw_file.cpp` identifies `cdbb46b0`
+as the first fixture commit. Updated the `raw-file-io` vector revision
+and its review digest only. On this evidence change, `check_evidence`
+validated 88 claims and rejected the old revision with the new digest.
+`check_inventories` passed in a disposable copy. `validate_exports`
+confirmed both 40-path inventories. No implementation or test changed.
+`git diff --check 19b4ee3a` passed. `python scripts/check_promptset.py --next`
+validated 77 stages and kept stage 35 eligible.
+
 ### Phase b, 2026-12-25
 
-Focused results cover working changes over the inspected revision above.
+Focused results cover working changes over `19b4ee3a`.
 The wrapper confirmed main at origin/main. The three stage 13 closure
 paths match request `20261225-003013`. Its acceptance covers `a289d809`
 only. This stage uses the raw start option, with no alternative or
@@ -40,7 +90,7 @@ of `virtual-containers` for stage 43. The caller retains the file, layout,
 edition, logical bit limit and mapping outcome. A failed transfer preserves
 the preceding capture. Mapping never goes through a device. Only explicit
 2004 raw inspection is enabled. Unknown wrappers permit exact export only.
-TEDS-D072 requires a trusted stable directory and hard-link support.
+The host guide requires a trusted stable directory and hard-link support.
 Both manifests include the host sources outside the portable build.
 
 The logical result below covers the independent 74-bit worked prefix and
@@ -68,8 +118,8 @@ changes no historical result. No new target build was run.
 
 [Coverage](../../data/coverage.json) now separates `raw-file-io` from
 the unresolved named containers. The [register](../../data/evidence.json)
-pins the opaque test, host sources and page mapper. The new vector uses
-the inspected base pending the first source commit. The
+pins the opaque test, host sources and page mapper. The initial vector
+used the inspected base until the first source commit. The
 [validator](../../scripts/check_evidence.py) accepts the two host paths
 only for that raw project feature. `check_evidence` passed 88 claims.
 Ran [check_inventories](../../tests/test_repository.py) in a disposable
@@ -131,6 +181,21 @@ Pop-Location
 
 ## Review
 
+### Phase c
+
+Two independent read-only reviews ran in parallel on `19b4ee3a..cdbb46b0`.
+The mapping reviewer derived the ten logical bytes, page sums, 496-bit
+capacity and damaged-page diagnostic. The file reviewer checked exact
+transfer, publication, native registration and package isolation. A
+separate Windows probe passed Unicode paths, rereading via `origin()`,
+case and trailing-dot aliases and a source occupying the staging name.
+Neither review found a behavior defect. Rechecked the entire diff against
+stage 35, repeated the failure cases above and independently reproduced
+the mapping reviewer's corrected digest. Stage 43 can reuse the raw
+helper. No consumer evidence was invalidated.
+
+### Phase b
+
 Reread stage 35 against the integrated changes. Two independent read-only
 reviews ran in parallel on the working sources over `19b4ee3a`. One
 recomputed the worked bytes, checksums and offsets and identified missing
@@ -149,14 +214,12 @@ A further independent read-only review of the integrated changes confirmed
 that substituted tests and sources, a broader status and an IEEE edition
 claim were rejected. Both shared test pins matched. The first guide
 snippet still matches the stage 8 caller.
-Full committed review and wrapper checks remain pending.
 
 ## Next action
 
-The wrapper owns commit, push and native verification. In phase c check
-the new receipt, full committed diff, independent expectations and export
-failure paths. Pin the raw file vector to its first committed fixture.
-Obtain clean local acceptance before the raw checkpoint.
+In phase d verify the wrapper's commit, synchronization and clean local
+acceptance on the resulting revision. Check the physical dump cases
+before recording `raw-dump`. Keep the named portion open.
 Stage 43 owns arguments, rendering and command tests.
 
 Named formats remain BLOCKED. The [input ledger](../prompts/PROGRESS.md#external-inputs)
