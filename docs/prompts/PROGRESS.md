@@ -49,7 +49,7 @@ stable even where a later addition appears earlier in the sequence.
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | NOT_STARTED |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
-| [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | PARTIAL [report](../reports/prompt_39.md) |
+| [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | COMPLETE [report](../reports/prompt_39.md) |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | NOT_STARTED |
 | [68](68_multi-node-adapter.md) | Capture multiple regions through one serialized owner | NOT_STARTED |
 | [72](72_legacy-register-adapter.md) | Preserve DS2430A register provenance through the adapter | NOT_STARTED |

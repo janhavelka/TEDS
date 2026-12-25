@@ -3,13 +3,51 @@
 | Field | Value |
 | --- | --- |
 | Stage | 39 |
-| Status | PARTIAL |
-| Revision | 8b518384a1fa7a90f00fb8265f3ba33f23bd627c |
+| Status | COMPLETE |
+| Revision | d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972 |
 | Outputs | `storage-contract` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, acceptance, 2026-12-25
+
+The `storage-contract` host checks passed on clean `d2dc4c1d`, verified
+equal to origin/main. The eight paths and title match request
+`20261225-190706`. Native receipt `20261225-191620-native-88600` covered
+the working edits over `8b518384`. Acceptance receipt
+`20261225-192048-acceptance-92836` covers the committed revision above.
+
+- PASS 9/9 wrapper checks. Release CTest passed 8/8 with the adapter off.
+  The consumer suite built the core from a copy without the adapter tree.
+  The offline example reported model 9029, serial 11259375, Chr5 code 18
+  and 84 free bytes. Whitespace, prompt selection, repository validation,
+  795 prompt checks and repository regressions passed. Separately,
+  `python -B tests/test_host_runner.py` passed.
+- PASS 4/4 with the [optional build](#delivery-and-checks) in
+  `region39-d-192048`, using the same tool versions as phase c. Only
+  `teds_region` linked the adapter among the four tests. Doxygen passed
+  with output redirected to `$out/api`. All ten installed headers matched
+  their sources byte for byte. Rebuilt and ran the external client against
+  this installation. It confirmed 992 available bits and rejected a
+  993-bit fit.
+- Rechecked both 43-file inventories, all 88 evidence claims, the
+  test and replay digests in reports 4–8 and 39 and the stage 8 producer
+  hashes. The stage 8 raw implementations and replay match `25cdde35`.
+  The extracted device and read callback match `ce504f3c`. No alternative
+  or template handoff applies. All 65 product gaps remain open.
+- Rechecked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and
+  four MIT licenses with read-only Git. Local upstream differences match
+  the [source review](#comparison-sources). The OneWireEEPROM documents
+  satisfy `onewire-profile` for comparison. The inspected revisions still
+  expose only CRC and ROM helpers. No driver or physical evidence follows.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_region.cpp", "sha256": "5a26978292b9ce247b6c384a0c0d5573e922fd51fff7be043fa3dbf2e924b6a1"}
+}
+~~~
 
 ### Phase c, 2026-12-25
 
@@ -46,12 +84,6 @@ that commit. Used the phase b tool versions, Ninja 1.12.1 and
   [phase b](#comparison-sources). Rechecked bounded reads, unit handoff
   and cleanup at `5152e445` and the changes through `3668f2bf`. The
   permitted comparison remains limited to original project materials.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_region.cpp", "sha256": "5a26978292b9ce247b6c384a0c0d5573e922fd51fff7be043fa3dbf2e924b6a1"}
-}
-~~~
 
 ### Phase b, 2026-12-25
 
@@ -149,6 +181,19 @@ doxygen tests/Doxyfile
 
 ## Review
 
+### Acceptance review, 2026-12-25
+
+Two fresh read-only reviewers worked in parallel on `47f1a26..d2dc4c1d`.
+The consumer reviewer traced read errors, deadlines, reentry and publication
+through cleanup. The profile reviewer checked allocation, capacity,
+protected neighbors and the two-row interruption against the comparison
+contracts. Neither found a material defect. Reread prompt 39 against
+the integrated changes. Confirmed the owner check precedes comparison,
+the final check guards publication and both rows share one budget.
+Independently recomputed the A6 checksum, 992 and 3968 mapped bits and
+20 and 80 reads. No source repair was needed. The caller still owns
+serialization, accurate bounds and truthful target observations.
+
 ### Phase c, 2026-12-25
 
 Two independent read-only reviewers worked in parallel on `8b518384`
@@ -191,9 +236,10 @@ passed after documenting callback pointers above their declarations.
 
 ## Next action
 
-The wrapper owns checks, commit and sync. In phase d verify the request,
-receipt and synchronized revision. Require clean acceptance on that commit
-and repeat the optional build above before closing this stage.
+The wrapper owns the pending documentation commit and sync. After the
+closure edits, `git diff --check` passed and
+`python scripts/check_promptset.py --next` validated 77 stages and
+selected [stage 43](../prompts/43_host-inspector.md) for offline work.
 Stage 41 can reuse [RegionOwner.h](../../tests/RegionOwner.h) and the
 footprint cases after its own prerequisites. Stage 40 needs an actual
 reviewed driver and host transport tests. Stage 42 must verify all costs
