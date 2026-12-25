@@ -9,8 +9,9 @@ Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains eight source files.
 It supports bounded transfer, bit access, raw Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
-by [decision](decisions.md). Complete codecs, file tools, the chip adapter
-and firmware bindings are planned.
+by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
+live under `examples/host`. Complete codecs, the command-line inspector,
+the chip adapter and firmware bindings are planned.
 
 ## Read paths
 

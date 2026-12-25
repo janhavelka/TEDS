@@ -1443,6 +1443,33 @@
       "review_sha256": "a92fafe7f1c01261cad002e7222c74591b4e080e5f36a8cb80535bd67619a7b5"
     },
     {
+      "edition": "project",
+      "role": "host",
+      "direction": "import-export",
+      "feature": "raw-file-io",
+      "branch": "exact-original",
+      "coverage": "raw-file-io",
+      "source": "project",
+      "locator": "TEDS-D072, TEDS-R007, TEDS-R011",
+      "interpretation": "Bounded regular files with explicit layout and unchanged export. No named container.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS binary file tests",
+        "input": "FE 00 1A 0D 0A, opaque, five-byte ceiling.",
+        "expected": "UnsupportedFormat on extraction. Export all five original bytes to a new name.",
+        "negative": "Refuse existing destinations, aliases and occupied staging names without replacing files.",
+        "revision": "19b4ee3a532c2ca2cdb1186648a381de349af09f",
+        "permission": "MIT",
+        "test": "tests/test_raw_file.cpp",
+        "fixture": "tests/test_raw_file.cpp"
+      },
+      "review_sha256": "497d9a474571fe2112da8ee8ca77d74e9ba1fb8a0532a87992342f7ac7d6f9af"
+    },
+    {
       "edition": "Ieee1451_4_2004",
       "role": "reader",
       "direction": "review",
@@ -1955,7 +1982,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "7bb70320c3d477b0eaf12a6a15a380d5d98efa70cf15919224fcf07b7a063977"
+      "review_sha256": "1f165487d170e16a4edab93c3a274640de0d1df76e1cdd4fc20f82836295416c"
     },
     {
       "edition": "project",
@@ -2009,7 +2036,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "05bd30ce4d2a125685266ff917c522947b7455042b0dd60fcf0f2e08b0875b74"
+      "review_sha256": "ff17322902806aff58cefded251de43abde41dab6b1a36655bf3ae63a7be9bf0"
     },
     {
       "edition": "project",

@@ -307,12 +307,15 @@ def check_inventories(base):
         regression["source"] = "IEEE1451-4"
         change(regression, "edition", "Ieee1451_4_2004", "wrong coverage edition")
         regression["source"] = "project"
-        # Synthetic mechanisms cannot establish an edition binding.
-        for feature in ("scalar-mechanisms", "section-traversal", "descriptor-runtime"):
+        # Synthetic mechanisms and file transfers cannot establish an edition binding.
+        for feature in ("scalar-mechanisms", "section-traversal", "descriptor-runtime", "raw-file-io"):
             synthetic = next(r for r in rows if r["feature"] == feature)
             synthetic["source"] = "IEEE1451-4"
             change(synthetic, "edition", "Ieee1451_4_2004", "wrong coverage edition")
             synthetic["source"] = "project"
+        files = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "raw-file-io")
+        change(files, "implementation", ["examples/host/basic.cpp"], "wrong raw file inputs")
+        change(files, "status", "implemented", "wrong raw file inputs")
         check_evidence(base, docs, proofs)
         change(regression["vector"], "expected", "different", "stale evidence", "record-10")
         change(regression["vector"], "test", "tests/test_reader.cpp", "wrong test identity")
@@ -324,6 +327,9 @@ def check_inventories(base):
         code.write_bytes(original_code)
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
         for path, affected in (
+                ("examples/host/RawFile.cpp", {"raw-file-io"}),
+                ("examples/host/RawFile.h", {"raw-file-io"}),
+                ("tests/test_raw_file.cpp", {"raw-file-io"}),
                 ("tests/consumers.cmake", {host}),
                 ("examples/consumer/CMakeLists.txt", {host}),
                 ("examples/consumer/platformio.ini", {archive}),

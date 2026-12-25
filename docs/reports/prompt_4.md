@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "47c906bfd19f1d65cad1f6c61cf1ec2f85cd335f471e0145b009ac3952bf8152"
+      "sha256": "2741a84216c44affe8ebd878ce6dd8ef4eb1568016442aca0df09e295490f295"
     }
   },
   "exclusions": [],
@@ -79,6 +79,9 @@ mechanisms. The original audit still covers only its recorded revision.
 
 On 2026-12-25 [stage 13](prompt_13.md) extended the same rejection to
 the synthetic descriptor runtime and refreshed the shared test digest.
+
+On 2026-12-25 [stage 35](prompt_35.md) added raw file input and edition
+checks, reran `check_inventories` and refreshed the shared test digest.
 
 ### Subjects
 

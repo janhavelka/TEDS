@@ -42,7 +42,7 @@ BUILD_INPUTS = {
 }
 PROJECT_FEATURES = {*BUILD_INPUTS, "bit-io", "scalar-mechanisms", "section-traversal",
                     "descriptor-runtime", "bounded-read-snapshot", "snapshot-owner-check",
-                    "consumer-target-builds"}
+                    "consumer-target-builds", "raw-file-io"}
 
 # Keep role-specific gaps visible even when a sibling branch has a fresh digest.
 # Replace a route only with the corresponding implementation or qualification check.
@@ -420,8 +420,14 @@ def review_digests(root, docs, handoffs):
                     require(vector["kind"] != "worked-prefix", f"wrong fixture source {key}")
                 code = item.get("implementation")
                 require(isinstance(code, list) and code, f"missing implementation {key}")
+                prefixes = ("src/", "include/")
+                if cid == "raw-file-io":
+                    require(code == ["examples/host/RawFile.cpp", "examples/host/RawFile.h",
+                                     "src/StorageImage.cpp"] and vector["test"] == "tests/test_raw_file.cpp"
+                            and item["status"] == "implemented_raw_only", f"wrong raw file inputs {key}")
+                    prefixes += ("examples/host/",)
                 for path in code:
-                    pin(path, ("src/", "include/"))
+                    pin(path, prefixes)
         used.update(refs)
         inputs = [{k: v for k, v in claim.items() if k != "review_sha256"},
                   refs, item, inventory, files, sorted(groups[feature])]

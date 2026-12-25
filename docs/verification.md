@@ -49,6 +49,13 @@ The capture needs no edition. On the same snapshot both readers reject
 read occurs. The [fixture calculation](../tests/README.md#boundary-and-independent-checks)
 covers a synthetic page and a partial prefix. No template body is decoded.
 
+[File tests](../tests/test_raw_file.cpp) repeat those three limits from
+a saved logical file and map a two-page file with a 74-bit limit. They
+compare full exports to the input literals, including padding, a damaged
+last page and an opaque fragment. These checks cover raw file handling.
+The [virtual file gap](../data/coverage.json) still needs a named
+specification and independent sample.
+
 ## Standalone build evidence
 
 All six jobs passed on the [reviewed foundation](https://github.com/janhavelka/TEDS/commit/00445b8364d636f5eb38e5ef9bd342769850f352)

@@ -28,7 +28,8 @@ does not change a single-configuration generator's build type.
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
   It runs the foundation, reader, boundary, scalar, section and descriptor programs and, for native
-  builds, the [consumer matrix](../tests/consumers.cmake). Each program
+  builds, [host files](../tests/test_raw_file.cpp) and the
+  [consumer matrix](../tests/consumers.cmake). Each program
   reports failures through its exit status even with Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
   and runs each from the checkout. [Repository validation](../scripts/check_repository.py)
@@ -99,7 +100,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 38 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
+D055 selects 40 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -110,7 +111,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ including Version.h | 9 |
 | Eight portable sources and internal Scalar.h, Sections.h and Descriptor.h under src/ | 11 |
-| Under examples/ — README.md, host/basic.cpp, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 9 |
+| Under examples/ — README.md, host/{basic.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 11 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
 local headers and generated builds outside both archives. The [distribution test](../tests/test_distribution.py)

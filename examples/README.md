@@ -16,6 +16,15 @@ using a result. If replacing those checks with exhaustive switches, include
 inspection. These mechanisms are internal. None of the example entry
 points decodes a template.
 
+## Host files
+
+Build [RawFile.cpp](host/RawFile.cpp) with a C++17 host client and
+`TEDS::teds`. Add `examples/host` to the client's include directories.
+The [file guide](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#host-files)
+shows the separate read, mapping and prefix results. Export needs a new
+destination on a filesystem with hard links. The portable source list
+excludes this host helper.
+
 ## External CMake project
 
 The default provider uses `add_subdirectory` and links `TEDS::teds`.

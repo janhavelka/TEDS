@@ -92,6 +92,10 @@ if(TEDS_BUILD_TESTS)
     target_link_libraries(teds_descriptor_tests PRIVATE TEDS::teds)
     add_test(NAME teds_descriptor COMMAND teds_descriptor_tests)
     if(NOT CMAKE_CROSSCOMPILING)
+        add_executable(teds_file_tests tests/test_raw_file.cpp examples/host/RawFile.cpp)
+        target_include_directories(teds_file_tests PRIVATE examples/host)
+        target_link_libraries(teds_file_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_raw_file COMMAND teds_file_tests)
         add_test(NAME teds_consumers COMMAND "${CMAKE_COMMAND}"
             "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/consumers"
             "-DFLAGS=${CMAKE_CXX_FLAGS}"

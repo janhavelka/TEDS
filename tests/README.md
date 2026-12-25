@@ -1,5 +1,20 @@
 # Native test provenance
 
+## Host files
+
+[teds_raw_file](test_raw_file.cpp) writes independent literal inputs with
+binary streams. The [worked prefix](#boundary-and-independent-checks)
+supplies the ten logical bytes. Add the same first-page tail and checksum
+as `workedRoutes`, then a page with checksum FF, 30 zeros and byte 01.
+The file contains 64 bytes and maps to 496 bits. Changing the final byte
+to 02 must fail at physical bit 256 even with only 74 bits requested.
+The five opaque control bytes are invented. No TEDS encoder, actual
+device capture or named file format supplies these fixtures.
+
+The test needs a writable build directory with hard links. It checks
+alternate names, existing output and staging collisions, and exercises
+symbolic links where available.
+
 ## Synthetic descriptor catalogue
 
 [teds_descriptor](test_descriptor.cpp) uses an invented two-bit marker.

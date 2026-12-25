@@ -11,6 +11,8 @@ remain pending.
 
 ### Added
 
+- Add host-only file capture, explicit logical or paged views and
+  unchanged export to a new file. Named virtual containers remain open.
 - Add bounded bit access, raw Basic TEDS encoding and decoding, additive
   checksums, page transforms, capacity planning and a snapshot reader.
 - Add internal scalar conversions with retained raw codes and signed

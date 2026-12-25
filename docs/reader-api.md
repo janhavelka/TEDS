@@ -3,7 +3,7 @@
 The caller selects a region, layout and exact edition. A complete dump, an
 extracted logical payload, a file with its own header and a validated port
 snapshot are different inputs. Keep the original bytes. This API never
-operates a bus, writes storage, approves calibration or changes excitation.
+operates a bus, programs a chip, approves calibration or changes excitation.
 
 ## Choose a path
 
@@ -13,7 +13,8 @@ operates a bus, writes storage, approves calibration or changes excitation.
 | Logical input ending inside a byte | `inspectPrefixBits(edition, {bytes, validBits}, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
 | Single DS2430A application register and page | `decodeApplicationRegisterImage` for the 39 logical bytes, register first | Both original regions, source and observed lock state |
-| Local device, file or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
+| Saved host file | [RawFile](#host-files) with explicit layout and byte ceiling | Original bytes and path, edition, bit limit and mapping outcome |
+| Local device or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
 | Unknown edition, virtual file with unresolved container, or multi-node arrangement | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
 | Remote validated port snapshot | Consume the owner's port snapshot and health directly | Remote source, channel, generation, freshness and validity |
 
@@ -72,6 +73,66 @@ change a selector and a spare byte by opposite amounts. The same page
 checksum still passes even though inspection stops at a different bit.
 The checksum alone establishes neither record structure, semantic validity
 nor authenticated identity.
+
+## Host files
+
+Compile [RawFile.cpp](../examples/host/RawFile.cpp) alongside a host client
+with [RawFile.h](../examples/host/RawFile.h) on its include path and link
+`TEDS::teds`. The [file tests](../tests/test_raw_file.cpp) exercise both
+paths. This example accepts up to two complete pages with a 74-bit logical
+limit. The owner supplies the file, its size ceiling and the selection.
+
+```cpp
+#include "RawFile.h"
+#include <TEDS/TEDS.h>
+
+void inspectFile(const std::filesystem::path& path) {
+    using namespace teds;
+    host::RawFile file;
+    const host::Selection input{host::Layout::Paged, Edition::Ieee1451_4_2004, 74};
+    if (file.read(path, 64, input) != host::FileStatus::Ok) return;
+    std::uint8_t payload[62]{};
+    Bits view{};
+    const auto mapping = file.logical({payload, sizeof payload}, view);
+    if (mapping.status != Status::Ok) return;
+    ieee1451_4::Prefix prefix{};
+    const auto result = ieee1451_4::inspectPrefixBits(file.selection().edition, view, prefix);
+    if (result.status != Status::Ok) return;
+    // Use only the fields available at prefix.stop.
+}
+```
+
+Keep the regular file stable through the read. The ceiling applies to
+physical file bytes, including any checksums. The host checks size before
+allocation and requires the exact byte count, EOF and successful close.
+The byte count must also fit in `size_t` after multiplication by eight.
+A failed read preserves the prior capture. A successful read replaces it
+and expires previous borrowed originals. Concurrent same-size changes
+can escape detection. The path records the supplied spelling only.
+
+- `Layout::Paged` maps every complete 32-byte page from offset zero.
+  Keep the mapping diagnostic and the original checksum bytes. On success
+  the view borrows the caller's separate workspace, 31 bytes per page.
+  Even a short bit limit checks the last page. A checksum match proves
+  neither identity nor completeness.
+- `Layout::Logical` accepts an empty workspace and borrows the original.
+  No checksum has been verified. In both paths the optional limit counts
+  logical bits. Omitting it selects all payload bits. Zero remains zero.
+  A limit above capacity returns `Truncated`. Only the explicit 2004 tag
+  enables these views. All failures leave the workspace and view intact.
+- Select `Layout::Opaque` for unresolved files including unknown wrappers.
+  Extraction returns `UnsupportedFormat`. No header, extension or plausible
+  value chooses a reader. There is no edit operation.
+
+After any successful read, `exportOriginal(destination)` can copy the
+complete capture, including damaged checksums and unknown bytes. Keep
+the selection and origin separately. Use a stable, trusted directory with
+hard-link support. Export creates a sibling with suffix `.teds-tmp`
+exclusively, checks the write and close and links the finished file to a
+new destination. Existing names including source aliases are refused.
+An interruption or failed cleanup can leave the sibling behind, possibly
+as another link to a successful export. Check its ownership before cleanup.
+There is no crash durability guarantee. See TEDS-D072.
 
 ## Reading diagnostics
 

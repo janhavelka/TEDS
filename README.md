@@ -12,6 +12,7 @@ ESP-IDF and PlatformIO examples.
 | Task | Current capability |
 | --- | --- |
 | Read a selected region | Bounded reads with optional source, deadline and cancellation checks |
+| Work with files on a host | [RawFile](examples/host/RawFile.h) reads bounded physical or logical input and exports exact originals. Unknown containers stay opaque. |
 | Map a captured image | Verify selected pages or one application register with its data page (IEEE 1451.4-2004 5.1.2). Calculate the exact spare bits and full pages required. |
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |

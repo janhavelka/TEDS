@@ -20,6 +20,8 @@ files:
     - "examples/esp-idf/CMakeLists.txt"
     - "examples/esp-idf/main/CMakeLists.txt"
     - "examples/esp-idf/main/main.cpp"
+    - "examples/host/RawFile.cpp"
+    - "examples/host/RawFile.h"
     - "examples/host/basic.cpp"
     - "idf_component.yml"
     - "include/TEDS/BasicTEDS.h"
