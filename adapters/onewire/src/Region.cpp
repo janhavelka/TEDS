@@ -71,6 +71,7 @@ struct Session {
     const Binding& target;
     Budget budget;
     Diagnostic diagnostic{};
+    Bytes first{};
     std::uint64_t previousId{};
     std::uint64_t now{};
 
@@ -108,12 +109,13 @@ struct Session {
         return {status, last.transferred};
     }
 
-    ReadStatus acquire(std::size_t size, Buffer buffer, Bytes& view, Diagnostic& log) noexcept {
+    ReadStatus acquire(std::size_t size, Buffer buffer, Diagnostic& log) noexcept {
         diagnostic = {};
         const auto admitted = check(budget.start + budget.transfer + budget.finish);
         if (admitted != ReadStatus::Ok) return admitted;
         diagnostic.start = callbacks.start(callbacks.context, target, budget.deadline);
         auto status = translate(diagnostic.start);
+        Bytes view{};
         if (status == ReadStatus::Ok) {
             const ReadSource source{this, transfer, size, budget.maxTransfer, checkChunk};
             status = readSnapshot(source, 0, size, buffer, view);
@@ -122,9 +124,17 @@ struct Session {
         const auto terminal = check();
         log = diagnostic;
         if (status != ReadStatus::Ok) return status;
+        if (terminal != ReadStatus::Ok) return terminal;
+        // Compare only complete observations under a valid lease. A cleanup
+        // failure remains in the trace even when the observations conflict.
+        if (first.data && !std::equal(first.data, first.data + size, view.data))
+            return ReadStatus::IntegrityError;
         if (diagnostic.cleanup != Cause::Ok) return ReadStatus::TransportError;
-        previousId = diagnostic.last.acquisition;
-        return terminal;
+        if (!first.data) {
+            first = view;
+            previousId = diagnostic.last.acquisition;
+        }
+        return ReadStatus::Ok;
     }
 };
 } // namespace
@@ -173,12 +183,10 @@ ReadStatus Owner::capture(Binding target, Budget budget, Buffer first, Buffer se
             if (!fits(session.budget, size)) status = ReadStatus::Timeout;
         }
     }
-    Bytes a{}, b{};
-    if (status == ReadStatus::Ok) status = session.acquire(size, first, a, trace[0]);
-    if (status == ReadStatus::Ok) status = session.acquire(size, second, b, trace[1]);
-    if (status == ReadStatus::Ok && !std::equal(a.data, a.data + size, b.data))
-        status = ReadStatus::IntegrityError;
+    if (status == ReadStatus::Ok) status = session.acquire(size, first, trace[0]);
+    if (status == ReadStatus::Ok) status = session.acquire(size, second, trace[1]);
     if (status == ReadStatus::Ok) {
+        const auto a = session.first;
         auto blank = Blank::Unknown;
         if (ordinary(target) && target.erasedKnown && !target.pages.address &&
             size == target.pages.memoryBytes) {

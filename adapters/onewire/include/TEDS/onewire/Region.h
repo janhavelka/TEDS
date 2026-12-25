@@ -140,7 +140,10 @@ public:
     /// Read the entire binding twice without retry. Both writable spans must
     /// be distinct from each other and the previous view. On Ok result borrows
     /// first. Otherwise both spans may be dirty and result remains unchanged
-    /// and stale. Reentry returns InvalidArgument without touching diagnostics.
+    /// and stale. Check read status, then owner state after cleanup. If both
+    /// pass, unequal reads return IntegrityError even if cleanup also fails.
+    /// Cleanup failure alone returns TransportError. Reentry
+    /// returns InvalidArgument without touching diagnostics.
     /// Other calls replace diagnostics. No retained callbacks
     /// into scratch, truncation or conversion. Keep all arguments stable.
     [[nodiscard]] ReadStatus capture(Binding target, Budget budget, Buffer first, Buffer second,

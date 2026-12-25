@@ -10,9 +10,13 @@ is A6. All other bytes are zero. Four and sixteen pages yield 992 and
 3968 bits. Each pass takes 10 or 40 reads at a 13-byte limit.
 
 For four pages inject each transfer cause with short, exact and excess
-counts at all 20 positions. Check the two cleanups and inject changes at
-all 28 owner samples. Costs, protection and clocks are synthetic. Two
-attempts cost 40 microseconds including persistence and six wear units.
+counts at all 20 positions. Check both cleanups, including a failure
+after unequal complete reads. Inject changes at all 28 owner samples
+and try reentry with shared diagnostics at every callback. Costs,
+protection and clocks are synthetic. Each row reserves 40 microseconds
+and six wear units for two attempts including persistence. Check both
+rows against a shared budget of 80 microseconds and 12 wear units
+before simulating the first copy.
 Only invented key 3 has a known erased byte. A partial selection cannot
 prove blank state. No fixture here establishes chip behavior.
 

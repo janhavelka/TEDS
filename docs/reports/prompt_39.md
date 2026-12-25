@@ -4,26 +4,63 @@
 | --- | --- |
 | Stage | 39 |
 | Status | PARTIAL |
-| Revision | 47f1a26cc06afe724a17f5a4326e3e6ee48e313c |
+| Revision | 8b518384a1fa7a90f00fb8265f3ba33f23bd627c |
 | Outputs | `storage-contract` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-### Phase b, 2026-12-25
+### Phase c, 2026-12-25
 
-PASS covers focused checks of the working diff over the synchronized base
-above. Request `20261225-181413` matches its three changed paths. The
-preceding acceptance receipt `20261225-181413-acceptance-99860` covers
-`1ba5b793` only. The wrapper verified the stage 35 documentation changes
-in `20261225-182411-docs-99052` and sync at `47f1a26`.
+The wrapper synchronized main and origin/main at `8b518384`. Its 33 paths
+match request `20261225-183705`. Native receipt
+`20261225-185518-native-98920` passed eight checks including CTest 8/8
+on the working changes over `47f1a26`. That default build omits the
+adapter. No acceptance receipt covers the review fixes yet.
+
+Repeated the [optional build](#delivery-and-checks) on `8b518384` and
+again after the fixes below. PASS covers the corrected working diff over
+that commit. Used the phase b tool versions, Ninja 1.12.1 and
+`region39-c-190706` under the assigned build directory.
+
+- PASS 4/4 both times. Checked the Ninja link commands for the three
+  core-only clients. Doxygen passed with only `OUTPUT_DIRECTORY` redirected
+  to `$out/api`. All ten installed headers matched the sources byte for byte.
+  Rebuilt and ran the phase b external client with the installed package
+  only. The 993-bit non-fit check passed.
+- PASS `validate_exports` for both 43-file inventories, `check_evidence`
+  for 88 claims and `tests/test_repository.py` function `check_inventories`
+  on a disposable copy. Verified the seven changed regression digests,
+  the open adapter claim and the shared references in reports 4–8.
+  All 65 product gaps remain open.
+- PASS `git diff --check` for the working edits and the full change
+  from `47f1a26`. `python scripts/check_promptset.py --next` passed
+  for 77 stages and selected 39. The progress row remains PARTIAL.
+- Rechecked stage 8's five raw implementations, read header and replay
+  against `25cdde35`, and the extracted fake against `ce504f3c`. Repacking
+  the fields independently gave `3D 80 11 20 08 02 02 00 64 FC`, sum 602
+  and checksum A6 with zero fill. No alternative or template handoff applies.
+- Read all 16 comparison paths and four licenses at the source-map pins
+  using read-only Git. The local upstream refs and differences match
+  [phase b](#comparison-sources). Rechecked bounded reads, unit handoff
+  and cleanup at `5152e445` and the changes through `3668f2bf`. The
+  permitted comparison remains limited to original project materials.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_region.cpp", "sha256": "92e360c897adec147259eeb738988436c2bc9e69e0e221ba4d30c5a6903a15d4"}
+  "local": {"result": "PASS", "path": "tests/test_region.cpp", "sha256": "5a26978292b9ce247b6c384a0c0d5573e922fd51fff7be043fa3dbf2e924b6a1"}
 }
 ~~~
+
+### Phase b, 2026-12-25
+
+Focused checks passed on the working diff over synchronized base
+`47f1a26cc06afe724a17f5a4326e3e6ee48e313c`.
+Request `20261225-181413` matches its three changed paths. The
+preceding acceptance receipt `20261225-181413-acceptance-99860` covers
+`1ba5b793` only. The wrapper verified the stage 35 documentation changes
+in `20261225-182411-docs-99052` and sync at `47f1a26`.
 
 The checker selected 39 using [stage 8](prompt_8.md) at
 `25cdde3577223568bddbb1369bcfe7d421814306`. The 64/73/74-bit paths,
@@ -112,6 +149,33 @@ doxygen tests/Doxyfile
 
 ## Review
 
+### Phase c, 2026-12-25
+
+Two independent read-only reviewers worked in parallel on `8b518384`
+against `47f1a26`. Reread prompt 39 against the full integrated diff.
+
+- The capture reviewer found that failed second cleanup masked unequal
+  complete reads. Reproduced the failed `IntegrityError` assertion in
+  `faults`. The adapter now keeps the first view private in the session.
+  The test checks 20 reads, two finishes, unchanged output and separate
+  cleanup evidence. Dirty second buffers cannot override transfer errors
+  or invalid counts. Extended shared-diagnostic reentry to every observe,
+  start, read and finish callback, including the final publication check.
+- The profile reviewer found that `interrupted` reused a full allowance
+  for each row and simulated the first outcome too early. Confirmed one
+  row consumes all 40 microseconds and six wear units. Preflight now
+  rejects row two on that allowance and checks both rows against 80
+  microseconds and 12 wear units before simulating either outcome.
+- A fresh review of those edits identified an ambiguous case in the first
+  fix. Reproduced a mismatch hiding a failed owner check at observation
+  27. Only compare after the read and post-cleanup owner check succeed.
+  A mismatch then takes precedence over cleanup failure. Added all 14
+  owner faults with unequal bytes and both cleanup outcomes. A further
+  independent review confirmed the final ordering, diagnostics, reentry
+  and publication guard. The focused retests above passed.
+
+### Phase b, 2026-12-25
+
 Reread prompt 39 against the integrated working diff. Two independent
 read-only reviewers examined capture and mapping in parallel. Reproduced
 cleanup reentry clearing the first observation ID when diagnostics were
@@ -127,9 +191,9 @@ passed after documenting callback pointers above their declarations.
 
 ## Next action
 
-The wrapper owns checks, commit and sync. Phase c must verify that receipt,
-review the whole committed change independently and repeat the optional
-build above. Phase d needs clean acceptance on the committed source.
+The wrapper owns checks, commit and sync. In phase d verify the request,
+receipt and synchronized revision. Require clean acceptance on that commit
+and repeat the optional build above before closing this stage.
 Stage 41 can reuse [RegionOwner.h](../../tests/RegionOwner.h) and the
 footprint cases after its own prerequisites. Stage 40 needs an actual
 reviewed driver and host transport tests. Stage 42 must verify all costs

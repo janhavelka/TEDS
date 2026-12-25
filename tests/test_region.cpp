@@ -60,7 +60,10 @@ void worked(bool large) {
     CHECK(std::all_of(f.data.bytes.data() + 11, f.data.bytes.data() + size,
                       [](auto byte) { return byte == 0; }));
     f.reenter = &t.owner;
-    CHECK(t.run() == ReadStatus::Ok && f.nested == ReadStatus::InvalidArgument);
+    f.shared = &t.trace;
+    CHECK(t.run() == ReadStatus::Ok && f.rejectedReentries == f.events + f.checks);
+    CHECK(t.trace[0].last.acquisition == 1 && t.trace[1].last.acquisition == 2 &&
+          t.trace[0].cleanup == Cause::Ok && t.trace[1].cleanup == Cause::Ok);
     CHECK(t.out.blank == Blank::Unknown && t.out.source.matches(f.state.current) &&
           t.out.bytes.data == t.first.data() && t.out.bytes.size == size);
     CHECK(f.starts == 2 && f.finishes == 2 && f.reads == (large ? 80u : 20u) &&
@@ -115,6 +118,7 @@ void faults() {
         for (auto count : {expected - 1, expected, expected + 1}) {
             for (auto e : errors) {
                 Trial t;
+                t.fake.corrupt = true; // A failed second read never qualifies for comparison.
                 t.fake.failRead = i;
                 t.fake.failFinish = pass + 1;
                 t.fake.error = e.cause;
@@ -125,6 +129,7 @@ void faults() {
             }
             if (count == expected) continue;
             Trial t;
+            t.fake.corrupt = true;
             t.fake.failRead = i;
             t.fake.error = Cause::Ok;
             t.fake.reported = count;
@@ -143,17 +148,23 @@ void faults() {
         CHECK(u.run() == ReadStatus::UnsupportedProfile && u.fake.reads == 10 * (i - 1) &&
               u.trace[i - 1].start == Cause::Unsupported && u.trace[i - 1].cleanup == Cause::Transport);
     }
-    Trial unequal, cached, mixed;
+    Trial cached, mixed;
     mixed.fake.wrongId = 20;
     CHECK(mixed.run() == ReadStatus::IntegrityError && mixed.fake.reads == 20);
-    unequal.fake.corrupt = true;
-    CHECK(unequal.run() == ReadStatus::IntegrityError && unequal.fake.reads == 20 &&
-          unequal.first != unequal.second);
+    for (bool cleanupFails : {false, true}) {
+        Trial unequal;
+        unequal.fake.corrupt = true;
+        unequal.fake.failFinish = cleanupFails ? 2 : 0;
+        CHECK(unequal.run() == ReadStatus::IntegrityError);
+        CHECK(unequal.fake.reads == 20 && unequal.fake.finishes == 2 &&
+              unequal.first != unequal.second && unequal.trace[1].last.transferred == 11 &&
+              unequal.trace[1].cleanup == (cleanupFails ? Cause::Transport : Cause::Ok));
+    }
     cached.fake.cached = true;
     cached.fake.reenter = &cached.owner;
     cached.fake.shared = &cached.trace;
     CHECK(cached.run() == ReadStatus::IntegrityError && cached.fake.freshReads == 10 &&
-          cached.fake.reads == 11 && cached.fake.nested == ReadStatus::InvalidArgument &&
+          cached.fake.reads == 11 && cached.fake.rejectedReentries == cached.fake.events + cached.fake.checks &&
           cached.trace[0].last.acquisition == 1);
 }
 
@@ -175,6 +186,18 @@ void changes() {
         {[](State& s) { s.now = 1100; }, ReadStatus::Timeout}
     };
     for (const auto& fault : cases) {
+        // A failed post-cleanup check disqualifies the second observation
+        // before comparison, even if its bytes differ from the first.
+        for (bool cleanupFails : {false, true}) {
+            Trial conflict;
+            conflict.fake.corrupt = true;
+            conflict.fake.change = fault.change;
+            conflict.fake.inject = 27;
+            conflict.fake.failFinish = cleanupFails ? 2 : 0;
+            CHECK(conflict.run() == fault.status && conflict.fake.reads == 20 &&
+                  conflict.fake.finishes == 2 && conflict.first != conflict.second &&
+                  conflict.trace[1].cleanup == (cleanupFails ? Cause::Transport : Cause::Ok));
+        }
         for (unsigned check = 1; check <= 28; ++check) {
             Trial t;
             t.fake.change = fault.change;
@@ -387,17 +410,41 @@ void interrupted() {
     // two-byte request. Retain all possibly affected neighbors in the record.
     Fake f;
     f.protection.fill(Protection::Open);
-    Range remaining{7, 2};
+    // Reserve both rows before modeling either copy. A one-row allowance
+    // must stop at row two even though each row would fit in isolation.
+    std::array<Range, 2> units{};
+    for (bool enough : {false, true}) {
+        Range remaining{7, 2};
+        auto limits = policy();
+        if (enough) {
+            limits.remainingTime = 80;
+            limits.remainingWear = 12;
+        }
+        for (auto& footprint : units) {
+            const auto unit = f.unit(remaining);
+            Cost cost{};
+            const auto status = preflight(f.state.current, remaining, unit, limits, cost);
+            if (!enough && remaining.address == 8) {
+                CHECK(status == Status::LimitExceeded);
+                break;
+            }
+            CHECK(status == Status::Ok && cost.covered == 1 && cost.time == 40 && cost.wear == 6);
+            if (status != Status::Ok) return;
+            footprint = unit.footprint;
+            limits.remainingTime -= cost.time;
+            limits.remainingWear -= cost.wear;
+            remaining.address += cost.covered;
+            remaining.size -= cost.covered;
+        }
+        CHECK(!limits.remainingTime && !limits.remainingWear && remaining.size == (enough ? 0u : 1u));
+    }
     std::array<ProgramOutcome, 2> record{};
     std::size_t verified = 0;
     for (auto& step : record) {
-        const auto unit = f.unit(remaining);
-        Cost cost{};
-        CHECK(preflight(f.state.current, remaining, unit, policy(), cost) == Status::Ok);
-        step.footprint = unit.footprint;
+        step.footprint = units[verified];
         step.phase = Phase::Copy;
         step.possibleAttempts = 1;
-        step.uncertain = unit.footprint;
+        step.uncertain = step.footprint;
         step.cleanup = Cause::Ok;
         step.verifiedUnits = verified;
         if (verified == 1) {
@@ -409,8 +456,6 @@ void interrupted() {
         step.effect = Effect::Verified;
         step.uncertain = {};
         step.verifiedUnits = ++verified;
-        remaining.address += cost.covered;
-        remaining.size -= cost.covered;
     }
     CHECK(record[0].footprint.address == 0 && record[0].footprint.size == 8 &&
           record[0].effect == Effect::Verified && record[1].effect == Effect::Uncertain &&

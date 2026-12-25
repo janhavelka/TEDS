@@ -46,11 +46,24 @@ struct Fake {
     bool absent{}, otherPresent{}, cached{}, corrupt{}, selected{};
     Owner* reenter{};
     std::array<Diagnostic, 2>* shared{};
-    ReadStatus nested{};
+    std::size_t rejectedReentries{};
     std::array<Protection, 16> protection{};
     std::uint64_t id{};
 
+    void tryReentry() {
+        if (!reenter || !shared) return;
+        auto* owner = reenter;
+        reenter = nullptr; // Bound recursion even if the guard breaks.
+        Capture out{};
+        std::array<std::uint8_t, 512> a{}, b{};
+        const auto status = owner->capture(state.current, budget(), {a.data(), a.size()},
+                                           {b.data(), b.size()}, out, *shared);
+        if (status == ReadStatus::InvalidArgument) ++rejectedReentries;
+        reenter = owner;
+    }
+
     void record(char kind, std::uint64_t end, std::size_t address = 0, std::size_t size = 0) {
+        tryReentry();
         if (events < trace.size()) trace[events] = {kind, id, address, size, end};
         ++events;
         ++state.now;
@@ -58,6 +71,7 @@ struct Fake {
 
     static State observe(void* ctx) noexcept {
         auto& f = *static_cast<Fake*>(ctx);
+        f.tryReentry();
         if (++f.checks == f.inject) f.change(f.state);
         return f.state;
     }
@@ -68,13 +82,6 @@ struct Fake {
         ++f.id;
         f.record('S', end);
         if (!target.matches(f.state.current)) return Cause::Changed;
-        if (f.reenter && !f.shared) {
-            Capture out{};
-            std::array<Diagnostic, 2> log{};
-            std::array<std::uint8_t, 512> a{}, b{};
-            f.nested = f.reenter->capture(target, budget(), {a.data(), a.size()},
-                                         {b.data(), b.size()}, out, log);
-        }
         if (f.starts == f.failStart) return Cause::Unsupported;
         return f.absent && !f.otherPresent ? Cause::Absent : Cause::Ok;
     }
@@ -103,10 +110,6 @@ struct Fake {
         auto& f = *static_cast<Fake*>(ctx);
         f.record('F', end);
         f.selected = false;
-        if (f.reenter && f.shared && !f.finishes) {
-            Capture out{};
-            f.nested = f.reenter->capture(f.state.current, budget(), {}, {}, out, *f.shared);
-        }
         return ++f.finishes == f.failFinish ? Cause::Transport : Cause::Ok;
     }
 

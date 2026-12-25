@@ -59,7 +59,11 @@ Only the separate mapper can interpret a combined image.
    Failure preserves the previous view but grants no freshness. Discard
    both workspaces after diagnosing conflicts. Each diagnostic retains
    the last driver response and cleanup independently. A failed cleanup
-   prevents publication. Quarantine an unsafe release.
+   prevents publication and returns `TransportError` when it is the only
+   failure. Read errors take precedence. After each complete read, a changed
+   binding, cancellation or expiry at the post-cleanup check stops the call
+   before comparison. Otherwise unequal reads return `IntegrityError` even
+   if the second cleanup failed. Quarantine an unsafe release.
 4. For simple pages call `capacity` with the explicit edition and required
    bits. Check both the status and `plan.fits`. Decode every selected page
    separately from capture. A checksum error leaves the raw view available.
