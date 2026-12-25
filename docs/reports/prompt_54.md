@@ -3,13 +3,48 @@
 | Field | Value |
 | --- | --- |
 | Stage | 54 |
-| Status | PARTIAL |
-| Revision | 9334de55a10ef1a7965b71b4ac11be7fb25ce48a |
+| Status | COMPLETE |
+| Revision | b39628a6870fa996b576ea50ea86b68f84476ad3 |
 | Outputs | `record-projection` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, local acceptance, 2026-12-25
+
+The raw `record-projection` path passed on clean `b39628a6`. The wrapper
+verified main equal to origin/main. The title and five paths match
+request `20261225-213708`. Native receipt `20261225-214344-native-51360`
+passed 8/8 on working changes over `9334de55`. Acceptance receipt
+`20261225-214430-acceptance-95708` covers the committed changes.
+
+- PASS 9/9 wrapper checks. CMake 4.0.1 and Ninja 1.12.1 built C++17
+  Release with MinGW GCC 15.1.0. CTest passed 10/10 including projection,
+  inspector and consumers. The offline example reported model 9029,
+  serial 11259375, Chr5 code 18 and 84 free bytes. Whitespace, prompt
+  selection, repository validation (2,236 links), 795 prompt checks
+  and repository regressions passed.
+- PASS on Windows in `projection54-d-214429` using the [focused checks](#focused-checks)
+  and phase c comparison commands. The raw-only and isolated 45-file
+  builds passed the inspector suite. All 580 comparisons with the
+  direct caller matched. The projection suite preserved complete
+  originals across unsupported editions, missing mappings, truncated
+  prefixes and unknown content. The 324 selector and extent cases,
+  heap release, rejection of both temporary borrows, standalone opaque
+  client, guide compilation and four stage 8 replay cases passed.
+- PASS for both manifests and isolated file bytes, all 90 claim digests,
+  Doxygen 1.13.2 and `python -B tests/test_host_runner.py` with Python
+  3.12.10. The 65 registered gaps remain open. Verified the original
+  fixture pin and the committed test digest below. The stage 8 raw
+  sources and replay, stage 35 file helper, stage 43 command tests and
+  the 16 comparison paths and four MIT notices match the evidence below.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"}
+}
+~~~
 
 ### Phase c, independent review, 2026-12-25
 
@@ -23,13 +58,7 @@ Pinned the synthetic vector to `9334de55`, the first commit containing
 `dec79617f058fbbd80079feb78cedaa8edff3665005b4792e0d6f4915f3f315c`).
 The literal, mapped and replacement cases are unchanged. Only the
 `raw-projection` claim needed a new review digest after the pin and
-the additional opaque test. The verified portion covers the working test.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"}
-}
-~~~
+the additional opaque test.
 
 PASS on the working changes over `9334de55`. Repeated the
 [focused checks](#focused-checks) with the same tools in
@@ -158,6 +187,17 @@ Pop-Location
 
 ## Review
 
+### Phase d
+
+Reread [54](../prompts/54_record-projection.md) against the integrated
+change through `b39628a6`. Two fresh read-only reviewers ran in parallel.
+The evidence reviewer checked fixture arithmetic, provenance, digests and
+producer availability. The consumer reviewer checked the three mapping
+diagnostics, lifetime, unchanged export, registration and inspector parity.
+Both found the raw path ready. Confirmed the results against the code,
+diff and tests. No source repair was needed. Owners must still serialize
+access and invalidate the live slot before releasing or replacing data.
+
 ### Phase c
 
 Two fresh read-only reviewers examined the full `392f4006..9334de55`
@@ -192,9 +232,9 @@ temporaries and checked same-address reuse, copies and heap release.
 
 ## Next action
 
-The wrapper owns native checks, commit and sync. In phase d verify the
-checked changes and run local acceptance on the synchronized commit.
-Keep this stage PARTIAL until that receipt and the focused results agree.
+Hand off the raw projection and unsupported-edition evidence to
+[stage 55](../prompts/55_audit-editions.md). Stage 43 is the only
+delivered conditional consumer. Semantic bindings await their producers.
 
 - Use 10 for semantic Basic after `1451-4-2004` and `mixed-vectors`
   are available. [13](prompt_13.md) at `a289d809` supplies
