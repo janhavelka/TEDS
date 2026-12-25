@@ -42,7 +42,9 @@ cmake --build build-tools --config Release --target teds_inspect
 ```
 
 Use stable regular files up to 1 MiB each. Write `./--name` for a file
-called `--name`. The source name and size select no format.
+called `--name`. The inspector treats paths literally after shell
+processing. Windows arguments must contain well-formed UTF-16.
+The source name and size select no format.
 
 - `inspect` requires an explicit layout and an exact
   [Edition](../include/TEDS/Image.h) name. Only `Ieee1451_4_2004` enables

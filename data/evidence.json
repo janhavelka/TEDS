@@ -1492,12 +1492,12 @@
         "input": "3D 80 11 20 08 02 02 00 64 FC with 64, 73 and 74 meaningful bits under Ieee1451_4_2004.",
         "expected": "BasicOnly at 64, Truncated at 66 index 6, StandardTemplate ID 25 at 74. Export all ten bytes and detect a change at bit 79.",
         "negative": "Refuse a corrupt second page, crossed edition, excessive extent, aliases and interrupted staging.",
-        "revision": "6bc56a9e02d06e805608e466cc9a6f2f2c41d5bb",
+        "revision": "50bb92c8a89c6a1cc44eb5dac28cf8ae69528dba",
         "permission": "MIT",
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "a98d305191f461ba1d0288ddf6fe93708a15dbf6c1a8d3601514b0e49fd09e12"
+      "review_sha256": "0aa38a95f73b8e9ae5bc9029036aec1deccbda38e7935f7be75a2ed5cb9ef4a6"
     },
     {
       "edition": "Ieee1451_4_2004",

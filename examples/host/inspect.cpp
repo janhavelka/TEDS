@@ -8,6 +8,11 @@
 #include <string>
 #include <string_view>
 
+#ifdef __MINGW32__
+// Keep file arguments literal even when the runtime enables globbing by default.
+int _dowildcard = 0;
+#endif
+
 namespace {
 using namespace teds;
 using namespace teds::host;
@@ -55,6 +60,13 @@ using Arg = const fs::path::value_type*;
 
 std::string argument(Arg arg) {
 #ifdef _WIN32
+    // u8string can throw for unpaired surrogates. The parser rejects empty
+    // commands, keys and values, so report invalid UTF-16 the same way.
+    for (auto p = arg; *p; ++p) {
+        if (*p < 0xd800 || *p > 0xdfff) continue;
+        if (*p >= 0xdc00 || p[1] < 0xdc00 || p[1] > 0xdfff) return {};
+        ++p;
+    }
     const auto text = fs::path(arg).u8string();
     return {text.begin(), text.end()};
 #else
