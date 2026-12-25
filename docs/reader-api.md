@@ -187,7 +187,10 @@ A failed bind leaves the prior projection unchanged. After a successful
 bind, prefix failure leaves the new capture opaque and preserves the
 caller's previous prefix. Use that result only on success. A missing
 mapping gives `UnsupportedFormat`. Only `Ieee1451_4_2004` supports prefix
-inspection. On success the inspected logical range is
+inspection. For that edition, a supplied `Bits{}` binds an empty range
+but inspection returns `InvalidArgument` for its null data pointer.
+A zero-bit limit on readable storage gives `Truncated` at bit zero.
+On success the inspected logical range is
 `[0, inspectedBits)`. Keep `[inspectedBits, logical->validBits)` opaque.
 The [prefix](#meaning-of-a-successful-inspection) retains its stop,
 selector, first ID and individual codes. A complete raw Basic exposes

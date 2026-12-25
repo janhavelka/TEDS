@@ -4,26 +4,66 @@
 | --- | --- |
 | Stage | 54 |
 | Status | PARTIAL |
-| Revision | 392f4006a2240e8304246f37e4a3c7671936b855 |
+| Revision | 9334de55a10ef1a7965b71b4ac11be7fb25ce48a |
 | Outputs | `record-projection` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, independent review, 2026-12-25
+
+The wrapper verified main equal to origin/main at `9334de55`. The title
+and 21 paths match request `20261225-212204`. Native receipt
+`20261225-213411-native-34168` passed 8/8 including 10/10 Release tests
+on the working changes over `392f4006`. It predates the changes below.
+
+Pinned the synthetic vector to `9334de55`, the first commit containing
+`tests/test_projection.cpp` (SHA-256
+`dec79617f058fbbd80079feb78cedaa8edff3665005b4792e0d6f4915f3f315c`).
+The literal, mapped and replacement cases are unchanged. Only the
+`raw-projection` claim needed a new review digest after the pin and
+the additional opaque test. The verified portion covers the working test.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"}
+}
+~~~
+
+PASS on the working changes over `9334de55`. Repeated the
+[focused checks](#focused-checks) with the same tools in
+`projection54-c-213708`. The projection test, both inspector suites,
+the guide snippet, standalone opaque client, four stage 8 replay cases
+and Doxygen passed. Verified both 45-path manifests and the bytes in the
+isolated copy. All 90 claims passed `check_evidence`, with 65 gaps still
+open. Ran `test_repository.check_inventories` on a disposable checkout copy.
+
+For the [stage 43 comparison](prompt_43.md), set `$prev` to the phase b
+build directory and use the flags and raw sources below.
+
+~~~powershell
+g++ @flags -Iexamples/host "$prev/probe.cpp" examples/host/RawFile.cpp @raw -o "$work/probe.exe"
+Push-Location $work
+python -B "$prev/compare.py"
+Pop-Location
+~~~
+
+All 580 comparisons passed. The selector sweep passed 324 cases.
+Rebuilt the heap-release probe with assertions enabled and verified both
+temporary access attempts failed to compile at the deleted overload.
+The [source pins](../prompts/SOURCE_MAP.md), four MIT notices, local
+upstream differences and raw producer comparisons below still match.
+The inspector is the sole change to the stage 43 host sources and tests
+since its reviewed revision. No semantic producer or template row applies.
+
 ### Phase b, 2026-12-25
 
-PASS covers focused checks on the working changes over the revision above.
+PASS covers focused checks over `392f4006a2240e8304246f37e4a3c7671936b855`.
 The wrapper verified main equal to origin/main. The [stage 44](prompt_44.md)
 closure matches request `20261225-210357`. Documentation receipt
 `20261225-211646-docs-46236` passed 7/7 over `834d1554`. Its acceptance
 receipt `20261225-210357-acceptance-40412` covers only that earlier commit.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "dec79617f058fbbd80079feb78cedaa8edff3665005b4792e0d6f4915f3f315c"}
-}
-~~~
 
 ### Inputs and scope
 
@@ -71,8 +111,8 @@ supplies semantic identity, label, quantity, units, direction, transform,
 precision or calibration. Raw identity codes confer no admission.
 
 [Coverage](../../data/coverage.json) and the [register](../../data/evidence.json)
-pin the raw projection and updated inspector. The new synthetic vector
-names the inspected base pending the first fixture commit. The
+pin the raw projection and updated inspector. Phase b used the inspected
+base until the first fixture commit was available. The
 [checker](../../scripts/check_evidence.py) and [regressions](../../tests/test_repository.py)
 reject promotion, missing sources and stale inputs. Refreshed the
 [stage 4](prompt_4.md) shared test digest.
@@ -118,6 +158,25 @@ Pop-Location
 
 ## Review
 
+### Phase c
+
+Two fresh read-only reviewers examined the full `392f4006..9334de55`
+diff in parallel against [54](../prompts/54_record-projection.md).
+The source reviewer independently derived the page sum, selector, ID,
+remaining bits and truncation coordinates and checked the evidence pins.
+The consumer reviewer checked ownership, expiry, failures, CLI diagnostics
+and package registration. Neither found a behavior defect.
+
+Reproduced the consumer reviewer's suggested edge case with a separate
+caller. With the 2004 tag, omitting the mapping gives `UnsupportedFormat`,
+passing `Bits{}` gives `InvalidArgument` on inspection and limiting readable
+storage to zero bits gives `Truncated`. Documented the distinction and
+added the null-backed case to `opaque`, checking that the prefix and
+original survive. Reread the prompt and integrated diff after retesting.
+The public implementation and CLI remain unchanged from `9334de55`.
+
+### Phase b
+
 Reread [54](../prompts/54_record-projection.md) against the integrated
 diff. Kept the paged example first because the stage 8 replay extracts
 the first C++ block. Two independent read-only reviews ran in parallel
@@ -133,9 +192,9 @@ temporaries and checked same-address reuse, copies and heap release.
 
 ## Next action
 
-The wrapper owns native checks, commit and sync. In phase c verify the
-receipt, pin the first fixture commit, repeat the focused tests and
-independently review the complete change. Acceptance remains open.
+The wrapper owns native checks, commit and sync. In phase d verify the
+checked changes and run local acceptance on the synchronized commit.
+Keep this stage PARTIAL until that receipt and the focused results agree.
 
 - Use 10 for semantic Basic after `1451-4-2004` and `mixed-vectors`
   are available. [13](prompt_13.md) at `a289d809` supplies

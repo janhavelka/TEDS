@@ -1521,12 +1521,12 @@
         "input": "9A 11 followed by seven zeros, FC FF 5A and twenty zeros. Select 77 logical bits under Ieee1451_4_2004.",
         "expected": "Export 32 bytes unchanged. Eight raw identity bytes, unresolved semantics, first ID 255 and three opaque bits after bit 74.",
         "negative": "At 73 bits report Truncated at bit 66 index 6. Refuse stale source, record or revision and all other editions for inspection.",
-        "revision": "392f4006a2240e8304246f37e4a3c7671936b855",
+        "revision": "9334de55a10ef1a7965b71b4ac11be7fb25ce48a",
         "permission": "MIT",
         "test": "tests/test_projection.cpp",
         "fixture": "tests/test_projection.cpp"
       },
-      "review_sha256": "44f80a11676d9f23dc1cb3f77ec187dae5deeffc43ef5dcb59094871b9a6c9b3"
+      "review_sha256": "caa490005aae8c01d65fa40dbe5d5146af0050a9e95b77ff2d56d83f256e48f3"
     },
     {
       "edition": "Ieee1451_4_2004",

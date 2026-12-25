@@ -57,6 +57,14 @@ void opaque() {
     check(!view->logical && !view->inspectedBits && !view->rawIdentity.data &&
           view->identity == PropertyState::Missing, "no implied mapping or identity");
     check(projection.inspectPrefix(prefix).status == Status::UnsupportedFormat, "no mapping");
+    ++owner.revision;
+    check(projection.bind(owner, edition, original, Bits{}) == Status::Ok &&
+          projection.current() && projection.current()->logical.has_value(),
+          "empty mapping is distinct from no mapping");
+    check(projection.inspectPrefix(prefix).status == Status::InvalidArgument &&
+          prefix.basic.serialNumber == 123 && !projection.current()->inspectedBits,
+          "null backing preserves the prefix and opaque view");
+    checkExport(projection, sample);
     for (auto tag : {Edition::Unspecified, Edition::Ieee1451_0_2007, Edition::Ieee1451_0_2024,
                      Edition::Iso21450_2010, Edition::Ieee1451_2_1997, Edition::Iso21451_2_2010,
                      Edition::Ieee1451_3_2003, Edition::Iso21451_4_2010, Edition::Ieee1451_5_2007,
