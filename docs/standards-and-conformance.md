@@ -23,16 +23,18 @@ extracted into requirement matrices before making a conformance claim.
 | Source | Verified publication context | Planned relevance |
 | --- | --- | --- |
 | [IEEE 1451.4-2004](https://standards.ieee.org/ieee/1451.4/2168/) | IEEE lists Inactive-Reserved status; inactivated in 2021. The document prints approval 2004-03-25 and publication 2004-12-14 | Established compact mixed-mode TEDS baseline |
-| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | ISO lists the edition as current after confirmation in 2022 | Fast-track reprint of IEEE 1451.4-2004; the deltas are in the [catalogue](teds-standards-catalog.md). Both share one codec under distinct tags (TEDS-D039) |
+| [ISO/IEC/IEEE 21451-4:2010](https://www.iso.org/standard/54368.html) | ISO lists the edition as current after confirmation in 2022 | Fast-track reprint of IEEE 1451.4-2004. See the [catalogue](teds-standards-catalog.md) for differences. The raw prefix reader rejects the ISO tag pending [paired tests](prompts/38_iso-mixed-mode.md). |
 | [P1451.4 revision approval](https://standards.ieee.org/about/sasb/sba/28may2025/) | Revision PAR approved on 28 May 2025 | Monitor future published editions; a PAR is not a finished standard |
 | [IEEE 1451.0-2024](https://standards.ieee.org/ieee/1451.0/11001/) | Active; published 26 June 2024; supersedes 2007 | Separate common-function TEDS dialect and edition |
-| [ISO/IEC/IEEE 21450:2010](https://www.iso.org/standard/54356.html) | ISO lists confirmation in 2022; [IEEE describes the adoption of 1451.0-2007](https://standards.ieee.org/ieee/21450/4883/) | Earlier common-function format baseline; a fast-track reprint of the 1451.0-2007 pages that shares its codec under a distinct tag (TEDS-D039) |
+| [ISO/IEC/IEEE 21450:2010](https://www.iso.org/standard/54356.html) | ISO lists confirmation in 2022; [IEEE describes the adoption of 1451.0-2007](https://standards.ieee.org/ieee/21450/4883/) | Fast-track reprint of IEEE 1451.0-2007. Support for both editions is planned. Sharing an operation requires [paired tests](prompts/49_common-iso-21450.md) under the two distinct tags. |
 | [IEEE 1451.2-1997](https://standards.ieee.org/ieee/1451.2/2165/) | Inactive-Reserved; catalogue describes its TEDS and digital interface | Legacy format investigation |
 | [IEEE 1451.5-2007](https://standards.ieee.org/ieee/1451.5/3299/) | Inactive-Reserved; includes radio-specific TEDS | Interface-specific extension investigation. Its TEDS use the IEEE 1451.0-2007 structure (5.3) |
 | [IEEE 1451.7 project and historical editions](https://standards.ieee.org/ieee/1451.7/11450/) | Catalogue distinguishes the revision project and RFID-related published standards | Versioned RFID TEDS investigation. ISO/IEC/IEEE 21451-7:2011 is a redraft of 1451.7-2010, not a reprint, and keeps its own codec (TEDS-D039) |
 
-This register is a starting inventory, not an assertion that every IEEE 1451
-member is interchangeable or supported. New formats require their own source
+For each reprint with a codec, test independent ISO-labelled vectors alongside
+the IEEE set. Compare valid and malformed cases under both tags before
+sharing an operation. Retain the selected tag even when bytes and results
+match (TEDS-D039, TEDS-D059). New formats require their own source
 review. A published standard's administrative status and deployed-reader
 interoperability are different facts.
 
