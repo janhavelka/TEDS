@@ -3,13 +3,58 @@
 | Field | Value |
 | --- | --- |
 | Stage | 10 |
-| Status | PARTIAL |
-| Revision | c82131768c3865eb233de98d2d1c1fdeb72d877b |
+| Status | COMPLETE |
+| Revision | 6a449979e5635583e2f00f28eae838fffba8dabd |
 | Outputs | `basic-identity` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance
+
+On 2026-12-26 the six paths and title in request `20261226-123704`
+matched `6a449979`. The wrapper verified main equal to origin/main.
+Native receipt `20261226-124540-native-55504` passed 8/8 on the edits
+over `c8213176`, including a rebuild of the identity test. Clean acceptance
+`20261226-124615-acceptance-93756` passed 9/9 on the full revision above.
+The closure changes cover this report, its index and the progress ledger.
+
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
+}
+~~~
+
+Windows, MinGW GCC 15.1.0, CMake and CTest 4.0.1, Ninja 1.12.1,
+Python 3.12.10. The wrapper's [local checks](../prompts/VERIFICATION.md)
+passed Git whitespace, Release configure and build, 16/16 CTest,
+the offline example, eligibility, the repository checker, 802 prompt
+checks and the repository regressions. Ninja reused current objects.
+
+- `teds_identity` and `teds_basic_vectors` passed with the phase c
+  boundary cases and v1 worksheet. The consumer test verified 52 archive
+  members and five raw link modes. Disabled and remote clients omitted
+  TEDS. `nm -C --defined-only` confirmed that the identity test contained
+  all five new functions. The inspector, projection, embedded, port and
+  port test executables contained none of them.
+- Built a temporary caller in `identity10-d-124614` with the phase b
+  compiler flags and the accepted `libteds.a`. Tested every combination
+  of 14-bit selector and Chr5 code at 65 bits. Set model, version number
+  and serial to their maxima and copied the selector's low bit to bit 64.
+  All 524,288 cases passed. Ordinary reads gave 98,190 warnings.
+  Exactly 425,490 writes succeeded and preserved byte nine. All refusals
+  preserved the destination. The 608 nonordinary reads stopped at the
+  selector with the expected status.
+- `python -B tests/test_host_runner.py` and Doxygen 1.13.2 with
+  `tests/Doxyfile` and a separate output directory passed. MinGW lacked
+  symlink creation in `teds_raw_file`. Repeat that test on a host with
+  symlink support for the file export cases.
+- Rechecked the base edition, printed date and cited locators with
+  PyMuPDF 1.27.2.2, including J.1–2 on pp. 380–382. All 32 Table 9
+  cells matched the worksheet. Recovered all 35 field tuples by
+  successive division. Stage 9, worksheet and test digests matched.
+  The comparison pins and upstream differences below still apply.
 
 ### Phase c, 2026-12-26
 
@@ -17,16 +62,7 @@ The 27 paths and title in request `20261226-122206` match `c8213176`.
 The wrapper verified main equal to origin/main at that revision. Native
 receipt `20261226-123434-native-100704` passed 8/8 on working changes over
 `cfa8ce72`, including 16/16 Release tests. The log includes both new tests
-and `teds_consumers`. Clean acceptance of the phase c edits remains open.
-
-The current verified portion covers the updated test over `c8213176`.
-The implementation and worksheet are unchanged.
-
-~~~verified-portions
-{
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
-}
-~~~
+and `teds_consumers`.
 
 ### Phase b, 2026-12-26
 
@@ -180,14 +216,24 @@ and flags plus `-Wunused-const-variable=1`.
   diff. Git whitespace checks passed. `python scripts/check_promptset.py --next`
   validated 77 stages and selected 10.
 
+### Phase d review
+
+Two fresh read-only reviewers worked in parallel on `493ffba7..6a449979`.
+The source reviewer independently packed and unpacked the worksheet
+and checked field ranges, special starts, Chr5 and evidence scope.
+The caller reviewer verified error paths, preservation, the trailing
+bit test, CTest registration, packaging and raw isolation against the acceptance
+logs. Neither found an outstanding defect. Reread [prompt 10](../prompts/10_basic-identity.md)
+against the integrated changes. No source repair was needed.
+
 ## Next action
 
-Phase d must verify the checked commit, synchronization and clean wrapper
-acceptance including both identity tests, consumers and repository
-regressions. Retest any future semantic integration separately from
+Retest any future semantic integration separately from
 the raw consumer paths. Stage 74 can reuse Chr5 after
 its own independent inputs arrive. Stages 75–76 own record framing.
-Refresh 67 locally. The owner defers remote CI to promptset end. For
+After closure, `python scripts/check_promptset.py --next` selected
+[67](prompt_67.md) for a local review including this delivery.
+The owner defers remote CI to promptset end. For
 Clang, sanitizers, 32-bit and SDK jobs use the [workflow](../../.github/workflows/ci.yml)
 on the synchronized candidate at that checkpoint. No new target,
 hardware, editor, conformance or release result follows from these checks.

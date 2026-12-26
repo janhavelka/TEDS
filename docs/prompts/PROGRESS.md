@@ -19,7 +19,7 @@ stable even where a later addition appears earlier in the sequence.
 | [12](12_section-grammar.md) | Build bounded section traversal mechanisms | COMPLETE [report](../reports/prompt_12.md) |
 | [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | COMPLETE [report](../reports/prompt_13.md) |
 | [9](9_mixed-mode-evidence.md) | Resolve the shared IEEE 1451.4-2004 grammar | COMPLETE [report](../reports/prompt_9.md) |
-| [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | PARTIAL [report](../reports/prompt_10.md) |
+| [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | COMPLETE [report](../reports/prompt_10.md) |
 | [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | NOT_STARTED |
 | [75](75_selector-binding.md) | Bind IEEE 1451.4-2004 selectors and termination | NOT_STARTED |
 | [76](76_runtime-binding.md) | Bind Basic and template traversal to IEEE 1451.4-2004 | NOT_STARTED |
@@ -117,7 +117,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity implementation and review](../reports/prompt_10.md#phase-c-independent-review-and-fixes), [prefix review](../reports/prompt_57.md) and the [expanded local audit](../reports/prompt_67.md). Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md) and the [expanded local audit](../reports/prompt_67.md). Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |
