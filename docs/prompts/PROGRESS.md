@@ -73,7 +73,7 @@ stable even where a later addition appears earlier in the sequence.
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | COMPLETE [report](../reports/prompt_55.md) |
 | [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | COMPLETE [report](../reports/prompt_56.md) |
 | [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |
-| [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | NOT_STARTED |
+| [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | PARTIAL [report](../reports/prompt_57.md) |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
 | [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
@@ -147,10 +147,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
-| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local installation matched the workflow pin |
+| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
-| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local checkout matched the workflow pin |
+| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) |
 | tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
 | tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |

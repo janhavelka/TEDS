@@ -2041,7 +2041,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "1b9762801c34857dc349e7f788784b443f1525c83871aa1071fb0fb1fa83cf2f"
+      "review_sha256": "4b8a9c825100588ddd7f4f5ea0b3fbc055f1263c70c9e7f8a0475a0fc7eb2075"
     },
     {
       "edition": "project",
@@ -2097,7 +2097,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "889cf774e264f51259f27b3c699305207608427d01e5a6febddd6a9c0251d3ac"
+      "review_sha256": "5c31caf1eb4506a855f596b2e9727ef44d3e41a14dd0693e7e7beae48af48e8c"
     },
     {
       "edition": "project",
@@ -2116,15 +2116,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "ESP-IDF example calling inspectExample",
-        "expected": "Link app_main without a chip adapter.",
+        "input": "ESP-IDF example calling inspectExample on direct and page-backed logical bytes at 64, 73 and 74 bits.",
+        "expected": "Link app_main with raw projection and bounded capture, without descriptor dispatch or a chip adapter.",
         "negative": "Link failure fails the build. No board exercised.",
         "revision": "27526a233b34e62b132fb2ec88693a589bf6430b",
         "permission": "MIT",
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "ff17322902806aff58cefded251de43abde41dab6b1a36655bf3ae63a7be9bf0"
+      "review_sha256": "2eb9ca80ea1bd38e0d19a0d5f2d395d388d23867114c44ba29f9b854d2b6a596"
     },
     {
       "edition": "project",
@@ -2151,7 +2151,7 @@
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "9052f02bca75ea10910f756fc869b98d68d77a4baed237d479a3fbe79ac64c74"
+      "review_sha256": "c0034b3bbdb5dd7050f56b02dadbd133ff6d680508c4cea5fcf1d4e0e035c67e"
     }
   ]
 }

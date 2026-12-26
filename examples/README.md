@@ -1,13 +1,31 @@
 # Consumer builds
 
 The [basic example](host/basic.cpp) decodes synthetic fields and budgets a
-bridge image. The [consumer](consumer/src/main.cpp) reads a simulated
-temperature sensor in chunks, checks its generation and page checksum, then
-inspects its prefix using only the public header. It stops before the
-RTD template body. The [shared inspection](consumer/src/InspectExample.h) runs through native,
-Arduino and [ESP-IDF](esp-idf/main/main.cpp) entry points.
+bridge image. The [consumer](consumer/src/main.cpp) runs the same
+[inspection](consumer/src/InspectExample.h) from RAM and through a
+bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
+
+## Bounded firmware inspection
+
+The direct input borrows ten logical bytes. The simulated source also
+holds the checksum and the rest of the 32-byte page. Read it in four
+8-byte transfers, checking generation before the first and after each
+transfer. Map the complete capture into a separate 31-byte payload
+only after the read succeeds. Keep the original and mapping alive and
+unchanged through the last use of the projection.
+
+Both routes select `Ieee1451_4_2004`. At 64 meaningful bits expect
+`BasicOnly`. At 73 expect `Truncated` at bit 66, field 6, with no
+projected fields. At 74 expect `StandardTemplate` and raw ID 37.
+The prefix stops before the RTD body. The example returns zero or
+prints `TEDS prefix OK` when all six checks agree. A matching checksum
+and raw codes provide no authenticated identity or calibration.
+
+The [target measurements](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_57.md)
+compare this raw client with a separate synthetic array test from the
+checkout. Only the test selects the internal descriptor runtime.
 
 The Basic and shared inspection examples accept only `Status::Ok` before
 using a result. If replacing those checks with exhaustive switches, include

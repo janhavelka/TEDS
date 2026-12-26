@@ -58,6 +58,13 @@ specification and independent sample.
 
 ## Standalone build evidence
 
+The [embedded comparison](reports/embedded-resources.md) records local
+ESP-IDF links for S2, S3, P4 and S31, Arduino S3 and the native checks.
+The [shared client](../examples/consumer/src/InspectExample.h) repeats
+the three bit limits above with synthetic ID 37. Only the separate
+[array probe](../tests/test_embedded.cpp) enables descriptor dispatch.
+See [stage 57](reports/prompt_57.md) for the tested source and limits.
+
 All six jobs passed on the [reviewed foundation](https://github.com/janhavelka/TEDS/commit/00445b8364d636f5eb38e5ef9bd342769850f352)
 in [run 50481912984](https://github.com/janhavelka/TEDS/actions/runs/50481912984).
 Use the [workflow](https://github.com/janhavelka/TEDS/actions/workflows/ci.yml) for the exact revision under review.

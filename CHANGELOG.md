@@ -21,6 +21,10 @@ independent reader qualification and release remain pending.
 
 ### Added
 
+- Compare direct and callback prefix inspection at 64, 73 and 74 bits
+  in the standalone consumer. Exercise synthetic descriptor arrays and
+  caller storage limits in a separate test.
+
 - Add local port and remote display examples. Exercise replacement, late
   completion, interrupted writes and raw inspector comparisons on the host.
 

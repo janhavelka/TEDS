@@ -287,7 +287,19 @@ stop (IEEE 1451.4-2004, Table 4). Values 17–16381 still need the model at
 bit 14. At 64 bits these ordinary values stop before selector 3 in the
 backing buffer. These synthetic patterns imply no registered identity.
 The [consumer](../examples/consumer/src/InspectExample.h) uses 0x94 for template 37.
+Its ten bytes sum to 1532. The remaining payload bytes are zero, so
+checksum 0x04 makes the page sum 1536. Both the ten-byte view and the
+checked payload use limits 64, 73 and 74. At 73 the ID is one bit short.
 These vectors exercise prefix extraction only. They are not complete sensors.
+
+Run `ctest --test-dir build -C Release -R "^teds_embedded$" --output-on-failure --no-tests=error`
+for the [embedded consumer test](test_embedded.cpp). Its separate array
+input is `1 + (2 << 1) + (1 << 3) + (3 << 5) = 0x6d`. The top bit ends
+the record. Count and array control cost two work units, followed by
+one iteration and one stored value twice. Framing costs two dispatches,
+two reads and one body call. Check exact slots, a short field array,
+short scratch and omitted dispatch. The [target comparison](../docs/reports/embedded-resources.md)
+uses the same test source without shipping it in either archive.
 
 [Consumer builds](consumers.cmake) run the archived example in separate
 projects using a subdirectory, a static library from reviewed sources,
