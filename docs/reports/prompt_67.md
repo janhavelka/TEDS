@@ -4,12 +4,55 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 4904b029f25958a76f7e5687abc3d6b3a34829ae |
+| Revision | b2ce3230cebe387840981ea7bcfb09d4898eda6d |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Basic identity and raw consumers, phase c, 2026-12-26
+
+**The four local checks passed on `b2ce3230`.** Ordinary Basic identity
+remains a standalone IEEE 1451.4-2004 operation. The inspector, projection,
+port and firmware example still report raw fields. Clean acceptance of
+the reviewed checkpoint remains open. Remote CI is deferred to promptset end.
+
+The wrapper synchronized main and origin/main. The parent, title and
+five paths match request `20261226-130704`. Native receipt
+`20261226-131555-native-100820` passed 8/8 including Release CTest
+16/16 on the phase b edits over `4904b029`.
+
+- Rebuilt the [scope](#current-scope) from committed files. The same
+  22 reports, clean receipts at their recorded revisions, 29 result
+  digests and 54 exclusions matched. The shared repository, boundary,
+  reader and scalar tests have later digest updates. The original
+  acceptance receipts cover only their respective revisions.
+- Repeated [all four checks](#reproduction) in `audit67-c-132204`
+  with the phase b tools. Storage faults, damaged exports, edition
+  refusals, grammar and page sweeps, port comparisons and archive
+  negatives passed. Hard links passed. MinGW could not test symlinks.
+  Host archive SHA-256
+  `02d804f59fada5106ddf4a301324fecf29def419f8b5e482da4ac34e0fd13445`.
+  The two archives differed in timestamps and header checksums.
+  All 52 file names and contents matched.
+- Rechecked 17 maps and symbol lists. Only the three identity callers
+  selected BasicIdentity. Repeated the 524,288 pairs, 100 alternate
+  edition calls and both [example pages](../../examples/README.md#offline-inspector).
+  The [independent review](#basic-identity-review-phase-c-2026-12-26)
+  also covered every Chr5 code across the page boundary cases.
+- The scalar and descriptor probes, version check, host runner and
+  Doxygen passed. Recomputed sizes and frame bounds for eight retained
+  ESP-IDF links and both S2 repeats. Rechecked both Arduino S3 links
+  and ran the retained native client. These results cover the
+  [stage 57 inputs](embedded-resources.md) only. No new target build,
+  product adoption, editor exchange, physical or release verdict.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
+}
+~~~
 
 ### Basic identity and raw consumers, phase b, 2026-12-26
 
@@ -24,15 +67,8 @@ The wrapper synchronized main and origin/main at `4904b029`. The
 parent, title and three paths match request `20261226-124614`.
 Documentation receipt `20261226-125401-docs-56504` passed 7/7 over
 `6a449979`. [Stage 10 acceptance](prompt_10.md#phase-d-acceptance)
-covers that parent only. PASS here covers focused checks at the
-revision above with the example guide and changelog edits. No
-executable source changed. Integrated review and acceptance remain open.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
-}
-~~~
+covers that parent only. Phase b passed focused checks on `4904b029`
+with the example guide and changelog edits. No executable source changed.
 
 #### Current scope
 
@@ -106,8 +142,9 @@ field layout and alphabet, no copied parser or hidden chip dependency.
   passed. Independently recovered all 35 worksheet tuples by successive
   division by powers of two. Repeated all 524,288 selector and Chr5
   pairs at 65 bits with the other fields at maximum. Observed 98,190
-  warnings, 425,490 successful writes and 608 special starts. Refusals
-  preserved output. At 65 bits an ordinary identity is complete while
+  warnings, 425,490 successful writes and 608 combinations of the 19
+  special starts with 32 codes. Refusals preserved output.
+  At 65 bits an ordinary identity is complete while
   the prefix needs one more selector bit.
 - Ran both example commands and exported both pages unchanged. Each
   sums to 1536. Call `decodePagedImage`, then `decodeBasicIdentity` at
@@ -565,6 +602,34 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Basic identity review, phase c, 2026-12-26
+
+Two fresh read-only reviewers inspected the five-file diff from
+`4904b029` to `b2ce3230` in parallel. Neither found a regression.
+
+The source reviewer recovered all 35 [worksheet](../../tests/fixtures/basic-identity-v1.json)
+tuples by bit slicing and predicted the selector sweep totals.
+Reproduced them by division and the host sweep. Reopened all 11 base
+editions with PyMuPDF 1.27.2.2. Rechecked the [phase b locators](#basic-identity-review-phase-b-2026-12-26),
+including all 32 positions in IEEE 1451.4-2004 Table 9 and the J.2
+example on p. 382. The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+and errata search leave corrections unverified. Worksheet v1 covers
+stage 10 alone.
+
+The consumer reviewer checked the API, failure paths, package and
+link selections. Repeated the reviewer's assertion-enabled probe on
+the phase c archive. In the example payload replace bits 29–33 with
+each code, recompute the leading checksum and map the page. All 8,000
+reads at limits 0–249 and 5,920 writes at 64–248 matched. Nonletters
+warned on read and left the entire destination unchanged on refusal.
+The CLI returned 3, 0 and 4 at 65, 74 and 248 bits respectively for
+each page. All 32 exports matched the originals.
+
+Rechecked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and
+MIT notices. The [upstream differences](prompt_10.md#phase-b-2026-12-26)
+and [product prerequisites](../consumer-integration.md#port-snapshot-readiness)
+remain unchanged. No reviewed chip access or product pin established.
+
 ### Basic identity review, phase b, 2026-12-26
 
 Two fresh read-only reviewers worked in parallel at `4904b029`.
@@ -818,10 +883,10 @@ do not cover every such input.
 
 ## Next action
 
-Review the integrated phase b diff on the wrapper's synchronized commit.
-Repeat the focused checks, verify the 22 subjects and 54 exclusions
-again and obtain clean local acceptance before closing the audit.
-Remote CI remains deferred to promptset end.
+In phase d verify the synchronized phase c commit and its clean local
+acceptance receipt. Repeat the four focused checks and reconcile the
+22 subjects, 29 results and 54 exclusions before recording the final
+audit scope. Remote CI remains deferred to promptset end.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
