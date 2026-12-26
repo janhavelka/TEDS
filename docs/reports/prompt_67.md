@@ -3,13 +3,98 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | 233e1ae6341ecc667ae93a181932129f7b623a10 |
+| Status | COMPLETE |
+| Revision | 306c60a4269967289bc46cec2e3a0c7240fdc3a6 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Scalar fields and raw consumers, phase d, 2026-12-26
+
+**Local acceptance passed on `306c60a4`.** The [tested subset](#scope-after-stage-74)
+includes the internal IEEE 1451.4-2004 scalar operations and the separate
+ordinary Basic API. The raw consumers still stop before the template
+body. No complete template, physical interface, product integration,
+independent editor exchange or release is qualified.
+
+The wrapper verified main equal to origin/main. The parent, four paths
+and title match request `20261226-152204`. Documentation receipt
+`20261226-153030-docs-36900` passed 7/7 over `233e1ae6`. Clean acceptance
+`20261226-153402-acceptance-3708` passed 9/9 on `306c60a4`, including
+Git whitespace, Release configure and build, all 17 CTests, the offline
+example, prompt eligibility, repository checks, 802 prompt checks and
+repository regressions. Ninja reused current objects. The closure edits
+in this report, its index and the progress ledger follow acceptance.
+
+Rebuilt the [focused checks](#focused-checks-after-stage-74) from source
+in a fresh `audit67-d-153401` on Windows with Python 3.12.10 and MinGW
+GCC 15.1.0. All four passed.
+
+- **Storage and editions.** Repeated the region faults, source and
+  chip substitutions, file exports, projection and CLI sweeps. The
+  [three example pages](../../examples/README.md#offline-inspector)
+  also passed all 750 inspections at limits 0 through 249. Truncation
+  withheld raw fields. MinGW symlink tests remain unavailable.
+- **Packaging and consumers.** `python -B tests/test_distribution.py --host DIR`
+  passed. The archive SHA-256 was
+  `602fc97d81046b664d4921c2fbbf9d182c7c05368985291d30e3cf8c50e9088a`.
+  All 54 members matched the checkout byte for byte. All 21 link maps
+  and symbol lists matched the [phase c selections](#scalar-fields-and-raw-consumers-phase-c-2026-12-26).
+  Local and remote examples, four prefix comparisons and four mapping
+  diagnostics passed. The [product handoffs](../consumer-integration.md#port-snapshot-readiness)
+  remain unmet.
+- **Scalar checks.** Repeated the [host sweeps and enumeration limits](#scalar-field-review-phase-c-2026-12-26)
+  and both SSE and x87 numerical checks. The [target hashes](scalar-targets.md)
+  matched. Simulated RV32 returned zero with 1,629 cuts and no failures.
+  The newlib syscall warnings remain. Xtensa S3 was a relocatable build.
+  Rechecked both [stage 57](embedded-resources.md) packages, eight IDF links,
+  two S2 repeats, both Arduino S3 links and the retained native client.
+  The sizes and stack bounds cover those earlier builds only.
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "1c483c20c83ba8891429de981841cb8dcef6e12309671adc18c5c7106762ce8b"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "634d75fae1e7b5aedb270ad25a85d589a01bf985d078902d15d6a795dda5aba0"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
+    "10": {"revision": "6a449979e5635583e2f00f28eae838fffba8dabd", "sha256": "219d21dae3f5d6071aca855f0d868be919c14d4e5272fa8a291610d2e7ee7be5"},
+    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "19514fccc1428f09d1a955d7d5b789e299ff2caba4355426b094090fc814764e"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
+    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.cpp", "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"}
+  },
+  "exclusions": [75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stage 35 covers raw dumps and logical images only. Named containers lack a permitted specification and independent sample.",
+    "No verified template branch, production descriptor binding, full edition codec, TDL compiler, calibration or whole-record editor. Independent vectors and permitted definitions remain outstanding.",
+    "No reviewed chip driver, device lock and pairing evidence, multi-node assembly, maintenance or recovery. Draft and ISO paths remain unverified.",
+    "Stage 57 supplies local standalone links only. Stage 74 adds RV32 simulation and a relocatable S3 build only. No product adoption, board execution, independent editor exchange or physical campaign. No candidate distribution or integrated CI verdict."
+  ]
+}
+~~~
 
 ### Scalar fields and raw consumers, phase c, 2026-12-26
 
@@ -17,7 +102,8 @@
 passed on `233e1ae6`. The wrapper synchronized main at that commit.
 Its parent, title and seven paths match request `20261226-150706`.
 Receipt `20261226-151856-native-24732` passed 8/8 including 17 Release
-CTests on the working changes over `6dd059d0`. Clean acceptance is pending.
+CTests on the working changes over `6dd059d0`. Clean acceptance was
+pending at the phase c checkpoint.
 
 Rebuilt the [scope](#scope-after-stage-74) from the sequence, prompts,
 handoffs and reports. The same 23 subjects, 31 passing results and 53
@@ -70,12 +156,6 @@ title match request `20261226-144655`. Documentation receipt
 [Stage 74 acceptance](prompt_74.md#phase-d-acceptance) covers that
 parent only. Phase b tested the code at `6dd059d0` with the working
 example guide and changelog.
-
-~~~verified-portions
-{
-  "target-sdk": {"result": "PASS", "path": "docs/reports/scalar-targets.md", "sha256": "c5279cc19f6528aefe0de65cfdc7d9296283c12a9aa57979da1336bbf3578bf7"}
-}
-~~~
 
 #### Scope after stage 74
 
@@ -795,6 +875,30 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Scalar field review, phase d, 2026-12-26
+
+Two fresh independent read-only reviewers checked `6dd059d0..306c60a4`
+in parallel. The source review confirmed [D067](../decisions.md) agrees
+with the [pending field decisions](prompt_74.md#d067-field-review).
+Reopened all 11 base editions internally with PyMuPDF 1.27.2.2 and
+verified the 2004 imprint and [clause and annex locators](#scalar-field-review-phase-b-2026-12-26).
+Corrections remain unverified. Reproduced the Basic and scalar worksheets
+before the builds. Their scope remains limited to stages 10 and 74.
+
+The consumer review confirmed API and link isolation and flagged the
+pending acceptance wording. Dated that statement and repeated the
+reviewer's three-page sweep on the fresh inspector. No source repair
+was required. Rechecked the [comparison pins](../prompts/SOURCE_MAP.md)
+and product inputs. The phase c differences still apply.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the integrated
+changes. Checked all 28 requirements, the sequence, producer handoffs,
+acceptance receipts and committed report and result digests. The scope
+matches phase c, including both file portions of blocked [35](prompt_35.md).
+No alternative prerequisite or template selection applies. Version,
+host runner and Doxygen 1.13.2 checks passed. Remote CI remains deferred
+by the owner. Stages 71 and 61 still require actual remote results.
+
 ### Scalar field review, phase c, 2026-12-26
 
 Two independent read-only reviewers inspected the full
@@ -1184,10 +1288,10 @@ do not cover every such input.
 
 ## Next action
 
-In phase d verify the synchronized phase c commit and its clean
-acceptance receipt. Repeat the four checks and rebuild the scope on
-that commit, including 4, 74 and both portions of 35. Publish the scope
-only after acceptance.
+At closure, `python scripts/check_promptset.py --next` validated all 77
+stages and found no eligible candidate. The 54 unresolved stages include
+the blocked remainder of 35. The first missing inputs in sequence order
+are independent framing vectors for [75](../prompts/75_selector-binding.md).
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
