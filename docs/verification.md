@@ -56,6 +56,15 @@ last page and an opaque fragment. These checks cover raw file handling.
 The [virtual file gap](../data/coverage.json) still needs a named
 specification and independent sample.
 
+## Complete sensor records
+
+The [sensor tests](../tests/README.md#first-three-sensors) compare
+independent bytes, fields and lengths for IEEE 1451.4-2004 Templates
+30, 31 and 33. Run the [three examples](../examples/README.md) to
+exercise the individual APIs. The same bytes still stop at bit 74 in
+the prefix inspector. See [the audit](reports/prompt_67.md) for omitted
+definitions, failed writes and outstanding editor checks.
+
 ## Standalone build evidence
 
 The [embedded comparison](reports/embedded-resources.md) records local
@@ -78,6 +87,6 @@ Use the [workflow](https://github.com/janhavelka/TEDS/actions/workflows/ci.yml) 
 | [PlatformIO](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650827) | Core 6.1.19, 32 archive members, isolated native client and Arduino ESP32-S3 build from the checkout |
 | [ESP-IDF](https://github.com/janhavelka/TEDS/actions/runs/50481912984/job/155765650927) | ESP-IDF 6.1.1, component manager 3.1.3, 32 archive members and isolated ESP32-S2, S3, P4 and S31 builds from the component |
 
-No board was flashed. The standalone examples use synthetic inputs with
+No board was flashed. The raw firmware examples use synthetic inputs with
 known first IDs and incomplete bodies. Product qualification and independent
 reader evidence remain [open](open-questions.md).

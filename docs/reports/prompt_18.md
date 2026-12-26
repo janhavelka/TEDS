@@ -25,6 +25,9 @@ paths, fixture hashes and [claims](../../data/evidence.json). Only
 evidence changed between these two revisions. The report header pins
 the tested audit changes. The final evidence checkpoint follows it.
 
+[Stage 67](prompt_67.md) refreshed the bridge test digest after
+adding a fine-scale rounding case to the existing worksheet test.
+
 ### Independent reconstruction
 
 Reviewed the authorized IEEE 1451.4-2004 base dated 14 December 2004,
@@ -168,7 +171,7 @@ No new producer or catalogue promotion.
     "17": {"revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "sha256": "94fdd6f0156753350dd287f228c53de143fb669ab591540089d7631840fca160"}
   },
   "checks": {
-    "bridge": {"result": "PASS", "path": "tests/test_bridge_33.cpp", "sha256": "f1e87890f1cf04312155fbaa30770654195f348b1a6500a9c2f6a08419255c69"},
+    "bridge": {"result": "PASS", "path": "tests/test_bridge_33.cpp", "sha256": "334682cc73793329354f6ba793652f56af8ab4378ee4088fd1504ce765f48c6b"},
     "current-loop": {"result": "PASS", "path": "tests/test_current_loop_31.cpp", "sha256": "35f78635a38155ee8173dab65e87b4fe392ec8531e73b39f92fa46940e2a9f76"},
     "voltage": {"result": "PASS", "path": "tests/test_voltage_30.cpp", "sha256": "5a1e49e5ef6f7d949fb9876d581b9570de5df6282b1349c7afac0a0ab5270a1f"}
   },

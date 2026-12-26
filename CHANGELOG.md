@@ -6,16 +6,19 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-The [previous local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
-covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
-scalar fields and record traversal with test definitions, host consumers
-and simulated storage. The standalone firmware measurements cover earlier
-raw and synthetic clients. The [mixed-mode audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_14.md)
-checks common traversal with independent inputs. The other 17 templates, candidate package
-and target verification, remote CI, hardware tests, independent editor
-exchange and release remain open.
+The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
+record traversal, host consumers and simulated storage. The three
+[sensor examples](examples/README.md) measure, write and read complete
+single-sensor records for IDs 30, 31 and 33. The other 16 templates,
+candidate package and target verification, remote CI, hardware tests,
+independent editor exchange and release remain open.
 
 ### Fixed
+
+- Correct 25 nV/V bridge rounding on x87 when the math library rounds
+  the product before addition. Check the three sensor example sources
+  and their worksheet generators for changes to reviewed evidence.
 
 - Preserve linear and geometric results on targets whose math library
   rounds multiplication before addition. Report the first invalid Basic
@@ -39,7 +42,7 @@ exchange and release remain open.
 - Measure, write and read a [current-loop sensor](examples/README.md#current-loop-sensor)
   with IEEE 1451.4-2004 Template 31. The fixed span assigns 4 and 20 mA
   without consuming bits. The other span stores two binary32 values in A.
-  Choose loop power or an external DC or bipolar DC supply. The two
+  Choose loop power or an external DC or bipolar DC supply. All three
   sensor codecs share physical units and framing and link independently.
 
 - Measure, write and read a complete IEEE 1451.4-2004 [bridge load cell](examples/README.md#bridge-load-cell).
@@ -108,7 +111,8 @@ exchange and release remain open.
   synthetic rules. Exhaustive `Status` switches must also handle
   `UnsupportedContent`, `Malformed` and `LimitExceeded`.
 - Add internal Descriptor v1 and DecodedResult v1 with bounded sizing,
-  inspection, decode and body encoding. Only synthetic layouts are tested.
+  inspection, decode and body encoding. Tests cover synthetic layouts
+  and the three reviewed sensor definitions.
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
   for the register and page checksum. Reject empty checksum verification
   and overlapping multi-page transforms. Empty checksum generation returns zero.

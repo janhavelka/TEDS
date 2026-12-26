@@ -28,7 +28,12 @@ inline double projected(double raw, double factor) noexcept {
     const volatile double value = raw / factor;
 #if FLT_EVAL_METHOD == 2
     if (factor == 1e9) {
-        const auto residual = std::fma(-value, factor, raw);
+        // Split the quotient so both products are exact even without a
+        // fused multiply-add. The factor 10^9 has 21 significant bits.
+        int exponent{};
+        const auto fraction = std::frexp(value, &exponent);
+        const auto high = std::ldexp(std::trunc(fraction * (1u << 27)), exponent - 27);
+        const auto residual = (raw - high * factor) - (value - high) * factor;
         const auto next = std::nextafter(value, std::copysign(INFINITY, residual));
         if (2 * std::abs(residual) > std::abs(next - value) * factor) return next;
     }

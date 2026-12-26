@@ -30,6 +30,12 @@ REQUIRED_DEPENDENCIES = {
 }
 INVENTORIES = {"1451-4-2004-full": "docs/ieee1451-4.md",
                "tdl-and-all-templates": TEMPLATES, "1451-0-2024": RECORDS}
+# These tests compile expected values generated from the pinned worksheets.
+SENSOR_GENERATORS = {
+    "tests/test_bridge_33.cpp": "tests/check_bridge_vectors.py",
+    "tests/test_current_loop_31.cpp": "tests/check_current_loop_vectors.py",
+    "tests/test_voltage_30.cpp": "tests/check_voltage_vectors.py",
+}
 # Each build starts with its test entry and includes the client it exercises.
 CLIENT = "examples/consumer/src/main.cpp"
 IDF_CLIENT = ("examples/esp-idf/main/main.cpp", "examples/esp-idf/main/CMakeLists.txt",
@@ -37,6 +43,8 @@ IDF_CLIENT = ("examples/esp-idf/main/main.cpp", "examples/esp-idf/main/CMakeList
 BUILD_INPUTS = {
     "native-consumer-builds": ("tests/consumers.cmake", CLIENT, "examples/consumer/CMakeLists.txt",
                                "tests/test_distribution.py", "tests/selection.cpp",
+                               "examples/host/bridge.cpp", "examples/host/current_loop.cpp",
+                               "examples/host/voltage.cpp",
                                "examples/port/remote.cpp", "examples/port/Remote.h"),
     "standalone-embedded-builds": IDF_CLIENT,
     "distribution-build": ("tests/test_distribution.py", CLIENT, "examples/consumer/platformio.ini",
@@ -481,6 +489,8 @@ def review_digests(root, docs, handoffs):
             else:
                 require(vector["kind"] == "synthetic", f"missing independent expectation {key}")
             pin(vector["test"], ("tests/", "examples/"))
+            if vector["test"] in SENSOR_GENERATORS:
+                pin(SENSOR_GENERATORS[vector["test"]], ("tests/",))
             if vector["test"] == "tests/test_reader.cpp":
                 pin("tests/ReaderDevice.h", ("tests/",))
             if status == "regression":

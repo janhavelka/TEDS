@@ -46,9 +46,10 @@ struct Bridge33Record {
                                           const Bridge33Values& values, std::size_t& bits) noexcept;
 
 /// Write a fresh logical record, zero-filling through validBits. Same rounding
-/// as measureBridge33. Provide separate scratch and destination covering that
-/// extent. Keep inputs stable and disjoint. Only scratch may change on failure.
-/// Insufficient capacity gives BufferTooSmall. Preserve higher destination bits.
+/// as measureBridge33. Initialize separate scratch and destination buffers
+/// covering that extent. Keep inputs stable and disjoint. Preserve higher
+/// destination bits. Insufficient capacity gives BufferTooSmall. Only scratch
+/// may change on failure.
 [[nodiscard]] CodecResult encodeBridge33(Edition edition, BasicRaw basic,
                                          const Bridge33Values& values, Buffer scratch,
                                          Buffer destination, std::size_t validBits) noexcept;

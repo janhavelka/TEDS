@@ -65,10 +65,10 @@ struct CurrentLoop31Record {
 [[nodiscard]] CodecResult measureCurrentLoop31(Edition edition, BasicRaw basic,
     const CurrentLoop31Values& values, std::size_t& bits) noexcept;
 
-/// Same preflight as measureCurrentLoop31. Supply stable disjoint inputs
-/// and separate scratch and destination covering validBits. Clear user
-/// bits within this limit and preserve higher destination bits. Short
-/// capacity gives BufferTooSmall. Only scratch may change on failure.
+/// Same preflight as measureCurrentLoop31. Keep inputs stable and disjoint.
+/// Initialize separate scratch and destination buffers covering validBits.
+/// Clear user bits within this limit and preserve higher destination bits.
+/// Short capacity gives BufferTooSmall. Only scratch may change on failure.
 [[nodiscard]] CodecResult encodeCurrentLoop31(Edition edition, BasicRaw basic,
     const CurrentLoop31Values& values, Buffer scratch, Buffer destination,
     std::size_t validBits) noexcept;

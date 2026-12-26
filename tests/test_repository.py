@@ -83,6 +83,7 @@ def check_inventories(base):
     # Partial can mean only an unfinished definition. Exercise every subset
     # of the first three sensors, including delivery without Template 31.
     partial = [set(), {25}, {30}, {31}, {33}, {30, 31}, {30, 33}, {31, 33}, {30, 31, 33}]
+    sensors = {30: "voltage", 31: "current_loop", 33: "bridge"}
     scenarios = [("planned", set()), *(("partial", ids) for ids in partial),
                  ("implemented", set(owner))]
     for state, first in scenarios:
@@ -149,7 +150,8 @@ def check_inventories(base):
                 key = (n, "case-0", direction)
                 proofs[key] = dict(template=n, branch="case-0", direction=direction,
                                    producer=owner[n], revision="1"*40, fixture=fixture, sha256=sha)
-                vector = dict(kind="synthetic", test=fixture, fixture=fixture, permission="MIT",
+                test = f"tests/test_{sensors[n]}_{n}.cpp" if n in sensors else fixture
+                vector = dict(kind="synthetic", test=test, fixture=fixture, permission="MIT",
                               revision="1"*40, producer="hand calculation", input="07",
                               expected="7", negative="empty input truncates")
                 rows.append(dict(row, direction=direction, branch="case-0", applicability="applicable",
@@ -157,6 +159,13 @@ def check_inventories(base):
         for i, (_, digest) in enumerate(review_digests(base, docs, proofs)):
             rows[i]["review_sha256"] = digest
         check_evidence(base, docs, proofs)
+        # A generator change invalidates both directions of just that sensor.
+        for n in first & sensors.keys():
+            path = base / f"tests/check_{sensors[n]}_vectors.py"
+            saved = path.read_bytes()
+            path.write_bytes(saved + b"\n")
+            stale_only({f"template-{n}"})
+            path.write_bytes(saved)
 
         def change(obj, field, value, diagnostic, unrelated=None):
             old = obj[field]
@@ -453,6 +462,9 @@ def check_inventories(base):
                                           "selected-page-series", "1451-4-2004-prefix"}),
                 ("tests/consumers.cmake", {host}),
                 ("tests/selection.cpp", {host}),
+                ("examples/host/bridge.cpp", {host}),
+                ("examples/host/current_loop.cpp", {host}),
+                ("examples/host/voltage.cpp", {host}),
                 ("tests/test_distribution.py", {host, archive}),
                 ("examples/consumer/CMakeLists.txt", {host}),
                 ("examples/consumer/platformio.ini", {archive}),

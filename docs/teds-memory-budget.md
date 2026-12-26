@@ -8,10 +8,11 @@ IEEE 1451.4-2004. It reported the same template body lengths for
 ISO/IEC/IEEE 21451-4:2010. The [catalogue](teds-standards-catalog.md)
 records differences between the publications. Sharing codec operations
 requires [paired tests](prompts/38_iso-mixed-mode.md).
-The [bridge example](../examples/README.md#bridge-load-cell) and
-[tests](../tests/test_bridge_33.cpp) verify the three single-bridge records
-at 278, 294 and 320 bits through closure. Other combinations are planning
-estimates. Physical qualification remains pending.
+The [sensor audit](reports/prompt_18.md#independent-reconstruction)
+checks exact lengths through closure for single bridge records (278,
+294 or 320 bits), current-loop records (227, 243, 291 or 307 bits)
+and voltage records (223, 245, 258, 280, 287 or 322 bits).
+Calibration budgets are estimates. Physical qualification remains pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 
@@ -305,9 +306,9 @@ and memory continued across the nodes of a Node-List (Table 4). User text,
 manufacturer templates and multi-node storage change the total; the standard
 bounds manufacturer and user templates only through their description files.
 Consequently the chip's capacity and the chosen record contents are separate
-limits. The codec calculates the complete image and its required bits. The
-optional storage adapter supplies the available mapped bits from the exact chip
-profile and compares the two before programming.
+limits. Compare the measured record length with the capacity of the
+explicitly selected mapping. The optional region contract uses a simulated
+owner. General record sizing, chip access and programming remain open.
 
 IEEE 1451.0 uses a different record format. The
 [IEEE 1451 Playground general-format documentation](https://iml.ubi.pt/playground/docs/ieee1451/teds/gereral-teds/)

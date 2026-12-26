@@ -264,6 +264,12 @@ void rounding() {
     CHECK(decodeBridge33(edition, view(image, 320), out).status == Status::Ok);
     CHECK(out.values.elementOhms == 1 && out.values.nominalVolts == 1.5);
     CHECK(out.values.outputMin == -0.5);
+    // Code 3962 at bit 146 gives -6450950 / 10^9 V/V. On x87 a
+    // separately rounded product and sum used to lose the last bit.
+    image = records[5].bytes;
+    CHECK(writeUnsigned({image.data(), image.size()}, 146, 19, 3962) == Status::Ok);
+    CHECK(decodeBridge33(edition, view(image, 294), out).status == Status::Ok);
+    CHECK(out.values.outputMin == -0x1.a6c4fb47339b3p-8);
     // Code 6661. An intermediate extended quotient can select 6660 instead.
     v.precision = 1;
     v.outputMin = -0x1.a259260c03438p-8;

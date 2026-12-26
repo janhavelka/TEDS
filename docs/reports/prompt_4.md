@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "fc222662408e043789ec768cad141e052fb8f7c6352d72d5a027af51ab32c638"
+      "sha256": "82ab3b431b689a84b890ed48ecb19ff0b0c66af54dbca100c7d6d51dc18eb279"
     }
   },
   "exclusions": [],
@@ -133,6 +133,11 @@ On 2026-12-26 [stage 18](prompt_18.md) exercised the corruption
 checks across eleven catalogue states including delivery of 30
 before 31. Refreshed the test digest after `check_inventories`
 passed on a disposable copy. The acceptance revision remains unchanged.
+
+On 2026-12-26 [stage 67](prompt_67.md) added corruption checks for
+the three sensor examples and their worksheet generators. Refreshed
+the regression digest for this retest. The original verdict still
+describes the foundation revision above.
 
 ### Subjects
 

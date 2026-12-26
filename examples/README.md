@@ -7,6 +7,18 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+For each sensor example select `Ieee1451_4_2004` and measure before
+writing. Initialize two disjoint byte arrays for scratch and destination.
+Pass the same bit limit to encode and decode. A fresh write clears the
+user area up to that limit and preserves higher bits. On failure discard
+scratch. The destination stays unchanged. Keep the original for exact
+export, including unknown codes and nonfinite values.
+
+The [RV32 simulation at bf27959](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_17.md#distribution-and-targets)
+measured stack drops through entry to the print call of 9,568 bytes for
+voltage, 9,168 for current and 9,152 for bridge. These include the caller.
+Measure your own build before choosing a firmware task stack.
+
 ## Voltage-output sensor
 
 Run the [C++17 example](host/voltage.cpp) with a synthetic identity.
@@ -52,9 +64,7 @@ nominal span. Set `supply = ExternalSupply{5, 2.5, 10, 0, 1e-6}`
 for a nominal 5 V DC supply and 1 µA draw. This adds 16 bits. Check the
 returned alternatives with `std::get_if` before using their units.
 Keep the borrowed input live and unchanged. The offline decoder uses
-stack storage for 118 scratch entries and up to 21 properties. Budget
-and measure the whole call path before use on an embedded task. The RV32
-simulator observed 9200 bytes through entry to the print call here.
+stack storage for 118 scratch entries and up to 21 properties.
 
 ## Bridge load cell
 
@@ -72,12 +82,10 @@ The worksheet cell uses a synthetic Basic identity, newtons, a full bridge and
 is 1000 N at 0.002000025 V/V. The record reports a nominal 5 V and a range
 of 2.5 to 10 V. The example performs no device operations.
 
-Use [Bridge33.h](../include/TEDS/Bridge33.h) with the explicit 2004 tag.
-Supply disjoint staging and destination buffers and the precise bit limit.
-A fresh write clears the remaining user area within that limit. Keep the
-original bytes for unchanged export. The example uses a host stack. The RV32
-simulator observed 9152 bytes through entry to the print call. Measure your
-own build before using these calls on a constrained task stack.
+Use [decodeBridge33](../include/TEDS/Bridge33.h) for the complete record.
+For the same 294 bits, [teds_inspect](#offline-inspector) reports raw
+ID 33 and stops at bit 74 with 220 bits uninspected (exit 4). A prefix
+alone cannot establish the bridge type, range or excitation.
 
 ## Bounded firmware inspection
 
@@ -105,8 +113,8 @@ The Basic and shared inspection examples accept only `Status::Ok` before
 using a result. If replacing those checks with exhaustive switches, include
 `UnsupportedFormat` and `NonFinite` for scalar conversions, plus
 `UnsupportedContent`, `Malformed` and `LimitExceeded` for section
-inspection. These mechanisms are internal. None of the example entry
-points decodes a template.
+inspection. The firmware and port examples use raw prefixes. Only the
+three host sensor examples above decode complete sensor records.
 
 ## Port snapshots
 

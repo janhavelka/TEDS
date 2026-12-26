@@ -75,10 +75,10 @@ struct Voltage30Record {
 [[nodiscard]] CodecResult measureVoltage30(Edition edition, BasicRaw basic,
     const Voltage30Values& values, std::size_t& bits) noexcept;
 
-/// Same preflight as measureVoltage30. Supply stable disjoint inputs
-/// and separate scratch and destination covering validBits. Clear user
-/// bits within this limit and preserve higher destination bits. Short
-/// capacity gives BufferTooSmall. Only scratch may change on failure.
+/// Same preflight as measureVoltage30. Keep inputs stable and disjoint.
+/// Initialize separate scratch and destination buffers covering validBits.
+/// Clear user bits within this limit and preserve higher destination bits.
+/// Short capacity gives BufferTooSmall. Only scratch may change on failure.
 [[nodiscard]] CodecResult encodeVoltage30(Edition edition, BasicRaw basic,
     const Voltage30Values& values, Buffer scratch, Buffer destination,
     std::size_t validBits) noexcept;

@@ -10,7 +10,11 @@ published family, ISO adoptions, companion standards, active projects and source
 acquisition gates. The [memory-budget note](teds-memory-budget.md) separates
 public field-count calculations from normative validity and physical mapping.
 
-This repository starts with portable packed-bit, raw Basic TEDS, checksum and capacity primitives. Complete sensor and calibration template codecs, normative edition conformance, chip I/O and physical interoperability are not established. No certification is claimed.
+The [local review](reports/prompt_67.md) covers the portable primitives
+and both directions of IEEE 1451.4-2004 sensor Templates 30, 31 and 33.
+The other 16 templates include all three calibration codecs. They remain
+open, as do chip I/O, independent interoperability and edition conformance.
+No certification is claimed.
 
 ## Source register
 

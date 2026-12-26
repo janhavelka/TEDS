@@ -2,7 +2,10 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-scope.md).
 
-Status: architecture and roadmap. The raw Basic TEDS field and storage primitives in [the format baseline](format-baseline.md) are implemented. The full template codecs, standard dialects and physical bindings remain planned.
+The [tested subset](reports/prompt_67.md) includes raw and ordinary Basic
+identity, [storage mappings](format-baseline.md) and single-sensor records
+for IEEE 1451.4-2004 Templates 30, 31 and 33. The other 16 templates,
+ISO dispatch and physical bindings remain open.
 
 ## Separate reusable libraries
 
@@ -44,10 +47,9 @@ on EEPROM size or ROM family code.
 The initial complete-format target is IEEE 1451.4-2004 and the corresponding
 ISO/IEC/IEEE 21451-4:2010 scope. The ISO edition is a fast-track reprint of the
 IEEE text with the same printed pages; the known deltas are listed in the
-[standards catalogue](teds-standards-catalog.md). Both share one codec; the ISO
-tag stays distinct as provenance and is accepted on the same code path once
-independently produced ISO-labelled vectors give identical results under both
-tags (TEDS-D039, TEDS-D059). Common-function formats such as IEEE 1451.0-2007
+[standards catalogue](teds-standards-catalog.md). Keep the ISO tag distinct. Share an
+operation only after independent ISO-labelled vectors give identical
+results under both tags (TEDS-D039, TEDS-D059). Common-function formats such as IEEE 1451.0-2007
 and IEEE 1451.0-2024 require separate versioned modules. Their fields and
 validity rules must not be inferred from the compact 1451.4 format. See
 [standards and conformance](standards-and-conformance.md).

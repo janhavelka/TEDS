@@ -28,13 +28,17 @@ does not change a single-configuration generator's build type.
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
   It runs foundation, [identity](../tests/test_identity.cpp), reader,
-  projection, boundary, scalar, section, descriptor and
+  projection, boundary, scalar, section, descriptor,
+  [mixed-mode](../tests/test_mixed_audit.cpp) and
   [embedded example](../tests/test_embedded.cpp) tests. Native builds add
   the [Basic worksheet check](../tests/check_basic_vectors.py),
   [scalar binding tests](../tests/test_scalar_binding.cpp) with
   [scalar vectors](../tests/scalar_vectors.py),
   [selector binding tests](../tests/test_selector_binding.cpp) with
   [selector vectors](../tests/selector_vectors.py),
+  [bound traversal](../tests/test_runtime_binding.cpp),
+  [sensor worksheets and catalogue comparisons](../tests/README.md#first-three-sensors),
+  [sensor chains](../tests/test_sensor_chain.cpp),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the
@@ -64,10 +68,8 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar,
-ScalarBinding, Sections, SelectorBinding, Descriptor, BasicTEDS, BasicIdentity,
-StorageImage, ReadSource and Prefix in `src` (all `.cpp`). Include
-`<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
+to the library's `include` and lists the 14 portable compilation units
+in `TEDS_SOURCES`. Include `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
 The [external client](../examples/consumer/CMakeLists.txt) builds `reader`
@@ -120,7 +122,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 56 paths including the scalar and selector bindings.
+D055 selects 71 paths including the three sensor APIs and examples.
 [`package_inventory`](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
@@ -130,10 +132,9 @@ after excluding `**/*`. The two manifests give the full path lists.
 | --- | ---: |
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
-| Public headers under include/TEDS/ including Version.h and Projection.h | 10 |
-| Eleven portable sources and internal BasicLayout.h, Descriptor.h, Scalar.h, ScalarBinding.h, Sections.h and SelectorBinding.h under src/ | 17 |
-| Under examples/ — README.md, host/{basic.cpp,inspect.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 12 |
-| Port examples under examples/port/ — local.cpp, Owner.cpp, Owner.h, remote.cpp and Remote.h | 5 |
+| Public headers under include/TEDS/ | 13 |
+| Fourteen portable sources and twelve internal headers under src/ | 26 |
+| Consumer, host, ESP-IDF and port examples including their guide | 20 |
 | Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
@@ -145,8 +146,9 @@ manager's serialized bytes. Run clients outside the extracted library.
 
 CTest runs the host archive check through `teds_consumers`. The client
 comes from the unpacked example. On Linux and MinGW the test checks
-link maps and defined symbols for all four providers, two additional
-[installed clients](../tests/selection.cpp) and the standalone
+link maps and defined symbols for all ten clients. These include four
+providers, two [installed clients](../tests/selection.cpp), the three
+installed sensor examples and the standalone
 [remote receiver](../examples/port/remote.cpp). The receiver links
 without TEDS or a chip driver. The logical client calls the
 projection without the physical reader. The region client checks capacity

@@ -16,8 +16,8 @@ mixed-mode tag works for format operations. The development API can change
 by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
 live under `examples/host`. The [offline inspector](../examples/README.md#offline-inspector)
 uses the same file helper for inspection, comparison and unchanged export.
-The optional region adapter has a simulated owner. Complete codecs, chip
-access and firmware bindings are planned.
+The optional region adapter has a simulated owner. Three [sensor codecs](templates.md)
+accept complete single-sensor records. Chip access and product bindings remain open.
 
 ## Read paths
 
@@ -58,7 +58,7 @@ flowchart TD
   memory --> binding["1-Wire driver and optional adapter · planned"]
   binding --> pages["TEDS today · check pages and extract bytes"]
   pages --> raw["Inspection today · raw identity and first template ID"]
-  pages --> full["Planned decoder · range, units and calibration data"]
+  pages --> full["decodeBridge33 · range, units and excitation limits"]
   full --> owner["Firmware checks the sensor, port and limits"]
   voltage --> adc["Board driver and analog-to-digital converter"]
   owner -->|Approved settings| app["Local measurement application"]
@@ -70,6 +70,9 @@ The raw inspection and full decoder can each start from the same logical
 bytes. A PC or standalone MCU can supply them directly. The current
 [example](../examples/consumer/src/InspectExample.h) uses a simulated
 page and stops at the first template ID. It cannot supply settings.
+The [host bridge example](../examples/host/bridge.cpp) reads the sensor
+record including calibration date and interval. Calibration tables,
+polynomials and frequency response need their own codecs.
 
 In the [host example](../examples/README.md#port-snapshots), the application
 checks a manual declaration against the actual channel before using it.

@@ -4,7 +4,7 @@ For the synthetic load cell, the reader reports **raw template ID 33
 from bits 66–73**. Inspection stops before bit 74.
 It cannot tell the application how to convert a sample into force. Keep the
 [existing reader](reader-api.md) usable on its own. The same logical input
-can later feed a complete decoder without repeating capture or acquiring
+can feed a selected decoder without repeating capture or acquiring
 hardware. This comparison covers [the reviewed source and peer revisions](reports/prompt_1.md).
 
 ## Follow one capture
@@ -12,9 +12,10 @@ hardware. This comparison covers [the reviewed source and peer revisions](report
 The [replay](reports/reader-walkthrough.md) uses the synthetic bridge prefix
 from [testRead](../tests/test_reader.cpp). Both use `readSnapshot` and
 `decodePagedImage`, as does the [packaged example](../examples/consumer/src/InspectExample.h).
-The replay calls `inspectPrefixBits` with exact bit limits. The test and
-example pass whole bytes to `inspectPrefix` and report IDs 33 and 37
-respectively. None contains a verified sensor body.
+The replay calls `inspectPrefixBits` with exact bit limits. The reader
+test passes whole bytes to `inspectPrefix` for ID 33. The packaged
+[projection](../include/TEDS/Projection.h) uses bit limits 64, 73 and 74
+for ID 37. These inputs establish no sensor body.
 
 1. The host checks a 128-byte file and retains the dump. A simulated port
    supplies the same bytes via `readSnapshot` in nine 13-byte chunks and
@@ -63,7 +64,7 @@ choices even where only an offline substitute exists.
 | Chip profile only | Design for DS2431 versus original DS24B33. Rebind the exact profile, identity, region limits, timing and transfer budget. Recheck full extent and `planPagedStorage` with 4 versus 16 pages. `testRead` models sizes only, with 10 versus 40 callbacks at a 13-byte limit. | The owner can still call `readSnapshot`, `decodePagedImage` and the same inspector for compatible simple pages. No chip API exists in this core. |
 | Mapping only | Repack the same first 39 logical bytes offline as eight register bytes and a data page. Call `decodeApplicationRegisterImage` instead of simple page extraction. The combined checksum passes and the page alone fails. | Same logical prefix caller. Preserve both regions. A physical claim separately needs observed lock on that device. Unlocked data is outside the profile and unknown lock stays unresolved. |
 | Edition only | Change the tag to `Iso21451_4_2010` on retained logical bytes. Inspection returns `UnsupportedEdition`. Mapping also requires its own explicit supported tag when starting from a dump. | No callback or fallback. Keep the same input and reporting path. IEEE 1451.0 requires a separate family reader and access metadata. |
-| Enable or omit bridge 33 | Design only. After framing reads the ID, select a reviewed body by edition, owner and ID. Enabled traversal starts at bit 74. If omitted with unknown length, stop there and preserve the tail. | The future record caller changes only its selected table. Capture, mapping, raw Basic and both prefix calls remain independent of it. Today both configurations have only the raw path. |
+| Select sensor definitions | Supply a complete record. The [same caller](../tests/test_sensor_audit.cpp) reads the bridge with either catalogue. With only 33 enabled, an initial 30 or 31 stops at bit 74 and leaves its tail opaque. | Only the [selected definitions](../tests/sensor_selection.cpp) change. Capture, mapping, raw Basic and prefix calls stay independent. |
 
 A selected page or nonzero device origin cannot establish whole-memory
 coverage. The four leading bytes in `testRead` exercise a region offset.
@@ -81,7 +82,7 @@ registration, authentication, port and channel.
 
 | Caller | Ownership and checks | Can omit |
 | --- | --- | --- |
-| PC file | The application bounds reads, identifies the container and preserves original bytes, provenance, edition and bit limit. Unknown wrappers stay opaque. File errors stay with the host. | Driver, board, adapter and network. A logical file also skips page mapping. File tools are planned in 35 and 43. |
+| PC file | The application bounds reads, identifies the container and preserves original bytes, provenance, edition and bit limit. Unknown wrappers stay opaque. File errors stay with the host. | Driver, board, adapter and network. A logical file also skips page mapping. The [file tools](../examples/README.md#host-files) support raw images. Named containers remain open. |
 | Standalone MCU | The caller lends immutable memory for each use. Copy fields or retain the entire backing store while views survive. A supplied buffer alone says nothing about transfer success. | File I/O, firmware framework, transport and template definitions for raw inspection. |
 | FieldCore | Select reviewed pins in the product build manifest and regenerate configuration. Its port owner schedules discovery separately from sampling and owns buffers, validity and settings. | Unrelated products omit TEDS. A declared image needs no memory binding. Check enabled and omitted builds in the product. |
 | SensorCore | Compile one provider. One owner holds an immutable observation per port shared across channel keys. It tracks source, both generations and acquisition health. Recheck before publication and application. | Manual profiles need no codec. Offline imports omit physical access. A read path needs no provisioning. |
@@ -94,7 +95,7 @@ independent editors for every template the release lists as supported.
 
 For a future physical port the serialized owner binds route, bus binding
 epoch, ROM, connection and configuration generations. A backend replacement
-invalidates the binding even if both port counters match. The planned adapter
+invalidates the binding even if both port counters match. The [simulated adapter](reports/prompt_39.md)
 keeps counts, transport and cleanup evidence, checks participation and
 compares two fresh complete captures under one lease. Stop on disagreement
 or failed cleanup. A single successful `readSnapshot` cannot establish that
@@ -102,16 +103,13 @@ coherence. Recheck at publication and use (39–40 and 60).
 
 ## What remains beyond the prefix
 
-A complete bridge record needs the selected edition and exact extent,
-validated identity semantics, ordered sections through termination, owner
-and branch for each occurrence, raw codes and spans, bridge configuration,
-measurand and units, physical and electrical ranges, impedance and excitation
-limits. Report optional fields, absence, reserved values, conversion loss,
-validity and any unknown extent explicitly. Keep calibration type, domain,
-units and parameters when present. The planned [bridge](prompts/15_bridge-33.md)
-and calibration codecs need reviewed definitions and independent vectors.
-Preserve the source even when traversal stops. Only the application can
-decide whether calibration fits the actual measurement chain.
+Use [decodeBridge33](../include/TEDS/Bridge33.h) on a complete ordinary
+bridge record. It reports configuration, physical and electrical ranges,
+impedance, excitation, calibration metadata and the original bit view.
+An unsupported second body prevents a complete decode. Keep the input
+for diagnosis. The [sensor audit](reports/prompt_18.md) checks partial
+inspection separately. Calibration templates still need independent vectors.
+Only the application decides whether calibration fits the measurement chain.
 
 Today `writeUnsigned`, `encodeBasicRaw` and `encodePagedImage` operate on
 caller memory. The last requires whole 31-byte blocks and adds no fill.
@@ -131,7 +129,7 @@ until explicit reconciliation of pending effects. Never replay automatically.
 Keep the [portable sources](../cmake/TEDSSources.cmake) and
 `TEDS::teds` independent of chip headers, GPIO, firmware and network clients.
 The raw replay needs only the original five sources and standard C++17. The optional
-`TEDS::onewire` target remains a design (D054). Preserve the current
+`TEDS::onewire` target tests the region contract without a driver (D054). Preserve the current
 development API under D049–D051 and D060–D061.
 
 - The original `78737c8` caller used pointer/count bit and Basic operations,
