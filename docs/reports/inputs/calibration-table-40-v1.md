@@ -41,6 +41,8 @@ respectively are excluded NaNs (`null`). The last finite codes are
 65534 and 2097150. The listing and formula govern the rounded summary
 (D026, S021). The domain ends at **100.26702%**. The summary step of
 0.0015 would give 98.30100%. The deviation covers −100% to **109.7150%**.
+Table A.18 gives a nominal upper deviation of +100%. Under D026 the
+A.5 start of −100% and step of 0.0001% govern the 21-bit field.
 Do not clamp to the nominal span or round to a display format.
 
 The count has its own grammar, separate from UnInt properties

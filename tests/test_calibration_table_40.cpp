@@ -172,7 +172,15 @@ void traverse(const Case& row, d::Catalogue table, std::size_t stop = 0) {
         if (paired) {
             CHECK(storage.sections[0].definition->key.id == 30);
             CHECK(storage.sections[0].extent.next == section.extent.start);
-            CHECK(storage.fields[1].value.raw == 12 && storage.fields[2].value.unit == 12);
+            // Both domain choices refer to the same preceding sensor spans.
+            const auto* sensor = storage.fields;
+            CHECK(sensor[1].value.raw == 12); // Pa
+            CHECK(sensor[2].value.unit == 12 && sensor[3].value.unit == 12);
+            CHECK(sensor[2].value.real == -1000 && sensor[3].value.real == 1000);
+            CHECK(sensor[5].value.unit == voltage30::Volt && sensor[6].value.unit == voltage30::Volt);
+            CHECK(sensor[5].value.real == 0 && sensor[6].value.real == 10);
+            CHECK(sensor[5].width == 0 && sensor[6].width == 0);
+            CHECK(sensor[5].offset == d::absent && sensor[6].offset == d::absent);
         }
         const auto* f = storage.fields + (paired ? 18 : 0);
         CHECK(f[0].value.raw == row.domain && f[0].meaning == row.domain && f[0].width == 1);

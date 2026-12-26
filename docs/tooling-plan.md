@@ -39,6 +39,7 @@ does not change a single-configuration generator's build type.
   [bound traversal](../tests/test_runtime_binding.cpp),
   [sensor worksheets and catalogue comparisons](../tests/README.md#first-three-sensors),
   [sensor chains](../tests/test_sensor_chain.cpp),
+  [Template 40 tables alone and after Template 30](../tests/test_calibration_table_40.cpp),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the
@@ -68,7 +69,7 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and lists the 14 portable compilation units
+to the library's `include` and lists the 15 portable compilation units
 in `TEDS_SOURCES`. Include `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
@@ -122,7 +123,8 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 71 paths including the three sensor APIs and examples.
+D055 selects 75 paths including the three sensor APIs, the calibration
+table API and their examples.
 [`package_inventory`](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
@@ -132,9 +134,9 @@ after excluding `**/*`. The two manifests give the full path lists.
 | --- | ---: |
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
-| Public headers under include/TEDS/ | 13 |
-| Fourteen portable sources and twelve internal headers under src/ | 26 |
-| Consumer, host, ESP-IDF and port examples including their guide | 20 |
+| Public headers under include/TEDS/ | 14 |
+| Fifteen portable sources and thirteen internal headers under src/ | 28 |
+| Consumer, host, ESP-IDF and port examples including their guide | 21 |
 | Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
@@ -146,9 +148,10 @@ manager's serialized bytes. Run clients outside the extracted library.
 
 CTest runs the host archive check through `teds_consumers`. The client
 comes from the unpacked example. On Linux and MinGW the test checks
-link maps and defined symbols for all ten clients. These include four
+link maps and defined symbols for all eleven clients. These include four
 providers, two [installed clients](../tests/selection.cpp), the three
-installed sensor examples and the standalone
+installed sensor examples, the installed [calibration table example](../examples/host/calibration.cpp)
+and the standalone
 [remote receiver](../examples/port/remote.cpp). The receiver links
 without TEDS or a chip driver. The logical client calls the
 projection without the physical reader. The region client checks capacity
