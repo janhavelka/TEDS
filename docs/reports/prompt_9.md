@@ -3,17 +3,16 @@
 | Field | Value |
 | --- | --- |
 | Stage | 9 |
-| Status | PARTIAL |
-| Revision | 862a0845d9d2b34d632c5724d8e3b1bf762b116f |
+| Status | COMPLETE |
+| Revision | b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf |
 | Outputs | `mixed-mode-evidence` |
 | Checks | PASS |
 | Classes | source-review |
 
 ## Evidence
 
-Phase c, 2026-12-26. The revision is the synchronized review base on
-main. PASS covers source review and focused checks with the working
-corrections below. Clean acceptance is pending. The
+Phase d, 2026-12-26. The shared grammar review passed on the revision
+above, synchronized with origin/main. The
 [logical record rules](mixed-mode-evidence.md) and [role matrix](../ieee1451-4.md#roles-and-compliance)
 extend the five 2004 full-codec rows in the [register](../../data/evidence.json).
 All five remain gaps. [Coverage](../../data/coverage.json) now requires
@@ -25,6 +24,31 @@ or template status changed.
   "local": {"result": "PASS", "path": "docs/reports/mixed-mode-evidence.md", "sha256": "eeb2f5d1e26ca5f799ccc5924c25f34333438e95249b868cfa6fa2300b91ffbf"}
 }
 ~~~
+
+### Phase d acceptance
+
+The six files in the phase c request matched the commit. Native receipt
+`20261226-091357-native-35396` passed 8/8 on the working changes over
+`862a0845`. Clean acceptance receipt `20261226-091437-acceptance-89596`
+passed 9/9 on `b7ec2e8e`. Only the latter establishes acceptance for
+the revision above. The closure edits cover this report, its index
+and the progress row.
+
+- Git whitespace, Release configure and build, 13/13 CTest and the
+  offline example passed with CMake/CTest 4.0.1 and GCC 15.1.0.
+  The wrapper passed `scripts/check_promptset.py --next`,
+  `scripts/check_repository.py`, all 795 checks in
+  `scripts/test_check_promptset.py` and `tests/test_repository.py`.
+  Separately, `python -B tests/test_host_runner.py` passed.
+- Repeated the published recipe with Python 3.12.10 and the accepted
+  Release inspector. All 98 calls and the 12 additional selector cases
+  below passed. Independent unpacking confirmed the 173-bit layout.
+  Only the prefix is observable through the inspector.
+- Repeated the register checks below. All 91 claims validated, including
+  65 gaps. Mutating either review invalidated the same five pins and
+  the validator rejected a false promotion. Rechecked the stage 3 guide,
+  stage 8 sources and three audit digests, both stage 35 portions and
+  the comparison snapshots. Their phase c results still hold.
 
 ### Phase b inputs and scope
 
@@ -115,7 +139,7 @@ receipt `20261226-085704-native-70304` passed eight checks including
 acceptance for either later commit.
 
 Two fresh read-only reviewers examined the stage diff in parallel at
-the revision above. Reproduced all four findings in the authorized
+`862a0845d9d2b34d632c5724d8e3b1bf762b116f`. Reproduced all four findings in the authorized
 2004 text with PyMuPDF and corrected both reviews.
 
 - **Grammar.** Sections 7.3.3–4 and 7.4.1 allow an omitted access level.
@@ -157,11 +181,20 @@ Both stage 35 portions still match. Stage 67 remains open. Reread the
 prompt against the full diff. `git diff --check` passed and
 `python scripts/check_promptset.py --next` selected 9.
 
+### Phase d review
+
+Two independent read-only reviewers checked the committed changes in
+parallel at `b7ec2e8e`. The grammar review confirmed the four access
+states, A.2 arithmetic, D077, the reserved start and all four cuts.
+The integration review confirmed placement, lookup ambiguity, service
+conditions and rights boundaries. Neither found a remaining issue.
+Rechecked the base edition and cited locators with PyMuPDF 1.27.2.2
+and compared the integrated diff with [prompt 9](../prompts/9_mixed-mode-evidence.md).
+No source repair was needed.
+
 ## Next action
 
-In phase d verify wrapper checks, commit and sync, then inspect clean
-acceptance on that exact revision before closing stage 9. Repeat the
-offset recipe and check all five register pins on the committed tree.
+Include this review when repeating the local [stage 67 audit](prompt_67.md).
 Remote CI remains deferred by owner to promptset end.
 
 Obtain applicable publisher corrections and approved revisions per
