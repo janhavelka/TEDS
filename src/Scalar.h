@@ -26,6 +26,9 @@ struct Scalar {
     double error{};       // decoded minus requested in field units, zero on read
 };
 
+/// Round start + step * index once for a positive finite step and finite start.
+double linearValue(double step, std::uint32_t index, double start) noexcept;
+
 /// Validate a descriptor type even when its branch is inactive.
 [[nodiscard]] Status checkField(Field field) noexcept;
 /// Interpret a width-checked code of a validated type, including assignments.

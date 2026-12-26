@@ -31,6 +31,6 @@ struct CodecResult {
     static constexpr std::size_t absent = std::numeric_limits<std::size_t>::max();
     Status status{Status::InvalidArgument}; ///< Outcome, always valid.
     std::size_t bitOffset{absent}; ///< Start bit from bit zero of the supplied image.
-    std::size_t index{absent}; ///< Zero-based field or block number in that image.
+    std::size_t index{absent}; ///< Zero-based field or block index. Template fields use definition IDs.
 };
 } // namespace teds

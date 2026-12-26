@@ -228,6 +228,15 @@ void boundaries() {
           == Status::NonFinite);
     CHECK(prepare(edition, {Kind::ConRelRes, 2, 0, -1, 1e-40}, {Operation::Real}, got)
           == Status::OutOfRange);
+    if constexpr (std::numeric_limits<double>::digits == 53) {
+        // 1 + twice the tolerance lies just above 4.5 or below 3.5 ulps
+        // past one. Double rounding would turn both into four ulps.
+        scalar::Field scale{};
+        CHECK(representation(edition, {Kind::ConRelRes, 2, 0, 1, 0x1.2000000000001p-51}, scale)
+              == Status::Ok && scale.increment == 0x1.0000000000005p0);
+        CHECK(representation(edition, {Kind::ConRelRes, 2, 0, 1, 0x1.bffffffffffffp-52}, scale)
+              == Status::OutOfRange && scale.increment == 0x1.0000000000005p0);
+    }
     CHECK(prepare(edition, {Kind::ConRelRes, 2, 0, 0, 1}, {Operation::Real}, got)
           == Status::InvalidArgument);
     CHECK(prepare(edition, {Kind::Single, 31}, {Operation::Real}, got) == Status::UnsupportedFormat);

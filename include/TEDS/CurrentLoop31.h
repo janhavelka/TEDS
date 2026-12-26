@@ -62,6 +62,7 @@ struct CurrentLoop31Record {
 /// Validate a fresh request and measure bits through closure. Writes use
 /// nearest representable values, ties to even. Reject missing choices,
 /// nonfinite or out-of-range requests. Failure leaves bits unchanged.
+/// Body diagnostics use field IDs from the Template 31 definition.
 [[nodiscard]] CodecResult measureCurrentLoop31(Edition edition, BasicRaw basic,
     const CurrentLoop31Values& values, std::size_t& bits) noexcept;
 

@@ -178,7 +178,7 @@ No new producer or catalogue promotion.
   },
   "checks": {
     "bridge": {"result": "PASS", "path": "tests/test_bridge_33.cpp", "sha256": "334682cc73793329354f6ba793652f56af8ab4378ee4088fd1504ce765f48c6b"},
-    "current-loop": {"result": "PASS", "path": "tests/test_current_loop_31.cpp", "sha256": "35f78635a38155ee8173dab65e87b4fe392ec8531e73b39f92fa46940e2a9f76"},
+    "current-loop": {"result": "PASS", "path": "tests/test_current_loop_31.cpp", "sha256": "64c933f52aa685cfe93d8376dd40df0312c7cc9ee08c0b75fd62f43a3873740e"},
     "voltage": {"result": "PASS", "path": "tests/test_voltage_30.cpp", "sha256": "5a1e49e5ef6f7d949fb9876d581b9570de5df6282b1349c7afac0a0ab5270a1f"}
   },
   "exclusions": [],

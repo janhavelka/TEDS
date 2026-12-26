@@ -20,9 +20,10 @@ independent editor exchange and release remain open.
   the product before addition. Check the three sensor example sources
   and their worksheet generators for changes to reviewed evidence.
 
-- Preserve linear and geometric results on targets whose math library
-  rounds multiplication before addition. Report the first invalid Basic
-  field or reachable text character before later errors.
+- Preserve linear and geometric results when the math library rounds
+  the product to double or x87 extended precision before addition.
+  Report the first invalid Basic field or reachable text character
+  before later errors.
 
 - Report an unknown enumeration when a bound property has no matching
   meaning, including an empty list. Preserve its raw index for unchanged

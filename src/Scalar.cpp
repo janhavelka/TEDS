@@ -32,14 +32,14 @@ double stored(double value) noexcept {
     return result;
 }
 
-// Some embedded math libraries implement fma as two rounded operations.
-// Force an actual library evaluation of a product halfway between doubles.
+// The product is 1 - eps * eps. Rounding it first, even to x87 extended
+// precision, loses the residual. Keep one operand volatile via stored().
 bool fusedProducts() noexcept {
 #ifdef FP_FAST_FMA
     return true;
 #else
     constexpr double eps = std::numeric_limits<double>::epsilon();
-    return std::fma(stored(1 + eps), 3.0, -3.0) == 3 * eps;
+    return std::fma(stored(1 + eps), 1 - eps, -1.0) == -(eps * eps);
 #endif
 }
 
@@ -76,7 +76,9 @@ double roundedSum(double a, double b, double rest = 0) noexcept {
     return result;
 }
 
-double linearValue(double step, double index, double start) noexcept {
+} // namespace
+
+double linearValue(double step, std::uint32_t index, double start) noexcept {
     if (index == 0 || fusedProducts()) return std::fma(step, index, start);
 
     // Keep headroom for cancellation even when step * index alone overflows.
@@ -104,6 +106,7 @@ double linearValue(double step, double index, double start) noexcept {
     return std::ldexp(roundedSum(sum, correction, rest), shift);
 }
 
+namespace {
 // Positive finite binary32 codes are ordered by magnitude. Decode using
 // integer fields so even a signaling NaN never enters a float register.
 constexpr std::uint64_t signBit = 0x80000000u;
@@ -160,10 +163,10 @@ double decoded(Field field, std::uint64_t code) noexcept {
         const auto mantissa = exponent ? fraction + 0x800000u : fraction;
         return std::ldexp(static_cast<double>(mantissa), exponent ? exponent - 150 : -149);
     }
-    const double index = static_cast<double>(code);
     if (field.format == Format::Linear)
-        return linearValue(field.increment, index, field.start);
+        return linearValue(field.increment, static_cast<std::uint32_t>(code), field.start);
     if (!code) return field.start;
+    const double index = static_cast<double>(code);
     // Keep a margin of one binary exponent for both the unscaled
     // power and the final product. A rounded power can change whether
     // the product overflows. Distances are still compared in field units.

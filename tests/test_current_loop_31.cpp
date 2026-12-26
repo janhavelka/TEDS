@@ -322,7 +322,8 @@ void boundaries() {
     CHECK(write(v, bits, wire).status == Status::Ok);
     CHECK(decodeCurrentLoop31(edition, view(wire, bits), out).status == Status::Ok);
     const auto& full = std::get<AmpereSpan>(out.values.span);
-    CHECK(full.minimum == double(0.004f) && full.maximum == double(0.020f));
+    // Exact binary32 values of 4 and 20 mA in A, even with x87 excess precision.
+    CHECK(full.minimum == 0x1.0624dep-8 && full.maximum == 0x1.47ae14p-6);
     CHECK(out.values.physicalMax == 1000 && std::strcmp(out.physicalUnit, "A") == 0);
     const auto& loop = std::get<LoopSupply>(out.values.supply);
     CHECK(loop.minimumVolts == 0.4 && loop.maximumVolts == 1.5);

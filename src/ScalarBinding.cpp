@@ -43,7 +43,7 @@ Status bind(Edition edition, Field field, scalar::Field& spec) noexcept {
         if (field.tolerance <= 0) return Status::InvalidArgument;
         spec.format = scalar::Format::Geometric;
         spec.start = std::abs(field.start);
-        spec.increment = std::fma(2.0, field.tolerance, 1.0);
+        spec.increment = scalar::linearValue(field.tolerance, 2, 1.0);
         if (!std::isfinite(spec.increment) || spec.increment == 1) return Status::OutOfRange;
         break;
     default: return Status::UnsupportedFormat;

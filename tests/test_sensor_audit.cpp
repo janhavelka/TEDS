@@ -145,11 +145,13 @@ struct Client {
         std::memcpy(before.data(), &out, sizeof out);
         const auto read = runtime::decode(input, work(), out.slots(), out.framing, out.result);
         CHECK(read.status == status && size.result.bitOffset == read.bitOffset);
+        CHECK(size.result.index == read.index);
         const bool ok = status == Status::Ok;
         if (!ok) {
             CHECK(read.bitOffset == at && std::memcmp(before.data(), &out, sizeof out) == 0);
             const auto inspect = runtime::inspect(input, work(), out.slots(), out.framing, out.result);
             CHECK(inspect.status == status && inspect.bitOffset == read.bitOffset);
+            CHECK(inspect.index == read.index);
         }
         CHECK(t.image == original);
         if (status == Status::UnsupportedEdition) {
@@ -217,8 +219,18 @@ int auditSensors(teds::descriptor::Catalogue table, teds::descriptor::Catalogue 
         invalid.image[60] ^= 0x04;
         client.check(invalid, Status::Malformed, 2, 477, 467);
         invalid = chain;
+        // A missing body leaves its selector opaque. A missing closure
+        // keeps all three bodies, even when only the last bit is absent.
+        invalid.bits = 301;
+        client.check(invalid, Status::Truncated, 1, 301, 291);
+        invalid.bits = 477;
+        client.check(invalid, Status::Truncated, 2, 477, 467);
         invalid.bits = 679;
         client.check(invalid, Status::Truncated, 2, 669, 467);
+        invalid.bits = 680;
+        client.check(invalid, Status::Truncated, 3, 680, 680);
+        invalid.bits = 682;
+        client.check(invalid, Status::Truncated, 3, 682, 682);
     }
     return 0;
 }

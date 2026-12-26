@@ -138,13 +138,13 @@ The original revisions remain attached to the original results.
     "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "c399b24156a81d61da0f617a2095a5a49276697c8f34be3cf53debcc5c456f53"},
     "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
     "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
-    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "19514fccc1428f09d1a955d7d5b789e299ff2caba4355426b094090fc814764e"},
+    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "aeb4b1be6595f12e1e658331da93717c8530b83a1affbb422167523c78e0d7f2"},
     "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
     "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"}
   },
   "checks": {
     "identity": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "d50f2cd17f58b3bd5dd7f4575f72e8876451e8141e4324bac3b2981042367f34"},
-    "scalars": {"result": "PASS", "path": "tests/test_scalar_binding.cpp", "sha256": "4b66b86bd3c7dd3cb336c421a44c0b8bf252068086a83971d5be15850a8a4ff9"},
+    "scalars": {"result": "PASS", "path": "tests/test_scalar_binding.cpp", "sha256": "3a1608b1c7adfd61c93b97baa1e87a24cb8f4f18905f72a774e691fcce86f0e6"},
     "selectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "1fa53a84bc630df9c97a38abd27a5f70dce9dda199b18739a582795c7e0250f2"},
     "traversal": {"result": "PASS", "path": "tests/test_mixed_audit.cpp", "sha256": "bbbae5b7b0adbfa3bedd650014b2db8321499104a66667392c24811686892fc1"}
   },

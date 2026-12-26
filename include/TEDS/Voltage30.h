@@ -71,7 +71,8 @@ struct Voltage30Record {
 /// Check a fresh request and measure bits through closure. Writes round
 /// within the selected representation to nearest, ties to even. Reject
 /// missing spans, unknown types, out-of-range and nonfinite requests.
-/// Failure leaves bits unchanged.
+/// Failure leaves bits unchanged. Body diagnostics use field IDs from
+/// the Template 30 definition.
 [[nodiscard]] CodecResult measureVoltage30(Edition edition, BasicRaw basic,
     const Voltage30Values& values, std::size_t& bits) noexcept;
 

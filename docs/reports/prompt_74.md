@@ -11,6 +11,13 @@
 
 ## Evidence
 
+### Scalar retest, 2026-12-26
+
+[Stage 14](prompt_14.md) rechecked the ConRelRes ratio when the math
+library uses an extended intermediate. The test below now includes
+two tolerances on opposite sides of binary64 rounding boundaries.
+The earlier receipts and target sizes remain specific to their builds.
+
 ### Phase d acceptance
 
 On 2026-12-26 the wrapper verified main equal to origin/main at
@@ -22,7 +29,7 @@ only this report, its index and the progress ledger.
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_scalar_binding.cpp", "sha256": "4b66b86bd3c7dd3cb336c421a44c0b8bf252068086a83971d5be15850a8a4ff9"},
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_scalar_binding.cpp", "sha256": "3a1608b1c7adfd61c93b97baa1e87a24cb8f4f18905f72a774e691fcce86f0e6"},
   "target-sdk": {"result": "PASS", "path": "docs/reports/scalar-targets.md", "sha256": "c5279cc19f6528aefe0de65cfdc7d9296283c12a9aa57979da1336bbf3578bf7"}
 }
 ~~~
@@ -245,13 +252,10 @@ gaps and disputed template fields remain open.
 
 ## Next action
 
-After closure, `python scripts/check_promptset.py --next` selected
-[67](prompt_67.md) for a local review including this binding and the
-updated stage 4 regression digest. Stage 75 needs independent selector
-and termination vectors before it can start. Stage 76 owns
-descriptor integration. Repeat the scalar comparisons for each target
-math library and production scale. Xtensa execution needs a compatible
-simulator. Clang, sanitizer and native multilib results remain open
+Repeat the scalar comparisons for each new target math library and
+production scale. [75](prompt_75.md) and [76](prompt_76.md) cover
+selectors and descriptor integration. Xtensa execution needs a compatible
+simulator. Linux Clang, sanitizer and multilib results remain open
 under the [workflow](../../.github/workflows/ci.yml). Remote CI is
 deferred to promptset end. Keep 71, 61 and release gated. No hardware,
 editor exchange or conformance claim.
