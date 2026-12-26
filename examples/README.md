@@ -7,6 +7,32 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+## Current-loop sensor
+
+Build the [offline example](host/current_loop.cpp) with C++17.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_current_loop_example
+./build/teds_current_loop_example
+~~~
+
+For a multi-configuration generator use the Release subdirectory. Expect
+a 150-bit body and 227 bits through closure. Physical pressure spans
+0 to 1000 Pa. The output spans 4 to 20 mA. The example uses a synthetic
+identity and reports metadata only.
+
+Select both alternatives explicitly in [CurrentLoop31Values](../include/TEDS/CurrentLoop31.h).
+For example, set `span = AmpereSpan{0.004, 0.020}` to **store** two
+binary32 values in amperes. That adds 64 bits even for this same
+nominal span. Set `supply = ExternalSupply{5, 2.5, 10, 0, 1e-6}`
+for a nominal 5 V DC supply and 1 µA draw. This adds 16 bits. Check the
+returned alternatives with `std::get_if` before using their units.
+Keep the borrowed input live and unchanged. The offline decoder uses
+stack storage for 118 scratch entries and up to 21 properties. Budget
+and measure the whole call path before use on an embedded task. The RV32
+simulator observed 9200 bytes through entry to the print call here.
+
 ## Bridge load cell
 
 Build the [offline example](host/bridge.cpp) from the package or checkout.
@@ -27,7 +53,7 @@ Use [Bridge33.h](../include/TEDS/Bridge33.h) with the explicit 2004 tag.
 Supply disjoint staging and destination buffers and the precise bit limit.
 A fresh write clears the remaining user area within that limit. Keep the
 original bytes for unchanged export. The example uses a host stack. The RV32
-simulator observed 9184 bytes through entry to the print call. Measure your
+simulator observed 9152 bytes through entry to the print call. Measure your
 own build before using these calls on a constrained task stack.
 
 ## Bounded firmware inspection

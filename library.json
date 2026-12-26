@@ -59,6 +59,7 @@
       "examples/host/RawFile.h",
       "examples/host/basic.cpp",
       "examples/host/bridge.cpp",
+      "examples/host/current_loop.cpp",
       "examples/host/inspect.cpp",
       "examples/port/Owner.cpp",
       "examples/port/Owner.h",
@@ -69,6 +70,7 @@
       "include/TEDS/BasicTEDS.h",
       "include/TEDS/BitStream.h",
       "include/TEDS/Bridge33.h",
+      "include/TEDS/CurrentLoop31.h",
       "include/TEDS/Image.h",
       "include/TEDS/Prefix.h",
       "include/TEDS/Projection.h",
@@ -83,7 +85,9 @@
       "src/BasicTEDS.cpp",
       "src/BitStream.cpp",
       "src/Bridge33.cpp",
+      "src/CurrentLoop31.cpp",
       "src/Bridge33.h",
+      "src/CurrentLoop31.h",
       "src/Descriptor.cpp",
       "src/Descriptor.h",
       "src/RuntimeBinding.h",
@@ -97,6 +101,8 @@
       "src/Sections.h",
       "src/SelectorBinding.cpp",
       "src/SelectorBinding.h",
+      "src/SensorFields.h",
+      "src/SensorRecord.h",
       "src/StorageImage.cpp"
     ]
   }

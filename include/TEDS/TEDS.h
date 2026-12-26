@@ -7,6 +7,7 @@
 #include "TEDS/BitStream.h"
 #include "TEDS/BasicTEDS.h"
 #include "TEDS/Bridge33.h"
+#include "TEDS/CurrentLoop31.h"
 #include "TEDS/StorageImage.h"
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"

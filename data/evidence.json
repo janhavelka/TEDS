@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "f3e262adda449ad7aa800e2704cf9bf398294fb6e778f24cb7e52dbda7927a9d"
+      "review_sha256": "0b181e83d3bb6f3b6543671ee269252eba2c35d152876b493c08f5e98d8ba86e"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b2081b96c0d638401972abfbf8ccb0e48acb7ce8d970f29101cb8cdcb44c50a8"
+      "review_sha256": "4fd970f6809df38e9aa93b84eb245fa1ef559d54ec366cec69e72094710b1fbc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "4d48bd9618effb5f881c280651b02d9648c198456f00f543c3a3295adf87b251"
+      "review_sha256": "8e60d8cad778fcc9562f8994fe22ad0d971c8deea09bc0bdf550577e2cd2c647"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "4311d15111b4a1730a74e3dad1481f6dfe479b167f0af291bffc9d8df2c569d2"
+      "review_sha256": "16d7381dc0b9d2434e25ae685f3c1e0a500859fa1902a90617171d9639f68d3d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "a384a412323ef2628e74699b0f9b637c14f65997a2850644f1213db5724579f4"
+      "review_sha256": "f0bc2c86943b9117c56b1cb5d8468f11230a11d1409b363a97272287e15871e6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -847,7 +847,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "e959c97e8199e0cfd7b8dea4742dc2f58dcce5607dbd9f4e452c7bdda82ebade"
+      "review_sha256": "d635ef75c858d002fafe90a81908aaab1a0bc9f67cd2dfa6e7533fe1fe444a75"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -874,7 +874,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "67adb403602ada3692dcc50675006cf222d5e3aedf2deb2632bbda9df999929f"
+      "review_sha256": "fe177f80788db575032ea2daef521ca2627b76aac6867355fa71e2da9df9be24"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -901,7 +901,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "a74bb5a30da380e7bb6e3e571257465330c4e8830b7f89dbe774b155cbadba27"
+      "review_sha256": "4a598e6f61c337037bb2b4ad8ed1b25350f2046fed8c43583821a0737a75f011"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -928,7 +928,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "4c7a60e75089dd39dfcdecfbde5177076595710df4920e47836f28ba06b1756d"
+      "review_sha256": "4b3b4218afe57390ed8d6a6d8787782b446388489d44455a7e96e689a3377924"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -955,7 +955,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "a89eb98061fb0d42fbffac36c42b4efa02a06717a1191db5d61f7bdeace540e5"
+      "review_sha256": "6d223f80ab9b73976e529b5093afe25137256770bac1e7ec3f5594e8cbdb6925"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -982,7 +982,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "9dd38c3d8fabc99228b8c23c13f3cf0eb335487ce6877630a1f4e4387ee8f006"
+      "review_sha256": "aec4e1b1c22654764e304322ffd3ffd70afd52f3723cf261a3b34e5f335c7055"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2342,15 +2342,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge and remote clients.",
-        "expected": "Eight clients run with the selected definitions. The standalone receiver needs neither library.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop and remote clients.",
+        "expected": "Nine clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
         "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "f158804050902e3c57933c32103be2a698216c5690efd2aa7a3e91fb08540c7b"
+      "review_sha256": "f878a4167de1e32c73f05ff410a284db4fc070c177e1b094fa63cbbaee3f2630"
     },
     {
       "edition": "project",

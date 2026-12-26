@@ -189,6 +189,19 @@ gives Template 30 as 154–253 bits and Template 33 as 209–251 bits, as
 Tables A.7 and A.10 (p. 153) do. It is a vendor copy of those tables, not an
 independent derivation. Its Case 0 range agrees with Table A.10 and the
 tutorial's does not; see the [numerical discrepancies](ieee1451-4.md).
+
+For [Template 31](templates.md#current-loop-sensor), start with 150 body
+bits. Stored ampere endpoints add 64 bits. External power adds 16 bits
+for either DC type. Include the eight-bit ID exactly once. With Basic,
+selector 0 and closure, add 77 bits to the body length.
+
+| Output and power | Body bits | With ID | Through closure | Rounded bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed mA, loop | 150 | 158 | 227 | 29 |
+| Fixed mA, external | 166 | 174 | 243 | 31 |
+| Stored A, loop | 214 | 222 | 291 | 37 |
+| Stored A, external | 230 | 238 | 307 | 39 |
+
 For Template 33, the three electrical precision branches use
 22, 38 or 64 bits for the pair of electrical limits. The other fields total
 187 bits, including the template ID:

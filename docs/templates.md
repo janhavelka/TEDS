@@ -8,8 +8,9 @@ Tables A.2–A.21 summarize each template and A.5 lists each one in TDL. The
 public [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 (Table 2 and the following summary tables) prints the same maxima for the
 twelve sensor templates it covers. The names below follow Table A.1 with
-abbreviations expanded. [Bridge sensor](#bridge-sensor) is implemented
-for the 2004 edition. The remaining 18 IDs are planned.
+abbreviations expanded. The 2004 implementation covers the
+[current-loop sensor](#current-loop-sensor) and [bridge sensor](#bridge-sensor).
+The remaining 17 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -77,6 +78,46 @@ the report, test and independent fixture for each branch and direction.
 The combined template and TDL coverage stays partial while TDL remains
 open.
 
+## Current-loop sensor
+
+[CurrentLoop31.h](../include/TEDS/CurrentLoop31.h) measures, encodes and
+decodes one ordinary Basic identity, IEEE Template 31 and termination.
+Use the [offline example](../examples/host/current_loop.cpp) and
+[branch evidence](reports/prompt_16.md). The [definition](../src/CurrentLoop31.h)
+follows Table A.8 and A.5 pp. 199–207 of IEEE 1451.4-2004.
+
+The six-bit ID choice indexes the [physical units](../src/SensorFields.h)
+in Table A.22. Codes 0–45 select two CAL binary32 endpoints. Code 28
+means kg/m³ as in the two property declarations. Codes 46–63 fail at
+the selector. Code 43 describes physical current in A. The output remains
+a separate pair, even when both pairs use amperes. Signal 1 (current)
+and mapping 0 (linear) are assigned ID properties.
+
+| Explicit choice | Stored fields after its one-bit selector |
+| --- | --- |
+| CAL case 0, `FourToTwentyMilliamps` | None. The CAL assignments are 4 and 20 mA and cannot be overwritten. |
+| CAL case 1, `AmpereSpan` | Two 32-bit Single outputs in A. No automatic change to case 0. |
+| ID case 0, `LoopSupply` | Minimum and maximum compliance in V. |
+| ID case 1, `ExternalSupply` | Nominal, minimum and maximum V, then one-bit type and six-bit maximum current draw in A. |
+
+Each supply voltage uses 0.1–51.1 V in 0.1 V steps. For bipolar DC the
+positive magnitude describes both rails. Type 0 means DC and 1 bipolar DC.
+A.5 also names AC, which cannot fit the one-bit property. A.8 lists just
+the two encodable choices. Reject 2 pending authoritative clarification.
+The six-bit ID response in seconds precedes the power choice. Its ratio
+is 1.292. Draw uses 1.258925411796. Each scale starts at 10⁻⁶ in its unit.
+Codes 0–62 are numeric. Code 63 represents NaN.
+
+CAL date, three Chr5 initials and interval in days, then USR location,
+are preserved without applying a correction. Roles describe access
+categories only. Empty numeric optionals represent the all-ones code.
+Other nonfinite Single payloads project to engaged NaNs. Fresh writes
+reject nonfinite requests, out-of-range values and missing alternatives.
+Keep the borrowed original live for exact export including user bits.
+The [size table](teds-memory-budget.md#2-sensor-records-and-selector-branches)
+gives the four extents. See [stack costs](../examples/README.md#current-loop-sensor)
+before embedded use. Independent editor and bench evidence remain open.
+
 ## Bridge sensor
 
 [Bridge33.h](../include/TEDS/Bridge33.h) accepts an ordinary Basic identity
@@ -91,7 +132,7 @@ the fields. The A.2 example mixes different templates and supplies no vector.
 | Case 1 | −0.00655 to 0.00655715 V/V in 25 nV/V steps | 217 | 225 | 294 |
 | Case 2 | Binary32 V/V | 243 | 251 | 320 |
 
-Use the [unit index](../src/Bridge33.h) for physical codes 0–45. Both
+Use the [unit index](../src/SensorFields.h) for physical codes 0–45. Both
 physical endpoints are binary32. Code 28 has conflicting caption and
 property units. Both properties and Table A.22 give kg/m³ (D081).
 No physical conversion is applied. Physical codes 46–63 and precision

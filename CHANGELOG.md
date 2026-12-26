@@ -11,7 +11,7 @@ covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
 scalar fields and record traversal with test definitions, host consumers
 and simulated storage. The standalone firmware measurements cover earlier
 raw and synthetic clients. The [mixed-mode audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_14.md)
-checks common traversal with independent inputs. The other 18 templates, candidate package
+checks common traversal with independent inputs. The other 17 templates, candidate package
 and target verification, remote CI, hardware tests, independent editor
 exchange and release remain open.
 
@@ -32,6 +32,12 @@ exchange and release remain open.
   and descriptor tests use synthetic parameters.
 
 ### Added
+
+- Measure, write and read a [current-loop sensor](examples/README.md#current-loop-sensor)
+  with IEEE 1451.4-2004 Template 31. The fixed span assigns 4 and 20 mA
+  without consuming bits. The other span stores two binary32 values in A.
+  Choose loop power or an external DC or bipolar DC supply. The two
+  sensor codecs share physical units and framing and link independently.
 
 - Measure, write and read a complete IEEE 1451.4-2004 [bridge load cell](examples/README.md#bridge-load-cell).
   Template 33 uses one reviewed descriptor for all three electrical precisions,

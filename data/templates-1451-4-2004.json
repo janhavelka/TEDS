@@ -108,7 +108,9 @@
       "implementation": [
         "src/Bridge33.cpp",
         "src/Bridge33.h",
-        "include/TEDS/Bridge33.h"
+        "include/TEDS/Bridge33.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
       ]
     },
     {
