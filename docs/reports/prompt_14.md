@@ -4,12 +4,48 @@
 | --- | --- |
 | Stage | 14 |
 | Status | COMPLETE |
-| Revision | eb8721782004b18ec3d6efac5221802e7686f427 |
+| Revision | f019370f63e6f15aa50d5c725ae58e992cfd3c76 |
 | Outputs | `audit-mixed-mode-core` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Independent retest at f019370f, 2026-12-26
+
+**PASS for the common subset.** Reread the original evidence and the
+integrated runtime in parallel. Reconstructed the three 114-bit cases
+from widths and shifts. The worksheet digest matched. Reproduced the
+Basic, scalar, selector and runtime inputs, including the negative cases.
+The raw Basic and prefix caller still selected only BasicTEDS, BitStream
+and Prefix. The schema and traversal verdict below stands.
+
+At `1306fbd`, a simulated library that evaluated multiply and add in
+x87 extended precision passed the old fusion probe. It rounded the
+[linear midpoint cases](../../tests/test_scalar.cpp) one binary64 step
+high. It also rounded two ConRelRes ratios to four steps above one.
+The [binding regression](../../tests/test_scalar_binding.cpp) now requires
+five steps for the higher tolerance and refusal of the lower one with
+the prior result intact. The probe checks the residual of
+(1 + epsilon) × (1 − epsilon) − 1. The binding uses the same bounded
+multiply and add as linear fields for 1 + twice the tolerance.
+
+Repeat the MinGW test in [local reproduction](#local-reproduction) with
+both the existing wrapper and the one below. Also run
+`tests/test_scalar_binding.cpp` with the generated include directory and
+add `src/ScalarBinding.cpp src/BasicTEDS.cpp src/BasicIdentity.cpp` to
+the sources. Both tests passed on SSE and x87 with native math and each
+wrapper, 12 runs. All nine common tests and seven comparison callers
+linked for Xtensa S3 and ran under RV32 simulation as described below.
+See [18](prompt_18.md#evidence) for the full host and package checks.
+
+~~~cpp
+extern "C" double __wrap_fma(double a, double b, double c) {
+    return static_cast<long double>(a) * b + c;
+}
+~~~
+
+### Original review at eb87217
 
 **Local verdict on 2026-12-26.** Accepted the IEEE 1451.4-2004 common
 traversal for the subset below after correcting arithmetic and writer
@@ -321,10 +357,7 @@ for those values passed with zero reported error.
 
 ## Next action
 
-- Run `python -B scripts/check_promptset.py --next`. [67](prompt_67.md)
-  needs fresh independent review of the revised producer evidence and
-  this delivery. Its prior local verdict remains historical.
-- For [15](../prompts/15_bridge-33.md) and each later template, freeze
+- For each template after [the first three](prompt_18.md), freeze
   the exact case, width, scale, unit, position, ordering, branch vectors
   and both directions before extending [mixed-vectors](../prompts/PROGRESS.md#external-inputs).
   Use the [D067 field review](prompt_74.md#d067-field-review) for disputed

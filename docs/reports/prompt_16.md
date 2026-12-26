@@ -4,12 +4,26 @@
 | --- | --- |
 | Stage | 16 |
 | Status | COMPLETE |
-| Revision | 56e40fd81c0180448569e9f053acd78d75aa63ad |
+| Revision | f019370f63e6f15aa50d5c725ae58e992cfd3c76 |
 | Outputs | `current-loop-31` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Independent retest at f019370f, 2026-12-26
+
+The Table A.8 layout passed all 276 ordinary records in both directions
+and 1,618 shorter extents per direction. The assigned span still uses
+mA and consumes no endpoint bits. The stored span uses two Singles in A.
+GCC 15.1 with `-O2 -mfpmath=387` retained excess precision for two test
+literals at `1306fbd`. The [test](../../tests/test_current_loop_31.cpp)
+now compares the stored values with the exact binary32 encodings of
+0.004 and 0.020, independently checked with Python
+`struct.unpack('<f', struct.pack('<f', x))[0].hex()`.
+The codec returned the right values before the test correction.
+[Body diagnostic indices](../../include/TEDS/CurrentLoop31.h) refer to
+definition fields. See [18](prompt_18.md#evidence) for the retest.
 
 ### Retest at 56e40fd, 2026-12-26
 
@@ -17,8 +31,7 @@
 x87 bridge correction. Both directions passed for all 276 ordinary
 cases, including the original per-branch fixtures. The definition
 and wire layout are unchanged. Rechecked the installed example,
-link selection and RV32 simulation. The handoffs below use the
-retested revision.
+link selection and RV32 simulation.
 
 ### Reverification with Template 30
 
@@ -142,18 +155,18 @@ as do the four all-ones images. The external limits use bipolar DC.
 
 ~~~template-handoffs
 [
-  {"template":31,"branch":"fixed-loop","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-loop","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-dc","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-dc","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-bipolar","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-bipolar","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-loop","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-loop","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-dc","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-dc","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-bipolar","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-bipolar","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"}
+  {"template":31,"branch":"fixed-loop","direction":"decode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-loop","direction":"encode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-dc","direction":"decode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-dc","direction":"encode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-bipolar","direction":"decode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-bipolar","direction":"encode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-loop","direction":"decode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-loop","direction":"encode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-dc","direction":"decode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-dc","direction":"encode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-bipolar","direction":"decode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-bipolar","direction":"encode","producer":16,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"}
 ]
 ~~~
 
@@ -317,11 +330,9 @@ shared decoder. They do not predict the entire task stack.
 
 ## Next action
 
-- Refresh [67](prompt_67.md) for all changes since its tested revision.
-  [17](prompt_17.md) supplied the Template 30 vectors and refreshed
-  all three sensors for [18](../prompts/18_audit-first-sensors.md).
-  [32](../prompts/32_exact-record-sizing.md) has sensor encode handoffs
-  and needs its independent sizing worksheet.
+- [18](prompt_18.md) verified all 50 handoffs for the three sensors.
+  [32](../prompts/32_exact-record-sizing.md) still needs independent
+  record sizing vectors.
 - For [38](../prompts/38_iso-mixed-mode.md) supply permitted paired ISO
   and IEEE images per branch. For [59](../prompts/59_editor-matrix.md)
   supply two named editor versions and permitted images for each claimed

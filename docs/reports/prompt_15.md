@@ -4,12 +4,20 @@
 | --- | --- |
 | Stage | 15 |
 | Status | COMPLETE |
-| Revision | 56e40fd81c0180448569e9f053acd78d75aa63ad |
+| Revision | f019370f63e6f15aa50d5c725ae58e992cfd3c76 |
 | Outputs | `bridge-33` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Independent retest at f019370f, 2026-12-26
+
+The unchanged Table A.10 layout passed all 414 ordinary records in both
+directions and 2,676 shorter extents per direction. The small link and
+the combined link produced identical bridge traces. The separate host
+and RV32 examples reported 217 body bits and 294 bits through closure.
+See [18](prompt_18.md#evidence) for the shared arithmetic and link checks.
 
 ### Retest at 56e40fd, 2026-12-26
 
@@ -17,8 +25,7 @@
 x87 bridge correction. Both directions passed for all 414 ordinary
 cases, including the original per-branch fixtures. The definition
 and wire layout are unchanged. Rechecked the installed example,
-link selection and RV32 simulation. The handoffs below use the
-retested revision.
+link selection and RV32 simulation.
 
 ### Reverification with Template 30
 
@@ -146,12 +153,12 @@ ID 33 and closing 3 then 1, with no user text.
 
 ~~~template-handoffs
 [
-  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
+  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
 ]
 ~~~
 
@@ -297,10 +304,9 @@ execution or hardware measurement is implied.
 
 ## Next action
 
-- [17](prompt_17.md) refreshed the first three sensor handoffs for
-  [18](../prompts/18_audit-first-sensors.md). [67](prompt_67.md) still
-  needs renewed review. [32](../prompts/32_exact-record-sizing.md)
-  needs independent record sizing vectors.
+- [18](prompt_18.md) verified all 50 handoffs for the three sensors.
+  [32](../prompts/32_exact-record-sizing.md) still needs independent
+  record sizing vectors.
 - For ISO dispatch, supply [38](../prompts/38_iso-mixed-mode.md) with
   paired permitted images. Verify any publisher corrections against
   the reviewed base before extending that scope. Additional production

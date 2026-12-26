@@ -83,7 +83,11 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+
+Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
+at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covers the
+same local subset with the revised scalar and sensor evidence.
 
 ## External inputs
 
