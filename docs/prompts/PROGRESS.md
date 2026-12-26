@@ -71,7 +71,7 @@ stable even where a later addition appears earlier in the sequence.
 | [53](53_rfid-records.md) | Implement RFID sensor and actuator data by publication | NOT_STARTED |
 | [54](54_record-projection.md) | Project records into read-only views with source provenance | COMPLETE [report](../reports/prompt_54.md) |
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | COMPLETE [report](../reports/prompt_55.md) |
-| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | PARTIAL [report](../reports/prompt_56.md) |
+| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | COMPLETE [report](../reports/prompt_56.md) |
 | [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | NOT_STARTED |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |

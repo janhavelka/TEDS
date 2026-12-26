@@ -3,13 +3,37 @@
 | Field | Value |
 | --- | --- |
 | Stage | 56 |
-| Status | PARTIAL |
-| Revision | 3fde0836fa6d99eb75e63e1ff22981e192d451d1 |
+| Status | COMPLETE |
+| Revision | b286b7b8e6a58cb14f62384a13e4da4089e02a75 |
 | Outputs | `consumer-packaging` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, local acceptance, 2026-12-26
+
+The wrapper verified main equal to origin/main at the listed revision.
+Its five changed paths matched request `20261226-013703`. Native receipt
+`20261226-014505-native-101968` passed 8/8 on the edits over `3fde0836`.
+Acceptance receipt `20261226-014555-acceptance-93648` passed 9/9 on
+clean committed source at `b286b7b8`.
+
+- The [native Release checks](../prompts/VERIFICATION.md#native-code-and-consumers)
+  passed 10/10 CTest tests with Ninja and the strict C++17 flags below.
+  The `teds_consumers` log confirmed 45 archive members, the archive
+  rejection cases, three installs, six clients with link checks and
+  11 version probes. The offline example reported model 9029, serial
+  11259375, Chr5 code 18 and 84 free bytes.
+- Git whitespace, prompt eligibility, repository validation (2,347 local
+  links), package inventory negatives, 795 prompt checks and repository
+  regressions passed. Separately repeated the version check, host runner
+  regression and Doxygen commands below with fresh documentation output.
+  Checked the rendered version, region ownership, option and functions.
+
+This completes the host archive, core and optional region contract.
+The [SDK distributions](../prompts/71_platformio-distribution.md) need
+separate packer, target and remote evidence.
 
 ### Phase b, 2026-12-26
 
@@ -121,8 +145,9 @@ supplies reviewed chip operations and capability tests.
 
 ### Phase c, 2026-12-26
 
-The 18 paths in request `20261226-010706` matched the commit at the
-listed revision. The wrapper verified main equal to origin/main there.
+The 18 paths in request `20261226-010706` matched commit
+`3fde0836fa6d99eb75e63e1ff22981e192d451d1`.
+The wrapper verified main equal to origin/main there.
 Native receipt `20261226-012708-native-79256` passed 8/8 including
 10/10 CTest on the working changes over `ce4d37ab` before commit.
 Rechecked the stage 8 replay, raw sources, reader and boundary tests,
@@ -176,11 +201,15 @@ their removal with a CMake script before the final MinGW run.
 No MSVC or 32-bit build is claimed. Reread the prompt against the full
 diff. No prior product or SDK result is extended by this review.
 
+At acceptance, compared the committed fixes with both findings and
+the test log. Rechecked the source map pins, stage 8 raw sources and
+replay, optional paths and the full diff from `ce4d37ab` against the
+prompt. No further source change was needed.
+
 ## Next action
 
-Verify the wrapper's phase c commit, native receipt and push. Require
-fresh local acceptance on the committed repairs in phase d. Remote CI
-is deferred by the owner until promptset completion. Keep release gates open.
+Use the tested host matrix as the baseline for stage 71. Remote CI is
+deferred by the owner until promptset completion. Keep release gates open.
 
 - No redistributable generated definitions or selected templates exist.
   Repeat generation, permission checks, calls and omission tests after
