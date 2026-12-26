@@ -4,18 +4,129 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | b1859bedab3b1ac4f9b39ec20bb5c241b7143975 |
+| Revision | 2cde782debb9ee78a950c357668be41cfccfea77 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-**Reopened 2026-12-26.** The [stage 9 review](prompt_9.md) adds a
-source-review subject previously excluded. The earlier acceptance and
-scope apply only to the 19 subjects reviewed at the revision above.
-The expanded local audit has not run. Repeat it with the new subject
-and rebuild the scope before restoring completion.
+### Expanded local audit, phase b, 2026-12-26
+
+**Local verdict.** The tested reader preserves the capture and reports
+raw IEEE 1451.4-2004 fields through the first standard ID. The new
+[grammar review](prompt_9.md) explains what would follow that ID.
+The [firmware builds](prompt_57.md) show which objects and buffers the
+standalone clients use. Neither adds a body decoder, authenticated
+identity, calibration admission or evidence of physical operation.
+
+The wrapper verified main equal to origin/main at `2cde782d`. The title
+and three paths match request `20261226-101734`. Documentation receipt
+`20261226-102547-docs-85008` passed 7/7 on closure edits over `217d9229`.
+Clean acceptance `20261226-101734-acceptance-106980` passed 9/9 at `217d9229`,
+including Release CTest 14/14 and 795 prompt checks. Neither receipt
+covers this phase. The focused checks below used the inspected base
+with the [example](../../examples/README.md#offline-inspector) and
+[changelog](../../CHANGELOG.md) edits. No executable source changed.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"}
+}
+~~~
+
+#### Scope and source checks
+
+Rebuilt the scope from the 76 subjects in [sequence order](../prompts/SEQUENCE.json).
+The [19 earlier subjects](#reviewed-inputs) retain their reports.
+The additions are 9 at `b7ec2e8e` and 57 at `217d9229`. All 21 tested commits are
+ancestors with passing clean acceptance receipts. Verified the 28 current
+result hashes and earlier audit references, including **both** `logical-image`
+and `raw-dump` of blocked [35](prompt_35.md). Compared result files with
+their tested commits. Later changes cover repository negatives, allocation
+profiles, the shared reader fake and scalar regressions. The four required
+producers are 44, 55, 56 and 60. No alternative or template row applies.
+The other 55 subjects have no reports, including all of 68–77. Validated
+the reconstructed subjects, exclusions, gaps and four checks with
+`check_promptset.check_audit` outside the report pending acceptance.
+
+- Reconciled all 28 requirements with the [claim matrix](#claim-boundaries)
+  and the updates here. Checked 15 publications, 11 edition tags, 20
+  common-function topics and 41 coverage entries. The [stage 55 matrix](prompt_55.md#edition-and-profile-exclusions)
+  still describes the missing codecs in both directions. Its statement
+  about unknown access is historical. Reopened the 11 base publications in the
+  [input ledger](../prompts/PROGRESS.md#external-inputs) for internal
+  review. No redistribution or additional fixture rights established.
+- Checked IEEE 1451.4-2004 with PyMuPDF 1.27.2.2. The printed publication
+  date is 14 December 2004. [IEEE History](https://standards.ieee.org/ieee/1451.4/2168/)
+  lists 6 December, as [previously recorded](../teds-standards-catalog.md#published-format-and-interface-baselines).
+  Applicable corrections and superseding references remain unverified.
+  Rechecked 5.1.1–2, 6.2.2, 6.3.1, 6.5, 7.2.4 and Tables 2–4, 6 and 9.
+  Basic model, version number and serial maxima remain ordinary. The
+  prefix preserves raw Chr5 and stops at the [documented boundaries](mixed-mode-evidence.md).
+  No semantic writer, access enforcement, service or tier follows.
+- Replayed the [stage 9 recipe](mixed-mode-evidence.md#independent-offset-check)
+  against the unpacked inspector. All 98 calls passed. A.2 and Table A.4
+  (pp. 127 and 138) give 173 bits with a 104-bit template including ID 27.
+  The closing positions 170 and 172 are arithmetic checks. The reader
+  stopped at 74 with 99 bits uninspected. All five `1451-4-2004-full`
+  claims remain gaps. Rechecked 19 planned ranges and 16 sensor budgets.
+- Compared all 16 [peer paths](../prompts/SOURCE_MAP.md) and four MIT
+  notices at the pins. AT21CS11 and TMP1x2 still match their local
+  upstream files. All four TMP11x files differ at `7dc47471` and all
+  three OneWireEEPROM documents at `93f1d90d`. The transport addition
+  supplies no tested chip provider. Rechecked the [product handoffs](../consumer-integration.md#port-snapshot-readiness)
+  against the stage 60 comparison snapshots. No adoption result.
+
+#### Focused retest
+
+Windows, Python 3.12.10 and MinGW GCC 15.1.0. Repeated the
+[host recipe](#focused-checks-and-consumer-substitutions) in a fresh
+`audit67-b-103703` directory. All four checks passed.
+
+| Required check | Reproduction and observation |
+| --- | --- |
+| storage-verdict | [Route replay](../../tests/test_storage_routes.cpp), region faults and raw file tests passed for both simulated geometries and both file portions. Bad last pages and source changes withheld output. Hard-link checks passed. MinGW could not exercise symbolic links. |
+| edition-verdict | [Projection](../../tests/test_projection.cpp), inspector tests and independent CLI replay passed for 75 bit limits, 256 IDs, three other selectors, 19 nonordinary starts, 40 edition refusals, 20 damaged pages and two exact damaged exports. |
+| packaging | [Host archive](../../tests/test_distribution.py) passed inventory, byte and negative checks on 50 files. SHA-256 `979e0a1d3deaa411c85a6aac251ce93dc2cac27ff5a4ee6cbbec6fa9a3a74055` identifies this run only. |
+| consumer-handoff | [Port test](../../tests/test_port.cpp), local and isolated remote examples passed. The CLI comparison matched four prefixes and four mapping diagnostics. Stale input on one port left the other usable. |
+
+The original 12 link maps reproduced the [substitutions](#focused-checks-and-consumer-substitutions).
+Added two host maps by linking the unpacked consumer main and
+[array test](../../tests/test_embedded.cpp) separately with the same flags
+and `-Iexamples/consumer/src`. Both ran successfully. Raw selected
+BasicTEDS, BitStream, Prefix, ReadSource and StorageImage. Only Array
+added Descriptor, Scalar and Sections. The shared example calls
+`RecordProjection::inspectPrefix` for direct and mapped bytes. Found
+one Basic layout, no copied parser, production table or implicit driver.
+
+Independently unpacked the new CLI page. Its sum is 1536. At 64, 73
+and 74 bits the results were Basic only, truncation at 66/index 6 and
+ID 37. Selecting all 248 payload bits left 174 opaque and returned 4.
+Export and diff preserved all 32 bytes. Recomputed the synthetic
+declaration digest and array byte `6D`. The test rejected short slots
+and scratch and retained seven opaque bits with the definition omitted.
+Foundation, reader, boundary and section tests passed.
+Repeated the [endpoint](#phase-c-endpoint-review) and [signed error](#phase-d-signed-error-review)
+probes, including the 1,408 and 5,632 sweeps and 12,096, 15,123,
+30,014 and 13,590 cases in each math mode. No mismatches. The version
+check, host runner regression, evidence validator and Doxygen 1.13.2 passed.
+
+For R001, R013 and R024, rechecked [stage 57's retained artifacts](embedded-resources.md)
+at their original inputs. Both 50-file ESP-IDF archives matched their
+digests and the accepted component inputs after line-ending and YAML
+normalization. Recomputed map selection, ELF sizes and frame bounds for
+Raw and Array on S2, S3, P4 and S31 plus both S2 repeats. Array added
+400 static bytes per target. The two Arduino S3 links retained only
+raw operations. The instrumented frame sum was 2096 bytes. The retained
+PlatformIO native program exited zero. No new SDK pack, target execution,
+runtime high-water mark, independent exchange or bench observation.
+
+### Historical scope at b1859bed
+
+The original 19-subject verdict and its access and target exclusions below
+apply to `b1859bedab3b1ac4f9b39ec20bb5c241b7143975` and earlier checks.
+The stage 9 and 57 deliveries prompted the expanded review above.
 
 **Historical local verdict, 2026-12-26.** The offline reader can preserve an entire
 capture and inspect a raw IEEE 1451.4-2004 prefix. Even a matching page
@@ -267,6 +378,22 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Expanded review, phase b, 2026-12-26
+
+Two independent read-only reviews ran in parallel on `2cde782d`.
+The source reviewer checked the 2004 grammar, page and register sums,
+synthetic framing, permissions and both file portions. The consumer
+reviewer traced capture, projection, file, region and port failures,
+package isolation and the retained firmware measurements. Neither
+found an implementation defect. Both identified obsolete exclusions.
+
+Confirmed the access change against the ledger and the new subjects
+against the reports, source, tests and retained links. Kept the earlier
+verdict at its tested revision. Updated the current exclusions, example
+and changelog. Reread the [original prompt](../prompts/67_final-independent-audit.md)
+against the five-file diff. Stage 61 has no run to refresh. Recheck the
+changed package documents on the next candidate.
+
 ### Final independent review
 
 Two fresh read-only reviews ran in parallel on `05ee1e3e..b1859bed`.
@@ -443,16 +570,19 @@ do not cover every such input.
 
 ## Next action
 
-Repeat this local review including stage 9. Recheck the
-[subject reports](#reviewed-inputs), refresh affected results in
-producer order and rebuild the [audit scope](index.md#audit-scope).
-Use `python scripts/check_promptset.py --next` after updating inputs.
+Verify the phase b wrapper checks, commit and sync. Review the complete
+diff and repeat the [focused retest](#focused-retest) independently in
+phase c. In phase d require clean acceptance on the reviewed commit.
+Recompute the [audit scope](index.md#audit-scope) from current reports
+and result files before replacing the local portion. Repeat when any
+delivery changes. Run `python scripts/check_promptset.py --next`.
 
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
-  Recheck the 2004 text and outstanding corrections in 9, then independent mixed
-  vectors for 10, 74–76 and 14. Test each definition alone and omitted,
-  both directions per branch. Include reviewed TDL files for 23–24.
+  Recheck [corrections](../ieee1451-4.md#referenced-editions-and-corrections)
+  and supply independent mixed vectors for 10, 74–76 and 14. Test each
+  definition alone and omitted, both directions per branch. Include
+  reviewed TDL files for 23–24.
   Recheck 18, 22, 30 and 31–34. For 35 supply the named specification
   and independent sample. Repeat truncation, conflict and export tests.
   Retest POSIX aliases and interrupted output on Linux.
@@ -461,9 +591,9 @@ Use `python scripts/check_promptset.py --next` after updating inputs.
   exists. After transport tests on one driver commit, repeat 56 and
   run 70 including the port cases. No driver-only, register pairing,
   multi-node, maintenance, recovery or draft verdict exists.
-- **Independent exchange and products.** No reports for 57–59 or 62–66.
-  Resume 57 with a verified target SDK, enabled and omitted builds,
-  resource measurements and link maps for the selected firmware.
+- **Independent exchange and products.** No reports for 58–59 or 62–66.
+  Repeat [57](prompt_57.md#next-action) on changed clients or new
+  verified template and driver paths, including omitted builds and maps.
   Require two named independent editors and permitted branch fixtures
   for bridge 58 and each exchange in 59. Require the exact stage 33 edit
   evidence for edited re-import. Follow the [product matrix](../consumer-integration.md#port-snapshot-readiness)

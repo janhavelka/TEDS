@@ -7,9 +7,10 @@ All notable changes are documented here. The format follows
 ## [Unreleased]
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
-covers raw inspection, host consumers and simulated storage. Full template
-codecs, SDK package verification for this revision, hardware transport,
-independent reader qualification and release remain pending.
+covers raw inspection, host consumers, simulated storage and the
+standalone firmware links measured in stage 57. The 2004 grammar
+review adds no template decoder. Candidate package checks, remote CI,
+hardware tests, independent reader qualification and release remain open.
 
 ### Fixed
 
@@ -20,6 +21,9 @@ independent reader qualification and release remain pending.
   and descriptor tests use synthetic parameters.
 
 ### Added
+
+- Replay the firmware example's synthetic page in the offline inspector.
+  Compare the 74-bit prefix with the full payload and its opaque tail.
 
 - Compare direct and callback prefix inspection at 64, 73 and 74 bits
   in the standalone consumer. Exercise synthetic descriptor arrays and

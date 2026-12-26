@@ -119,6 +119,19 @@ the same bytes at three limits. Exit 0 still leaves the template body unknown.
 | 73 | 3 | `Truncated` at bit 66, field 6. No fields published. |
 | 74 | 0 | `StandardTemplate`, selector 0 and raw ID 25 |
 
+To compare the CLI with the [firmware example](#bounded-firmware-inspection),
+create its synthetic page once and inspect the same 74 logical bits.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/page.bin').open('xb').write(bytes.fromhex('04 34 52 D1 48 AA EF CD AB 94 B8') + bytes(21))"
+./build-tools/teds_inspect inspect --source build-tools/page.bin --layout paged --edition Ieee1451_4_2004 --bits 74 --synthetic
+```
+
+Expect exit 0, `Matched` integrity and raw ID 37. The checksum occupies
+byte zero. The 31 payload bytes hold 248 bits. Omit `--bits 74` and
+the same page returns exit 4 with 174 bits uninspected. Export still
+preserves all 32 bytes, including the checksum and opaque tail.
+
 With your own complete simple-page dump, choose a fresh backup name.
 
 ```sh
@@ -184,7 +197,7 @@ bytes. The same prefix call supplies the individual codes and stop.
 On prefix success `status` is `Ok` and `partial` is true. Read `raw`,
 `stop`, `consumedBits` and `uninspectedBits` together. A special first
 value, nonzero selector, out-of-range template ID or any uninspected
-bits sets `unsupportedContent` and exits 4. In the example, omitting
+bits sets `unsupportedContent` and exits 4. For `prefix.bin`, omitting
 `--bits` includes six opaque bits and therefore exits 4.
 `integrity` records only `Matched`, `Mismatch` or `Unchecked` for page
 checksums. `capacityBits` counts available logical bits. For pages,
