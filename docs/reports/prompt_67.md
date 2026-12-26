@@ -97,15 +97,17 @@ git show --check --format=oneline HEAD
 | [consumer-handoff](prompt_60.md) | PASS. Four CLI prefix comparisons and four mapping diagnostics agreed. Stale generations and expired views were rejected. A copied remote update needs neither library. |
 
 Traced the [stage 1 substitutions](../architecture.md#what-changes-together)
-through the calls, 20 executable maps and `nm -C --defined-only`.
+through the calls, 20 CMake executable maps and `nm -C --defined-only`.
 Use archive members and defined symbols to distinguish actual linkage
 from names in function signatures.
 
-- Switching file or RAM to `readSnapshot` adds `ReadSource` to the
-  `BasicTEDS`, `BitStream`, `Prefix` and `StorageImage` selection of
-  the file, projection and CLI tests. The basic example and port path
-  use those five members. Only the region and storage route tests add
-  `Region`. No OneWireEEPROM driver symbols appeared.
+- The [basic example](../../examples/host/basic.cpp) calls
+  `decodeBasicRaw` and `planPagedStorage`. It selects only `BasicTEDS`,
+  `BitStream` and `StorageImage`. File, projection and CLI paths add
+  `Prefix`. The reader and port paths also select `ReadSource` for
+  `readSnapshot`. A separate link of the [callback example](../../examples/consumer/src/main.cpp)
+  reproduced that five-member selection. Only the region and storage
+  route tests add `Region`. No OneWireEEPROM driver symbols appeared.
 - Changing simulated chip capacity changes the owner's bounds and
   page count. `decodePagedImage` verifies the pages before the same
   `inspectPrefixBits` call. Register layout needs the combined mapping.
