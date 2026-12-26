@@ -3,13 +3,37 @@
 | Field | Value |
 | --- | --- |
 | Stage | 57 |
-| Status | PARTIAL |
-| Revision | b3c7005204b2c57088b68129072dfab96c6c0296 |
+| Status | COMPLETE |
+| Revision | 217d92293087380a9bca42382d512fe2739b0cd0 |
 | Outputs | `embedded-examples` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Phase d, 2026-12-26
+
+PASS for the standalone raw and synthetic consumers. The wrapper verified
+main equal to origin/main at `217d9229`. The commit title and four paths match
+request `20261226-100704`. Native receipt `20261226-101645-native-97916`
+passed 8/8 on the phase c changes over `b3c70052`.
+
+Clean acceptance `20261226-101734-acceptance-106980` passed 9/9 on the
+full revision above. The wrapper ran the [local checks](../prompts/VERIFICATION.md)
+with MinGW GCC 15.1.0, CMake 4.0.1, Ninja 1.12.1 and Python 3.12.10.
+Release CTest passed 14/14 including `teds_embedded` and `teds_consumers`.
+Whitespace, the offline example, eligibility, 2552 local links, 795
+prompt checks and the repository regressions passed. Separately,
+`python -B tests/test_host_runner.py`, `doxygen tests/Doxyfile` (1.13.2)
+and both focused MinGW commands below passed.
+
+The accepted revision retains the package and test inputs of `b3c70052`.
+Verified both 50-file ESP-IDF archives, the isolated clients and injected
+probe against those inputs. Recomputed the [resource table](embedded-resources.md)
+from the eight retained links and both S2 repeats. Rechecked both Arduino
+S3 links and ran the retained PlatformIO native client successfully.
+These target measurements come from phases b and c. No target execution,
+runtime heap measurement or product stack limit follows from them.
 
 ### Phase b, 2026-12-26
 
@@ -124,7 +148,7 @@ verified main equal to origin/main. The title and all 12 paths match
 request `20261226-093705`. Receipt `20261226-095245-native-92244`
 passed 8/8 on the working changes over `c3bc3e72`. Release CTest passed
 14/14, including `teds_embedded` and `teds_consumers`. Clean acceptance
-remains open.
+followed in phase d.
 
 - Repeated the two MinGW commands above and all ten mutations. Both
   originals returned zero and the six raw and four array variants
@@ -192,11 +216,20 @@ in memory invalidated only its own digest. The original worked-prefix
 fixture revision is unchanged. Phase c changed no executable or package
 input.
 
+### Phase d
+
+Two fresh independent read-only reviewers checked the complete
+`c3bc3e72..217d9229` diff in parallel. The source reviewer verified the
+2004 locators listed above, raw codes, stop positions, resource totals
+and optional gates. The consumer reviewer checked borrows, negative
+paths, budgets, package exclusions, registration and acceptance. Neither
+found a blocking issue. The lead confirmed the fixture arithmetic,
+descriptor digest, maps, symbols, frame bounds and the unchanged phase c
+peer comparisons. Phase d changed only the three closure records.
+
 ## Next action
 
-In phase d verify the wrapper's checked commit and main sync, then
-require passing local acceptance on the committed revision before closure.
-Repeat the local stage 67 audit with 9 and 57 when eligible.
+Repeat the local stage 67 audit with 9 and 57 and both verified portions of 35.
 Remote CI is deferred by the owner until the promptset ends. Stages
 71 and 61 still need exact remote evidence.
 

@@ -73,7 +73,7 @@ stable even where a later addition appears earlier in the sequence.
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | COMPLETE [report](../reports/prompt_55.md) |
 | [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | COMPLETE [report](../reports/prompt_56.md) |
 | [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |
-| [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | PARTIAL [report](../reports/prompt_57.md) |
+| [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | COMPLETE [report](../reports/prompt_57.md) |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
 | [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
