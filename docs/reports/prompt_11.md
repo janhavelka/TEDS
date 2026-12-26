@@ -12,8 +12,8 @@
 ## Evidence
 
 On 2026-12-26 [stage 67](prompt_67.md) extended the scalar regression
-for finite geometric ranges, overflow and x87 rounding and refreshed
-the local test digest below.
+for finite geometric ranges, overflow and x87 rounding of both the
+endpoint and the signed error. The local test digest below was refreshed.
 The original vectors passed again alongside the new cases. The repair
 and descriptor retests belong to stage 67. The acceptance receipt here
 covers only the original revision.
@@ -110,7 +110,7 @@ restricted text or edition binding was used.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "c2067a38de3c96bcf618d50551cc55797ec6dd34f1ee767a486148d82c88f89d"}
+  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "357d22a73fb3ff6a06654653bdf0ab1eacb0efed20c1fb01c4be67a9d69a9b84"}
 }
 ~~~
 

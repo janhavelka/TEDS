@@ -159,8 +159,9 @@ Check target math behavior before binding production parameters.
 An unsupported conversion returns `UnsupportedFormat`. Non-finite
 requests and scale parameters return `NonFinite`. A finite request
 outside the usable interval returns `OutOfRange`. For a successful real
-request, `error` is the decoded value minus the request, in the supplied
-unit. Use the raw code for exact export. Character access checks the full
+request, `error` is the decoded value minus the request in the supplied
+unit. A fused operation rounds that difference once to double precision.
+Use the raw code for exact export. Character access checks the full
 declared extent, then the index and selected code. Enumeration lookup
 returns `OutOfRange` for a missing entry and leaves the original code
 available to the caller. All failures preserve outputs.

@@ -249,7 +249,9 @@ Status encodeReal(Field field, double value, Scalar& out) noexcept {
         code |= signBit;
         real = -real;
     }
-    out = {code, field.unit, State::Numeric, 0, real, stored(real - value)};
+    // Round the reported error once even when x87 evaluates a plain
+    // subtraction at extended precision before storing the double.
+    out = {code, field.unit, State::Numeric, 0, real, std::fma(1.0, real, -value)};
     return Status::Ok;
 }
 

@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 688025b3fb4ab5b2b6f396de097deba0a143d8d9 |
+| Revision | b90767d03e7db6f687b1b194b35207f72ffb9499 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -18,13 +18,50 @@ identity, calibration or permission to operate a device. Host consumers,
 simulated region access and synthetic conversion mechanisms passed the
 focused checks below. One geometric conversion needed repair.
 
+### Phase d, signed error repair, 2026-12-26
+
+The wrapper verified main equal to origin/main at `b90767d0`. The title
+and nine paths match request `20261226-033704`. Native receipt
+`20261226-034547-native-98072` passed 8/8 on edits over `688025b3`.
+Clean acceptance `20261226-034623-acceptance-14476` passed 9/9 at
+`b90767d0`. The [signed error repair](#phase-d-signed-error-review)
+below still needs acceptance on its own commit.
+
+- Release CTest passed 13/13, including the 50-file host archive and
+  seven external clients. The offline example reported model 9029,
+  serial 11259375, Chr5 code 18 and 84 free bytes. Whitespace, repository
+  validation, 795 prompt checks, package inventory negatives and repository
+  regressions passed. MinGW reported symbolic links unavailable.
+- Rechecked 19 predecessor revisions and their acceptance receipts,
+  26 result hashes including both portions of 35, the earlier audit
+  references, 16 peer paths and four licences. The [comparisons](#reviewed-inputs)
+  still apply. The 19 template ranges and 16 sensor budgets agree.
+  No new template handoff, external permission or driver evidence.
+- Repeated the [focused checks](#focused-checks-and-consumer-substitutions)
+  with the same tools under `audit67-d-034623` at `b90767d0` and under
+  `repair` with the working changes. Both passed the four review checks,
+  including the archive and link maps, simulated storage failures, CLI
+  sweep, edition refusals, exact exports and port comparisons. The
+  repaired host tarball SHA-256 was
+  `4986b0020ed6663c6a8a9eb0eb4ecff542bb4954ccb7cbc1b6138c5137635bd2`.
+- Both runs passed the [phase c](#phase-c-endpoint-review) scalar and
+  descriptor suites, six-bit probe, 1,408 and 5,632 endpoint sweeps,
+  and 30,014, 12,096 and 15,123 cases per math mode. Doxygen 1.13.2,
+  the version check, host runner regression and `check_evidence` passed.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "357d22a73fb3ff6a06654653bdf0ab1eacb0efed20c1fb01c4be67a9d69a9b84"}
+}
+~~~
+
 ### Phase c, 2026-12-26
 
 The wrapper verified main equal to origin/main at `688025b3`. Its title
 and 15 paths match request `20261226-030705`. Native receipt
 `20261226-032158-native-88884` passed 8/8 including Release CTest 13/13
 on the working changes over `05ee1e3e`. That receipt predates the
-[endpoint repairs](#phase-c-endpoint-review). Clean acceptance is pending.
+[endpoint repairs](#phase-c-endpoint-review).
 
 Rechecked all 19 predecessor revisions and their acceptance receipts,
 26 passing result references and the earlier audit subject hashes.
@@ -43,12 +80,6 @@ On that build the independent CLI sweep passed all 75 bit limits,
 256 IDs, three other selectors, 19 special or reserved values, 40
 edition refusals, 20 corruptions and two damaged exports. Doxygen,
 the version check, host runner regression and `check_evidence` passed.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "c2067a38de3c96bcf618d50551cc55797ec6dd34f1ee767a486148d82c88f89d"}
-}
-~~~
 
 ### Phase b, 2026-12-26
 
@@ -193,6 +224,39 @@ exports matched exactly. Ordinary MinGW paths worked. Extended drive
 paths and stream names returned exit 2.
 
 ## Review
+
+### Phase d signed error review
+
+Two fresh read-only reviews ran in parallel on `05ee1e3e..b90767d0`.
+The consumer reviewer confirmed package isolation, opaque exports and
+failure behavior, including 56 descriptor and bit-offset pairs per math
+mode. The source reviewer checked the evidence, raw field boundaries,
+selectors and exact overflow vectors and found a second rounding of
+the signed error on x87.
+
+Reproduced the error for a one-bit geometric field on both revisions
+with start `0x1.0001p-54`, ratio 2¹⁰²³ and request 1. Also reproduced
+it on the newly accepted [two-bit field](../../tests/README.md#synthetic-scalar-fields)
+with ratio 2³⁵⁰. Both scalar and descriptor callers chose code 0 but
+reported −1 instead of −1 + 2⁻⁵³. The expanded scalar test exited 1
+with `-mfpmath=387` and 0 with `-mfpmath=sse` before the repair.
+[encodeReal](../../src/Scalar.cpp) now uses a fused operation for the
+D069 subtraction. The code choice and serialized bits are unchanged.
+Refreshed the scalar test hash in 11 and the scalar and descriptor
+review digests. Earlier fixture pins still identify their original tests.
+
+Compared both error outputs with the exact Python Fraction difference
+rounded to double. For requests x = 2ᵏ, k from −900 to 900, set the
+start to (1 + u × 2⁻¹⁶) × 2ᵏ⁻⁵⁴ for u in −1, 0, 1. Test one-bit linear
+steps of 4x and geometric ratios of 2⁶⁰. Through k = 27 also test the
+two-bit ratio of 2³⁵⁰. All 13,590 requests must select code 0 and
+write `F7` or `E7` at bit 3 over `FF`. On this 64-bit host x87 went
+from 4,530 mismatches to zero. SSE passed both times.
+
+A fresh independent review reproduced the original failure and verified
+the repair in both modes, including both signs, even-code ties, negative
+zero and the descriptor error output. Reread the [prompt](../prompts/67_final-independent-audit.md)
+against the integrated diff. No public API or edition binding changed.
 
 ### Phase c endpoint review
 

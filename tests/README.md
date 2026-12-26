@@ -187,6 +187,11 @@ to binary64. A single rounding gives M. At code 7 the two larger starts
 give approximately −0.139300 and +0.753419 spacings respectively.
 The former rounds to M and the latter overflows.
 
+For `sparse`, code 0 is 2⁻⁵⁴ + 2⁻⁷⁰ and code 1 exceeds 2²⁹⁶.
+The request 1 selects code 0. Its signed error is 2⁻⁷⁰ above the
+midpoint between −1 and −1 + 2⁻⁵³, so it rounds to −1 + 2⁻⁵³.
+An intermediate rounding to 64 significand bits loses that offset.
+
 For three 3-bit characters starting at bit 6, the indices 2, 5 and 7
 contribute 0x0080, 0x0A00 and 0x7000. Adding guard bits 0x802A gives
 `AA FA`. The suite checks all shorter bit limits and byte capacities,

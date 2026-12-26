@@ -15,7 +15,8 @@ independent reader qualification and release remain pending.
 
 - Preserve finite geometric field values when the unscaled power exceeds
   double range. Correct false acceptance and rejection near the largest
-  finite double, including double rounding on x87. The internal scalar
+  finite double. Avoid double rounding on x87 in both the geometric
+  endpoint and the reported quantization error. The internal scalar
   and descriptor tests use synthetic parameters.
 
 ### Added

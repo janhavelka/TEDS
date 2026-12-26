@@ -203,6 +203,11 @@ void scales() {
         reject(overflow, top, Status::OutOfRange);
         CHECK(readScalar({{&zero, 1}, 3}, 0, overflow, out) == Status::OutOfRange);
         CHECK(same(out, sentinel));
+
+        // Code zero is closest to 1. Its signed error lies just above
+        // the midpoint between -1 and the next double toward zero.
+        constexpr Field sparse{Format::Geometric, 2, 77, false, 0x1.0001p-54, 0x1p350};
+        request(sparse, 1, 0, sparse.start, -0x1.fffffffffffffp-1);
     }
 
     constexpr Field longScale{Format::Geometric, 9, 1, true, 0x1p-1022, 16};
