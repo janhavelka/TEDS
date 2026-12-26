@@ -3,20 +3,103 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | 2bc3e78b92b405e23320fb22c1b122fbd7b8680b |
+| Status | COMPLETE |
+| Revision | 490abad3b6098306fffa23f4aaf9e0bc2b22b4c4 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Local acceptance, phase d, 2026-12-26
+
+**The tested subset passed on `490abad3`.** The reader preserves the
+original capture and reports raw IEEE 1451.4-2004 fields through the
+first standard template ID. The [claim boundaries](#claim-boundaries)
+apply with two additions since the earlier audit. Stage 9 reviewed the
+[grammar](mixed-mode-evidence.md) and stage 57 measured
+[standalone firmware links](embedded-resources.md). No template body,
+physical interface or product is qualified. Remote CI remains deferred.
+
+The wrapper verified main equal to origin/main. The parent, title and
+three paths agree with the phase c handoff and request `20261226-105204`.
+Documentation receipt `20261226-105810-docs-7132` passed 7/7 over
+`2bc3e78b`. Clean acceptance `20261226-110133-acceptance-100000` passed
+9/9 on `490abad3`. These results precede the closure edits.
+
+- Release CTest passed 14/14. The offline example reported model 9029,
+  serial 11259375, Chr5 code 18 and 84 free bytes. Git whitespace,
+  prompt and repository validation, 795 prompt checks, package inventory
+  negatives and repository regressions passed.
+- Repeated all four [focused checks](#focused-retest) and the
+  [page sweep](#expanded-local-audit-phase-c-2026-12-26) in
+  `audit67-d-110133` with the same tools. All 50 host archive files
+  and 14 map selections matched phase c. This host archive has SHA-256
+  `56d985b93487b581e693488010985d055a6b1b330df362e9a9825cb6ea9ec1d1`.
+  Hard-link checks passed. MinGW could not exercise symbolic links.
+- The grammar replay, both math modes, version check, host runner and
+  Doxygen passed. Rechecked the two retained ESP-IDF packages, eight
+  links and both S2 repeats, Arduino S3 symbols and the native client
+  at the [stage 57 inputs](prompt_57.md). No new SDK or bench run.
+- Rechecked [source access and pins](#scope-and-source-checks).
+  The local OneWireEEPROM upstream at `c4678cdd` adds transport failure
+  positions and timing checks since `93f1d90d`. The sibling's local
+  HEAD differed from its upstream, with identical production files.
+  Neither supplies reviewed chip access. The other peer comparisons
+  still match phase b. No driver or product dependency changed.
+- Recomputed the scope from committed files after the checks. Verified
+  21 report digests, their tested revisions and clean receipts, 28
+  passing results and all four checks below. Both file portions of
+  [35](prompt_35.md) count. The other 55 subjects have no reports.
+  No template handoff or alternative prerequisite applies.
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "62654161a6f6af8d3dbd4bfc1179f2b775db3e6a8a1738628cc2caee3b6a3eee"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "634d75fae1e7b5aedb270ad25a85d589a01bf985d078902d15d6a795dda5aba0"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
+    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.cpp", "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"}
+  },
+  "exclusions": [10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stage 35 covers raw dumps and logical images only. Named containers lack a permitted specification and independent sample.",
+    "No verified template branch, semantic binding, full edition codec, TDL compiler, calibration or whole-record editor. Independent vectors and permitted definitions remain outstanding.",
+    "No reviewed chip driver, device lock and pairing evidence, multi-node assembly, maintenance or recovery. Draft and ISO paths remain unverified.",
+    "Stage 57 supplies local standalone links only. No product adoption, target execution, independent editor exchange or physical campaign. No candidate distribution or integrated CI verdict."
+  ]
+}
+~~~
+
 ### Expanded local audit, phase c, 2026-12-26
 
 The four [focused checks](#focused-retest) passed on `2bc3e78b`.
 The 2004 reader reports the raw prefix and preserves the original
 capture. Full template decoding, independent exchange and physical
-operation remain unverified. Clean acceptance is pending.
+operation remain unverified. Phase c covered focused checks only.
 
 The wrapper synchronized main and origin/main at this revision.
 The title and five paths match request `20261226-103703`.
@@ -66,12 +149,6 @@ including Release CTest 14/14 and 795 prompt checks. Neither receipt
 covers this phase. The focused checks below used the inspected base
 with the [example](../../examples/README.md#offline-inspector) and
 [changelog](../../CHANGELOG.md) edits. No executable source changed.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"}
-}
-~~~
 
 #### Scope and source checks
 
@@ -416,6 +493,22 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Expanded review, phase d, 2026-12-26
+
+Two fresh read-only reviewers worked in parallel on
+`2cde782d..490abad3`. The source reviewer checked the 2004 edition,
+reserved starts, selector and ID boundaries, the 173-bit construction,
+permissions and the subject hashes. The consumer reviewer checked
+publication after capture, mapping failures, port freshness, opaque
+export, package contents, link maps and retained target sizes.
+
+Both reproduced the example limits. The source reviewer also confirmed
+40 edition refusals. The consumer reviewer confirmed exit 2 at 249 bits
+and exact export of the 32-byte page. Repeated these cases on the
+accepted revision and checked the capture and mapping code. No defect
+or stale consumer result was found. The [remaining work](#next-action)
+still needs its own evidence.
+
 ### Expanded review, phase c, 2026-12-26
 
 Two independent read-only reviewers worked in parallel on the full
@@ -627,11 +720,10 @@ do not cover every such input.
 
 ## Next action
 
-Verify the phase c wrapper checks, commit and sync. In phase d require
-a clean acceptance receipt for that exact commit.
-Recompute the [audit scope](index.md#audit-scope) from current reports
-and result files before replacing the local portion. Repeat when any
-delivery changes. Run `python scripts/check_promptset.py --next`.
+Repeat this local review when a delivery or its evidence changes.
+Recheck affected consumers in producer order and rebuild the
+[audit scope](index.md#audit-scope). Use
+`python scripts/check_promptset.py --next` after updating inputs.
 
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
