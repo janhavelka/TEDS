@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: MIT
-#include "Descriptor.h"
+#include "RuntimeBinding.h"
+#include "BasicLayout.h"
 
 namespace teds::descriptor {
 namespace {
 using scalar::Format;
 using sections::Stop;
+namespace binding = ieee1451_4::binding;
+namespace selectors = ieee1451_4::selectors;
+namespace runtime = ieee1451_4::runtime;
 constexpr CodecResult ok{Status::Ok};
 
 bool same(Key a, Key b) noexcept {
@@ -53,6 +57,15 @@ bool control(Op op) noexcept {
     return op == Op::Array || op == Op::Select;
 }
 
+// Bound types carry the source parameters, not a second hand-maintained
+// copy of the numeric rules. Validation checks even inactive definitions.
+scalar::Field representation(const Type& type) noexcept {
+    if (!type.ieee.width) return type.scalar;
+    scalar::Field result{};
+    (void)binding::representation(Edition::Ieee1451_4_2004, type.ieee, result);
+    return result;
+}
+
 // A control owns disjoint, forward-only ranges. Checking the entire tree
 // also proves definite assignment for each scratch read, on every iteration.
 CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
@@ -61,7 +74,9 @@ CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
     for (auto i = first; i < end; ) {
         const auto& f = fields[i];
         const CodecResult bad{Status::Malformed, absent, i};
-        if ((f.access != Access::Writable && f.access != Access::ReadOnly) ||
+        if ((f.role != Role::Omitted && f.role != Role::Id && f.role != Role::Cal && f.role != Role::Usr) ||
+            ((f.role != Role::Omitted || f.tag) && f.op != Op::Stored && f.op != Op::Assigned) ||
+            (f.access != Access::Writable && f.access != Access::ReadOnly) ||
             (f.op != Op::Stored && f.access != Access::ReadOnly) ||
             (f.op != Op::Assigned && f.constant) ||
             (f.op != Op::Array && (f.minimum || f.maximum)) ||
@@ -69,7 +84,7 @@ CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
             (!control(f.op) && f.end)) return bad;
         if (f.op == Op::Stored || f.op == Op::Assigned) {
             if (f.index >= d.types.size ||
-                f.constant > mask(d.types.data[f.index].scalar.width)) return bad;
+                f.constant > mask(representation(d.types.data[f.index]).width)) return bad;
         } else if (f.op == Op::Align) {
             if (!f.index || f.index > 64) return bad;
         } else if (control(f.op)) {
@@ -79,7 +94,7 @@ CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
             while (j < f.index) j = control(fields[j].op) ? fields[j].end : j + 1;
             if (j != f.index || (fields[j].op != Op::Stored && fields[j].op != Op::Assigned))
                 return bad;
-            const auto type = d.types.data[fields[j].index].scalar;
+            const auto type = representation(d.types.data[fields[j].index]);
             if (type.format != Format::Unsigned) return bad;
             const auto last = mask(type.width) - (type.excludeMax ? 1u : 0u);
             const auto& source = fields[j];
@@ -112,7 +127,7 @@ CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
     return ok;
 }
 
-CodecResult validate(Catalogue table, Writes writes) noexcept {
+CodecResult validate(Catalogue table, Writes writes, bool bound = false) noexcept {
     if (!writes.valid() || table.size > maxEntries || !writes.allows(table))
         return {Status::InvalidArgument};
     for (std::size_t i = 0; i < table.size; ++i)
@@ -120,24 +135,43 @@ CodecResult validate(Catalogue table, Writes writes) noexcept {
     for (std::size_t i = 0; i < table.size; ++i) {
         const auto& d = table.data[i];
         const CodecResult bad{Status::Malformed, absent, i};
+        if (bound && !d.idWidth) return {Status::UnsupportedFormat, absent, i};
+        if (d.idWidth) {
+            if (d.key.edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition, absent, i};
+            bool ordinary{};
+            if (d.idWidth > 64 || d.key.id > mask(d.idWidth) ||
+                (d.key.owner == 0 ? d.idWidth != 8 :
+                 d.key.owner > UINT16_MAX ||
+                 ieee1451_4::isOrdinaryManufacturerId(d.key.edition,
+                     static_cast<std::uint16_t>(d.key.owner), ordinary) != Status::Ok || !ordinary))
+                return bad;
+        }
         if ((d.key.edition != Edition::Ieee1451_4_2004 && d.key.edition != Edition::Iso21451_4_2010) ||
             (d.origin != Origin::Reviewed && d.origin != Origin::Compiled) ||
             !d.revision || d.digest.size != 32 || !writes.allows(d.digest) ||
             !d.fields.size || d.fields.size > maxEntries || !writes.allows(d.fields) ||
             d.types.size > maxEntries || !writes.allows(d.types) ||
             d.units.size > maxEntries || !writes.allows(d.units)) return bad;
-        for (std::size_t j = 0; j < i; ++j)
-            if (same(d.key, table.data[j].key)) return bad;
+        for (std::size_t j = 0; j < i; ++j) {
+            const auto& other = table.data[j];
+            if (same(d.key, other.key) ||
+                (d.key.edition == other.key.edition && d.key.owner == other.key.owner &&
+                 d.idWidth != other.idWidth)) return bad;
+        }
         for (std::size_t j = 0; j < d.types.size; ++j) {
             const auto& t = d.types.data[j];
-            const auto status = scalar::checkField(t.scalar);
+            if (d.idWidth && (!t.ieee.width || t.scalar.width)) return bad;
+            if (!d.idWidth && t.ieee.width) return bad;
+            scalar::Field spec = t.scalar;
+            const auto status = d.idWidth ? binding::representation(d.key.edition, t.ieee, spec)
+                                          : scalar::checkField(spec);
             if (status != Status::Ok) return {status, absent, j};
-            if (t.scalar.unit >= d.units.size || t.meanings.size > maxEntries ||
+            if (spec.unit >= d.units.size || t.meanings.size > maxEntries ||
                 !writes.allows(t.meanings) || t.minimum > t.maximum ||
-                (t.scalar.format != Format::Unsigned &&
+                (spec.format != Format::Unsigned &&
                  (t.meanings.size || t.minimum || t.maximum != UINT64_MAX))) return bad;
-            if (t.scalar.format == Format::Unsigned) {
-                const auto last = mask(t.scalar.width) - (t.scalar.excludeMax ? 1u : 0u);
+            if (spec.format == Format::Unsigned) {
+                const auto last = mask(spec.width) - (spec.excludeMax ? 1u : 0u);
                 if (t.minimum > last || (t.maximum != UINT64_MAX && t.maximum > last) ||
                     (t.meanings.size && t.meanings.size - 1 > last)) return bad;
             }
@@ -152,6 +186,21 @@ const Descriptor* find(Catalogue table, Key key) noexcept {
     for (std::size_t i = 0; i < table.size; ++i)
         if (same(table.data[i].key, key)) return table.data + i;
     return nullptr;
+}
+
+Status prepareBound(binding::Field type, const Value& value, std::size_t entries,
+                    scalar::Scalar& result) noexcept {
+    using Operation = binding::Operation;
+    Operation op{};
+    switch (value.request) {
+    case Request::Unsigned: op = Operation::Integer; break;
+    case Request::Real: op = Operation::Real; break;
+    case Request::NotUsed: op = Operation::Unused; break;
+    case Request::NaN: op = Operation::ReservedNaN; break;
+    case Request::Retained: op = Operation::Retained; break;
+    default: return Status::UnsupportedFormat;
+    }
+    return binding::prepare(Edition::Ieee1451_4_2004, type, {op, value.raw, value.real}, result, entries);
 }
 
 Status prepare(scalar::Field type, const Value& value, scalar::Scalar& result) noexcept {
@@ -203,8 +252,10 @@ struct Walk {
     CodecResult property(std::size_t id, std::size_t path) noexcept {
         const auto& f = definition->fields.data[id];
         const auto& type = definition->types.data[f.index];
-        auto encoding = type.scalar;
+        auto encoding = representation(type);
         encoding.unit = definition->units.data[encoding.unit];
+        auto bound = type.ieee;
+        bound.unit = encoding.unit;
         const bool stored = f.op == Op::Stored;
         const auto width = stored ? encoding.width : 0u;
         const auto bit = size.next;
@@ -214,23 +265,28 @@ struct Walk {
         bool retained = true;
         scalar::Scalar value{};
         if (!stored) {
-            value = scalar::interpret(encoding, f.constant);
+            if (bound.width) {
+                const auto status = prepareBound(bound, {id, Request::Retained, f.constant}, 0, value);
+                if (status != Status::Ok) return {status, bit, id};
+            } else value = scalar::interpret(encoding, f.constant);
         } else if (body) {
             if (used == body->values.size || body->values.data[used].field != id)
                 return {Status::Malformed, bit, id};
             const auto& input = body->values.data[used];
             retained = input.request == Request::Retained;
-            const auto status = prepare(encoding, input, value);
+            const auto status = bound.width ? prepareBound(bound, input, type.meanings.size, value)
+                                            : prepare(encoding, input, value);
             if (status != Status::Ok) return {status, bit, id};
         } else {
-            const auto status = scalar::readScalar(image, bit, encoding, value);
+            const auto status = bound.width ? binding::read(definition->key.edition, image, bit, bound, value)
+                                            : scalar::readScalar(image, bit, encoding, value);
             if (status != Status::Ok) return {status, bit, id};
         }
         std::uint32_t meaning{};
         const auto validity = classify(type, value, meaning);
         if (!retained && (validity == Validity::OutsideRange || validity == Validity::UnknownEnum))
             return {Status::OutOfRange, bit, id};
-        workspace.scratch.data[id] = {value.raw, retained, size.fields};
+        workspace.scratch.data[id] = {value.raw, retained, size.fields, bit};
         if (publish && slots) {
             slots->fields.data[size.fields] = {definition, size.sections, id, path,
                 stored ? bit : absent, width, value, validity, meaning};
@@ -259,8 +315,9 @@ struct Walk {
     CodecResult group(std::size_t id, std::size_t path) noexcept {
         const auto& f = definition->fields.data[id];
         const auto code = workspace.scratch.data[f.index];
-        const auto type = definition->types.data[definition->fields.data[f.index].index].scalar;
-        const CodecResult bad{Status::Malformed, size.next, id};
+        const auto type = representation(definition->types.data[definition->fields.data[f.index].index]);
+        const CodecResult bad = definition->idWidth ? CodecResult{Status::Malformed, code.offset, f.index}
+                                                    : CodecResult{Status::Malformed, size.next, id};
         if (type.excludeMax && code.raw == mask(type.width)) return bad;
         if (f.op == Op::Select) {
             auto begin = id + 1;
@@ -273,7 +330,7 @@ struct Walk {
         }
         if (code.raw > f.maximum) return bad;
         if (code.raw < f.minimum) {
-            if (!code.retained) return {Status::OutOfRange, size.next, id};
+            if (!code.retained) return {Status::OutOfRange, bad.bitOffset, bad.index};
             if (publish && slots) slots->fields.data[code.occurrence].belowMinimum = true;
         }
         for (std::size_t i = 0; i < code.raw; ++i) {
@@ -311,7 +368,143 @@ struct Walk {
         size.next = start;
         return run(0, d.fields.size, absent);
     }
+
+    sections::BodyResult readSection(std::size_t start) noexcept {
+        const auto prior = size;
+        const auto result = traverse(*definition, start);
+        if (result.status != Status::Ok) {
+            size = prior;
+            return {result};
+        }
+        return {ok, size.next, size.next - start};
+    }
+
+    void acceptSection(sections::Section section) noexcept {
+        if (publish)
+            slots->sections.data[size.sections] = {section, definition, Status::Ok};
+        ++size.sections;
+        size.next = section.next;
+    }
 };
+
+// One catalogue and one body budget across all selector occurrences.
+// Selectors own every framing bit, including Basic and the last section.
+struct Bound {
+    Catalogue table;
+    Walk walk;
+    Span<const runtime::Values> bodies{};
+
+    static unsigned width(void* context, std::uint16_t owner) noexcept {
+        const auto entries = static_cast<Bound*>(context)->table;
+        for (std::size_t i = 0; i < entries.size; ++i)
+            if (entries.data[i].key.owner == owner) return entries.data[i].idWidth;
+        return 0;
+    }
+
+    static selectors::Layout resolve(void* context, Key key, std::size_t occurrence) noexcept {
+        auto& self = *static_cast<Bound*>(context);
+        self.walk.definition = find(self.table, key);
+        if (!self.walk.definition) return {};
+        const auto allowed = self.walk.definition->allowed;
+        return {allowed && !allowed(occurrence) ? Status::Malformed : Status::Ok};
+    }
+
+    static sections::BodyResult read(void* context, Bits, Key, std::size_t start) noexcept {
+        return static_cast<Bound*>(context)->walk.readSection(start);
+    }
+
+    static void accept(void* context, selectors::Header, sections::Section extent) noexcept {
+        static_cast<Bound*>(context)->walk.acceptSection(extent);
+    }
+
+    static sections::BodyResult write(void* context, Buffer scratch, std::size_t limit,
+                                      Key key, std::size_t start, std::size_t occurrence) noexcept {
+        auto& self = *static_cast<Bound*>(context);
+        auto& w = self.walk;
+        const Body body{self.table, key, start, self.bodies.data[occurrence]};
+        w.body = &body;
+        w.used = 0;
+        w.destination = scratch;
+        w.limit = limit;
+        w.publish = true; // only the selector's disposable staging area
+        const auto result = w.traverse(*w.definition, start);
+        w.body = nullptr;
+        if (result.status != Status::Ok) return {result};
+        if (w.used != body.values.size) return {{Status::Malformed, w.size.next}};
+        return {ok, w.size.next, w.size.next - start};
+    }
+
+    selectors::Inspection pass(runtime::Record record) noexcept {
+        walk.image = record.image;
+        walk.limit = record.image.validBits;
+        auto framing = selectors::inspect(record.edition, record.image, record.limits,
+                                          {this, width, resolve, read, accept});
+        auto& size = walk.size;
+        size.result = framing.walk.result;
+        if (size.result.status == Status::Ok) {
+            walk.definition = nullptr;
+            walk.acceptSection(framing.walk.last);
+        } else if (framing.reason == selectors::Reason::Special) {
+            size.next = ieee1451_4::detail::selectorBits;
+        } else if (!size.sections && framing.reason != selectors::Reason::Basic) {
+            size.next = ieee1451_4::detail::basicBits;
+        }
+        return framing;
+    }
+};
+
+Size readBound(runtime::Record record, Workspace workspace, const Slots* slots,
+               selectors::Inspection* summary, DecodedResult* out, bool partial) noexcept {
+    if (record.edition != Edition::Ieee1451_4_2004) return {{Status::UnsupportedEdition}};
+    const auto image = record.image;
+    const auto buffers = slots ? *slots : Slots{};
+    const Range ranges[]{workspace.scratch, buffers.sections, buffers.fields, buffers.paths,
+                         {summary, summary ? 1u : 0u}, {out, out ? 1u : 0u}};
+    const Writes writes{{ranges, 6}};
+    if (!image.bytes.data || !writes.allows(image.bytes)) return {{Status::InvalidArgument}};
+    if (image.validBits && (image.validBits - 1) / 8 >= image.bytes.size) return {{Status::Truncated}};
+    const auto checked = validate(record.table, writes, true);
+    if (checked.status != Status::Ok) return {checked};
+
+    Bound reader{record.table, {workspace}};
+    auto replay = reader;
+    replay.walk.slots = slots;
+    auto framing = reader.pass(record);
+    auto size = reader.walk.size;
+    if (!slots) return size;
+    // Failed bodies need no slots. Only locate a shortage when the accepted
+    // prefix actually exceeds the supplied buffers.
+    if (size.sections > buffers.sections.size || size.fields > buffers.fields.size ||
+        size.paths > buffers.paths.size) {
+        const bool shortSections = size.sections > buffers.sections.size;
+        if (shortSections) record.limits.sections = buffers.sections.size;
+        reader = replay;
+        framing = reader.pass(record);
+        size = reader.walk.size;
+        if (shortSections && size.sections == buffers.sections.size) {
+            size.result.status = Status::BufferTooSmall;
+            framing.walk.result = size.result;
+        }
+    }
+    const bool complete = size.result.status == Status::Ok;
+    if (complete || partial) {
+        // The cap keeps publication out of the first invalid section.
+        record.limits.sections = size.sections;
+        replay.walk.publish = true;
+        if (size.sections) (void)replay.pass(record);
+        *summary = framing;
+        const bool ordinary = framing.reason != selectors::Reason::Basic &&
+                              framing.reason != selectors::Reason::Special;
+        Tail opaque{}, user{};
+        if (complete)
+            user = {framing.text.offset, image.validBits - framing.text.offset, framing.fragmentBits};
+        else opaque = {framing.tail, image.validBits - framing.tail};
+        *out = {record.edition, image, ordinary ? &summary->basic : nullptr,
+                {buffers.sections.data, size.sections}, {buffers.fields.data, size.fields},
+                {buffers.paths.data, size.paths}, framing.walk, complete, opaque, user};
+    }
+    return size;
+}
 
 struct Reader {
     Record record;
@@ -334,22 +527,11 @@ struct Reader {
     }
 
     static sections::BodyResult read(void* context, Bits, std::uint64_t, std::size_t start) noexcept {
-        auto& w = static_cast<Reader*>(context)->walk;
-        const auto prior = w.size;
-        const auto result = w.traverse(*w.definition, start);
-        if (result.status != Status::Ok) {
-            w.size = prior;
-            return {result};
-        }
-        return {ok, w.size.next, w.size.next - start};
+        return static_cast<Reader*>(context)->walk.readSection(start);
     }
 
     static void accept(void* context, sections::Section section) noexcept {
-        auto& w = static_cast<Reader*>(context)->walk;
-        if (w.publish)
-            w.slots->sections.data[w.size.sections] = {section, w.definition, Status::Ok};
-        ++w.size.sections;
-        w.size.next = section.next;
+        static_cast<Reader*>(context)->walk.acceptSection(section);
     }
 
     sections::Inspection pass() noexcept {
@@ -469,3 +651,41 @@ Size encode(Body body, Workspace workspace, Buffer destination,
     return writeBody(body, workspace, destination, validBits, errors, true);
 }
 } // namespace teds::descriptor
+
+namespace teds::ieee1451_4::runtime {
+descriptor::Size measure(Record record, descriptor::Workspace workspace) noexcept {
+    return descriptor::readBound(record, workspace, nullptr, nullptr, nullptr, false);
+}
+
+CodecResult inspect(Record record, descriptor::Workspace workspace, descriptor::Slots slots,
+                    selectors::Inspection& framing, descriptor::DecodedResult& out) noexcept {
+    return descriptor::readBound(record, workspace, &slots, &framing, &out, true).result;
+}
+
+CodecResult decode(Record record, descriptor::Workspace workspace, descriptor::Slots slots,
+                   selectors::Inspection& framing, descriptor::DecodedResult& out) noexcept {
+    return descriptor::readBound(record, workspace, &slots, &framing, &out, false).result;
+}
+
+CodecResult encode(Edition edition, descriptor::Catalogue table, BasicRaw basic,
+                   descriptor::Span<const selectors::Request> requests,
+                   descriptor::Span<const Values> bodies, descriptor::Span<const std::uint32_t> text,
+                   sections::Limits limits, descriptor::Workspace workspace,
+                   Buffer scratch, Buffer output, std::size_t validBits) noexcept {
+    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
+    const descriptor::Range ranges[]{workspace.scratch, scratch, output};
+    const descriptor::Writes writes{{ranges, 3}};
+    if (bodies.size != requests.size || !writes.allows(requests) || !writes.allows(bodies) ||
+        !writes.allows(text)) return {Status::InvalidArgument};
+    const auto checked = descriptor::validate(table, writes, true);
+    if (checked.status != Status::Ok) return checked;
+    // At most one list per dispatch can be visited. Let framing report the
+    // first actual failure, including a budget exhausted at the closing bit.
+    for (std::size_t i = 0; i < bodies.size && i < limits.sections && i < limits.work; ++i)
+        if (!writes.allows(bodies.data[i])) return {Status::InvalidArgument};
+    descriptor::Bound writer{table, {workspace}, bodies};
+    return selectors::encode(edition, basic, requests, text, limits,
+                             {&writer, writer.width, writer.resolve, nullptr, nullptr, writer.write},
+                             scratch, output, validBits);
+}
+} // namespace teds::ieee1451_4::runtime

@@ -446,6 +446,23 @@ def review_digests(root, docs, handoffs):
                         f"wrong selector binding inputs {key}")
                 pin(vector["fixture"], ("tests/fixtures/",))
                 pin("tests/selector_vectors.py", ("tests/",))
+            elif cid == "runtime-binding-1451-4":
+                require(status == "regression" and branch == "traversal" and direction == "decode-encode"
+                        and role == "codec" and vector["kind"] == "synthetic"
+                        and vector["test"] == item["test"] == "tests/test_runtime_binding.cpp"
+                        and vector["fixture"] == "tests/fixtures/runtime-binding-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/runtime-binding-v1.md"
+                        and item["status"] == "implemented_primitive"
+                        and item["implementation"] == ["src/RuntimeBinding.h", "src/Descriptor.cpp",
+                            "src/Descriptor.h", "src/SelectorBinding.cpp", "src/SelectorBinding.h",
+                            "src/Sections.cpp", "src/Sections.h", "src/ScalarBinding.cpp",
+                            "src/ScalarBinding.h", "src/Scalar.cpp", "src/Scalar.h", "src/BitStream.cpp",
+                            "src/BasicIdentity.cpp", "src/BasicTEDS.cpp", "include/TEDS/BasicTEDS.h",
+                            "include/TEDS/BitStream.h", "include/TEDS/Image.h", "include/TEDS/Status.h"],
+                        f"wrong runtime binding inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+                pin("tests/fixtures/selector-binding-v1.json", ("tests/fixtures/",))
+                pin("tests/runtime_vectors.py", ("tests/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

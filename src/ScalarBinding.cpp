@@ -27,6 +27,7 @@ Status bind(Edition edition, Field field, scalar::Field& spec) noexcept {
         spec.excludeMax = false;
         break;
     case Kind::Enumeration:
+    case Kind::Control:
         spec.excludeMax = false;
         break;
     case Kind::Single:
@@ -84,6 +85,13 @@ Status layout(Edition edition, Text text, std::size_t offset, scalar::Characters
     return Status::Ok;
 }
 } // namespace
+
+Status representation(Edition edition, Field field, scalar::Field& result) noexcept {
+    scalar::Field spec{};
+    const auto status = bind(edition, field, spec);
+    if (status == Status::Ok) result = spec;
+    return status;
+}
 
 Status read(Edition edition, Bits input, std::size_t offset, Field field,
             scalar::Scalar& result) noexcept {

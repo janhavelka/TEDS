@@ -86,6 +86,32 @@
       ]
     },
     {
+      "id": "runtime-binding-1451-4",
+      "status": "implemented_primitive",
+      "test": "tests/test_runtime_binding.cpp",
+      "evidence": "docs/reports/inputs/runtime-binding-v1.md",
+      "implementation": [
+        "src/RuntimeBinding.h",
+        "src/Descriptor.cpp",
+        "src/Descriptor.h",
+        "src/SelectorBinding.cpp",
+        "src/SelectorBinding.h",
+        "src/Sections.cpp",
+        "src/Sections.h",
+        "src/ScalarBinding.cpp",
+        "src/ScalarBinding.h",
+        "src/Scalar.cpp",
+        "src/Scalar.h",
+        "src/BitStream.cpp",
+        "src/BasicIdentity.cpp",
+        "src/BasicTEDS.cpp",
+        "include/TEDS/BasicTEDS.h",
+        "include/TEDS/BitStream.h",
+        "include/TEDS/Image.h",
+        "include/TEDS/Status.h"
+      ]
+    },
+    {
       "id": "basic-raw-1451-4",
       "status": "implemented_raw_only",
       "test": "tests/test_foundation.cpp",

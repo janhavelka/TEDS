@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6463885e28f86567e0432ce70336a649ed9487f6533c33c04cfeda93b22db1b3"
+      "review_sha256": "2dd06640bea7507fb54771294417d00a64e368667697a72673ff7ddc43519dd8"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3fe2bc02865cfcb412a6f271632aaae9bc8a17c401eb243f73e150f9f830966a"
+      "review_sha256": "5febb68d31e91a789d4ae33055738af83ab9db405c96b435ef44df8d967304bc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "59ca2bafc3026649f4b86e8028f57f7df254f431d608202d368a054a1c0b1ce7"
+      "review_sha256": "017c65b2fb9ae6c7beb3e132a08d773c57f3926fc13dd52cf81008cbfe75a778"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "b66a87bcc22ada94d80bb47af955015862085538c2920bd95c810ccf549c5114"
+      "review_sha256": "25a25e49ff5b0e71e2e65c26c0dff29454e713cc28fd4dbdb3ef84924cbf20a4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "d4dcb6d56bd3a3be9574ac705870352b7158ade59e7fd0bda9c1bf54928d0a60"
+      "review_sha256": "b030402b14c52943e6f164b7e970bba482ab87ca7ac552e8a1e59a1afd774b3a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1722,7 +1722,7 @@
       "coverage": "descriptor-runtime",
       "source": "project",
       "locator": "TEDS-R001, TEDS-R002, TEDS-R005, TEDS-R007, TEDS-R010, TEDS-D071",
-      "interpretation": "One bounded body traversal with immutable definitions and transactional output. No edition binding.",
+      "interpretation": "One bounded body traversal with immutable definitions and transactional output. This mechanism test uses synthetic rules only.",
       "applicability": "applicable",
       "verification": "regression",
       "supporting": [],
@@ -1738,7 +1738,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "baf0ccee5f9849c5edbacd0d0ad2f6101a15407472afdb1894ae0d455d63ac4c"
+      "review_sha256": "7779f06a586d139e66945ce3f3d67e14ff03558b9c84a3c3c8a8452f14f46321"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1821,7 +1821,7 @@
         "test": "tests/test_scalar_binding.cpp",
         "fixture": "tests/fixtures/scalar-binding-v1.json"
       },
-      "review_sha256": "6aef9e3d8442733cde10a392593e22b13073df06ff73cc329b596762205b8e66"
+      "review_sha256": "a6e6b5ba12139d70a6bf19b2704b0d47696dabe55d6e45ab0846cced8f0afbea"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1848,7 +1848,34 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "70b15674bdee6f1937edc993525afc242ab99a6fc65ae55f778dae336d1ab7b6"
+      "review_sha256": "a7dbbf40ed9618b3aba8294a7e667a93d71b1cb97a238ecd995deb124c09f290"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "codec",
+      "direction": "decode-encode",
+      "feature": "runtime-binding-1451-4",
+      "branch": "traversal",
+      "coverage": "runtime-binding-1451-4",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1 Tables 2-3, 6.3.1 Table 4, 6.5 Figure 7, 7.2.1-4, 7.3.3-4, 7.3.6, 7.4.1, 7.4.4-5, 7.4.7-8, 7.4.13, Table A.7 and A.5",
+      "interpretation": "Keep Basic outside the catalogue. Bind scalar and framing rules to checked descriptor traversal. Preserve equal tags in field order with separate section indices. Publish only validated sections on inspection and require complete validation for decode and writes. No production template qualified.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "Independent runtime worksheet v1, bit strings and integer placement",
+        "input": "11 images using two original test definitions and an isolated IEEE 30 prefix, plus 19 special starts from selector worksheet v1.",
+        "expected": "In pair, three array entries end at bit 90. Skip eight bits at 104. The second body ends at 118 and closure at 121. In near, skip two bits at 78.",
+        "negative": "Check 1075 cuts. Reject the second mode at bit 97. Preserve the first section through bit 90 on inspection and leave the complete decode destination unchanged.",
+        "revision": "b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262",
+        "permission": "MIT",
+        "test": "tests/test_runtime_binding.cpp",
+        "fixture": "tests/fixtures/runtime-binding-v1.json"
+      },
+      "review_sha256": "1632cb15da576f20713a05f845e08961805774f1e205813cfca6fa52e0301039"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2178,7 +2205,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "60cb39a011f694248b0dfb88aab60954bc5ba3b0dd710869d1eac3a1000ed189"
+      "review_sha256": "497f2f6dac1a7e535666e14c81852de1489365024ec40b5c0fbaa739a0747db2"
     },
     {
       "edition": "project",

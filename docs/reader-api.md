@@ -347,7 +347,9 @@ These stops apply only to the public prefix calls. The internal
 [framing loop](architecture.md#ieee-14514-2004-framing) checks a separate
 meaningful-bit view from the beginning. With 64 bits it reports a missing
 descriptor. With 74 bits and a complete IEEE ID it still needs a body
-definition or a verified extent to advance.
+definition or a verified extent to advance. The internal
+[record traversal](architecture.md#bound-records) can apply caller-supplied
+definitions. It adds no template lookup to the public prefix calls.
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
 byte contains padding. After the edition and data pointer checks, a count

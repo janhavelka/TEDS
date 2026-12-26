@@ -82,6 +82,7 @@
       "src/BitStream.cpp",
       "src/Descriptor.cpp",
       "src/Descriptor.h",
+      "src/RuntimeBinding.h",
       "src/Prefix.cpp",
       "src/ReadSource.cpp",
       "src/Scalar.cpp",

@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "4e166c85c4d15267d1c18f285c1d958ef3bdc2e1d8bd215da1f90b0be9b54a71"
+      "sha256": "f20b36e5d172a17512f676dff87d639054ac6ef88d3d415a0acea8043ccdb26b"
     }
   },
   "exclusions": [],
@@ -118,6 +118,11 @@ On 2026-12-26 [stage 75](prompt_75.md) added selector worksheet and
 shared dependency checks. Refreshed the test digest after
 `check_inventories` passed on a disposable copy. The acceptance
 revision remains unchanged.
+
+On 2026-12-26 [stage 76](prompt_76.md) added runtime worksheet,
+selector fixture and shared dependency checks. Refreshed the test
+digest after `check_inventories` passed on a disposable copy.
+The acceptance revision remains unchanged.
 
 ### Subjects
 

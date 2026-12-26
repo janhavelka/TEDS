@@ -95,7 +95,10 @@ The raw interface preserves every in-width code.
 
 The internal [framing binding](architecture.md#ieee-14514-2004-framing)
 implements the ordinary sequence in both directions. The [worksheet](reports/inputs/selector-binding-v1.md)
-uses mock body definitions and manufacturer widths. Actual private
+uses mock body definitions and manufacturer widths. The separate
+[runtime worksheet](reports/inputs/runtime-binding-v1.md) checks field
+traversal, rollback and occurrence boundaries against independent bytes.
+Actual private
 definitions and user validation remain open. A standalone Basic identity
 can be read independently. An ordinary sequence needs at least one
 template before closure (5.2, A.2, D077).

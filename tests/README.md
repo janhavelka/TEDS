@@ -92,6 +92,19 @@ The test needs a writable build directory with hard links. It checks
 alternate names, existing output and staging collisions, and exercises
 symbolic links where available.
 
+## Bound runtime
+
+`teds_runtime_binding` uses [the independent worksheet](../docs/reports/inputs/runtime-binding-v1.md)
+and [frozen images](fixtures/runtime-binding-v1.json). The [generator](runtime_vectors.py)
+checks both input digests before emitting the test include in the build tree.
+The [caller](test_runtime_binding.cpp) sweeps all limits under low and high
+guard bits. For the 121-bit pair the exact budgets are three sections, 11
+framing operations, 21 body operations, 11 scratch entries, 14 property
+slots and five paths. The rejected second mode is at 97. Its section starts
+at 90. The 118-bit boundary ends the second valid body before closure.
+Owner 1234 and 4321 definitions are test-only. IEEE 30 exercises only the
+isolated selection prefix.
+
 ## Synthetic descriptor catalogue
 
 [teds_descriptor](test_descriptor.cpp) uses an invented two-bit marker.

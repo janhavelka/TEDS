@@ -22,7 +22,7 @@ stable even where a later addition appears earlier in the sequence.
 | [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | COMPLETE [report](../reports/prompt_10.md) |
 | [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | COMPLETE [report](../reports/prompt_74.md) |
 | [75](75_selector-binding.md) | Bind IEEE 1451.4-2004 selectors and termination | COMPLETE [report](../reports/prompt_75.md) |
-| [76](76_runtime-binding.md) | Bind Basic and template traversal to IEEE 1451.4-2004 | NOT_STARTED |
+| [76](76_runtime-binding.md) | Bind Basic and template traversal to IEEE 1451.4-2004 | PARTIAL [report](../reports/prompt_76.md) |
 | [14](14_audit-mixed-mode-core.md) | Audit the mixed-mode grammar and runtime | NOT_STARTED |
 | [15](15_bridge-33.md) | Implement bridge sensor template 33 | NOT_STARTED |
 | [16](16_current-loop-31.md) | Implement current-loop sensor template 31 | NOT_STARTED |
@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 ## External inputs
 

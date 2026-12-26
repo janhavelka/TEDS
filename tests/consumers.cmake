@@ -106,7 +106,7 @@ function(check_client dir program mode)
         message(FATAL_ERROR "Missing link evidence for ${mode}")
     endif()
     string(TOLOWER "${symbols}" symbols_lower)
-    if(symbols_lower MATCHES "teds::(descriptor|scalar|sections|ieee1451_4::(binding|selectors))::|onewireeeprom|basicidentity|chr5"
+    if(symbols_lower MATCHES "teds::(descriptor|scalar|sections|ieee1451_4::(binding|selectors|runtime))::|onewireeeprom|basicidentity|chr5"
        OR map MATCHES "\\((BasicIdentity|Descriptor|Scalar|ScalarBinding|Sections|SelectorBinding)\\.cpp\\.(o|obj)\\)")
         message(FATAL_ERROR "Unselected definition linked in ${mode}")
     endif()

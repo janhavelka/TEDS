@@ -6,14 +6,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+The previous [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
 scalar fields, selector framing with mock bodies, host consumers and
 simulated storage. Scalar comparisons
 include simulated RV32 execution and an Xtensa S3 relocatable build.
 The standalone firmware measurements
 cover the earlier raw client and synthetic array test at stage 57.
-Template decoding, candidate package checks, remote CI,
+The expanded audit, production template decoding, candidate package checks, remote CI,
 hardware tests, independent reader qualification and release remain open.
 
 ### Fixed
@@ -25,6 +25,11 @@ hardware tests, independent reader qualification and release remain open.
   and descriptor tests use synthetic parameters.
 
 ### Added
+
+- Internal IEEE 1451.4-2004 record operations connect Basic, selectors,
+  scalar fields and the descriptor traversal. Inspection retains earlier
+  valid sections on failure. Complete decode and writes are transactional.
+  The test catalogue supplies the definitions.
 
 - Compare the inspector's 74-bit stop with the 173-bit synthetic record
   in the [offline example](examples/README.md#offline-inspector). The

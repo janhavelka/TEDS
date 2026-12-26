@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include "Scalar.h"
+#include "ScalarBinding.h"
 #include "Sections.h"
 
-// Internal template contract. No production definitions or edition rules.
+// Internal template contract. No production definitions.
 // All views borrow live arrays. Inputs must stay immutable through all passes
 // and as long as results refer to them. Never serialize these object layouts.
 namespace teds::descriptor {
@@ -22,11 +22,15 @@ struct Key {
 };
 enum class Origin { Reviewed, Compiled };
 enum class Access { ReadOnly, Writable }; // metadata for the edit owner
+enum class Role { Omitted, Id, Cal, Usr }; // IEEE property role, no authorization
 struct Type {
     scalar::Field scalar; // unit indexes Descriptor::units, scale gives precision
     Span<const std::uint32_t> meanings{}; // dense unsigned codes from zero
     std::uint64_t minimum{};              // requested unsigned range only
     std::uint64_t maximum{UINT64_MAX};
+    // Exactly one nonzero width. The edition binding uses ieee exclusively,
+    // with the same unit index convention as the generic mechanism.
+    ieee1451_4::binding::Field ieee{};
 };
 enum class Op { Stored, Assigned, Select, Array, Align };
 struct Branch {
@@ -45,6 +49,8 @@ struct Field {
     Span<const Branch> branches{};
     std::size_t minimum{}; // requested count only
     std::size_t maximum{}; // structural count limit
+    Role role{Role::Omitted};
+    std::uint32_t tag{}; // definition-local property tag, zero if absent
 };
 struct Descriptor {
     unsigned version;
@@ -55,6 +61,10 @@ struct Descriptor {
     Span<const Field> fields;
     Span<const Type> types;
     Span<const std::uint32_t> units;
+    unsigned idWidth{}; // 0 for generic records, 8 for IEEE, per owner otherwise
+    // Pure, bounded predicate on zero-based position in a bound record.
+    // Leave null only for a definition with no position restriction.
+    bool (*allowed)(std::size_t occurrence) noexcept{};
 };
 using Catalogue = Span<const Descriptor>;
 /// Check every definition and key, including inactive branches. A bad table
@@ -65,6 +75,7 @@ struct Code {
     std::uint64_t raw;
     bool retained;
     std::size_t occurrence;
+    std::size_t offset{absent};
 };
 struct Workspace {
     Span<Code> scratch; // one per field in the current definition, dirty on return
@@ -104,14 +115,14 @@ struct DecodedResult {
     static constexpr unsigned version = 1;
     Edition edition{};
     Bits image{};
-    const void* root{}; // reserved for a separately decoded root owned by caller
+    const void* root{}; // caller-owned BasicIdentity for an ordinary bound record
     Span<const DecodedSection> sections{};
     Span<const Occurrence> fields{};
     Span<const Path> paths{};
     sections::Inspection inspection{}; // last also describes a failed attempt
     bool complete{};
     Tail opaque{};   // unresolved suffix, in addition to ordered known spans
-    Tail userData{}; // reserved for a reviewed ending rule
+    Tail userData{}; // whole area after the closing extension, including padding
 };
 
 // Pure, bounded framing rule. Same state and bits must give the same answer

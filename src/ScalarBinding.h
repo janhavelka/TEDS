@@ -6,7 +6,8 @@
 // zero. Borrow live, immutable inputs and disjoint results. Failures leave
 // outputs unchanged. No template defaults, property limits or access policy.
 namespace teds::ieee1451_4::binding {
-enum class Kind { UnInt, Date, BitDigit, Enumeration, Single, ConRes, ConRelRes };
+// Control is an explicitly reviewed raw selection or count, never an UnInt.
+enum class Kind { UnInt, Date, BitDigit, Enumeration, Single, ConRes, ConRelRes, Control };
 struct Field {
     Kind kind;
     unsigned width;
@@ -14,6 +15,10 @@ struct Field {
     double start{};       // field units, either sign
     double tolerance{};   // ConRes step or ConRelRes fractional tolerance
 };
+
+/// Check a static definition and expose the underlying representation for
+/// descriptor range checks. Use read and prepare for signed geometric scales.
+[[nodiscard]] Status representation(Edition edition, Field field, scalar::Field& result) noexcept;
 
 /// Numeric integers are exact in raw (Date in days from 1998-01-01).
 /// Excluded means unused for Date/UnInt and NaN for the three real types.

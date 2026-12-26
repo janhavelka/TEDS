@@ -6,9 +6,10 @@ to obtain them, which mapping applies and which edition to interpret.
 The decoder cannot open a file, operate a chip or fetch more bytes.
 
 The [`TEDS::teds` source list](../cmake/TEDSSources.cmake) includes the
-[internal scalar binding](#internal-field-conversions) and
-[selector binding](#ieee-14514-2004-framing). Raw prefix callers
-can link without either binding or the ordinary identity codec.
+[internal scalar binding](#internal-field-conversions),
+[selector binding](#ieee-14514-2004-framing) and
+[record traversal](#bound-records). Raw prefix callers
+can link without those bindings or the ordinary identity codec.
 The core supports bounded transfer, bit access, raw and ordinary Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
@@ -144,7 +145,7 @@ and compares the final distances in field units (D066). See the
 Stage 13 supplies synthetic descriptors.
 
 [ScalarBinding.h](../src/ScalarBinding.h) selects IEEE 1451.4-2004 field
-rules for the future stage 76 caller. It maps negative geometric scales
+rules for the descriptor traversal. It maps negative geometric scales
 to positive magnitudes for the same search, then restores the signs of
 the value and error. The caller retains the field definition alongside
 the stage 11 result. Its unit ID indexes caller-owned metadata. Conversion
@@ -227,9 +228,50 @@ use mock definitions. Stage 76 connects the descriptor runtime.
 ## Internal descriptor runtime
 
 [Descriptor v1](../src/Descriptor.h) and [its traversal](../src/Descriptor.cpp)
-are the internal body interface. Only the [test catalogue](../tests/test_descriptor.cpp)
-supplies definitions. The public prefix reader remains independent. Stages
-74–76 own edition binding. No production template or TDL parser ships here.
+are the internal body interface. The [generic](../tests/test_descriptor.cpp)
+and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
+No production template or TDL parser ships here.
+
+### Bound records
+
+Use [RuntimeBinding.h](../src/RuntimeBinding.h) for an IEEE 1451.4-2004
+record with an immutable catalogue. Supply edition, catalogue, exact bits
+and framing limits. Supply separate descriptor scratch and work per pass.
+Use `runtime::type` with the reviewed scalar kind, width, unit index and
+scale. Select `Control` only for raw counts or selections whose full code
+space is defined by the control. Keep disputed UnInt ranges pending.
+Every property carries its own access role. Treat omitted, ID, Cal and
+Usr as descriptive metadata. Do not infer editing rights.
+
+Each owner has one ID width. Owner zero takes eight bits. A manufacturer
+width comes from the selected definitions. A missing width or entry
+leaves the unknown suffix opaque. The optional pure `allowed` predicate
+checks the zero-based template position before reading or writing a body.
+Omit it for position-independent definitions. Leave definitions with
+unresolved sequence rules outside the catalogue.
+
+Call `runtime::measure` for slot counts, including the closing section.
+Pass those slots, a persistent `selectors::Inspection` and a
+`descriptor::DecodedResult` to `runtime::inspect` or `runtime::decode`.
+The result borrows the framing object's ordinary Basic identity directly.
+Basic consumes no catalogue entry or section. A special start retains its
+14-bit classification in framing and leaves the root null. The complete
+user area follows the closing extension. The framing object distinguishes
+displayable text, zero fill and a nonzero fragment.
+
+Read occurrences in order. Resolve each tag and role through
+`definition->fields.data[field]` and group equal nonzero tags by section.
+Repeated keys start a new group. A failing selection reports its source
+field and bit position. Inspection publishes only the validated prefix
+and retains the remaining span from the framing stop. Complete decode
+preserves the framing summary, result and all slots on failure.
+
+For `runtime::encode`, pair each selector request with its stored values.
+Supply initialized staging bytes for alignment gaps, output, workspace,
+text and the exact bit limit. The writer validates the current requests
+on every call, even after sizing. It commits once after closure and fill.
+Only staging bytes and workspace may change on failure. All input spans
+must remain immutable and disjoint from writable storage.
 
 ### Definition and resource limits
 
@@ -281,8 +323,7 @@ Even a body of assignments costs work. Framing has its own limits above.
    one extra bounded pass locates the first shortage before publication.
    A failed decode or setup error leaves all result storage intact. Keep
    the image, definitions and slots alive and immutable through use of
-   `DecodedResult` v1. The root reference and user data with residual bits
-   are reserved for the edition binding.
+   `DecodedResult` v1. The generic calls leave root and user data empty.
 4. For one body supply `Value` entries in stored traversal order. Each must
    match the expected field ID. Repeated IDs follow array order. Measure
    and encode start at the first body bit. Encode repeats preflight on the
@@ -326,7 +367,7 @@ For mixed mode, keep the raw Basic layout in [BasicTEDS.cpp](../src/BasicTEDS.cp
 [BasicIdentity.cpp](../src/BasicIdentity.cpp) adds ordinary identity checks
 and Chr5 in a separate archive member. The raw prefix uses only the shared
 start reader and layout. The framing loop handles selectors, owner and
-ID. Stage 76 will delegate bodies to a single bounded descriptor traversal
+ID. The edition binding delegates bodies to a single bounded descriptor traversal
 (TEDS-D061). Share field and branch rules across validation, measurement,
 decoding and encoding. Preserve raw codes and report rounding at conversion
 (TEDS-D031). The small [prefix reader](../src/Prefix.cpp) remains independently
