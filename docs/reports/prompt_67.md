@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | b90767d03e7db6f687b1b194b35207f72ffb9499 |
+| Status | COMPLETE |
+| Revision | b1859bedab3b1ac4f9b39ec20bb5c241b7143975 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -16,7 +16,84 @@ capture and inspect a raw IEEE 1451.4-2004 prefix. Even a matching page
 checksum and an in-range template number supply no decoded body, verified
 identity, calibration or permission to operate a device. Host consumers,
 simulated region access and synthetic conversion mechanisms passed the
-focused checks below. One geometric conversion needed repair.
+focused checks below. The geometric endpoint and signed error repairs
+passed local acceptance.
+
+### Phase d, final local acceptance, 2026-12-26
+
+The wrapper verified main equal to origin/main at `b1859bed`. The
+title and nine paths match request `20261226-034623`. Native receipt
+`20261226-035853-native-107836` passed 8/8 on edits over `b90767d0`.
+Clean acceptance `20261226-035929-acceptance-78904` passed 9/9 on
+`b1859bed`, including the signed error fix. The acceptance receipt
+covers that revision only.
+
+- Release CTest passed 13/13, including seven isolated clients. The
+  offline example reported model 9029, serial 11259375, Chr5 code 18
+  and 84 free bytes. Whitespace, prompt validation, repository checks,
+  795 prompt regressions, package inventory negatives and repository
+  regressions passed. MinGW could not run the symbolic link tests.
+- Recomputed the scope below from 19 reports and 26 passing result
+  hashes, including both portions of 35. Verified the ancestor commits,
+  their acceptance receipts and earlier audit references. The other
+  57 subjects have no reports. No verified template rows exist.
+  Rechecked the [source comparisons](#reviewed-inputs), 19 planned
+  template ranges and 16 sensor budgets. No new external inputs.
+- Repeated the four [focused checks](#focused-checks-and-consumer-substitutions)
+  under `audit67-d-035929` with the same tools. All 50 archive members,
+  12 link maps, storage faults, edition refusals, port comparisons and
+  the full CLI sweep passed. The host tarball SHA-256 for this run was
+  `03444a290c5da4450df7d4028a035444455654a1f1acabf97143a412e7ae1438`.
+  Doxygen 1.13.2, the version check, host runner and `check_evidence`
+  passed.
+- Repeated the [endpoint checks](#phase-c-endpoint-review) and
+  [signed error checks](#phase-d-signed-error-review). The scalar and
+  descriptor tests, six-bit probe, 1,408 and 5,632 endpoint sweeps
+  and the sets of 12,096, 15,123, 30,014 and 13,590 cases passed in
+  their respective modes. For the 30,014 pairs use Python `float.hex()`
+  for both inputs. In a decimal replay MinGW `scanf` changed six pairs.
+  Printing the parsed values with `%a` and recomputing the exact cubed
+  products confirmed all six had left the expected rounding interval.
+  The hexadecimal replay passed in both SSE and x87.
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "62654161a6f6af8d3dbd4bfc1179f2b775db3e6a8a1738628cc2caee3b6a3eee"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "634d75fae1e7b5aedb270ad25a85d589a01bf985d078902d15d6a795dda5aba0"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.cpp", "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"}
+  },
+  "exclusions": [9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 57, 58, 59, 61, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stage 35 covers raw dumps and logical images only. Named containers lack a permitted specification and independent sample.",
+    "No verified template branch, semantic binding, full edition codec, TDL compiler, calibration or whole-record editor. Independent vectors and permitted definitions remain outstanding.",
+    "No reviewed chip driver, device lock and pairing evidence, multi-node assembly, maintenance or recovery. Draft and ISO paths remain unverified.",
+    "No current SDK archives, target builds, product adoption, independent editor exchange or physical campaigns. Linux checks and remote CI remain open."
+  ]
+}
+~~~
 
 ### Phase d, signed error repair, 2026-12-26
 
@@ -25,7 +102,7 @@ and nine paths match request `20261226-033704`. Native receipt
 `20261226-034547-native-98072` passed 8/8 on edits over `688025b3`.
 Clean acceptance `20261226-034623-acceptance-14476` passed 9/9 at
 `b90767d0`. The [signed error repair](#phase-d-signed-error-review)
-below still needs acceptance on its own commit.
+below followed that run.
 
 - Release CTest passed 13/13, including the 50-file host archive and
   seven external clients. The offline example reported model 9029,
@@ -48,12 +125,6 @@ below still needs acceptance on its own commit.
   descriptor suites, six-bit probe, 1,408 and 5,632 endpoint sweeps,
   and 30,014, 12,096 and 15,123 cases per math mode. Doxygen 1.13.2,
   the version check, host runner regression and `check_evidence` passed.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "357d22a73fb3ff6a06654653bdf0ab1eacb0efed20c1fb01c4be67a9d69a9b84"}
-}
-~~~
 
 ### Phase c, 2026-12-26
 
@@ -225,6 +296,32 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Final independent review
+
+Two fresh read-only reviews ran in parallel on `05ee1e3e..b1859bed`.
+Neither found a remaining defect in the tested subset.
+
+- The source reviewer checked D066 and D069, the raw prefix and page
+  arithmetic, source permissions, result hashes and audit references.
+  Exact Python `Fraction` comparisons covered exponents −965 through 963,
+  both sides of linear midpoints and 250 neighboring starts on each
+  side of four overflow vectors. The x87 replay found 4,851 signed
+  error mismatches on `b90767d0`. All 28,131 requests passed on
+  `b1859bed` in each math mode.
+- The consumer reviewer checked the host package, maps, opaque exports,
+  damaged captures and both stage 35 portions. A two-field descriptor
+  retained an excluded code at offsets 0–15 and preserved neighboring
+  bits. Five short writes and an invalid second request left both
+  output bytes and error slots unchanged. All 6,576 cases passed in
+  each mode.
+
+Replayed both probes, including the two-field test with assertions
+enabled at `-O3`. Checked the full diff against the [original prompt](../prompts/67_final-independent-audit.md).
+The scalar and descriptor retests cover the changed mechanisms from
+11 and 13. Stage 61 has no existing run to refresh. After the report
+update, `python scripts/check_promptset.py --next` validated all 77
+stages and found no eligible candidate.
+
 ### Phase d signed error review
 
 Two fresh read-only reviews ran in parallel on `05ee1e3e..b90767d0`.
@@ -375,11 +472,10 @@ do not cover every such input.
 
 ## Next action
 
-Verify the wrapper commit and sync, then inspect clean acceptance for
-the repaired revision in phase d. Repeat the focused checks and compare
-the full diff with [67](../prompts/67_final-independent-audit.md).
-Replace the local portion with the [audit scope](index.md#audit-scope)
-only at closure. Repeat this review whenever deliveries change.
+Repeat this local review when a delivery changes. Recheck the
+[subject reports](#reviewed-inputs), refresh affected results in
+producer order and rebuild the [audit scope](index.md#audit-scope).
+Use `python scripts/check_promptset.py --next` after updating inputs.
 
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
