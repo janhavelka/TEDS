@@ -3,13 +3,41 @@
 | Field | Value |
 | --- | --- |
 | Stage | 60 |
-| Status | PARTIAL |
-| Revision | 84fb52858b3b739db81d45d6e912e66a15b9da93 |
+| Status | COMPLETE |
+| Revision | f95408aa67227c0acd143eba0afba801e37e09d9 |
 | Outputs | `port-snapshot` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d, local acceptance, 2026-12-26
+
+The wrapper verified main equal to origin/main at `f95408aa`. The title
+and ten paths matched request `20261226-023704`. Native receipt
+`20261226-024502-native-46472` passed 8/8 on edits over `84fb5285`.
+Acceptance receipt `20261226-024550-acceptance-29260` passed 9/9 on
+clean committed source at the listed revision.
+
+- [Release CTest](../prompts/VERIFICATION.md#native-code-and-consumers)
+  passed 13/13 with the adapter off. The host archive contained 50 files.
+  All seven external clients ran and passed link checks. These covered
+  subdirectory, reviewed sources, installed package, disabled, minimal
+  projection, separately enabled region and standalone receiver builds.
+- The offline example reported model 9029, serial 11259375, Chr5 code 18
+  and 84 free bytes. Git whitespace, prompt eligibility, repository
+  validation, package inventory negatives, 795 prompt checks and
+  repository regressions passed.
+- Repeated the [direct builds](#focused-checks) and phase c archive and
+  isolation commands in `port60-d-024550` with the same tools. The owner
+  cases, four prefix comparisons, four mapping diagnostics and both
+  archived examples passed. The two-file receiver's link map and defined
+  symbols showed no TEDS or driver. The version check, host runner
+  regression and Doxygen also passed.
+
+Acceptance covers manual declarations, synthetic raw captures and copied
+display updates. The [product gates](../consumer-integration.md#port-snapshot-readiness)
+remain open.
 
 ### Phase c, 2026-12-26
 
@@ -45,7 +73,6 @@ PASS covers the following focused checks on the working changes over
 - Ran `check_evidence` (91 claims, 65 gaps), `check_inventories` on the
   disposable archive source, `python -B scripts/generate_version.py --check`
   and Doxygen with `tests/Doxyfile` and output under `$work/api`.
-
 - `python scripts/check_promptset.py --next` passed and selected 60.
   `git diff --check 46bac037` passed for the integrated change.
 
@@ -165,6 +192,18 @@ g++ @flags -Iinclude examples/port/local.cpp examples/port/Owner.cpp @raw -o "$w
 
 ## Review
 
+### Phase d
+
+Two fresh read-only reviewers checked `46bac037..f95408aa` in parallel.
+The owner review confirmed the length and selector fixes, binding checks,
+scratch lifetime and D058 admission rules. The receiver review confirmed
+expiry and sequence handling, port isolation, package contents and
+evidence scope. Neither found an outstanding defect.
+
+The lead reread [60](../prompts/60_port-snapshot.md) against the integrated
+change, verified both fixture hashes and rechecked the [inputs](#inputs)
+and consumer comparisons. No source repairs were needed.
+
 ### Phase c
 
 Two independent read-only reviewers checked the complete change from
@@ -210,11 +249,9 @@ returned voltage. Both host programs were rerun.
 
 ## Next action
 
-The wrapper owns the new native Release checks, commit and sync. In
-phase d verify the request, receipts and synchronized revision. Require
-clean committed acceptance including the full archive and link matrix
-before completion. Remote CI is deferred by the owner until promptset
-completion.
+Use this revision for the local snapshot evidence. Repeat the affected
+checks when the inputs below become available. Remote CI is deferred by
+the owner until promptset completion.
 
 - Retest semantic identity with 10 and full decode with 13 through 14
   and each verified sensor and calibration decode row. No such bindings
