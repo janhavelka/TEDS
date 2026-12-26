@@ -4,12 +4,30 @@
 | --- | --- |
 | Stage | 15 |
 | Status | COMPLETE |
-| Revision | 4c1fb106d231c6505fe0195fa2556e4c863c32a4 |
+| Revision | df835ec7e2b70008d3f511f986fabe246633dba7 |
 | Outputs | `bridge-33` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Reverification with Template 31
+
+On 2026-12-26 [stage 16](prompt_16.md) extracted shared
+[fields](../../src/SensorFields.h) and [record operations](../../src/SensorRecord.h).
+The header and all six handoffs now identify the tested revision
+of both definitions. Bridge definition revision 2 has SHA-256
+`2a7a0b9b5c9173bb9f1ed1d0432d61a079582fa935234f395f1394525a718645`
+over SensorFields.h followed by src/Bridge33.h with LF line endings.
+The physical selection, types, units, field IDs, roles, extents and
+public interface matched the original. Reran the independent bridge
+fixtures, native suites, omitted and combined calls, installed example,
+target links and RV32 tests. See [current checks](prompt_16.md#local-verification)
+for the 67-file package and revised stack measurements. The original
+evidence below, including package sizes and the revision 1
+digest, describes `4c1fb106d231c6505fe0195fa2556e4c863c32a4`.
+
+### Original delivery
 
 **Local scope on 2026-12-26.** One IEEE 1451.4-2004 ordinary Basic identity,
 Template 33 and termination. Both directions cover the 46 physical choices,
@@ -23,7 +41,7 @@ Read [14](../prompts/14_audit-mixed-mode-core.md) and its
 tested `eb8721782004b18ec3d6efac5221802e7686f427` and the starting revision
 only the progress, index and stage 14 report changed. Rechecked the
 unchanged runtime and mixed traversal tests.
-The implementation commit above precedes the member and register update.
+The original implementation commit preceded the member and register update.
 
 ### Definition and source review
 
@@ -105,12 +123,12 @@ ID 33 and closing 3 then 1, with no user text.
 
 ~~~template-handoffs
 [
-  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"4c1fb106d231c6505fe0195fa2556e4c863c32a4","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"4c1fb106d231c6505fe0195fa2556e4c863c32a4","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"4c1fb106d231c6505fe0195fa2556e4c863c32a4","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"4c1fb106d231c6505fe0195fa2556e4c863c32a4","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"4c1fb106d231c6505fe0195fa2556e4c863c32a4","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"4c1fb106d231c6505fe0195fa2556e4c863c32a4","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
+  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
 ]
 ~~~
 
@@ -257,11 +275,10 @@ execution or hardware measurement is implied.
 ## Next action
 
 - `python -B scripts/check_promptset.py --next` selects [67](prompt_67.md)
-  for renewed review. [16](../prompts/16_current-loop-31.md) needs
-  independent current-loop fixtures. [32](../prompts/32_exact-record-sizing.md)
-  now has sensor encode evidence and still needs independent record
-  sizing vectors. Extend the mixed worksheet ledger only after
-  reproduction. No later prompt was started.
+  for renewed review. [16](prompt_16.md) supplied the current-loop
+  fixtures and reran the bridge checks. [32](../prompts/32_exact-record-sizing.md)
+  now has two sensor encode handoffs and still needs independent record
+  sizing vectors.
 - For ISO dispatch, supply [38](../prompts/38_iso-mixed-mode.md) with
   paired permitted images. Verify any publisher corrections against
   the reviewed base before extending that scope. Additional production

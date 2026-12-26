@@ -81,7 +81,15 @@
       "annex_a_min_bits": 158,
       "annex_a_max_bits": 238,
       "review_focus": "The 4–20 mA branch assigns its limits in mA; the full-precision branch stores Single values in A",
-      "status": "planned"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_16.md",
+      "implementation": [
+        "src/CurrentLoop31.cpp",
+        "src/CurrentLoop31.h",
+        "include/TEDS/CurrentLoop31.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 32,
