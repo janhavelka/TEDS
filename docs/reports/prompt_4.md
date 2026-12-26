@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "fb7cb314e75df86bc7b295e1e9d8ec1b2f816b418762d70243c5fcfa8a67c402"
+      "sha256": "6a38f4b66be6c63a87c524c5e587a91f3e7021fd5ab458b0216c1900f319800c"
     }
   },
   "exclusions": [],
@@ -108,6 +108,11 @@ On 2026-12-26 [stage 10](prompt_10.md) added Basic identity worksheet
 and shared layout checks. Refreshed the shared regression digest after
 `check_inventories` passed in a disposable copy. The audit still covers
 only the revision above.
+
+On 2026-12-26 [stage 74](prompt_74.md) added scalar worksheet and
+shared Chr5 dependency checks. Refreshed the test digest after
+`check_inventories` passed on a disposable copy. The acceptance
+revision remains unchanged.
 
 ### Subjects
 

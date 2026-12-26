@@ -138,7 +138,18 @@ works with magnitude codes and restores the sign, including negative zero.
 For scales it searches increasing decoded values in at most 32 bisections
 and compares the final distances in field units (D066). See the
 [conversion limits](format-baseline.md#internal-scalar-limits).
-Stage 13 supplies synthetic descriptors. Edition binding belongs to stage 74.
+Stage 13 supplies synthetic descriptors.
+
+[ScalarBinding.h](../src/ScalarBinding.h) selects IEEE 1451.4-2004 field
+rules for the future stage 76 caller. It maps negative geometric scales
+to positive magnitudes for the same search, then restores the signs of
+the value and error. The caller retains the field definition alongside
+the stage 11 result. Its unit ID indexes caller-owned metadata. Conversion
+is explicit and independent of packing. Read enumeration indices first,
+then use `scalar::lookup` so missing meanings leave raw indices available.
+Read text as a validated span over the original bits. Writes preflight the
+count and every supplied code before changing a byte. The raw prefix and
+ordinary identity readers never call the binding.
 
 ## Internal section traversal
 

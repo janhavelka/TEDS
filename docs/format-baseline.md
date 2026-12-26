@@ -142,7 +142,7 @@ The raw bits are preserved, and writers reject the code (TEDS-D032).
 ## Internal scalar limits
 
 The [internal operations](architecture.md#internal-field-conversions) have
-only [synthetic test parameters](../tests/test_scalar.cpp). They assign no
+[synthetic mechanism tests](../tests/test_scalar.cpp). They assign no
 type numbers, unit definitions, character mapping or edition semantics.
 The caller selects unsigned or two's complement (1–64 bits), binary32
 or an increasing scale (1–32 bits). An explicit flag excludes the maximum
@@ -202,10 +202,37 @@ ConRes, ConRelRes and Single, decode all ones as not used or NaN and write
 that code only on explicit request (TEDS-D031, TEDS-D065). TEDS-D067
 covers UnInt fields whose stated range includes that code. Interpret
 enumerations, text, lengths and Bit_Digit under their own definitions.
-None of these type mappings is implemented yet. The
+[ScalarBinding](../src/ScalarBinding.h) applies these rules at a caller's
+bit offset, low bit first. See the [independent worksheet](reports/inputs/scalar-binding-v1.md)
+and [binding tests](../tests/test_scalar_binding.cpp). The
 [template catalogue](templates.md) lists the Annex A templates. The
 [clause map](ieee1451-4.md) records corrected tutorial ranges and the open
 points in the text with their decisions.
+
+| Internal 2004 operation | Numeric or character domain |
+| --- | --- |
+| UnInt and Date | Unsigned 1–64 bits, 0 through 2^b − 2. Supply exact integers or elapsed days. For b = 14 the last date is 2042-11-08. Calendar and time zone conversion stay with the caller. |
+| ConRes and ConRelRes | Unsigned 1–32 bit codes. Supply a positive step or a positive fractional tolerance respectively. A geometric start must be normal and nonzero. Its sign determines the order. The endpoint is the formula at 2^b − 2. The ratio rounds once to double. Apply the [precision limits](#internal-scalar-limits) to the magnitude. |
+| Single | 32 bits. Finite requests include subnormals and both zero signs. Reject magnitudes beyond binary32 maximum and non-finite requests. Use retained codes to export non-finite payloads. |
+| Enumeration and Bit_Digit | Unsigned 1–64 bit zero-based list index or two-bit digit. A requested index must fit both the list and the field. A missing meaning gives `OutOfRange` on lookup. Comma is digit 3. |
+| Fixed text and StringN | Unsigned codes 0 through 2^w − 1. Fixed BitBin uses w = 2. Fixed and counted characters use 5, 7 or 16. Use `encodeChr5` for new Chr5 codes. No Unicode validation or transcoding. Counted strings use 1–64 count bits including the maximum, subject to checked size and backing. |
+
+Use `Unused` only for Date and UnInt, `ReservedNaN` only for the three real
+types, and `Retained` only for the original code from the same field.
+Every code still passes width and output bounds. Interpret `Excluded`
+by type and keep other Single exceptions as `NonFinite`. Report rounding
+in the original field units before any unit conversion.
+
+Unit metadata has zero wire extent (7.4.7.1–2 and Table 15, pp. 42–44).
+Supply the nine exponents as twice their value, −128 through 126, in
+rad, sr, m, kg, s, A, K, mol, cd order. Modes 0 and 1 map a quantity or
+ratio x to m × (x + b). Modes 2 and 3 first take log10 of a positive
+relative quantity or ratio. The inverse uses y / m − b and then, for
+logarithmic modes, raises ten to that power. Require finite operands and
+nonzero m. Other modes return `UnsupportedFormat`. Overflow and a nonzero
+product or quotient rounded to zero fail with `OutOfRange`. These double
+operations may lose precision. Keep raw codes for unchanged export.
+Check target math for each production scale and unit before registration.
 
 ## Physical image rules
 

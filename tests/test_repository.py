@@ -339,6 +339,10 @@ def check_inventories(base):
         change(identity["vector"], "fixture", "tests/test_identity.cpp", "wrong Basic identity inputs")
         change(identity["vector"], "kind", "self-roundtrip", "wrong Basic identity inputs")
         change(identity, "direction", "decode", "wrong Basic identity inputs")
+        binding = fixtures("scalar-binding-1451-4", "fields")[0]
+        change(binding["vector"], "fixture", "tests/test_scalar_binding.cpp", "wrong scalar binding inputs")
+        change(binding["vector"], "kind", "self-roundtrip", "wrong scalar binding inputs")
+        change(binding, "direction", "decode", "wrong scalar binding inputs")
         check_evidence(base, docs, proofs)
         code = base / "src/BitStream.cpp"
         original_code = code.read_bytes()
@@ -349,7 +353,10 @@ def check_inventories(base):
         for path, affected in (
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
-                ("src/BasicIdentity.cpp", {"basic-identity-1451-4"}),
+                ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4"}),
+                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4"}),
+                ("tests/scalar_vectors.py", {"scalar-binding-1451-4"}),
+                ("tests/fixtures/scalar-binding-v1.json", {"scalar-binding-1451-4"}),
                 ("src/BasicLayout.h", {"basic-identity-1451-4", "basic-raw-1451-4", "bit-limited-prefix",
                                        "1451-4-2004-prefix", "host-inspector", "raw-projection", "port-snapshot"}),
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),

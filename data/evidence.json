@@ -1798,6 +1798,33 @@
     },
     {
       "edition": "Ieee1451_4_2004",
+      "role": "scalar",
+      "direction": "decode-encode",
+      "feature": "scalar-binding-1451-4",
+      "branch": "fields",
+      "coverage": "scalar-binding-1451-4",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1 Tables 2-3, 7.4.5 Tables 7-9, 7.4.7.1-2 Table 15",
+      "interpretation": "Bounded numeric properties, ordered enumeration codes, BitBin, fixed characters, StringN and unit modes 0-3. D065 exclusions only by type. D066 compares in field units. No D067 exceptions or template registration.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "Independent scalar worksheet v1, direct placement and exact fractions",
+        "input": "Offset 3, A5 guards, 77 fields including two signed controls, 10 text spans, 15 rounding decisions and eight unit examples.",
+        "expected": "Date 16382 gives F5 FF A5 at bit 17. String5 count 31 ends at bit 163. 79/8 Hz rounds to 8 Hz with error -15/8 Hz.",
+        "negative": "Reject missing enum entries and 21 invalid edits. Preserve all outputs at 1629 shorter limits per direction.",
+        "revision": "26adb9cd9cdb15cbfd8f49ac3215fe1c9de00293",
+        "permission": "MIT",
+        "test": "tests/test_scalar_binding.cpp",
+        "fixture": "tests/fixtures/scalar-binding-v1.json"
+      },
+      "review_sha256": "6aef9e3d8442733cde10a392593e22b13073df06ff73cc329b596762205b8e66"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
       "role": "codec",
       "direction": "verify",
       "feature": "checksum-8",
@@ -2124,7 +2151,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "ee1f7b3b192dc22fd573b6d0e6d8557554f3a191bddf9fe79e4fc0e6c4859c24"
+      "review_sha256": "5c78a8214a8a7ba4c9623ffdabd4758882b7f3885292c12d54ff24f22eddef10"
     },
     {
       "edition": "project",

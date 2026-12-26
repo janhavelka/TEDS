@@ -21,6 +21,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
 | Read or write a [Basic identity](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity) | Classify the 2004 node start, decode ordinary fields with a Chr5 warning, or write a checked 64-bit identity. Assignment and authenticity require external evidence. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
+| Develop template codecs | Internal [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) cover individual fields and unit conversions. Template traversal remains open. |
 | Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
 

@@ -199,6 +199,25 @@ including an attempt to write just the first character of a short span.
 A count of 2^63 + 1 would become 1 if narrowed to 32 bits. At three bits
 per character even the 64-bit extent overflows.
 
+## IEEE 1451.4-2004 scalar binding
+
+The host build runs [scalar_vectors.py](scalar_vectors.py) on the frozen
+[worksheet](fixtures/scalar-binding-v1.json) to create `scalar_vectors.inc`
+in the build directory. It checks the digest and translates exact fractions,
+dates and literal octets into C++ inputs. For a direct build run
+`python -B tests/scalar_vectors.py build/scalar_vectors.inc` with an existing
+build directory. Add that directory, `include` and `src` to the include path.
+Compile [test_scalar_binding.cpp](test_scalar_binding.cpp) with ScalarBinding,
+Scalar, BasicIdentity, BasicTEDS and BitStream from `src`.
+
+Run `ctest --test-dir build -C Release -R "^teds_scalar_binding$" --output-on-failure --no-tests=error`.
+The [derivation](../docs/reports/inputs/scalar-binding-v1.md) gives the
+independent placement and rounding methods. The two signed integer controls
+exercise stage 11 directly. The missing enum entry tests lookup separately
+from raw preservation. The remaining layouts have 1,629 shorter bit limits
+per direction. The test also checks unsupported editions, character span
+overflow, overlap and the Basic letter restriction.
+
 ## Basic identity
 
 Run `python tests/check_basic_vectors.py` to reproduce the independent

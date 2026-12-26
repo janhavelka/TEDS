@@ -23,6 +23,20 @@
       ]
     },
     {
+      "id": "scalar-binding-1451-4",
+      "status": "implemented_primitive",
+      "test": "tests/test_scalar_binding.cpp",
+      "implementation": [
+        "src/ScalarBinding.cpp",
+        "src/ScalarBinding.h",
+        "src/Scalar.cpp",
+        "src/Scalar.h",
+        "src/BitStream.cpp",
+        "src/BasicIdentity.cpp",
+        "include/TEDS/BasicTEDS.h"
+      ]
+    },
+    {
       "id": "section-traversal",
       "status": "implemented_primitive",
       "test": "tests/test_sections.cpp",

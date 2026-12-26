@@ -135,6 +135,15 @@ if(TEDS_BUILD_TESTS)
             add_test(NAME teds_storage_routes COMMAND teds_storage_routes)
         endif()
         find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+        set(scalar_vectors "${CMAKE_CURRENT_BINARY_DIR}/scalar_vectors.inc")
+        add_custom_command(OUTPUT "${scalar_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/scalar_vectors.py"
+                    "${scalar_vectors}"
+            DEPENDS tests/scalar_vectors.py tests/fixtures/scalar-binding-v1.json VERBATIM)
+        add_executable(teds_binding_tests tests/test_scalar_binding.cpp "${scalar_vectors}")
+        target_include_directories(teds_binding_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_binding_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_scalar_binding COMMAND teds_binding_tests)
         add_test(NAME teds_basic_vectors COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_basic_vectors.py")
         add_test(NAME teds_local_port COMMAND teds_port)

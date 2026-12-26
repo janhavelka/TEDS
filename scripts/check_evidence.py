@@ -420,6 +420,18 @@ def review_digests(root, docs, handoffs):
                         f"wrong Basic identity inputs {key}")
                 pin(vector["fixture"], ("tests/fixtures/",))
                 pin("tests/check_basic_vectors.py", ("tests/",))
+            elif cid == "scalar-binding-1451-4":
+                require(status == "regression" and branch == "fields" and direction == "decode-encode"
+                        and vector["kind"] == "synthetic"
+                        and vector["test"] == item["test"] == "tests/test_scalar_binding.cpp"
+                        and vector["fixture"] == "tests/fixtures/scalar-binding-v1.json"
+                        and item["status"] == "implemented_primitive"
+                        and item["implementation"] == ["src/ScalarBinding.cpp", "src/ScalarBinding.h",
+                            "src/Scalar.cpp", "src/Scalar.h", "src/BitStream.cpp", "src/BasicIdentity.cpp",
+                            "include/TEDS/BasicTEDS.h"],
+                        f"wrong scalar binding inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+                pin("tests/scalar_vectors.py", ("tests/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

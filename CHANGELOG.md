@@ -23,6 +23,10 @@ hardware tests, independent reader qualification and release remain open.
 
 ### Added
 
+- Bind internal IEEE 1451.4-2004 numeric, enumeration and text fields.
+  Keep raw codes for export, report rounding in field units and convert
+  quantity and ratio units explicitly. Template traversal remains open.
+
 - Classify IEEE 1451.4-2004 Basic selectors and read or write ordinary
   identities with an exact bit limit. Convert all 32 Chr5 codes. A Basic
   letter outside A–Z gives a read warning and prevents a semantic write.
@@ -60,7 +64,7 @@ hardware tests, independent reader qualification and release remain open.
 - Add bounded bit access, raw Basic TEDS encoding and decoding, additive
   checksums, page transforms, capacity planning and a snapshot reader.
 - Add internal scalar conversions with retained raw codes and signed
-  quantization error. Only synthetic fields are tested. Exhaustive
+  quantization error. Exhaustive
   `Status` switches must handle `UnsupportedFormat` and `NonFinite`.
 - Add internal section inspection and preflight framing writes for
   synthetic rules. Exhaustive `Status` switches must also handle
