@@ -4,17 +4,26 @@
 | --- | --- |
 | Stage | 15 |
 | Status | COMPLETE |
-| Revision | bf27959dcf7815589e050356e389cd89ff69f1a0 |
+| Revision | 56e40fd81c0180448569e9f053acd78d75aa63ad |
 | Outputs | `bridge-33` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
+### Retest at 56e40fd, 2026-12-26
+
+[Stage 67](prompt_67.md) retested the shared record code after the
+x87 bridge correction. Both directions passed for all 414 ordinary
+cases, including the original per-branch fixtures. The definition
+and wire layout are unchanged. Rechecked the installed example,
+link selection and RV32 simulation. The handoffs below use the
+retested revision.
+
 ### Reverification with Template 30
 
 On 2026-12-26 [stage 17](prompt_17.md) updated shared sensor fields
-and projections. The header and handoffs pin the new tested revision.
+and projections. The stage 17 retest used `bf27959d`.
 Definition revision 3 has SHA-256
 `506e5a270bb96bccfcc9a7e37c9eb48c3fd9ff385524305a56007ba1475258a1`
 over SensorFields.h followed by src/Bridge33.h with LF line endings.
@@ -137,12 +146,12 @@ ID 33 and closing 3 then 1, with no user text.
 
 ~~~template-handoffs
 [
-  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
+  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
 ]
 ~~~
 

@@ -4,17 +4,26 @@
 | --- | --- |
 | Stage | 16 |
 | Status | COMPLETE |
-| Revision | bf27959dcf7815589e050356e389cd89ff69f1a0 |
+| Revision | 56e40fd81c0180448569e9f053acd78d75aa63ad |
 | Outputs | `current-loop-31` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
+### Retest at 56e40fd, 2026-12-26
+
+[Stage 67](prompt_67.md) retested the shared record code after the
+x87 bridge correction. Both directions passed for all 276 ordinary
+cases, including the original per-branch fixtures. The definition
+and wire layout are unchanged. Rechecked the installed example,
+link selection and RV32 simulation. The handoffs below use the
+retested revision.
+
 ### Reverification with Template 30
 
 On 2026-12-26 [stage 17](prompt_17.md) updated shared sensor fields
-and projections. The header and handoffs pin the new tested revision.
+and projections. The stage 17 retest used `bf27959d`.
 Definition revision 2 has SHA-256
 `4c5ad6fd2b6e7c5ded45b00e05c7dacb85b141d084e5bb869fbf2e0ee5b1fbec`
 over SensorFields.h followed by src/CurrentLoop31.h with LF line endings.
@@ -133,18 +142,18 @@ as do the four all-ones images. The external limits use bipolar DC.
 
 ~~~template-handoffs
 [
-  {"template":31,"branch":"fixed-loop","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-loop","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-dc","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-dc","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-bipolar","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-bipolar","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-loop","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-loop","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-dc","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-dc","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-bipolar","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-bipolar","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"}
+  {"template":31,"branch":"fixed-loop","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-loop","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-dc","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-dc","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-bipolar","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-bipolar","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-loop","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-loop","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-dc","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-dc","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-bipolar","direction":"decode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-bipolar","direction":"encode","producer":16,"revision":"56e40fd81c0180448569e9f053acd78d75aa63ad","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"}
 ]
 ~~~
 

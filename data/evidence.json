@@ -789,14 +789,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "146 body bits. Next selector at 220, closure ends at 223. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "8e2b474ff8ca98eef3284daff74bba49cad237f159953847ccdd42c07c70e59e"
+      "review_sha256": "acfc3ed761edc8ccb3a5df22af2cf90a345aa5396ff5695f12bf2fbc6c8203e6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -816,14 +816,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "146 body bits. Next selector at 220, closure ends at 223. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "4f1bd3a7bc42e559497a10303f6a39e73a324d62118bac6f56e869006b1117fd"
+      "review_sha256": "c8d4b27ed17300466356315c21ec09457e633ea65f069aeb15806b6ed30ebc6e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -843,14 +843,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "03557e198607bcc0e73f51f4b670955b1f952bcfe7fea599e7ee889707f454c5"
+      "review_sha256": "b6c9273f4444cabb319c36860205384414c204e5939fe02ab11437f72d2cddb6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -870,14 +870,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c2f46ed160ff69074e933e76040573f6529441b2d7e3050ca54be3394391a0f3"
+      "review_sha256": "90df0bc8a131b63c546c12eaf77ed61a366a9aa65b98f6796a07c4de7d845fac"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -897,14 +897,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "fd55c2ae993084decc4a4e76ed5d2e2dea24551b09854ad523d3ade682b1cb78"
+      "review_sha256": "27f9cf3493bf79aac6ae9545c0711daf172ccd0c1f4cc640e0c24c7054811106"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -924,14 +924,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "324a43549f827299a8d69119d0855caa33eacd7da21e07591aff3bafe2175367"
+      "review_sha256": "65adee26b4baef5b954ee4b859ead91e03f2ff78d32df7808745d1a57e043ba8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -951,14 +951,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "e32dbf92db1cb79aa3d29715e9dede7bb9becd04e46a1b51b2dbc409af72c297"
+      "review_sha256": "6ba44c0f0f519d33411f01f454086d37b128266fdcc58b167731b81ddba7506c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -978,14 +978,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "fdc7e20b524383c674551a8d77fcde1dece36cbfc713f5de183ac7243b9a914c"
+      "review_sha256": "ab9630e8ac560b70d0c118094f3d0f345f9d65c19189d50b8a187ec5ed940d2c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1005,14 +1005,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "146 body bits. Next selector at 220, closure ends at 223. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "606d57bab25e850ba5bd33e20721df5202f02164bf6a93a7f8965f84f02d63f2"
+      "review_sha256": "6814e59e501a8befea532c53ea8465f29721e8fc01912d04ef81622ddeed4f0f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1032,14 +1032,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "146 body bits. Next selector at 220, closure ends at 223. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "ff73d2b2512c7c4eb69821a74e6e62e5558ae4ae8bafa721b84f94d0abfda9cb"
+      "review_sha256": "823ac325893593a4ae0ffb2c8763ca86dc7728e8fa74c7decbe4569a796ef925"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1059,14 +1059,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "aa002e30af37a7d58ac1636672a0a3b270ef047d1e7841ef1a9aded2346450e3"
+      "review_sha256": "c2fead498c2372633d50af60dc4ab3544e832fbef8495ebffcc5d38f26aeb60b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1086,14 +1086,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "f8584f53d9f90a5a575afd161d21d0c877e31a5ecd7b88bf2ce6b36c5936b317"
+      "review_sha256": "07dca5ae915ace7eb66180041bb15208db7d93ef5ef2c20ec6804678e6278883"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1113,14 +1113,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "4987234732da47842e6b85e5fafb0f083453237ac1b4b2419e1fc33d67abfe71"
+      "review_sha256": "ee564a55476c176406ba4a3eda00395398b19cfa0ed4898cb85e1e2479bea30b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1140,14 +1140,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "d8fbf542331300a6fbff01a57d9ca4992e8370c2386bd6a1e9c3a2b74cffd337"
+      "review_sha256": "033eb2b8206d31a724cafa9e56bcb46a5c53f641d73ec41aa08ce52e74cbd916"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1167,14 +1167,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "aa5ab74ada5a1480d34df6d94bf8282a362b2cb5ff98b3ac538ce5f5335ef0b8"
+      "review_sha256": "68690263f4ef1fcd7f6572d85e39109a3d2cd12a36769f78586de89332cec159"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1194,14 +1194,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "181 body bits. Next selector at 255, closure ends at 258. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c4df8fe9e0a3a4cfb9009102d14000cb7c12b533604dc68e6842c63935bbaefd"
+      "review_sha256": "a022cc2ed558b95a676b30842f8d898d320c5bf43d6f2f3e5a0d156519a12bf9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1221,14 +1221,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "168 body bits. Next selector at 242, closure ends at 245. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "ca453fd3a717091cf8766e2bb8786ec61ce5b7bd6d3b4a775ecf2e3c9295d95e"
+      "review_sha256": "f2a0800e7c4a6ee8a596ba6092ac656ffdb54a619e86cca6ad9a35ff900adbc0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1248,14 +1248,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "168 body bits. Next selector at 242, closure ends at 245. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "17f6d6bc17b51dda13e072df8df0101bdeb1a3ee5bba257a9f993b2465bc99d3"
+      "review_sha256": "f151ed082668a6daedd1e77178ed7bfc869c9934aaf78dc792bc3eee93085101"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1275,14 +1275,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "203 body bits. Next selector at 277, closure ends at 280. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "99e37f43a694d5b42a6bfdd21b9a147a1ca28f99030a0e3147c0648d7f0ea46c"
+      "review_sha256": "fa63710f39506d4faa75ab413ba2edd1a120e10c551facab3b4e9f293c3e2e4e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1302,14 +1302,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "203 body bits. Next selector at 277, closure ends at 280. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "432b53c431f78118e57b2ac95592c3247b05573421e67640c4c94b2d07fc8fe5"
+      "review_sha256": "2f9a44954516bc8dc448a08bf23d30ae2a2b4c92bce3284c0cc4b96d65e1d085"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1329,14 +1329,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "203 body bits. Next selector at 277, closure ends at 280. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "890a99c20f154b2426dc8e3c378c452924cc766d33f4600d780d505f2c900c02"
+      "review_sha256": "b13e1b04f683326a585a5364f46d59e1caaff9fccc42d7976c99cbae734bb2bb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1356,14 +1356,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "203 body bits. Next selector at 277, closure ends at 280. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "dcb8f9c293dfd76a060a489fc8e4dca73194e382668e7d4ef24a124806126297"
+      "review_sha256": "ff8ad336b0e40d44967c7536ad1b67c0ccf42dd4deb406e3f8340b356e13e4aa"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1383,14 +1383,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "203 body bits. Next selector at 277, closure ends at 280. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "d5f5540f481b88be26dc2ca3c9ace0ac04e7c13d869162d4fe64e6610db31de0"
+      "review_sha256": "83d63a75ee4f9d6988a86034f316d62ea50560606764d20aa086240492bf0ce5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1410,14 +1410,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "203 body bits. Next selector at 277, closure ends at 280. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "3403d6c7125f6f29a6279bd3633ba2b210ad10f93b19986e14618c150b177334"
+      "review_sha256": "0775634b277f2a1af9364d72c8a7d7d07a25c514679432542edb91275440ec41"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1437,14 +1437,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "210 body bits. Next selector at 284, closure ends at 287. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "cfa996183780807e14db4745e49831dac4140a7c695715eb5ab750d437838cb0"
+      "review_sha256": "b0a6d1233b9ad37b5ea4a687787a8d8b3e85144dd7bb052d66baf5edd0aed456"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1464,14 +1464,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "210 body bits. Next selector at 284, closure ends at 287. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "d6ef978367ecc92f8464352d3a261eb7caeb35ec85b3c09fe5f61d93dd705616"
+      "review_sha256": "3cbb8e67073e8600228d368945cf222a932c8ebb819337fc1522cce42c4d33a4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1491,14 +1491,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "245 body bits. Next selector at 319, closure ends at 322. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "596f519fce6294d074d644d171a37b2655ccb31b12e166bcf9b04326273f812e"
+      "review_sha256": "d32abbf76699712440870a42e099c0308e50b6ff3f52c528d2d1bc0374c53865"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1518,14 +1518,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "245 body bits. Next selector at 319, closure ends at 322. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "33e36920fb9fd687220c4bec4ef547cc0b80c954f202982ea9f1c005744a187a"
+      "review_sha256": "2352252cdfe283e64fd672c26563de1b124417093781a906b52831233ecac14e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1545,14 +1545,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "245 body bits. Next selector at 319, closure ends at 322. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "a0c814f9856a39c2633a43aa23450c3da69c327a7e0c994d0dcd119140313be2"
+      "review_sha256": "0698710c6298ed38a9d7d2dded23962c31d1e3e033e496fdf85ec14f205cf2b5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1572,14 +1572,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "245 body bits. Next selector at 319, closure ends at 322. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "5bf1f1ba68030fbe4e6a35cd553e9c935d9f4d1c1c048292d0c39909efdb919c"
+      "review_sha256": "fc994cd0dbf882cc69269e2835c94c02b5b2b7949e888b7d14c420ed399799a6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1599,14 +1599,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, literal complete images",
         "expected": "245 body bits. Next selector at 319, closure ends at 322. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "7ddb4d702725890252c976b3fdab9031bf787099336d77810cad32765764fb17"
+      "review_sha256": "4b98b8e86f201736f3105b6ba595e999a8b7f21b6070d8b6f276417c869498f7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1626,14 +1626,14 @@
         "kind": "synthetic",
         "test": "tests/test_voltage_30.cpp",
         "fixture": "tests/fixtures/voltage-30-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_voltage_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, both couplings, Basic and requested values",
         "expected": "245 body bits. Next selector at 319, closure ends at 322. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "d20416f44c2614b791c21d0328f1e4c8c64f53df6fb1147ae2322466a3677183"
+      "review_sha256": "d69feb28aff212fd32cec12a698fd625b1b71a80b1515b2286795bd294a3a4e4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1653,14 +1653,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, literal complete images",
         "expected": "150 body bits. Next selector at 224, closure ends at 227. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "0323c9ebf6f7a7acdbf92b2a25c49f56b1168f866c00428ca4081d70d64353aa"
+      "review_sha256": "288fa21b8bebad7202242802714957fbc52d16c118d41208589d51d9f76d616d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1680,14 +1680,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, Basic and requested values",
         "expected": "150 body bits. Next selector at 224, closure ends at 227. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "32f61c158715eee4d91e78ec23fc6ae1077a5673be2a967d677f198f22c53235"
+      "review_sha256": "0e9ca20ca4c614af7993024c84d4ab81edf77668a353b481ca77ddb437dbaed5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1707,14 +1707,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, literal complete images",
         "expected": "166 body bits. Next selector at 240, closure ends at 243. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "d3f3282c220f4a0359d56b5261454b0a4f6905c1ad5174baa3c2444c9f494499"
+      "review_sha256": "dd9c2fb28e073ab9bab8f2281eda1120f820a35c229dc31c744e072dc614ce39"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1734,14 +1734,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, Basic and requested values",
         "expected": "166 body bits. Next selector at 240, closure ends at 243. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "09074eedbaee0c9fc70e3677f2cfd7f788c8d12377a6b0a62d969cb05a59ba26"
+      "review_sha256": "e5787dd8cbb18ae565c8396b50b4a1615b5f59c2f58db2e4ce5dfe5672181be2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1761,14 +1761,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, literal complete images",
         "expected": "166 body bits. Next selector at 240, closure ends at 243. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "2205baf3f7db43b14f71747c66e4ed95821227275109561c531c854cfb64c55c"
+      "review_sha256": "4ba236eb118be5cb4f5017f9f3a3b5e0496cf4bcee12494c0e9ad739b437ce05"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1788,14 +1788,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, Basic and requested values",
         "expected": "166 body bits. Next selector at 240, closure ends at 243. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "efaf0907a1917ff50107a501e4e8676d8514895704f06d40586422ca09a62863"
+      "review_sha256": "70639ff8a23e5aaff761c7574c5ee627fb388222463a6f20837cae7e391a9263"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1815,14 +1815,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, literal complete images",
         "expected": "214 body bits. Next selector at 288, closure ends at 291. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "32df7e3a44e06dc334480ac4e29a59eab65fa2c213e871d78ec18a1007625e0e"
+      "review_sha256": "99ba8b6864db07d02ec0caf6f9cd876e97f03d20e475cab644b174604da6525b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1842,14 +1842,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, Basic and requested values",
         "expected": "214 body bits. Next selector at 288, closure ends at 291. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "64e5b79275b68cba39fc6976c58158d9aebc120ac34a86ae8f282cd79a359644"
+      "review_sha256": "20177c1d544b062d2f95819884c2ae70315d27001aa055bab59e0338f6ac3747"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1869,14 +1869,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, literal complete images",
         "expected": "230 body bits. Next selector at 304, closure ends at 307. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "b343aaee442d64cf85424d0186b0806f2960ea2bbfbc08cca4f0161229fb756e"
+      "review_sha256": "c36dd4124900623b9d44e53f5d1673fa70c9f48ddb2735f785551349754b96ea"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1896,14 +1896,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, Basic and requested values",
         "expected": "230 body bits. Next selector at 304, closure ends at 307. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "300913da81a9ae7e2332ec7c83d0ce9404da8ba54f0387763d222203af044894"
+      "review_sha256": "5a78529ea9adca9861badca046ad46f753b1ba839e0d65797e1fae027e14594d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1923,14 +1923,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, literal complete images",
         "expected": "230 body bits. Next selector at 304, closure ends at 307. Check property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "838f8a5afd8dd06f32affb68497ad9acc1b7bfa1e59e661eace02a83e07b08c9"
+      "review_sha256": "643350a1cc3dd82ea6b9d5be2a16ba10528bbff818b9d94c14d550edb3445dd6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1950,14 +1950,14 @@
         "kind": "synthetic",
         "test": "tests/test_current_loop_31.cpp",
         "fixture": "tests/fixtures/current-loop-31-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_current_loop_vectors.py",
         "input": "Worksheet v1, physical selections 0-45, Basic and requested values",
         "expected": "230 body bits. Next selector at 304, closure ends at 307. Compare complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "cc1d355e25f0b503bdf7962ff88144b87af12653bcfe3e1b9ba0364265036d4a"
+      "review_sha256": "5c68a3c7f2ad7f0c420a2ab12be283bcad92058d1e789ca051e951edab25d1ab"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1994,14 +1994,14 @@
         "kind": "synthetic",
         "test": "tests/test_bridge_33.cpp",
         "fixture": "tests/fixtures/bridge-33-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
         "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, literal complete images",
         "expected": "201 body bits and 278 bits through closure. Check all property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "07ceffee58c3edb11898240bc52bb93c7462edad3c086d4f0a6ddab34fa4afe3"
+      "review_sha256": "82244de4a52c2752a0df88abcce868b557552a5f8e1e5780bc6ffb70a28979c8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2021,14 +2021,14 @@
         "kind": "synthetic",
         "test": "tests/test_bridge_33.cpp",
         "fixture": "tests/fixtures/bridge-33-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
         "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, Basic and requested values",
         "expected": "201 body bits and 278 bits through closure. Compare the complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "b4887a01f34fe9180e363cc00ec9a510b2579fa81a90d8f01c6b770327325300"
+      "review_sha256": "5bbb3347f3634551cccd8865796fc15b2b2a4f5833fa3af37c02d174f15bd6bd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2048,14 +2048,14 @@
         "kind": "synthetic",
         "test": "tests/test_bridge_33.cpp",
         "fixture": "tests/fixtures/bridge-33-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
         "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, literal complete images",
         "expected": "217 body bits and 294 bits through closure. Check all property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "c05218e1ad815389fe6aba16a933bc1ce1bf29a1aae9de9d74bc5c053ff3a2bd"
+      "review_sha256": "17878f659be137f95701562f895849f9142e68c683f518135b9ea811f4384cbe"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2075,14 +2075,14 @@
         "kind": "synthetic",
         "test": "tests/test_bridge_33.cpp",
         "fixture": "tests/fixtures/bridge-33-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
         "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, Basic and requested values",
         "expected": "217 body bits and 294 bits through closure. Compare the complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c8c2082c458ccfef6c709e3fe6b87b9977a54636684cc98363c0a5f3bcc121b1"
+      "review_sha256": "eb6d918288d9548b4be3817fd55af66299ffe6b50b569aac67774264cf89e445"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2102,14 +2102,14 @@
         "kind": "synthetic",
         "test": "tests/test_bridge_33.cpp",
         "fixture": "tests/fixtures/bridge-33-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
         "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, literal complete images",
         "expected": "243 body bits and 320 bits through closure. Check all property codes, units, roles, paths and endpoints.",
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "cc3315a8c066c0e00a006d0a5aa6b81eae8ceac5c80c0f433fb6d563627990a6"
+      "review_sha256": "51c05d8efb28aef6682a5e1a829e5c8dbed84efda94bf49fa288d25cb4d543ca"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2129,14 +2129,14 @@
         "kind": "synthetic",
         "test": "tests/test_bridge_33.cpp",
         "fixture": "tests/fixtures/bridge-33-v1.json",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
         "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, Basic and requested values",
         "expected": "243 body bits and 320 bits through closure. Compare the complete bytes, guard bits and retained codes at each alignment.",
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "f8fe98c557cfc237c474b487e7392289d55d74a93e757c4211c63affc84d5b36"
+      "review_sha256": "d0e515f5b75004cbea7249872dd8f6e31a5c5b1e3221e521b978a3d6d5a33d85"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3499,12 +3499,12 @@
         "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage and remote clients.",
         "expected": "Ten clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "5c58cd6ba61caa6b9d2b2eefb885202f0106f2ae19c276d46d71f7314e3fa6c7"
+      "review_sha256": "7d3444a8b159af1a1404559d48b5bd9ddabd9348b3d97d549edad29e1050eaa0"
     },
     {
       "edition": "project",
@@ -3526,12 +3526,12 @@
         "input": "ESP-IDF example calling inspectExample on direct and page-backed logical bytes at 64, 73 and 74 bits.",
         "expected": "Link app_main with raw projection and bounded capture, without descriptor dispatch or a chip adapter.",
         "negative": "Link failure fails the build. No board exercised.",
-        "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "permission": "MIT",
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "bb73848985a6164a73aa8dcfb5674273bcf491ce72eabc4ebb64fe609bff7fb9"
+      "review_sha256": "0a7b5e71101ad18b064a8a3109b4f85b9378fdfa326fa52bb774bd96a8dc34d5"
     },
     {
       "edition": "project",
@@ -3553,12 +3553,12 @@
         "input": "Disposable dirty checkout",
         "expected": "Members and bytes match the allowlist.",
         "negative": "Reject altered, duplicate and unexpected files.",
-        "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
+        "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad",
         "permission": "MIT",
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "380fbd20dd9e96fee68c566485ee0f3952aabe757ce6091d36230381397efa67"
+      "review_sha256": "c8e9f95310c2a0e8e8418ee39a278792f6f300cce3f2678bc35dc72249a2d47f"
     }
   ]
 }

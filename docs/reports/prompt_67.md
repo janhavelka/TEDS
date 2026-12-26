@@ -3,23 +3,340 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | efba7c8b772c8b0ebf7b7481da8adef6dea659f6 |
+| Status | COMPLETE |
+| Revision | 56e40fd81c0180448569e9f053acd78d75aa63ad |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Reopened 2026-12-26 for [stage 14](prompt_14.md) and its changes to
-the [identity](prompt_10.md), [scalar](prompt_11.md) and [selector](prompt_75.md)
-evidence. Recheck [Template 33](prompt_15.md), [Template 31](prompt_16.md),
-[Template 30](prompt_17.md), the shared sensor code and all three
-packaged examples as well. Include [the first sensor audit](prompt_18.md),
-the updated [catalogue regressions](../../tests/test_repository.py)
-and the refreshed [foundation evidence](prompt_4.md).
-The [prior scope](https://github.com/janhavelka/TEDS/blob/74f8fd73213dcf981917c602b31b19627319fec2/docs/reports/prompt_67.md)
-and all verdicts below apply only to earlier revisions.
+### Local verdict after the first sensor audit, 2026-12-26
+
+**PASS for the tested subset at `56e40fd81c0180448569e9f053acd78d75aa63ad`.**
+The three public sensor APIs measure, encode and decode single-sensor
+IEEE 1451.4-2004 records. The inspector and port examples still return
+raw prefixes. Storage tests use files, memory or simulated owners. The
+review found and corrected a [rounding defect and evidence gaps](#first-sensor-review).
+No physical interface, product, editor exchange or release is approved.
+
+Started from synchronized `8f8fde206efc130cfe4be05efe10555f3dc31981`.
+Compared the [original prompt](../prompts/67_final-independent-audit.md)
+with the changes since the [previous audit](https://github.com/janhavelka/TEDS/blob/192358a7eb2241658c4fd8abce30346fbce904c9/docs/reports/prompt_67.md).
+Reconciled all 77 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and 28 [requirements](../requirements.md). The scope below includes
+29 complete subjects and both passing portions of blocked [35](prompt_35.md).
+All 30 revisions are ancestors or the tested commit itself. The producer
+prompts match those revisions. Verified report hashes, nested subjects,
+40 passing results across 28 files and 50 distinct branch and direction
+handoffs. The other 46 subjects have no reports. Only 74, 75 and 76
+are delivered among 68–77.
+
+Since the prior review, 14–18 added results and 4, 10, 11 and 75
+refreshed evidence. Rechecked the current tests where they differ from
+the original producer revisions. These are repository (4), boundaries
+(5, 8), reader (6–8), identity (10), scalar (11), selector (75) and
+runtime (76). The sensor reports and build entries now pin the corrected
+commit. Earlier measurements below keep their original revisions.
+
+#### Claims and limits
+
+| Requirements | Verified behavior | Open work |
+| --- | --- | --- |
+| R001, R011, R024 | C++17 core without exceptions or RTTI. Files and callbacks work without a driver. The region adapter is optional. Installed, unpacked and disabled clients are covered below. | Candidate distribution and integrated CI remain open. |
+| R002, R003, R014 | Bounded LSB-first 1–64 bit fields. Raw Basic reads and writes preserve 14/15/5/6/24 bits for manufacturer, model, letter, version and serial. [Ordinary identity](prompt_10.md) requires starts 17–16381, reports six non-letter codes and accepts A–Z for new letters. | No registration, authentication, permission or calibration admission. |
+| R004, R005, R017, R021, R023 | Simple pages carry 31 data bytes and one inverse sum. Plan whole pages, spare bits and bytes. Check every page before extraction. Combined register and page use one sum over eight register bytes and 31 payload bytes. Both mappings work in both directions. | A matching sum cannot detect balanced changes or establish register lock, pairing or provenance. OTP, general sizing and multiple nodes remain open. |
+| R006, R007, R009, R018, R020 | Raw stops at 14 for special starts, 64 for Basic alone, 66 for selectors 1–3 and 74 for selector 0 and an eight-bit ID. [Internal framing](prompt_75.md) handles owner and ID widths from selected definitions, closure and bounded text. [Traversal](prompt_76.md) checks assignment, order, alignment and budgets. | Unknown extents stop traversal. No guessing, fresh opaque write, extended zero, user association or special-start body. No other edition dispatch. |
+| R006, R008, R010 | [Field rules](prompt_74.md#scope-of-the-binding) cover integers, dates, Single, linear and geometric scales, lists, bit fields, fixed and counted text and unit modes 0–3. The sensor matrix below covers read and fresh write. | IDs 25–29, 32 and 34–43 remain open, including all calibration templates. No TDL compiler, general editor or proprietary definition claim. |
+| R012, R013, R016, R022 | Bounded transfers check extent, count, cancellation and ownership. [Simulated region](prompt_39.md) requires matching captures, cleanup and final validation. Errors withhold the view. Scratch may change. | No physical driver, durable backup, device write, recovery, Class 1, Class 2, maintenance or multi-node evidence. |
+| R015, R019, R026, R027 | Checked 15 [publications](../../data/standards.json), 11 tags, all 19 [template entries](../templates.md), 16 sensor budgets, 45 [coverage entries](../../data/coverage.json) and 142 [claims](../../data/evidence.json). These include 23 regressions, three builds, 50 members, four exclusions and 62 gaps. | Of 20 common topics only framing has a source review. No 1451.0 envelope, class, profile or association codec. |
+| R025, R028 | Bounded raw dump and logical file inspection, comparison, unchanged export, expiring read-only projection, local snapshots and copied remote display facts. | Named containers, semantic port projection, writeback and product integration remain open. |
+
+Rechecked opening pages and identifiers of 14 available base texts,
+including all tagged editions. The [edition matrix](prompt_55.md#edition-and-profile-exclusions)
+and [input ledger](../prompts/PROGRESS.md#external-inputs) distinguish
+access from implementation. IEEE 21451-001-2017 is missing. Obtain the
+exact companion text for its review. No correction set was established
+that changes these cases. Repeat the [corrections check](../ieee1451-4.md#referenced-editions-and-corrections)
+with publisher records and any applicable text before extending the
+claim. The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+identifies the edition. Only original notes and synthetic data are shared.
+
+#### Sensor branch and field checks
+
+Used IEEE 1451.4-2004, 5.1.1–5.1.2, 6.2.2, 6.3.1, 6.5,
+7.2–7.4, Table 6, A.2, Tables A.7, A.8, A.10, A.22 and A.5
+(pp. 191–207 and 215–223). Compared all 276 endpoint declarations
+(46 pairs per sensor) with ISO/IEC/IEEE 21451-4:2010 and the independent
+worksheets. Code 28 uses kg/m³ from the properties and A.22. Codes
+46–63 are undefined. ISO still needs paired positive and malformed
+fixtures. See [the reconstruction](prompt_18.md#independent-reconstruction)
+for field offsets, widths, access and disputed labels.
+
+| ID | Choices in each direction | Bits including closure | Ordinary cases |
+| --- | --- | --- | ---: |
+| [33](prompt_15.md) | Quarter, half or full bridge. Output in V/V at 0.001 or 0.000000025 steps or Single. Element resistance, response and excitation. | 278, 294, 320 | 414 |
+| [31](prompt_16.md) | Assigned 4 and 20 mA or two Singles in A. Loop compliance or external DC or bipolar DC supply and draw. The extra AC label has no one-bit encoding. | 227, 243, 291, 307 | 276 |
+| [30](prompt_17.md) | Assigned 0–10 or ±10 V, 20 mV steps from −20.48 through 20.44 V or Single. DC or AC coupling, impedance and response. No supply or DC, bipolar DC or AC RMS with draw. | 223, 245, 258, 280, 287, 322 | 1,472 |
+
+Independently checked the 47 ordinary base rows. With w bits per stored
+endpoint and p equal to one for external power, lengths are 256 + 2w,
+227 + 2w + 16p and 223 + 2w + 35p respectively. Verified the selector
+at bit 64, the eight-bit ID at 66 and three closing ones. Subtract
+77 bits from each total to get the body length.
+All 2,162 ordinary combinations agree in both directions, including
+physical endpoints, date, initials, interval and location. The producer
+tests also cover limits, missing values, short buffers, precision errors
+and 12,958 shorter extents per direction. Unknown enumeration codes
+remain distinguishable from undefined branches. No implied right to
+program stored CAL or USR fields.
+
+The [same caller](../../tests/test_sensor_audit.cpp) links either
+[33 alone or all three](../../tests/sensor_selection.cpp). All 414
+bridge traces match. Initial 30 and 31 stay opaque at 74 in the small
+link. Removing repeated Basic and intermediate closing bits from rows
+5, 2 and 23 gives 683 bits with bodies at 74, 301 and 477. Omitting 31
+or substituting unknown ID 127 stops at 301. Bad final measurand 46
+fails at 477 with opaque tail from 467. Cutting at 679 reports 669.
+Only inspection retains earlier valid sections. Complete decode, measure
+and writes preserve published outputs on failure under [D063](../decisions.md).
+See the [negative cases](prompt_18.md#retained-cross-checks) for disabled
+branches, wrong editions and all eight final alignments.
+
+#### Four required checks and consumer changes
+
+- **[Storage](prompt_44.md) passed.** Replayed [routes](../../tests/test_storage_routes.cpp)
+  through RAM, file and callback. Separately padded the nine bridge
+  rows to fit 128 and 512 physical bytes, forming checksums per page.
+  Limited each callback to 17 bytes.
+  For the six that fit, used an eight-byte register and one page. Checked
+  51 paths, 369 injected source changes and 24 damaged mappings.
+  With row 5 at 294 bits, repeat using chunks 1, 7, 32 and 63.
+  First two page checks are C4 and 39, combined register check FD.
+  Across 12 paths including files, RAM and register, verified 773
+  replacement stops, 3,528 short extents, 132 refusals of unsupported
+  tags including unspecified, and expired views. Capacity affects
+  planning and callback count. It cannot identify a chip.
+- **[Editions](prompt_55.md) passed.** Ran 1,316 CLI checks. Use
+  `teds_inspect inspect --source FILE --layout LAYOUT --edition TAG --bits N --synthetic`
+  on the 47 ordinary rows both as logical bytes and as four pages over
+  124 zero-extended bytes. The 94 full 2004 inputs exit 4 at bit 74.
+  Setting the first body choice to 63 on each logical row leaves the
+  prefix unchanged. Limiting to 73 bits reports truncation at 66
+  (field 6, exit 3). The ten other tags give 940 unsupported results
+  with no fields. All 94 exports are byte-exact. Changing the last
+  physical byte to one reports page 3 and exit 5 in all 47 cases.
+- **[Packaging](prompt_56.md) passed locally.** [Ten clients](../../tests/consumers.cmake)
+  cover subdirectory, direct sources, install, disabled, logical,
+  region, three installed sensors and remote receiver. Checked 30 GCC
+  maps and defined symbols. Basic uses BasicTEDS, BitStream and StorageImage.
+  Prefix adds Prefix, capture adds ReadSource and simulated region adds
+  Region. Each isolated sensor uses BasicIdentity, BasicTEDS, BitStream,
+  Descriptor, Scalar, ScalarBinding, Sections and SelectorBinding plus
+  its own definition. The combined client selects all three. Generic
+  descriptor use also pulls the shared binding. No extra production
+  tables, copied consumer parser or implicit driver found.
+- **[Consumer handoff](prompt_60.md) passed locally.** Compared CLI
+  and port results for four prefix and four mapping diagnostics.
+  Rechecked late completion, replacement, stale session and local
+  versus remote lifetime. Remote links no TEDS objects. The [raw
+  projection](prompt_54.md) stays independent of selected sensors.
+  Rechecked all 16 [peer paths](../prompts/SOURCE_MAP.md) read-only.
+  AT21CS11 and TMP1x2 paths matched the references. Four TMP11x
+  files and OneWireEEPROM profile, architecture and integration
+  material differed from the stage 1 pins.
+  At `37d4639d83c93e64cdb08777f0756b6558bb89ae` the sibling's
+  `tests/test_ds2431_read.cpp` lines 280–288 expect an original
+  DS24B33 read to return `UnsupportedProfile` before traffic.
+  Neither that revision nor the later `2c74a017` supplies the two-profile
+  pin required by 40. No sibling was built or changed.
+
+#### Verification on the corrected sources
+
+Used Windows, Python 3.12.10, Ninja 1.12.1, CMake 4.0.1 and
+Doxygen 1.13.2. Repeat the [stage 14 configurations](prompt_14.md#local-reproduction)
+with the GCC command block in [the earlier run](#reproduction-and-consumer-substitutions).
+Use a new host archive directory `build-audit67/packed67`. Repeat GCC
+without `TEDS_BUILD_ONEWIRE_ADAPTER` in a separate build directory.
+The checkout and archive checks used the actual corrected files.
+Rebuilt and repeated Release CTest on the commit. The 71 inputs
+matched the unpacked host tree and the component apart from the
+checked manifest serialization.
+
+| Check | Local result |
+| --- | --- |
+| GCC 15.1.0 Release | PASS 30/30 with adapter and examples, 28/28 without adapter |
+| LLVM-MinGW 23.1.8 Release | PASS 30/30 x86-64 and 30/30 i686 including four-byte size_t |
+| LLVM-MinGW Debug ASan and UBSan | PASS 26/26, no examples and excluding the separately tested consumers per CI |
+| `python -B tests/check_bridge_vectors.py`, `python -B tests/check_current_loop_vectors.py`, `python -B tests/check_voltage_vectors.py` | PASS. Also ran all three examples. Body and complete bits were 217/294, 150/227 and 203/280. Basic reported model 9029, serial 11259375, 40 logical and 84 free bytes. |
+| [Repository, runner, prompt and Git checks](../prompts/VERIFICATION.md#plan-documentation-and-package-inventory) | PASS including 802 synthetic checks, `python -B scripts/generate_version.py --check` and `doxygen tests/Doxyfile` |
+| [Host package](../../tests/test_distribution.py) | PASS 71 members, SHA-256 `7c5884cb9048fce19244575dc585bf350645da92385610e8b2a181318162cd68` |
+| PlatformIO Core 6.1.19 | PASS 71 members and unpacked native client, SHA-256 `bb2202f260bb602306423c02145e44dc9ae72ea3d68558a7c1d7843cd6bb70a9` |
+| ESP-IDF 6.1.1 at `051e4c4eb20346e043cdd47bc388fde75ff8af63`, component manager 3.1.3 | PASS 71 members, SHA-256 `8e90e43fe45449fd7c51c7d8e19bb1b54c826fef36b7b7746564dcdd69d339a4` |
+
+Digests identify these runs. Use [the package commands](prompt_15.md#target-and-distribution-evidence)
+with a fresh short SDK path. Run `python -B tests/test_distribution.py`
+and in the activated SDK `python -B tests/test_distribution.py --component B`.
+Set T to esp32s2, esp32s3, esp32p4 and esp32s31. The unpacked IDF raw
+client linked for each. The binaries were 124704, 153360, 170272
+and 153008 bytes respectively. `scripts/pio.cmd run -d examples/consumer -e esp32s3 -j 4`
+linked the checkout at platform 55.3.311, Arduino 3.3.11, 21,584 RAM
+and 281,961 flash bytes. Target `nm -C --defined-only` found
+`inspectPrefixBits` and `decodePagedImage` and no sensor or driver
+in these five links.
+
+Repeated the [disposable IDF client procedure](prompt_15.md#target-and-distribution-evidence)
+using each packaged sensor example. Rename the copied `main` to
+`checkSensor` and call it from `app_main`. All 12 links passed.
+Each ELF defines only its selected sensor's measure, encode, decode
+and definition symbols from the three sets. None pulls a chip driver.
+The following sizes are application binary bytes for these builds.
+
+| Packaged example | S2 | S3 | P4 | S31 |
+| --- | ---: | ---: | ---: | ---: |
+| Bridge 33 | 170352 | 199472 | 222160 | 202704 |
+| Current-loop 31 | 171392 | 200512 | 224048 | 204528 |
+| Voltage 30 | 172272 | 201408 | 225040 | 205536 |
+
+Repacked after committing the fixes. Each check again matched all
+71 member paths and expected bytes. The two extracted host trees and
+the two component trees were pairwise byte-identical. Archive timestamps
+can differ. The second host, PlatformIO and component SHA-256 values
+respectively were
+`acd30b37785c0238d718a769784785830839e51b4969e02b6413209ed421db71`,
+`8fbe9a1594d7977ba1abcc3663298e255de4961fde2d220c514e9b28462cc6a7`
+and `46af8b1a142e7795f502040a84738bce691084024190117fba416ad3aceafe76`.
+The isolated PlatformIO native client passed again.
+
+Repeated five [stage 17 target cases](prompt_17.md#distribution-and-targets)
+with GCC 15.2.0. Inspected RV32 executables and Xtensa S3 relocatable links.
+Only RV32 ran in Unicorn 2.1.4 with pyelftools 0.32. A raw 74-bit caller
+saw ID 30. For voltage row i use current i modulo 6 and bridge i modulo
+9. All six orders passed for 192 chains and 576 single omissions.
+Checked the three example print arguments and sampled stack drops to
+the first print call from SP 0x100000. Bridge used 9,152 bytes,
+current 9,168 and voltage 9,568. These include the caller. The earlier
+[57 resource measurements](prompt_57.md), [74 arithmetic checks](prompt_74.md),
+[14 mixed-mode links](prompt_14.md#target-and-link-evidence) and
+[15](prompt_15.md), [16](prompt_16.md), [17](prompt_17.md) and
+[18](prompt_18.md) target matrices remain specific to their builds.
+No hardware ran.
+
+**Remote CI unavailable.** The foundation workflow was manually disabled
+and the owner deferred remote runs. No 61 or 71 report exists. Earlier
+[workflow results](../verification.md) describe their own revisions.
+See [next action](#next-action) for the Linux, candidate, independent
+and physical checks.
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "35f661e2d6a0c8dc3673c309ec26b367bbfde1eba4a3ede65c268d5c8f2c300d"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "c399b24156a81d61da0f617a2095a5a49276697c8f34be3cf53debcc5c456f53"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
+    "10": {"revision": "6a449979e5635583e2f00f28eae838fffba8dabd", "sha256": "d430b8316ab71e149e64f11a568e79dfe4f5950d8afbf477ebea353d2b4a9a5c"},
+    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "19514fccc1428f09d1a955d7d5b789e299ff2caba4355426b094090fc814764e"},
+    "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
+    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"},
+    "14": {"revision": "eb8721782004b18ec3d6efac5221802e7686f427", "sha256": "cd1e00c3f4c7892780bb4b48f22ef8cd5c6899513d5f3b6498554dcf115d020a"},
+    "15": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "fd8ee0364aa8d3eca4149dfce3d0913bf25aa10cb75cd55315c91f67004efb93"},
+    "16": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "2a68d8ece3ffc1da10ddac615bd1e84b88ebc64e1ddd606a7eb0c29b7ca6c4f3"},
+    "17": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "06b19a785814a82aad8de9a0b1c511536146bf462e81d92df01683aeb686e6ee"},
+    "18": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "971b2a46d1ccef23ba9509cc90aea09fa4f529bd42451bf63a2b097a3691d38d"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
+    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.py", "sha256": "29127079c6f4d9c2a09c877d0f0f83312dbacf3bef72cb799ce52dce7b760aa1"}
+  },
+  "exclusions": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stage 35 has raw dumps and logical images only. Named virtual containers need a specification and an independent sample.",
+    "IEEE 1451.4-2004 only. IDs 25-29, 32 and 34-43, TDL, private definitions, general sizing and edits, other publication codecs and correction sets remain open.",
+    "No reviewed driver for both chip profiles, verified register state, multi-node assembly, maintenance, recovery or draft support.",
+    "No independent editor exchange, physical campaign, downstream approval, candidate distribution or integrated CI verdict."
+  ]
+}
+~~~
+
+~~~template-handoffs
+[
+  {"template": 33, "branch": "precision-0", "direction": "decode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-0", "direction": "encode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "decode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "encode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "decode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "encode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 31, "branch": "fixed-loop", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-loop", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"}
+]
+~~~
+
+### Earlier reviews through stage 76
+
+The following results describe their own revisions and feature sets.
+The local verdict above supersedes them for the current subset.
 
 ### Runtime audit
 
@@ -1171,6 +1488,75 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### First sensor review
+
+Three read-only reviews ran in parallel. One traced original
+publications, fixtures, declarations and open claims. One exercised
+runtime arithmetic, bounds and failure outputs. One checked packaging,
+link selection, evidence dependencies and consumer scope. Reproduced
+the findings on the original code and compared the revised diff,
+test outputs, maps and report references. The following changes were
+verified locally.
+
+- **Bridge rounding.** The [shared conversion](../../src/SensorRecord.h)
+  used a fused product and sum to correct double rounding on x87.
+  Under the [stage 14 unfused probe](prompt_14.md#local-reproduction)
+  it lost the low bit for code 3962 at bit 146 in bridge row 5.
+  −6450950 / 10⁹ became `-0x1.a6c4fb47339b4p-8` instead of
+  `-0x1.a6c4fb47339b3p-8`. A nearby write chose 6660 for
+  `-0x1.a259260c03438p-8` instead of 6661. The revised x87 path
+  splits the quotient into 27 and at most 26 significant bits.
+  Multiplying each by the 21 significant bits of 10⁹ is exact.
+  No API, descriptor or wire layout changed. Retained both checks
+  in [rounding](../../tests/test_bridge_33.cpp).
+- **Arithmetic retest.** On MinGW compile the command below and run
+  its result. Repeat with `-mfpmath=sse` and both variants without
+  the wrapper file, linker option or `-fno-builtin-fma`. All passed.
+  The original failure required the simulated unfused library on x87.
+  Independently compare every usable fine code k with the Python
+  expression `(-6550000 + 25*k) / 1000000000`. Mismatches fell from
+  21,422 to zero over 524,287 values. Use SSE binary64 endpoints for
+  both bridge scales, element resistance, supply and voltage. Compare
+  the nearest double to each extended midpoint and both adjacent
+  doubles, breaking true ties toward even. Across 2,373,090 requests
+  the unfused x87 errors fell from 14,642 to zero.
+- **Evidence drift.** Replacing any one of the three example sources
+  or generators with a no-op previously left the evidence valid.
+  [The checker](../../scripts/check_evidence.py) now includes the
+  example sources in the native build and each worksheet generator
+  with its executable test. A changed example invalidates only the
+  native build. A generator change invalidates both directions of
+  its own member (6, 12 or 32 rows). Repeated these mutations and
+  [catalogue regressions](../../tests/test_repository.py) across the
+  eleven synthetic states. Refreshed the affected digests and the
+  [foundation test reference](prompt_4.md).
+- **Contracts and scope.** The encoders read and update partial bytes.
+  Documented initialized disjoint buffers in all three headers and
+  [examples](../../examples/README.md). Updated the [change log](../../CHANGELOG.md),
+  [consumer paths](../peer-api.md), [budget](../teds-memory-budget.md)
+  and [archive inventory](../tooling-plan.md#archive-boundary).
+  Removed stale limits on implemented paths and retained exclusions
+  for unresolved selectors, termination, editor and physical claims.
+- **Additional checks.** Independently reviewed 87 ordinary, limit and
+  negative rows against the source listings and reconstructed the ordinary
+  lengths separately. For the public caller use MT19937 seed 11567
+  and cycle IDs 30, 31 and 33 for 10,000 rows each. Draw precision
+  modulo 4, 2 or 3 respectively, then quantity modulo 46 and power
+  modulo 2. Fill 96 bytes from the low bytes of successive draws.
+  Set manufacturer to 17 plus a draw modulo 16,365 and letter to
+  1 plus a draw modulo 26. Set selector 0, ID, quantity, precision and applicable
+  power. Place the closure by field widths and use one draw modulo
+  300 for the user bit count. All reads succeeded. 25,912 fresh
+  writes reproduced the prefix, cleared user bits and preserved
+  guards. The other 4,088 requests had unknown or non-finite fields
+  and failed without changing the destination. These stress checks
+  supplement the independent worksheets.
+
+~~~powershell
+g++ -std=c++17 -O2 -mfpmath=387 -Iinclude -Isrc -Ibuild-audit67 -fno-builtin-fma '-Wl,--wrap=fma' tests/test_bridge_33.cpp src/Bridge33.cpp src/Scalar.cpp build-14gcc/unfused.cpp build-audit67/libteds.a -o build-audit67/bridge-387-wrap.exe
+./build-audit67/bridge-387-wrap.exe
+~~~
+
 ### Runtime review
 
 Three read-only reviews ran in parallel on 2026-12-26. The source and
@@ -1794,11 +2180,6 @@ do not cover every such input.
 
 ## Next action
 
-Review the new [mixed-mode results](prompt_14.md), producer retests
-and caller links on the synchronized revision. Repeat the four minimum
-checks with fresh independent reviews. Include the RV32 results and
-separate them from current product or physical evidence.
-
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
 [audit scope](index.md#audit-scope). Use
@@ -1807,15 +2188,23 @@ Recheck affected consumers in producer order and rebuild the
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
   The matrix records access and missing Basic semantics at `06515c79`.
-  Current access is in the ledger. The internal bindings now use
-  stage 10 identity. Recheck 43, 54, 55, 57 and 60 when binding semantic
-  fields, including warnings and raw-only builds. Recheck
+  Current access is in the ledger. Stage 19 needs independent
+  Template 40 expectations for counts, units, domain and precision
+  before the next calibration delivery. Stage 10 identity and the
+  selected 30, 31 and 33 record paths now work. Recheck 43, 54, 55,
+  57 and 60 when binding semantic fields, including warnings, exact
+  handoffs and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
-  Test each definition alone and omitted, both
-  directions per branch. Include reviewed TDL files for 23–24.
-  Recheck 18, 22, 30 and 31–34. For 35 supply the named specification
-  and independent sample. Repeat truncation, conflict and export tests.
-  Retest POSIX aliases and interrupted output on Linux.
+  Test each definition alone and omitted, both directions per branch.
+  Include reviewed TDL files for 23–24. Stage 77 requires the
+  [2024 framing and topology inputs](../prompts/77_common-2024-topology.md)
+  and an accepted envelope from 45.
+  Repeat 18 on changed sensor inputs. Check 22, 30 and 31–34.
+  For 35 supply the named specification and independent sample.
+  Repeat truncation, conflict and export tests. Linux and WSL were
+  unavailable here. On a Linux host build Release with the adapter
+  and run `ctest --test-dir build -R teds_inspector --output-on-failure --no-tests=error`
+  for POSIX aliases and interrupted output.
 - **Storage and interfaces.** Use the [storage prerequisites](prompt_44.md#next-action)
   for 36–38, 40–42, 68–69 and 72–73. No reviewed chip access pin
   exists. After transport tests on one driver commit, repeat 56 and

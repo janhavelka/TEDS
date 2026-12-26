@@ -4,12 +4,22 @@
 | --- | --- |
 | Stage | 18 |
 | Status | COMPLETE |
-| Revision | e12aa030933b7070386658f31876270a4ecd0699 |
+| Revision | 56e40fd81c0180448569e9f053acd78d75aa63ad |
 | Outputs | `audit-first-sensors` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Retest at 56e40fd, 2026-12-26
+
+[Stage 67](prompt_67.md) rechecked all 50 handoffs at the corrected
+revision. The three producer suites, two-catalogue comparison and
+chain test passed. The bridge suite includes code 3962 at bit 146
+with the correct binary64 value on x87. The fixtures and branch
+groups are unchanged. The current scope and handoffs appear below.
+
+### Original audit at e12aa030
 
 **Local verdict, 2026-12-26.** Accept both directions for the 25 reviewed
 IEEE 1451.4-2004 branch groups in [15](prompt_15.md), [16](prompt_16.md)
@@ -19,14 +29,10 @@ The audit corrected two verification gaps in the catalogue checks.
 The library still has 16 planned IDs. Editor and physical evidence remain open.
 
 Started on synchronized main at `3350114bb8384fc89bd1763a8d96d7d6409be9b6`.
-All three reports pin `bf27959dcf7815589e050356e389cd89ff69f1a0`.
+All three reports then pinned `bf27959dcf7815589e050356e389cd89ff69f1a0`.
 Compared that tree with the starting tree and checked the producer
 paths, fixture hashes and [claims](../../data/evidence.json). Only
-evidence changed between these two revisions. The report header pins
-the tested audit changes. The final evidence checkpoint follows it.
-
-[Stage 67](prompt_67.md) refreshed the bridge test digest after
-adding a fine-scale rounding case to the existing worksheet test.
+evidence changed between these two revisions. The original audit tested `e12aa030`.
 
 ### Independent reconstruction
 
@@ -166,9 +172,9 @@ No new producer or catalogue promotion.
 ~~~audit-scope
 {
   "subjects": {
-    "15": {"revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "sha256": "a138e3b7d1c72eb311c07ea432417b742d6bdf553cc7b8e0fa6848245f77ec96"},
-    "16": {"revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "sha256": "76d8903873316428bdd31eab5176b0bb00d24a57fdf1e97eacce90d4db93a995"},
-    "17": {"revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "sha256": "94fdd6f0156753350dd287f228c53de143fb669ab591540089d7631840fca160"}
+    "15": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "fd8ee0364aa8d3eca4149dfce3d0913bf25aa10cb75cd55315c91f67004efb93"},
+    "16": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "2a68d8ece3ffc1da10ddac615bd1e84b88ebc64e1ddd606a7eb0c29b7ca6c4f3"},
+    "17": {"revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "sha256": "06b19a785814a82aad8de9a0b1c511536146bf462e81d92df01683aeb686e6ee"}
   },
   "checks": {
     "bridge": {"result": "PASS", "path": "tests/test_bridge_33.cpp", "sha256": "334682cc73793329354f6ba793652f56af8ab4378ee4088fd1504ce765f48c6b"},
@@ -185,56 +191,56 @@ No new producer or catalogue promotion.
 
 ~~~template-handoffs
 [
-  {"template": 33, "branch": "precision-0", "direction": "decode", "producer": 15, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template": 33, "branch": "precision-0", "direction": "encode", "producer": 15, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template": 33, "branch": "precision-1", "direction": "decode", "producer": 15, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template": 33, "branch": "precision-1", "direction": "encode", "producer": 15, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template": 33, "branch": "precision-2", "direction": "decode", "producer": 15, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template": 33, "branch": "precision-2", "direction": "encode", "producer": 15, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template": 31, "branch": "fixed-loop", "direction": "decode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "fixed-loop", "direction": "encode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "fixed-dc", "direction": "decode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "fixed-dc", "direction": "encode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "fixed-bipolar", "direction": "decode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "fixed-bipolar", "direction": "encode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "single-loop", "direction": "decode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "single-loop", "direction": "encode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "single-dc", "direction": "decode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "single-dc", "direction": "encode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "single-bipolar", "direction": "decode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 31, "branch": "single-bipolar", "direction": "encode", "producer": 16, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template": 30, "branch": "zero-ten-none", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-none", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-dc", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-dc", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-bipolar", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-bipolar", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-ac", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "zero-ten-ac", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-none", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-none", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-dc", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-dc", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-ac", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "bipolar-ten-ac", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-none", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-none", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-dc", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-dc", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-bipolar", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-bipolar", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-ac", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "stepped-ac", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-none", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-none", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-dc", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-dc", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-bipolar", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-bipolar", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-ac", "direction": "decode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
-  {"template": 30, "branch": "single-ac", "direction": "encode", "producer": 17, "revision": "bf27959dcf7815589e050356e389cd89ff69f1a0", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"}
+  {"template": 33, "branch": "precision-0", "direction": "decode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-0", "direction": "encode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "decode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "encode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "decode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "encode", "producer": 15, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 31, "branch": "fixed-loop", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-loop", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "decode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "encode", "producer": 16, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "decode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "encode", "producer": 17, "revision": "56e40fd81c0180448569e9f053acd78d75aa63ad", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"}
 ]
 ~~~
 
