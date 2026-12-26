@@ -4,7 +4,7 @@ These are original MIT inputs for the [mixed-mode audit](../../prompts/14_audit-
 An offline CPython 3.12.10 calculation on 2026-12-26 used the
 [reviewed rules](../mixed-mode-evidence.md) and two new synthetic
 definitions. No library, test generator or encoder produced the expected
-bytes. Keep this version fixed. The stage remains unstarted.
+bytes. Keep this version fixed. These inputs were frozen before the audit.
 
 Use the authorized IEEE 1451.4-2004 base edition rechecked in
 [the independent review](../prompt_67.md#runtime-review) at `192358a7`.

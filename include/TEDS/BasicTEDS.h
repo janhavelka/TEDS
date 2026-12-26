@@ -85,6 +85,7 @@ struct BasicIdentity {
 
 /// Write the first 64 bits only. Supply a Chr5 code for A-Z (1..26).
 /// Reject nonordinary selectors, nonletters and width overflow with OutOfRange.
+/// For multiple field errors report the first in wire order.
 /// Null storage is InvalidArgument. Fewer than 64 writable bits or a limit
 /// beyond destination is BufferTooSmall. Never round or modify bytes on failure.
 [[nodiscard]] CodecResult encodeBasicIdentity(Edition edition, const BasicRaw& fields,

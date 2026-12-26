@@ -32,6 +32,78 @@ double stored(double value) noexcept {
     return result;
 }
 
+// Some embedded math libraries implement fma as two rounded operations.
+// Force an actual library evaluation of a product halfway between doubles.
+bool fusedProducts() noexcept {
+#ifdef FP_FAST_FMA
+    return true;
+#else
+    constexpr double eps = std::numeric_limits<double>::epsilon();
+    return std::fma(stored(1 + eps), 3.0, -3.0) == 3 * eps;
+#endif
+}
+
+// Dekker split for normalized fractions and exact indices up to 32 bits.
+// Neither the split nor the low product can overflow or underflow here.
+double productError(double a, double b, double product) noexcept {
+    const auto high = [](double x) {
+        constexpr int half = (std::numeric_limits<double>::digits + 1) / 2;
+        const double t = stored(x * (std::ldexp(1.0, half) + 1));
+        return stored(t - stored(t - x));
+    };
+    const double ah = high(a), al = a - ah;
+    const double bh = high(b), bl = b - bh;
+    return ((stored(ah * bh) - product + ah * bl) + al * bh) + al * bl;
+}
+
+// Recover the low part of a rounded difference (FastTwoSum with the
+// larger-magnitude term first). Distinct distances can round to a false tie.
+double residual(double a, double b, double difference) noexcept {
+    return std::abs(a) >= std::abs(b) ? stored(a - difference) - b
+                                      : a - stored(difference + b);
+}
+
+// Round a + b, using any remaining low part only to break ties. On x87
+// an extended intermediate can also put the result just past a midpoint.
+double roundedSum(double a, double b, double rest = 0) noexcept {
+    const double result = stored(a + b);
+    const double lost = residual(a, -b, result);
+    if (lost == 0) return result;
+    const double other = stored(result + 2 * lost);
+    const double gap = other - result;
+    const bool farther = (lost > 0 && rest > 0) || (lost < 0 && rest < 0);
+    if (std::abs(gap) < 2 * std::abs(lost) || (gap == 2 * lost && farther)) return other;
+    return result;
+}
+
+double linearValue(double step, double index, double start) noexcept {
+    if (index == 0 || fusedProducts()) return std::fma(step, index, start);
+
+    // Keep headroom for cancellation even when step * index alone overflows.
+    // Retain the sign of a tiny addend that can still break a halfway tie.
+    int exponent{};
+    const double fraction = std::frexp(step, &exponent);
+    const double product = stored(fraction * index);
+    const double error = productError(fraction, index, product);
+    // At most 32 index bits and two more bits of headroom for the sum.
+    const bool large = exponent > std::numeric_limits<double>::max_exponent - 34 ||
+                       std::abs(start) > std::numeric_limits<double>::max() / 4;
+    const int shift = large ? 2 : 0;
+    const double p = std::ldexp(product, exponent - shift);
+    if (!std::isfinite(p)) return p;
+    const double e = std::ldexp(error, exponent - shift);
+    double z = std::ldexp(start, -shift);
+    if (z == 0 && start != 0) z = start;
+
+    // Sum p + z + e. Only a halfway final sum needs the last residual.
+    const double sum = stored(p + z);
+    if (!std::isfinite(sum)) return sum;
+    const double tail = residual(p, -z, sum);
+    const double correction = stored(tail + e);
+    const double rest = residual(tail, -e, correction);
+    return std::ldexp(roundedSum(sum, correction, rest), shift);
+}
+
 // Positive finite binary32 codes are ordered by magnitude. Decode using
 // integer fields so even a signaling NaN never enters a float register.
 constexpr std::uint64_t signBit = 0x80000000u;
@@ -54,11 +126,12 @@ Factor factor(double value) noexcept {
 
 Factor multiply(Factor a, Factor b) noexcept {
     const double product = stored(a.fraction * b.fraction);
-    const double error = std::fma(a.fraction, b.fraction, -product) +
-                         (a.fraction * b.error + b.fraction * a.error);
+    const double low = fusedProducts() ? std::fma(a.fraction, b.fraction, -product)
+                                       : productError(a.fraction, b.fraction, product);
+    const double error = low + (a.fraction * b.error + b.fraction * a.error);
     // Round the sum once. An x87 addition followed by a double store
     // can round a finite endpoint up to the overflow midpoint.
-    const double sum = std::fma(1.0, product, error);
+    const double sum = roundedSum(product, error);
     auto result = factor(sum);
     result.error = std::ldexp(error - stored(sum - product), -static_cast<int>(result.exponent));
     result.exponent += a.exponent + b.exponent;
@@ -89,7 +162,7 @@ double decoded(Field field, std::uint64_t code) noexcept {
     }
     const double index = static_cast<double>(code);
     if (field.format == Format::Linear)
-        return std::fma(field.increment, index, field.start);
+        return linearValue(field.increment, index, field.start);
     if (!code) return field.start;
     // Keep a margin of one binary exponent for both the unscaled
     // power and the final product. A rounded power can change whether
@@ -144,13 +217,6 @@ Status checkField(Field field) noexcept {
 namespace {
 bool excluded(Field field, std::uint64_t code) noexcept {
     return field.excludeMax && code == mask(field.width);
-}
-
-// Recover the low part of a rounded difference (FastTwoSum with the
-// larger-magnitude term first). Distinct distances can round to a false tie.
-double residual(double a, double b, double difference) noexcept {
-    return std::abs(a) >= std::abs(b) ? stored(a - difference) - b
-                                      : a - stored(difference + b);
 }
 
 std::uint64_t nearest(Field field, double value) noexcept {
@@ -251,7 +317,7 @@ Status encodeReal(Field field, double value, Scalar& out) noexcept {
     }
     // Round the reported error once even when x87 evaluates a plain
     // subtraction at extended precision before storing the double.
-    out = {code, field.unit, State::Numeric, 0, real, std::fma(1.0, real, -value)};
+    out = {code, field.unit, State::Numeric, 0, real, roundedSum(real, -value)};
     return Status::Ok;
 }
 

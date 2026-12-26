@@ -11,6 +11,13 @@
 
 ## Evidence
 
+### Retest on 2026-12-26
+
+Ordinary writes now report width and letter errors in wire order.
+[Stage 14](prompt_14.md) records the correction and rerun. The passing
+result below pins the extended test. Earlier receipts apply to their
+original revisions.
+
 ### Phase d acceptance
 
 On 2026-12-26 the six paths and title in request `20261226-123704`
@@ -22,7 +29,7 @@ The closure changes cover this report, its index and the progress ledger.
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "d50f2cd17f58b3bd5dd7f4575f72e8876451e8141e4324bac3b2981042367f34"}
 }
 ~~~
 

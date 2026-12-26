@@ -1497,7 +1497,7 @@
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "a8d9e14ff232ddbf3f9ff0b81b4270f0e09d4313da29713fd39bd7dda07c3902"
+      "review_sha256": "b0f4f4b887c4240b72772306e295030e635db45f2ea5b0d2121dc49fada76d73"
     },
     {
       "edition": "project",
@@ -1526,7 +1526,7 @@
         "test": "tests/test_projection.cpp",
         "fixture": "tests/test_projection.cpp"
       },
-      "review_sha256": "3196c5777ef26932d894aa1fb9ee90093c4a5b4b8c440e660c0b2260f0b77749"
+      "review_sha256": "9273683137b404a3fef8aa905727668fe2760fc037752cb2cd8f6b252a134378"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1684,7 +1684,7 @@
         "test": "tests/test_scalar.cpp",
         "fixture": "tests/test_scalar.cpp"
       },
-      "review_sha256": "10c595c4040fef64cb5116de771290e6b86af16468ed63bac5b62228571f133c"
+      "review_sha256": "5ad62ac607e795ad19eb8b2799932498829004a269cd9ec38ddf46241cbf9e02"
     },
     {
       "edition": "project",
@@ -1738,7 +1738,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "2cb379278f650b3cb28e1aec2a7bb7b83140949c93298fc57f7cc0f378e1d19c"
+      "review_sha256": "dfb72f27a8c1f13973e35f56cfafbe4afc570182225f5409d3a2aa5ad764bce0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1767,7 +1767,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "4f37f409107022cc380a8e91b13338989fc5d6fed71e385561d81adba5fec332"
+      "review_sha256": "1a4b13d6a36fb52426e6bdb09131bac6f4a5390f0f9b9742e88337f13d012205"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1794,7 +1794,7 @@
         "test": "tests/test_identity.cpp",
         "fixture": "tests/fixtures/basic-identity-v1.json"
       },
-      "review_sha256": "b17d2f38d9357457e57ad55b38aebfe4b62f9c0f9e74260614a2863c05ff2a0c"
+      "review_sha256": "af51339cd25baa3e5b96cbb3543657e3f48a4b4468e56288f2a3035e92e295bc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1821,7 +1821,7 @@
         "test": "tests/test_scalar_binding.cpp",
         "fixture": "tests/fixtures/scalar-binding-v1.json"
       },
-      "review_sha256": "a6e6b5ba12139d70a6bf19b2704b0d47696dabe55d6e45ab0846cced8f0afbea"
+      "review_sha256": "27eb3011059b714146607d958035265b1afdd9cbcb4414db7327b39a7391a54d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1848,7 +1848,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "a7dbbf40ed9618b3aba8294a7e667a93d71b1cb97a238ecd995deb124c09f290"
+      "review_sha256": "c6916b6ff6d69cd85a3c9c05062e5e1ea9a91f8de5dfb64d3f138a5bfb65024e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1875,7 +1875,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "3939d597bb8455572dea57849e014dc5379b6e95075919aeb171e6a179f0b3fd"
+      "review_sha256": "407d03f08a9074ec8e45888a009bd2df96a5c9cd0fe519f78e1a956351cadc1c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2093,7 +2093,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "febcf1a081f6149fbfd9cccd6622478675f67bf9a6a82c3e283f0a62830af39c"
+      "review_sha256": "14d0f8917d86ce41f06fd00f0b1b99ae3d35925a0654316d07933e72594e7488"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2149,7 +2149,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "dcda175c835b61399a4e2d464fd5f1ab7c364b1dc999f08a67d62850994cc5cc"
+      "review_sha256": "3f23beec0cacf693e1eeaa48641700c128493c6e206067b4ac2ae03ef83e40b7"
     },
     {
       "edition": "project",
@@ -2178,7 +2178,7 @@
         "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
         "permission": "MIT"
       },
-      "review_sha256": "9ad637f6f113cbf9a99e9df4113c3c1861d2042c1b350606f1adad20a7c3bfd2"
+      "review_sha256": "b51bee3e1e396f867c434ffec2e9dbef13b2c65059f0b352bf38481a44c13902"
     },
     {
       "edition": "project",
@@ -2205,7 +2205,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "497f2f6dac1a7e535666e14c81852de1489365024ec40b5c0fbaa739a0747db2"
+      "review_sha256": "e6ced785f1f2980737d987f20a7854f2f13410a3d1ad86ba3b33189faf847157"
     },
     {
       "edition": "project",

@@ -238,13 +238,15 @@ struct Writer {
         if (result.status != Status::Ok) return result;
         const auto available = bits - position;
         const auto whole = available / asciiBits;
-        if (text.size > whole)
+        // Validate only reachable characters, in wire order, before a later shortage.
+        const auto reachable = std::min({text.size, whole, limits.work});
+        for (std::size_t i = 0; i < reachable; ++i)
+            if (text.data[i] > 127) return {Status::OutOfRange, position + i * asciiBits, index + i};
+        if (text.size > whole && whole <= limits.work)
             return {Status::BufferTooSmall, position + whole * asciiBits, index + whole};
         const auto groups = whole + (available % asciiBits != 0);
         if (groups > limits.work)
             return {Status::LimitExceeded, position + limits.work * asciiBits, index + limits.work};
-        for (std::size_t i = 0; i < text.size; ++i)
-            if (text.data[i] > 127) return {Status::OutOfRange, position + i * asciiBits, index + i};
         const auto status = binding::writeText(supported, scratch, bits, position,
             {binding::Alphabet::Ascii, 0, text.size}, text.data, text.size);
         if (status != Status::Ok) return fail(status);

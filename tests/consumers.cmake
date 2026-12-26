@@ -100,6 +100,9 @@ function(check_client dir program mode)
         return()
     endif()
     file(READ "${dir}/client.map" map)
+    # COFF lld prints "Prefix.cpp.obj:(.text)" without the archive name.
+    # Use the same member boundaries as GNU ld for required and forbidden objects.
+    string(REGEX REPLACE "[ \t]([A-Za-z0-9_]+\\.cpp\\.obj):\\(" " (\\1):(" map "${map}")
     execute_process(COMMAND "${NM}" -C --defined-only "${dir}/bin/${program}${SUFFIX}"
                     RESULT_VARIABLE rc OUTPUT_VARIABLE symbols)
     if(NOT rc STREQUAL "0" OR NOT symbols OR NOT map)

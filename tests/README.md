@@ -94,6 +94,14 @@ symbolic links where available.
 
 ## Bound runtime
 
+The [mixed-mode audit](test_mixed_audit.cpp) uses the separate
+[114-bit calculation](../docs/reports/inputs/mixed-audit-v1.md).
+Run `ctest --test-dir build -R teds_mixed_audit --output-on-failure --no-tests=error`.
+It checks every bit limit, including the distinction between an incomplete
+text group on read and insufficient space for a requested character on
+write. With the second owner omitted, inspection stops at 95. With a
+known width but missing ID, it stops at 99. Both retain the original.
+
 `teds_runtime_binding` uses [the independent worksheet](../docs/reports/inputs/runtime-binding-v1.md)
 and [frozen images](fixtures/runtime-binding-v1.json). The [generator](runtime_vectors.py)
 checks both input digests before emitting the test include in the build tree.

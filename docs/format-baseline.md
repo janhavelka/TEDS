@@ -162,12 +162,20 @@ infinities and NaNs as `NonFinite`. Only `Numeric` supplies a number.
 
 Real conversions require IEC 60559 arithmetic with at least 53 bits of
 double precision, round to nearest and gradual underflow. Linear decoding
-uses a fused multiply-add with a positive step. Geometric decoding uses
+uses a positive step and one final rounding. When the math library rounds
+the product before addition, split the normalized step and index, carry
+the product and addition residuals and allow cancellation before scaling
+back. The [mixed-mode audit](reports/prompt_14.md) includes tests for a
+finite sum with an overflowing intermediate product, near cancellation
+and halfway values displaced by a subnormal.
+
+Geometric decoding uses
 a positive normal start times a power of a ratio above one. When either
 the power or the scaled value approaches the upper limit of double,
 use normalized products with a separate binary exponent and a rounding
-residual. A fused operation rounds each corrected product once, including
-on x87. This takes at most 32 squaring steps. Code zero returns the start.
+residual. Recover the residual by fused multiply-add or the same split.
+Correct double rounding on x87. This takes at most 32 squaring steps.
+Code zero returns the geometric start.
 Other powers use the host power function.
 Reject non-finite endpoints, collapsed ranges and scales too fine
 for reliable separation. With more than two linear codes, require a step
@@ -179,7 +187,7 @@ An unsupported conversion returns `UnsupportedFormat`. Non-finite
 requests and scale parameters return `NonFinite`. A finite request
 outside the usable interval returns `OutOfRange`. For a successful real
 request, `error` is the decoded value minus the request in the supplied
-unit. A fused operation rounds that difference once to double precision.
+unit. Check the rounding residual when computing this difference.
 Use the raw code for exact export. Character access checks the full
 declared extent, then the index and selected code. Enumeration lookup
 returns `OutOfRange` for a missing entry and leaves the original code

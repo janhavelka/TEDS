@@ -82,7 +82,6 @@ CodecResult encodeBasicIdentity(Edition edition, const BasicRaw& fields,
     const auto status = isOrdinaryManufacturerId(edition, fields.manufacturerId, ordinary);
     if (status != Status::Ok) return {status};
     if (!ordinary) return detail::basicRangeError(0);
-    if (!isLetter(fields.versionLetterCode)) return detail::basicRangeError(2);
-    return encodeBasicRaw(edition, fields, destination);
+    return detail::writeBasic(fields, destination, isLetter(fields.versionLetterCode));
 }
 } // namespace teds::ieee1451_4

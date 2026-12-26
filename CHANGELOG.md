@@ -6,16 +6,20 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+The [previous local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
 scalar fields and record traversal with test definitions, host consumers
 and simulated storage. The standalone firmware measurements cover earlier
-raw and synthetic clients. The RV32 simulation and relocatable Xtensa S3
-build cover earlier scalar work. Production templates, candidate package
+raw and synthetic clients. The [mixed-mode audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_14.md)
+checks common traversal with independent inputs. Production templates, candidate package
 and target verification, remote CI, hardware tests, independent editor
 exchange and release remain open.
 
 ### Fixed
+
+- Preserve linear and geometric results on targets whose math library
+  rounds multiplication before addition. Report the first invalid Basic
+  field or reachable text character before later errors.
 
 - Report an unknown enumeration when a bound property has no matching
   meaning, including an empty list. Preserve its raw index for unchanged

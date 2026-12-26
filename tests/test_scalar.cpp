@@ -128,6 +128,7 @@ void scales() {
     request(geometric, 10, 2, 16, 6);
     request(geometric, 2.25, 0, 1, -1.25); // above geometric midpoint 2
     request(linear, 8, 6, 8, 0);
+    request({Format::Linear, 2, 1, false, -0.0, 1}, 0, 0, 0.0, 0);
     request(geometric, 4096, 6, 4096, 0);
     for (const Field field : {linear, geometric}) {
         const double upper = field.format == Format::Linear ? 8 : 4096;
@@ -176,10 +177,19 @@ void scales() {
                   std::numeric_limits<double>::digits == 53) {
         even.excludeMax = false;
         reject(even, even.start, Status::OutOfRange);
+        constexpr double top = 0x1.fffffffffffffp1023;
+        // A rounded product would lose one epsilon or overflow before cancellation.
+        request({Format::Linear, 2, 1, false, -3, 1 + epsilon}, 3 * epsilon, 3, 3 * epsilon, 0);
+        request({Format::Linear, 2, 1, true, -top, 0x1p1023}, 0x1p971, 2, 0x1p971, 0);
+        // Even a tiny negative addend breaks a halfway product toward the lower double.
+        constexpr double below = 0x1.8000000000001p1;
+        request({Format::Linear, 2, 1, false, -0x1p-76, 1 + epsilon}, below, 3, below, 0);
+        request({Format::Linear, 2, 1, false, -std::numeric_limits<double>::denorm_min(), 1 + epsilon},
+                below, 3, below, 0);
+
         // The exact product rounds to the largest finite binary64 value.
         // Rounding after each multiplication instead would overflow.
         Field limit{Format::Geometric, 2, 1, false, 0x1.e4869ab4dd318p-3, 0x1.04cp+342};
-        constexpr double top = 0x1.fffffffffffffp1023;
         request(limit, top, 3, top, 0);
         limit.start = std::nextafter(limit.start, infinity);
         reject(limit, top, Status::OutOfRange);

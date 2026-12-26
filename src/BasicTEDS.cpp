@@ -72,11 +72,15 @@ CodecResult encodeBasicRaw(Edition edition, const BasicRaw& fields, Buffer desti
     if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     if (!destination.data) return {Status::InvalidArgument};
     if (destination.size < basicBytes) return {Status::BufferTooSmall};
+    return detail::writeBasic(fields, destination, true);
+}
+
+CodecResult detail::writeBasic(const BasicRaw& fields, Buffer destination, bool letterAllowed) noexcept {
     std::array<std::uint8_t, basicBytes> local{};
     const std::uint64_t values[fieldCount]{fields.manufacturerId, fields.modelNumber,
         fields.versionLetterCode, fields.versionNumber, fields.serialNumber};
     for (std::size_t i = 0; i < fieldCount; ++i) {
-        if (values[i] >> widths[i]) return detail::basicRangeError(i);
+        if ((i == 2 && !letterAllowed) || (values[i] >> widths[i])) return basicRangeError(i);
     }
     for (std::size_t i = 0; i < fieldCount; ++i) {
         const auto status = writeUnsigned({local.data(), local.size()},

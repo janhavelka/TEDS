@@ -234,6 +234,12 @@ No production template or TDL parser ships here.
 
 ### Bound records
 
+The [stage 14 verdict](reports/prompt_14.md#schema-and-runtime-verdict)
+defines the reviewed subset for template authors and the host compiler.
+Check the source grammar before emitting a descriptor. In particular,
+7.3.4 restricts the repeated list of a StructArray to properties.
+The generic machine's nesting limit alone cannot validate a TDL file.
+
 Use [RuntimeBinding.h](../src/RuntimeBinding.h) for an IEEE 1451.4-2004
 record with an immutable catalogue. Supply edition, catalogue, exact bits
 and framing limits. Supply separate descriptor scratch and work per pass.

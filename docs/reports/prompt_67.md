@@ -3,13 +3,18 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | efba7c8b772c8b0ebf7b7481da8adef6dea659f6 |
 | Outputs | `tested-subset-review` |
-| Checks | PASS |
-| Classes | source-review, host-test |
+| Checks | NOT RUN |
+| Classes | None |
 
 ## Evidence
+
+Reopened 2026-12-26 for [stage 14](prompt_14.md) and its changes to
+the [identity](prompt_10.md), [scalar](prompt_11.md) and [selector](prompt_75.md)
+evidence. The [prior scope](https://github.com/janhavelka/TEDS/blob/74f8fd73213dcf981917c602b31b19627319fec2/docs/reports/prompt_67.md)
+and all verdicts below apply only to earlier revisions.
 
 ### Runtime audit
 
@@ -130,56 +135,9 @@ from names in function signatures.
   none. Found no copied consumer parser, second production definition
   table or hidden physical dependency. No production table is delivered.
 
-#### Current audit scope
-
-~~~audit-scope
-{
-  "subjects": {
-    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
-    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
-    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
-    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "b81c112a2f0bb3c8ed54259aba88573f120e4b221a7b101afe6705cadd8b8090"},
-    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
-    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
-    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
-    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
-    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
-    "10": {"revision": "6a449979e5635583e2f00f28eae838fffba8dabd", "sha256": "219d21dae3f5d6071aca855f0d868be919c14d4e5272fa8a291610d2e7ee7be5"},
-    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "634d75fae1e7b5aedb270ad25a85d589a01bf985d078902d15d6a795dda5aba0"},
-    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
-    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
-    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
-    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
-    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
-    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
-    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
-    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
-    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
-    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
-    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"},
-    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "19514fccc1428f09d1a955d7d5b789e299ff2caba4355426b094090fc814764e"},
-    "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "8be1fc36ded372252c6a61d075ffb07882a0506fff5b89b146eba382124656b1"},
-    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"}
-  },
-  "checks": {
-    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
-    "edition-verdict": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"},
-    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
-    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.cpp", "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"}
-  },
-  "exclusions": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 62, 63, 64, 65, 66],
-  "gaps": [
-    "Stage 35 has raw dumps and logical images only. No permitted named container specification and independent sample.",
-    "Stage 76 covers internal traversal with test definitions. No verified production branch, complete publication codec, TDL compiler, calibration or record editor. Stage 14 needs separate combined expectations.",
-    "No reviewed chip driver, physical register state, multi-node assembly, maintenance or recovery. Draft and ISO paths remain unverified.",
-    "Target measurements cover earlier revisions. No candidate distribution, current target or integrated CI verdict. No product adoption, independent editor exchange or physical campaign."
-  ]
-}
-~~~
-
 #### Historical results through stage 75
 
-The current verdict supersedes the following dated assessments.
+The stage 76 verdict superseded the following dated assessments.
 The [previous audit scope](https://github.com/janhavelka/TEDS/blob/b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262/docs/reports/prompt_67.md)
 precedes the stage 4 regression update and stage 76.
 
@@ -1831,14 +1789,10 @@ do not cover every such input.
 
 ## Next action
 
-At the tested revision [14](../prompts/14_audit-mixed-mode-core.md)
-needs independent combined expectations. Check the current
-[mixed-vectors entry](../prompts/PROGRESS.md#external-inputs) and run
-`python -B scripts/check_promptset.py --next` before starting it.
-Reproduce the four worksheets from 10 and 74–76 and the separate
-combined traversal for the exact branches under review. Input
-[preparation](../prompts/EVIDENCE.md#preparing-missing-inputs)
-alone leaves stage 14 unstarted.
+Review the new [mixed-mode results](prompt_14.md), producer retests
+and caller links on the synchronized revision. Repeat the four minimum
+checks with fresh independent reviews. Include the RV32 results and
+separate them from current product or physical evidence.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the

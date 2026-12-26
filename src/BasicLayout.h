@@ -10,4 +10,6 @@ constexpr unsigned basicBits = 64;
 CodecResult readBasicStart(Edition edition, Bits input, std::uint16_t& selector,
                            bool& ordinary) noexcept;
 CodecResult basicRangeError(std::size_t index) noexcept;
+// After edition and capacity checks, combine letter policy and width errors in wire order.
+CodecResult writeBasic(const BasicRaw& fields, Buffer destination, bool letterAllowed) noexcept;
 } // namespace teds::ieee1451_4::detail

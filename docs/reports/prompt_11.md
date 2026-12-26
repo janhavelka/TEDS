@@ -11,6 +11,13 @@
 
 ## Evidence
 
+### Retest on 2026-12-26
+
+Linear and geometric tests now cover targets without fused products.
+[Stage 14](prompt_14.md) records the correction and rerun. The passing
+result below pins the extended test. Earlier receipts apply to their
+original revisions.
+
 On 2026-12-26 [stage 67](prompt_67.md) extended the scalar regression
 for finite geometric ranges, overflow and x87 rounding of both the
 endpoint and the signed error. The local test digest below was refreshed.
@@ -110,7 +117,7 @@ restricted text or edition binding was used.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "357d22a73fb3ff6a06654653bdf0ab1eacb0efed20c1fb01c4be67a9d69a9b84"}
+  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "369760422dca3126f9bddc5cb87d5196686f9b60f5747f29c8c0bf9d6efb4aaf"}
 }
 ~~~
 

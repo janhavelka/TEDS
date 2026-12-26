@@ -247,7 +247,7 @@ struct Write {
                     sections::Limits limits = budget, Edition tag = edition) const {
         CodecResult result{};
         limit = bits;
-        for (const auto high : {0, 1}) {
+        for (const auto high : {0u, 1u}) {
             Bytes24 output{}, scratch{};
             output.fill(high ? 0xff : 0);
             scratch.fill(high ? 0 : 0xff);
@@ -387,6 +387,12 @@ void policies(const Case& test) {
         write.run(87, Status::LimitExceeded, Mode::Normal, {2, 7});
         write.codes[0] = 128;
         CHECK(write.run(87, Status::OutOfRange).bitOffset == 80);
+        // The invalid first character fits, even when the second cannot be reached.
+        write.length = 2;
+        CHECK(write.run(87, Status::OutOfRange).bitOffset == 80);
+        CHECK(write.run(94, Status::OutOfRange, Mode::Normal, {2, 8}).bitOffset == 80);
+        write.codes[0] = 65;
+        CHECK(write.run(94, Status::LimitExceeded, Mode::Normal, {2, 7}).bitOffset == 80);
     }
 }
 

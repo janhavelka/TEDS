@@ -204,6 +204,8 @@ void bounds() {
           "null output");
     refuseWrite({16384, 0, 1, 0, 0}, {Status::OutOfRange, 0, 0});
     refuseWrite({17, 32768, 1, 0, 0}, {Status::OutOfRange, 14, 1});
+    refuseWrite({17, 32768, 0, 0, 0}, {Status::OutOfRange, 14, 1}); // before the invalid letter
+    refuseWrite({17, 0, 0, 64, 0}, {Status::OutOfRange, 29, 2}); // before the invalid version
     refuseWrite({17, 0, 32, 0, 0}, {Status::OutOfRange, 29, 2});
     refuseWrite({17, 0, 1, 64, 0}, {Status::OutOfRange, 34, 3});
     refuseWrite({17, 0, 1, 0, 16777216}, {Status::OutOfRange, 40, 4});

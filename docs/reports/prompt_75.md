@@ -11,6 +11,14 @@
 
 ## Evidence
 
+### Retest on 2026-12-26
+
+The text writer checks reachable codes before later capacity and work
+failures. The guard loop uses unsigned values for Clang.
+[Stage 14](prompt_14.md) records the correction and rerun. The passing
+result below pins the extended test. Earlier receipts apply to their
+original revisions.
+
 ### Phase d acceptance
 
 On 2026-12-26 the wrapper verified main equal to origin/main at
@@ -22,7 +30,7 @@ only this report, its index and the progress ledger.
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "5fd81f08025592ca6a879f57fd25e8891bbe207850678a7af05174ed2346d1e6"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "1fa53a84bc630df9c97a38abd27a5f70dce9dda199b18739a582795c7e0250f2"}
 }
 ~~~
 
