@@ -3,15 +3,56 @@
 | Field | Value |
 | --- | --- |
 | Stage | 76 |
-| Status | PARTIAL |
-| Revision | b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262 |
+| Status | COMPLETE |
+| Revision | b1a8532819a5831a1fc42e6d16a776550671e484 |
 | Outputs | `runtime-binding` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-The working changes over the revision above bind [the stage 13 traversal](../../src/Descriptor.cpp)
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_runtime_binding.cpp", "sha256": "cd690d1b2ead6fe288f7247f86e9f7ab7fab8f59740281b1d459f1374c2062ee"}
+}
+~~~
+
+### Local acceptance on 2026-12-26
+
+Accepted the clean revision above on Windows with GCC 15.1.0, CMake
+4.0.1, Ninja, CPython 3.12.10 and Doxygen 1.13.2. The closure commit
+changes only this report, its index and the progress row.
+
+- Configured `build-76` with Ninja, g++, Release, tests and examples
+  enabled, C++17 without extensions and the native workflow flags
+  `-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti`.
+  Ran `cmake --build build-76 --parallel 5`,
+  `ctest --test-dir build-76 --output-on-failure --no-tests=error` and
+  `build-76/teds_basic_example.exe`. All 19 tests passed, including
+  `teds_runtime_binding` and the archive, consumer and link checks in
+  `teds_consumers`. The first working-tree archive check rejected the
+  new header before it was staged. The indexed inventory and committed
+  build passed with both package manifests.
+- Ran `python -B scripts/check_repository.py`,
+  `python -B scripts/check_promptset.py --next`,
+  `python -B tests/test_host_runner.py`,
+  `python -B scripts/test_check_promptset.py` (802 checks),
+  `python -B tests/test_repository.py`, `doxygen tests/Doxyfile` and
+  `git show --check --format=oneline HEAD`. All passed. The host runner
+  verified registration and failure propagation.
+- A separate host caller linked the accepted archive with a three-bit
+  ConRelRes field starting at -2 with tolerance 0.5 and a two-bit enum
+  with two entries. Code 1 decoded to -4. A new index 3 failed at 74
+  without changing output. Retained index 3 decoded as UnknownEnum.
+  The packed suffix was cd 74 for index 1 and cd 7c for index 3.
+- MinGW reported symlink operations unavailable. Repeat the host file
+  checks on Linux. Remote CI is deferred by owner to promptset end.
+  Use the [workflow](../../.github/workflows/ci.yml) for Linux sanitizer,
+  Clang, native-32 and target jobs. No fresh target or physical claim.
+
+### Runtime scope
+
+The changes over `b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262` bind [the stage 13 traversal](../../src/Descriptor.cpp)
 to [IEEE 1451.4-2004](../../src/RuntimeBinding.h). Use the caller's
 reviewed catalogue. [Stage 10](prompt_10.md) supplies ordinary Basic,
 [74](prompt_74.md) the scalar rules and [75](prompt_75.md) the record
@@ -30,7 +71,7 @@ no permissions. The private source and extracts remain outside Git.
 Publisher corrections and D067 field conflicts remain open.
 
 The [worksheet images](../../tests/fixtures/runtime-binding-v1.json)
-were frozen at the base revision before implementation. Reproduced
+were frozen at `b19da1a` before implementation. Reproduced
 11 images by digit placement and integer arithmetic, 1,075 bit cuts
 and 19 special starts. The two original manufacturer layouts exercise
 both selector widths and the return to Basic's owner. Table A.7 and A.5
@@ -57,10 +98,17 @@ mode wins at bit 71. A definition can also reject a disallowed
 position on read and write. The first-only test rejects the second
 ID at bit 92 and preserves the prior validated section. Focused
 descriptor, selector and runtime tests passed after these changes.
+The independent implementation reviewer rechecked the working changes
+over `b19da1a`, including both fixes and shared section publication.
+A separate sweep passed 360 slot combinations and 1,056 combinations
+of section, framing and body budgets. No blocking findings remained.
+Rechecked the supplied fixture tests and coverage regression updates
+in the integrated revision. The prior [stage 67](prompt_67.md) scope
+predates this delivery and the [stage 4](prompt_4.md) digest update.
 
 ## Next action
 
-Verify the integrated changes on a clean revision and record acceptance.
+Run `python -B scripts/check_promptset.py --next` before resuming.
 The [mixed-mode audit](../prompts/14_audit-mixed-mode-core.md) needs its
 own independent combined expectations. Refresh [stage 67](prompt_67.md)
 for the expanded tested subset. Leave production definitions, remote CI,
