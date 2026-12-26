@@ -10,8 +10,8 @@ The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prom
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
 record traversal, host consumers and simulated storage. The three
 [sensor examples](examples/README.md) measure, write and read complete
-single-sensor records for IDs 30, 31 and 33. The other 16 templates,
-candidate package and target verification, remote CI, hardware tests,
+single-sensor records for IDs 30, 31 and 33. Template 40 is under review.
+The remaining 15 templates, candidate package and target verification, remote CI, hardware tests,
 independent editor exchange and release remain open.
 
 ### Fixed
@@ -37,6 +37,9 @@ independent editor exchange and release remain open.
 
 ### Added
 
+- Measure, write and read an isolated [Template 40 table](examples/README.md#calibration-table).
+  Preserve both point codes and the independent variable. Report empty tables
+  without applying any calibration.
 - Measure, write and read a [voltage-output sensor](examples/README.md#voltage-output-sensor)
   with IEEE 1451.4-2004 Template 30. Preserve the selected voltage precision,
   physical units, coupling, optional excitation and calibration metadata.

@@ -1,0 +1,106 @@
+# Prompt 19 — Implement calibration table template 40
+
+| Field | Value |
+| --- | --- |
+| Stage | 19 |
+| Status | PARTIAL |
+| Revision | 3bef27d3d7e34fce550ae4657fcfde1faa7e0787 |
+| Outputs | `calibration-table-40` |
+| Checks | NOT RUN |
+| Classes | None |
+
+## Evidence
+
+Phase b, 2026-12-27. The revision is the inspected base. Focused results
+below apply to the uncommitted changes. Committed acceptance is pending.
+The [stage 14 verdict](prompt_14.md#schema-and-runtime-verdict) applies.
+Compared `src`, `include` and `tests` with
+`f019370f63e6f15aa50d5c725ae58e992cfd3c76`.
+Between the two commits only the [independent worksheet](../../tests/fixtures/calibration-table-40-v1.json)
+was added. Rechecked the [binding tests](../../tests/test_runtime_binding.cpp)
+and the [30 producer](prompt_17.md) for the `zero-ten-none` prefix at that
+revision. No alternative prerequisite. Read the four pinned peer file sets
+in [SOURCE_MAP](../prompts/SOURCE_MAP.md) for comparison only.
+
+PyMuPDF 1.27.2.2 verified readable IEEE 1451.4-2004 base text under
+internal review permission. No verified corrections. The
+[field review and independent derivation](inputs/calibration-table-40-v1.md)
+cover 7.3.4, Table 6, 7.4.5.3–4, 7.4.7, Table 15, 7.4.13, A.1–2,
+Table A.18 p. 165, A.5 p. 241 and B.5.2.1 p. 277. Only original
+implementation and tests are distributed. No ISO parity claim.
+
+- [Descriptor v1](../../src/Calibration40.h) and the
+  [public projection](../../src/Calibration40.cpp) use the
+  [reviewed binding](../../src/RuntimeBinding.h). One array gives
+  2 + 2n properties, n paths, five scratch codes and 3 + 3n work units.
+  The body is 8 + 37n bits. Its selector and ID occur only in framing.
+  The [public API](../../include/TEDS/Calibration40.h) sizes caller
+  workspace separately from the stream and the output points.
+- D084 keeps integer subunits for D066 rounding. Codes 65534 and
+  2097150 reach 100.26702% and 109.7150%. The next code in each
+  field denotes NaN. Count 127 is ordinary (D067). Preserve zero with
+  the empty flag and reject new empty requests (D033, D068).
+- Tested both directions for `electrical` and `physical` with counts
+  0, 1, 2, 4 and 127. An isolated table has no preceding sensor.
+  The paired fixture follows the 220-bit voltage prefix and preserves
+  the sensor's physical and electrical spans. No universal adjacency,
+  repetition or ordering restriction was established by 7.2.3 or A.1.
+  No calibration is applied. No verified member rows published yet.
+
+### Focused checks on the diff
+
+- PASS for `python scripts/check_repository.py` on a disposable snapshot
+  including the new paths. The first run counted numeric field offsets as
+  template IDs. Labeled the rows by bit position and repeated the check.
+  `python scripts/check_promptset.py --next` selects 19. The wrapper owns
+  the native suite, index checks and synchronization.
+- PASS for the expanded `check_inventories` in
+  [test_repository.py](../../tests/test_repository.py) on a disposable
+  copy. Adding generator and example corruption cases changed its
+  digest. Updated the [stage 4 regression reference](prompt_4.md) and
+  [67 subject reference](prompt_67.md) for this retest. Their accepted
+  scopes and revisions are unchanged.
+- PASS with CPython 3.12.10. Ran `python -B tests/check_calibration_table_vectors.py`
+  before implementation. The LF digest and reverse fold matched 20 images
+  and 536 pairs. Verified the damaged count, six cuts and six rounding rows.
+- PASS with MinGW GCC 15.1.0 using SSE and x87 and LLVM-MinGW Clang
+  23.1.8 using x86-64, i686 and x86-64 ASan plus UBSan. To reproduce,
+  give the worksheet command a build path ending in
+  `calibration_table_vectors.inc`. Build [the test](../../tests/test_calibration_table_40.cpp)
+  with the [workflow](../../.github/workflows/ci.yml) C++17 warning flags,
+  `-O2`, include paths `include`, `src` and that build directory, and
+  Calibration40, Voltage30, StorageImage, BasicTEDS, BasicIdentity,
+  Descriptor, BitStream, Sections, SelectorBinding, Scalar and ScalarBinding
+  from `src`. Repeat GCC with `-mfpmath=387`. Use the workflow sanitizer
+  flags with `-O1`. Run each executable.
+- The same caller tested 40 alone, after 30 and with each omitted. Opaque
+  tails start at 74 or 230. Retained exports preserve guard bits. The
+  malformed fifth pair fails at bit 386. Checked both domains at all six
+  cuts, work and output exhaustion, short writes, invalid controls and
+  nonfinite requests. One point after 30 needs 278 bits and two pages.
+  At 127 points it takes 4940 bits and 20 pages. These are size checks.
+- PASS with GCC for [the offline example](../../examples/host/calibration.cpp)
+  using the same core sources without Voltage30 or StorageImage.
+  Two points took 159 bits. PASS with Doxygen 1.13.2 on `tests/Doxyfile`.
+
+## Review
+
+Reread the [prompt](../prompts/19_calibration-table-40.md) against the
+delivery. Two parallel read-only checks covered the base plus the working
+changes. The source reviewer independently unpacked both prefixes and all
+536 pairs and confirmed both directions, scales and roles. The caller
+reviewer traced lifetime, overlap, capacity and publication. Neither
+reported a defect. Recomputed the suggested four binary64 ties using
+exact fractions. Added both neighboring requests and separate staging
+and destination byte shortages. All five focused builds passed.
+
+## Next action
+
+Review the complete committed diff independently in phase c. Verify the
+wrapper receipt, registered tests, installed consumers and archive selection.
+Record the eleven-client host revision in the register after it passes.
+Repeat focused checks on changes. Publish both direction rows per domain
+and update the manifest and evidence pins only after verified acceptance.
+Stage 22 owns wider sensor combinations. Target, physical, independent
+editor and conformance evidence remain open. Remote CI is deferred by
+the owner until the promptset ends. No release qualification.

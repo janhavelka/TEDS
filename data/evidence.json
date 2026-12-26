@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "91b30f88f41c7b37f8714c3056aec1397d20581cbfb9290d5815cc311bdf9e76"
+      "review_sha256": "46c1ab9eec3925911b074a8b22f98ff7395aaffd3b7a6d4618623e855dcaed9c"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "4e9dc9f11979aabc5538d620b6bc23096d82c81ae633f5142a8c776dc9af2643"
+      "review_sha256": "c30a3766c9cee6ccf651033a4e72e1ea94f93de8469639955616bff3f56d596d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "02fd0b683caef790332ac3e7e9b69d9818b1b7cf769249391cca4a64285bc38c"
+      "review_sha256": "ca2398f8c64fca30068b10514434a7ee81d79896ba35b6a6a6c269b3246d951c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "3afa3e8bdaf2368d3f20290411c311ccb40243853619b841dcbed01bf91daaf5"
+      "review_sha256": "1a3c7eaa056241c46a1809106ae71ef65a9379fe00260206fb082954086db862"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "8a78ae72d16c3a7f26135c0e274cdb0bd800c3dd9ba551426b0f93f0ee2c12c4"
+      "review_sha256": "3d83b5a925e82792539fb66c500a19604e30a92c75d755837648fff309664d44"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2249,13 +2249,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.18 and A.5 listings",
-      "interpretation": "Verify Calibration table against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Electrical and physical domains have independent isolated and paired vectors. Verify both directions at the committed implementation before publishing handoffs.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "f43b7ad40545e58ea556bb2b8e8cf28949a4709b68ffd5c0ee4171189479eea3"
+      "review_sha256": "5451a76ad7ce9db7c6eb89f75d188526b01d20ddc35b54131b9af5296a40bd63"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3496,15 +3496,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage and remote clients.",
-        "expected": "Ten clients run with the selected definitions. The standalone receiver needs neither library.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration and remote clients.",
+        "expected": "Expect eleven clients including calibration. The recorded ten-client revision predates Template 40. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
         "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "03ef5adc7897aa359d4ea25d4587d23c9e09689ea760116a1ba590f41861b29d"
+      "review_sha256": "c5a814d5034ef0465f6141f528fe9c9feecbf6b803a0bf2a4d6113d0e753afb5"
     },
     {
       "edition": "project",

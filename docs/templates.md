@@ -10,7 +10,8 @@ public [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/im
 twelve sensor templates it covers. The names below follow Table A.1 with
 abbreviations expanded. The 2004 implementation covers the
 [voltage-output sensor](#voltage-output-sensor), [current-loop sensor](#current-loop-sensor)
-and [bridge sensor](#bridge-sensor). The remaining 16 IDs are planned.
+and [bridge sensor](#bridge-sensor). The [calibration table](#calibration-table)
+is under review. The remaining 15 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -50,7 +51,8 @@ Tables A.18–A.20 state the counts as 1 to 127, 1 to 255 and 1 to 127. Their
 printed minima of 16, 17 and 15 bits correspond to a count of zero, and
 StructArray (7.3.4) reads whatever count is stored. A zero count decodes as
 structurally valid and is flagged as an empty table that must not be
-applied; encoders require a count of at least 1 (TEDS-D033). Several
+applied. New requests require at least one pair. Retained counts can
+re-encode unchanged (TEDS-D033, TEDS-D068). Several
 SelectCase fields leave codes without a case, for example physical measurand
 codes above 45 in a 6-bit field; 7.3.3 does not say what a reader does with
 them. An undefined code fails that template with an explicit status, which
@@ -77,6 +79,42 @@ production paths in `implementation`. The register pins their bytes with
 the report, test and independent fixture for each branch and direction.
 The combined template and TDL coverage stays partial while TDL remains
 open.
+
+## Calibration table
+
+[Calibration40.h](../include/TEDS/Calibration40.h) handles one ordinary
+Basic, Template 40 and closure. Use `measureCalibration40` before
+`encodeCalibration40`. Call `decodeCalibration40` with a point buffer
+and its capacity. [The example](../examples/host/calibration.cpp) uses
+the workspace size query for two points. The summary and the populated
+points outlive the workspace. Keep the original bytes for exact export.
+
+Table A.18, A.5 p. 241 and B.5.2.1 define two directions. Electrical
+domain (0) means position in the electrical span and deviation in the
+physical variable. Physical domain (1) reverses those roles. Both
+quantities are percentages of full span. Each deviation is relative to
+the nominal linear response. Preserve wire order even if positions
+decrease. No sorting, interpolation or calibration admission takes place.
+
+| Body bit | Width | Property and interpretation |
+| --- | ---: | --- |
+| Bit 0 | 1 | Independent variable, electrical or physical |
+| Bit 1 | 7 | Number of pairs n, including 127. Zero sets `empty` (D033, D068). |
+| Bit 8 + 37i | 16 | Position in percent, 0.00153 × code through 100.26702 |
+| Bit 24 + 37i | 21 | Deviation in percent, (code − 1000000) / 10000 through 109.7150 |
+
+The four properties have the Cal role. It confers no write permission.
+All ones in either point field means NaN. Use an empty optional to
+request that code. Numeric NaN and infinities fail with `NonFinite`.
+Check finite requests against the exact endpoints before rounding to
+the nearest decoded percentage, ties to even. The lower deviation is
+−100%. See [the field and fixture review](reports/inputs/calibration-table-40-v1.md).
+
+The [shared traversal](architecture.md#bound-records) can also follow
+a decoded sensor with the table. The [paired cases](reports/prompt_19.md)
+use the immediately preceding voltage sensor. Its section supplies the
+physical and electrical spans. An isolated table carries no such spans.
+An unknown body stops traversal before any later association.
 
 ## Voltage-output sensor
 

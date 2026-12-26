@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "82ab3b431b689a84b890ed48ecb19ff0b0c66af54dbca100c7d6d51dc18eb279"
+      "sha256": "fcfbf28fab5b74ce47d6af53dc0026da00a42b7a0cfdcfb44f5106fa5258b768"
     }
   },
   "exclusions": [],
@@ -138,6 +138,11 @@ On 2026-12-26 [stage 67](prompt_67.md) added corruption checks for
 the three sensor examples and their worksheet generators. Refreshed
 the regression digest for this retest. The original verdict still
 describes the foundation revision above.
+
+On 2026-12-27 [stage 19](prompt_19.md) added the Template 40 worksheet
+generator and offline example to the inventory regressions. Repeated
+`check_inventories` on a disposable copy with both additions. It passed.
+The digest above tracks this retest. The acceptance revision is unchanged.
 
 ### Subjects
 

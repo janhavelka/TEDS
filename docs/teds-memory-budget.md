@@ -12,7 +12,9 @@ The [sensor audit](reports/prompt_18.md#independent-reconstruction)
 checks exact lengths through closure for single bridge records (278,
 294 or 320 bits), current-loop records (227, 243, 291 or 307 bits)
 and voltage records (223, 245, 258, 280, 287 or 322 bits).
-Calibration budgets are estimates. Physical qualification remains pending.
+The [Template 40 checks](reports/prompt_19.md) cover isolated tables and
+one voltage prefix. Other calibration budgets are estimates.
+Physical qualification remains pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 
@@ -248,8 +250,9 @@ the same.
 The tables state counts from 1, but their printed minima of 16, 17 and 15 bits
 correspond to a count of zero, and StructArray (7.3.4) reads any stored count.
 A zero count decodes as structurally valid and is flagged as an empty table
-that must not be applied; encoders require a count of at least 1
-(TEDS-D033). Template 41 uses 13 segment-start bits, 7 term-count bits, and
+that must not be applied. Fresh requests require at least one entry.
+Retained zero counts remain available for export (TEDS-D033, TEDS-D068).
+Template 41 uses 13 segment-start bits, 7 term-count bits, and
 39 bits per power/coefficient pair. Its large maximum, which Table A.19 also
 prints, is a representation bound with every segment and term count at its
 maximum, not a useful record. Sparse polynomials store their specified
@@ -263,6 +266,16 @@ bridge_plus_40_bits = 338 + 37*n
 bridge_plus_41_bits = 339 + sum(20 + 39*m_i)
 bridge_plus_42_bits = 337 + 36*n
 ```
+
+### Calibration point records
+
+For [Template 40](templates.md#calibration-table) the body takes 8 + 37n
+bits. With a selector and ID, add 18 + 37n bits before closure.
+An isolated table uses 85 + 37n bits. A 220-bit voltage prefix and
+one point need 278 bits through closure. That exceeds the 248 payload
+bits of one simple page by 30 bits. At 127 points the same record takes
+4940 bits, or 618 logical bytes across 20 simple pages. These are logical
+size calculations. A physical allocation requires a separate check.
 
 ### Concrete bridge configurations
 

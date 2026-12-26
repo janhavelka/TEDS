@@ -262,7 +262,7 @@ and physical checks.
     "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
     "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
     "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
-    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "35f661e2d6a0c8dc3673c309ec26b367bbfde1eba4a3ede65c268d5c8f2c300d"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "af3123af09456b8252411b1977580d565d886a4556091123cf61806d0e83c26a"},
     "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
     "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
     "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
@@ -2216,9 +2216,10 @@ Recheck affected consumers in producer order and rebuild the
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
   The matrix records access and missing Basic semantics at `06515c79`.
-  Current access is in the ledger. Stage 19 needs independent
-  Template 40 expectations for counts, units, domain and precision
-  before the next calibration delivery. Stage 10 identity and the
+  Current access is in the ledger. [Stage 19](prompt_19.md) reproduced the
+  Template 40 inputs and retested the expanded [stage 4](prompt_4.md)
+  inventory regression on 2026-12-27. The subject digest tracks that
+  retest. Template 40 remains outside this audit. Stage 10 identity and the
   selected 30, 31 and 33 record paths now work. Recheck 43, 54, 55,
   57 and 60 when binding semantic fields, including warnings, exact
   handoffs and raw-only builds. Recheck

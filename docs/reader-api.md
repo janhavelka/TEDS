@@ -354,6 +354,9 @@ For a complete 2004 record with one sensor use the
 [voltage API](templates.md#voltage-output-sensor) for Template 30,
 [current-loop API](templates.md#current-loop-sensor) for Template 31
 or [bridge API](templates.md#bridge-sensor) for Template 33.
+For an isolated [Template 40 table](templates.md#calibration-table)
+use `decodeCalibration40`. It keeps point order and both raw codes.
+The caller supplies point capacity and separate workspace.
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
 byte contains padding. After the edition and data pointer checks, a count

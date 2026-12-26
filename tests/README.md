@@ -497,6 +497,15 @@ array bytes separate. Reduce the counts and clear irrelevant bits while
 the same check still fails. Retain the reduced case with the repair.
 The high model bit and 13-bit write cases came from injected test faults.
 
+## Calibration table
+
+[The fixture checker](check_calibration_table_vectors.py) verifies the
+[worksheet](fixtures/calibration-table-40-v1.json) by exact fractions
+and a reverse fold over the closure. It emits literal inputs for
+[the C++ caller](test_calibration_table_40.cpp). See the [reproduction
+notes](../docs/reports/inputs/calibration-table-40-v1.md) for units,
+bit positions, exclusions, negative cases and the voltage prefix.
+
 ## Repository checks
 
 [Repository tests](test_repository.py) alter a disposable copy to verify

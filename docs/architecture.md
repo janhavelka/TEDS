@@ -242,7 +242,11 @@ Each archive member references only its own definition. The
 [combined test](../tests/test_sensor_chain.cpp) exercises 31 and 33
 in both orders and inserts 30 between them. Omitting the middle
 definition leaves the tail opaque even with the last definition present.
-There is no TDL parser.
+[Template 40](templates.md#calibration-table) uses the same traversal
+with a seven-bit raw array count. Its public functions use caller storage
+for variable-length requests or decoded occurrences and paths. The
+[paired test](../tests/test_calibration_table_40.cpp) selects 30 and 40,
+then omits each in turn. There is no TDL parser.
 
 ### Bound records
 

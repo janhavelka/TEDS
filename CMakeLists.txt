@@ -166,6 +166,16 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_voltage_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_voltage_tests PRIVATE TEDS::teds)
         add_test(NAME teds_voltage_30 COMMAND teds_voltage_tests)
+        set(table_vectors "${CMAKE_CURRENT_BINARY_DIR}/calibration_table_vectors.inc")
+        add_custom_command(OUTPUT "${table_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_calibration_table_vectors.py"
+                    "${table_vectors}"
+            DEPENDS tests/check_calibration_table_vectors.py tests/fixtures/calibration-table-40-v1.json
+                    tests/fixtures/voltage-30-v1.json VERBATIM)
+        add_executable(teds_table_tests tests/test_calibration_table_40.cpp "${table_vectors}")
+        target_include_directories(teds_table_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_table_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_calibration_table_40 COMMAND teds_table_tests)
         # Compile the record caller once, then vary only its linked catalogue.
         set(sensor_audit "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_sensor_audit.py")
         set(sensor_inputs "${CMAKE_CURRENT_BINARY_DIR}/sensor_audit.inc")
@@ -258,6 +268,11 @@ if(TEDS_BUILD_EXAMPLES)
     target_link_libraries(teds_voltage_example PRIVATE TEDS::teds)
     if(TEDS_BUILD_TESTS)
         add_test(NAME teds_voltage_example COMMAND teds_voltage_example)
+    endif()
+    add_executable(teds_calibration_example examples/host/calibration.cpp)
+    target_link_libraries(teds_calibration_example PRIVATE TEDS::teds)
+    if(TEDS_BUILD_TESTS)
+        add_test(NAME teds_calibration_example COMMAND teds_calibration_example)
     endif()
     add_executable(teds_basic_example examples/host/basic.cpp)
     target_link_libraries(teds_basic_example PRIVATE TEDS::teds)

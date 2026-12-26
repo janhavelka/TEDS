@@ -19,6 +19,28 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Calibration table
+
+Build the [two-point example](host/calibration.cpp) from the package root.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_calibration_example
+./build/teds_calibration_example
+~~~
+
+Use the Release subdirectory on multi-configuration builds. Expect 159 bits
+through closure. The second request at 100% of physical span rounds to
+99.99927%. Its electrical deviation is −0.0200%. The example describes
+a table in isolation and establishes no association with a sensor.
+
+Ask [calibration40WorkspaceBytes](../include/TEDS/Calibration40.h) for the
+workspace needed for your point limit. Keep this array separate from the
+point arrays, staging bytes and output. Reuse it between calls. For an
+unknown count, budget up to 127 points or reject tables above your own
+capacity. A zero count reads as empty and must never be applied. Use the
+original image for unchanged export. Fresh writes need at least one pair.
+
 ## Voltage-output sensor
 
 Run the [C++17 example](host/voltage.cpp) with a synthetic identity.

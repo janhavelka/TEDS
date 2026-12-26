@@ -203,8 +203,9 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 16,
       "annex_a_max_bits": 4715,
-      "review_focus": "7-bit point count, stated as 1 to 127 although 0 decodes; a zero count is an empty table that must not be applied, encoders require 1 or more (TEDS-D033); 16 + 37*n bits; domain step 0.00153 %",
-      "status": "planned"
+      "review_focus": "Electrical or physical domain, 16 + 37*n bits including ID. New counts 1 to 127. Preserve a retained empty count without application (D033, D068). Domain step 0.00153 % through 100.26702 %.",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_19.md"
     },
     {
       "id": 41,
