@@ -4,28 +4,39 @@
 | --- | --- |
 | Stage | 10 |
 | Status | PARTIAL |
-| Revision | cfa8ce727c1a36d0b3c5f83e2edc6992cfc19067 |
+| Revision | c82131768c3865eb233de98d2d1c1fdeb72d877b |
 | Outputs | `basic-identity` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, 2026-12-26
+
+The 27 paths and title in request `20261226-122206` match `c8213176`.
+The wrapper verified main equal to origin/main at that revision. Native
+receipt `20261226-123434-native-100704` passed 8/8 on working changes over
+`cfa8ce72`, including 16/16 Release tests. The log includes both new tests
+and `teds_consumers`. Clean acceptance of the phase c edits remains open.
+
+The current verified portion covers the updated test over `c8213176`.
+The implementation and worksheet are unchanged.
+
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
+}
+~~~
+
 ### Phase b, 2026-12-26
 
-The revision above is the inspected base and worksheet revision. The
-focused host results cover working changes over that base. No clean
-acceptance receipt yet. The [stage 9](prompt_9.md) handoff at
+The focused host results below cover working changes over worksheet
+revision `cfa8ce727c1a36d0b3c5f83e2edc6992cfc19067`.
+The [stage 9](prompt_9.md) handoff at
 `b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf` is the sole prerequisite.
 The [logical review](mixed-mode-evidence.md), clause map, coverage and
 five full-codec gap rows matched that revision at entry. Later register
 changes concerned consumer checks. No alternative or template applies.
-
-~~~verified-portions
-{
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "b96e8a6d83bf9d756f24a654ec6fedc3c18d1976e93cde207fbd0a58ac71bc84"}
-}
-~~~
 
 Rechecked the private IEEE 1451.4-2004 base edition (printed date
 14 December 2004) with PyMuPDF 1.27.2.2 under the owner's internal
@@ -104,9 +115,11 @@ in `identity10-b-122206` with C++17, `-O2 -DNDEBUG -Wall -Wextra
 
 ## Review
 
+### Phase b review
+
 Reread [prompt 10](../prompts/10_basic-identity.md) against the integrated
-diff. Two independent read-only reviewers worked in parallel over the
-base above. The source reviewer confirmed the locators and recovered
+diff. Two independent read-only reviewers worked in parallel over
+`cfa8ce72`. The source reviewer confirmed the locators and recovered
 all 35 worksheet tuples independently. The caller reviewer checked
 status precedence, failure preservation, raw linkage and both manifests.
 Both identified an unused constant in the test. Reproduced the failure
@@ -115,13 +128,66 @@ focused builds and runs with that warning enabled. No Clang result claimed.
 `git diff --check` passed. `python scripts/check_promptset.py --next`
 validated 77 stages and selected 10.
 
+### Phase c independent review and fixes
+
+Two fresh read-only reviewers worked in parallel on `493ffba7..c8213176`,
+including the worksheet preparation. Both reviews finished.
+
+- The source reviewer confirmed the base edition, locators, 35 worksheet
+  cases and fixture scope. The [standards map](../standards-map.md)
+  still listed only raw prefix and image operations. Updated the IEEE
+  row to include ordinary identity and Chr5. ISO parity remains open.
+  The raw-only description in the unchanged [stage 9 review](mixed-mode-evidence.md)
+  describes its `b7ec2e8e` snapshot. All five full-codec gaps still stand.
+- The caller reviewer checked failure outputs, registration of both tests,
+  manifests and raw links. The 65-bit read was missing from the permanent
+  tests. Added a check that the identity succeeds with H while prefix
+  inspection fails at bit 64, index 5. Both preserve the input. Also
+  checked refusal of a 65-bit output extent over eight bytes and unchanged
+  selector results for invalid extents, null input and an unsupported tag.
+  A temporary decoder that truncated at 65 bits passed the previous test
+  and failed the new one on the trailing bit. The production code passed.
+
+Rechecked the cited clauses with PyMuPDF 1.27.2.2, including Table 2
+maxima, all 32 Table 9 cells and J.2 on p. 382. The
+[publisher entry](https://standards.ieee.org/ieee/1451.4/2168/)
+lists 6 December 2004 and the copy prints 14 December. Corrections
+remain unverified. Repeated the comparison reads above with
+the same upstream differences. Verified the stage 9 review digest and
+the unchanged v1 worksheet at their respective revisions.
+
+Focused checks passed in `identity10-c-123704` with the phase b tools
+and flags plus `-Wunused-const-variable=1`.
+
+- `python -B tests/check_basic_vectors.py` passed. Independently recovered
+  all 35 field tuples by successive division by each field's radix.
+- Compiled the nine sources in the shared list with `g++ -c`, assembled
+  `review.a` with `ar rcs` and linked each caller with its own GNU map.
+  Ran the identity, selection, projection, embedded and firmware example
+  binaries. Ran `tests/test_inspector.py`, the [98-call recipe](mixed-mode-evidence.md#independent-offset-check)
+  and `tests/test_port.py` against the inspector and port test as applicable.
+  The maps and `nm -C --defined-only` showed prefix inspection in all
+  seven links. Only the identity test pulled in BasicIdentity and the
+  five new functions. This retests the raw host paths of 43, 54, 57 and
+  60. Stage 57 target measurements remain tied to their original inputs.
+- `python -B tests/test_distribution.py --host WORK/package` verified
+  52 members and archive regressions. Rebuilt and ran the identity test
+  against the unpacked headers and four required sources. Refreshed only
+  the identity claim digest in the register. `check_evidence` passed
+  92 claims with 65 gaps. `check_inventories` passed on the disposable
+  copy. `doxygen tests/Doxyfile` passed.
+- Reread [prompt 10](../prompts/10_basic-identity.md) against the full
+  diff. Git whitespace checks passed. `python scripts/check_promptset.py --next`
+  validated 77 stages and selected 10.
+
 ## Next action
 
-Verify the wrapper's checked commit, push and native receipt. Phase c
-reviews the committed diff and focused evidence. Repeat the registered
-consumer and package tests at clean acceptance before phase d closure.
-Retest enabled raw consumers 43, 54, 57 and 60. Keep any future semantic
-integration distinct from their raw claims. Stage 74 can reuse Chr5 after
+Phase d must verify the checked commit, synchronization and clean wrapper
+acceptance including both identity tests, consumers and repository
+regressions. Retest any future semantic integration separately from
+the raw consumer paths. Stage 74 can reuse Chr5 after
 its own independent inputs arrive. Stages 75–76 own record framing.
-Refresh 67 locally. Owner defers remote CI to promptset end. No SDK,
+Refresh 67 locally. The owner defers remote CI to promptset end. For
+Clang, sanitizers, 32-bit and SDK jobs use the [workflow](../../.github/workflows/ci.yml)
+on the synchronized candidate at that checkpoint. No new target,
 hardware, editor, conformance or release result follows from these checks.

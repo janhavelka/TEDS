@@ -31,6 +31,12 @@ bool same(BasicRaw a, BasicRaw b) {
            a.serialNumber == b.serialNumber;
 }
 
+void refuseSelector(Edition tag, Bits input, CodecResult expected) {
+    BasicSelector selector{42, BasicLayout::Ordinary};
+    check(matches(inspectBasicSelector(tag, input, selector), expected) &&
+          selector.value == 42 && selector.layout == BasicLayout::Ordinary, "failed selector");
+}
+
 void refuseRead(Edition tag, Bits input, CodecResult expected) {
     const BasicIdentity sentinel{{27, 19, 30, 2, 42}, '_', true};
     auto identity = sentinel;
@@ -153,6 +159,21 @@ void selectors() {
 }
 
 void bounds() {
+    // One bit of the next selector cannot invalidate a complete identity.
+    std::array<std::uint8_t, 9> extended{};
+    std::copy(literal.begin(), literal.end(), extended.begin());
+    extended.back() = 0xa5;
+    const auto original = extended;
+    const Bits partialSelector{{extended.data(), extended.size()}, 65};
+    BasicIdentity identity{};
+    check(matches(decodeBasicIdentity(edition, partialSelector, identity), {Status::Ok}) &&
+          same(identity.raw, sample) && identity.versionLetter == 'H' &&
+          !identity.versionLetterWarning && extended == original, "identity with trailing bit");
+    Prefix prefix{};
+    prefix.stop = PrefixStop::BasicOnly;
+    check(matches(inspectPrefixBits(edition, partialSelector, prefix), {Status::Truncated, 64, 5}) &&
+          prefix.stop == PrefixStop::BasicOnly && extended == original, "incomplete selector");
+
     const Bytes bytes{literal.data(), literal.size()};
     for (std::size_t bits = 0; bits < 64; ++bits) {
         constexpr std::size_t offsets[]{0, 14, 29, 34, 40};
@@ -161,21 +182,22 @@ void bounds() {
         refuseRead(edition, {bytes, bits}, cut);
         refuseRead(edition, {{bytes.data, (bits + 7) / 8}, bits}, cut);
         refuseWrite(sample, {Status::BufferTooSmall}, bits);
-        if (bits < 14) {
-            BasicSelector selector{42, BasicLayout::Ordinary};
-            check(matches(inspectBasicSelector(edition, {bytes, bits}, selector), cut) &&
-                  selector.value == 42 && selector.layout == BasicLayout::Ordinary, "short selector");
-        }
+        if (bits < 14) refuseSelector(edition, {bytes, bits}, cut);
     }
     for (std::size_t n = 0; n < 8; ++n) {
         refuseRead(edition, {{bytes.data, n}, 64}, {Status::Truncated});
         refuseWrite(sample, {Status::BufferTooSmall}, 64, n);
     }
+    refuseSelector(edition, {bytes, 65}, {Status::Truncated});
+    refuseSelector(edition, {}, {Status::InvalidArgument});
+    refuseSelector(other, {}, {Status::UnsupportedEdition});
+    refuseSelector(other, {bytes, 14}, {Status::UnsupportedEdition});
     refuseRead(edition, {bytes, maximum}, {Status::Truncated});
     refuseRead(edition, {}, {Status::InvalidArgument});
     refuseRead(other, {}, {Status::UnsupportedEdition});
     refuseRead(other, {bytes, 64}, {Status::UnsupportedEdition});
     refuseWrite(sample, {Status::UnsupportedEdition}, 64, 8, other);
+    refuseWrite(sample, {Status::BufferTooSmall}, 65, 8);
     refuseWrite(sample, {Status::BufferTooSmall}, maximum);
     check(matches(encodeBasicIdentity(edition, sample, {}, 64), {Status::InvalidArgument}) &&
           matches(encodeBasicIdentity(other, sample, {}, 64), {Status::UnsupportedEdition}),
