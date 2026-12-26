@@ -97,9 +97,13 @@ For `onewire-tag` give `refs/tags/TAG SHA` after independently resolving
 the release tag to that commit. For [restricted review results](../reports/index.md#passing-results)
 list permitted `urn:sha256:DIGEST` references separated by spaces in the
 applicable row. Keep private material outside Git.
-The [owner's source review](../audit-2026-12-16-standards.md) establishes
-neither this operator's rights nor independent fixtures. Check the actual
-branches and configurations before each use. See [COMMON](COMMON.md).
+On 2026-12-26 the owner authorized unattended reading and downloads for
+this project. The scheduled runner's sandbox opened the private review
+copies listed below. Use them for internal review under the applicable
+terms. Keep the texts private and publish only permitted locators and
+original notes. The [standards audit](../audit-2026-12-16-standards.md)
+and access to a text do not establish independent fixtures. Recheck
+availability on the executing machine before use. See [COMMON](COMMON.md).
 
 Use the [source map](SOURCE_MAP.md) pins for peer API, tooling and profile
 comparisons. Record the paths inspected and any upstream differences in the
@@ -107,20 +111,20 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |
-| 1451-0-2007 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
-| 1451-0-2024 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
-| 1451-2-1997 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
-| 1451-3-2003 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
-| 1451-4-2004 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
-| 1451-5-2007 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
-| 1451-7-2010 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 1451-0-2007 | YES | YES | NO | — | IEEE 1451.0-2007, private review copy |
+| 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
+| 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
+| 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004, private review copy |
+| 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
+| 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |
 | 2024-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent 2024 class images, D047 |
-| 21450-2010 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
+| 21450-2010 | YES | YES | NO | — | ISO/IEC/IEEE 21450:2010, private review copy |
 | 21450-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Paired 2007 and 21450 captures |
-| 21451-2-2010 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
-| 21451-4-2010 | UNKNOWN | UNKNOWN | UNKNOWN | — | Owner text listed in standards fact audit |
-| 21451-7-2011 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Owner text listed in standards fact audit |
+| 21451-2-2010 | YES | YES | NO | UNKNOWN | ISO/IEC/IEEE 21451-2:2010, private review copy |
+| 21451-4-2010 | YES | YES | NO | — | ISO/IEC/IEEE 21451-4:2010, private review copy |
+| 21451-7-2011 | YES | YES | NO | UNKNOWN | ISO/IEC/IEEE 21451-7:2011, private review copy |
 | bench-class-1 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Constant-current node and switching design |
 | bench-class-2 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Separate-line bridge setup |
 | bench-maintenance | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Authorized scratch setup |
@@ -143,10 +147,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
-| platformio | UNKNOWN | UNKNOWN | UNKNOWN | — | Workflow pin and isolated client |
+| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local installation matched the workflow pin |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
-| target-sdk | UNKNOWN | UNKNOWN | UNKNOWN | — | Selected firmware toolchain |
+| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local checkout matched the workflow pin |
 | tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
 | tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |
