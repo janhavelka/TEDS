@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7b84bc264812d95b83c5c41171155fbc4d1121075f450334e243055b83c0f6fb"
+      "review_sha256": "6463885e28f86567e0432ce70336a649ed9487f6533c33c04cfeda93b22db1b3"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -570,13 +570,13 @@
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
       "locator": "6.3.1 Table 4, 6.5.1-2, Figure 7 and 7.2.1-4",
-      "interpretation": "Only 17-16381 lead to the Basic remainder. Resolve the owner before the ID width. Stop on unresolved 16382 or extended zero. Need independent cuts and validation across concatenated sections.",
+      "interpretation": "Only 17-16381 lead to the Basic remainder. Resolve the owner before the ID width. Stop on unresolved 16382 or extended zero. The framing worksheet covers mock bodies. Independent cuts through concatenated production definitions remain open.",
       "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "1bf160db8f9c123250e3ae8d50b8b4407a2c7f8174f90f525ed05657933f1301"
+      "review_sha256": "3fe2bc02865cfcb412a6f271632aaae9bc8a17c401eb243f73e150f9f830966a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -587,13 +587,13 @@
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
       "locator": "6.5, Figure 7, 7.3.3-4, 7.4.1, 7.4.4 Table 6, 7.4.12.1 and A.2",
-      "interpretation": "Close with 3 then 1. D064 fills after optional text. Preserve omitted access levels separately. Need independent complete images, preserved tails, denied edits and capacity failures.",
+      "interpretation": "Close with 3 then 1. D064 fills after optional text. Preserve omitted access levels separately. Need complete production images, preserved tails on edits, denied edits and capacity failures through the actual templates.",
       "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "363700414471f3541af5fd7cba84566207be94f635efabe3e329b9a9a6ae2e70"
+      "review_sha256": "59ca2bafc3026649f4b86e8028f57f7df254f431d608202d368a054a1c0b1ce7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "a3ac89e0d05346f3722bbb5d5cea3567ba6ca105c5296f44ade7c8b2c803998c"
+      "review_sha256": "b66a87bcc22ada94d80bb47af955015862085538c2920bd95c810ccf549c5114"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6cf74cdbbada4c9551d6ad2180f4289ab433e9062fc6fa9b6a97364795fc2ee5"
+      "review_sha256": "d4dcb6d56bd3a3be9574ac705870352b7158ade59e7fd0bda9c1bf54928d0a60"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1826,6 +1826,33 @@
     {
       "edition": "Ieee1451_4_2004",
       "role": "codec",
+      "direction": "decode-encode",
+      "feature": "selector-binding-1451-4",
+      "branch": "framing",
+      "coverage": "selector-binding-1451-4",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1 Tables 2-3, 5.2, 6.3.1 Table 4, 6.5-6.5.2 Figure 7, 7.2.1-4, 7.4.5.2.6, A.1-2, A.5",
+      "interpretation": "Ordinary logical framing with bounded mock bodies. Resolve owner before ID width. Require a nonempty sequence, close with 3 then 1 and zero-fill after ASCII. Preserve unknown spans and nonzero fragments. No template or private definition qualified.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "Independent selector worksheet v1, bit strings and integer placement",
+        "input": "43 images including 19 special starts, nine sequences, nine stops and six short fragments.",
+        "expected": "First IEEE body at 74, exact end at 80. Owner 4321 at 66, Basic owner again at 93. Retain the first section through 77 after a bad repeat.",
+        "negative": "Check 2304 pre-terminal cuts, 175 user limits, all 256 first IDs and nine short writes. Stop at unproven width, unknown extent and extended zero.",
+        "revision": "757e8708ab73d82697d7239fc0940d16a7adf156",
+        "permission": "MIT",
+        "test": "tests/test_selector_binding.cpp",
+        "fixture": "tests/fixtures/selector-binding-v1.json"
+      },
+      "review_sha256": "167cdde65c3b2f16e26f7daf49b23715b9a34d7b0a886b666b6863f8d53e35de"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "codec",
       "direction": "verify",
       "feature": "checksum-8",
       "branch": "octets",
@@ -2151,7 +2178,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "5c78a8214a8a7ba4c9623ffdabd4758882b7f3885292c12d54ff24f22eddef10"
+      "review_sha256": "60cb39a011f694248b0dfb88aab60954bc5ba3b0dd710869d1eac3a1000ed189"
     },
     {
       "edition": "project",

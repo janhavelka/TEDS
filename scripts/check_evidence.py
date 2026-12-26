@@ -432,6 +432,20 @@ def review_digests(root, docs, handoffs):
                         f"wrong scalar binding inputs {key}")
                 pin(vector["fixture"], ("tests/fixtures/",))
                 pin("tests/scalar_vectors.py", ("tests/",))
+            elif cid == "selector-binding-1451-4":
+                require(status == "regression" and branch == "framing" and direction == "decode-encode"
+                        and vector["kind"] == "synthetic"
+                        and vector["test"] == item["test"] == "tests/test_selector_binding.cpp"
+                        and vector["fixture"] == "tests/fixtures/selector-binding-v1.json"
+                        and item["status"] == "implemented_primitive"
+                        and item["implementation"] == ["src/SelectorBinding.cpp", "src/SelectorBinding.h",
+                            "src/Sections.cpp", "src/Sections.h", "src/Descriptor.h", "src/ScalarBinding.cpp",
+                            "src/ScalarBinding.h", "src/Scalar.cpp", "src/Scalar.h", "src/BitStream.cpp",
+                            "src/BasicIdentity.cpp", "src/BasicTEDS.cpp", "include/TEDS/BasicTEDS.h",
+                            "src/Prefix.cpp", "include/TEDS/Prefix.h"],
+                        f"wrong selector binding inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+                pin("tests/selector_vectors.py", ("tests/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

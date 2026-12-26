@@ -90,6 +90,8 @@
       "src/ScalarBinding.h",
       "src/Sections.cpp",
       "src/Sections.h",
+      "src/SelectorBinding.cpp",
+      "src/SelectorBinding.h",
       "src/StorageImage.cpp"
     ]
   }

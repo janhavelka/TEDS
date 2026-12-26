@@ -343,6 +343,11 @@ def check_inventories(base):
         change(binding["vector"], "fixture", "tests/test_scalar_binding.cpp", "wrong scalar binding inputs")
         change(binding["vector"], "kind", "self-roundtrip", "wrong scalar binding inputs")
         change(binding, "direction", "decode", "wrong scalar binding inputs")
+        selector = "selector-binding-1451-4"
+        framing = fixtures(selector, "framing")[0]
+        change(framing["vector"], "fixture", "tests/test_selector_binding.cpp", "wrong selector binding inputs")
+        change(framing["vector"], "kind", "self-roundtrip", "wrong selector binding inputs")
+        change(framing, "direction", "decode", "wrong selector binding inputs")
         check_evidence(base, docs, proofs)
         code = base / "src/BitStream.cpp"
         original_code = code.read_bytes()
@@ -353,11 +358,15 @@ def check_inventories(base):
         for path, affected in (
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
-                ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4"}),
-                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4"}),
+                ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4", selector}),
+                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector}),
+                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector}),
+                ("src/SelectorBinding.cpp", {selector}),
+                ("tests/selector_vectors.py", {selector}),
+                ("tests/fixtures/selector-binding-v1.json", {selector}),
                 ("tests/scalar_vectors.py", {"scalar-binding-1451-4"}),
                 ("tests/fixtures/scalar-binding-v1.json", {"scalar-binding-1451-4"}),
-                ("src/BasicLayout.h", {"basic-identity-1451-4", "basic-raw-1451-4", "bit-limited-prefix",
+                ("src/BasicLayout.h", {selector, "basic-identity-1451-4", "basic-raw-1451-4", "bit-limited-prefix",
                                        "1451-4-2004-prefix", "host-inspector", "raw-projection", "port-snapshot"}),
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),
                 ("examples/host/RawFile.h", {"raw-file-io", "host-inspector"}),

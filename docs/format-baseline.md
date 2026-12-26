@@ -93,6 +93,13 @@ The raw interface preserves every in-width code.
 
 ## Record structure
 
+The internal [framing binding](architecture.md#ieee-14514-2004-framing)
+implements the ordinary sequence in both directions. The [worksheet](reports/inputs/selector-binding-v1.md)
+uses mock body definitions and manufacturer widths. Actual private
+definitions and user validation remain open. A standalone Basic identity
+can be read independently. An ordinary sequence needs at least one
+template before closure (5.2, A.2, D077).
+
 After the Basic TEDS, a 2-bit selector of descriptor comes before each
 template, and a new one shall follow after every template (6.5 and Figure 7,
 pp. 20–21). Its values (6.5.1, pp. 21–22):
@@ -120,7 +127,8 @@ pp. 20–21). Its values (6.5.1, pp. 21–22):
 A.2 (p. 127) makes the Basic TEDS, the selector before the template, the template
 ID, the selector after it and the extended selector a required minimum. There is
 no other terminator. User data after extended selector 1 has no length field and
-runs to the end of the memory (Figure 7, 7.4.12.1). Writers end every record with
+runs to the end of the memory (Figure 7). The length in 7.4.12.1 belongs to
+a separate property. Writers end every record with
 selector 3 and extended selector 1, add any requested user text and fill the rest
 of the memory with zero bits (TEDS-D064). A reader takes the remaining bits as
 7-bit user text, drops trailing zero characters and a final zero group shorter

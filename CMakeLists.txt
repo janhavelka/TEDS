@@ -144,6 +144,15 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_binding_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_binding_tests PRIVATE TEDS::teds)
         add_test(NAME teds_scalar_binding COMMAND teds_binding_tests)
+        set(selector_vectors "${CMAKE_CURRENT_BINARY_DIR}/selector_vectors.inc")
+        add_custom_command(OUTPUT "${selector_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/selector_vectors.py"
+                    "${selector_vectors}"
+            DEPENDS tests/selector_vectors.py tests/fixtures/selector-binding-v1.json VERBATIM)
+        add_executable(teds_selector_tests tests/test_selector_binding.cpp "${selector_vectors}")
+        target_include_directories(teds_selector_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_selector_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_selector_binding COMMAND teds_selector_tests)
         add_test(NAME teds_basic_vectors COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_basic_vectors.py")
         add_test(NAME teds_local_port COMMAND teds_port)

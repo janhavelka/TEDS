@@ -181,9 +181,40 @@ Stage 13 owns the descriptor budget and complete decode transaction.
 `writeFraming` checks the entire ordered field list before writing any
 bits. The list must stay readable, stable and disjoint from the destination.
 Each field costs at most 64 bit writes. Bodies, gaps and padding stay
-intact. A record writer still needs to preflight its bodies and ordering.
-Only [synthetic rules](../tests/test_sections.cpp) exercise this mechanism.
-Stage 75 owns the edition rules. The raw prefix uses no callbacks.
+intact. The [synthetic rules](../tests/test_sections.cpp) exercise this
+mechanism independently of the [2004 binding](../src/SelectorBinding.h).
+
+### IEEE 1451.4-2004 framing
+
+`selectors::inspect` starts with [ordinary identity](reader-api.md#ordinary-basic-identity)
+and hands bit 64 to the loop. Each header retains the selector and
+`descriptor::Key` with edition, owner and ID. Supply bounded rules for
+manufacturer widths, per-occurrence order, definition lookup and body
+handling. The body starts at the first bit after the ID. The public
+prefix reader uses no callbacks and cannot authorize that handoff.
+
+On each call use fresh callback state. The order check must work without
+an acceptance callback. Inspection publishes completed body or opaque
+extents through that callback. A known opaque extent permits another
+selector but establishes no property validity. Without a proven extent
+or ID width the loop stops before the unknown bits. On a forbidden repeat
+or a body failure, `tail` points back to the rejected descriptor. The
+diagnostic still identifies the failing field. Keep the whole original
+image and use `walk.last.next` for the first unconsumed bit.
+
+`selectors::decode` publishes a framing summary only on a complete pass.
+The closing selector and extended bit occupy the final section together
+with the remaining user area. Keep the raw range from `text.offset` to
+the input limit. The display count omits trailing NULs. A nonzero
+fragment starts at `fragment` and occupies `fragmentBits` bits.
+
+`selectors::encode` stages Basic, each header, its checked body, closure,
+ASCII and fill in a disjoint caller buffer before copying meaningful bits
+to the destination (D079). A fresh write refuses an opaque definition.
+Both directions charge the D070 budget after Basic, with one additional
+work unit per whole or partial seven-bit group, including fill. Body
+handlers bound their own work. The [tests](../tests/test_selector_binding.cpp)
+use mock definitions. Stage 76 connects the descriptor runtime.
 
 ## Internal descriptor runtime
 
@@ -286,8 +317,8 @@ bit position and can identify the table row, type or field index.
 For mixed mode, keep the raw Basic layout in [BasicTEDS.cpp](../src/BasicTEDS.cpp).
 [BasicIdentity.cpp](../src/BasicIdentity.cpp) adds ordinary identity checks
 and Chr5 in a separate archive member. The raw prefix uses only the shared
-start reader and layout. The planned record loop handles selectors, owner and
-ID, then delegates the body to a single bounded descriptor traversal
+start reader and layout. The framing loop handles selectors, owner and
+ID. Stage 76 will delegate bodies to a single bounded descriptor traversal
 (TEDS-D061). Share field and branch rules across validation, measurement,
 decoding and encoding. Preserve raw codes and report rounding at conversion
 (TEDS-D031). The small [prefix reader](../src/Prefix.cpp) remains independently

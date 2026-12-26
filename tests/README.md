@@ -146,6 +146,25 @@ Changing byte index 2 to E6 repeats ID 9. Omitting ID 6 stops at 22 even
 when the remaining bits look like an ending. A marker of 6 stops before
 an ID of unknown width. None of these rules defines a publication layout.
 
+## IEEE 1451.4-2004 selector binding
+
+[selector_vectors.py](selector_vectors.py) checks the frozen
+[worksheet](fixtures/selector-binding-v1.json) digest and translates its
+literal fields and bytes into `selector_vectors.inc` in the build tree.
+See the [independent derivation](../docs/reports/inputs/selector-binding-v1.md)
+for offset, capacity and tail calculations. Run
+`ctest --test-dir build -C Release -R "^teds_selector_binding$" --output-on-failure --no-tests=error`
+after a native test build.
+
+[The test](test_selector_binding.cpp) checks every meaningful bit limit
+through 43 images. The 24-byte arrays include unused guard storage.
+Compare reads with recorded offsets and writes with literal bytes.
+Check whole and partial groups separately and keep the original user
+bits. With a 96-bit opaque extent the next descriptor is at 170.
+Without that extent stop at bit 74. Repeating ID 33 is legal for one
+mock. A stricter rule rejects it at 79, and a separate body error at 87
+retains only the first section. These mocks establish no template claims.
+
 ## Synthetic scalar fields
 
 [teds_scalar](test_scalar.cpp) uses original, non-normative parameters.

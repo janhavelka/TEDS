@@ -25,6 +25,11 @@ hardware tests, independent reader qualification and release remain open.
 
 ### Added
 
+- Internal IEEE 1451.4-2004 framing reads and writes selectors, owner
+  changes, template IDs and terminal ASCII. The independent worksheet
+  uses bounded mock bodies. The public prefix reader still stops at the
+  first special selector, Basic boundary, descriptor or IEEE ID.
+
 - Bind internal IEEE 1451.4-2004 numeric, enumeration and text fields.
   Keep raw codes for export, report rounding in field units and convert
   quantity and ratio units explicitly. Template traversal remains open.
