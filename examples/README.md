@@ -44,11 +44,14 @@ and capture or declaration. Never reuse earlier keys.
   a calibration.
 - `capture` reads a stable source of up to 64 bytes on a configuration
   worker. Supply the entire region as its capacity. The simulated memory
-  profile uses exactly two simple pages and a nonzero route and epoch.
+  profile requires exactly two simple pages and a nonzero route and
+  epoch before the first read.
   Imports also accept logical bytes or an opaque wrapper. They remain
-  declarations. Supply the logical bit limit explicitly when known.
-  Otherwise inspection covers the mapped capacity. No prefix proves
-  record length, identity or completeness.
+  declarations. Unrecognized origins and layouts stay opaque. Supply
+  `meaningfulBits` explicitly when known, including zero for an empty
+  range. If omitted it remains absent. After mapping, `inspectionBits`
+  gives the validated limit or the mapped capacity when no limit was
+  supplied. No prefix proves record length, identity or completeness.
 - Deliver the request ID to `complete` even after client timeout. The
   worker reserves scratch until that completion, then clears it. Resolve
   a ticket with `current` each time. The pointer expires at the next owner

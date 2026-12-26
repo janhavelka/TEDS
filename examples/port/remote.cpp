@@ -16,8 +16,14 @@ int main() {
     if (first.receive(a, 1050) || first.display(1050) != 6) return 1;
     a.session = 42;
     a.sequence = 2;
+    a.acquiredMs = 1050;
     if (!first.receive(a, 1050) || first.display(1050) != 2) return 1;
+    // A newer sequence supersedes even a still-fresh display.
+    a.sequence = 4;
+    a.acquiredMs = 1000;
+    if (first.receive(a, 1101) || first.display(1101) || second.display(1101) != 8) return 1;
     a.sequence = 3;
+    a.acquiredMs = 1100;
     if (first.receive(a, 1101) || first.display(1101) || second.display(1101) != 8) return 1;
     std::puts("Rejected replay, previous session and expired update. Port 2 still displays 8 mV.");
 }

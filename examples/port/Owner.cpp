@@ -22,10 +22,11 @@ State inspect(Snapshot& next, Bytes bytes) {
     std::copy_n(bytes.data, bytes.size, next.original.data());
     const auto& input = *next.selection;
     if (input.nodes != 1) return State::IncompleteNodes;
-    if (input.origin == Origin::SimulatedMemory &&
-        (input.layout != Layout::Pages || !next.binding.epoch || !next.binding.route ||
-         bytes.size != next.original.size())) return State::UnsupportedProfile;
-    if (input.layout == Layout::Opaque) return State::UnsupportedProfile;
+    if ((input.origin != Origin::Imported && input.origin != Origin::SimulatedMemory) ||
+        (input.layout != Layout::Logical && input.layout != Layout::Pages)) {
+        next.diagnostic = {Status::UnsupportedFormat};
+        return State::UnsupportedProfile;
+    }
     if (input.edition != Edition::Ieee1451_4_2004) {
         next.diagnostic = {Status::UnsupportedEdition};
         return State::UnsupportedEdition;
@@ -54,7 +55,7 @@ State inspect(Snapshot& next, Bytes bytes) {
     const Bits range{logical, input.meaningfulBits.value_or(logical.size * 8)};
     next.diagnostic = {projection.bind(stamp, input.edition, bytes, range)};
     if (next.diagnostic.status != Status::Ok) return State::Truncated;
-    next.selection->meaningfulBits = range.validBits;
+    next.inspectionBits = range.validBits;
     next.diagnostic = projection.inspectPrefix(next.prefix);
     if (next.diagnostic.status != Status::Ok) return State::Truncated;
     const auto& view = *projection.current();
@@ -122,6 +123,11 @@ Id Owner::capture(Selection selection, ReadSource source) {
         auto& work = *static_cast<Context*>(ctx);
         const auto& input = work.source;
         if (work.owner.live_.journal != Journal::Closed) return ReadStatus::Cancelled;
+        const auto& selection = work.owner.selection_;
+        const auto& binding = work.owner.started_;
+        if (selection.origin == Origin::SimulatedMemory &&
+            (selection.layout != Layout::Pages || !binding.epoch || !binding.route ||
+             input.capacity != work.owner.scratch_.size())) return ReadStatus::UnsupportedProfile;
         if (input.check) {
             const auto status = input.check(input.context);
             if (status != ReadStatus::Ok) return status;

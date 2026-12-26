@@ -2062,7 +2062,7 @@
       "vector": {
         "kind": "synthetic",
         "producer": "TEDS port tests using the synthetic projection page and a second page summing to 256",
-        "revision": "46bac037b631719b99cc96ec09839555cdfe2609",
+        "revision": "84fb52858b3b739db81d45d6e912e66a15b9da93",
         "test": "tests/test_port.cpp",
         "fixture": "tests/test_port.cpp",
         "input": "Two pages, 77 meaningful bits, raw Basic starting at 11 hex, template ID 255. Independent manual channels.",
@@ -2070,7 +2070,7 @@
         "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
         "permission": "MIT"
       },
-      "review_sha256": "1dad3585e1eb9fa7513ed69ba2034c8e2e05148a8060355cc4d2d6d2bebe6ac8"
+      "review_sha256": "b5bbd2c4599acf64d2efc018199a1328fb38daa910a4a707c38012ca4d11f1d3"
     },
     {
       "edition": "project",
@@ -2097,7 +2097,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "d7334ee2d6093c885d8592d9b6275fefb8a7668477857473e900c843c461a2ff"
+      "review_sha256": "889cf774e264f51259f27b3c699305207608427d01e5a6febddd6a9c0251d3ac"
     },
     {
       "edition": "project",

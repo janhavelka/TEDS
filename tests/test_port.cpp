@@ -104,6 +104,12 @@ void application() {
     Receiver receiver(sample.key, 42, 3, 5, 9);
     check(receiver.receive(*copied, 1100) && receiver.display(1100) == 6 &&
           !receiver.display(1101), "copied handoff and freshness at use");
+    auto invalidChannel = *copied;
+    invalidChannel.key.channel = 0;
+    invalidChannel.acquiredMs = 1101;
+    Receiver unbound(invalidChannel.key, 42, 3, 5, 9);
+    check(!unbound.receive(invalidChannel, 1101) && !unbound.display(1101),
+          "channel zero is not a subscription");
     for (unsigned field = 0; field < 13; ++field) {
         auto wrong = *copied;
         wrong.sequence = 2 + field;
@@ -125,6 +131,18 @@ void application() {
         }
         check(!receiver.receive(wrong, 1101) && !receiver.display(1101), "remote rejection");
     }
+    Receiver active(sample.key, 42, 3, 5, 9);
+    auto update = *copied;
+    update.acquiredMs = 1101;
+    check(active.receive(update, 1101) && active.display(1101) == 6, "fresh display");
+    update.sequence = 3;
+    update.acquiredMs = 1000;
+    check(!active.receive(update, 1101) && !active.display(1101),
+          "expired observation supersedes a fresh display");
+    update.sequence = 2;
+    update.acquiredMs = 1101;
+    check(!active.receive(update, 1101) && !active.display(1101),
+          "delayed sequence cannot restore display");
 }
 
 void replacement() {
@@ -228,6 +246,13 @@ void recovery() {
     approved.bytes[32] = 0xfe;
     approved.bytes[63] = 2;
     for (auto state : {Journal::Pending, Journal::Unreadable, Journal::MissingExpected}) {
+        Binding queued = memory;
+        Owner finishing(queued, 1);
+        Input matching;
+        const auto request = finishing.capture(physical, matching.source());
+        queued.journal = state;
+        check(matching.reads == 4 && finishing.complete(request) == State::Quarantined &&
+              !finishing.current(finishing.ticket(1)), "journal changed before publication");
         ++live.session;
         live.journal = state;
         Owner restarted(live, 2);
@@ -253,6 +278,18 @@ void recovery() {
 }
 
 void failures() {
+    for (unsigned field = 0; field < 4; ++field) {
+        Binding live = memory;
+        auto selection = physical;
+        if (field == 0) live.epoch = 0;
+        if (field == 1) live.route = 0;
+        if (field == 2) selection.layout = Layout::Logical;
+        Input source;
+        Owner unbound(live, 1);
+        const auto id = unbound.capture(selection, source.source(field == 3 ? 32 : 64));
+        check(unbound.complete(id) == State::UnsupportedProfile && !source.reads &&
+              !result(unbound, State::UnsupportedProfile).size, "reject unbound memory before I/O");
+    }
     Owner owner(memory, 1);
     Input input;
     const auto run = [&](State expected) {
@@ -296,7 +333,7 @@ void compareInspector() {
         import.meaningfulBits = bits;
         const auto& raw = run(bits == 64 ? State::Partial :
                               bits == 73 ? State::Truncated : State::UnsupportedTemplate);
-        check(raw.pagesMatched && raw.selection->meaningfulBits == bits &&
+        check(raw.pagesMatched && raw.selection->meaningfulBits == bits && raw.inspectionBits == bits &&
               raw.selection->edition == edition, "retained limits and integrity");
         if (bits == 73) {
             check(!raw.rawBasic && raw.diagnostic.status == Status::Truncated &&
@@ -335,7 +372,31 @@ void compareInspector() {
     input.bytes[0] = 2;
     const auto& special = run(State::Partial);
     check(!special.rawBasic && !special.pagesMatched && special.prefix.consumedBits == 14 &&
-          special.selection->meaningfulBits == 512, "no invented Basic");
+          !special.selection->meaningfulBits && special.inspectionBits == 512,
+          "no invented Basic or declared length");
+    import.meaningfulBits = 512;
+    const auto& full = run(State::Partial);
+    check(full.selection->meaningfulBits == 512 && full.inspectionBits == 512,
+          "declared full extent");
+    import.meaningfulBits = 0;
+    const auto& empty = run(State::Truncated);
+    check(empty.selection->meaningfulBits == 0 && empty.inspectionBits == 0 &&
+          empty.diagnostic.bitOffset == 0, "explicit empty extent");
+
+    input.bytes[0] = 17;
+    import.meaningfulBits = 64;
+    for (bool unknownOrigin : {false, true}) {
+        import.origin = unknownOrigin ? static_cast<Origin>(99) : Origin::Imported;
+        import.layout = unknownOrigin ? Layout::Logical : static_cast<Layout>(99);
+        check(owner.complete(owner.capture(import, input.source())) == State::UnsupportedProfile,
+              "unknown selector");
+        const auto& opaque = result(owner, State::UnsupportedProfile);
+        check(opaque.selection->origin == import.origin && opaque.selection->layout == import.layout &&
+              opaque.original == input.bytes && opaque.size == input.bytes.size() &&
+              opaque.diagnostic.status == Status::UnsupportedFormat && !opaque.inspectionBits &&
+              !opaque.rawBasic && opaque.prefix.stop == PrefixStop::Uninspected,
+              "unknown input stays opaque");
+    }
 }
 } // namespace
 

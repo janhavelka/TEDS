@@ -30,7 +30,7 @@ struct Selection {
     Origin origin;
     Layout layout;
     teds::Edition edition;
-    std::optional<std::size_t> meaningfulBits;
+    std::optional<std::size_t> meaningfulBits; // Caller declaration only. Zero is explicit.
     std::size_t nodes{1}; // Only an explicitly single-node input can be interpreted.
 };
 
@@ -46,6 +46,7 @@ struct Snapshot {
     State state{State::NoRequest};
     std::optional<Profile> manual{};
     std::optional<Selection> selection{};
+    std::optional<std::size_t> inspectionBits{}; // Validated bound, defaults to mapped capacity.
     Dump original{};
     std::size_t size{};
     bool pagesMatched{};

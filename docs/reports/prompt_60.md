@@ -4,28 +4,68 @@
 | --- | --- |
 | Stage | 60 |
 | Status | PARTIAL |
-| Revision | 46bac037b631719b99cc96ec09839555cdfe2609 |
+| Revision | 84fb52858b3b739db81d45d6e912e66a15b9da93 |
 | Outputs | `port-snapshot` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Phase b, 2026-12-26. PASS covers the focused checks on working changes
-over the listed base. The wrapper verified main equal to origin/main.
-The three paths and title match stage 56 request `20261226-014555`.
-Documentation receipt `20261226-015340-docs-109728` passed 7/7 over
-`b286b7b8`. Stage 56 acceptance covers only that earlier revision.
+### Phase c, 2026-12-26
+
+The wrapper verified main equal to origin/main at `84fb5285`. The title
+and 26 changed paths match request `20261226-020709`. Native receipt
+`20261226-022356-native-92648` passed 8/8 on the phase b changes over
+`46bac037`. Release CTest passed 13/13 with the adapter off. The log
+confirms 50 archive members and seven isolated clients including the
+separately enabled region client and the receiver without either library.
+That receipt predates the repairs below.
+
+Rechecked the [inputs](#inputs) against their recorded revisions. The raw
+file helper and tests also match [35](prompt_35.md) at `1ba5b793`.
+No template has an implemented row. Pinned the synthetic vector to
+`84fb5285`, the first commit containing `tests/test_port.cpp` (SHA-256
+`1a3fabbc027ea4acdeb251da60878192d1907f9a2a671a69f0234e4f70549bdf`).
+The page literals are unchanged. Refreshed only the `port-snapshot` and
+`native-consumer-builds` review digests.
+
+PASS covers the following focused checks on the working changes over
+`84fb5285` in `port60-c-023704`, using the [same tools and direct builds](#focused-checks).
+
+- Ran the owner suite including D058, the local example, four prefix
+  comparisons and four mapping diagnostics. Pending, unreadable and
+  missing expected records also blocked a queued result after the last
+  successful transfer.
+- Ran `python -B tests/test_distribution.py --host "$work/archive"`.
+  Verified all 50 files and archive regressions. Rebuilt and ran the local
+  example from the unpacked archive. Copied only `Remote.h` and `remote.cpp`
+  into a separate directory and ran `g++ @flags remote.cpp '-Wl,-Map,client.map' -o remote.exe`
+  and `.\remote.exe`. The map and `nm -C --defined-only remote.exe` showed
+  no TEDS or driver link.
+- Ran `check_evidence` (91 claims, 65 gaps), `check_inventories` on the
+  disposable archive source, `python -B scripts/generate_version.py --check`
+  and Doxygen with `tests/Doxyfile` and output under `$work/api`.
+
+- `python scripts/check_promptset.py --next` passed and selected 60.
+  `git diff --check 46bac037` passed for the integrated change.
 
 ~~~verified-portions
 {
   "local": {
     "result": "PASS",
     "path": "tests/test_port.cpp",
-    "sha256": "1a3fabbc027ea4acdeb251da60878192d1907f9a2a671a69f0234e4f70549bdf"
+    "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"
   }
 }
 ~~~
+
+### Phase b, 2026-12-26
+
+These checks covered edits over `46bac037b631719b99cc96ec09839555cdfe2609`.
+The wrapper verified main equal to origin/main.
+The three paths and title match stage 56 request `20261226-014555`.
+Documentation receipt `20261226-015340-docs-109728` passed 7/7 over
+`b286b7b8`. Stage 56 acceptance covers only that earlier revision.
 
 ### Inputs
 
@@ -80,8 +120,7 @@ clock and a 100 ms limit. No transport is defined. The
 [link matrix](../../tests/consumers.cmake) adds a seventh client from
 just the receiver header and [program](../../examples/port/remote.cpp).
 Both package lists ship all five example files. The [register](../../data/evidence.json)
-pins the new owner regression and updated host client inputs. The new
-fixture uses the inspected base temporarily until the first fixture commit.
+pins the new owner regression and updated host client inputs.
 
 ### Focused checks
 
@@ -126,6 +165,32 @@ g++ @flags -Iinclude examples/port/local.cpp examples/port/Owner.cpp @raw -o "$w
 
 ## Review
 
+### Phase c
+
+Two independent read-only reviewers checked the complete change from
+`46bac037` to `84fb5285` in parallel. Reproduced each finding in a
+separate caller or a disposable copy.
+
+- The owner reviewer found that omitted lengths became explicit and
+  unknown origin or layout codes could yield parsed fields. Preserve
+  the declaration separately from the inspection bound. The tests now
+  distinguish omitted, zero and full lengths and verify opaque retention
+  for unknown selectors. The lead also observed a read before rejection
+  of an unbound simulated source. Check the two-page profile, route and
+  epoch before the first transfer. The caller now records zero reads.
+- The receiver reviewer found that both ends could agree on channel
+  zero and that prior display expiry masked a missing reset. Reject
+  channel zero. Exercise an expired higher sequence while the display
+  is fresh, then reject a delayed lower sequence. The second port stays
+  current. Removing `display_.reset()` in a disposable copy passed both
+  old programs. Both revised programs detected the omission with exit 1.
+
+A fresh independent review confirmed the fixes and both digests. The
+lead reread [60](../prompts/60_port-snapshot.md) against the integrated
+diff. No codec, adapter or product contract changed.
+
+### Phase b
+
 Reread [60](../prompts/60_port-snapshot.md) against the integrated
 working changes. Two independent read-only reviews ran in parallel.
 The local reviewer identified reads during quarantine and different
@@ -145,11 +210,11 @@ returned voltage. Both host programs were rerun.
 
 ## Next action
 
-The wrapper owns native Release, the full archive and link matrix, the
-checked commit and synchronization. In phase c verify the receipt and
-diff, pin the fixture to its first commit, review independently and
-repeat the focused checks. Phase d needs clean committed acceptance.
-The owner defers remote CI until promptset completion.
+The wrapper owns the new native Release checks, commit and sync. In
+phase d verify the request, receipts and synchronized revision. Require
+clean committed acceptance including the full archive and link matrix
+before completion. Remote CI is deferred by the owner until promptset
+completion.
 
 - Retest semantic identity with 10 and full decode with 13 through 14
   and each verified sensor and calibration decode row. No such bindings

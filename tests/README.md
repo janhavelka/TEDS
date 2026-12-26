@@ -10,12 +10,20 @@ The sums are 768 and 256. At 64 meaningful bits only raw Basic is
 available. At 73 the ID fails at bit 66, field 6. At 74 and 77 ID 255
 ends inspection at bit 74. Changing the last byte to 02 breaks page 1.
 Also check excessive extents and unsupported editions in combination.
+An omitted bit count, zero and an explicit full length stay distinct.
+Unknown origin or layout codes leave the complete original opaque.
 
 The owner scenarios inject transfer faults, replace the backend, change
 raw Basic while balancing the checksum, and keep a timed-out request
 reserved. The interrupted-write case changes FF and 01 to FE and 02
 on the second page. Either complete image passes both sums. Neither
 clears the synthetic owner's pending state. No device is written.
+Also check that a journal change between the last chunk and publication
+blocks the result. A missing route or epoch prevents the first read.
+
+The receiver rejects channel zero even on a matching subscription.
+A higher sequence carrying an expired observation clears a fresh display.
+A delayed lower sequence cannot restore it. The other port stays current.
 The [consumer matrix](consumers.cmake) builds just the archived receiver
 source and header and checks the resulting map and symbols where supported.
 

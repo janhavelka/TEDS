@@ -36,7 +36,7 @@ public:
           revision_(calibrationRevision) {}
 
     [[nodiscard]] bool receive(Update value, Id nowMs) {
-        if (!(value.key == key_) || value.session != session_ ||
+        if (!key_.channel || !(value.key == key_) || value.session != session_ ||
             value.connection != connection_ || value.configuration != configuration_ ||
             value.sequence <= last_) return false;
         last_ = value.sequence;
