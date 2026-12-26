@@ -8,7 +8,8 @@ All notable changes are documented here. The format follows
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
-scalar fields, host consumers and simulated storage. Scalar comparisons
+scalar fields, selector framing with mock bodies, host consumers and
+simulated storage. Scalar comparisons
 include simulated RV32 execution and an Xtensa S3 relocatable build.
 The standalone firmware measurements
 cover the earlier raw client and synthetic array test at stage 57.
@@ -24,6 +25,10 @@ hardware tests, independent reader qualification and release remain open.
   and descriptor tests use synthetic parameters.
 
 ### Added
+
+- Compare the inspector's 74-bit stop with the 173-bit synthetic record
+  in the [offline example](examples/README.md#offline-inspector). The
+  inspector leaves the body and closing bits untouched.
 
 - Internal IEEE 1451.4-2004 framing reads and writes selectors, owner
   changes, template IDs and terminal ASCII. The independent worksheet

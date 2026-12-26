@@ -4,17 +4,123 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 306c60a4269967289bc46cec2e3a0c7240fdc3a6 |
+| Revision | b33ebb634b569b65d08e691991168decc5233a69 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Reopened 2026-12-26. [Stage 75](prompt_75.md) adds selector framing and
-changes the regression digest in [stage 4](prompt_4.md). The previous
-[scope and results](https://github.com/janhavelka/TEDS/blob/757e8708ab73d82697d7239fc0940d16a7adf156/docs/reports/prompt_67.md)
-cover the earlier subset only.
+### Selector framing and raw consumers, phase b, 2026-12-26
+
+**Local verdict.** The internal IEEE 1451.4-2004 binding can read and
+write framing around bounded mock bodies. An independent extent lets the
+reader skip opaque bits. Without one it stops after the ID. The public
+inspector, projection and port examples still return raw observations.
+No production template, editor exchange, physical interface, product
+integration or release is qualified.
+
+The wrapper synchronized main at `b33ebb63`. The parent, title and three
+paths match request `20261226-164332`. Documentation receipt
+`20261226-165112-docs-125788` passed 7/7 over `9d315e81`.
+[Stage 75 acceptance](prompt_75.md#phase-d-acceptance) passed 9/9 on
+that parent, including 18 Release CTests and 802 prompt checks. The
+focused checks below cover the code at `b33ebb63` and the working
+documentation changes. Clean acceptance of this checkpoint is pending.
+
+~~~verified-portions
+{
+  "target-sdk": {"result": "PASS", "path": "docs/reports/scalar-targets.md", "sha256": "c5279cc19f6528aefe0de65cfdc7d9296283c12a9aa57979da1336bbf3578bf7"}
+}
+~~~
+
+#### Scope after stage 75
+
+Checked the 77 prompts, sequence, requirements and handoffs. Rebuilt
+the [scope](index.md#audit-scope) in sequence order and validated it
+with `check_promptset.check_audit`. Verified 24 ancestor revisions and
+their passing clean receipts, report digests, nested audits and 32
+current result digests. Both file portions of blocked [35](prompt_35.md)
+remain included. The other 52 subjects have no reports. Only 74 and 75
+of 68–77 have delivered evidence. No alternative or template selection
+applies.
+
+Compared with the [prior scope](https://github.com/janhavelka/TEDS/blob/757e8708ab73d82697d7239fc0940d16a7adf156/docs/reports/prompt_67.md),
+[4](prompt_4.md) refreshed the regression digest for selector fixture
+and dependency checks. [75](prompt_75.md) adds the framing test at
+`9d315e81`. The four minimum check files and the other 22 subject
+reports are unchanged. The [consumer matrix](../../tests/consumers.cmake)
+now rejects accidental selector linkage.
+
+The [28-requirement assessment](#scope-after-stage-74) still applies
+with the following updates. The new framing result replaces the
+earlier restriction to synthetic framing.
+
+- **R002, R006, R007, R009, R018, R020.** [Framing](../architecture.md#ieee-14514-2004-framing)
+  starts at 64 after ordinary Basic. Selector 0 uses an eight-bit IEEE
+  ID. Selectors 1 and 2 use the Basic or explicit owner and require an
+  established width. Both directions check order, extent, work and
+  closure. Selector 3 with extended 1 begins the seven-bit text area.
+  Inspection keeps the raw tail and earlier valid sections on error.
+  Complete decode and fresh writes preserve destinations on failure.
+  Extended zero, user association and unknown widths stay unsupported.
+  Fresh writes refuse opaque bodies. The [field operations](prompt_74.md#scope-of-the-binding)
+  and [Basic API](prompt_10.md) remain separate from the public prefix.
+- **R008, R010, R015, R019, R026, R027.** Reconciled 15 catalogue entries,
+  11 edition tags, 44 coverage entries and 94 claims covering 22
+  regressions, three builds, four exclusions and 65 gaps. Checked all
+  19 template ranges and 16 sensor budgets. No decode or encode branch
+  is registered. Descriptor bodies remain synthetic. Calibration, TDL,
+  [other editions and all 20 common topics](prompt_55.md#edition-and-profile-exclusions)
+  remain open.
+
+#### Focused checks after stage 75
+
+Windows, Python 3.12.10 and MinGW GCC 15.1.0. Repeated the
+[host recipe](#focused-checks-and-consumer-substitutions) in a fresh
+`audit67-b-170710` with all 11 unpacked core objects.
+
+| Minimum review | Observed result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. File, RAM and both simulated geometries agreed at 64, 73 and 74 bits. Replacement and cleanup faults withheld publication. All 256 single-bit page changes failed integrity. A balanced change passed with ID 38. Hard links and exact damaged exports passed. MinGW lacked symlink support. |
+| [edition-verdict](prompt_55.md) | PASS. Projection lifetime, CLI, 98 grammar calls, 75 logical limits, 256 IDs, three other selectors, 19 special starts, 40 edition refusals, 20 damaged pages and 750 page inspections matched. The new example and internal calls are detailed below. |
+| [packaging](prompt_56.md) | PASS. Ran `python -B tests/test_distribution.py --host DIR` before and after the guide and changelog edits. Archive rejection tests passed. All 56 revised members matched the working files. Revised host archive SHA-256 `19e7faa8470dec4204fa28a469fc619aa5a43366f8320a2c11499b4aa5bb6490` identifies this run only. |
+| [consumer-handoff](prompt_60.md) | PASS. Four CLI prefixes and four mapping diagnostics agreed. Both port examples rejected stale observations and left the other port usable. The [product handoffs](../consumer-integration.md#port-snapshot-readiness) remain unmet. |
+
+Ran the new [173-bit example](../../examples/README.md#offline-inspector)
+at every limit from 74 through 176. The CLI stopped at 74 in all 103
+cases and exported all 22 bytes unchanged. For the internal comparison
+use the same image, then flip each of the 96 body bits individually.
+For each variant including the original, try all eight high-bit patterns
+above 173 and limits 74–173. All 77,600 comparisons passed. With no
+resolver `selectors::inspect` stopped at 74. Returning a 96-bit opaque
+extent for IEEE ID 27 gave truncation until the close at 173. Only that
+last limit published a complete summary from `selectors::decode`.
+
+Checked 25 link maps and `nm -C --defined-only`. The [21 earlier callers](#focused-checks-after-stage-74)
+omit SelectorBinding. The extent, owner-width and terminal callers
+selected SelectorBinding, Sections, ScalarBinding, Scalar, BasicIdentity,
+BasicTEDS and BitStream. The worksheet test also calls Prefix. None
+needed Descriptor or Region. Only the two simulated storage tests
+linked Region. The CLI, local owner and embedded client still use
+`RecordProjection::inspectPrefix`. Framing reuses the ordinary identity,
+section loop and ASCII operations. Found no copied parser, duplicate
+production table or hidden chip dependency.
+
+Repeated the [scalar and Basic checks](#focused-checks-after-stage-74),
+including 524,288 identity pairs, 131,072 Date cases, 432 scale writes,
+6,072 text layouts and 374,724 shorter limits each way. SSE and x87
+passed the endpoint and signed error probes. Both [scalar target hashes](scalar-targets.md)
+matched with GCC 15.2.0. Simulated RV32 returned zero with 1,629 cuts
+and no failures. The same newlib warnings apply. Xtensa S3 was a
+relocatable build only.
+
+Rechecked [57](embedded-resources.md) against both retained 50-file
+components, eight IDF links, two S2 repeats and both Arduino S3 links.
+The sizes and frame bounds agree for those inputs. The retained native
+client ran successfully. No current SDK application, target execution
+or selector target qualification follows. Earlier entries below cover
+their stated revisions.
 
 ### Scalar fields and raw consumers, phase d, 2026-12-26
 
@@ -837,6 +943,63 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Selector framing review, phase b, 2026-12-26
+
+Two independent read-only reviewers worked in parallel on `b33ebb63`
+including the changes since `3ed00106`. Both identified omissions in
+the [tooling guide](../tooling-plan.md). Confirmed the generator, test,
+11 sources and 17 paths under `src/` against CMake, both manifests and
+the host archive. Corrected the guide, [architecture](../architecture.md),
+[example](../../examples/README.md) and [changelog](../../CHANGELOG.md).
+Neither review found a runtime regression.
+
+The source reviewer independently reconstructed the selectors and
+flagged two conflicting comments. Reopened the 11 ledger editions with
+PyMuPDF 1.27.2.2 for internal review. Verified the 14 December 2004
+imprint, [field references](prompt_74.md#scope-of-the-binding),
+[framing locators](prompt_75.md#source-and-interpretation) and all 19
+eight-bit declarations in A.5, pp. 173–242. On pp. 190 and 242 the
+declarations agree with Table A.1, p. 126, for IDs 29 and 42. The
+adjacent comments instead identify 30 and 25. Recheck the declarations
+in stages [29](../prompts/29_acoustic-27-29.md) and
+[21](../prompts/21_frequency-response-42.md). The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+and publisher search did not establish applicable corrections. No
+redistribution permission or new independent fixture scope.
+
+Reproduced [Basic](../../tests/check_basic_vectors.py), the five
+[scalar groups](inputs/scalar-binding-v1.md) and the [framing worksheet](inputs/selector-binding-v1.md)
+including 43 images, 2,304 cuts, 175 terminal limits, 256 ID substitutions
+and nine short capacities. Regenerated the selector include and ran
+the [registered test](../../tests/test_selector_binding.cpp) and
+[terminal sweep](prompt_75.md#phase-d-review-2026-12-26) against the
+unpacked core. All 130,048 inspections and 7,168 writes passed, including
+the one-unit shortages.
+
+Repeated the consumer reviewer's independently packed sequence. Use
+Basic fields (16381, 0, 1, 0, 0), selector 2 for owner 17, then
+selector 1 to return to 16381. Try every pair of widths 1–64 with
+all ID bits set, empty mock bodies, closure,
+ASCII 65 and 127 and 0–6 zero bits. Sweep work from zero through 14
+units plus one for nonempty fill. All 454,656 cases per direction
+matched status, diagnostic coordinates, acceptance count and destination
+preservation. No manufacturer definition was inferred.
+
+Rechecked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+MIT notices at the pins. AT21CS11 and TMP1x2 match local upstream
+`5ba8ab7c` and `9cd8afe8`. All four TMP11x files differ at `7dc47471`
+and all three OneWireEEPROM documents at `a71d16d8`. Its local HEAD
+differs as well. No driver pin or peer code used. Rechecked SensorCore
+142–145, the FieldCore profile manifest and MachineCore architecture
+read-only. FieldCore still lacks both pins. No consumer build or change
+in those projects.
+
+The foundation, reader, boundary, section, scalar, descriptor, host
+runner, version and Doxygen 1.13.2 checks passed. Reread
+[67](../prompts/67_final-independent-audit.md) against the integrated
+diff. Git whitespace passed. `python -B scripts/check_promptset.py --next`
+validated all 77 stages and selected 67. Remote CI is deferred by the
+owner. There is no stage 61 verdict to refresh.
+
 ### Scalar field review, phase d, 2026-12-26
 
 Two fresh independent read-only reviewers checked `6dd059d0..306c60a4`
@@ -1250,15 +1413,9 @@ do not cover every such input.
 
 ## Next action
 
-Refresh the local audit with the selector binding and updated evidence
-after the implementation checkpoint. Keep remote CI deferred.
-
-### Previous handoff
-
-At closure, `python scripts/check_promptset.py --next` validated all 77
-stages and found no eligible candidate. The 54 unresolved stages include
-the blocked remainder of 35. The first missing inputs in sequence order
-are independent framing vectors for [75](../prompts/75_selector-binding.md).
+Review the checked phase b changes against [67](../prompts/67_final-independent-audit.md)
+with two fresh parallel reviewers. Rebuild the scope including 4 and 75.
+Keep this stage PARTIAL until clean acceptance of the reviewed revision.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
@@ -1272,11 +1429,11 @@ Recheck affected consumers in producer order and rebuild the
   identity only. Recheck 43, 54, 55, 57 and 60 when binding semantic
   fields, including warnings and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
-  The Basic and scalar worksheets cover 10 and 74 only. For 75 freeze
-  independent selector, termination, tail and truncation expectations.
-  Supply separate runtime and audit vectors for 76 and 14. Test each
-  definition alone and omitted, both directions per branch. Include
-  reviewed TDL files for 23–24.
+  The three worksheets cover 10, 74 and 75 only. For [76](../prompts/76_runtime-binding.md)
+  supply independent traversal extents, array counts, ordered tags,
+  invalid selections and last valid sections. Supply separate audit
+  vectors for 14. Test each definition alone and omitted, both
+  directions per branch. Include reviewed TDL files for 23–24.
   Recheck 18, 22, 30 and 31–34. For 35 supply the named specification
   and independent sample. Repeat truncation, conflict and export tests.
   Retest POSIX aliases and interrupted output on Linux.

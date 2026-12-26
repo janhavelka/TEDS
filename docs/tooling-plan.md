@@ -32,7 +32,9 @@ does not change a single-configuration generator's build type.
   [embedded example](../tests/test_embedded.cpp) tests. Native builds add
   the [Basic worksheet check](../tests/check_basic_vectors.py),
   [scalar binding tests](../tests/test_scalar_binding.cpp) with
-  [generated inputs](../tests/scalar_vectors.py),
+  [scalar vectors](../tests/scalar_vectors.py),
+  [selector binding tests](../tests/test_selector_binding.cpp) with
+  [selector vectors](../tests/selector_vectors.py),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the
@@ -63,8 +65,8 @@ the rendered units, truncation, precision and failure contracts as well.
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
 to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar,
-ScalarBinding, Sections, Descriptor, BasicTEDS, BasicIdentity, StorageImage,
-ReadSource and Prefix in `src` (all `.cpp`). Include
+ScalarBinding, Sections, SelectorBinding, Descriptor, BasicTEDS, BasicIdentity,
+StorageImage, ReadSource and Prefix in `src` (all `.cpp`). Include
 `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
@@ -118,7 +120,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 54 paths with the Basic identity and scalar binding sources.
+D055 selects 56 paths including the scalar and selector bindings.
 [`package_inventory`](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
@@ -129,7 +131,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ including Version.h and Projection.h | 10 |
-| Ten portable sources and internal BasicLayout.h, Descriptor.h, Scalar.h, ScalarBinding.h and Sections.h under src/ | 15 |
+| Eleven portable sources and internal BasicLayout.h, Descriptor.h, Scalar.h, ScalarBinding.h, Sections.h and SelectorBinding.h under src/ | 17 |
 | Under examples/ — README.md, host/{basic.cpp,inspect.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 12 |
 | Port examples under examples/port/ — local.cpp, Owner.cpp, Owner.h, remote.cpp and Remote.h | 5 |
 | Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |

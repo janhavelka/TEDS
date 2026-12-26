@@ -166,6 +166,22 @@ require a known field type and offset. The inspector stops at the ID.
 Use the original capture for exact export. Neither call verifies the
 manufacturer's assignment or interprets the template body.
 
+To see where the inspector stops, try the synthetic `extent` record from
+the [selector worksheet](https://github.com/janhavelka/TEDS/blob/main/docs/reports/inputs/selector-binding-v1.md).
+The 22 bytes hold 173 meaningful bits.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/extent.bin').open('xb').write(bytes.fromhex('D2 C4 F9 16 B5 3A B5 94 6C A8 12 D2 43 BC 37 AF 26 9E 15 49 4C 1E'))"
+./build-tools/teds_inspect inspect --source build-tools/extent.bin --layout logical --edition Ieee1451_4_2004 --bits 173 --synthetic
+```
+
+Expect exit 4, raw ID 27 and 99 uninspected bits. At `--bits 74` the
+same ID ends exactly at the limit and the command returns 0. Neither
+result validates the body. Only the internal framing test supplies a
+known 96-bit body length for this example. It skips directly to bit 170
+and checks the three closing bits. Without that length it stops at 74,
+even though some body bits look like another header.
+
 With your own complete simple-page dump, choose a fresh backup name.
 
 ```sh

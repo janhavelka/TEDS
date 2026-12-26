@@ -6,8 +6,9 @@ to obtain them, which mapping applies and which edition to interpret.
 The decoder cannot open a file, operate a chip or fetch more bytes.
 
 The [`TEDS::teds` source list](../cmake/TEDSSources.cmake) includes the
-[internal scalar binding](#internal-field-conversions). Raw prefix callers
-can link without pulling in that object or the ordinary identity codec.
+[internal scalar binding](#internal-field-conversions) and
+[selector binding](#ieee-14514-2004-framing). Raw prefix callers
+can link without either binding or the ordinary identity codec.
 The core supports bounded transfer, bit access, raw and ordinary Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
