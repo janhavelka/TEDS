@@ -35,7 +35,8 @@ CLIENT = "examples/consumer/src/main.cpp"
 IDF_CLIENT = ("examples/esp-idf/main/main.cpp", "examples/esp-idf/main/CMakeLists.txt",
               "examples/esp-idf/CMakeLists.txt")
 BUILD_INPUTS = {
-    "native-consumer-builds": ("tests/consumers.cmake", CLIENT, "examples/consumer/CMakeLists.txt"),
+    "native-consumer-builds": ("tests/consumers.cmake", CLIENT, "examples/consumer/CMakeLists.txt",
+                               "tests/test_distribution.py", "tests/selection.cpp"),
     "standalone-embedded-builds": IDF_CLIENT,
     "distribution-build": ("tests/test_distribution.py", CLIENT, "examples/consumer/platformio.ini",
                            *IDF_CLIENT),
@@ -404,7 +405,7 @@ def review_digests(root, docs, handoffs):
                         f"wrong build inputs {key}")
                 pin(vector["fixture"], ("examples/",))
                 for path in client:
-                    pin(path, ("examples/",))
+                    pin(path, ("examples/", "tests/"))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

@@ -3,6 +3,10 @@
 #include <TEDS/ReadSource.h>
 #include <TEDS/StorageImage.h>
 
+/// @namespace teds::onewire
+/// Optional region contract from TEDS::onewire (TEDS_BUILD_ONEWIRE_ADAPTER).
+/// The caller owns serialization, device access and callback lifetimes.
+/// A successful capture supplies raw bytes only. No chip driver is included.
 namespace teds::onewire {
 /// Bus order, family followed by six serial bytes (low first) and CRC.
 using RomId = std::array<std::uint8_t, 8>;

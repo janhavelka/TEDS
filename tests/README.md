@@ -239,9 +239,16 @@ backing buffer. These synthetic patterns imply no registered identity.
 The [consumer](../examples/consumer/src/InspectExample.h) uses 0x94 for template 37.
 These vectors exercise prefix extraction only. They are not complete sensors.
 
-[Consumer builds](consumers.cmake) compile and run separate host projects
-using a subdirectory, direct reviewed sources, an installed package and a
-disabled product with an absent library path. The
+[Consumer builds](consumers.cmake) run the archived example in separate
+projects using a subdirectory, a static library from reviewed sources,
+a relocated installation and a disabled product with an absent library path.
+Run `ctest --test-dir build -C Release -R "^teds_consumers$" --output-on-failure --no-tests=error`
+from a Git checkout with the native tests configured. For the archive and
+negative cases alone, use `python -B tests/test_distribution.py --host build-host-trial`
+with a new directory. That command keeps the dirty and unpacked copies.
+The matrix also checks the [logical and region clients](selection.cpp),
+installed headers, license and version probes. Linux and MinGW use linker
+maps and `nm` to check which implementations the executable contains. The
 [example commands](../examples/README.md) cover PlatformIO and ESP-IDF.
 
 The three build claims in the [register](../data/evidence.json) share
@@ -249,7 +256,8 @@ The three build claims in the [register](../data/evidence.json) share
 entry and the client sources it uses also contribute to its digest.
 Changing only the native entry affects the host and distribution checks.
 Changing only the ESP-IDF entry affects the embedded and distribution checks.
-The host check also pins the CMake provider selection. Distribution
+The host check also pins the CMake provider selection, installed selection
+client and shared distribution test. Distribution
 pins the PlatformIO project. Embedded and distribution checks both pin
 the ESP-IDF project and component registrations. Compare these build
 scripts with LF line endings. Repeat the affected builds after a change.

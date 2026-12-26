@@ -11,6 +11,10 @@ remain pending.
 
 ### Added
 
+- Verify a host archive, relocated CMake packages and disabled, logical,
+  raw and region clients. The reviewed-source example now uses a static
+  library so unreferenced codec objects can stay out of the executable.
+
 - Add `RecordProjection` for checked access to opaque originals and raw
   prefix ranges. The inspector uses it with the existing schema 1 output.
 

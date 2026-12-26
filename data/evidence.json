@@ -2052,7 +2052,7 @@
       "coverage": "native-consumer-builds",
       "source": "project",
       "locator": "TEDS-D020",
-      "interpretation": "Host link and run only.",
+      "interpretation": "Host archive, installation and link selection only. The optional region contract uses no chip driver.",
       "applicability": "applicable",
       "verification": "build",
       "supporting": [],
@@ -2060,15 +2060,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "subdirectory, sources, package, disabled",
-        "expected": "Four providers run.",
-        "negative": "Reject mismatched installed headers.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection and region clients.",
+        "expected": "All six clients run with the selected definitions and installed version.",
+        "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
         "revision": "27526a233b34e62b132fb2ec88693a589bf6430b",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "1510e3aa0aa59806f5c6b955695e5a811228c2fbf3da64a570f90ca06e222e3e"
+      "review_sha256": "ac5df9ba183a135c038f7328fe9efbd3278d270bddb6271dd9287c01d822d1e7"
     },
     {
       "edition": "project",
@@ -2122,7 +2122,7 @@
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "03ee4e3b750690cecbde81251ab302f24ec4e6ce5cbb3e1e37fe1e6e397ec940"
+      "review_sha256": "9052f02bca75ea10910f756fc869b98d68d77a4baed237d479a3fbe79ac64c74"
     }
   ]
 }

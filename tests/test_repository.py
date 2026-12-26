@@ -348,6 +348,8 @@ def check_inventories(base):
                 ("tests/ReaderDevice.h", {"bounded-read-snapshot", "snapshot-owner-check",
                                           "selected-page-series", "1451-4-2004-prefix"}),
                 ("tests/consumers.cmake", {host}),
+                ("tests/selection.cpp", {host}),
+                ("tests/test_distribution.py", {host, archive}),
                 ("examples/consumer/CMakeLists.txt", {host}),
                 ("examples/consumer/platformio.ini", {archive}),
                 ("examples/consumer/src/InspectExample.h", {host, target, archive}),

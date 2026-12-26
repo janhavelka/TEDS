@@ -111,7 +111,8 @@ record, authenticates identity, supplies decoded units or applies calibration.
 ## External CMake project
 
 The default provider uses `add_subdirectory` and links `TEDS::teds`.
-`sources` compiles the explicit source list once. `disabled` builds with no
+`sources` compiles the explicit source list once into a private static
+library so the linker can omit unused objects. `disabled` builds with no
 library checkout required. To use an installed library, choose `package`.
 
 ```sh
@@ -136,6 +137,14 @@ or the released `0.1.0` fails. `0.1.0 EXACT` and version ranges also fail for
 the current prerelease. CMake's request syntax is numeric. To pin the
 prerelease, compare the installed config's `TEDS_VERSION` with
 `0.1.0-dev.1` after loading it.
+
+The default installation supplies only `TEDS::teds`. To include the
+optional region contract, add `-DTEDS_BUILD_ONEWIRE_ADAPTER=ON` when
+configuring the library and install to a fresh prefix. Link
+`TEDS::onewire` and include `<TEDS/onewire/Region.h>`. It links the core
+and requires caller-owned callbacks for capture. Check `ReadStatus::Ok`
+before using captured bytes. A successful `capacity` call can still report
+`plan.fits == false`. Neither operation grants programming permission.
 
 ## PlatformIO
 

@@ -27,7 +27,7 @@ does not change a single-configuration generator's build type.
 
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
-  It runs the foundation, reader, boundary, scalar, section and descriptor programs and, for native
+  It runs the foundation, reader, projection, boundary, scalar, section and descriptor programs and, for native
   builds, [host files](../tests/test_raw_file.cpp), the
   [inspector command tests](../tests/test_inspector.py) and the
   [consumer matrix](../tests/consumers.cmake). Each program
@@ -46,7 +46,7 @@ does not change a single-configuration generator's build type.
   caller. A zero-test CTest run fails. Keep native cases in CMake. Stage 4
   reviews the entry point and stage 61 owns CI integration.
 
-The example, Doxygen, Git checks, distribution packers and target SDKs
+The example, Doxygen, Git checks, PlatformIO and ESP-IDF packers and target SDKs
 run separately. Use `doxygen tests/Doxyfile` with Graphviz available.
 [Warnings are errors](../tests/Doxyfile) for the public headers. Check
 the rendered units, truncation, precision and failure contracts as well.
@@ -65,7 +65,7 @@ and runs `example_consumer` for each `PROVIDER` in a fresh Release tree.
 | Provider | Where the client gets TEDS |
 | --- | --- |
 | `subdirectory` (default) | `add_subdirectory` on `TEDS_ROOT` creates static `teds`. Link `TEDS::teds`, inheriting the build include root. |
-| `sources` | Include the shared list from `TEDS_ROOT`, add the sources directly once and set the include root and C++17 on the client. |
+| `sources` | Compile the shared list from `TEDS_ROOT` once into a private static library. Its client inherits the include root and C++17. |
 | `package` | Install with `TEDS_INSTALL=ON`. In the test, use only `TEDS_PACKAGE_PREFIX` and version `0.1` with an absent source root. The imported target exposes only the prefix's `include`. |
 | `disabled` | Define `READER_DISABLED` with an absent root. Reject linked libraries, include directories or TEDS targets. The executable needs no TEDS header. |
 
@@ -90,8 +90,12 @@ configuration-specific import, `TEDSNumericVersion.cmake` and the configured
 [package](../cmake/TEDSConfig.cmake.in) and [version](../cmake/TEDSConfigVersion.cmake.in)
 files under `<libdir>/cmake/TEDS`. It installs the static library, the
 manifest's public headers and `<datadir>/licenses/TEDS/LICENSE`.
-The matrix injects two local files into a copy and compares installed
-header names and bytes with the component list.
+The matrix installs from a dirty tree with local headers and private notes
+and from the verified host archive. It checks every installed header path
+and byte against the component list, compares the license and relocates
+each prefix. The installed clients run after the source and build trees
+have moved. The region client links only `TEDS::onewire` and receives the
+core transitively.
 
 During 0.x, numeric compatibility requires the same minor series. The
 current prerelease accepts unversioned and `0.1` requests. The probes reject
@@ -101,7 +105,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 44 paths at this baseline. [package_inventory](../scripts/check_promptset.py)
+D055 selected 45 paths at `ce4d37ab`. [package_inventory](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -110,17 +114,25 @@ after excluding `**/*`. The two manifests give the full path lists.
 | --- | ---: |
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
-| Public headers under include/TEDS/ including Version.h | 9 |
+| Public headers under include/TEDS/ including Version.h and Projection.h | 10 |
 | Eight portable sources and internal Scalar.h, Sections.h and Descriptor.h under src/ | 11 |
 | Under examples/ — README.md, host/{basic.cpp,inspect.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 12 |
 | Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
-local headers and generated builds outside both archives. The [distribution test](../tests/test_distribution.py)
+local headers and generated builds outside all archives. The [distribution test](../tests/test_distribution.py)
 copies tracked files, adds untracked sentinels, snapshots expected bytes
 and rejects missing, extra, duplicate, unsafe or altered members. For
 ESP-IDF it also checks parsed manifest equality before comparing the
 manager's serialized bytes. Run clients outside the extracted library.
+
+CTest runs the host archive check through `teds_consumers`. The client
+comes from the unpacked example. On Linux and MinGW the test checks
+link maps and defined symbols for all four providers and two additional
+[installed clients](../tests/selection.cpp). The logical client calls the
+projection without the physical reader. The region client checks capacity
+and refusal of an incomplete programming request without a device.
+This matrix covers neither SDK packer.
 
 D054 places the region contract in `adapters/onewire`, target `TEDS::onewire`
 under the default-off `TEDS_BUILD_ONEWIRE_ADAPTER`. The native inspector

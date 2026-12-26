@@ -77,6 +77,8 @@ git diff --check
 Native tests require Python 3.9 or newer. Build with only
 `TEDS_BUILD_EXAMPLES=ON` for the offline tools without the tests.
 The host runner uses CTest and the Python checks in a Git checkout.
+The native consumer test builds a temporary archive, checks the installed
+headers and license, and runs isolated clients without PlatformIO or ESP-IDF.
 It defaults to the checkout's `build` directory. From another directory,
 use `python /path/to/TEDS/scripts/test_host.py --build-dir /path/to/build`.
 Use `--config Debug` for a Debug configuration. Run the offline example
