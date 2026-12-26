@@ -4,12 +4,56 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 6dd059d0197822d3150fa9f23d7861e0a2dbbbeb |
+| Revision | 233e1ae6341ecc667ae93a181932129f7b623a10 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Scalar fields and raw consumers, phase c, 2026-12-26
+
+**Local verdict unchanged.** All four [focused checks](#focused-checks-after-stage-74)
+passed on `233e1ae6`. The wrapper synchronized main at that commit.
+Its parent, title and seven paths match request `20261226-150706`.
+Receipt `20261226-151856-native-24732` passed 8/8 including 17 Release
+CTests on the working changes over `6dd059d0`. Clean acceptance is pending.
+
+Rebuilt the [scope](#scope-after-stage-74) from the sequence, prompts,
+handoffs and reports. The same 23 subjects, 31 passing results and 53
+exclusions matched the committed files, including both portions of 35.
+Checked the earlier acceptance receipts at their recorded revisions.
+Later changes to repository, boundary, reader and scalar tests have
+their own evidence in [4](prompt_4.md), [39](prompt_39.md) and the
+[scalar repairs](#phase-c-endpoint-review). No template handoff applies.
+
+Repeated the [host recipe](#focused-checks-and-consumer-substitutions)
+with ten core objects in a fresh `audit67-c-152204` on Windows with
+Python 3.12.10 and MinGW GCC 15.1.0.
+
+- **storage-verdict and edition-verdict** passed the region, route,
+  file, projection and inspector cases and all [phase b sweeps](#focused-checks-after-stage-74).
+  MinGW symlink coverage remains open.
+- **packaging** passed `python -B tests/test_distribution.py --host DIR`.
+  The new archive SHA-256 was
+  `6d1ae752e836b241f762b9babf29c61f0d807c736f3de0942bbb50f3bbb6bc82`.
+  Both archives matched all 54 checkout files byte for byte. A separate
+  comparison with Git first differed at LICENSE. Six files used CRLF
+  locally. Converting those endings to LF for comparison accounted for
+  every difference. All 21 maps and defined symbols confirmed the
+  [same selections](#focused-checks-after-stage-74).
+- **consumer-handoff** passed the local and isolated remote examples,
+  four prefix comparisons and four mapping diagnostics. Rechecked the
+  [product requirements](../consumer-integration.md#port-snapshot-readiness).
+  No adoption evidence changed.
+
+SSE, x87, endpoint and signed error checks passed. Both [target hashes](scalar-targets.md)
+matched. Simulated RV32 returned zero with 1,629 cuts and no failures.
+The newlib syscall warnings remain. Xtensa S3 was a relocatable build.
+Rechecked [stage 57](embedded-resources.md) against both retained packages,
+eight IDF links, two S2 repeats and two Arduino S3 links. The retained
+native client passed. These measurements still cover the earlier clients
+only. Remote CI is deferred. No hardware, editor or release verdict.
 
 ### Scalar fields and raw consumers, phase b, 2026-12-26
 
@@ -24,8 +68,8 @@ The wrapper synchronized main at `6dd059d0`. The parent, three paths and
 title match request `20261226-144655`. Documentation receipt
 `20261226-145521-docs-105444` passed 7/7 over `9b074204`.
 [Stage 74 acceptance](prompt_74.md#phase-d-acceptance) covers that
-parent only. This phase tested the code at the revision above with the
-working example guide and changelog. Clean acceptance is pending.
+parent only. Phase b tested the code at `6dd059d0` with the working
+example guide and changelog.
 
 ~~~verified-portions
 {
@@ -751,6 +795,45 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Scalar field review, phase c, 2026-12-26
+
+Two independent read-only reviewers inspected the full
+`6dd059d0..233e1ae6` change in parallel against [67](../prompts/67_final-independent-audit.md)
+and its producers. Reproduced both [worksheets](#scalar-field-review-phase-b-2026-12-26)
+before running callers. The [comparison pins](../prompts/SOURCE_MAP.md),
+16 paths, four licences and local upstream differences matched phase b.
+
+The source reviewer flagged D067's statement that 74 settled the
+disputed fields. Reopened all 11 base editions with PyMuPDF 1.27.2.2
+for internal review. Checked the 2004 imprint and [phase b locators](#scalar-field-review-phase-b-2026-12-26),
+including 7.3.4, Tables A.18–A.20, A.5 and B.6.2.1. The array count
+has its own definition. Code 1 for the one-bit flag still conflicts
+with the UnInt rule. Clarified [D067](../decisions.md) to match the
+[field dispositions](prompt_74.md#d067-field-review). The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+and correction search did not establish the applicable correction set.
+No new redistribution permission or fixture scope.
+
+The consumer reviewer found an ambiguous phase b revision reference.
+Pinned it to the checked base. Independently packed the three example
+pages and repeated 11 limits per page. Only the letter field and
+checksum differ. Codes 18, 0 and 31 give checksums 04, 46 and 63 hex.
+Reproduced 524,288 identity pairs, 131,072 Date cases, 432 scale writes,
+77 edition refusals, 6,072 text layouts and 374,724 cuts each way.
+
+The [binding test](../../tests/test_scalar_binding.cpp) checks the
+missing enumeration meaning at full length. A separate host caller
+checked both shorter limits for worksheet row `short3`, a two-bit
+field at offset 3 in `BD` hex. At limits 3 and 4, reads returned
+`Truncated` and retained writes returned `BufferTooSmall` with unchanged
+outputs. At 5, lookup and a new request for index 3 in a three-entry
+list returned `OutOfRange`. Retaining the read code changed `A5` to
+`BD` exactly. These two extra cuts are outside the RV32 count.
+No implementation or producer evidence needed repair. Reread the
+complete prompt against the integrated diff. Version, host runner,
+Doxygen 1.13.2 and Git whitespace checks passed.
+`python scripts/check_promptset.py --next` validated 77 stages and
+selected 67. Stage 75 still needs independent framing expectations.
+
 ### Scalar field review, phase b, 2026-12-26
 
 Two fresh read-only reviewers worked in parallel on `6dd059d0` including
@@ -1101,9 +1184,10 @@ do not cover every such input.
 
 ## Next action
 
-Independently review this checkpoint in phase c. Rebuild the four checks
-and scope on the committed tree. Include the current reports for 4 and 74
-and both file portions of 35. Publish the scope only after clean acceptance.
+In phase d verify the synchronized phase c commit and its clean
+acceptance receipt. Repeat the four checks and rebuild the scope on
+that commit, including 4, 74 and both portions of 35. Publish the scope
+only after acceptance.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
