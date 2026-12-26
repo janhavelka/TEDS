@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "97268e4222a82829203fdc2e19532b902f4e9f7b865c7a07d7158d74a21c78fc"
+      "sha256": "fc222662408e043789ec768cad141e052fb8f7c6352d72d5a027af51ab32c638"
     }
   },
   "exclusions": [],
@@ -128,6 +128,11 @@ On 2026-12-26 [stage 15](../prompts/15_bridge-33.md) checked aggregate
 template coverage and verified that a changed definition invalidates
 only its own member claims. Refreshed the test digest after
 `check_inventories` passed on a disposable copy.
+
+On 2026-12-26 [stage 18](prompt_18.md) exercised the corruption
+checks across eleven catalogue states including delivery of 30
+before 31. Refreshed the test digest after `check_inventories`
+passed on a disposable copy. The acceptance revision remains unchanged.
 
 ### Subjects
 

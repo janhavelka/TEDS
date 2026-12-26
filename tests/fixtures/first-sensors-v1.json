@@ -1,0 +1,17 @@
+{
+  "edition": "Ieee1451_4_2004",
+  "producer": "Independent field placement, first three sensors v1",
+  "license": "MIT",
+  "source": "IEEE 1451.4-2004, 6.5, 7.4.5, A.5 pp. 191-207 and 215-223, Tables A.7, A.8, A.10 and A.22",
+  "directions": ["decode", "encode"],
+  "sections": [
+    {"id": 33, "row": 5, "start": 64, "body": 74, "next": 291},
+    {"id": 31, "row": 2, "start": 291, "body": 301, "next": 467},
+    {"id": 30, "row": 23, "start": 467, "body": 477, "next": 680}
+  ],
+  "bits": 683,
+  "hex": "d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d11600e083010000000000d023028c81614ca0622088d11600c0830100d0230600d023f27f000c00c01818c608540c0431da020007",
+  "omitted_second_body": 301,
+  "malformed_final_measurand": 477,
+  "truncated_location": 669
+}

@@ -5,14 +5,20 @@ import re
 def check_budgets(root, entries, errors):
     doc = (root / "docs/teds-memory-budget.md").read_text(encoding="utf-8")
     index = (root / "docs/templates.md").read_text(encoding="utf-8")
-    published = {int(fields[1]): fields[3].strip() for line in index.splitlines()
-                 if re.match(r"^\| \d+ \|", line) for fields in [line.split("|")]}
-    sensor_rows = {int(fields[1]): [part.strip() for part in fields[3:6]]
-                   for line in doc.splitlines() if re.match(r"^\| \d+ \|", line)
-                   for fields in [line.split("|")]}
-    for text, table in [(index, published), (doc, sensor_rows)]:
-        if len(re.findall(r"^\| [0-9]+ \|", text, re.M)) != len(table):
-            errors.append("duplicate template sizing row")
+
+    def sizing_rows(text):
+        table = {}
+        for line in text.splitlines():
+            if not re.match(r"^\| \d+ \|", line):
+                continue
+            fields = line.split("|")
+            number = int(fields[1])
+            if number in table:
+                errors.append("duplicate template sizing row")
+            table[number] = [part.strip() for part in fields[3:6]]
+        return table
+
+    published, sensor_rows = sizing_rows(index), sizing_rows(doc)
     capacities = (4*31, 16*31)
 
     def usage(bits):
@@ -24,8 +30,13 @@ def check_budgets(root, entries, errors):
     for entry in entries:
         number = entry["id"]
         width = entry["public_summary_max_bits"]
-        if published.get(number) != ("—" if width is None else str(width)):
+        summary = published.get(number, [])
+        if not summary or summary[0] != ("—" if width is None else str(width)):
             errors.append(f"template table width mismatch: {number}")
+        low, high = entry.get("annex_a_min_bits"), entry.get("annex_a_max_bits")
+        extent = str(low) if low == high else f"{low}–{high}"
+        if summary[1:] != [extent, entry.get("annex_a_table")]:
+            errors.append(f"template Annex A mismatch: {number}")
         if width is None:
             continue
         sized.add(number)

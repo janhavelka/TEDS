@@ -80,8 +80,13 @@ def check_inventories(base):
                    or affected.intersection(r["supporting"])
                    or ("IEEE-TEMPLATES" in affected and r["feature"].startswith("template-")))
 
-    for state, first, reviewed in [("planned", set(), False), ("partial", {31}, False),
-                                   ("implemented", set(owner), True)]:
+    # Partial can mean only an unfinished definition. Exercise every subset
+    # of the first three sensors, including delivery without Template 31.
+    partial = [set(), {25}, {30}, {31}, {33}, {30, 31}, {30, 33}, {31, 33}, {30, 31, 33}]
+    scenarios = [("planned", set()), *(("partial", ids) for ids in partial),
+                 ("implemented", set(owner))]
+    for state, first in scenarios:
+        reviewed = state == "implemented"
         docs = deepcopy(original)
         refs = docs[REGISTER]["references"]
         manifest = docs[TEMPLATES]
@@ -162,30 +167,53 @@ def check_inventories(base):
         change(manifest, "all_codecs_status", wrong_summary(state), "template summary disagrees")
         change(catalogue, "status", "planned" if first else "partial", "wrong template coverage status")
         change(catalogue, "status", "implemented", "wrong template coverage status")
-        entry31 = next(t for t in manifest["templates"] if t["id"] == 31)
+        number = min(first, default=25)
+        feature = f"template-{number}"
+        entry = next(t for t in manifest["templates"] if t["id"] == number)
         if first:
-            paths = entry31["implementation"]
+            change(entry, "evidence", "docs/reports/prompt_1.md", "wrong template evidence")
+            paths = entry["implementation"]
             for bad in ([], paths * 2, [fixture]):
-                change(entry31, "implementation", bad, "invalid template implementation")
-            change(entry31, "implementation", ["tests/other.cpp"], "invalid evidence path")
+                change(entry, "implementation", bad, "invalid template implementation")
+            change(entry, "implementation", ["tests/other.cpp"], "invalid evidence path")
             source = base / paths[0]
             saved = source.read_bytes()
             source.write_bytes(saved + b"// Changed\n")
-            stale_only({"template-31"})
+            stale_only({feature})
             source.unlink()
             rejected("missing evidence")
             source.write_bytes(saved)
+            index = next(i for i, r in enumerate(rows)
+                         if r["feature"] == feature and r["direction"] == "encode")
+            missing = rows.pop(index)
+            rejected("missing template evidence")
+            rows.insert(index, missing)
+            proof = proofs.pop((number, "case-0", "encode"))
+            rejected("wrong handoff")
+            proofs[number, "case-0", "encode"] = proof
+            change(proof, "revision", "2"*40, "wrong handoff")
+            path = base / fixture
+            saved = path.read_bytes()
+            path.write_bytes(b"changed\n")
+            rejected("stale fixture")
+            path.unlink()
+            rejected("missing evidence")
+            path.write_bytes(saved)
         else:
-            entry31["implementation"] = ["src/Synthetic31.cpp"]
+            entry["implementation"] = [f"src/Synthetic{number}.cpp"]
             rejected("unexpected template implementation")
-            del entry31["implementation"]
+            del entry["implementation"]
+        # Run unrelated publication and topic corruptions once per state.
+        if state == "partial" and first != partial[-1]:
+            check_evidence(base, docs, proofs)
+            continue
         topic = promotion_target(topics)
         backup = topic.copy()
         promote_without_evidence(topic)
         rejected("unresolved common-function topic")
         topic.update(backup)
         change(topic, "source", "IEEE1451-4", "unresolved common-function topic")
-        change(topic, "review", "stale review", "stale evidence", "template-31")
+        change(topic, "review", "stale review", "stale evidence", feature)
         if reviewed:
             change(topic, "evidence", "docs/reports/prompt_1.md", "wrong topic evidence")
         meta = next(t for t in topics if t["id"] == "meta")
@@ -475,23 +503,6 @@ def check_inventories(base):
         rows.append(rows[0])
         rejected("duplicate claim")
         rows.pop()
-        if first:
-            index = next(i for i, r in enumerate(rows)
-                         if r["feature"] == "template-31" and r["direction"] == "encode")
-            missing = rows.pop(index)
-            rejected("missing template evidence")
-            rows.insert(index, missing)
-            proof = proofs.pop((31, "case-0", "encode"))
-            rejected("wrong handoff")
-            proofs[31, "case-0", "encode"] = proof
-            change(proof, "revision", "2"*40, "wrong handoff")
-            path = base / fixture
-            saved = path.read_bytes()
-            path.write_bytes(b"changed\n")
-            rejected("stale fixture")
-            path.unlink()
-            rejected("missing evidence")
-            path.write_bytes(saved)
         check_evidence(base, docs, proofs)
 
 
@@ -614,6 +625,8 @@ def main():
         reject("idf_component.yml", 'license: "MIT"', 'license: "other"', "license differs")
         reject_json(TEMPLATES, lambda d: d.update(all_codecs_status=wrong_summary(d["all_codecs_status"])),
                     "template summary disagrees")
+        reject("docs/templates.md", "154–253 | A.7", "154–252 | A.7", "template Annex A mismatch: 30")
+        reject("docs/templates.md", "158–238 | A.8", "158–238 | A.7", "template Annex A mismatch: 31")
         reject("docs/templates.md", "| 33 | Bridge sensor",
                "| 33 | Wrong width | 252 | Test |\n| 33 | Bridge sensor", "duplicate template sizing")
         reject_json(RECORDS, lambda d: promote_without_evidence(promotion_target(d["topics"])),

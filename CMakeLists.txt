@@ -166,6 +166,30 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_voltage_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_voltage_tests PRIVATE TEDS::teds)
         add_test(NAME teds_voltage_30 COMMAND teds_voltage_tests)
+        # Compile the record caller once, then vary only its linked catalogue.
+        set(sensor_audit "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_sensor_audit.py")
+        set(sensor_inputs "${CMAKE_CURRENT_BINARY_DIR}/sensor_audit.inc")
+        add_custom_command(OUTPUT "${sensor_inputs}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${sensor_audit}" --generate "${sensor_inputs}"
+            DEPENDS "${sensor_audit}" tests/fixtures/first-sensors-v1.json
+                    tests/fixtures/bridge-33-v1.json tests/fixtures/current-loop-31-v1.json
+                    tests/fixtures/voltage-30-v1.json VERBATIM)
+        add_library(teds_sensor_caller OBJECT tests/test_sensor_audit.cpp "${sensor_inputs}")
+        target_include_directories(teds_sensor_caller PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_sensor_caller PRIVATE TEDS::teds)
+        set(sensor_link_check)
+        foreach(client teds_bridge_only teds_first_sensors)
+            add_executable(${client} tests/sensor_selection.cpp)
+            target_include_directories(${client} PRIVATE src)
+            target_link_libraries(${client} PRIVATE teds_sensor_caller TEDS::teds)
+            if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" OR MINGW)
+                target_link_options(${client} PRIVATE "-Wl,-Map,$<TARGET_FILE:${client}>.map")
+                set(sensor_link_check --nm "${CMAKE_NM}")
+            endif()
+        endforeach()
+        target_compile_definitions(teds_first_sensors PRIVATE TEDS_TEST_ALL_SENSORS)
+        add_test(NAME teds_first_sensor_audit COMMAND "${Python3_EXECUTABLE}" -B "${sensor_audit}"
+            --compare "$<TARGET_FILE:teds_bridge_only>" "$<TARGET_FILE:teds_first_sensors>" ${sensor_link_check})
         add_executable(teds_sensor_chain tests/test_sensor_chain.cpp)
         target_include_directories(teds_sensor_chain PRIVATE src)
         target_link_libraries(teds_sensor_chain PRIVATE TEDS::teds)

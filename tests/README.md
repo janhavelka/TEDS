@@ -1,5 +1,17 @@
 # Native test provenance
 
+## First three sensors
+
+With host tests enabled, build `teds_bridge_only` and `teds_first_sensors`,
+then run `ctest --test-dir <build> -R teds_first_sensor_audit --output-on-failure`.
+[The worksheet](check_sensor_audit.py) independently packs the 47 producer
+rows and three chains, including the [683-bit record](fixtures/first-sensors-v1.json).
+It emits test inputs in the build tree. [One compiled caller](test_sensor_audit.cpp)
+checks each selected section against its bit slice, varies the physical units
+and preserves unknown tails. Only [the catalogue](sensor_selection.cpp) changes
+between links. On Linux and MinGW the comparison also checks the map and
+defined symbols. See [the audit](../docs/reports/prompt_18.md) for scope.
+
 ## Port snapshots
 
 CTest runs the local and remote examples and [test_port.py](test_port.py).
