@@ -140,7 +140,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | ds2430a | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent register, status and lock captures; datasheet public |
 | envelope-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Both identifier widths, envelope only |
 | iso-mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Paired 2004 and ISO captures |
-| mixed-vectors | YES | YES | YES | YES | stages=10 [Basic identity worksheet v1](../../tests/fixtures/basic-identity-v1.json), [derivation and scope](EVIDENCE.md#basic-identity-worksheet) |
+| mixed-vectors | YES | YES | YES | YES | stages=10,74 [Basic identity worksheet v1](../../tests/fixtures/basic-identity-v1.json), [derivation and scope](EVIDENCE.md#basic-identity-worksheet), [scalar worksheet v1](../../tests/fixtures/scalar-binding-v1.json), [scalar derivation and scope](../reports/inputs/scalar-binding-v1.md) |
 | node-list | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent multi-node image |
 | onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
 | onewire-profile | YES | YES | YES | — | [Original contract documents only](../reports/prompt_39.md#comparison-sources), [MIT with notices](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) |
