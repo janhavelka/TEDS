@@ -3,23 +3,183 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | 328d4b89b0db490285fa9bccefcb4f5a1f92f0ed |
+| Status | COMPLETE |
+| Revision | efba7c8b772c8b0ebf7b7481da8adef6dea659f6 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
 ### Runtime audit
 
-Rechecking the runtime and consumers over `f4382389`. Two independent
-probes exposed the empty enumeration case. See the [regression](../../tests/test_runtime_binding.cpp)
-and [stage 76 retest](prompt_76.md#enumeration-retest-on-2026-12-26).
+**Local verdict on 2026-12-26.** Accepted the tested subset at
+`efba7c8b`. The internal IEEE 1451.4-2004 runtime can read and write
+records using supplied test definitions. The public inspector still
+stops before the first body. Neither operation qualifies a production
+template. One [enumeration defect](#runtime-review) was reproduced
+and fixed. No candidate, product, physical interface or release is approved.
 
-Reopened 2026-12-26 for [runtime traversal](prompt_76.md) and the
-[stage 4 evidence regression](prompt_4.md). The [previous audit scope](https://github.com/janhavelka/TEDS/blob/b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262/docs/reports/prompt_67.md)
-and dated results below cover the subset through stage 75 only.
+#### Scope after stage 76
+
+Reconciled the 77 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and 28 [requirements](../requirements.md). All 25 subject revisions
+are ancestors. Each producer prompt matches its tested version. Checked
+24 earlier clean acceptance records and the [manual stage 76 result](prompt_76.md)
+at `b1a85328`. Verified the nested audit references and 33 passing
+result digests across 24 files. Blocked [35](prompt_35.md) contributes
+only raw dumps and logical images. No alternative or template handoff
+applies. Of 68–77 only 74–76 have reports.
+
+Since the [preceding audit](https://github.com/janhavelka/TEDS/blob/b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262/docs/reports/prompt_67.md),
+[4](prompt_4.md) refreshed the repository regression and 76 added the
+runtime. Relative to the subjects' original revisions, the changed
+result files are `tests/test_repository.py` (4), `test_boundaries.cpp`
+(5, 8), `test_reader.cpp` (6–8), `test_scalar.cpp` (11) and
+`test_runtime_binding.cpp` (76), all under `tests/`.
+Rechecked the current files in the suites below. Report hashes bind
+the current reports, including the [76 retest](prompt_76.md#enumeration-retest-on-2026-12-26).
+The revision fields retain the original producer baselines.
+
+| Requirements | Tested operation | Limit |
+| --- | --- | --- |
+| R002, R003, R014 | LSB-first 1–64 bits. Both raw Basic directions preserve manufacturer, model, letter, version and serial at offsets 0/14/29/34/40 with widths 14/15/5/6/24. [Ordinary Basic](prompt_10.md) accepts starts 17–16381, warns on six Chr5 codes and requires A–Z for new letters. | No registration, authentication or permission check. |
+| R007, R018, R020 | Raw inspection stops at 14 for special starts, 64 for Basic alone, 66 for selectors 1–3 and 74 for selector 0 with any first ID. Flags IDs outside 25–43. Preserves opaque input and observes bit limits. | No public body scan, guessed length or edit. |
+| R006, R009 | [Selectors](prompt_75.md) and [bound traversal](prompt_76.md) inspect, decode and encode ordinary records. Selector 0 uses eight ID bits, 1 uses the Basic owner, 2 an explicit owner. Manufacturer widths come from definitions. Extended 1 after selector 3 starts seven-bit text. Position, branch, count, assignment, tag, alignment, budget and closure checks apply. | Unknown width or definition stops traversal. No fresh opaque write, extended zero, user association or special-start body. The IEEE 30 test checks a prefix only. |
+| R006, R008, R010 | [Field rules](prompt_74.md#scope-of-the-binding) cover UnInt, Date, Single, ConRes, ConRelRes, list indices, Bit_Digit, fixed and counted text and unit modes 0–3 in both directions. Raw and semantic requests remain distinct. | No production definition for any of the 16 sensor or three calibration IDs 25–43 in either direction. No TDL compiler, calibration evaluation or record editor. |
+| R004, R005, R017, R021, R023 | Simple 32-byte pages with 31 data bytes, both directions, whole-page budgeting, spare bits and all-page integrity before extraction. Combined 8-byte register and 32-byte page sum over one mapping with 39 logical bytes. | Balanced damage can pass a sum. No proven lock state, physical pairing, OTP lifecycle, automatic fill or node assembly. |
+| R011, R012, R016, R022 | Bounded capture with owner checks. Optional simulated region requires equal captures, cleanup and final validation. Short or excess transfers, cancellation and replacement withhold the view. | Scratch can change. No chip commands, durable backup, programming or recovery. |
+| R025, R028 | Bounded files, diff, original export, expiring read-only projection, local snapshots and copied remote display facts. | No named container, semantic projection, reduced-view writeback, application admission or independent exchange. |
+| R015, R019, R026, R027 | Checked 15 [publications](../../data/standards.json), 11 tags, 45 [coverage entries](../../data/coverage.json), 95 [claims](../../data/evidence.json) (23 regression, three build, four excluded, 65 gap), all 19 template ranges and 16 sensor budgets. | All full codecs remain planned. Of 20 common topics only framing has a source review. No 1451.0 envelope, class or profile codec. |
+| R001, R013, R024 | Portable C++17 host archive, separate adapter, installed and isolated consumers and historical target evidence below. | No current target size, candidate package, Class 1, Class 2, maintenance or multi-node verdict. |
+
+The [edition exclusions](prompt_55.md#edition-and-profile-exclusions)
+still apply outside the 2004 subset above. Checked identifiers against
+opening pages and metadata of 14 accessible base texts, including all
+11 tagged editions. The four reference-only publications lack tags.
+IEEE 21451-001-2017 was unavailable. Obtain the exact text before
+reviewing it. Base access does not clear amendments, publisher corrections
+or the [disputed fields](prompt_74.md#d067-field-review). The
+[input ledger](../prompts/PROGRESS.md#external-inputs) supersedes older
+access notes.
+
+#### Reproduction and consumer substitutions
+
+On Windows with GCC 15.1.0, CMake 4.0.1, Ninja, Python 3.12.10 and
+Doxygen 1.13.2, ran the Release build before and after the fix.
+All 21 CTests passed on the corrected commit, including the optional
+adapter, the new regression and `teds_consumers`. The example reported
+model 9029, serial 11259375, 40 logical bytes and 84 spare bytes.
+The repository, prompt, host runner, documentation and whitespace
+checks passed, including 802 prompt checks. Reproduce in PowerShell.
+
+~~~powershell
+$maps = (New-Item -ItemType Directory -Force build-audit67/maps).FullName.Replace('\','/')
+cmake -S . -B build-audit67 -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DTEDS_BUILD_ONEWIRE_ADAPTER=ON '-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti' "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-Map=$maps"
+cmake --build build-audit67 --parallel 4
+ctest --test-dir build-audit67 --output-on-failure --no-tests=error
+./build-audit67/teds_basic_example.exe
+python -B tests/test_distribution.py --host build-audit67/packed
+python -B scripts/check_promptset.py --next
+python -B scripts/test_check_promptset.py
+python -B scripts/check_repository.py
+python -B tests/test_repository.py
+python -B tests/test_host_runner.py
+doxygen tests/Doxyfile
+git show --check --format=oneline HEAD
+~~~
+
+| Minimum review | Observed result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. File, RAM and simulated 128/512-byte captures agreed at 64, 73 and 74 bits. The independent caller used `11 00 00 20 00 00 00 00 84 FC` with zero fill and first page check `4F`. Checked 82 replacement stops through final validation, damaged last page, capacity, register mapping and expired projection. |
+| [edition-verdict](prompt_55.md) | PASS. Ran both [121-bit examples](../../examples/README.md#same-prefix-different-template-result) as logical bytes and as one page with 15 trailing zeros and a leading inverse sum. All 44 inspections exited 4. The four 2004 results stopped at 66, the other ten tags refused all 40 cases without raw fields. Both logical exports matched all 16 bytes. |
+| [packaging](prompt_56.md) | PASS. Both allowlists, negative archive tests and host package matched 57/57 checkout members. Host archive SHA-256 `425741d170c2c7bfc4124213a99427d753a6f544c66de1f79791544d4bc365c8` identifies this run only. |
+| [consumer-handoff](prompt_60.md) | PASS. Four CLI prefix comparisons and four mapping diagnostics agreed. Stale generations and expired views were rejected. A copied remote update needs neither library. |
+
+Traced the [stage 1 substitutions](../architecture.md#what-changes-together)
+through the calls, 20 executable maps and `nm -C --defined-only`.
+Use archive members and defined symbols to distinguish actual linkage
+from names in function signatures.
+
+- Switching file or RAM to `readSnapshot` adds `ReadSource` to the
+  `BasicTEDS`, `BitStream`, `Prefix` and `StorageImage` selection of
+  the file, projection and CLI tests. The basic example and port path
+  use those five members. Only the region and storage route tests add
+  `Region`. No OneWireEEPROM driver symbols appeared.
+- Changing simulated chip capacity changes the owner's bounds and
+  page count. `decodePagedImage` verifies the pages before the same
+  `inspectPrefixBits` call. Register layout needs the combined mapping.
+  A different edition cannot be selected by capacity or guessed from
+  bytes. ISO mixed-mode remains unsupported even with a valid sum.
+- Changing the supplied catalogue changes `runtime::inspect`,
+  `decode` and `encode` outcomes. Without the manufacturer width the
+  example stops at 66. With owner 1234, width five and ID 19, the valid
+  pair ends at 121. Changing bits 97–98 rejects the second body at 97.
+  Only inspection keeps the prior section ending at 90. Complete decode
+  preserves the destination. All 126 public calls at limits 66–128
+  retained the same stop, with exactly the remaining bits uninspected.
+- The generic descriptor test and the bound runtime test each pulled
+  eight members (`BasicIdentity`, `BasicTEDS`, `BitStream`, `Descriptor`,
+  `Scalar`, `ScalarBinding`, `Sections`, `SelectorBinding`).
+  They share one archive member for descriptor operations. This
+  [link cost](../architecture.md#bound-records) matters even to a generic
+  caller. The selector test omitted Descriptor. The embedded synthetic
+  test selected all eleven core objects. The remote example selected
+  none. Found no copied consumer parser, second production definition
+  table or hidden physical dependency. No production table is delivered.
+
+#### Current audit scope
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "b81c112a2f0bb3c8ed54259aba88573f120e4b221a7b101afe6705cadd8b8090"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
+    "10": {"revision": "6a449979e5635583e2f00f28eae838fffba8dabd", "sha256": "219d21dae3f5d6071aca855f0d868be919c14d4e5272fa8a291610d2e7ee7be5"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "634d75fae1e7b5aedb270ad25a85d589a01bf985d078902d15d6a795dda5aba0"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
+    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"},
+    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "19514fccc1428f09d1a955d7d5b789e299ff2caba4355426b094090fc814764e"},
+    "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "8be1fc36ded372252c6a61d075ffb07882a0506fff5b89b146eba382124656b1"},
+    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_projection.cpp", "sha256": "4725501d0f90df9a421e7a98258e9e4cca7c12924557daefac0ccc69870eae62"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.cpp", "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"}
+  },
+  "exclusions": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stage 35 has raw dumps and logical images only. No permitted named container specification and independent sample.",
+    "Stage 76 covers internal traversal with test definitions. No verified production branch, complete publication codec, TDL compiler, calibration or record editor. Stage 14 needs separate combined expectations.",
+    "No reviewed chip driver, physical register state, multi-node assembly, maintenance or recovery. Draft and ISO paths remain unverified.",
+    "Target measurements cover earlier revisions. No candidate distribution, current target or integrated CI verdict. No product adoption, independent editor exchange or physical campaign."
+  ]
+}
+~~~
+
+#### Historical results through stage 75
+
+The current verdict supersedes the following dated assessments.
+The [previous audit scope](https://github.com/janhavelka/TEDS/blob/b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262/docs/reports/prompt_67.md)
+precedes the stage 4 regression update and stage 76.
 
 ### Selector framing and raw consumers, phase d, 2026-12-26
 
@@ -1046,6 +1206,81 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Runtime review
+
+Three read-only reviews ran in parallel on 2026-12-26. The source and
+integrated behavior reviewers independently found the same discrepancy.
+A third checked the scope, distribution, targets and product handoffs.
+
+**Corrected finding.** On `f4382389` an explicit two-bit enumeration
+with zero meanings decoded index 3 as numeric. With one to three
+meanings the same index was unknown. Reproduced with the independent
+caller and a failing [runtime test](../../tests/test_runtime_binding.cpp)
+using `11 00 00 20 00 00 00 00 F5 03` at 74 bits. The field begins at
+69 after selector 1 and ID 5 in three bits. Under 7.4.5.4 an index
+selects a list entry. The [descriptor](../../src/Descriptor.cpp) had
+treated an empty list as absence of an enumeration. It now checks the
+bound kind as well. Both read paths preserve raw 3 as `UnknownEnum`
+for lengths 0–3 and resolve it at length 4. A retained write matches
+the bytes. A new unmapped index fails at bit 69, field 0, with
+`OutOfRange` and unchanged output. Independent post-fix checks passed
+8 focused and 20 non-package CTests in separate builds. The integrated
+run included the package test.
+
+**Original evidence.** Checked the authorized IEEE 1451.4-2004 base
+edition against [9](mixed-mode-evidence.md), 10–13 and 74–76.
+Revisited 7.2.4, 7.3.3–6, Table 6, 7.4.5.4, 7.4.8, 7.4.13 and A.5,
+including all 19 eight-bit declarations and ID 30 cases 0–45 on
+pp. 193–198. Checked the [four worksheets](../prompts/PROGRESS.md#external-inputs)
+including 35 Basic tuples, 77 scalar code placements, ten text placements,
+eight unit calculations, 19 special starts, nine valid frames and
+11 runtime images. The registered runtime test exercised 1,075 cuts.
+
+For an independent 145-bit test use
+`FD FF FF 5F FF FF FF FF 46 00 7C A5 37 8D F3 52 80 0C A4`.
+Basic is 16381/32767/Z/63/16777215. Selector 2 names owner 17,
+ID 28 in five bits. ConRelRes code 3 at 85 gives −2 × 1.5³ = −6.75.
+Align advances a full byte at 88, then index 3 starts at 96.
+Selector 1 at 98 returns to 16381, ID 3 in four bits. Mode 1 at 104
+selects count 3 at 106 and ConRes codes 0/7/4 at 108/111/114
+(−1, excluded, 0). An assignment consumes no bits. Close at 117,
+then seven-bit R, NUL and 2 at 120, followed by four fill bits.
+All 146 read limits and 146 output capacities passed. Mode 3 failed
+at 104 and preserved the first section through 98 in inspection.
+Removing the second owner stopped traversal at 100.
+
+**Integrated behavior.** A separate caller constructed
+`11 00 00 20 00 00 00 00 35 AF 35 AF D7 16` at 109 bits.
+Two selector 1 bodies for ID 5 use nested selection, two iterations,
+enumerations, assignments and alignment. The closing section at 96
+leaves Z at 99 and three residual bits. Checked 3,304 read combinations
+and 1,288 writes over budgets and slot limits. Exact traversal used
+three sections, 12 fields, six paths, 13 framing and 22 body work
+units. A malformed second branch at 87 diagnosed field 2 and preserved
+only six fields through 80 in inspection. Omitting the catalogue
+stopped at 66. Both independent callers used synthetic definitions.
+
+**Earlier builds and external evidence.** Rechecked the [source map](../prompts/SOURCE_MAP.md)
+pins read-only. Compared the cited files with local upstream snapshots.
+AT21CS11 and TMP1x2 matched. TMP11x tooling and version files and
+OneWireEEPROM profile, architecture and integration documents differed.
+The [storage audit](prompt_44.md) still lacks a reviewed chip access
+commit. Bus and transport work at `557987c1` cannot establish device
+access. No consumer checkout was changed.
+
+Rechecked both 50-file [stage 57](prompt_57.md) archives against
+`217d9229`, eight IDF links across S2/S3/P4/S31, both S2 repeats,
+map selections, ELF sections, sizes and compiler frame sums. Both
+Arduino S3 links were raw-only. Both logs reported 282165 bytes of
+flash and 21584 bytes of RAM. The retained native client passed.
+[Stage 74](scalar-targets.md) covers a simulated RV32 run and a
+relocatable S3 build. BasicTEDS, Prefix and Descriptor have changed
+since the firmware evidence. None of these results establishes current
+candidate or physical behavior. The [product handoffs](../consumer-integration.md#port-snapshot-readiness),
+independent editors and campaigns have no qualifying reports.
+
+The earlier reviews below apply only to their dated revisions.
+
 ### Selector framing review, phase d, 2026-12-26
 
 Two fresh read-only reviewers worked in parallel on `3ed00106..328d4b89`,
@@ -1594,9 +1829,14 @@ do not cover every such input.
 
 ## Next action
 
-Review the [runtime binding](prompt_76.md) and refreshed [evidence
-regressions](prompt_4.md) against the full tested subset. Obtain new
-independent reviews and repeat the focused checks before closure.
+At the tested revision [14](../prompts/14_audit-mixed-mode-core.md)
+needs independent combined expectations. Check the current
+[mixed-vectors entry](../prompts/PROGRESS.md#external-inputs) and run
+`python -B scripts/check_promptset.py --next` before starting it.
+Reproduce the four worksheets from 10 and 74–76 and the separate
+combined traversal for the exact branches under review. Input
+[preparation](../prompts/EVIDENCE.md#preparing-missing-inputs)
+alone leaves stage 14 unstarted.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
@@ -1606,12 +1846,11 @@ Recheck affected consumers in producer order and rebuild the
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
   The matrix records access and missing Basic semantics at `06515c79`.
-  Current access is in the ledger. Stage 10 now supplies standalone
-  identity only. Recheck 43, 54, 55, 57 and 60 when binding semantic
+  Current access is in the ledger. The internal bindings now use
+  stage 10 identity. Recheck 43, 54, 55, 57 and 60 when binding semantic
   fields, including warnings and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
-  Reproduce the four worksheets for 10 and 74 through 76. Supply
-  separate audit vectors for 14. Test each definition alone and omitted, both
+  Test each definition alone and omitted, both
   directions per branch. Include reviewed TDL files for 23–24.
   Recheck 18, 22, 30 and 31–34. For 35 supply the named specification
   and independent sample. Repeat truncation, conflict and export tests.
@@ -1638,6 +1877,8 @@ Recheck affected consumers in producer order and rebuild the
   [verification procedure](../prompts/VERIFICATION.md) on a reviewed
   candidate. Verify PlatformIO 6.1.19 and ESP-IDF 6.1.1 packages, both
   digests, isolated clients, Arduino S3 and IDF S2/S3/P4/S31 builds.
+  Use the unpacked distributions. The checkout Arduino build alone
+  cannot demonstrate the required package selection.
   Run 71 before 61 with current report references, native, sanitizer,
   32-bit, Clang and documentation jobs. Repeat on changed inputs.
   The separate D053 release check needs 34, 61, 70 and 71 at that
