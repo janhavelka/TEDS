@@ -195,14 +195,21 @@ void cuts(const Case& test, unsigned high) {
                 CHECK(checked.status == Status::Truncated && checked.bitOffset == result.bitOffset);
             }
         }
-        if (limit >= 64) CHECK(out.basic.versionLetter == 'H' && out.basic.raw.manufacturerId == 1234);
+        if (limit >= 64) {
+            CHECK(out.first.layout == BasicLayout::Ordinary && out.first.value == 1234);
+            CHECK(out.basic.versionLetter == 'H' && out.basic.raw.manufacturerId == 1234);
+        }
         if (limit < test.end) {
             std::size_t index = 0;
             while (index + 1 < test.fieldCount && test.fields[index + 1] <= limit) ++index;
             CHECK(result.status == Status::Truncated);
             CHECK(result.bitOffset == test.fields[index] && result.index == index);
             CHECK(out.walk.count == accepted);
-            if (limit == 64) CHECK(out.reason == Reason::BasicOnly);
+            if (limit < 64) {
+                CHECK(out.reason == Reason::Basic && out.tail == test.fields[index]);
+            } else if (limit == 64) {
+                CHECK(out.reason == Reason::BasicOnly && out.walk.last.next == 64 && out.tail == 64);
+            }
             if (accepted && limit - test.rows[accepted - 1].next < 2)
                 CHECK(out.reason == Reason::Closing);
         } else if (test.reason == Reason::End) {
@@ -361,6 +368,20 @@ void policies(const Case& test) {
             CHECK(!out.last.hasId && out.last.key.owner == (mode == Mode::NoOther ? 4321 : 1234));
             CHECK(write.run(test.bits, Status::UnsupportedContent, mode).bitOffset == out.tail);
         }
+    } else if (name == "zeros") {
+        // Charge one unit for each whole padding group and one for the three-bit fragment.
+        for (std::size_t group = 0; group < 3; ++group) {
+            const sections::Limits limits{2, 7 + group};
+            const auto out = probe(Mode::Normal, limits);
+            CHECK(out.reason == Reason::Text && out.walk.count == 1);
+            CHECK(out.walk.result.status == Status::LimitExceeded);
+            CHECK(out.tail == 80 + 7 * group && out.walk.result.bitOffset == out.tail);
+            const auto refused = write.run(test.bits, Status::LimitExceeded, Mode::Normal, limits);
+            CHECK(refused.bitOffset == out.tail && refused.index == 10 + group);
+            CHECK(out.walk.result.index == refused.index);
+        }
+        CHECK(probe(Mode::Normal, {2, 10}).reason == Reason::End);
+        write.run(test.bits, Status::Ok, Mode::Normal, {2, 10});
     } else if (name == "one") {
         CHECK(probe(Mode::Normal, {2, 7}).walk.result.status == Status::LimitExceeded);
         write.run(87, Status::LimitExceeded, Mode::Normal, {2, 7});

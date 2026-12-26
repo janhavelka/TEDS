@@ -193,6 +193,12 @@ manufacturer widths, per-occurrence order, definition lookup and body
 handling. The body starts at the first bit after the ID. The public
 prefix reader uses no callbacks and cannot authorize that handoff.
 
+`walk.result` reports status even before the loop starts. For a truncated
+ordinary Basic within the backing bytes, `tail` points to the first
+incomplete field. For example, at 63 bits the serial number is incomplete
+and `tail` is 40. A special start publishes `first` and sets `tail` to 14.
+Otherwise `first` becomes available with the complete ordinary Basic.
+
 On each call use fresh callback state. The order check must work without
 an acceptance callback. Inspection publishes completed body or opaque
 extents through that callback. A known opaque extent permits another
@@ -200,7 +206,8 @@ selector but establishes no property validity. Without a proven extent
 or ID width the loop stops before the unknown bits. On a forbidden repeat
 or a body failure, `tail` points back to the rejected descriptor. The
 diagnostic still identifies the failing field. Keep the whole original
-image and use `walk.last.next` for the first unconsumed bit.
+image. Only after a complete ordinary Basic does `walk.last.next`
+identify the first bit the loop did not consume.
 
 `selectors::decode` publishes a framing summary only on a complete pass.
 The closing selector and extended bit occupy the final section together

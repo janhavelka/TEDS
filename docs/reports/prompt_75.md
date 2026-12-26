@@ -4,26 +4,36 @@
 | --- | --- |
 | Stage | 75 |
 | Status | PARTIAL |
-| Revision | 757e8708ab73d82697d7239fc0940d16a7adf156 |
+| Revision | 1a618ab8f5cfddcb450599ac1c4eff86e8fbd41e |
 | Outputs | `selector-binding` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c checkpoint, 2026-12-26
+
+The wrapper synchronized the revision above on main. Its title and 26
+paths match request `20261226-160705`. Native receipt
+`20261226-162453-native-114084` passed 8/8 on the working changes over
+`757e8708`. Release CTest passed 18/18 including `teds_selector_binding`
+and `teds_consumers`. The receipt predates the phase c edits. The verified
+portion below includes the phase c regression checks.
+
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "5fd81f08025592ca6a879f57fd25e8891bbe207850678a7af05174ed2346d1e6"}
+}
+~~~
+
 ### Phase b, 2026-12-26
 
-Focused checks cover the working changes over the revision above. The
+Focused checks cover the working changes over
+`757e8708ab73d82697d7239fc0940d16a7adf156`. The
 wrapper verified main equal to origin/main at that base. Its title and
 three files match worksheet request `20261226-155205`. Native receipt
 `20261226-155905-native-120692` passed 8/8 with 17 CTests on the
 worksheet changes over `3ed00106`. It predates the binding.
-
-~~~verified-portions
-{
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "f9c36bc34a22d198d0d71dfa5e58b5843b03b5c3a14c192cc7df9a224b617ed4"}
-}
-~~~
 
 Rechecked the four prerequisites at their accepted revisions. No
 alternative or template handoff applies. The following inputs match HEAD.
@@ -132,12 +142,55 @@ over `757e8708`.
   the new files. Git whitespace and prompt eligibility passed. These
   checks cover the working changes only.
 
+### Phase c independent review, 2026-12-26
+
+Two fresh read-only reviewers worked in parallel on `3ed00106..1a618ab8`,
+including the worksheet commit. Both finished. Rechecked the four
+producer revisions above. Their consumed code, tests and grammar still
+match. The clause map now also includes the framing result. Reopened
+all 16 files at the four [comparison pins](../prompts/SOURCE_MAP.md).
+Local heads differ from those pins. OneWireEEPROM also differs from
+its local origin/main. No driver claim depends on those checkouts.
+
+- The source reviewer checked the base edition, all 19 ID widths and
+  the independently calculated cuts, tails and capacities. No conflict
+  found. Rechecked the imprint, printed locators above and A.5 headers
+  with PyMuPDF 1.27.2.2. The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+  and publisher search did not establish a correction set.
+- The caller reviewer checked failures, overlap, limits, opaque spans,
+  consumer isolation and packaging. The guide recommended `walk.last.next`
+  before a walk existed. Reproduced with a 63-bit ordinary input and a
+  14-bit special input. Both returned zero there, with `tail` at 40 and
+  14 respectively. Clarified `first`, `tail` and `walk` in the
+  [header](../../src/SelectorBinding.h) and [guide](../architecture.md#ieee-14514-2004-framing).
+  Runtime behavior is unchanged.
+
+### Phase c checks
+
+Reread [prompt 75](../prompts/75_selector-binding.md) against the full
+change. Python 3.12.10 reproduced the [worksheet](inputs/selector-binding-v1.md)
+digest, 43 images, 2,304 cuts, 175 terminal limits, 256 substitutions and
+nine short capacities. `python -B tests/check_basic_vectors.py` passed.
+The stage 9
+[98-call prefix check](mixed-mode-evidence.md#independent-offset-check)
+passed with the wrapper's phase b inspector.
+
+Regenerated the selector include under `selectors75-c-163706`. Compiled
+the binding and its test with the phase b flags and the wrapper's native
+archive for dependencies. Both the committed pair at `1a618ab8` and the
+working changes passed. The added assertions check the incomplete Basic
+field at every cut, ordinary dispatch at 64 and work exhaustion on the
+17 fill bits in `zeros`. Reads and writes stop at 80, 87 and 94 with
+seven, eight and nine units respectively. Ten units finish both.
+Refreshed the selector test and claim digests. `check_evidence` passed
+all 94 claims. Git whitespace and `python -B scripts/check_promptset.py --next`
+passed with stage 75 still selected.
+
 ## Next action
 
-Verify the wrapper's checked commit, synchronization, Release CTests
-including `teds_selector_binding` and `teds_consumers`, and repository
-checks. Review the committed diff independently in phase c. Require
-clean local acceptance in d. Remote CI is deferred by owner to promptset
+Verify the phase c commit, synchronization and wrapper receipt. Require
+clean local acceptance on that commit in phase d, including the selector
+and consumer tests. Remote CI is deferred by owner to promptset
 end. The [workflow](../../.github/workflows/ci.yml) retains sanitizer,
 32-bit, Clang, documentation and SDK checks for restoration. No target,
 editor, hardware or conformance claim. Stage 76 needs independent runtime

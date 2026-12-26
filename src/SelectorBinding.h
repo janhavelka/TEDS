@@ -36,12 +36,16 @@ enum class Reason {
     UnknownBody, Order, Body, Closing, Extension, ExtendedZero, Empty, Text, End
 };
 struct Inspection {
-    BasicSelector first{};
+    BasicSelector first{}; // valid for Special or a complete ordinary Basic
     BasicIdentity basic{}; // available after a complete ordinary Basic
-    sections::Inspection walk{}; // count includes a successful End
+    // result always reports status. Only a complete ordinary Basic starts
+    // the walk and makes last meaningful. Count includes a successful End.
+    sections::Inspection walk{};
     Header last{}; // only complete fields of the current attempt
     Reason reason{Reason::Basic}; // field or decision at the stop
-    std::size_t tail{}; // preserve [tail, validBits) on failure
+    // On a valid input view preserve [tail, validBits) on failure.
+    // Before the walk, use the incomplete Basic field start or 14 for Special.
+    std::size_t tail{};
     scalar::Characters text{}; // End only, display count excludes trailing NULs
     std::size_t fragment{}; // after all whole groups, including padding
     unsigned fragmentBits{}; // nonzero short group only
