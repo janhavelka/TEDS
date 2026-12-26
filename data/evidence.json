@@ -414,14 +414,14 @@
       "branch": "edition",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "4.3 Table 1, 5-7, Annexes A and B",
-      "interpretation": "Map every tier, role, selector and definition. A raw prefix cannot qualify a complete record.",
+      "locator": "2, 4.3 Table 1, 5.1.1 Tables 2-3, 6-7, Annexes A and B",
+      "interpretation": "Internal review of the 2004 base text only. No redistribution. Basic model, version number and serial maxima are ordinary under Table 2 and 7.1.4. System tiers require MMI evidence. Corrections, definitions and independent vectors remain open.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "39959d39da7a15c8b2d74df4497afcde99064e86e09cf52ac5a427bfc7b7d744"
+      "review_sha256": "dbdfb2178dea38e3d36ca84d9fd11c812d8208ad5a168181153d42624cc259cd"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -569,14 +569,14 @@
       "branch": "selectors",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "6.3.1 Table 4, 6.5.1 and Figure 7",
-      "interpretation": "Stop at 16382 without a validated user definition and at extended selector zero without a proven length. Need independent truncations.",
-      "applicability": "unresolved",
+      "locator": "6.3.1 Table 4, 6.5.1-2, Figure 7 and 7.2.1-4",
+      "interpretation": "Only 17-16381 lead to the Basic remainder. Resolve the owner before the ID width. Stop on unresolved 16382 or extended zero. Need independent cuts and validation across concatenated sections.",
+      "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "950a269fb19d68b8b28d0baff6cee2af55e612452dd57d2d44fb531dafaaae76"
+      "review_sha256": "d5bed1ed4e811909ab4ad21a639535c39168f762beb6dbe9a258264679ee976d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -586,14 +586,14 @@
       "branch": "termination",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "6.5, 7.4.12.1 and A.2",
-      "interpretation": "Review closing selectors, text padding and access levels before editing.",
-      "applicability": "unresolved",
+      "locator": "6.5, Figure 7, 7.4.4 Table 6, 7.4.12.1 and A.2",
+      "interpretation": "Close with 3 then 1. D064 fills after optional text. Need independent complete images, preserved tails, denied edits and capacity failures.",
+      "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ab1f1e3e837df9909356fb653cae9c68ae630336155f6fddf6d0a031d48145c1"
+      "review_sha256": "40f29359eec34a110bc14ba49b2e351acd97c58cada691277fb461ba6af988cf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -603,8 +603,8 @@
       "branch": "assignment",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "5.1.1, 5.4 and Annex J",
-      "interpretation": "The producer must prove manufacturer assignment independently of the node URN.",
+      "locator": "5.1, 5.4, 6.2-6.4, 8, H.2 and Annex J",
+      "interpretation": "The producer must prove assignment separately from URN sourcing. Board and driver owners verify placement, node order and the actual MMI class.",
       "applicability": "external",
       "verification": "gap",
       "supporting": [
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "846b8eb42ae7d3434d9820e4a3cc7ebec7ef80347166894f599fdf7aa6f7b4d2"
+      "review_sha256": "d2ff4526ca6bbe79b5e99e0b38613c40fc54b5f596d32a85316616eb93ba8c48"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -622,14 +622,14 @@
       "branch": "services",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "9.1-9.5 and Annexes K and L",
-      "interpretation": "The gateway owns object and service exchange. Byte mapping cannot establish service order or applicability.",
+      "locator": "4.3.4, 9.1-9.5, Table 31 and Annexes K and L",
+      "interpretation": "Require the object model and adapter for a 1451.1 NCAP. For a TEDS Service verify ParseTEDS and each offered optional operation with a peer. Byte parsing establishes no service.",
       "applicability": "external",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "532b5443d6d0140f56e4e3110a169955d2508365e1d597c4b97aa01732c8a1cc"
+      "review_sha256": "de2e44e8311532bd70691d898861cd6fce8d778ed064b4b00dbfeb26ca060620"
     },
     {
       "edition": "Ieee1451_4_2004",

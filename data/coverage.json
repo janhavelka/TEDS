@@ -93,8 +93,9 @@
     },
     {
       "id": "1451-4-2004-full",
-      "status": "planned_normative_access_required",
-      "inventory": "docs/ieee1451-4.md"
+      "status": "planned_normative_review_required",
+      "inventory": "docs/ieee1451-4.md",
+      "evidence": "docs/reports/mixed-mode-evidence.md"
     },
     {
       "id": "21451-4-2010",

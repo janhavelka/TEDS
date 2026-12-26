@@ -18,6 +18,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 11 | [report](prompt_11.md) | 3e16eecf38ced5568fe38dcab712eaf8e301596c | COMPLETE |
 | 12 | [report](prompt_12.md) | 5ff91d9e6cffa29f19b19f741927468f212c1d4e | COMPLETE |
 | 13 | [report](prompt_13.md) | a289d809552f5a7c82b806ece52d6a90da6d841c | COMPLETE |
+| 9 | [report](prompt_9.md) | 0b3628a0a6abf2d174c7d703ee384c92607f4f06 | PARTIAL |
 | 35 | [report](prompt_35.md) | 1ba5b793d2022ba90760295c84c6a55369ca2f2d | BLOCKED |
 | 39 | [report](prompt_39.md) | d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972 | COMPLETE |
 | 43 | [report](prompt_43.md) | 7603b20da165f0a40ee17f3271726a1514db81c6 | COMPLETE |
@@ -26,7 +27,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 55 | [report](prompt_55.md) | 06515c7982a19e913a119ab12218edc0d99bffb8 | COMPLETE |
 | 56 | [report](prompt_56.md) | b286b7b8e6a58cb14f62384a13e4da4089e02a75 | COMPLETE |
 | 60 | [report](prompt_60.md) | f95408aa67227c0acd143eba0afba801e37e09d9 | COMPLETE |
-| 67 | [report](prompt_67.md) | b1859bedab3b1ac4f9b39ec20bb5c241b7143975 | COMPLETE |
+| 67 | [report](prompt_67.md) | b1859bedab3b1ac4f9b39ec20bb5c241b7143975 | PARTIAL |
 
 ## Checkpoint format
 

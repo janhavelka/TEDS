@@ -57,6 +57,11 @@ Bit offset zero is the least significant bit of the first logical byte. Do
 not confuse the Basic TEDS serial with a 1-Wire ROM or firmware board
 identity.
 
+In Basic TEDS, model 32767, version number 63 and serial 16777215
+are ordinary values in both directions. Table 2 includes them
+and 7.1.4 keeps Basic outside template UnInt semantics (TEDS-D067).
+See the [2004 diagnostics and offset check](reports/mixed-mode-evidence.md).
+
 The first 14 bits are the manufacturer or special use selector (6.3.1,
 Table 4, pp. 18–19). Values 17–16381 name a manufacturer from the IEEE list;
 only then do the other 50 Basic TEDS bits follow (6.5, p. 20). The special
