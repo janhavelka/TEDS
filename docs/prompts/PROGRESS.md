@@ -115,7 +115,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004, internal review reconfirmed 2026-12-26 for [shared grammar](../reports/prompt_9.md) |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md). Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |

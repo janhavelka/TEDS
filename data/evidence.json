@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "dbdfb2178dea38e3d36ca84d9fd11c812d8208ad5a168181153d42624cc259cd"
+      "review_sha256": "9e1e84f22d6bd43a6f201d380f6dec995304b942ba76caaa8558e23c47540fe6"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "d5bed1ed4e811909ab4ad21a639535c39168f762beb6dbe9a258264679ee976d"
+      "review_sha256": "c36e3b3b9c1a339bd95bb65ae9dab40085f5072fef04e7e7a55bd9e913cceeac"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -586,14 +586,14 @@
       "branch": "termination",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "6.5, Figure 7, 7.4.4 Table 6, 7.4.12.1 and A.2",
-      "interpretation": "Close with 3 then 1. D064 fills after optional text. Need independent complete images, preserved tails, denied edits and capacity failures.",
+      "locator": "6.5, Figure 7, 7.3.3-4, 7.4.1, 7.4.4 Table 6, 7.4.12.1 and A.2",
+      "interpretation": "Close with 3 then 1. D064 fills after optional text. Preserve omitted access levels separately. Need independent complete images, preserved tails, denied edits and capacity failures.",
       "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "40f29359eec34a110bc14ba49b2e351acd97c58cada691277fb461ba6af988cf"
+      "review_sha256": "289053356c4f6534f69968269ff75f464d7282c3012e928d4f74526ed9468c80"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "d2ff4526ca6bbe79b5e99e0b38613c40fc54b5f596d32a85316616eb93ba8c48"
+      "review_sha256": "06350da2acb3d95f6015efe28caf2a6fef967fd2cf90294e866a71b3bb9e2125"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -622,14 +622,14 @@
       "branch": "services",
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
-      "locator": "4.3.4, 9.1-9.5, Table 31 and Annexes K and L",
-      "interpretation": "Require the object model and adapter for a 1451.1 NCAP. For a TEDS Service verify ParseTEDS and each offered optional operation with a peer. Byte parsing establishes no service.",
+      "locator": "4.3.4, 7.4.10.2.1, Clause 9, Figure 19, Table 31 and Annexes K and L",
+      "interpretation": "Verify block placement and require the object model and adapter for a 1451.1 NCAP. Check Appended TEDS lookup across versions. For a TEDS Service verify ParseTEDS and each offered optional operation with a peer. Byte parsing establishes no service.",
       "applicability": "external",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "de2e44e8311532bd70691d898861cd6fce8d778ed064b4b00dbfeb26ca060620"
+      "review_sha256": "3b80d701af322a32c66535df011fb6a6abd496d0f40ad9dbed580e9b9927ac55"
     },
     {
       "edition": "Ieee1451_4_2004",

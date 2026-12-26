@@ -4,15 +4,16 @@
 | --- | --- |
 | Stage | 9 |
 | Status | PARTIAL |
-| Revision | 0b3628a0a6abf2d174c7d703ee384c92607f4f06 |
+| Revision | 862a0845d9d2b34d632c5724d8e3b1bf762b116f |
 | Outputs | `mixed-mode-evidence` |
 | Checks | PASS |
 | Classes | source-review |
 
 ## Evidence
 
-Phase b, 2026-12-26. The revision is the inspected base on main.
-PASS covers the focused review of the working changes. The
+Phase c, 2026-12-26. The revision is the synchronized review base on
+main. PASS covers source review and focused checks with the working
+corrections below. Clean acceptance is pending. The
 [logical record rules](mixed-mode-evidence.md) and [role matrix](../ieee1451-4.md#roles-and-compliance)
 extend the five 2004 full-codec rows in the [register](../../data/evidence.json).
 All five remain gaps. [Coverage](../../data/coverage.json) now requires
@@ -21,11 +22,13 @@ or template status changed.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "docs/reports/mixed-mode-evidence.md", "sha256": "d25350fac90fd60a42117bf7b34789c2d5ebac109289f80d231af3c8648bf101"}
+  "local": {"result": "PASS", "path": "docs/reports/mixed-mode-evidence.md", "sha256": "eeb2f5d1e26ca5f799ccc5924c25f34333438e95249b868cfa6fa2300b91ffbf"}
 }
 ~~~
 
-### Input and scope
+### Phase b inputs and scope
+
+The original review used `0b3628a0a6abf2d174c7d703ee384c92607f4f06`.
 
 - Rechecked [stage 8](prompt_8.md) at `25cdde35`. Its five raw
   implementations and [replay](raw-reader-replay.md) match the base.
@@ -77,7 +80,7 @@ five reviewed rows changed. Appending a newline in memory to either
 the role map or the logical review invalidated exactly those five pins.
 Promoting the edition gap to a regression failed the codec check.
 Restoring it passed. `python scripts/check_promptset.py --next` selected
-9 and `git diff --check` passed. Wrapper checks on this request are pending.
+9 and `git diff --check` passed.
 
 ## Review
 
@@ -103,11 +106,62 @@ integrated changes. The independent calculations cover offsets only.
 remains historical and its scope is reopened under [COMMON](../prompts/COMMON.md).
 No earlier result covers the expanded review.
 
+### Phase c independent review and fixes
+
+The ten phase b files matched `07b7ed95108b2237decaf61ffa833be9de21ce75`.
+The next commit changed only project instructions. The wrapper's native
+receipt `20261226-085704-native-70304` passed eight checks including
+13/13 CTest on the working changes over `0b3628a0`. It supplies no clean
+acceptance for either later commit.
+
+Two fresh read-only reviewers examined the stage diff in parallel at
+the revision above. Reproduced all four findings in the authorized
+2004 text with PyMuPDF and corrected both reviews.
+
+- **Grammar.** Sections 7.3.3–4 and 7.4.1 allow an omitted access level.
+  Preserve that state separately from Table 6 values. Descriptor v1's
+  two access values cannot carry all four states into stages 76 and 33.
+  The A.2 example adds up with its checksum. Its names and size range
+  disagree with the summaries. The logical offsets are unchanged.
+- **Integration.** Added the block execution and distributed placement
+  checks from Clause 9 and Figure 19. Isolated the 7.4.10.2.1 version
+  number conflict to Appended TEDS lookup. The service owner needs
+  independent product and serial-specific lookups across versions.
+
+A third independent reviewer checked the integrated corrections
+against the base edition, the descriptor and both consumer prompts.
+No further issue was found. All three reviews were read-only.
+
+Rechecked the edition, publication date, six Clause 2 references,
+annex status, D067, D077, the 19 ID widths and the A.4 minimum.
+The [publisher listing](https://standards.ieee.org/ieee/1451.4/2168/)
+and amendment searches did not establish applicable corrections.
+The stage 3 guide, stage 8 raw sources and replay still match their
+reviewed revisions. All three current stage 8 check digests match.
+Read the 16 comparison paths, four licences and both driver contracts
+again. The same paths differ from the pins as in phase b, now against
+local upstream `7dc47471` for TMP11x. No driver claim follows.
+
+Repeated the published recipe with the same Release inspector. Its
+sources and build files are unchanged since `b1859bed`. All 98 calls
+passed. Independently unpacked the 173 bits. Twelve additional calls
+using selectors 1–3, either following bit and limits 66 and 67 all
+returned `OtherSelector` at 66 with the original intact. The raw
+inspector cannot validate the extended bit or any body.
+
+Refreshed the logical review digest and five register pins. Repeated
+the phase b register checks on the integrated diff. All 91 claims
+validated with 65 gaps. A one-byte change in memory to either review
+invalidated exactly those five pins. The false promotion was rejected.
+Both stage 35 portions still match. Stage 67 remains open. Reread the
+prompt against the full diff. `git diff --check` passed and
+`python scripts/check_promptset.py --next` selected 9.
+
 ## Next action
 
-After the wrapper checks, commits and synchronizes this change, review
-the complete stage 9 diff in phase c. Repeat the recipe and verify
-the register pins. Phase d needs clean acceptance on committed source.
+In phase d verify wrapper checks, commit and sync, then inspect clean
+acceptance on that exact revision before closing stage 9. Repeat the
+offset recipe and check all five register pins on the committed tree.
 Remote CI remains deferred by owner to promptset end.
 
 Obtain applicable publisher corrections and approved revisions per

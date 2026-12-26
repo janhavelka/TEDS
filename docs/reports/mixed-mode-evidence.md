@@ -76,8 +76,10 @@ at 66, 3 then 0 stops unsupported at 67 (D028) and 3 then 1 gives
 Basic alone remains independently readable (4.3.1, 5.1).
 
 For one IEEE template of T bits including ID, A.2 (p. 127) requires
-`64 + 2 + T + 2 + 1` bits. The worked example has an inconsistent
-total. Close with 3 then 1. Figure 7 assigns the remaining extent
+`64 + 2 + T + 2 + 1` logical bits. The A.2 example adds up with its
+physical checksum, but mixes bridge and accelerometer labels and gives
+a template size range matching neither summary (Tables A.2 and A.10).
+Close with 3 then 1. Figure 7 assigns the remaining extent
 to seven-bit ASCII without another selector or length. D029 and D064
 choose zero fill after any requested text. Trim trailing zero characters
 and a short all-zero final group for display. Preserve any nonzero
@@ -90,10 +92,17 @@ fragment as data. Retain the exact original tail on unrelated edits
 | --- | --- |
 | 5.3, 7.1.3, 7.2.1–2, 7.2.5–6 | Use external, versioned definitions. Check TDL version 2 and the file checksum separately from the page sum and user validation. Neither the version nor EndTemplate consumes bits. |
 | 7.3.3–6, 7.4.1, 7.4.8 | Follow declaration order. Read the selector and only its matching case. Read the count before repeating its property list. Assignments and display spacing consume nothing. Align skips `word - position % word`, a whole word if aligned (D034). |
-| 7.4.4, Table 6, 7.3.3–4 | Carry ID (identification), Cal (calibration) or Usr (user change) on properties and controls. The editor checks each affected role against owner policy before a change. Refuse unauthorized edits without output. The labels grant no access, device write or calibration approval. |
+| 7.3.3–4, 7.4.1, 7.4.4, Table 6 | Preserve ID (identification), Cal (calibration), Usr (user change) or an omitted access level on each property, SelectCase selector and StructArray count. Omission is valid and grants no permission. |
 | 7.4.5.1–2, Tables 7–9 | Date counts from 1998-01-01. All ones means unused for Date and UnInt properties. Bit_Digit takes two bits, including 11 for comma. BitBin groups digits. Chr5, ASCII and UCS characters use 5, 7 and 16 bits respectively. StringN's declared width counts bits in the character count. Bound the following character extent before reading. |
 | 7.4.5.3–4, 7.4.7 | All ones indicates NaN for ConRes, ConRelRes and Single. Preserve other non-finite patterns. Apply the [scale and unit rules](../format-baseline.md) by type. No blanket all-ones exclusion for enums or characters. Stage 74 checks string count coding, conflicting UnInt maxima (A.18–20 and multiplexer flags in 25 and 27) and unit references before binding. |
 | 7.4.9–14 | Keep control functions inert. Distinguish an unknown property with a known extent from an unknown layout. Preserve both. Never search an unknown body for a plausible next selector. |
+
+Stage 76 must retain the distinction between an omitted level and each
+named level. [Descriptor v1](../../src/Descriptor.h) only distinguishes
+read-only and writable fields. That flag alone cannot represent Table 6.
+Stage 33 must check explicit owner policy for every affected field,
+including unlabeled controls, and refuse unauthorized edits without
+output. No label authorizes a device write or calibration use.
 
 Use the [diagnostic contract](../../include/TEDS/Status.h) and D032,
 D063, D068–71. Missing required bits, including the next selector after
