@@ -3,21 +3,22 @@
 | Field | Value |
 | --- | --- |
 | Stage | 74 |
-| Status | PARTIAL |
-| Revision | c59db8c940d5ac552a4ceca0e40fef7d049fdc7f |
+| Status | COMPLETE |
+| Revision | 9b074204ed1e24fc60088da524b2f748ba1b40eb |
 | Outputs | `scalar-binding` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Phase c, 2026-12-26. PASS covers the focused checks on the revision
-above. The wrapper synchronized that commit on main. Its 24 paths and
-title match the phase b request. Receipt `20261226-142349-native-96544`
-passed all eight checks on the working changes over worksheet commit
-`26adb9cd9cdb15cbfd8f49ac3215fe1c9de00293`. Release CTest passed
-17/17 including `teds_scalar_binding` and `teds_consumers`. Clean
-acceptance on committed source remains open.
+### Phase d acceptance
+
+On 2026-12-26 the wrapper verified main equal to origin/main at
+`9b074204`. The six paths and title match request `20261226-143704`.
+Native receipt `20261226-144623-native-51616` passed 8/8 on the edits
+over `c59db8c`. Clean acceptance `20261226-144655-acceptance-87760`
+passed 9/9 on the full revision above. The later closure edits cover
+only this report, its index and the progress ledger.
 
 ~~~verified-portions
 {
@@ -25,6 +26,47 @@ acceptance on committed source remains open.
   "target-sdk": {"result": "PASS", "path": "docs/reports/scalar-targets.md", "sha256": "c5279cc19f6528aefe0de65cfdc7d9296283c12a9aa57979da1336bbf3578bf7"}
 }
 ~~~
+
+The [local checks](../prompts/VERIFICATION.md) ran on Windows with
+MinGW GCC 15.1.0, CMake and CTest 4.0.1, Ninja 1.12.1 and Python 3.12.10.
+Git whitespace, Release configure and build, all 17 CTests, the offline
+example, prompt eligibility, the repository checker, 802 prompt checks
+and the repository regressions passed. Ninja reused current objects.
+CTest included `teds_scalar_binding`, `teds_scalar`, `teds_identity`,
+`teds_basic_vectors` and `teds_consumers`.
+
+- Reproduced the five [worksheet groups](inputs/scalar-binding-v1.md)
+  and their digest before the focused builds. The regenerated test inputs
+  matched the accepted build byte for byte. The independent Basic worksheet
+  also passed. Both verified portions above matched their file digests.
+- Rebuilt with the [recorded flags, tools and simulator](scalar-targets.md)
+  and [corrected source order](../../tests/README.md#ieee-14514-2004-scalar-binding).
+  SSE and x87 passed. Both target SHA-256 values matched the recorded
+  artifacts. Simulated RV32 returned zero at the expected address with
+  1629 cuts and zero failures. The same newlib syscall warnings apply.
+  Xtensa S3 was a relocatable build only.
+- Linked a temporary caller against the accepted `libteds.a`. At offsets
+  0 through 7, replaced 14 bits of `0xa5a5a5` by each Date code using an
+  integer mask and compared all three bytes. All 131072 reads and writes
+  passed, including explicit unused and refusal of numeric 16383.
+  For each adjacent pair on the worksheet's three 3-bit scales, checked
+  the arithmetic midpoint and its two binary64 neighbors at those offsets.
+  All 432 writes matched the expected code, bytes, decoded value and error.
+- Linked [selection](../../tests/selection.cpp) against the same archive
+  with the manifest version. The raw client passed. Its map contained
+  only Prefix, BitStream and BasicTEDS from the archive. `nm -C --defined-only`
+  found no scalar binding in the client and all seven operations in the
+  accepted binding test.
+
+### Phase c checkpoint
+
+On 2026-12-26 the focused checks passed on
+`c59db8c940d5ac552a4ceca0e40fef7d049fdc7f`. The wrapper synchronized
+that commit on main. Its 24 paths and title matched the phase b request.
+Receipt `20261226-142349-native-96544` passed all eight checks on the
+working changes over worksheet commit
+`26adb9cd9cdb15cbfd8f49ac3215fe1c9de00293`. Release CTest passed
+17/17 including `teds_scalar_binding` and `teds_consumers`.
 
 ### Inputs
 
@@ -186,10 +228,27 @@ using the wrapper's phase b inspector passed.
   `python scripts/check_promptset.py --next` passed. Stage 74 remains
   the candidate.
 
+### Phase d review, 2026-12-26
+
+Two fresh parallel read-only reviews of `9b074204` found no remaining
+blocker. The source review checked the corrected D067 citations, StringN
+count and independent field, text, rounding and unit expectations.
+The caller review checked negative cases, target replay order, input
+digests and the clean receipt. Both finished before closure.
+
+Reread [prompt 74](../prompts/74_scalar-binding.md) against the integrated
+change. Verified the producer files above and rechecked the base edition,
+imprint and listed locators with PyMuPDF 1.27.2.2. The phase c commit
+changed documentation and five gap digests only. The reviewed binding,
+fixture, tests and package inputs are unchanged. The five full-codec
+gaps and disputed template fields remain open.
+
 ## Next action
 
-Verify the phase c documentation commit and sync. In phase d check the
-wrapper's clean acceptance receipt for that revision. Stage 76 owns
+After closure, `python scripts/check_promptset.py --next` selected
+[67](prompt_67.md) for a local review including this binding and the
+updated stage 4 regression digest. Stage 75 needs independent selector
+and termination vectors before it can start. Stage 76 owns
 descriptor integration. Repeat the scalar comparisons for each target
 math library and production scale. Xtensa execution needs a compatible
 simulator. Clang, sanitizer and native multilib results remain open

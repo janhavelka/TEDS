@@ -20,7 +20,7 @@ stable even where a later addition appears earlier in the sequence.
 | [13](13_descriptor-runtime.md) | Build a bounded template descriptor runtime | COMPLETE [report](../reports/prompt_13.md) |
 | [9](9_mixed-mode-evidence.md) | Resolve the shared IEEE 1451.4-2004 grammar | COMPLETE [report](../reports/prompt_9.md) |
 | [10](10_basic-identity.md) | Validate Basic TEDS identity and Chr5 | COMPLETE [report](../reports/prompt_10.md) |
-| [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | PARTIAL [report](../reports/prompt_74.md) |
+| [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | COMPLETE [report](../reports/prompt_74.md) |
 | [75](75_selector-binding.md) | Bind IEEE 1451.4-2004 selectors and termination | NOT_STARTED |
 | [76](76_runtime-binding.md) | Bind Basic and template traversal to IEEE 1451.4-2004 | NOT_STARTED |
 | [14](14_audit-mixed-mode-core.md) | Audit the mixed-mode grammar and runtime | NOT_STARTED |
@@ -117,7 +117,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md) and [scalar rules including attached and system identities](../reports/prompt_74.md#d067-field-review). Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance) and [disputed template fields](../reports/prompt_74.md#d067-field-review). Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |
@@ -152,7 +152,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
-| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) |
+| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. |
 | tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
 | tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |
