@@ -3,7 +3,7 @@
 #include "RuntimeBinding.h"
 #include <array>
 
-// Shared A.5 properties of IEEE 1451.4-2004 Templates 31 and 33.
+// Shared A.5 properties of IEEE 1451.4-2004 Templates 30, 31 and 33.
 // Unit IDs 0..45 identify the physical selection in Table A.22.
 namespace teds::ieee1451_4::sensor {
 using namespace descriptor;
@@ -87,4 +87,50 @@ constexpr auto prefix(unsigned signal, const std::array<Branch, Cases>& electric
                              {electrical.data(), electrical.size()}};
     return f;
 }
+
+// Templates 30 and 31 share two output types, then the mapping, timing,
+// excitation and calibration types. The first output unit is sensor-specific.
+namespace output {
+enum Unit : unsigned { Ampere = None + 2, Second, Decivolt, Days };
+enum TypeId : unsigned {
+    MapType = Resolution + 3, Delay, SupplyChoice, Supply, SupplyType,
+    CurrentDraw, Date, Character, Interval, Place
+};
+enum Property : unsigned {
+    Nominal = Mapping + 5, Minimum, Maximum, Excitation, Draw, Day, Initial0, Period, Location
+};
+
+template<unsigned N>
+constexpr auto outputTypes(unsigned precisionWidth, Type excitation) noexcept {
+    auto t = baseTypes<N>(precisionWidth);
+    t[MapType] = enumeration(3, 8);
+    t[Delay] = runtime::type({Kind::ConRelRes, 6, Second, 1e-6, 0.146});
+    t[SupplyChoice] = runtime::type({Kind::Control, 1, None});
+    t[Supply] = runtime::type({Kind::ConRes, 9, Decivolt, 1, 1});
+    t[SupplyType] = excitation;
+    t[CurrentDraw] = runtime::type({Kind::ConRelRes, 6, Ampere, 1e-6, 0.129462705898});
+    t[Date] = runtime::type({Kind::Date, 16, None});
+    t[Character] = enumeration(5, 32);
+    t[Interval] = runtime::type({Kind::UnInt, 12, Days});
+    t[Place] = runtime::type({Kind::UnInt, 11, None});
+    return t;
+}
+
+// Five fields in the powered case, then six unconditional fields.
+// The three Chr5 occurrences share one property tag.
+template<std::size_t N>
+constexpr void supplyAndCalibration(std::array<Field, N>& f) noexcept {
+    constexpr unsigned dateField = N - 6;
+    constexpr unsigned externalField = dateField - 5;
+    f[externalField] = stored(Supply, Nominal, Role::Id);
+    f[externalField+1] = stored(Supply, Minimum, Role::Id);
+    f[externalField+2] = stored(Supply, Maximum, Role::Id);
+    f[externalField+3] = stored(SupplyType, Excitation, Role::Id);
+    f[externalField+4] = stored(CurrentDraw, Draw, Role::Id);
+    f[dateField] = stored(Date, Day, Role::Cal);
+    for (unsigned i = 1; i <= 3; ++i) f[dateField+i] = stored(Character, Initial0, Role::Cal);
+    f[dateField+4] = stored(Interval, Period, Role::Cal);
+    f[dateField+5] = stored(Place, Location, Role::Usr);
+}
+} // namespace output
 } // namespace teds::ieee1451_4::sensor

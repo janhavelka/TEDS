@@ -230,14 +230,16 @@ use mock definitions. Stage 76 connects the descriptor runtime.
 [Descriptor v1](../src/Descriptor.h) and [its traversal](../src/Descriptor.cpp)
 are the internal body interface. The [generic](../tests/test_descriptor.cpp)
 and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
+[Template 30](templates.md#voltage-output-sensor),
 [Template 33](templates.md#bridge-sensor) and [Template 31](templates.md#current-loop-sensor)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
 They share the [physical unit index and fields](../src/SensorFields.h).
 Each archive member references only its own definition. The
-[combined test](../tests/test_sensor_chain.cpp) supplies both definitions
-to the internal runtime and omits the second in each order. There is
-no TDL parser.
+[combined test](../tests/test_sensor_chain.cpp) exercises 31 and 33
+in both orders and inserts 30 between them. Omitting the middle
+definition leaves the tail opaque even with the last definition present.
+There is no TDL parser.
 
 ### Bound records
 

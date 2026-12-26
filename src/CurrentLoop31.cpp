@@ -7,11 +7,11 @@ namespace teds::ieee1451_4 {
 namespace currentLoop31 {
 // SHA-256 of SensorFields.h followed by CurrentLoop31.h (LF).
 constexpr std::uint8_t digest[]{
-    0xf9,0xb3,0x60,0x52,0x8a,0x4d,0xfb,0x61,0xb3,0x6e,0xdc,0x44,0x56,0xf7,0x8d,0xa1,
-    0x42,0xe9,0x28,0x11,0x24,0x6b,0x59,0x85,0x60,0x0f,0xc1,0x3c,0x87,0xe1,0x4a,0xc0
+    0x4c,0x5a,0xd6,0xfd,0x2b,0x6e,0x7c,0x5d,0xed,0x45,0xb0,0x0e,0x05,0xc7,0xda,0xcb,
+    0x85,0xb1,0x41,0xd0,0x84,0xe5,0xbb,0x86,0x9f,0xbf,0x2e,0x0e,0xe5,0xb1,0xfb,0xec
 };
 constexpr Descriptor definition{
-    1, key, Origin::Reviewed, 1, {digest, sizeof digest},
+    1, key, Origin::Reviewed, 2, {digest, sizeof digest},
     {fields.data(), fields.size()}, {types.data(), types.size()}, {units.data(), units.size()}, 8
 };
 } // namespace currentLoop31
@@ -50,18 +50,11 @@ runtime::Values requested(const CurrentLoop31Values& v, Requests& out) noexcept 
         out[n++] = real(loopField+1, loop->maximumVolts);
     } else if (const auto* ext = std::get_if<ExternalSupply>(&v.supply)) {
         out[n++] = integer(powerField, 1);
-        out[n++] = real(externalField, ext->nominalVolts);
-        out[n++] = real(externalField+1, ext->minimumVolts);
-        out[n++] = real(externalField+2, ext->maximumVolts);
-        out[n++] = integer(externalField+3, ext->type);
-        out[n++] = real(externalField+4, ext->drawAmps);
+        requestSupply(*ext, externalField, out, n, real);
     } else {
         out[n++] = integer(powerField, 2);
     }
-    out[n++] = integer(dateField, v.calibrationDay);
-    for (unsigned i = 0; i < 3; ++i) out[n++] = initial(dateField+1+i, v.initials[i]);
-    out[n++] = integer(dateField+4, v.intervalDays);
-    out[n++] = integer(dateField+5, v.location);
+    requestCalibration(v, dateField, out, n);
     return {out.data(), n};
 }
 } // namespace
@@ -99,15 +92,10 @@ CodecResult decodeCurrentLoop31(Edition edition, Bits input, CurrentLoop31Record
         v.supply = LoopSupply{number(f[day], 10), number(f[day+1], 10)};
         day += 2;
     } else {
-        v.supply = ExternalSupply{number(f[day], 10), number(f[day+1], 10),
-                                  number(f[day+2], 10), code(f[day+3]), number(f[day+4])};
+        v.supply = readSupply<ExternalSupply>(f + day);
         day += 5;
     }
-    v.calibrationDay = count(f[day]);
-    for (unsigned i = 0; i < 3; ++i)
-        (void)decodeChr5(edition, static_cast<std::uint8_t>(code(f[day+1+i])), v.initials[i]);
-    v.intervalDays = count(f[day+4]);
-    v.location = count(f[day+5]);
+    readCalibration(edition, f + day, v);
     return {Status::Ok};
 }
 } // namespace teds::ieee1451_4

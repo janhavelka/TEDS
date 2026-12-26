@@ -86,7 +86,41 @@ inline std::optional<unsigned> count(const Occurrence& field) noexcept {
     return code(field);
 }
 
-// The two public projections accept exactly one sensor and End. The
+// Templates 30 and 31 have the same five excitation properties and
+// six calibration and location properties after their output choices.
+template<class Supply, class Values, class Real>
+void requestSupply(const Supply& ext, unsigned externalField, Values& out,
+                   unsigned& n, Real real) noexcept {
+    out[n++] = real(externalField, ext.nominalVolts);
+    out[n++] = real(externalField+1, ext.minimumVolts);
+    out[n++] = real(externalField+2, ext.maximumVolts);
+    out[n++] = integer(externalField+3, ext.type);
+    out[n++] = real(externalField+4, ext.drawAmps);
+}
+
+template<class T, class Values>
+void requestCalibration(const T& v, unsigned dateField, Values& out, unsigned& n) noexcept {
+    out[n++] = integer(dateField, v.calibrationDay);
+    for (unsigned i = 0; i < 3; ++i) out[n++] = initial(dateField+1+i, v.initials[i]);
+    out[n++] = integer(dateField+4, v.intervalDays);
+    out[n++] = integer(dateField+5, v.location);
+}
+
+template<class Supply>
+Supply readSupply(const Occurrence* f) noexcept {
+    return {number(f[0], 10), number(f[1], 10), number(f[2], 10), code(f[3]), number(f[4])};
+}
+
+template<class T>
+void readCalibration(Edition edition, const Occurrence* f, T& v) noexcept {
+    v.calibrationDay = count(f[0]);
+    for (unsigned i = 0; i < 3; ++i)
+        (void)decodeChr5(edition, static_cast<std::uint8_t>(code(f[1+i])), v.initials[i]);
+    v.intervalDays = count(f[4]);
+    v.location = count(f[5]);
+}
+
+// The public projections accept exactly one sensor and End. The
 // record and descriptor bindings own framing, validation and traversal.
 template<unsigned Fields, unsigned Properties, unsigned Paths>
 struct SingleRecord {

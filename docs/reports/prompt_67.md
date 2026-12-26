@@ -14,7 +14,8 @@
 Reopened 2026-12-26 for [stage 14](prompt_14.md) and its changes to
 the [identity](prompt_10.md), [scalar](prompt_11.md) and [selector](prompt_75.md)
 evidence. Recheck [Template 33](prompt_15.md), [Template 31](prompt_16.md),
-their shared sensor code and both packaged consumers as well.
+[Template 30](prompt_17.md), the shared sensor code and all three
+packaged examples as well.
 The [prior scope](https://github.com/janhavelka/TEDS/blob/74f8fd73213dcf981917c602b31b19627319fec2/docs/reports/prompt_67.md)
 and all verdicts below apply only to earlier revisions.
 

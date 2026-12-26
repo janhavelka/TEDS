@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0b181e83d3bb6f3b6543671ee269252eba2c35d152876b493c08f5e98d8ba86e"
+      "review_sha256": "91b30f88f41c7b37f8714c3056aec1397d20581cbfb9290d5815cc311bdf9e76"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "4fd970f6809df38e9aa93b84eb245fa1ef559d54ec366cec69e72094710b1fbc"
+      "review_sha256": "eef5d233a8b972402e66aaf30c36586bc7cf2ede30c277efea426fba71cd4e78"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "8e60d8cad778fcc9562f8994fe22ad0d971c8deea09bc0bdf550577e2cd2c647"
+      "review_sha256": "94c7d17aab115536ecda83687dff5f3f9702f53c569c3bb44b8f79622cd98ad6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "16d7381dc0b9d2434e25ae685f3c1e0a500859fa1902a90617171d9639f68d3d"
+      "review_sha256": "3afa3e8bdaf2368d3f20290411c311ccb40243853619b841dcbed01bf91daaf5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "f0bc2c86943b9117c56b1cb5d8468f11230a11d1409b363a97272287e15871e6"
+      "review_sha256": "8a78ae72d16c3a7f26135c0e274cdb0bd800c3dd9ba551426b0f93f0ee2c12c4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -813,7 +813,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "9300ef3d4409484c53d09ddae6baf6e9635ac95bc72e19d99e7e5563ededb2eb"
+      "review_sha256": "e82b0c3ba8c26b49ec64822e42c854ca6c2f181ba6142f6aac082e65a762544c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -840,7 +840,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "101527483ea92e1489c95069ff0a1f279130e08a5965442a5506c56c6519afa0"
+      "review_sha256": "167407b997106cbb602478b7627218881f87aa917fdb32f14c678de8969358ff"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -867,7 +867,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "afec8960b4ff609a7ce18bcce752839fa39934fe27a8c18fb27e45579b7d824d"
+      "review_sha256": "9f61bc4b66606088e41027f7c29d7b22ee17c473fe2f98b6e0add63eed3ad56e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -894,7 +894,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "ad447e19c610b8c9558e2a371c2a9c304ff018cdebcc6b079c0b704b06df2617"
+      "review_sha256": "1711d329f8186ab8776d39fd1489c9fe9264722ccc36cd96ead850c9f8c410bc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -921,7 +921,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "809708fce1acc2d4c6de40db00606f682660c430f5c1fd64fb1e4a1c49de2bf7"
+      "review_sha256": "a5ac67a61b2cc86dacaf63f6f6825dc3b4d4c8030f3b9506e34d1519492de613"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -948,7 +948,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "74496e264ef176009696f729ac283f3e9a7ef8ff4a1dc7c28fb3b34c01c5e5c6"
+      "review_sha256": "70b4a4764df3e8ff449e4bd5cfd2f5a03cce122757f925a1bb46bc4e7076c1f4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -975,7 +975,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "93449cec90223452f8aea66c348030177c9f85cf5aaadaddef4eb8ec04ba38a6"
+      "review_sha256": "f7ec604e154a6874303646d230ff4e6eea66f0d9ac76a6bd35803c71cc337eeb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1002,7 +1002,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "4d8a127c0e281577013bdd637adbb7f85a28885dc03df1b5df77205d9aa356f2"
+      "review_sha256": "0f93632550204f4d312a7f00e1878f51b92feb4c7faf2f5e3a744aa5540ca8d7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1029,7 +1029,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "a3ecceaef138f5e7fb15e6352b5c668f2e900c99914237666962fed8e6134f9f"
+      "review_sha256": "c72b8af6f4cacf9a5a45969a61b23c41fcfb595a4a67389dd0c120eee7b51193"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1056,7 +1056,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "a71cec5fb7bf230585ae3124ab3cc1c4a4fc245894b108f31fafa1bc8283e318"
+      "review_sha256": "30b64e9cd8c53629b2d451682792388c0547052a115c46efbe03701633eefbae"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1083,7 +1083,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "252d7fbc11acda3e12594ac99fc5b18fefbff0729ed4b6e799482c7bfa3afc86"
+      "review_sha256": "e44f80a1ee2e9cdd903eb06bf0d9e04fa24b161760f6b955e24cd1eb37e5748b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1110,7 +1110,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "466c3997b9a86df4629cca473c6ff056e3418dd8acfe1872916359d5f54f8e05"
+      "review_sha256": "e65ac11cd62400a9444010b4cff515d8e9fc9ab05450da7a2d3d9685eb34bc4a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1154,7 +1154,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "a63a7f8b84b4409946c2951184316d0a125e53c066520197b4fad5cc52dec205"
+      "review_sha256": "e6b2772d2803cf3364492bbb364386c5b0ed66f558b04d07526e7e9057facfd3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1181,7 +1181,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "df85f03022e914665733ad2b458ec0f321995aab99c14bb699521c00631fa3df"
+      "review_sha256": "d16e5a9a1021f111b5020a95350c62d349be07cfc4e5942bc062b6d855de90d8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1208,7 +1208,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "012b6b3efeceb1749c0aaec9fabcbf303ff948e10594a9c9fffa604006b5109c"
+      "review_sha256": "80cf44fb02d9807d6404b10e9739010bef5927210a21070eaecf938b4a387f07"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1235,7 +1235,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "507055dfdad8a8f8716c7808587c04e0f7a67e7353685c903642ac34f75c843e"
+      "review_sha256": "d6a677521cf1409280362710887699778f9f82055766fb96ad40a75c47c65f08"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1262,7 +1262,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "9842de0c1d904ada30844ceb4b54e1dbc4e1195816259f702c7d00567adff364"
+      "review_sha256": "684947fb8e6976c7227c6649f65d25ba1cb207c9c5cc87ffad3e144274d00c6c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1289,7 +1289,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "1fd74626cd83b2a015206dfce736d2b85fe4c9c63fbcaa6c7f0aa89911695bc7"
+      "review_sha256": "c7a090de1d8afaa39b5d225779b544587d36f7a165d932a4ad4bc86c018e58ff"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2649,15 +2649,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop and remote clients.",
-        "expected": "Nine clients run with the selected definitions. The standalone receiver needs neither library.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage and remote clients.",
+        "expected": "Ten clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
         "revision": "df835ec7e2b70008d3f511f986fabe246633dba7",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "9b93ec684d9bd6d2dee9e22223075f457c5a9918c2a49f42176af35ce5224d68"
+      "review_sha256": "fea1816370dbcecb31c7f7be8c6032b3cf736800d57fc9962160f99a04d1dd01"
     },
     {
       "edition": "project",

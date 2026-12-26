@@ -190,6 +190,17 @@ Tables A.7 and A.10 (p. 153) do. It is a vendor copy of those tables, not an
 independent derivation. Its Case 0 range agrees with Table A.10 and the
 tutorial's does not; see the [numerical discrepancies](ieee1451-4.md).
 
+For [Template 30](templates.md#voltage-output-sensor), start with 146
+body bits. Add 22 or 64 for stored endpoints and 35 for excitation.
+Each row gives the two sizes without and with excitation. Closure
+includes Basic, one selector, one ID and three termination bits.
+
+| Voltage output | Body bits | With ID | Through closure | Rounded bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Assigned 0–10 or ±10 V | 146 / 181 | 154 / 189 | 223 / 258 | 28 / 33 |
+| 20 mV steps | 168 / 203 | 176 / 211 | 245 / 280 | 31 / 35 |
+| Binary32 | 210 / 245 | 218 / 253 | 287 / 322 | 36 / 41 |
+
 For [Template 31](templates.md#current-loop-sensor), start with 150 body
 bits. Stored ampere endpoints add 64 bits. External power adds 16 bits
 for either DC type. Include the eight-bit ID exactly once. With Basic,

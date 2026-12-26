@@ -33,6 +33,9 @@ exchange and release remain open.
 
 ### Added
 
+- Measure, write and read a [voltage-output sensor](examples/README.md#voltage-output-sensor)
+  with IEEE 1451.4-2004 Template 30. Preserve the selected voltage precision,
+  physical units, coupling, optional excitation and calibration metadata.
 - Measure, write and read a [current-loop sensor](examples/README.md#current-loop-sensor)
   with IEEE 1451.4-2004 Template 31. The fixed span assigns 4 and 20 mA
   without consuming bits. The other span stores two binary32 values in A.

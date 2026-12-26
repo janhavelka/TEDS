@@ -9,8 +9,8 @@ public [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/im
 (Table 2 and the following summary tables) prints the same maxima for the
 twelve sensor templates it covers. The names below follow Table A.1 with
 abbreviations expanded. The 2004 implementation covers the
-[current-loop sensor](#current-loop-sensor) and [bridge sensor](#bridge-sensor).
-The remaining 17 IDs are planned.
+[voltage-output sensor](#voltage-output-sensor), [current-loop sensor](#current-loop-sensor)
+and [bridge sensor](#bridge-sensor). The remaining 16 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -77,6 +77,43 @@ production paths in `implementation`. The register pins their bytes with
 the report, test and independent fixture for each branch and direction.
 The combined template and TDL coverage stays partial while TDL remains
 open.
+
+## Voltage-output sensor
+
+[Voltage30.h](../include/TEDS/Voltage30.h) handles one ordinary Basic
+identity, IEEE 1451.4-2004 Template 30 and termination. Measure with
+`measureVoltage30`, write with `encodeVoltage30` and read with
+`decodeVoltage30`. See the [offline example](../examples/host/voltage.cpp)
+and [worksheet and field review](reports/prompt_17.md).
+
+The six-bit physical choice selects the unit of two binary32 CAL values.
+For example, code 12 denotes Pa and 42 denotes V rms. Codes 46–63
+select no body. Even for a physical voltage, choose the electrical
+representation independently. The following CAL choices all report volts.
+
+| Precision | Span alternative | Electrical limits | Stored bits for pair |
+| --- | --- | --- | ---: |
+| Case 0 | `ZeroToTenVolts` | Assigned 0 and 10 | 0 |
+| Case 1 | `PlusMinusTenVolts` | Assigned −10 and 10 | 0 |
+| Case 2 | `Voltage20mV` | −20.48 + 0.02 × code, codes 0–2046 | 22 |
+| Case 3 | `VoltageSingle` | Two binary32 values | 64 |
+
+A missing span fails at bit 144. Fixed spans take no endpoint inputs.
+Stored pairs keep the selected precision even if the endpoints match
+an assignment. Fresh writes round to the nearest representable value,
+ties to even. For example, 20.45 V exceeds case 2. Choose case 3 explicitly
+for a wider range. Empty numeric optionals request all ones. Zero volts
+in case 2 uses code 1024. The record borrows the complete original input
+for exact export, including unknown and nonfinite codes.
+
+Coupling, impedance in ohms and response in seconds describe the output.
+Leave `supply` empty for no excitation. Otherwise give nominal and limiting
+voltages in 0.1 V steps, a type (DC, bipolar DC or AC RMS) and maximum
+current in A. Unknown type 3 survives reading and fails on a fresh write.
+Keep the date, initials, interval and location as metadata. Range ordering,
+sensor suitability and ADC setup belong to the application. Check the
+[body sizes](teds-memory-budget.md#bridge-example) and measure the
+[stack on the target](../examples/README.md#voltage-output-sensor).
 
 ## Current-loop sensor
 

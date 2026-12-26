@@ -7,6 +7,29 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+## Voltage-output sensor
+
+Run the [C++17 example](host/voltage.cpp) with a synthetic identity.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_voltage_example
+./build/teds_voltage_example
+~~~
+
+For a multi-configuration generator use the Release subdirectory. Expect
+a 203-bit body and 280 bits through closure. Pressure runs from −1000 to
+1000 Pa and output from −2.5 to 2.5 V. The example uses 20 mV steps
+and a 5 V DC supply. It never sets an ADC range or powers a sensor.
+
+In [Voltage30Values](../include/TEDS/Voltage30.h), choose the span
+explicitly. For example, both `ZeroToTenVolts{}` and `VoltageSingle{0, 10}`
+describe 0 to 10 V. The latter always stores 64 more bits. Empty
+`supply` omits all five excitation properties and saves 35 bits.
+Retain the input for exact export. The decoder uses stack storage for
+122 scratch entries and up to 23 properties. Measure the complete call
+path before using this example on an embedded task.
+
 ## Current-loop sensor
 
 Build the [offline example](host/current_loop.cpp) with C++17.
