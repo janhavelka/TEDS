@@ -105,17 +105,19 @@ Rounding the input up to bytes would hide a missing ID bit.
 ## Physical mapping
 
 For IEEE 1451.4-2004 use the whole data memory from address 0. Verify every
-32-byte page before extracting payload, including unused pages. Writers fill
-unused pages with zero payload and valid checksums. Page subsets, partitions
-and nonzero origins require a separate, explicitly selected non-1451.4
-profile (5.1.2, 6.2.2, 6.3.1, TEDS-D036). Keep raw capture and unchanged
+32-byte page before extracting payload, including unused pages. A future
+record writer must supply zero payload for unused pages. Today callers
+provide all 31-byte blocks and the page encoder adds checksums. Page
+subsets, partitions and nonzero origins require explicit selection of a
+non-1451.4 profile (5.1.2, 6.2.2, 6.3.1, TEDS-D036). Keep raw capture and unchanged
 export independent of writer policy.
 
 If a node has a one-time-programmable application register, Basic TEDS
 occupies it and precedes main memory in the logical image. The first page checksum
 covers both (5.1.2, 6.2.2). Require confirmed lock for 1451.4 and report
-unlocked data as outside 1451.4. The codec builds register images and plans
-only. The adapter reads the regions and reports lock state. Neither exposes
+unlocked data as outside 1451.4. The codec handles register images offline.
+The optional adapter carries caller-supplied lock state. Reading device
+status and associating the two regions remain open. Neither target exposes
 a lock operation. Only the owner issues the irreversible OneWireEEPROM
 command after image verification. Tests never lock (TEDS-D037).
 

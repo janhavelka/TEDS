@@ -6,8 +6,16 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-Full template codecs, hardware transport, qualified readers and a release
-remain pending.
+The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+covers raw inspection, host consumers and simulated storage. Full template
+codecs, SDK package verification for this revision, hardware transport,
+independent reader qualification and release remain pending.
+
+### Fixed
+
+- Preserve finite geometric field values when the unscaled power exceeds
+  double range. The internal scalar and descriptor paths still reject
+  overflowing endpoints. These scales use synthetic parameters.
 
 ### Added
 

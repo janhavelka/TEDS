@@ -11,6 +11,12 @@
 
 ## Evidence
 
+On 2026-12-26 [stage 67](prompt_67.md) extended the scalar regression
+for finite geometric ranges and refreshed the local test digest below.
+The original vectors passed again alongside the new cases. The repair
+and descriptor retests belong to stage 67. The acceptance receipt here
+covers only the original revision.
+
 ### Phase d, local acceptance, 2026-12-23
 
 The wrapper verified main and origin/main at `3e16eecf`. Clean acceptance
@@ -103,7 +109,7 @@ restricted text or edition binding was used.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "3ef2a40693ad8a7aaf45a3d2feb291112ece954b1eb1ff5a1657c97fa883dad3"}
+  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "1438035f60f0d5647fe7582c8f7b81bd7a19f72b3c5c504aecaeb0e88f4d431c"}
 }
 ~~~
 

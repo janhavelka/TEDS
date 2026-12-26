@@ -88,7 +88,22 @@ add `Release/` before the executable name.
 cmake -S . -B build-tools -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-tools --config Release --target teds_inspect
 ./build-tools/teds_inspect --help
-./build-tools/teds_inspect inspect --source prefix.bin --layout logical --edition Ieee1451_4_2004 --bits 74 --synthetic
+python -c "from pathlib import Path; Path('build-tools/prefix.bin').open('xb').write(bytes.fromhex('3D 80 11 20 08 02 02 00 64 FC'))"
+./build-tools/teds_inspect inspect --source build-tools/prefix.bin --layout logical --edition Ieee1451_4_2004 --bits 74 --synthetic
+```
+
+The Python command creates a new synthetic file once. Reuse it to compare
+the same bytes at three limits. Exit 0 still leaves the template body unknown.
+
+| `--bits` | Exit | Result |
+| ---: | ---: | --- |
+| 64 | 0 | `BasicOnly`, five raw fields |
+| 73 | 3 | `Truncated` at bit 66, field 6. No fields published. |
+| 74 | 0 | `StandardTemplate`, selector 0 and raw ID 25 |
+
+With your own complete simple-page dump, choose a fresh backup name.
+
+```sh
 ./build-tools/teds_inspect inspect --source dump.bin --layout paged --edition Ieee1451_4_2004
 ./build-tools/teds_inspect export --source dump.bin --output backup.bin
 ./build-tools/teds_inspect diff --source dump.bin --other backup.bin
@@ -96,7 +111,8 @@ cmake --build build-tools --config Release --target teds_inspect
 
 Use stable regular files up to 1 MiB each. Write `./--name` for a file
 called `--name`. The inspector treats paths literally after shell
-processing. Windows arguments must contain well-formed UTF-16.
+processing. Windows arguments must contain well-formed UTF-16. Use ordinary
+drive paths on MinGW. Extended drive paths and stream names are rejected.
 The source name and size select no format.
 
 - `inspect` requires an explicit layout and an exact
@@ -139,10 +155,7 @@ fields are unavailable. All offsets and indices start at zero.
 | 5 | Page checksum mismatch |
 | 6 | Transfer, staging, resource or internal failure |
 
-For example, the synthetic bytes `3D 80 11 20 08 02 02 00 64 FC` give
-`BasicOnly` at 64 bits and `StandardTemplate` with ID 25 at 74. At 73
-bits, `stage` is `prefix` and `status` is `Truncated` with `bitOffset` 66
-and `index` 6. No raw fields are published on failure. Page diagnostics
+No raw fields are published on failure. Page diagnostics
 use physical bits and page indices at `mapping`. A limit beyond the
 selected capacity returns `Truncated` without coordinates and exit 2.
 The parser rejects counts above 8,388,608 before opening the file.

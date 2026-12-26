@@ -28,9 +28,12 @@ does not change a single-configuration generator's build type.
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
   It runs the foundation, reader, projection, boundary, scalar, section and descriptor programs and, for native
-  builds, [host files](../tests/test_raw_file.cpp), the
+  builds, [host files](../tests/test_raw_file.cpp), both port examples,
+  the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the
-  [consumer matrix](../tests/consumers.cmake). Each program
+  [consumer matrix](../tests/consumers.cmake). Enabling the adapter adds
+  [region faults](../tests/test_region.cpp) and, on native builds,
+  [storage replay](../tests/test_storage_routes.cpp). Each program
   reports failures through its exit status even with Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
   and runs each from the checkout. [Repository validation](../scripts/check_repository.py)
@@ -109,7 +112,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selected 45 paths at `ce4d37ab`. [package_inventory](../scripts/check_promptset.py)
+D055 selected 50 paths at `05ee1e3e`. [package_inventory](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -121,6 +124,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | Public headers under include/TEDS/ including Version.h and Projection.h | 10 |
 | Eight portable sources and internal Scalar.h, Sections.h and Descriptor.h under src/ | 11 |
 | Under examples/ — README.md, host/{basic.cpp,inspect.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 12 |
+| Port examples under examples/port/ — local.cpp, Owner.cpp, Owner.h, remote.cpp and Remote.h | 5 |
 | Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
@@ -132,8 +136,10 @@ manager's serialized bytes. Run clients outside the extracted library.
 
 CTest runs the host archive check through `teds_consumers`. The client
 comes from the unpacked example. On Linux and MinGW the test checks
-link maps and defined symbols for all four providers and two additional
-[installed clients](../tests/selection.cpp). The logical client calls the
+link maps and defined symbols for all four providers, two additional
+[installed clients](../tests/selection.cpp) and the standalone
+[remote receiver](../examples/port/remote.cpp). The receiver links
+without TEDS or a chip driver. The logical client calls the
 projection without the physical reader. The region client checks capacity
 and refusal of an incomplete programming request without a device.
 This matrix covers neither SDK packer.

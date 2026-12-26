@@ -169,6 +169,15 @@ that step and accepts the next larger one. A geometric ratio of 1 plus
 three epsilons fails and 1 plus four epsilons passes. With ratio 2, the
 smallest normal start passes and half of it fails.
 
+For the [wide scale](../docs/functional-audit-2026-12-25.md), bit 5 starts
+a two-bit code in `91 B1 D1 F1` (one byte per case). The exponents are
+−1000, −600, −200 and 200. With start 2⁻¹⁰²² and ratio 16, codes 0–510
+give 2 raised to `4 * code - 1022`. For the binary64 limit case, multiply
+the exact hexadecimal start by the cubed ratio before rounding. The result
+is 25682303/134217728 of one spacing below the largest double. Advancing
+the start by one representable value puts the result more than half a
+spacing above the largest double and must fail without changing outputs.
+
 For three 3-bit characters starting at bit 6, the indices 2, 5 and 7
 contribute 0x0080, 0x0A00 and 0x7000. Adding guard bits 0x802A gives
 `AA FA`. The suite checks all shorter bit limits and byte capacities,

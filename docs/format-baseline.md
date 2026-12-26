@@ -144,8 +144,11 @@ infinities and NaNs as `NonFinite`. Only `Numeric` supplies a number.
 Real conversions require IEC 60559 arithmetic with at least 53 bits of
 double precision, round to nearest and gradual underflow. Linear decoding
 uses a fused multiply-add with a positive step. Geometric decoding uses
-a positive normal start times the host power function with ratio above
-one. Reject non-finite endpoints, collapsed ranges and scales too fine
+a positive normal start times a power of a ratio above one. For a start
+below one and a power near or above the double range, use normalized
+products with a separate binary exponent and a rounding residual. This
+takes at most 32 squaring steps. Other powers use the host power function.
+Reject non-finite endpoints, collapsed ranges and scales too fine
 for reliable separation. With more than two linear codes, require a step
 larger than the gap below the largest endpoint magnitude. For multiple
 geometric codes require a ratio at least four double epsilons above one.
@@ -201,8 +204,9 @@ checksum makes the sum of the 32 bytes zero modulo 256 (6.2.2, p. 16). In
 data memory is split into checksummed 32-byte pages, and the first 14 logical
 bits are the selector (5.1.2, 6.2.2, 6.3.1). Selecting a subset of pages, a
 partition or a nonzero start page is a project profile, not 1451.4. The
-1451.4 storage profile covers the whole data memory from address 0; writers
-fill unused pages with zero payload and valid checksums. The other profile
+1451.4 storage profile covers the whole data memory from address 0. The
+record writer must provide zero payload for unused pages. Today the caller
+supplies every block to the offline page encoder. The other profile
 is separate and explicitly selected (TEDS-D036).
 
 When a node has a one-time-programmable application register, Basic TEDS
@@ -212,11 +216,11 @@ first page (5.1.2, 6.2.2, pp. 11 and 16). The DS2430A is the example device
 informative Annex E list main memory before the register; follow 5.1.2. A
 locked register means 1451.4 Basic TEDS and an unlocked one means data that
 is not 1451.4 (5.1.2), so a conforming image needs the irreversible lock.
-The library builds images and plans only. Neither the core nor the adapter locks; locking is an explicit,
-irreversible OneWireEEPROM command that the owner issues after verifying
-the image, and the adapter only reports lock state.
-Tests never lock, and an unlocked register is reported as data that is not
-1451.4 (TEDS-D037). These checksums are distinct from the CRC of the node's 64-bit
+The register image helpers check bytes only. The optional region contract
+carries lock state supplied by the owner. Device status acquisition and
+lock-based classification remain open. Any irreversible lock operation
+belongs to the owner through OneWireEEPROM after image verification.
+Tests never lock (TEDS-D037). These checksums are distinct from the CRC of the node's 64-bit
 URN (5.4). A valid checksum is not a valid or authenticated TEDS record.
 
 The 32-byte page helper transforms exactly one page; it does not choose which

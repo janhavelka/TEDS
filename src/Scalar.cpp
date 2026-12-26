@@ -37,6 +37,48 @@ double stored(double value) noexcept {
 constexpr std::uint64_t signBit = 0x80000000u;
 constexpr std::uint64_t lastFinite = 0x7f7fffffu;
 
+// Keep large powers normalized until the start has been applied. Carry
+// the product residual through squaring to limit accumulated rounding
+// near the largest finite endpoint.
+struct Factor {
+    double fraction;
+    double error;
+    std::int64_t exponent;
+};
+
+Factor factor(double value) noexcept {
+    int exponent{};
+    const double fraction = std::frexp(value, &exponent);
+    return {fraction, 0, exponent};
+}
+
+Factor multiply(Factor a, Factor b) noexcept {
+    const double product = stored(a.fraction * b.fraction);
+    const double error = std::fma(a.fraction, b.fraction, -product) +
+                         (a.fraction * b.error + b.fraction * a.error);
+    // Recover the low part of product + error before renormalizing.
+    const double sum = stored(product + error);
+    auto result = factor(sum);
+    result.error = std::ldexp(error - stored(sum - product), -static_cast<int>(result.exponent));
+    result.exponent += a.exponent + b.exponent;
+    return result;
+}
+
+double scaledPower(Field field, std::uint64_t code) noexcept {
+    auto value = factor(field.start);
+    auto power = factor(field.increment);
+    // At most 32 bits of exponent. Even for a rejected field the
+    // accumulated binary exponent fits in int64_t.
+    while (code) {
+        if (code & 1u) value = multiply(value, power);
+        code >>= 1;
+        if (code) power = multiply(power, power);
+    }
+    if (value.exponent > std::numeric_limits<double>::max_exponent)
+        return std::numeric_limits<double>::infinity();
+    return std::ldexp(value.fraction, static_cast<int>(value.exponent));
+}
+
 double decoded(Field field, std::uint64_t code) noexcept {
     if (field.format == Format::Binary32) {
         const auto exponent = static_cast<int>(code >> 23);
@@ -47,6 +89,12 @@ double decoded(Field field, std::uint64_t code) noexcept {
     const double index = static_cast<double>(code);
     if (field.format == Format::Linear)
         return std::fma(field.increment, index, field.start);
+    // A small start can bring an overflowing power back into range.
+    // Use the logarithm only to select the evaluation order, with one
+    // exponent of margin. Nearest-code comparisons stay in field units.
+    if (field.start < 1 && code > 1 &&
+        index * std::log2(field.increment) >= std::numeric_limits<double>::max_exponent - 1)
+        return scaledPower(field, code);
     return stored(field.start * std::pow(field.increment, index));
 }
 

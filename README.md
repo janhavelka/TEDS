@@ -7,7 +7,8 @@ requires no heap allocation, chip driver, firmware framework or network stack.
 **Development foundation, 0.1.0-dev.1.** Start with the [standards map](https://github.com/janhavelka/TEDS/blob/main/docs/standards-map.md)
 to identify the publication and the [reader guide](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md) for
 the current API. See [consumer builds](examples/README.md) for native CMake,
-ESP-IDF and PlatformIO examples.
+ESP-IDF and PlatformIO examples. The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+lists tested operations, unsupported editions and outstanding qualification work.
 
 | Task | Current capability |
 | --- | --- |
@@ -92,13 +93,17 @@ established by a native build. No dependency is fetched by the core build.
 For the [region contract](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#binding-and-storage-adapter),
 configure with `-DTEDS_BUILD_ONEWIRE_ADAPTER=ON`, link `TEDS::onewire`
 and include `<TEDS/onewire/Region.h>`. With tests enabled this adds
-`teds_region`. The default build omits the adapter.
+`teds_region` and, on native hosts, `teds_storage_routes`. The default
+build omits the adapter.
 
 ## Packages
 
-The PlatformIO and ESP-IDF archives carry the public headers, sources,
-CMake files, manifests, license, README, change log and examples. The source
-checkout also carries research, planning, reports, tests and checker scripts.
+The PlatformIO and ESP-IDF manifests select public headers, sources,
+CMake files, manifests, license, README, change log and examples. The host
+archive test checks this inventory. Both SDK packers and their target
+clients still need verification on a [candidate revision](https://github.com/janhavelka/TEDS/blob/main/docs/prompts/71_platformio-distribution.md).
+The source checkout also carries research, planning, reports, tests and
+checker scripts.
 The [consumer guide](examples/README.md) covers builds from either archive.
 An installed CMake package accepts `find_package(TEDS 0.1 CONFIG REQUIRED)`
 and reports the full prerelease string in `TEDS_VERSION`. A request for

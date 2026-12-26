@@ -161,6 +161,41 @@ void scales() {
     reject({Format::Geometric, 2, 1, false, normal / 2, 2}, normal / 2, Status::OutOfRange);
     request({Format::Geometric, 2, 1, false, normal, 2}, normal, 0, normal, 0);
 
+    // Code 3 needs 2^1200 before scaling, but only 2^200 afterwards.
+    constexpr Field wide{Format::Geometric, 2, 42, false, 0x1p-1000, 0x1p400};
+    constexpr double values[]{0x1p-1000, 0x1p-600, 0x1p-200, 0x1p200};
+    for (unsigned code = 0; code < 4; ++code) {
+        packed(wide, {static_cast<std::uint8_t>(0x91u | (code << 5))},
+               {code, 42, State::Numeric, 0, values[code]});
+        request(wide, values[code], code, values[code], 0);
+    }
+    // Even exponent, with the next (overflowing) code excluded.
+    Field even{Format::Geometric, 2, 42, true, 0x1p-1000, 0x1p700};
+    request(even, 0x1p400, 2, 0x1p400, 0);
+    if constexpr (std::numeric_limits<double>::max_exponent == 1024 &&
+                  std::numeric_limits<double>::digits == 53) {
+        even.excludeMax = false;
+        reject(even, even.start, Status::OutOfRange);
+        // The exact product rounds to the largest finite binary64 value.
+        // Rounding after each multiplication instead would overflow.
+        Field limit{Format::Geometric, 2, 1, false, 0x1.e4869ab4dd318p-3, 0x1.04cp+342};
+        constexpr double top = 0x1.fffffffffffffp1023;
+        request(limit, top, 3, top, 0);
+        limit.start = std::nextafter(limit.start, infinity);
+        reject(limit, top, Status::OutOfRange);
+        const std::uint8_t zero{};
+        auto out = sentinel;
+        CHECK(readScalar({{&zero, 1}, 2}, 0, limit, out) == Status::OutOfRange);
+        CHECK(same(out, sentinel));
+    }
+
+    constexpr Field longScale{Format::Geometric, 9, 1, true, 0x1p-1022, 16};
+    for (int code = 0; code <= 510; ++code) {
+        const double value = std::ldexp(1.0, 4 * code - 1022);
+        request(longScale, value, static_cast<unsigned>(code), value, 0);
+    }
+    reject({Format::Geometric, 32, 1, false, normal, 16}, normal, Status::OutOfRange);
+
     reject({Format::Linear, 3, 1, false, 0, 0}, 0, Status::InvalidArgument);
     reject({Format::Linear, 3, 1, false, 1e30, 1}, 1e30, Status::OutOfRange);
     reject({Format::Geometric, 3, 1, false, 0, 2}, 0, Status::InvalidArgument);

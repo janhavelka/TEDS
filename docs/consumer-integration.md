@@ -40,7 +40,7 @@ Advance the configuration generation on changes and the content revision
 on mutation. Keep the port, route, epoch and generations unique through
 use. The binding selects one contiguous physical interval. Use a separate
 binding per range and per address space. A register capture always reads
-eight bytes from register offset zero and carries the observed lock state.
+eight bytes from register offset zero and carries the binding's lock state.
 Only the separate mapper can interpret a combined image.
 
 1. Provide nonwrapping microsecond bounds. Reserve fixed overhead plus
@@ -84,8 +84,9 @@ write granularity, the bytes each write physically affects, erased value,
 one-time-programmable (OTP) status and lock state. The codec computes the
 required bits. The adapter supplies the available mapped bits and compares
 the two. IEEE 1451.4-2004 covers the whole data memory from address 0 with
-a checksum on every 32-byte page (5.1.2, 6.2.2, 6.3.1). Writers fill unused
-pages with zero payload and valid checksums. Page subsets, partitions and
+a checksum on every 32-byte page (5.1.2, 6.2.2, 6.3.1). Supply complete
+payload blocks, including zero payload for unused pages. The offline encoder
+adds each checksum. Page subsets, partitions and
 nonzero origins require an explicitly selected non-1451.4 profile (TEDS-D036).
 
 TEDS owns the format documents and source register. OneWireEEPROM keeps
@@ -220,8 +221,9 @@ ordering and interruptions under [stage 69](prompts/69_extension-recovery.md).
 Where present, the OTP application register precedes main memory in the
 logical image (5.1.2). Only a confirmed lock supports a 1451.4 claim.
 Report unlocked data as outside 1451.4 and preserve unknown status.
-The library builds register images and plans only. The adapter reads
-the regions and reports lock state. Neither it nor the core exposes a lock
+The offline mapper checks the combined bytes. The simulated owner supplies
+lock state. Obtaining that state and pairing the captures on hardware
+require a driver binding. Neither adapter nor core exposes a lock
 operation. Only the owner may issue the explicit irreversible OneWireEEPROM
 command after verifying the image. Tests never lock a device (TEDS-D037).
 
