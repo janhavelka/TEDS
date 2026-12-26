@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 ## External inputs
 
@@ -103,7 +103,7 @@ copies listed below. Use them for internal review under the applicable
 terms. Keep the texts private and publish only permitted locators and
 original notes. The [standards audit](../audit-2026-12-16-standards.md)
 and access to a text do not establish independent fixtures. Recheck
-availability on the executing machine before use. The [Basic identity review](../reports/prompt_67.md#basic-identity-review-phase-c-2026-12-26)
+availability on the executing machine before use. The [Basic identity review](../reports/prompt_67.md#basic-identity-review-phase-d-2026-12-26)
 rechecked access to all 11 listed IEEE and ISO base editions on 2026-12-26.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
