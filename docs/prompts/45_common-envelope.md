@@ -14,6 +14,11 @@ independent of class grammars, 2024 topology and module captures.
 
 ## Source audit
 
+[Prepare independent envelope vectors](EVIDENCE.md#preparing-missing-inputs)
+for each identifier width from its own reviewed definitions. Calculate
+lengths, checksums and truncation results separately from the implementation.
+Apply D047 and retain class-specific capture requirements.
+
 Check the envelope clauses in the authorized editions using [the format notes](../ieee1451-0.md).
 The caller's edition alone selects four identifier octets for 1451.0-2007
 (Table 41), 21450 and 1451.5, or five for 1451.0-2024 (Table 11).

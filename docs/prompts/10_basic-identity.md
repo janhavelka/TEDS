@@ -14,6 +14,11 @@ Preserve the distinction between ordinary, special, reserved and unresolved iden
 
 ## Source audit
 
+Before implementing the semantic API, reproduce the [independent worksheet](EVIDENCE.md#basic-identity-worksheet).
+Use its literal octets and fields in both directions. Test every short read,
+write capacity, warning and refusal against the API, including unchanged
+destinations. Record the worksheet revision and actual test results.
+
 Review include/TEDS/BasicTEDS.h, src/BasicTEDS.cpp and docs/format-baseline.md. IEEE
 1451.4-2004 defines the Basic fields in 5.1.1 and Tables 2–3. Table 3 misprints two serial
 bit ranges; follow its field labels and the Table 2 widths. Chr5 is defined in 7.4.5.2.5

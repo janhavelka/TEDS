@@ -1,0 +1,36 @@
+{
+  "edition": "Ieee1451_4_2004",
+  "producer": "Basic identity worksheet v1",
+  "bits": 64,
+  "fields": ["manufacturer", "model", "chr5", "version", "serial"],
+  "ordinary": [
+    [[17, 0, 1, 0, 0], "1100002000000000"],
+    [[16381, 32767, 26, 63, 16777215], "fdffff5fffffffff"],
+    [[1234, 23527, 8, 45, 9745722], "d2c4f916b53ab594"]
+  ],
+  "chr5_sweep": {
+    "fields_except_chr5": [1234, 23527, 45, 9745722],
+    "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ,./_@",
+    "prefix": "d2c4f9",
+    "octets_3_and_4": [
+      "16b4", "36b4", "56b4", "76b4", "96b4", "b6b4", "d6b4", "f6b4",
+      "16b5", "36b5", "56b5", "76b5", "96b5", "b6b5", "d6b5", "f6b5",
+      "16b6", "36b6", "56b6", "76b6", "96b6", "b6b6", "d6b6", "f6b6",
+      "16b7", "36b7", "56b7", "76b7", "96b7", "b6b7", "d6b7", "f6b7"
+    ],
+    "suffix": "3ab594",
+    "warn_on_read_refuse_on_write": [0, 27, 28, 29, 30, 31]
+  },
+  "nonordinary_14_bits": {
+    "future": [0, 3, 5, 6, 7, 8, 9, 11, 12, 13, 15, 16],
+    "beta": [10, 14],
+    "node_list": [1],
+    "free_form": [2],
+    "continuation": [4],
+    "user_defined": [16382],
+    "skip": [16383]
+  },
+  "truncated_read": {"bytes": "d2c4f916b53ab594", "meaningful_bits": 63},
+  "short_write_bits": 63,
+  "serial_overflow": 16777216
+}

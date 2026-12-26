@@ -14,6 +14,12 @@ raw codes available whenever engineering units lose precision.
 
 ## Source audit
 
+[Prepare independent vectors](EVIDENCE.md#preparing-missing-inputs) for this
+stage. Use direct bit placement and independent high-precision calculations
+for unaligned extrema, text counts, date boundaries and rounding decisions.
+Compare with the published rules before invoking the stage 11 mechanisms.
+The stage 10 Chr5 sweep covers only the alphabet and Basic letter policy.
+
 Inspect include/TEDS/BitStream.h, src/BitStream.cpp and docs/ieee1451-4.md. IEEE 1451.4-2004
 7.4.5 (pp. 32–38) defines the type rules (TEDS-S014). All ones means “property not used” for
 UnInt and Date and NaN for ConRes, ConRelRes and Single. ConRes maps codes 0 to 2^b−2

@@ -14,6 +14,11 @@ the deliberately partial prefix API.
 
 ## Source audit
 
+[Prepare independent vectors](EVIDENCE.md#preparing-missing-inputs) by laying
+out descriptor bits, ID widths, mock body extents and closing bits on paper
+or with a separate script. Freeze offsets, retained tails and the first
+failure at each cut before consulting the prefix reader.
+
 Review include/TEDS/Prefix.h, src/Prefix.cpp, docs/reader-api.md and docs/ieee1451-4.md.
 IEEE 1451.4-2004 settles selectors and termination (TEDS-S010, TEDS-S011). The first 14 bits
 are a manufacturer or special use selector (6.3.1, Table 4); only a manufacturer value is

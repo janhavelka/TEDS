@@ -14,6 +14,12 @@ Keep executable input, implicit downloads and parser dependencies out of the emb
 
 ## Source audit
 
+[Locate permitted inputs](EVIDENCE.md#preparing-missing-inputs) in the private
+standards collection and original publisher resources. Verify the kit
+revision and use terms. For permitted grammar subsets author minimal original
+definitions and independently review their expected parse trees and errors.
+Keep restricted definitions private and preserve unresolved kit differences.
+
 Read docs/architecture.md, docs/ieee1451-4.md and docs/references/sources.json. Require the
 reviewed Clause 7 grammar, applicable annexes, corrections and file usage rights before
 assigning semantics. Annex C gives the formal TDL grammar but is informative. The 2004 TDL

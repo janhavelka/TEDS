@@ -61,8 +61,10 @@ Review the changed paths against any saved request before replaying it.
 Run `python scripts/check_promptset.py --next` on the synchronized checkout.
 If it names a stage, start with that file and recheck its prerequisites.
 If it lists unresolved stages without a candidate, use the skip reasons
-and [input ledger](PROGRESS.md) to identify the missing evidence. Leave the
-queue idle until inputs change. An empty queue alone cannot establish
+and [input ledger](PROGRESS.md) to identify the missing evidence.
+Follow the [input preparation procedure](EVIDENCE.md#preparing-missing-inputs)
+before going idle. Avoid repeated searches against unchanged inputs.
+An empty queue alone cannot establish
 completion or satisfy a deferred CI requirement.
 
 ## Run the sequence or resume

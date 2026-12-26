@@ -849,8 +849,23 @@ def validate(root, release=None, claims_for_release=None, stale=None):
     require(60 in stages_by_id, "missing port snapshot stage")
     order = list(evidence_order.static_order())
     require(set(order) == stages_by_id.keys(), "missing evidence producer")
+    # One reviewed Basic identity vector cannot admit unrelated scalar,
+    # traversal or template work sharing the same input ID.
+    mixed = set()
+    if "mixed-vectors" in permitted:
+        refs = permitted["mixed-vectors"]
+        require(len(refs) > 1 and re.fullmatch(r"stages=[1-9][0-9]*(?:,[1-9][0-9]*)*", refs[0]),
+                "mixed-vectors: need stages=IDs and fixture references")
+        ids = refs[0].split("=")[1].split(",")
+        mixed = set(map(int, ids))
+        require(len(mixed) == len(ids) and all(
+            "mixed-vectors" in stages_by_id.get(i, {}).get("external_inputs", []) for i in mixed),
+            "mixed-vectors: duplicate or unrelated stage")
     for n in order:
         stage, report = stages_by_id[n], stage_reports[n]
+        stage_missing = missing
+        if "mixed-vectors" in permitted and n not in mixed:
+            stage_missing = {**missing, "mixed-vectors": f"need independent expectations for stage {n}"}
         try:
             if (report.state == "COMPLETE" or ("start_options" in stage and report.portions)
                     or ("template_ids" in stage and report.records)):
@@ -872,7 +887,7 @@ def validate(root, release=None, claims_for_release=None, stale=None):
             inputs = evidence_inputs(stage, report)
             check_portions(root, stage, report, inputs, permitted)
             if report.classes:
-                gaps = input_gaps(inputs, missing)
+                gaps = input_gaps(inputs, stage_missing)
                 require(not gaps, f"{n}: {', '.join(gaps)}")
                 if "onewire-driver" in stage.get("external_inputs", []):
                     require(report.driver == driver, f"{n}: stale driver revision")
@@ -929,7 +944,7 @@ def validate(root, release=None, claims_for_release=None, stale=None):
             else:
                 issues.append(f"reopen {error}")
                 status[n] = "PARTIAL"
-        remaining[n] = start_gaps(stage, missing, report.portions if n in subjects else {})
+        remaining[n] = start_gaps(stage, stage_missing, report.portions if n in subjects else {})
         if n in subjects and report.blocked_remainder:
             remaining[n].append(report.blocked_remainder)
 

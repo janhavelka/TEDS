@@ -113,6 +113,7 @@ def check_exports():
 
 
 def main():
+    subprocess.run([sys.executable, "-B", str(ROOT / "tests/check_basic_vectors.py")], check=True)
     check_exports()
     from check_promptset import available, validate
 
@@ -378,6 +379,9 @@ def main():
                     access = "UNKNOWN" if key in unavailable else "YES"
                     fixtures = "—" if fixtures == "—" else access
                     ref = (locators or {}).get(key, "test reference")
+                    if key == "mixed-vectors":
+                        scope = ",".join(str(s["id"]) for s in stages if key in s.get("external_inputs", []))
+                        ref = f"stages={scope} {ref}"
                     if key in ADAPTER_KEYS.values():
                         ref = driver
                     if key == "onewire-tag":
@@ -594,6 +598,17 @@ def main():
         reject(progress, "| 1451-4-2004 | YES | YES", "| 1451-4-2004 | YES | NO",
                "access without usage rights", ["use=NO"])
         history({**mechanisms, 9: "COMPLETE", 10: "COMPLETE"})
+        full = progress.read_text(encoding="utf-8")
+        scoped = re.sub(r"stages=[0-9,]+ test reference", "stages=10 test reference", full)
+        progress.write_text(scoped, encoding="utf-8")
+        run("Basic alone cannot supply scalar expectations", "PASS:",
+            diagnostics=["Skip 74: mixed-vectors (need independent expectations for stage 74)"])
+        reject(progress, "stages=10 test reference", "stages=74 test reference",
+               "completed Basic loses its fixture", ["10: mixed-vectors"])
+        for bad in ("stages=10,10", "stages=10,9", "stages=10,999", "stages=10,", "unscoped"):
+            reject(progress, "stages=10 test reference", bad + " test reference",
+                   "invalid mixed fixture scope " + bad, ["mixed-vectors:"])
+        progress.write_text(full, encoding="utf-8")
         reject(progress, "| mixed-vectors | YES | YES | NO | YES",
                "| mixed-vectors | YES | YES | NO | UNKNOWN",
                "source without independent fixtures", ["fixtures=UNKNOWN"])

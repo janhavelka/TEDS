@@ -40,6 +40,12 @@ for restricted inputs. Keep edition, branch, profile and tool versions
 in the [evidence record](EVIDENCE.md). No availability entry proves a result.
 
 `--next` explains missing inputs when it skips an otherwise eligible stage.
+If no stage is eligible, [prepare inputs](EVIDENCE.md#preparing-missing-inputs)
+for one skipped stage in sequence order. This step is limited to evidence
+and its input rows. Keep status, reports and code unchanged. If sourcing
+fails, record the missing item privately and try another independent gap.
+Rerun the checker. Begin implementation only when it selects the stage.
+At each subsequent stage check coverage for its exact branches first.
 The `start_options` lists allow a narrower start. A local API review and
 synthetic walkthrough (1), host checks (2) or fake owner (39) can start
 without the corresponding [peer comparisons](SOURCE_MAP.md). Completion

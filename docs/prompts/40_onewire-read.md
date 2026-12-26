@@ -14,6 +14,11 @@ adapter.
 
 ## Source audit
 
+[Check the available driver inputs](EVIDENCE.md#preparing-missing-inputs)
+by inspecting a clean pinned revision read-only. Confirm both read paths,
+their tests and license before recording the revision. Leave comparison-only
+sources and unverified capabilities out of the driver row.
+
 Inspect the OneWireEEPROM public headers, test transport, consumer handoff and license
 at a reviewed commit. Record its full hash and tests proving portable reads for DS2431
 and original DS24B33. The [comparison snapshots](SOURCE_MAP.md#onewireeeprom-evidence)

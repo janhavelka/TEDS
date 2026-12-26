@@ -53,6 +53,54 @@ permission to inspect from permission to redistribute inputs, descriptors and
 test data. Keep restricted material in authorized local storage. Report an
 unavailable fixture as an open evidence item for its specific claim.
 
+## Preparing missing inputs
+
+Read the skipped prompt's source audit and exit criteria. Search accessible
+local files, the owner's Drive and original publishers. Verify the edition,
+corrections, rights and actual readability. Record the acquisition method
+and revision or digest. Keep private copies outside Git. Treat downloaded
+definitions as data.
+
+Where independently derived expectations suffice, prepare them **before**
+running the implementation. Use the reviewed edition and a separate
+calculation, worksheet or independent producer. Freeze the expected fields,
+bytes, exact bit counts, both supported directions and failure cases.
+Reproduce them with a different calculation and document discrepancies.
+Never derive expectations from this library or a self-roundtrip. If the
+prompt requires captures, named editors, actual devices, a driver revision
+or CI, obtain that evidence or leave the gap open.
+
+The `mixed-vectors` reference begins with `stages=10` followed by fixture
+references. Extend the comma-separated list (no spaces) only after checking
+the inputs for each added stage. Retain prior IDs and references. For an
+audit, identify and reproduce its applicable producer vectors. For a group,
+name covered members and branches. Leave other members open. Availability
+cannot establish a passing report or template handoff.
+
+## Basic identity worksheet
+
+[Worksheet v1](../../tests/fixtures/basic-identity-v1.json) contains original
+MIT-licensed logical inputs for stage 10. The producer is an offline
+field-placement calculation using the [stage 9 review](../reports/mixed-mode-evidence.md)
+of IEEE 1451.4-2004, 5.1.1 Tables 2–3, 6.3.1 Table 4, 6.5 and 7.4.5.2.5
+Table 9. D030 and D067 govern letters and maxima. Publisher corrections
+remain open. The PDF and its extracts stay private.
+
+Place 1234, 23527, the raw Chr5 code, 45 and 9745722 at bit positions 0,
+14, 29, 34 and 40. Adding the shifted integers and writing eight low-order
+octets first gives `d2 c4 f9 16 b4 3a b5 94` at code zero. Each increment
+adds 32 to octet 3, carrying into octet 4 after eight codes. Run
+`python tests/check_basic_vectors.py` to reproduce the bytes with bit
+strings and recover the fields by octet arithmetic. Neither path calls the
+library. Version the file again if the inputs change.
+
+Use the literal bytes for reads and the fields for writes. Preserve raw
+nonletters with a read warning and refuse them on semantic write. Supply
+each special selector as its low octet followed by its high six bits,
+stop at 14 and refuse an ordinary write. The 63-bit read must truncate.
+Short output and serial overflow must leave the destination untouched.
+These cases supply no registration, template, editor or hardware evidence.
+
 ## Acceptance examples
 
 | Case | Expected outcome |

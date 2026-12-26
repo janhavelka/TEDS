@@ -14,6 +14,11 @@ Represent Basic as a separate root layout without any registered template ID.
 
 ## Source audit
 
+[Prepare independent traversal cases](EVIDENCE.md#preparing-missing-inputs)
+with hand-counted extents, array counts, ordered tags, invalid selections
+and the exact last valid section. Derive expected events without running the
+descriptor interpreter. Keep unresolved branches unsupported.
+
 Read docs/architecture.md, docs/requirements.md and include/TEDS/Image.h. Reuse the reviewed
 scalar and selector contracts. Keep host compiler dependencies outside the core. IEEE
 1451.4-2004 fixes the traversal rules (TEDS-S015): the validation point is the end of a

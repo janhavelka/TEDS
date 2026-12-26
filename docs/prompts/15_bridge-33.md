@@ -15,6 +15,10 @@ of template 33 independently of other sensor and calibration definitions.
 
 ## Source audit
 
+[Source the relevant definitions and prepare vectors](EVIDENCE.md#preparing-missing-inputs)
+for each claimed Template 33 branch. Calculate independent offsets and bytes
+for valid and invalid cases. Retain the distinct editor and hardware gates.
+
 Read docs/templates.md, docs/teds-memory-budget.md and data/templates-1451-4-2004.json.
 Template 33 is defined in IEEE 1451.4-2004 Table A.10 (p. 153) and its Annex A listing;
 21451-4:2010 is identical. Electrical precision Case 0 is an 11-bit ConRes from −1 in steps

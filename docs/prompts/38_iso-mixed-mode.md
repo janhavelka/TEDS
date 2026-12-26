@@ -13,6 +13,10 @@ Give the ISO mixed-mode edition an explicit implementation and independent evide
 
 ## Source audit
 
+[Obtain paired expectations](EVIDENCE.md#preparing-missing-inputs) from the
+exact IEEE and ISO editions. Preserve distinct provenance for each side.
+Never relabel the IEEE worksheet as an ISO capture.
+
 Check data/standards.json and the authorized ISO publication with corrections. A direct
 comparison now exists (TEDS-S060): ISO/IEC/IEEE 21451-4:2010 was prepared as IEEE
 1451.4-2004 and adopted by fast track, and its body reproduces the IEEE pages with the same

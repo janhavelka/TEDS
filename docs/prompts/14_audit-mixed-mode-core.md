@@ -14,6 +14,10 @@ this audit to the common grammar, identity, scalars and descriptor runtime.
 
 ## Source audit
 
+[Reproduce the input sets](EVIDENCE.md#preparing-missing-inputs) from 10
+and 74–76 and independently calculate at least one combined traversal.
+Identify the exact branches included before adding the audit to the scope.
+
 Reread docs/ieee1451-4.md, docs/format-baseline.md, tests/test_boundaries.cpp and the new
 evidence from 9–13 and bindings 74–76. Compare actual code paths with the reviewed definitions.
 
