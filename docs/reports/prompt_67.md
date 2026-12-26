@@ -4,12 +4,50 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 2cde782debb9ee78a950c357668be41cfccfea77 |
+| Revision | 2bc3e78b92b405e23320fb22c1b122fbd7b8680b |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Expanded local audit, phase c, 2026-12-26
+
+The four [focused checks](#focused-retest) passed on `2bc3e78b`.
+The 2004 reader reports the raw prefix and preserves the original
+capture. Full template decoding, independent exchange and physical
+operation remain unverified. Clean acceptance is pending.
+
+The wrapper synchronized main and origin/main at this revision.
+The title and five paths match request `20261226-103703`.
+Native receipt `20261226-104647-native-97656` passed 8/8, including
+Release CTest 14/14, on the phase b edits over `2cde782d`.
+
+- Rebuilt the proposed scope and checked it against committed files.
+  All 21 report digests, 28 passing results including both portions of
+  35, four review checks and 55 exclusions match phase b. No template
+  handoff applies. Rechecked the [source comparisons](#scope-and-source-checks)
+  and access to all 11 base editions. Corrections remain unverified.
+- Repeated the [host recipe](#focused-checks-and-consumer-substitutions)
+  with the phase b tools in `audit67-c-105204`. The 50-member host
+  archive passed with SHA-256
+  `0461c66b6e487029916ad123f4d18be8f3692f8ef4b10ea91843e22e897c9216`.
+  All 14 link maps matched. Storage faults, damaged exports, edition
+  refusals, port comparisons and the 98 grammar calls passed. MinGW
+  reported symbolic links unavailable. Hard-link checks passed.
+- Used the [firmware page](../../examples/README.md#offline-inspector)
+  with every `--bits` limit from 0 through 249. At limits 74–248
+  the reader retained ID 37 and reported exactly `limit - 74` opaque bits.
+  Limit 249 exceeded capacity and returned exit 2 at mapping with no
+  field coordinates. At 74 bits, flipping each of the 256 page bits
+  separately gave exit 5 and no raw fields. Changing bytes 0 and 9
+  from `04` and `94` to `00` and `98` kept the sum and changed the
+  observed ID to 38. A matching checksum cannot authenticate the data.
+- Repeated the numeric sweeps below with zero mismatches. The version
+  check, host runner regression and Doxygen passed. Recomputed sizes
+  and frame bounds for eight retained ESP-IDF links and both S2 repeats,
+  checked the Arduino S3 symbols and ran the retained PlatformIO native
+  client. These measurements cover only the [stage 57 inputs](prompt_57.md).
 
 ### Expanded local audit, phase b, 2026-12-26
 
@@ -86,7 +124,7 @@ Windows, Python 3.12.10 and MinGW GCC 15.1.0. Repeated the
 
 | Required check | Reproduction and observation |
 | --- | --- |
-| storage-verdict | [Route replay](../../tests/test_storage_routes.cpp), region faults and raw file tests passed for both simulated geometries and both file portions. Bad last pages and source changes withheld output. Hard-link checks passed. MinGW could not exercise symbolic links. |
+| storage-verdict | [Route replay](../../tests/test_storage_routes.cpp), region faults and raw file tests passed for both simulated geometries and both file portions. A bad last page prevented logical output. The original remained exportable. A source change prevented publication of a new capture. Hard-link checks passed. MinGW could not exercise symbolic links. |
 | edition-verdict | [Projection](../../tests/test_projection.cpp), inspector tests and independent CLI replay passed for 75 bit limits, 256 IDs, three other selectors, 19 nonordinary starts, 40 edition refusals, 20 damaged pages and two exact damaged exports. |
 | packaging | [Host archive](../../tests/test_distribution.py) passed inventory, byte and negative checks on 50 files. SHA-256 `979e0a1d3deaa411c85a6aac251ce93dc2cac27ff5a4ee6cbbec6fa9a3a74055` identifies this run only. |
 | consumer-handoff | [Port test](../../tests/test_port.cpp), local and isolated remote examples passed. The CLI comparison matched four prefixes and four mapping diagnostics. Stale input on one port left the other usable. |
@@ -378,6 +416,25 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Expanded review, phase c, 2026-12-26
+
+Two independent read-only reviewers worked in parallel on the full
+`2cde782d..2bc3e78b` diff. The source reviewer checked the 2004 base
+edition, reserved starts, raw maxima, selectors, permissions and
+the 173-bit construction. The closing offsets were 170 and 172.
+All 40 cross-edition refusals preserved the input. The consumer
+reviewer checked the CLI example, capture and port failures, host
+archive, link maps and retained firmware sizes.
+
+The consumer reviewer found ambiguous wording about failed storage
+operations. Replayed [damaged pages](../../tests/test_storage_routes.cpp)
+and [source changes](../../tests/test_region.cpp) and clarified which
+outputs remain available above. The first limit sweep expected exit 3
+at 249 bits. The [CLI contract](../../examples/README.md#results-and-exit-codes)
+and [existing test](../../tests/test_inspector.py) specify exit 2 for
+an excessive limit. Corrected the probe and repeated the full sweep.
+No implementation defect or invalidated consumer evidence was found.
+
 ### Expanded review, phase b, 2026-12-26
 
 Two independent read-only reviews ran in parallel on `2cde782d`.
@@ -570,9 +627,8 @@ do not cover every such input.
 
 ## Next action
 
-Verify the phase b wrapper checks, commit and sync. Review the complete
-diff and repeat the [focused retest](#focused-retest) independently in
-phase c. In phase d require clean acceptance on the reviewed commit.
+Verify the phase c wrapper checks, commit and sync. In phase d require
+a clean acceptance receipt for that exact commit.
 Recompute the [audit scope](index.md#audit-scope) from current reports
 and result files before replacing the local portion. Repeat when any
 delivery changes. Run `python scripts/check_promptset.py --next`.

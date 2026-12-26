@@ -103,7 +103,9 @@ copies listed below. Use them for internal review under the applicable
 terms. Keep the texts private and publish only permitted locators and
 original notes. The [standards audit](../audit-2026-12-16-standards.md)
 and access to a text do not establish independent fixtures. Recheck
-availability on the executing machine before use. See [COMMON](COMMON.md).
+availability on the executing machine before use. The [phase c audit](../reports/prompt_67.md#expanded-local-audit-phase-c-2026-12-26)
+reopened all 11 listed IEEE and ISO base editions on 2026-12-26.
+Corrections remain unverified. See [COMMON](COMMON.md).
 
 Use the [source map](SOURCE_MAP.md) pins for peer API, tooling and profile
 comparisons. Record the paths inspected and any upstream differences in the
