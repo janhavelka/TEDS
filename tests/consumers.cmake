@@ -7,8 +7,16 @@ function(run)
         message(FATAL_ERROR "Consumer command failed: ${ARGV}")
     endif()
 endfunction()
+# Keep the native CI options, including the multilib ABI. An inherited -I
+# can take precedence over even a correctly relocated imported target.
+separate_arguments(client_flags NATIVE_COMMAND "${FLAGS}")
+list(FILTER client_flags INCLUDE REGEX "^(-m(32|64)|-W[a-zA-Z0-9=-]+|-fno-(exceptions|rtti))$")
+list(JOIN client_flags " " client_flags)
+if(NOT "${FLAGS}" STREQUAL "${client_flags}")
+    message(STATUS "Isolated consumer C++ flags: ${client_flags}")
+endif()
 set(settings -G "${GENERATOR}" "-DCMAKE_CXX_COMPILER=${COMPILER}" -DCMAKE_BUILD_TYPE=Release
-             "-DCMAKE_CXX_FLAGS=${FLAGS}" -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF)
+             "-DCMAKE_CXX_FLAGS=${client_flags}" -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF)
 # A previous install can leave removed headers in the prefix.
 string(RANDOM LENGTH 8 ALPHABET 0123456789abcdef trial)
 get_filename_component(trials "${WORK}" ABSOLUTE)
@@ -21,7 +29,8 @@ set(source "${WORK}/unpacked")
 file(COPY "${source}/examples/consumer/" DESTINATION "${WORK}/client")
 file(COPY "${ROOT}/tests/selection.cpp" "${WORK}/client/src/InspectExample.h"
      DESTINATION "${WORK}/version-probe")
-foreach(var CPATH CPLUS_INCLUDE_PATH LIBRARY_PATH CMAKE_PREFIX_PATH TEDS_DIR TEDS_ROOT)
+foreach(var CPATH CPLUS_INCLUDE_PATH LIBRARY_PATH CXXFLAGS LDFLAGS CL _CL_
+            CMAKE_PREFIX_PATH TEDS_DIR TEDS_ROOT)
     unset(ENV{${var}})
 endforeach()
 
@@ -37,6 +46,10 @@ function(install_checked tree name region)
     file(RENAME "${WORK}/install" "${prefix}")
     file(RENAME "${build}" "${build}-hidden")
     run("${CMAKE_COMMAND}" -E compare_files "${source}/LICENSE" "${prefix}/share/licenses/TEDS/LICENSE")
+    file(GLOB_RECURSE leaked "${prefix}/Untracked.h" "${prefix}/private.md")
+    if(leaked)
+        message(FATAL_ERROR "Installed private files: ${leaked}")
+    endif()
 
     # The installer reads library.json. Compare with the independently
     # validated component inventory, including optional public headers.

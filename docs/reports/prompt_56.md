@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 56 |
 | Status | PARTIAL |
-| Revision | ce4d37abf27abc0f55aae3772d3c6f84508907ea |
+| Revision | 3fde0836fa6d99eb75e63e1ff22981e192d451d1 |
 | Outputs | `consumer-packaging` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -13,8 +13,9 @@
 
 ### Phase b, 2026-12-26
 
-PASS covers focused native checks on the working changes over the listed
-base. The wrapper verified main equal to origin/main at that base. Its
+Phase b covered working changes over
+`ce4d37abf27abc0f55aae3772d3c6f84508907ea`.
+The wrapper verified main equal to origin/main at that base. Its
 three files match the stage 55 closure request. Documentation receipt
 `20261226-005038-docs-82340` passed 7/7 over `06515c79`. Stage 55
 acceptance `20261226-002458-acceptance-41496` covers only `06515c79`.
@@ -118,6 +119,27 @@ The latter's production sources cover CRC, ROM and types. Divergent
 local HEAD `e062ff80` adds provisional transport callbacks. Neither
 supplies reviewed chip operations and capability tests.
 
+### Phase c, 2026-12-26
+
+The 18 paths in request `20261226-010706` matched the commit at the
+listed revision. The wrapper verified main equal to origin/main there.
+Native receipt `20261226-012708-native-79256` passed 8/8 including
+10/10 CTest on the working changes over `ce4d37ab` before commit.
+Rechecked the stage 8 replay, raw sources, reader and boundary tests,
+the 16 pinned files, licenses and local upstream differences above.
+All 19 template entries remain planned.
+
+PASS covers the focused retest of the phase c changes over `3fde0836`.
+Repeated the host matrix command above with a fresh work directory,
+`-I<checkout>/include` appended to `FLAGS` and checkout paths in
+`CPATH`, `CPLUS_INCLUDE_PATH`, `CXXFLAGS`, `LDFLAGS`, `CMAKE_PREFIX_PATH`
+and `TEDS_DIR`. The 45 members, 27 archive negatives, three installs,
+six clients with maps and 11 probes passed. Repeated version generation
+in check mode and Doxygen with a fresh output directory. Verified the
+rendered version, owner contract, `capacity` and `preflight`.
+Only the native consumer digest changed in this phase. All 90 digests
+matched and `check_inventories` passed in a disposable tracked copy.
+
 ## Review
 
 Reread [prompt 56](../prompts/56_consumer-packaging.md) against the
@@ -129,14 +151,36 @@ Windows executable suffix fixed the manual map command. The probe's
 generic `PREFIX` interfered with CMake compiler identification. Renaming
 it restored compiler features under strict warnings. Documenting the
 region namespace restored the missing free functions in Doxygen.
-Focused retests passed. Independent review and committed acceptance remain.
+Focused retests passed.
+
+Two independent read-only reviews ran in parallel on `ce4d37ab..3fde0836`.
+The archive reviewer confirmed the independent inventory, exclusions,
+rejection cases, retained SDK checks and evidence digests. The consumer
+reviewer traced the calls, maps, installation, version probes and CI
+registration. Reproduced both findings in disposable CMake projects.
+
+- With a parent `-I` option, `ninja -t deps` showed the checkout's
+  `TEDS.h` even though the installed client passed. The matrix now
+  forwards only the [documented flags](../tooling-plan.md#build-inputs-and-consumers)
+  and clears ambient compiler and linker options. The same test with
+  both `-I` and `-isystem` resolved the relocated header. Script probes
+  preserved the strict warning options and both `-m32` and `-m64`.
+- Adding an install rule for `include/TEDS/private.md` and
+  `include/TEDS/Untracked.h` under `share/` passed the old include-only
+  comparison. The new recursive prefix check rejected both files.
+
+A fresh independent review of the repairs over `3fde0836` confirmed
+the CI flags, prefix checks and digest coverage. It also identified
+`CL` and `_CL_` as possible option sources. Cleared both and verified
+their removal with a CMake script before the final MinGW run.
+No MSVC or 32-bit build is claimed. Reread the prompt against the full
+diff. No prior product or SDK result is extended by this review.
 
 ## Next action
 
-Verify the wrapper's checked commit and push. Review the complete diff
-from `ce4d37ab` independently in phase c. Repeat affected checks and
-require fresh local acceptance in phase d. Remote CI is deferred by the
-owner until promptset completion. Keep release gates open.
+Verify the wrapper's phase c commit, native receipt and push. Require
+fresh local acceptance on the committed repairs in phase d. Remote CI
+is deferred by the owner until promptset completion. Keep release gates open.
 
 - No redistributable generated definitions or selected templates exist.
   Repeat generation, permission checks, calls and omission tests after

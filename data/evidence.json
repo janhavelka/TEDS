@@ -2068,7 +2068,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "ac5df9ba183a135c038f7328fe9efbd3278d270bddb6271dd9287c01d822d1e7"
+      "review_sha256": "48a4919c13ce24856a0b94515d698b99c8bfa71a3e7932fee9818b0b3ed7beb0"
     },
     {
       "edition": "project",

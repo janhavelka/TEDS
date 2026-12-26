@@ -61,6 +61,9 @@ installation default off. No chip driver or SDK headers are required.
 
 The [external client](../examples/consumer/CMakeLists.txt) builds `reader`
 and runs `example_consumer` for each `PROVIDER` in a fresh Release tree.
+The matrix forwards only `-m32`, `-m64`, simple `-W` warning options,
+`-fno-exceptions` and `-fno-rtti` from the parent C++ flags. An inherited
+`-I` could otherwise select checkout headers ahead of the installed ones.
 
 | Provider | Where the client gets TEDS |
 | --- | --- |
@@ -93,7 +96,8 @@ manifest's public headers and `<datadir>/licenses/TEDS/LICENSE`.
 The matrix installs from a dirty tree with local headers and private notes
 and from the verified host archive. It checks every installed header path
 and byte against the component list, compares the license and relocates
-each prefix. The installed clients run after the source and build trees
+each prefix. It rejects `Untracked.h` and `private.md` anywhere in the
+installation. The installed clients run after the source and build trees
 have moved. The region client links only `TEDS::onewire` and receives the
 core transitively.
 
