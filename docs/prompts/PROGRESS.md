@@ -23,7 +23,7 @@ stable even where a later addition appears earlier in the sequence.
 | [74](74_scalar-binding.md) | Bind IEEE 1451.4-2004 scalar encodings and units | COMPLETE [report](../reports/prompt_74.md) |
 | [75](75_selector-binding.md) | Bind IEEE 1451.4-2004 selectors and termination | COMPLETE [report](../reports/prompt_75.md) |
 | [76](76_runtime-binding.md) | Bind Basic and template traversal to IEEE 1451.4-2004 | COMPLETE [report](../reports/prompt_76.md) |
-| [14](14_audit-mixed-mode-core.md) | Audit the mixed-mode grammar and runtime | PARTIAL [report](../reports/prompt_14.md) |
+| [14](14_audit-mixed-mode-core.md) | Audit the mixed-mode grammar and runtime | COMPLETE [report](../reports/prompt_14.md) |
 | [15](15_bridge-33.md) | Implement bridge sensor template 33 | NOT_STARTED |
 | [16](16_current-loop-31.md) | Implement current-loop sensor template 31 | NOT_STARTED |
 | [17](17_voltage-30.md) | Implement voltage-output sensor template 30 | NOT_STARTED |
