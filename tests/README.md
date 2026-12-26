@@ -207,8 +207,10 @@ in the build directory. It checks the digest and translates exact fractions,
 dates and literal octets into C++ inputs. For a direct build run
 `python -B tests/scalar_vectors.py build/scalar_vectors.inc` with an existing
 build directory. Add that directory, `include` and `src` to the include path.
-Compile [test_scalar_binding.cpp](test_scalar_binding.cpp) with ScalarBinding,
-Scalar, BasicIdentity, BasicTEDS and BitStream from `src`.
+To reproduce the [target hashes](../docs/reports/scalar-targets.md), pass
+[test_scalar_binding.cpp](test_scalar_binding.cpp) first, then
+`src/ScalarBinding.cpp`, `src/Scalar.cpp`, `src/BitStream.cpp`,
+`src/BasicTEDS.cpp` and `src/BasicIdentity.cpp` in that order.
 
 Run `ctest --test-dir build -C Release -R "^teds_scalar_binding$" --output-on-failure --no-tests=error`.
 The [derivation](../docs/reports/inputs/scalar-binding-v1.md) gives the

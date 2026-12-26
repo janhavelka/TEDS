@@ -4,16 +4,20 @@
 | --- | --- |
 | Stage | 74 |
 | Status | PARTIAL |
-| Revision | 26adb9cd9cdb15cbfd8f49ac3215fe1c9de00293 |
+| Revision | c59db8c940d5ac552a4ceca0e40fef7d049fdc7f |
 | Outputs | `scalar-binding` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Phase b, 2026-12-26. PASS covers the focused checks on the working
-changes over the synchronized worksheet commit above. The wrapper's
-earlier native result on `92a3f503` does not cover this change.
+Phase c, 2026-12-26. PASS covers the focused checks on the revision
+above. The wrapper synchronized that commit on main. Its 24 paths and
+title match the phase b request. Receipt `20261226-142349-native-96544`
+passed all eight checks on the working changes over worksheet commit
+`26adb9cd9cdb15cbfd8f49ac3215fe1c9de00293`. Release CTest passed
+17/17 including `teds_scalar_binding` and `teds_consumers`. Clean
+acceptance on committed source remains open.
 
 ~~~verified-portions
 {
@@ -77,13 +81,16 @@ formatting, digital or inverse-log unit modes, access or calibration.
 | --- | --- |
 | 7.3.4 p. 29, Tables A.18–A.20 pp. 165–166, A.5 pp. 241–242 and Annex B pp. 277–278, 282 | StructArray has its own repetition count. The listings use 7 bits for 40, 8 and 7 for 41, and 7 for 42. The summaries reach 127, 255 and 127, and 127 respectively. No explicit UnInt declaration here. Keep maxima and D033 empty-table policy separate from the generic property operation. Require branch evidence before binding these counts. |
 | B.6.2.1 pp. 283–284 and A.5 for 25 p. 175, 26 pp. 178–179, 27 p. 182, 28 pp. 185–186 and 188, 43 pp. 244–245 | The stored one-bit passive multiplexer flag conflicts with the UnInt exclusion at code 1. Preserve it pending an authoritative exception or clarification. The adjacent two-bit default setting supplies no general override. |
-| 7.4.9 Table 16 pp. 48–49 and the same A.5 functions | Initialize lists 1, ReadWrite and FunctionType list 3. The inspected assignments use 0 for Initialize, 3 for ReadWrite and 0 or 1 for FunctionType. Assigned constants consume no stored bits. Resolve their meanings in the function definition before admission. Do not write assigned values as properties. |
+| 7.4.9 Table 16 pp. 48–49 and A.5 functions on pp. 174–175, 178–179, 182, 185–186, 188, 243–245 | Initialize lists 1, ReadWrite and FunctionType list 3. The inspected assignments use 0 for Initialize, 3 for ReadWrite and 0 or 1 for FunctionType. Assigned constants consume no stored bits. Resolve their meanings in the function definition before admission. Do not write assigned values as properties. |
+| B.6.1.1–2 pp. 282–283 and A.5 for attached identities in 26 p. 179, 28 pp. 185–186 and 189, 43 p. 244, and system identity in 28 p. 187 | Both groups refer to the Basic format but declare UnInt properties. The Table 2 maxima for model (32767), version number (63) and serial (16777215) conflict with the unused codes of 7.4.5.2.2. Keep all three properties pending in both groups. The standalone Basic rule does not settle a template declaration. |
 
 Stop before any disputed field and retain the original. Require a reviewed
 definition, permitted use and independent branch vectors for each exception.
 The Basic maxima retain their separate 5.1.1 and 7.1.4 treatment.
 
-### Focused checks
+### Phase b focused checks
+
+These runs used the working changes over `26adb9cd` on 2026-12-26.
 
 - [Native and target comparisons](scalar-targets.md) passed for the
   stated builds. The [test](../../tests/test_scalar_binding.cpp)
@@ -112,6 +119,8 @@ The Basic maxima retain their separate 5.1.1 and 7.1.4 treatment.
 
 ## Review
 
+### Phase b
+
 Reread [prompt 74](../prompts/74_scalar-binding.md) against the working
 diff. Two fresh read-only reviewers worked in parallel. The source review
 independently matched placement, fractions, dates, Single and units and
@@ -123,11 +132,64 @@ quotient before subtraction and reject underflow. Added regressions and
 reran SSE, x87, simulated RISC-V, Xtensa compilation and archive checks.
 A fresh read-only recheck confirmed the fixes and evidence wiring.
 
+### Phase c independent review, 2026-12-26
+
+Two fresh read-only reviewers worked in parallel on `26adb9cd..c59db8c`.
+Both reproduced the unaligned bytes and rounding decisions independently.
+
+- The source reviewer found that our D067 table omitted the embedded
+  identities flagged in the [stage 9 notes](mixed-mode-evidence.md#ordinary-identity-or-special-node).
+  Verified the typed declarations and widths with PyMuPDF 1.27.2.2.
+  Recorded both groups above and included the
+  assignments on pp. 174 and 243. Rechecked the imprint and cited base
+  edition clauses. The [publisher listing](https://standards.ieee.org/ieee/1451.4/2168/)
+  and searches for amendments, corrigenda and errata did not establish
+  a correction set.
+- The caller reviewer checked failure paths, raw preservation, rounding,
+  test registration, both manifests and consumer link exclusions.
+  The [clause map](../ieee1451-4.md#open-points-in-the-normative-text)
+  still described rounding as future work and generalized the all-ones
+  exclusion. Corrected both against the implementation and D065–D068.
+  The five edition-wide gaps retain their previous scope. No runtime or
+  fixture change was needed.
+
+### Phase c checks
+
+Reread [prompt 74](../prompts/74_scalar-binding.md) against the full
+change from `26adb9cd`. Rechecked the three producer comparisons and
+the 16 pinned peer files with the same upstream differences as in
+phase b. Reproduced the five worksheet groups and digest before testing.
+`python -B tests/check_basic_vectors.py` and the [98-call offset check](mixed-mode-evidence.md#independent-offset-check)
+using the wrapper's phase b inspector passed.
+
+- A separate MinGW probe checked generic UnInt widths 1, 2, 6, 7, 8,
+  15 and 24 at offset 3 in `a5` bytes. Setting each field bit gives
+  `ad`, `bd`, `fd a5`, `fd a7`, `fd a7`, `fd ff a7` and `fd ff ff a7`.
+  Reads reported unused. Explicit unused and retained writes reproduced
+  those bytes. Numeric writes at the maximum failed unchanged and one
+  below succeeded. This does not qualify a template exception.
+- Rebuilt with the [recorded tools and flags](scalar-targets.md). The
+  original instructions listed the last three files in reverse order.
+  The tests passed but both target hashes changed. Corrected the
+  [link order](../../tests/README.md#ieee-14514-2004-scalar-binding)
+  and reproduced both recorded SHA-256 values exactly. SSE and x87
+  returned zero. Simulated RV32 returned zero with 1629 cuts and no
+  failures. Xtensa S3 remained a relocatable build only.
+- Repeated both archive checks. The first manual selection compile
+  omitted `EXPECTED_VERSION`. Supplying the manifest version as in
+  [the consumer test](../../tests/consumers.cmake) fixed the invocation.
+  Both clients passed and the raw map again contained only the three
+  expected library members. `doxygen tests/Doxyfile` passed with 1.13.2.
+- Refreshed only the five `1451-4-2004-full` digests pinned to the
+  clause map. All 93 claims passed `check_evidence`. The disposable
+  `check_inventories` regressions, `git diff --check` and
+  `python scripts/check_promptset.py --next` passed. Stage 74 remains
+  the candidate.
+
 ## Next action
 
-Confirm the wrapper's commit, main sync, native receipt and registered
-`teds_scalar_binding` result. Review the committed diff independently
-in phase c. Clean acceptance remains for phase d. Stage 76 owns
+Verify the phase c documentation commit and sync. In phase d check the
+wrapper's clean acceptance receipt for that revision. Stage 76 owns
 descriptor integration. Repeat the scalar comparisons for each target
 math library and production scale. Xtensa execution needs a compatible
 simulator. Clang, sanitizer and native multilib results remain open
