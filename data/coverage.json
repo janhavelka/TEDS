@@ -59,6 +59,19 @@
       ]
     },
     {
+      "id": "basic-identity-1451-4",
+      "status": "implemented_primitive",
+      "test": "tests/test_identity.cpp",
+      "implementation": [
+        "include/TEDS/BasicTEDS.h",
+        "src/BasicIdentity.cpp",
+        "src/BasicLayout.h",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp",
+        "src/Prefix.cpp"
+      ]
+    },
+    {
       "id": "checksum-8",
       "status": "implemented",
       "test": "tests/test_foundation.cpp",

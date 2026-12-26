@@ -5,8 +5,8 @@ an MCU can call the same function on the same bytes. The caller chooses how
 to obtain them, which mapping applies and which edition to interpret.
 The decoder cannot open a file, operate a chip or fetch more bytes.
 
-Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains eight source files.
-It supports bounded transfer, bit access, raw Basic fields, page transforms,
+Today [`TEDS::teds`](../cmake/TEDSSources.cmake) contains nine source files.
+It supports bounded transfer, bit access, raw and ordinary Basic fields, page transforms,
 capacity and [partial prefix inspection](reader-api.md). Only the 2004
 mixed-mode tag works for format operations. The development API can change
 by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
@@ -271,7 +271,9 @@ bit position and can identify the table row, type or field index.
 ## Planned format engine
 
 For mixed mode, keep the raw Basic layout in [BasicTEDS.cpp](../src/BasicTEDS.cpp).
-Add semantic checks around it. The record loop handles selectors, owner and
+[BasicIdentity.cpp](../src/BasicIdentity.cpp) adds ordinary identity checks
+and Chr5 in a separate archive member. The raw prefix uses only the shared
+start reader and layout. The planned record loop handles selectors, owner and
 ID, then delegates the body to a single bounded descriptor traversal
 (TEDS-D061). Share field and branch rules across validation, measurement,
 decoding and encoding. Preserve raw codes and report rounding at conversion

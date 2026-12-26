@@ -44,6 +44,8 @@ files:
     - "include/TEDS/TEDS.h"
     - "include/TEDS/Version.h"
     - "library.json"
+    - "src/BasicIdentity.cpp"
+    - "src/BasicLayout.h"
     - "src/BasicTEDS.cpp"
     - "src/BitStream.cpp"
     - "src/Descriptor.cpp"

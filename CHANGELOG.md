@@ -22,6 +22,10 @@ hardware tests, independent reader qualification and release remain open.
 
 ### Added
 
+- Classify IEEE 1451.4-2004 Basic selectors and read or write ordinary
+  identities with an exact bit limit. Convert all 32 Chr5 codes. A Basic
+  letter outside A–Z gives a read warning and prevents a semantic write.
+
 - Replay the firmware example's synthetic page in the offline inspector.
   Compare the 74-bit prefix with the full payload and its opaque tail.
 

@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "9e1e84f22d6bd43a6f201d380f6dec995304b942ba76caaa8558e23c47540fe6"
+      "review_sha256": "c23c9c82ba5d3efab91d6b043bf7a5a39a7484dedd9faec28cdf213ee93a5def"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c36e3b3b9c1a339bd95bb65ae9dab40085f5072fef04e7e7a55bd9e913cceeac"
+      "review_sha256": "aaa2a861932ff24f22e44db7c0960adfd60de106e2a1f5843894ee9e741935da"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "289053356c4f6534f69968269ff75f464d7282c3012e928d4f74526ed9468c80"
+      "review_sha256": "029ef924a63531165e9e10f697b811235ad7100035f431a173cd80d8597deca7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "06350da2acb3d95f6015efe28caf2a6fef967fd2cf90294e866a71b3bb9e2125"
+      "review_sha256": "dfbbd2d5aa04a55d6c58ae182e73f903b0cae5641d22f7fd82dc38d8aaabb82b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3b80d701af322a32c66535df011fb6a6abd496d0f40ad9dbed580e9b9927ac55"
+      "review_sha256": "c673bc7687b083282ca91d43423b734019006740f4cb08b4ebc295cf35529b7a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1497,7 +1497,7 @@
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "17c1dbcf23e35d753f7914bd5737a0189c9c4e07ebab0f0764dbcb14da2bb1d1"
+      "review_sha256": "a8d9e14ff232ddbf3f9ff0b81b4270f0e09d4313da29713fd39bd7dda07c3902"
     },
     {
       "edition": "project",
@@ -1526,7 +1526,7 @@
         "test": "tests/test_projection.cpp",
         "fixture": "tests/test_projection.cpp"
       },
-      "review_sha256": "caa490005aae8c01d65fa40dbe5d5146af0050a9e95b77ff2d56d83f256e48f3"
+      "review_sha256": "3196c5777ef26932d894aa1fb9ee90093c4a5b4b8c440e660c0b2260f0b77749"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1767,7 +1767,34 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "2a74f96f7e59b3b36346a42349efe73df9a867e1bf06265e2bbbee5bde474b9a"
+      "review_sha256": "4f37f409107022cc380a8e91b13338989fc5d6fed71e385561d81adba5fec332"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "codec",
+      "direction": "decode-encode",
+      "feature": "basic-identity-1451-4",
+      "branch": "ordinary",
+      "coverage": "basic-identity-1451-4",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1 Tables 2-3, 6.3.1 Table 4, 6.5, 7.1.4, 7.4.5.2.5 Table 9, J.1-2",
+      "interpretation": "Only 17-16381 start ordinary identity. Use Table 2 widths and Table 3 labels for the serial. Numeric maxima are values. Preserve all Chr5 codes on read and warn outside A-Z. No registration, authentication or alternate body.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "Independent Basic identity worksheet v1, offline field placement",
+        "input": "64 bits, 1234 23527 8 45 9745722, both ordinary endpoints, all 32 characters and 14-bit selectors.",
+        "expected": "D2 C4 F9 16 B5 3A B5 94 in both directions. H at code 8. Warn at 0 and 27-31.",
+        "negative": "Stop at 14 for special starts. Refuse nonletters, nonordinary IDs, width overflow and short writes unchanged. Truncate at 63 bits.",
+        "revision": "cfa8ce727c1a36d0b3c5f83e2edc6992cfc19067",
+        "permission": "MIT",
+        "test": "tests/test_identity.cpp",
+        "fixture": "tests/fixtures/basic-identity-v1.json"
+      },
+      "review_sha256": "1b7824355a6ecee1daba819cc94f374c607247a62b13cc2b5d84e69e5060a0a1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1985,7 +2012,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "0ab00f2cc73ad6161c92966c14793729c3f2d7968cef5a4a5fa1c9137b38bf73"
+      "review_sha256": "febcf1a081f6149fbfd9cccd6622478675f67bf9a6a82c3e283f0a62830af39c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2041,7 +2068,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "4b8a9c825100588ddd7f4f5ea0b3fbc055f1263c70c9e7f8a0475a0fc7eb2075"
+      "review_sha256": "dcda175c835b61399a4e2d464fd5f1ab7c364b1dc999f08a67d62850994cc5cc"
     },
     {
       "edition": "project",
@@ -2070,7 +2097,7 @@
         "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
         "permission": "MIT"
       },
-      "review_sha256": "b5bbd2c4599acf64d2efc018199a1328fb38daa910a4a707c38012ca4d11f1d3"
+      "review_sha256": "9ad637f6f113cbf9a99e9df4113c3c1861d2042c1b350606f1adad20a7c3bfd2"
     },
     {
       "edition": "project",
@@ -2097,7 +2124,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "ebfded8149d63fa16e5af6d96228b88f2a770576d6e34cbde54aae3ed736b5e9"
+      "review_sha256": "ee1f7b3b192dc22fd573b6d0e6d8557554f3a191bddf9fe79e4fc0e6c4859c24"
     },
     {
       "edition": "project",

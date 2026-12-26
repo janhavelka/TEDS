@@ -19,6 +19,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Associate metadata with a port | [Host examples](examples/README.md#port-snapshots) share one observation across channels, reject stale samples and check copied display updates in a standalone receiver. |
 | Map a captured image | Verify selected pages or one application register with its data page (IEEE 1451.4-2004 5.1.2). Calculate the exact spare bits and full pages required. |
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
+| Read or write a [Basic identity](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity) | Classify the 2004 node start, decode ordinary fields with a Chr5 warning, or write a checked 64-bit identity. Assignment and authenticity require external evidence. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
 | Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |

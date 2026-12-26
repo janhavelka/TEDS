@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "7abe3e26f57b69d83c517f362831c9a28ac59d26e1908100c3e22a5552ae9c72"
+      "sha256": "fb7cb314e75df86bc7b295e1e9d8ec1b2f816b418762d70243c5fcfa8a67c402"
     }
   },
   "exclusions": [],
@@ -103,6 +103,11 @@ acceptance revision remains unchanged.
 On 2026-12-26 [stage 60](prompt_60.md) added the port example and
 standalone receiver to the shared regression. Refreshed its digest
 after `check_inventories` passed on a disposable copy.
+
+On 2026-12-26 [stage 10](prompt_10.md) added Basic identity worksheet
+and shared layout checks. Refreshed the shared regression digest after
+`check_inventories` passed in a disposable copy. The audit still covers
+only the revision above.
 
 ### Subjects
 

@@ -199,6 +199,17 @@ including an attempt to write just the first character of a short span.
 A count of 2^63 + 1 would become 1 if narrowed to 32 bits. At three bits
 per character even the 64-bit extent overflows.
 
+## Basic identity
+
+Run `python tests/check_basic_vectors.py` to reproduce the independent
+[worksheet v1](fixtures/basic-identity-v1.json) by bit strings and octet
+arithmetic. CTest registers this check as `teds_basic_vectors` on hosts.
+[teds_identity](test_identity.cpp) compares the public API with the literal
+fields and octets, including the 32 middle-octet pairs. It checks all
+14-bit selectors, short reads and writes, warning codes, exact field
+diagnostics, guards and unchanged outputs. See the [derivation](../docs/prompts/EVIDENCE.md#basic-identity-worksheet).
+These synthetic inputs supply no registered identity or editor result.
+
 ## Raw foundation
 
 The fixed Basic TEDS fixture uses the public bit map in

@@ -409,6 +409,17 @@ def review_digests(root, docs, handoffs):
                 pin(vector["fixture"], ("examples/",))
                 for path in client:
                     pin(path, ("examples/", "tests/"))
+            elif cid == "basic-identity-1451-4":
+                require(status == "regression" and branch == "ordinary" and direction == "decode-encode"
+                        and vector["kind"] == "synthetic"
+                        and vector["test"] == item["test"] == "tests/test_identity.cpp"
+                        and vector["fixture"] == "tests/fixtures/basic-identity-v1.json"
+                        and item["status"] == "implemented_primitive"
+                        and item["implementation"] == ["include/TEDS/BasicTEDS.h", "src/BasicIdentity.cpp",
+                            "src/BasicLayout.h", "src/BasicTEDS.cpp", "src/BitStream.cpp", "src/Prefix.cpp"],
+                        f"wrong Basic identity inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+                pin("tests/check_basic_vectors.py", ("tests/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")
@@ -463,6 +474,8 @@ def review_digests(root, docs, handoffs):
                     pin("tests/test_port.py", ("tests/",))
                 for path in code:
                     pin(path, prefixes)
+                if "src/BasicTEDS.cpp" in code:
+                    pin("src/BasicLayout.h", ("src/",))
         used.update(refs)
         inputs = [{k: v for k, v in claim.items() if k != "review_sha256"},
                   refs, item, inventory, files, sorted(groups[feature])]

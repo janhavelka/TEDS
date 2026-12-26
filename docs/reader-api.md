@@ -205,6 +205,46 @@ multiple interpretations (`Ambiguous`), lost information (`Lossy`) and
 an exact value (`Exact`). No semantic producer is bound yet. There is
 no writeback from a projection.
 
+## Ordinary Basic identity
+
+Use the [Basic API](../include/TEDS/BasicTEDS.h) with logical bytes and
+the exact meaningful bit count. The following example accepts a decoded
+letter for display only when it falls within A–Z.
+
+```cpp
+#include <TEDS/TEDS.h>
+
+bool readVersionLetter(teds::Bits input, char& letter) {
+    using namespace teds::ieee1451_4;
+    BasicIdentity identity{};
+    const auto tag = teds::Edition::Ieee1451_4_2004;
+    const auto read = decodeBasicIdentity(tag, input, identity);
+    if (read.status != teds::Status::Ok || identity.versionLetterWarning) return false;
+    letter = identity.versionLetter;
+    return true;
+}
+```
+
+On success `identity.raw` holds all five fields. Code 0 and codes 27–31
+set the warning. The character is still available. No template or closing
+selector is required. Keep assignment evidence from a reviewed offline
+manufacturer list separately. Verify sensor authenticity with the owner.
+
+Use `inspectBasicSelector(tag, input, selector)` for the exact value and
+layout at bit 14. Only `BasicLayout::Ordinary` permits identity decoding.
+Beta selectors return `Malformed` from the identity decoder. All other
+nonordinary starts return `UnsupportedContent`. Both point at bit 0,
+field 0. Keep the entire node, including an unresolved 16382. For a
+forensic view of eight bytes use `decodeBasicRaw` separately. Those raw
+slices have no ordinary field meaning after a special start.
+
+For an offline write, prepare a `BasicRaw` tuple. Use
+`encodeChr5(tag, letter, fields.versionLetterCode)` and check its status.
+`encodeBasicIdentity(tag, fields, destination, writableBits)` applies the
+stricter letter rule, validates every width and writes only the first
+eight bytes. Keep the original on any refusal. The raw writer remains
+available for exact reproduction.
+
 ## Reading diagnostics
 
 Check `CodecResult::status` for Basic, prefix and page operations. Only

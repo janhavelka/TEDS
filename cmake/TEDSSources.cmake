@@ -8,6 +8,7 @@ set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/Sections.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Descriptor.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/BasicTEDS.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/BasicIdentity.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/StorageImage.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/ReadSource.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Prefix.cpp")

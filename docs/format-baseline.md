@@ -27,6 +27,9 @@ tests. Bit I/O and transfers are independent of edition.
 | readUnsigned / writeUnsigned | 1–64 bits, LSB-first within bytes and field. Borrowed `Bytes` or `Buffer` and zero-based bit offset. Reject invalid width, overflowing offset, short buffer and unrepresentable writes before changing output. |
 | decodeBasicRaw / encodeBasicRaw | Pack/unpack the fixed eight logical bytes; keep raw five-bit version-letter code and reserved manufacturer patterns. No implicit character table or normative validity claim. |
 | isOrdinaryManufacturerId | Numeric range helper (17 through 16381, Table 2 and 6.3.1); not proof of registration or identity. |
+| inspectBasicSelector | Classify the first 14 bits without interpreting any alternate layout. |
+| decodeBasicIdentity / encodeBasicIdentity | [Ordinary fields](reader-api.md#ordinary-basic-identity) at an exact bit limit. Leave the tail untouched. |
+| decodeChr5 / encodeChr5 | Convert a single Table 9 character in either direction. |
 | checksum8 / checksum8Valid | Additive two's-complement checksum (6.2.2). Generation on empty input returns zero. Verification requires at least one byte. |
 | encodePage / decodePage | One-block wrappers around the paged transforms with checksum at byte zero, 31 logical bytes. Reject bad checksum before modifying payload. |
 | encodeApplicationRegisterPage / decodeApplicationRegisterImage | Application-register arrangement of 5.1.2 and 6.2.2, as on the DS2430A: separate 8-byte register plus one 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs or locks the OTP register. |
@@ -83,10 +86,10 @@ values are:
 
 Chr5 (7.4.5.2.5, Table 9, p. 35) defines all 32 codes: 0 is a space, 1–26
 are A–Z and 27–31 are five punctuation characters. Table 2 limits the Basic
-TEDS version letter to A–Z, but the J.2 example uses a space. The current
-API keeps the raw five-bit code; no character conversion or validity rule is
-implemented. Semantic decoding is to report a code outside A–Z as a warning,
-not a failure, and semantic encoding is to accept A–Z only (TEDS-D030).
+TEDS version letter to A–Z, but the J.2 example on p. 382 uses a space.
+Semantic decoding keeps the five-bit code and character and sets a warning
+for space or punctuation. Semantic encoding accepts A–Z only (TEDS-D030).
+The raw interface preserves every in-width code.
 
 ## Record structure
 
