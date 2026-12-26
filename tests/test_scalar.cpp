@@ -187,6 +187,22 @@ void scales() {
         auto out = sentinel;
         CHECK(readScalar({{&zero, 1}, 2}, 0, limit, out) == Status::OutOfRange);
         CHECK(same(out, sentinel));
+
+        // Just below the overflow midpoint. Rounding first to x87
+        // precision would land on the midpoint and then overflow.
+        constexpr Field nearTie{Format::Geometric, 2, 1, false, 0x1.4dba0cfc11861p-4, 0x1.74p342};
+        request(nearTie, top, 3, top, 0);
+        packed(nearTie, {0xf1}, {3, 1, State::Numeric, 0, top});
+
+        // Even a finite seventh power can round the final product to
+        // the wrong side of overflow when the start is larger than one.
+        constexpr Field finite{Format::Geometric, 3, 1, false, 0x1.ff9e0ab71ef75p8, 0x1.0007p145};
+        constexpr Field overflow{Format::Geometric, 3, 1, false, 0x1.ffc8037fd601ap8, 0x1.0004p145};
+        request(finite, top, 7, top, 0);
+        packed(finite, {0xf1}, {7, 1, State::Numeric, 0, top});
+        reject(overflow, top, Status::OutOfRange);
+        CHECK(readScalar({{&zero, 1}, 3}, 0, overflow, out) == Status::OutOfRange);
+        CHECK(same(out, sentinel));
     }
 
     constexpr Field longScale{Format::Geometric, 9, 1, true, 0x1p-1022, 16};

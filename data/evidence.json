@@ -1684,7 +1684,7 @@
         "test": "tests/test_scalar.cpp",
         "fixture": "tests/test_scalar.cpp"
       },
-      "review_sha256": "705060725732b8932cad1a1fd1762e0201e9ad74ef12b398e2cd7307e987127e"
+      "review_sha256": "b3a1d2ed597396af79718479573d353811fb693c7e7296fe7856edc540aac83e"
     },
     {
       "edition": "project",
@@ -1738,7 +1738,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "2f8110e890bb21d5bc176a685cf5ecb7a74d9f5b3ef77e9f476c6ac602c187dc"
+      "review_sha256": "391b9fc6584aef27e7650de797c7e072b647dd8e8a1a1306a0ceffcbeb8848f9"
     },
     {
       "edition": "Ieee1451_4_2004",

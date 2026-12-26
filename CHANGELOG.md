@@ -14,8 +14,9 @@ independent reader qualification and release remain pending.
 ### Fixed
 
 - Preserve finite geometric field values when the unscaled power exceeds
-  double range. The internal scalar and descriptor paths still reject
-  overflowing endpoints. These scales use synthetic parameters.
+  double range. Correct false acceptance and rejection near the largest
+  finite double, including double rounding on x87. The internal scalar
+  and descriptor tests use synthetic parameters.
 
 ### Added
 

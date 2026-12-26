@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 05ee1e3ee40e1b47e258fc86fed619e2b3cb5936 |
+| Revision | 688025b3fb4ab5b2b6f396de097deba0a143d8d9 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -18,20 +18,49 @@ identity, calibration or permission to operate a device. Host consumers,
 simulated region access and synthetic conversion mechanisms passed the
 focused checks below. One geometric conversion needed repair.
 
-Phase b covers the listed base and the working changes described below.
+### Phase c, 2026-12-26
+
+The wrapper verified main equal to origin/main at `688025b3`. Its title
+and 15 paths match request `20261226-030705`. Native receipt
+`20261226-032158-native-88884` passed 8/8 including Release CTest 13/13
+on the working changes over `05ee1e3e`. That receipt predates the
+[endpoint repairs](#phase-c-endpoint-review). Clean acceptance is pending.
+
+Rechecked all 19 predecessor revisions and their acceptance receipts,
+26 passing result references and the earlier audit subject hashes.
+Both portions of 35 remain valid. The other 57 possible subjects have
+no reports. No verified template rows exist. Rechecked the 16 comparison
+paths, four notices, local upstream differences and catalogue and
+capacity arithmetic below. No new external input or permission applies.
+
+Repeated the [focused checks](#focused-checks-and-consumer-substitutions)
+with the same tools under `audit67-c-033704`. The archive, maps, raw
+reader, simulated storage, edition refusal, port and package checks
+passed at `688025b3` and again with the working repairs. Both archives
+had 50 members. The second tarball SHA-256 was
+`1d56f6d98c87eb10ffb243c1ea0902ffc7ed999e8afeca7ec6e56c560a5065ab`.
+On that build the independent CLI sweep passed all 75 bit limits,
+256 IDs, three other selectors, 19 special or reserved values, 40
+edition refusals, 20 corruptions and two damaged exports. Doxygen,
+the version check, host runner regression and `check_evidence` passed.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "c2067a38de3c96bcf618d50551cc55797ec6dd34f1ee767a486148d82c88f89d"}
+}
+~~~
+
+### Phase b, 2026-12-26
+
+Phase b covers `05ee1e3ee40e1b47e258fc86fed619e2b3cb5936` and the
+working changes described below.
 The wrapper verified main equal to origin/main at that base. Its three
 paths match request `20261226-024550`. Documentation receipt
 `20261226-025431-docs-109804` passed 7/7 over `f95408aa`. Acceptance
 `20261226-024550-acceptance-29260` passed 9/9 on clean `f95408aa`,
 including 13/13 native tests, seven clients and the offline example.
 Only the stage 60 report, index and progress changed between those commits.
-Neither receipt covers this repair. Full review and acceptance remain open.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_scalar.cpp", "sha256": "1438035f60f0d5647fe7582c8f7b81bd7a19f72b3c5c504aecaeb0e88f4d431c"}
-}
-~~~
+Neither receipt covers this repair.
 
 ### Reviewed inputs
 
@@ -165,6 +194,59 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Phase c endpoint review
+
+Two independent read-only reviews ran in parallel on
+`05ee1e3e..688025b3`. The source review checked field limits, selectors,
+units, permissions and producer evidence. The consumer review checked
+descriptor admission, unchanged outputs, opaque data, storage and link
+isolation. Both found that x87 could round the corrected product twice
+and reject a finite endpoint. The source review also found both false
+acceptance and false rejection when a start above one multiplied a
+rounded seventh power.
+
+Reproduced both findings with MinGW GCC 15.1.0 and exact Python
+fractions. The expanded [test](../../tests/test_scalar.cpp) exited 1
+on the reviewed source in both math modes. The [fixture notes](../../tests/README.md#synthetic-scalar-fields)
+give the expected rounding for all three cases.
+The normalized path now covers either a large power or a large final
+product. It adds the residual with `std::fma` to round once. Code zero
+returns the start. D066, the 32-iteration bound and the descriptor
+interface are unchanged. Refreshed the test hash in 11 and only the
+scalar and descriptor review digests. The original fixture revisions
+and earlier acceptance results keep their historical scope.
+
+- PASS with the working repair. Repeated the scalar and descriptor
+  commands and six-bit descriptor probe below with `-mfpmath=sse`
+  and `-mfpmath=387` on this 64-bit host. The original 1,408 endpoint
+  comparisons passed. With 64 draws per width and exclusion, x87 gave
+  three discrepancies in 5,632 cases before repair and zero afterward.
+- PASS in both modes for 30,014 descriptor encodes at bit 5 over
+  `9A`, each producing `FA`. With Python Random(67), draw 60,000
+  ratios `ldexp(uniform(1,2),450)`. Divide the exact overflow midpoint
+  by each exact cubed ratio and round the start to binary64. Keep only
+  pairs whose exact product rounds to the largest finite double.
+- PASS in both modes for 12,096 endpoint comparisons. For widths 1–32
+  with and without exclusion, skip last usable code n = 0. Use Random(67)
+  and 64 draws of `2**(uniform(1,2045)/n)` per pair, limiting the upper
+  bound to 1023 for n = 1. Divide the largest double by the nth power,
+  test the rounded start and both neighbors using 100-digit decimal
+  arithmetic, and check overflow or the decoded endpoint and zero error.
+- A fresh independent review reproduced the three regression cases
+  before repair. After repair, 15,123 cases per mode passed scalar read,
+  descriptor encoding at bit 3 and preservation on rejection. The reviewer
+  used the three fixed inputs plus 80 draws per pair as above with seed
+  274, upper bound `min(1023*n,2044)`, exact fractions through width 9
+  and 90-digit decimals above it. The scalar suite also passed at `-O3`.
+
+These are synthetic host results. No public API, edition rule, template
+or driver changed. Reread [67](../prompts/67_final-independent-audit.md)
+against the integrated diff. `git diff --check 05ee1e3e` passed and
+`python scripts/check_promptset.py --next` selected 67. Stage 61 has
+no run to refresh.
+
+### Phase b review
+
 Two independent read-only reviews ran concurrently at `05ee1e3e`.
 The source reviewer reconstructed the prefix and page arithmetic and
 identified the [geometric overflow](../functional-audit-2026-12-25.md).
@@ -229,10 +311,11 @@ do not cover every such input.
 
 ## Next action
 
-Review the full committed change against [67](../prompts/67_final-independent-audit.md)
-and repeat the focused checks before clean wrapper acceptance. Record
-the complete audit scope only at closure. Repeat this review whenever
-deliveries change. The wrapper owns checks, commit and sync.
+Verify the wrapper commit and sync, then inspect clean acceptance for
+the repaired revision in phase d. Repeat the focused checks and compare
+the full diff with [67](../prompts/67_final-independent-audit.md).
+Replace the local portion with the [audit scope](index.md#audit-scope)
+only at closure. Repeat this review whenever deliveries change.
 
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).

@@ -56,8 +56,9 @@ Factor multiply(Factor a, Factor b) noexcept {
     const double product = stored(a.fraction * b.fraction);
     const double error = std::fma(a.fraction, b.fraction, -product) +
                          (a.fraction * b.error + b.fraction * a.error);
-    // Recover the low part of product + error before renormalizing.
-    const double sum = stored(product + error);
+    // Round the sum once. An x87 addition followed by a double store
+    // can round a finite endpoint up to the overflow midpoint.
+    const double sum = std::fma(1.0, product, error);
     auto result = factor(sum);
     result.error = std::ldexp(error - stored(sum - product), -static_cast<int>(result.exponent));
     result.exponent += a.exponent + b.exponent;
@@ -89,11 +90,12 @@ double decoded(Field field, std::uint64_t code) noexcept {
     const double index = static_cast<double>(code);
     if (field.format == Format::Linear)
         return std::fma(field.increment, index, field.start);
-    // A small start can bring an overflowing power back into range.
-    // Use the logarithm only to select the evaluation order, with one
-    // exponent of margin. Nearest-code comparisons stay in field units.
-    if (field.start < 1 && code > 1 &&
-        index * std::log2(field.increment) >= std::numeric_limits<double>::max_exponent - 1)
+    if (!code) return field.start;
+    // Keep a margin of one binary exponent for both the unscaled
+    // power and the final product. A rounded power can change whether
+    // the product overflows. Distances are still compared in field units.
+    const double bound = index * std::log2(field.increment) + std::log2(std::max(1.0, field.start));
+    if (bound >= std::numeric_limits<double>::max_exponent - 1)
         return scaledPower(field, code);
     return stored(field.start * std::pow(field.increment, index));
 }

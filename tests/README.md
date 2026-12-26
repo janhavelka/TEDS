@@ -178,6 +178,15 @@ is 25682303/134217728 of one spacing below the largest double. Advancing
 the start by one representable value puts the result more than half a
 spacing above the largest double and must fail without changing outputs.
 
+For the three additional binary64 endpoints, let M be the largest finite
+double. Evaluate `(start * ratio**code - M) / 2**971` using exact
+fractions of the hexadecimal inputs. The spacing below M is 2⁹⁷¹.
+For `nearTie` at code 3 the result is 262117/524288. Rounding first
+to 64 significand bits gives 0.5 and would cause overflow on conversion
+to binary64. A single rounding gives M. At code 7 the two larger starts
+give approximately −0.139300 and +0.753419 spacings respectively.
+The former rounds to M and the latter overflows.
+
 For three 3-bit characters starting at bit 6, the indices 2, 5 and 7
 contribute 0x0080, 0x0A00 and 0x7000. Adding guard bits 0x802A gives
 `AA FA`. The suite checks all shorter bit limits and byte capacities,

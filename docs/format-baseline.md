@@ -144,10 +144,12 @@ infinities and NaNs as `NonFinite`. Only `Numeric` supplies a number.
 Real conversions require IEC 60559 arithmetic with at least 53 bits of
 double precision, round to nearest and gradual underflow. Linear decoding
 uses a fused multiply-add with a positive step. Geometric decoding uses
-a positive normal start times a power of a ratio above one. For a start
-below one and a power near or above the double range, use normalized
-products with a separate binary exponent and a rounding residual. This
-takes at most 32 squaring steps. Other powers use the host power function.
+a positive normal start times a power of a ratio above one. When either
+the power or the scaled value approaches the upper limit of double,
+use normalized products with a separate binary exponent and a rounding
+residual. A fused operation rounds each corrected product once, including
+on x87. This takes at most 32 squaring steps. Code zero returns the start.
+Other powers use the host power function.
 Reject non-finite endpoints, collapsed ranges and scales too fine
 for reliable separation. With more than two linear codes, require a step
 larger than the gap below the largest endpoint magnitude. For multiple
