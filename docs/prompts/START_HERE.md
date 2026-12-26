@@ -49,6 +49,22 @@ following before confirming the selection.
    the candidate outside the session when authorized and resume with its
    actual results. Recheck the delivered commit after the runner pushes.
 
+## Resume an idle scheduled run
+
+An idle handoff means the last check found no eligible work. Fetch the
+upstream branch and inspect `git status -sb` and `git ls-files -u` before
+resuming. Fast-forward a clean checkout with `git merge --ff-only @{u}`
+(quote `'@{u}'` in PowerShell). If the histories diverged or the index has
+conflicts, preserve the pending edits and reconcile the histories separately.
+Review the changed paths against any saved request before replaying it.
+
+Run `python scripts/check_promptset.py --next` on the synchronized checkout.
+If it names a stage, start with that file and recheck its prerequisites.
+If it lists unresolved stages without a candidate, use the skip reasons
+and [input ledger](PROGRESS.md) to identify the missing evidence. Leave the
+queue idle until inputs change. An empty queue alone cannot establish
+completion or satisfy a deferred CI requirement.
+
 ## Run the sequence or resume
 
 ~~~text
