@@ -3,28 +3,46 @@
 | Field | Value |
 | --- | --- |
 | Stage | 75 |
-| Status | PARTIAL |
-| Revision | 1a618ab8f5cfddcb450599ac1c4eff86e8fbd41e |
+| Status | COMPLETE |
+| Revision | 9d315e81e566c4d3b5b49ff430c3426c6cf22c66 |
 | Outputs | `selector-binding` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-### Phase c checkpoint, 2026-12-26
+### Phase d acceptance
 
-The wrapper synchronized the revision above on main. Its title and 26
-paths match request `20261226-160705`. Native receipt
-`20261226-162453-native-114084` passed 8/8 on the working changes over
-`757e8708`. Release CTest passed 18/18 including `teds_selector_binding`
-and `teds_consumers`. The receipt predates the phase c edits. The verified
-portion below includes the phase c regression checks.
+On 2026-12-26 the wrapper verified main equal to origin/main at
+`9d315e81`. The title and seven paths match request `20261226-163706`.
+Native receipt `20261226-164258-native-91764` passed 8/8 on the working
+changes over `1a618ab8`. Clean acceptance `20261226-164332-acceptance-122244`
+passed 9/9 on the full revision above. The later closure edits affect
+only this report, its index and the progress ledger.
 
 ~~~verified-portions
 {
   "mixed-vectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "5fd81f08025592ca6a879f57fd25e8891bbe207850678a7af05174ed2346d1e6"}
 }
 ~~~
+
+The [local checks](../prompts/VERIFICATION.md) ran on Windows with
+MinGW GCC 15.1.0, CMake and CTest 4.0.1, Ninja 1.12.1 and Python 3.12.10.
+Git whitespace, Release configure and build, all 18 CTests, the offline
+example, prompt eligibility, the repository checker, 802 prompt checks
+and the repository regressions passed. The native run rebuilt the selector
+test. Acceptance reused current objects and ran `teds_selector_binding`,
+`teds_consumers` and the prerequisite tests. Verified the new cut and
+padding assertions in the executable. Separately, `python -B tests/test_host_runner.py`
+passed the path, registration and failure checks.
+
+### Phase c checkpoint, 2026-12-26
+
+The wrapper synchronized `1a618ab8f5cfddcb450599ac1c4eff86e8fbd41e`
+on main. Its title and 26 paths match request `20261226-160705`. Native
+receipt `20261226-162453-native-114084` passed 8/8 on the working changes
+over `757e8708`. Release CTest passed 18/18 including `teds_selector_binding`
+and `teds_consumers`. The receipt predates the phase c edits.
 
 ### Phase b, 2026-12-26
 
@@ -186,12 +204,38 @@ Refreshed the selector test and claim digests. `check_evidence` passed
 all 94 claims. Git whitespace and `python -B scripts/check_promptset.py --next`
 passed with stage 75 still selected.
 
+### Phase d review, 2026-12-26
+
+Reread [prompt 75](../prompts/75_selector-binding.md) and checked the
+accepted changes since phase c review. Two fresh read-only reviewers
+worked in parallel on `9d315e81`. The source reviewer confirmed the Basic
+cuts, special starts and D079 fill arithmetic. The caller reviewer verified
+the corrected output contract, both budget paths and the acceptance log.
+Both finished without outstanding findings. No runtime change was needed.
+
+- Rechecked the four producer comparisons, the base edition imprint,
+  clause locators and all 19 A.5 ID widths with the tools above. The
+  same correction and redistribution limits apply.
+- Reproduced the worksheet counts and digest, verified the test digest
+  and compared the regenerated include byte for byte with the accepted
+  build. The stage 9 prefix check passed again with that build.
+- Linked a temporary C++17 caller against the accepted `libteds.a` with
+  the phase b flags. Starting with the worksheet's 80-bit `exact` image,
+  appended each ASCII code, 0, 1, 2 or 10 whole zero groups, and every
+  fragment of width 0–6 under both guard patterns. All 130,048 inspections
+  preserved the input and reported the expected display and fragment
+  extents. For zero-valued fragments all 7,168 fresh writes matched the
+  independently packed bytes. Repeated each case one work unit short.
+  Both directions stopped at the last group and failed writes preserved
+  the destination.
+
 ## Next action
 
-Verify the phase c commit, synchronization and wrapper receipt. Require
-clean local acceptance on that commit in phase d, including the selector
-and consumer tests. Remote CI is deferred by owner to promptset
-end. The [workflow](../../.github/workflows/ci.yml) retains sanitizer,
-32-bit, Clang, documentation and SDK checks for restoration. No target,
-editor, hardware or conformance claim. Stage 76 needs independent runtime
-vectors. Stage 31 needs authorized definitions and matching images.
+After closure, `python -B scripts/check_promptset.py --next` selected
+[stage 67](prompt_67.md) for the expanded local audit. Stage 76 needs
+independent runtime vectors. Stage 31 needs authorized definitions and
+matching images. The owner deferred remote CI until promptset end.
+Resume sanitizer, 32-bit, Clang, documentation and SDK checks with the
+[workflow](../../.github/workflows/ci.yml) on the synchronized candidate.
+Keep 71, 61 and release gated. No target, editor, hardware or conformance
+claim.
