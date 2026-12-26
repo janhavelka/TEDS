@@ -4,12 +4,60 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | b33ebb634b569b65d08e691991168decc5233a69 |
+| Revision | bac705ee97d2f0dd2123f71a361272ea730544fc |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Selector framing and raw consumers, phase c, 2026-12-26
+
+**Local verdict unchanged.** All four [focused checks](#focused-checks-after-stage-75)
+passed at `bac705ee`. The public inspector stops at the IEEE ID. Only
+the internal reader with an independently supplied extent can skip an
+opaque body. No production template or physical capability is qualified.
+
+The wrapper synchronized main at the revision above. The parent, title
+and seven paths match request `20261226-170710`. Native receipt
+`20261226-171730-native-117628` passed 8/8, including 18 Release CTests,
+on working changes over `b33ebb63`. Clean acceptance is pending.
+
+Rebuilt the [scope](#scope-after-stage-75) from all 77 prompts and
+handoffs. Verified the 24 subject revisions and their clean receipts,
+nested audits, 32 current results and 52 exclusions. Both portions of
+[35](prompt_35.md) remain included. The repository regression matches
+`9d315e81`, the boundary and reader tests match `d2dc4c1d` and the scalar
+test matches `306c60a4`. Each has a passing acceptance receipt at that
+later revision. No alternative or template handoff applies.
+
+Repeated the [host recipe](#focused-checks-and-consumer-substitutions)
+with 11 core objects in a fresh `audit67-c-172204` on Windows with
+Python 3.12.10 and MinGW GCC 15.1.0.
+
+- **Storage and editions.** Region faults, both simulated geometries,
+  file exports, projection and CLI sweeps passed, including 750 page
+  inspections, 40 edition refusals and 20 damaged pages. MinGW still
+  lacks symlink support.
+- **Packaging.** `python -B tests/test_distribution.py --host DIR`
+  passed. All 56 members matched the checkout byte for byte. This run's
+  archive SHA-256 was
+  `6fde4a5f1064ca13c9970da5d0c5d547bec4f3b566a1d7e7f4ba8cacad4f22d3`.
+- **Consumer handoff.** The walkthrough, local and remote examples,
+  four prefix comparisons and four mapping diagnostics passed. The
+  first map count caught an omitted build of the [all-ones caller](#focused-checks-after-stage-74)
+  in the temporary replay. After building it, all 25 link maps and
+  defined symbols matched the phase b selections.
+  The additional caller below linked the same seven objects as the
+  extent test. The [product gates](../consumer-integration.md#port-snapshot-readiness)
+  remain unmet.
+
+SSE and x87 endpoint and signed error checks passed. Both
+[scalar target hashes](scalar-targets.md) matched. Simulated RV32 returned
+zero with 1,629 cuts and no failures. The newlib warnings remain.
+Xtensa S3 was a relocatable build only. Rechecked the [stage 57](embedded-resources.md)
+components, native client, eight IDF links, two S2 repeats and Arduino
+S3 links. The measurements still apply only to those earlier builds.
 
 ### Selector framing and raw consumers, phase b, 2026-12-26
 
@@ -943,6 +991,48 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Selector framing review, phase c, 2026-12-26
+
+Two fresh read-only reviewers worked in parallel on `3ed00106..bac705ee`,
+including [4](prompt_4.md) and [75](prompt_75.md). Both finished
+without finding a regression. No producer or consumer needed repair.
+
+The source reviewer independently derived the ID 27 offsets and checked
+the [worksheet](inputs/selector-binding-v1.md). The lead reopened all
+11 ledger editions with PyMuPDF 1.27.2.2 and verified the 2004 imprint,
+the [framing locators](prompt_75.md#source-and-interpretation), all 19 eight-bit A.5
+declarations and the [conflicting comments](#selector-framing-review-phase-b-2026-12-26)
+on pp. 190 and 242. Corrections remain unverified. Reproduced the Basic,
+scalar and selector worksheets. The selector fixture still matches
+`757e8708`, including 43 images, 2,304 cuts and 175 terminal limits.
+No new fixture scope or redistribution rights.
+
+Reproduced the reviewer's alternate record by packing Basic
+`(17, 0, 1, 0, 1)`, selector 0, ID 27, a 96-bit body of all ones
+and closure at bit 170.
+The CLI stopped at 74 for all limits 74–176. In a separate C++17 caller
+against the unpacked core, varied bits 170–172 and the three backing
+bits independently over all eight values each. At limits 74–173 all
+6,400 cases preserved the input. Without a resolver, inspection stopped
+at 74. With a 96-bit opaque extent, only selector 3 and extended 1 at
+the full 173 bits published a complete summary. All other cases left
+the decode destination unchanged.
+
+The consumer reviewer checked failures, raw callers, packaging and
+linkage and replayed the retained phase b binaries. Fresh builds
+reproduced the 77,600 extent comparisons, 454,656 width and budget
+cases per direction, 130,048 terminal inspections and 7,168 writes.
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+licences. Local upstream differences match phase b. Rechecked SensorCore
+142–145, the FieldCore manifest and MachineCore architecture. No peer
+build, driver qualification or product change.
+
+Version, Doxygen 1.13.2 and Git whitespace checks passed. Reread
+[67](../prompts/67_final-independent-audit.md) against the integrated
+changes. `python scripts/check_promptset.py --next` validated all 77
+stages and selected 67. Remote CI remains deferred by the owner.
+No stage 61 verdict exists to refresh.
+
 ### Selector framing review, phase b, 2026-12-26
 
 Two independent read-only reviewers worked in parallel on `b33ebb63`
@@ -1413,9 +1503,11 @@ do not cover every such input.
 
 ## Next action
 
-Review the checked phase b changes against [67](../prompts/67_final-independent-audit.md)
-with two fresh parallel reviewers. Rebuild the scope including 4 and 75.
-Keep this stage PARTIAL until clean acceptance of the reviewed revision.
+In phase d verify the checked phase c commit, sync and clean acceptance
+receipt at the same revision. Repeat the [independent review](../prompts/DELEGATION.md)
+and focused checks against [67](../prompts/67_final-independent-audit.md).
+Rebuild the full [audit scope](index.md#audit-scope) including 4 and 75
+before closing the local review.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
