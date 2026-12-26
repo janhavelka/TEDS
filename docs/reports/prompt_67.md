@@ -15,7 +15,9 @@ Reopened 2026-12-26 for [stage 14](prompt_14.md) and its changes to
 the [identity](prompt_10.md), [scalar](prompt_11.md) and [selector](prompt_75.md)
 evidence. Recheck [Template 33](prompt_15.md), [Template 31](prompt_16.md),
 [Template 30](prompt_17.md), the shared sensor code and all three
-packaged examples as well.
+packaged examples as well. Include [the first sensor audit](prompt_18.md),
+the updated [catalogue regressions](../../tests/test_repository.py)
+and the refreshed [foundation evidence](prompt_4.md).
 The [prior scope](https://github.com/janhavelka/TEDS/blob/74f8fd73213dcf981917c602b31b19627319fec2/docs/reports/prompt_67.md)
 and all verdicts below apply only to earlier revisions.
 
