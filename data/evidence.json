@@ -2092,12 +2092,12 @@
         "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region and remote clients.",
         "expected": "Seven clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "27526a233b34e62b132fb2ec88693a589bf6430b",
+        "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "5c31caf1eb4506a855f596b2e9727ef44d3e41a14dd0693e7e7beae48af48e8c"
+      "review_sha256": "ebfded8149d63fa16e5af6d96228b88f2a770576d6e34cbde54aae3ed736b5e9"
     },
     {
       "edition": "project",
@@ -2119,12 +2119,12 @@
         "input": "ESP-IDF example calling inspectExample on direct and page-backed logical bytes at 64, 73 and 74 bits.",
         "expected": "Link app_main with raw projection and bounded capture, without descriptor dispatch or a chip adapter.",
         "negative": "Link failure fails the build. No board exercised.",
-        "revision": "27526a233b34e62b132fb2ec88693a589bf6430b",
+        "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
         "permission": "MIT",
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "2eb9ca80ea1bd38e0d19a0d5f2d395d388d23867114c44ba29f9b854d2b6a596"
+      "review_sha256": "a5c55b600e948c8d95e7a2ed7ab1f33faf6c129450240a27ff330ef62df5a5a8"
     },
     {
       "edition": "project",
@@ -2146,12 +2146,12 @@
         "input": "Disposable dirty checkout",
         "expected": "Members and bytes match the allowlist.",
         "negative": "Reject altered, duplicate and unexpected files.",
-        "revision": "27526a233b34e62b132fb2ec88693a589bf6430b",
+        "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
         "permission": "MIT",
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "c0034b3bbdb5dd7050f56b02dadbd133ff6d680508c4cea5fcf1d4e0e035c67e"
+      "review_sha256": "380fbd20dd9e96fee68c566485ee0f3952aabe757ce6091d36230381397efa67"
     }
   ]
 }

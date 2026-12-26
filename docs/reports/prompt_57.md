@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 57 |
 | Status | PARTIAL |
-| Revision | c3bc3e7244d42c68f52355cc49a8e32ea5572fdd |
+| Revision | b3c7005204b2c57088b68129072dfab96c6c0296 |
 | Outputs | `embedded-examples` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
@@ -13,12 +13,11 @@
 
 ### Phase b, 2026-12-26
 
-PASS for the focused checks on working changes over the synchronized
-base above. The wrapper's preceding documentation receipt
+PASS for the focused checks on working changes over synchronized
+`c3bc3e7244d42c68f52355cc49a8e32ea5572fdd`. The preceding documentation receipt
 `20261226-092149-docs-101672` passed 7/7 over `b7ec2e8e`. The stage 9
 closure commit matches the three paths in request `20261226-091436`.
-Its earlier acceptance covers only `b7ec2e8e`. The new native suite,
-committed revision and acceptance remain for the wrapper.
+Its earlier acceptance covers only `b7ec2e8e`.
 
 ~~~verified-portions
 {
@@ -118,7 +117,46 @@ digests in the [register](../../data/evidence.json) for the worked
 prefix and three consumer builds. Revalidated 91 claims. All 65 gaps
 remain open. Compilation supplies no consumer adoption evidence.
 
+### Phase c, 2026-12-26
+
+PASS for the review and focused checks on `b3c70052`. The wrapper
+verified main equal to origin/main. The title and all 12 paths match
+request `20261226-093705`. Receipt `20261226-095245-native-92244`
+passed 8/8 on the working changes over `c3bc3e72`. Release CTest passed
+14/14, including `teds_embedded` and `teds_consumers`. Clean acceptance
+remains open.
+
+- Repeated the two MinGW commands above and all ten mutations. Both
+  originals returned zero and the six raw and four array variants
+  failed as expected. Recomputed the page sum, seven raw codes and
+  declaration digest. `doxygen tests/Doxyfile` passed with 1.13.2.
+- Repeated both distribution commands in fresh directories. Both
+  verified 50 members and the isolated PlatformIO native client ran.
+  The first component attempt stopped at Git ownership validation.
+  Preserving the checkout's existing process settings when adding the
+  SDK path fixed it. The new local archive SHA-256 values were
+  `9332f2dc0d37484d5ec130d2ade01bfdff2695e5a8660611373e153433cde4d3`
+  for ESP-IDF and
+  `7cf3c150817437c1938ce1c99dc5b6aa173a205ada2ba56ba6ef15d6f995e524`
+  for PlatformIO.
+- Both ESP-IDF archives contained identical file bytes. Compared the
+  unpacked clients and component with the committed inputs, accounting
+  for CRLF endings in six files and the packer's YAML serialization. The
+  injected probe matched the committed test. Verified all eight compile
+  databases, maps, ELF sections, symbols and static frame sums against
+  the [measurements](embedded-resources.md). Rebuilt both S2 clients
+  from the fresh pack. The image lengths, section sizes and frame
+  bounds matched. Rechecked both retained Arduino S3 links and the
+  2096-byte frame bound. No firmware ran on a board.
+- Rechecked the producer files at the revisions above and all 16 peer
+  paths and licenses. The local OneWireEEPROM upstream ref advanced to
+  `93f1d90dbe373046c76d2883e90e2ac59d744fd3`. Its transport addition
+  supplies no stage 40 handoff for DS2431 and original DS24B33 reads.
+  The other three upstream comparisons were unchanged.
+
 ## Review
+
+### Phase b
 
 Reread [prompt 57](../prompts/57_embedded-examples.md) against the
 integrated edits. Two independent read-only reviews ran in parallel
@@ -130,11 +168,34 @@ a blocking defect. Verified the same storage and frame accounting
 on all four targets. External library frames and task overhead remain
 outside the bounds.
 
+### Phase c
+
+Two fresh independent read-only reviews ran in parallel on the full
+`c3bc3e72..b3c70052` diff. The source reviewer checked the literal,
+live storage, recursion and all eight target results. The consumer
+reviewer checked projection lifetime, short inputs, omitted dispatch,
+workspace failures, package isolation and test registration. Neither
+found a blocking defect.
+
+The source reviewer and lead rechecked the base IEEE 1451.4-2004
+edition with PyMuPDF 1.27.2.2. Clauses 5.1.1, 6.2.2, 6.3.1, 6.5–6.5.1,
+7.2.2 and Tables 2–4 and A.1 support the raw layout, checksum, selector
+and ID interpretation. This cross-check adds no build dependency.
+Corrections and independent mixed-mode captures remain unverified.
+
+The lead found that the three build vectors still cited `27526a23`.
+That revision had only the callback route and four host providers.
+Compared the listed test and client files with `b3c70052`, pinned the
+three builds to that revision and refreshed their review digests.
+All 91 claims validated with 65 gaps. Reverting each revision separately
+in memory invalidated only its own digest. The original worked-prefix
+fixture revision is unchanged. Phase c changed no executable or package
+input.
+
 ## Next action
 
-The wrapper owns checks, commit and sync. In phase c independently
-review the committed changes, verify the wrapper receipt and repeat
-the focused checks. Leave acceptance and closure to phase d.
+In phase d verify the wrapper's checked commit and main sync, then
+require passing local acceptance on the committed revision before closure.
 Repeat the local stage 67 audit with 9 and 57 when eligible.
 Remote CI is deferred by the owner until the promptset ends. Stages
 71 and 61 still need exact remote evidence.
