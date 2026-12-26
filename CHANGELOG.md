@@ -7,8 +7,10 @@ All notable changes are documented here. The format follows
 ## [Unreleased]
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
-covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, host
-consumers and simulated storage. The standalone firmware measurements
+covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
+scalar fields, host consumers and simulated storage. Scalar comparisons
+include simulated RV32 execution and an Xtensa S3 relocatable build.
+The standalone firmware measurements
 cover the earlier raw client and synthetic array test at stage 57.
 Template decoding, candidate package checks, remote CI,
 hardware tests, independent reader qualification and release remain open.
@@ -31,9 +33,9 @@ hardware tests, independent reader qualification and release remain open.
   identities with an exact bit limit. Convert all 32 Chr5 codes. A Basic
   letter outside A–Z gives a read warning and prevents a semantic write.
 
-- Compare two checksum-valid pages with different Chr5 codes in the
+- Compare three checksum-valid pages in the
   [offline inspector](examples/README.md#offline-inspector). The CLI reports
-  both raw codes. The separate identity API warns on a space.
+  raw Chr5 codes 18, 0 and 31. The separate identity API warns on space and @.
 
 - Replay the firmware example's synthetic page in the offline inspector.
   Compare the 74-bit prefix with the full payload and its opaque tail.

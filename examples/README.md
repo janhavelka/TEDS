@@ -140,7 +140,14 @@ python -c "from pathlib import Path; Path('build-tools/space.bin').open('xb').wr
 ./build-tools/teds_inspect inspect --source build-tools/space.bin --layout paged --edition Ieee1451_4_2004 --bits 74 --synthetic
 ```
 
-Both inspections return 0 with ID 37. Compare the raw `versionLetterCode`
+For a version letter with all five bits set, try this third page.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/at.bin').open('xb').write(bytes.fromhex('63 34 52 D1 E8 AB EF CD AB 94 B8') + bytes(21))"
+./build-tools/teds_inspect inspect --source build-tools/at.bin --layout paged --edition Ieee1451_4_2004 --bits 74 --synthetic
+```
+
+All three inspections return 0 with ID 37. Compare the raw `versionLetterCode`
 with a separate [Basic identity call](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity)
 on the mapped payload. Keep the checksum byte out of the logical input.
 
@@ -148,6 +155,13 @@ on the mapped payload. Keep the checksum byte out of the logical input.
 | --- | ---: | --- | --- |
 | `page.bin` | 18 | R, no warning | Writes the first 64 bits |
 | `space.bin` | 0 | Space, `versionLetterWarning` set | `OutOfRange` at bit 29, destination unchanged |
+| `at.bin` | 31 | @, `versionLetterWarning` set | `OutOfRange` at bit 29, destination unchanged |
+
+The field definition determines what five set bits mean. Code 31 is
+`@` in Chr5. A new Basic version letter must be A–Z. In a five-bit
+String5 count, 31 means 31 characters. In a five-bit UnInt property it
+means unused. The [internal scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types)
+require a known field type and offset. The inspector stops at the ID.
 
 Use the original capture for exact export. Neither call verifies the
 manufacturer's assignment or interprets the template body.

@@ -4,16 +4,113 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 1c02d76e3e1444a92def22525c0891038792b1db |
+| Revision | 6dd059d0197822d3150fa9f23d7861e0a2dbbbeb |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Reopened 2026-12-26. [Stage 74](prompt_74.md) adds an internal scalar
-binding and changes the [stage 4](prompt_4.md) regression digest.
-The prior audit excluded this delivery. Its results below are historical.
+### Scalar fields and raw consumers, phase b, 2026-12-26
+
+**Local verdict.** IEEE 1451.4-2004 now has internal readers and writers
+for individual [scalar fields](../format-baseline.md#scalar-types) at
+known offsets. The standalone Basic API handles ordinary identities.
+The CLI, projection, port and firmware examples still expose raw fields
+and stop before the first template body. No complete template, product,
+physical interface, independent editor exchange or release is qualified.
+
+The wrapper synchronized main at `6dd059d0`. The parent, three paths and
+title match request `20261226-144655`. Documentation receipt
+`20261226-145521-docs-105444` passed 7/7 over `9b074204`.
+[Stage 74 acceptance](prompt_74.md#phase-d-acceptance) covers that
+parent only. This phase tested the code at the revision above with the
+working example guide and changelog. Clean acceptance is pending.
+
+~~~verified-portions
+{
+  "target-sdk": {"result": "PASS", "path": "docs/reports/scalar-targets.md", "sha256": "c5279cc19f6528aefe0de65cfdc7d9296283c12a9aa57979da1336bbf3578bf7"}
+}
+~~~
+
+#### Scope after stage 74
+
+Rebuilt the [audit scope](index.md#audit-scope) in sequence order and
+validated it separately with `check_promptset.check_audit`. All 23
+[subject reports](index.md) have ancestor revisions and passing clean
+acceptance receipts at those revisions. Checked nested audit references
+and 31 current result digests, including both verified file portions of
+blocked [35](prompt_35.md). The other 53 subjects have no reports.
+Of 68–77 only 74 has evidence. No alternative or template handoff applies.
+
+Only two subjects differ from the [previous scope](https://github.com/janhavelka/TEDS/blob/26adb9cd9cdb15cbfd8f49ac3215fe1c9de00293/docs/reports/prompt_67.md).
+[4](prompt_4.md) refreshed the repository regression digest for scalar
+fixture and dependency checks. [74](prompt_74.md) adds the binding test
+and target record at `9b074204`. Compared the other [producer files](#reviewed-inputs)
+and [later additions](#current-scope) against their reviewed versions.
+The raw consumers and both Basic implementations are unchanged since
+the preceding audit. The [consumer matrix](../../tests/consumers.cmake)
+now rejects accidental binding linkage too.
+
+The following limits supersede earlier verdicts in this report.
+
+| Requirements | Tested operation and boundary |
+| --- | --- |
+| R002, R003, R007, R009, R014, R018, R020 | [Raw fields and prefix](#claim-boundaries) plus [ordinary Basic](#current-scope) in both identity directions. Raw codes survive. Only starts 17–16381 admit ordinary decoding. New letters require A–Z. No assignment check, alternate layout body or ISO mapping. |
+| R006, R008, R010 | [Field binding](prompt_74.md#scope-of-the-binding) reads and writes UnInt, Date, Single, ConRes, ConRelRes, list indices, Bit_Digit, fixed and counted text. Unit modes 0–3 convert both ways. Lookup and conversion are explicit. Signed controls, framing and descriptor bodies remain synthetic. No production scales, disputed properties, TDL compiler, calibration or record editing. |
+| R004, R005, R011, R012, R016, R017, R021–R023 | [Storage limits](#claim-boundaries) stand. Both offline page directions, combined register sum, bounded reads and simulated repeated captures only. No driver, lock detection, physical pairing, programming, multi-node or recovery verdict. |
+| R015, R019, R026, R027 | 15 publications, 11 edition tags, 43 coverage entries and 93 claims (21 regressions, three builds, four exclusions, 65 gaps). All 19 template ranges and 16 sensor budgets agree with the inventory. No branch in either direction. The [other editions and 20 common topics](prompt_55.md#edition-and-profile-exclusions) still lack codecs. |
+| R025, R028 | Original file export, bounded diff, projection lifetime and local and remote port examples. No named container, semantic projection, reduced-view writeback or calibration admission. |
+| R001, R013, R024 | Portable host archive, separate adapter, target comparisons below. Candidate packages, product limits, Class 1, Class 2 and multi-node evidence remain open. |
+
+#### Focused checks after stage 74
+
+Windows, Python 3.12.10 and MinGW GCC 15.1.0. Repeated the
+[host recipe](#focused-checks-and-consumer-substitutions) in a fresh
+`audit67-b-150706` with all ten unpacked core objects.
+
+| Minimum review | Observed result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Region faults, both simulated geometries, route and raw file tests, hard links and damaged exports passed. Replacement withheld publication. All 256 single-bit changes failed integrity. A balanced change passed with ID 38. MinGW lacked symlink support. |
+| [edition-verdict](prompt_55.md) | PASS. Projection and inspector tests, 98 grammar calls, 250 page and 75 logical limits, 256 IDs, three other selectors, 19 special starts, 40 edition refusals and 20 damaged pages matched. Repeated the [524,288 pairs](#reproduction) and [32-page replay](#basic-identity-review-phase-c-2026-12-26). |
+| [packaging](prompt_56.md) | PASS. `python -B tests/test_distribution.py --host DIR` passed archive negatives. All 54 members matched the working files byte for byte. This run's archive SHA-256 was `833c931f85a2fcf0b9a556afe0ef2247e5e6785037f47a7b12602b7f5bd93b58`. |
+| [consumer-handoff](prompt_60.md) | PASS. Four CLI prefixes and four mapping diagnostics agreed. Local and isolated remote examples rejected stale updates and kept port 2 usable. Rechecked SensorCore 142–145, FieldCore manifest and generator, and MachineCore ownership against the [product matrix](../consumer-integration.md#port-snapshot-readiness). No adoption result. |
+
+Checked 21 link maps and `nm -C --defined-only`. The [17 earlier selections](#reproduction)
+omit ScalarBinding. The binding test, Date and scale sweep, and counted
+text caller selected ScalarBinding, Scalar, BitStream, BasicIdentity
+and BasicTEDS. The three-page identity caller still uses no binding.
+A fourth new caller combined the field checks with `decodePage` and
+added StorageImage. Only region and route tests pulled in Region.
+The [source and layout substitutions](#focused-checks-and-consumer-substitutions)
+still use one raw layout, prefix parser and projection. The binding calls
+`decodeChr5` from BasicIdentity. No duplicate alphabet, production
+template table, SDK or chip library surfaced in these paths.
+
+- Ran all three [example pages](../../examples/README.md#offline-inspector)
+  through the CLI, exact export and separate identity calls. Replacing
+  bits 29–33 by 31 yields `@` and checksum `63` hex. The identity write
+  refused it at bit 29, field 2. All 150 alternate-edition calls refused
+  interpretation. In a separate 20-byte buffer, `1F` followed by 19 zeros
+  decoded as a String5 count of 31 with 31 spaces. Writing those codes
+  reproduced all 160 bits. The first five bits alone decoded as unused
+  UnInt. Only an explicit unused request wrote that pattern as a new value.
+- Ran the [direct scalar builds](../../tests/README.md#ieee-14514-2004-scalar-binding)
+  and [target replay](scalar-targets.md). SSE and x87 passed. Both
+  GCC 15.2.0 target hashes matched. Simulated RV32 returned zero at
+  `0x108000` with 1,629 cuts and no failures. The same newlib syscall
+  warnings apply. Xtensa S3 was a relocatable build only.
+- Repeated the [Date and midpoint checks](prompt_74.md#phase-d-acceptance)
+  against the unpacked core. All 131,072 Date cases and 432 scale writes
+  passed. The [endpoint](#phase-c-endpoint-review) and [signed error](#phase-d-signed-error-review)
+  probes passed in both math modes. Foundation, reader, boundary, section,
+  version, host runner and Doxygen 1.13.2 checks passed.
+- Rechecked both retained 50-file components, eight ESP-IDF links,
+  two S2 repeats and both Arduino S3 links. Ran the retained native
+  client. Sizes and stack bounds match [stage 57](embedded-resources.md)
+  for its inputs only. No current SDK application or board run.
+
+The earlier audit results below apply to their stated revisions.
 
 ### Basic identity and raw consumers, phase d, 2026-12-26
 
@@ -654,6 +751,48 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Scalar field review, phase b, 2026-12-26
+
+Two fresh read-only reviewers worked in parallel on `6dd059d0` including
+the changes since `26adb9cd`. The source review independently checked
+packing, fractions, binary32, calendar, text and unit expectations.
+Reproduced [Basic](../../tests/check_basic_vectors.py) and the
+[scalar worksheet](inputs/scalar-binding-v1.md#derivation-and-independent-reproduction)
+before running the callers. All 35 Basic rows and the five scalar groups
+(77 fields, 10 text, 15 rounding, 21 rejection and eight unit cases) matched.
+
+Reopened all 11 ledger editions with PyMuPDF 1.27.2.2 for internal
+review. Checked the 2004 imprint, the [Basic and page locators](#basic-identity-review-phase-b-2026-12-26),
+7.3.4, 7.4.5, 7.4.7, Tables 7–9 and 15–16 and the
+[D067 annex references](prompt_74.md#d067-field-review). StringN counts
+have no UnInt exception. Array maxima, multiplexer flags, function
+assignments and attached or system identity maxima remain pending.
+The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/) and
+correction search did not settle amendments. No redistribution rights
+or additional fixtures established.
+
+The consumer reviewer found stale source, test and package inventories.
+Confirmed against CMake, both manifests and the archive. Updated the
+[architecture](../architecture.md), [tooling guide](../tooling-plan.md),
+examples and changelog. Repeated the reviewer's caller with an explicit
+byte cast in its temporary bit packer for `-Wconversion`. All seven
+operations refused the ten alternate tags and Unspecified without
+changing outputs. For count widths 1–64, offsets 0–7, Chr5, ASCII and
+Unicode, try counts 0, 1, 3 and 7 when representable. Alternate maximum
+and zero codes over `A5` bytes. All 6,072 layouts and 374,724 shorter
+limits per direction passed. No implementation regression found.
+
+Read all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four MIT
+notices at the pins. AT21CS11 and TMP1x2 match local upstream
+`5ba8ab7c` and `9cd8afe8`. All four TMP11x files differ at `7dc47471`
+and the three OneWireEEPROM documents at `c4678cdd`. No peer code used.
+Reread [67](../prompts/67_final-independent-audit.md) against the working
+diff. `git diff --check` passed. The first eligibility check caught a
+missing target evidence entry in this partial report. Added the verified
+target record above. `python scripts/check_promptset.py --next` passed
+for 77 stages and selected 67. No stage 61 run exists to refresh.
+Remote CI remains deferred.
+
 ### Basic identity review, phase d, 2026-12-26
 
 Two fresh read-only reviewers inspected the integrated changes from
@@ -962,8 +1101,9 @@ do not cover every such input.
 
 ## Next action
 
-Include the new [scalar delivery](prompt_74.md) and refreshed stage 4
-digest in the next local review. Stage 35 still has two verified portions.
+Independently review this checkpoint in phase c. Rebuild the four checks
+and scope on the committed tree. Include the current reports for 4 and 74
+and both file portions of 35. Publish the scope only after clean acceptance.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
@@ -977,7 +1117,9 @@ Recheck affected consumers in producer order and rebuild the
   identity only. Recheck 43, 54, 55, 57 and 60 when binding semantic
   fields, including warnings and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
-  Worksheet v1 covers 10 alone. Supply independent vectors for 74–76 and 14. Test each
+  The Basic and scalar worksheets cover 10 and 74 only. For 75 freeze
+  independent selector, termination, tail and truncation expectations.
+  Supply separate runtime and audit vectors for 76 and 14. Test each
   definition alone and omitted, both directions per branch. Include
   reviewed TDL files for 23–24.
   Recheck 18, 22, 30 and 31–34. For 35 supply the named specification

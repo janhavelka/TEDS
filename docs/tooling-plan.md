@@ -27,8 +27,13 @@ does not change a single-configuration generator's build type.
 
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
-  It runs the foundation, reader, projection, boundary, scalar, section and descriptor programs and, for native
-  builds, [host files](../tests/test_raw_file.cpp), both port examples,
+  It runs foundation, [identity](../tests/test_identity.cpp), reader,
+  projection, boundary, scalar, section, descriptor and
+  [embedded example](../tests/test_embedded.cpp) tests. Native builds add
+  the [Basic worksheet check](../tests/check_basic_vectors.py),
+  [scalar binding tests](../tests/test_scalar_binding.cpp) with
+  [generated inputs](../tests/scalar_vectors.py),
+  [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the
   [consumer matrix](../tests/consumers.cmake). Enabling the adapter adds
@@ -57,8 +62,9 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar, Sections, Descriptor, BasicTEDS,
-StorageImage, ReadSource and Prefix in `src` (all `.cpp`). Include
+to the library's `include` and `TEDS_SOURCES` to BitStream, Scalar,
+ScalarBinding, Sections, Descriptor, BasicTEDS, BasicIdentity, StorageImage,
+ReadSource and Prefix in `src` (all `.cpp`). Include
 `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
@@ -112,7 +118,8 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selected 50 paths at `05ee1e3e`. [package_inventory](../scripts/check_promptset.py)
+D055 selects 54 paths with the Basic identity and scalar binding sources.
+[`package_inventory`](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
 after excluding `**/*`. The two manifests give the full path lists.
@@ -122,7 +129,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ including Version.h and Projection.h | 10 |
-| Eight portable sources and internal Scalar.h, Sections.h and Descriptor.h under src/ | 11 |
+| Ten portable sources and internal BasicLayout.h, Descriptor.h, Scalar.h, ScalarBinding.h and Sections.h under src/ | 15 |
 | Under examples/ — README.md, host/{basic.cpp,inspect.cpp,RawFile.cpp,RawFile.h}, consumer/CMakeLists.txt, consumer/platformio.ini, consumer/src/{InspectExample.h,main.cpp}, esp-idf/CMakeLists.txt and esp-idf/main/{CMakeLists.txt,main.cpp} | 12 |
 | Port examples under examples/port/ — local.cpp, Owner.cpp, Owner.h, remote.cpp and Remote.h | 5 |
 | Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
@@ -171,12 +178,13 @@ These jobs use runner tools without exact compiler version pins.
   Root registration uses the shared sources and include root, then returns
   before native targets. Build esp32s2, esp32s3, esp32p4 and esp32s31 separately.
 
-The [local inventory](reports/prompt_2.md#distribution-and-target-limits)
-found both pinned platforms, the managed Core and the IDF checkout.
-PlatformIO needs access to its SPDX list and IDF activation needs access
-to esp-clangd. The component passed a separate native build. Local target
-builds remain open. See the [CI results](reports/prompt_2.md#phase-c-ci-results)
-for the reviewed commit.
+The [stage 2 inventory and CI results](reports/prompt_2.md#phase-c-ci-results)
+cover the original selection. [Stage 57](reports/embedded-resources.md)
+measured standalone links with the earlier 50-file inventory.
+[Stage 74](reports/scalar-targets.md) compared scalar vectors in a
+simulated RV32 program and compiled an Xtensa S3 relocatable object.
+Repeat the SDK package and client checks on the
+[candidate revision](prompts/71_platformio-distribution.md).
 
 An SDK link proves a build for that selection. Deployment, real transport,
 interoperability and calibration admission require separate evidence.
