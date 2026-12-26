@@ -410,6 +410,47 @@ void resources() {
     CHECK(near.run(near.test.bits, Status::OutOfRange).bitOffset == 73);
 }
 
+void enumeration() {
+    current = "enumeration lookup";
+    // At 64, selector 1, ID 5 in three bits, index 3 in two bits, then 3/1.
+    // The suffix is 1 + 4*5 + 32*3 + 128*7. No identity registration implied.
+    limit = 74;
+    constexpr std::array<std::uint8_t, 10> image{17, 0, 0, 32, 0, 0, 0, 0, 0xf5, 3};
+    constexpr std::uint32_t names[]{11, 12, 13, 14};
+    const Field field{Op::Stored, 0};
+    auto type = runtime::type({Kind::Enumeration, 2});
+    const Descriptor def{1, {edition, 17, 5}, Origin::Reviewed, 1, {digest, 32},
+                         {&field, 1}, {&type, 1}, {units, 1}, 3};
+    const runtime::Record record{edition, {&def, 1}, {{image.data(), image.size()}, limit}, {2, 7}};
+    Code code{};
+    const Workspace work{{&code, 1}, 1};
+    const selectors::Request header{1, 17, 5};
+    Value value{0, Request::Unsigned, 3};
+    const runtime::Values body{&value, 1};
+    for (std::size_t n = 0; n <= 4; ++n) {
+        type.meanings = {n ? names : nullptr, n};
+        for (bool partial : {false, true}) {
+            Results r;
+            CHECK(r.run(record, work, r.slots(), partial).status == Status::Ok);
+            CHECK(r.out.complete && r.out.fields.size == 1 && r.values[0].value.raw == 3);
+            CHECK(r.values[0].validity == (n == 4 ? Validity::Numeric : Validity::UnknownEnum));
+            if (n == 4) CHECK(r.values[0].meaning == 14);
+        }
+        for (auto request : {Request::Unsigned, Request::Retained}) {
+            value.request = request;
+            std::array<std::uint8_t, 10> scratch{}, output{};
+            const auto prior = output;
+            const auto result = runtime::encode(edition, record.table, {17, 0, 1, 0, 0},
+                {&header, 1}, {&body, 1}, {}, record.limits, work, {scratch.data(), scratch.size()},
+                {output.data(), output.size()}, limit);
+            if (request == Request::Unsigned && n < 4) {
+                CHECK(result.status == Status::OutOfRange && result.bitOffset == 69 && result.index == 0);
+                CHECK(output == prior);
+            } else CHECK(result.status == Status::Ok && output == image);
+        }
+    }
+}
+
 void validation() {
     current = "admission";
     const auto& test = cases[0];
@@ -505,5 +546,6 @@ int main() {
     }
     CHECK(cuts == 1075);
     resources();
+    enumeration();
     validation();
 }

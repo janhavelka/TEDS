@@ -240,6 +240,9 @@ and framing limits. Supply separate descriptor scratch and work per pass.
 Use `runtime::type` with the reviewed scalar kind, width, unit index and
 scale. Select `Control` only for raw counts or selections whose full code
 space is defined by the control. Keep disputed UnInt ranges pending.
+An explicit enumeration with no matching entry, even in an empty list,
+retains its raw code with `UnknownEnum`. Only a mapped code can be
+requested as a new enumeration value.
 Every property carries its own access role. Treat omitted, ID, Cal and
 Usr as descriptive metadata. Do not infer editing rights.
 
@@ -272,6 +275,12 @@ text and the exact bit limit. The writer validates the current requests
 on every call, even after sizing. It commits once after closure and fill.
 Only staging bytes and workspace may change on failure. All input spans
 must remain immutable and disjoint from writable storage.
+
+The generic and bound entry points share the Descriptor archive member.
+On a static link without section elimination, selecting the generic
+traversal can also pull in the IEEE selector, identity and scalar rules.
+The public prefix path needs none of those operations. Check the actual
+map when budgeting a client.
 
 ### Definition and resource limits
 

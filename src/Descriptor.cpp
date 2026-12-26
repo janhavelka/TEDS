@@ -229,8 +229,11 @@ Status prepare(scalar::Field type, const Value& value, scalar::Scalar& result) n
 Validity classify(const Type& type, const scalar::Scalar& value, std::uint32_t& meaning) noexcept {
     if (value.state == scalar::State::Excluded) return Validity::Excluded;
     if (value.state == scalar::State::NonFinite) return Validity::NonFinite;
-    if (type.meanings.size && scalar::lookup(value.raw, type.meanings.data, type.meanings.size,
-                                              meaning) != Status::Ok) return Validity::UnknownEnum;
+    // A bound enumeration still needs a meaning when its list is empty.
+    const bool enumeration = type.ieee.width && type.ieee.kind == binding::Kind::Enumeration;
+    if ((enumeration || type.meanings.size) &&
+        scalar::lookup(value.raw, type.meanings.data, type.meanings.size, meaning) != Status::Ok)
+        return Validity::UnknownEnum;
     if (value.raw < type.minimum || value.raw > type.maximum) return Validity::OutsideRange;
     return Validity::Numeric;
 }

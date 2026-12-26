@@ -11,6 +11,12 @@
 
 ## Evidence
 
+### Runtime audit
+
+Rechecking the runtime and consumers over `f4382389`. Two independent
+probes exposed the empty enumeration case. See the [regression](../../tests/test_runtime_binding.cpp)
+and [stage 76 retest](prompt_76.md#enumeration-retest-on-2026-12-26).
+
 Reopened 2026-12-26 for [runtime traversal](prompt_76.md) and the
 [stage 4 evidence regression](prompt_4.md). The [previous audit scope](https://github.com/janhavelka/TEDS/blob/b19da1a47f5f24fdbf66c6fd2e76b4cb30dba262/docs/reports/prompt_67.md)
 and dated results below cover the subset through stage 75 only.

@@ -6,17 +6,20 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-The previous [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
-scalar fields, selector framing with mock bodies, host consumers and
-simulated storage. Scalar comparisons
-include simulated RV32 execution and an Xtensa S3 relocatable build.
-The standalone firmware measurements
-cover the earlier raw client and synthetic array test at stage 57.
-The expanded audit, production template decoding, candidate package checks, remote CI,
-hardware tests, independent reader qualification and release remain open.
+scalar fields and record traversal with test definitions, host consumers
+and simulated storage. The standalone firmware measurements cover earlier
+raw and synthetic clients. The RV32 simulation and relocatable Xtensa S3
+build cover earlier scalar work. Production templates, candidate package
+and target verification, remote CI, hardware tests, independent editor
+exchange and release remain open.
 
 ### Fixed
+
+- Report an unknown enumeration when a bound property has no matching
+  meaning, including an empty list. Preserve its raw index for unchanged
+  export. Reject a new unmapped index before committing output.
 
 - Preserve finite geometric field values when the unscaled power exceeds
   double range. Correct false acceptance and rejection near the largest

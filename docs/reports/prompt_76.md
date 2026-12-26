@@ -13,9 +13,20 @@
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_runtime_binding.cpp", "sha256": "cd690d1b2ead6fe288f7247f86e9f7ab7fab8f59740281b1d459f1374c2062ee"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_runtime_binding.cpp", "sha256": "672b0a5115f5458483eaae7b48018293a117457399e2f525c8afc6819f28f738"}
 }
 ~~~
+
+### Enumeration retest on 2026-12-26
+
+[Stage 67](prompt_67.md#runtime-audit) found a missing unknown state
+when an explicit enumeration had zero meanings. Reproduced on
+`f4382389` and refreshed the test digest above after the corrected
+caller passed. Raw index 3 needs at least four entries. For zero
+through three entries, keep the index as unknown, allow a retained
+write and reject a new index 3 at bit 69. The original worksheet
+and acceptance revision below remain historical. See the audit for
+the tested correction and complete rerun.
 
 ### Local acceptance on 2026-12-26
 

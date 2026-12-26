@@ -22,7 +22,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [Basic identity](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity) | Classify the 2004 node start, decode ordinary fields with a Chr5 warning, or write a checked 64-bit identity. Assignment and authenticity require external evidence. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
 | Develop template codecs | Internal [record traversal](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#bound-records) applies [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) and selector framing to caller-supplied definitions. Tests cover inspection, complete decode and writes. Production definitions remain open. |
-| Decode complete templates, IEEE 1451.0 or other editions | Research and planned codecs. No conformance claim. |
+| Decode production templates, IEEE 1451.0 or other editions | Research and planned codecs. The [paired example](https://github.com/janhavelka/TEDS/blob/main/examples/README.md#same-prefix-different-template-result) shows how a successful prefix inspection can hide a malformed body. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
 
 ## Implementation plan

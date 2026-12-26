@@ -1738,7 +1738,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "7779f06a586d139e66945ce3f3d67e14ff03558b9c84a3c3c8a8452f14f46321"
+      "review_sha256": "2cb379278f650b3cb28e1aec2a7bb7b83140949c93298fc57f7cc0f378e1d19c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1875,7 +1875,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "1632cb15da576f20713a05f845e08961805774f1e205813cfca6fa52e0301039"
+      "review_sha256": "3939d597bb8455572dea57849e014dc5379b6e95075919aeb171e6a179f0b3fd"
     },
     {
       "edition": "Ieee1451_4_2004",

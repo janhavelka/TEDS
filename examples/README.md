@@ -25,7 +25,9 @@ and raw codes provide no authenticated identity or calibration.
 
 The [target measurements](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_57.md)
 compare this raw client with a separate synthetic array test from the
-checkout. Only the test selects the internal descriptor runtime.
+checkout. Only the test selects the internal descriptor runtime. Those
+measurements predate the bound traversal. Rebuild before using them to
+size a current client.
 
 The Basic and shared inspection examples accept only `Status::Ok` before
 using a result. If replacing those checks with exhaustive switches, include
@@ -181,6 +183,29 @@ result validates the body. Only the internal framing test supplies a
 known 96-bit body length for this example. It skips directly to bit 170
 and checks the three closing bits. Without that length it stops at 74,
 even though some body bits look like another header.
+
+### Same prefix, different template result
+
+The [runtime worksheet](https://github.com/janhavelka/TEDS/blob/main/docs/reports/inputs/runtime-binding-v1.md)
+has two synthetic 121-bit records that differ only in the two-bit mode
+at bits 97 and 98. Use fresh file names in the existing build directory.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/pair.bin').open('xb').write(bytes.fromhex('D2 C4 F9 16 B5 3A B5 94 4D EE C8 36 F3 A5 E1 01'))"
+python -c "from pathlib import Path; Path('build-tools/second.bin').open('xb').write(bytes.fromhex('D2 C4 F9 16 B5 3A B5 94 4D EE C8 36 F5 A5 E1 01'))"
+./build-tools/teds_inspect inspect --source build-tools/pair.bin --layout logical --edition Ieee1451_4_2004 --bits 121 --synthetic
+./build-tools/teds_inspect inspect --source build-tools/second.bin --layout logical --edition Ieee1451_4_2004 --bits 121 --synthetic
+```
+
+Both commands exit 4. Selector 1 stops the public prefix at bit 66,
+leaving 55 uninspected bits. The internal test supplies a five-bit ID
+width and a definition for owner 1234 and ID 19. With that definition,
+`pair` closes at 121. In `second`, the invalid mode at 97 rejects the
+section starting at 90. Inspection retains the first section. Complete
+decode leaves the caller's outputs unchanged. The inspector has no
+such catalogue and cannot distinguish those two body outcomes.
+
+### Keeping the original
 
 With your own complete simple-page dump, choose a fresh backup name.
 
