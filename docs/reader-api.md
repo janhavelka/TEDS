@@ -350,6 +350,8 @@ descriptor. With 74 bits and a complete IEEE ID it still needs a body
 definition or a verified extent to advance. The internal
 [record traversal](architecture.md#bound-records) can apply caller-supplied
 definitions. It adds no template lookup to the public prefix calls.
+Use [the bridge API](templates.md#bridge-sensor) for a complete 2004
+record with one Template 33.
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
 byte contains padding. After the edition and data pointer checks, a count

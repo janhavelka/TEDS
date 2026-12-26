@@ -11,7 +11,7 @@ covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, internal
 scalar fields and record traversal with test definitions, host consumers
 and simulated storage. The standalone firmware measurements cover earlier
 raw and synthetic clients. The [mixed-mode audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_14.md)
-checks common traversal with independent inputs. Production templates, candidate package
+checks common traversal with independent inputs. The other 18 templates, candidate package
 and target verification, remote CI, hardware tests, independent editor
 exchange and release remain open.
 
@@ -33,10 +33,15 @@ exchange and release remain open.
 
 ### Added
 
+- Measure, write and read a complete IEEE 1451.4-2004 [bridge load cell](examples/README.md#bridge-load-cell).
+  Template 33 uses one reviewed descriptor for all three electrical precisions,
+  all physical measurands and quarter, half and full bridges. The reader keeps
+  the original logical image. Independent editor and bench evidence remain open.
+
 - Internal IEEE 1451.4-2004 record operations connect Basic, selectors,
   scalar fields and the descriptor traversal. Inspection retains earlier
   valid sections on failure. Complete decode and writes are transactional.
-  The test catalogue supplies the definitions.
+  Tests also supply isolated definitions.
 
 - Compare the inspector's 74-bit stop with the 173-bit synthetic record
   in the [offline example](examples/README.md#offline-inspector). The
@@ -49,7 +54,7 @@ exchange and release remain open.
 
 - Bind internal IEEE 1451.4-2004 numeric, enumeration and text fields.
   Keep raw codes for export, report rounding in field units and convert
-  quantity and ratio units explicitly. Template traversal remains open.
+  quantity and ratio units explicitly.
 
 - Classify IEEE 1451.4-2004 Basic selectors and read or write ordinary
   identities with an exact bit limit. Convert all 32 Chr5 codes. A Basic

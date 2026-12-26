@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "2dd06640bea7507fb54771294417d00a64e368667697a72673ff7ddc43519dd8"
+      "review_sha256": "f3e262adda449ad7aa800e2704cf9bf398294fb6e778f24cb7e52dbda7927a9d"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "5febb68d31e91a789d4ae33055738af83ab9db405c96b435ef44df8d967304bc"
+      "review_sha256": "b2081b96c0d638401972abfbf8ccb0e48acb7ce8d970f29101cb8cdcb44c50a8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "017c65b2fb9ae6c7beb3e132a08d773c57f3926fc13dd52cf81008cbfe75a778"
+      "review_sha256": "4d48bd9618effb5f881c280651b02d9648c198456f00f543c3a3295adf87b251"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "25a25e49ff5b0e71e2e65c26c0dff29454e713cc28fd4dbdb3ef84924cbf20a4"
+      "review_sha256": "4311d15111b4a1730a74e3dad1481f6dfe479b167f0af291bffc9d8df2c569d2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b030402b14c52943e6f164b7e970bba482ab87ca7ac552e8a1e59a1afd774b3a"
+      "review_sha256": "a384a412323ef2628e74699b0f9b637c14f65997a2850644f1213db5724579f4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2197,15 +2197,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region and remote clients.",
-        "expected": "Seven clients run with the selected definitions. The standalone receiver needs neither library.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge and remote clients.",
+        "expected": "Eight clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
         "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "e6ced785f1f2980737d987f20a7854f2f13410a3d1ad86ba3b33189faf847157"
+      "review_sha256": "12ad5ff5df4468cce2db1a20d74ac01c25754c73b0aaa83293ea6a3dc56c0f1f"
     },
     {
       "edition": "project",

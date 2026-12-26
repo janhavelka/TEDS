@@ -21,8 +21,9 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
 | Read or write a [Basic identity](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity) | Classify the 2004 node start, decode ordinary fields with a Chr5 warning, or write a checked 64-bit identity. Assignment and authenticity require external evidence. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
-| Develop template codecs | Internal [record traversal](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#bound-records) applies [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) and selector framing to caller-supplied definitions. Tests cover inspection, complete decode and writes. Production definitions remain open. |
-| Decode production templates, IEEE 1451.0 or other editions | Research and planned codecs. The [paired example](https://github.com/janhavelka/TEDS/blob/main/examples/README.md#same-prefix-different-template-result) shows how a successful prefix inspection can hide a malformed body. No conformance claim. |
+| Read or write a [bridge sensor](examples/README.md#bridge-load-cell) | Measure, encode and decode one IEEE 1451.4-2004 Template 33 record from Basic through closure. Includes all 46 physical choices and all three output precisions. |
+| Develop template codecs | Internal [record traversal](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#bound-records) applies [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) and selector framing to caller-supplied definitions. Tests cover inspection, complete decode and writes. |
+| Decode other templates, IEEE 1451.0 or other editions | Research and planned codecs. The [paired example](https://github.com/janhavelka/TEDS/blob/main/examples/README.md#same-prefix-different-template-result) shows how a successful prefix inspection can hide a malformed body. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
 
 ## Implementation plan
@@ -59,7 +60,7 @@ physical port, lifetime, access policy and calibration decision.
 The [template inventory](https://github.com/janhavelka/TEDS/blob/main/data/templates-1451-4-2004.json) indexes the 16 sensor
 and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
 Additional registrations and manufacturer templates require separate review.
-These entries describe planned codecs. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
+Template 33 is implemented. The other 18 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
 for clause locators, test expectations and gaps. The [guide](https://github.com/janhavelka/TEDS/blob/main/docs/reports/evidence-register.md)

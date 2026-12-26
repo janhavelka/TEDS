@@ -175,7 +175,7 @@ def inventory_headers(docs):
             docs[RECORDS]["edition_tag"] == COMMON, "wrong inventory edition")
     for path, group, allowed in (
             (TEMPLATES, "templates", "id name kind annex_a_table public_summary_max_bits "
-             "annex_a_min_bits annex_a_max_bits review_focus status evidence"),
+             "annex_a_min_bits annex_a_max_bits review_focus status evidence implementation"),
             (RECORDS, "topics", "id name group source review status evidence"),
             ("data/coverage.json", "entries", "id status test implementation inventory evidence"),
             ("data/standards.json", "entries", "publication source role edition_tag full_codec scope")):
@@ -256,10 +256,20 @@ def review_digests(root, docs, handoffs):
         else:
             require(t.get("evidence") == f"docs/reports/prompt_{owners[n]}.md",
                     f"wrong template evidence {n}")
+        if t["status"] == "implemented":
+            code = t.get("implementation")
+            require(isinstance(code, list) and code
+                    and all(isinstance(p, str) and p.endswith((".h", ".cpp")) for p in code)
+                    and len(code) == len(set(code)), f"invalid template implementation {n}")
+        else:
+            require("implementation" not in t, f"unexpected template implementation {n}")
     states = {t["status"] for t in templates.values()}
     summary = "planned" if states == {"planned"} else (
         "implemented" if states == {"implemented"} else "partial")
     require(manifest["all_codecs_status"] == summary, "template summary disagrees with entries")
+    # Even all 19 codecs leave the TDL and private-definition gaps open.
+    expected = "partial" if "implemented" in states else "planned"
+    require(coverage["tdl-and-all-templates"]["status"] == expected, "wrong template coverage status")
     topics = {t["id"]: t for t in docs[RECORDS]["topics"]}
     require(len(topics) == len(docs[RECORDS]["topics"])
             and topics.keys() == set().union(*RECORD_TOPICS.values()),
@@ -347,6 +357,8 @@ def review_digests(root, docs, handoffs):
                         and vector["fixture"] == proof["fixture"], f"wrong handoff {key}")
                 pin(proof["fixture"], ("tests/", "data/fixtures/"))
                 require(files[proof["fixture"]] == proof["sha256"], f"stale fixture {key}")
+                for path in entry["implementation"]:
+                    pin(path, ("src/", "include/"))
                 members.add(member)
                 inventory.append(proof)
             else:

@@ -8,8 +8,10 @@ IEEE 1451.4-2004. It reported the same template body lengths for
 ISO/IEC/IEEE 21451-4:2010. The [catalogue](teds-standards-catalog.md)
 records differences between the publications. Sharing codec operations
 requires [paired tests](prompts/38_iso-mixed-mode.md).
-These figures are planning estimates. Full record encoding and physical
-qualification remain pending.
+The [bridge example](../examples/README.md#bridge-load-cell) and
+[tests](../tests/test_bridge_33.cpp) verify the three single-bridge records
+at 278, 294 and 320 bits through closure. Other combinations are planning
+estimates. Physical qualification remains pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
 

@@ -7,6 +7,29 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+## Bridge load cell
+
+Build the [offline example](host/bridge.cpp) from the package or checkout.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_bridge_example
+./build/teds_bridge_example
+~~~
+
+For multi-configuration builds run the executable in the Release subdirectory.
+The worksheet cell uses a synthetic Basic identity, newtons, a full bridge and
+25 nV/V steps. Expect 217 body bits and 294 bits through closure. Full scale
+is 1000 N at 0.002000025 V/V. The record reports a nominal 5 V and a range
+of 2.5 to 10 V. The example performs no device operations.
+
+Use [Bridge33.h](../include/TEDS/Bridge33.h) with the explicit 2004 tag.
+Supply disjoint staging and destination buffers and the precise bit limit.
+A fresh write clears the remaining user area within that limit. Keep the
+original bytes for unchanged export. The example uses a host stack. The RV32
+simulator observed 9184 bytes through entry to the print call. Measure your
+own build before using these calls on a constrained task stack.
+
 ## Bounded firmware inspection
 
 The direct input borrows ten logical bytes. The simulated source also

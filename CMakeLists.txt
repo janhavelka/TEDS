@@ -139,6 +139,15 @@ if(TEDS_BUILD_TESTS)
             add_test(NAME teds_storage_routes COMMAND teds_storage_routes)
         endif()
         find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+        set(bridge_vectors "${CMAKE_CURRENT_BINARY_DIR}/bridge_vectors.inc")
+        add_custom_command(OUTPUT "${bridge_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_bridge_vectors.py"
+                    "${bridge_vectors}"
+            DEPENDS tests/check_bridge_vectors.py tests/fixtures/bridge-33-v1.json VERBATIM)
+        add_executable(teds_bridge_tests tests/test_bridge_33.cpp "${bridge_vectors}")
+        target_include_directories(teds_bridge_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_bridge_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_bridge_33 COMMAND teds_bridge_tests)
         set(scalar_vectors "${CMAKE_CURRENT_BINARY_DIR}/scalar_vectors.inc")
         add_custom_command(OUTPUT "${scalar_vectors}"
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/scalar_vectors.py"
@@ -189,6 +198,11 @@ if(TEDS_BUILD_TESTS)
     endif()
 endif()
 if(TEDS_BUILD_EXAMPLES)
+    add_executable(teds_bridge_example examples/host/bridge.cpp)
+    target_link_libraries(teds_bridge_example PRIVATE TEDS::teds)
+    if(TEDS_BUILD_TESTS)
+        add_test(NAME teds_bridge_example COMMAND teds_bridge_example)
+    endif()
     add_executable(teds_basic_example examples/host/basic.cpp)
     target_link_libraries(teds_basic_example PRIVATE TEDS::teds)
 endif()

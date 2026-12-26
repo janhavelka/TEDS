@@ -86,6 +86,9 @@ def check_inventories(base):
         refs = docs[REGISTER]["references"]
         manifest = docs[TEMPLATES]
         manifest["all_codecs_status"] = state
+        catalogue = next(e for e in docs["data/coverage.json"]["entries"]
+                         if e["id"] == "tdl-and-all-templates")
+        catalogue["status"] = "partial" if first else "planned"
         topics = docs[RECORDS]["topics"]
         for topic in topics:
             topic.pop("evidence", None)
@@ -121,6 +124,7 @@ def check_inventories(base):
         for t in manifest["templates"]:
             n = t["id"]
             t.pop("evidence", None)
+            t.pop("implementation", None)
             t["status"] = "planned"
             row = dict(edition="Ieee1451_4_2004", role=t["kind"], direction="review",
                        feature=f"template-{n}", branch="pending", coverage="tdl-and-all-templates",
@@ -132,7 +136,10 @@ def check_inventories(base):
                     t.update(status="partial", evidence=f"docs/reports/prompt_{owner[n]}.md")
                 rows.append(row)
                 continue
-            t.update(status="implemented", evidence=f"docs/reports/prompt_{owner[n]}.md")
+            source = f"src/Synthetic{n}.cpp"
+            (base / source).write_bytes(b"// Synthetic template source\n")
+            t.update(status="implemented", evidence=f"docs/reports/prompt_{owner[n]}.md",
+                     implementation=[source])
             for direction in ("decode", "encode"):
                 key = (n, "case-0", direction)
                 proofs[key] = dict(template=n, branch="case-0", direction=direction,
@@ -153,6 +160,25 @@ def check_inventories(base):
             obj[field] = old
 
         change(manifest, "all_codecs_status", wrong_summary(state), "template summary disagrees")
+        change(catalogue, "status", "planned" if first else "partial", "wrong template coverage status")
+        change(catalogue, "status", "implemented", "wrong template coverage status")
+        entry31 = next(t for t in manifest["templates"] if t["id"] == 31)
+        if first:
+            paths = entry31["implementation"]
+            for bad in ([], paths * 2, [fixture]):
+                change(entry31, "implementation", bad, "invalid template implementation")
+            change(entry31, "implementation", ["tests/other.cpp"], "invalid evidence path")
+            source = base / paths[0]
+            saved = source.read_bytes()
+            source.write_bytes(saved + b"// Changed\n")
+            stale_only({"template-31"})
+            source.unlink()
+            rejected("missing evidence")
+            source.write_bytes(saved)
+        else:
+            entry31["implementation"] = ["src/Synthetic31.cpp"]
+            rejected("unexpected template implementation")
+            del entry31["implementation"]
         topic = promotion_target(topics)
         backup = topic.copy()
         promote_without_evidence(topic)
@@ -571,6 +597,8 @@ def main():
             return next(row for row in doc["entries"] if row["id"] == "bit-io")
 
         reject_json("data/coverage.json", lambda d: bit_io(d).update(status="certified"),
+                    "unknown coverage status")
+        reject_json("data/coverage.json", lambda d: bit_io(d).update(status="partial"),
                     "unknown coverage status")
         reject_json("data/coverage.json", lambda d: bit_io(d).update(test="../outside"),
                     "coverage target missing")

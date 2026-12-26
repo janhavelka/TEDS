@@ -230,7 +230,10 @@ use mock definitions. Stage 76 connects the descriptor runtime.
 [Descriptor v1](../src/Descriptor.h) and [its traversal](../src/Descriptor.cpp)
 are the internal body interface. The [generic](../tests/test_descriptor.cpp)
 and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
-No production template or TDL parser ships here.
+[Template 33](templates.md#bridge-sensor) supplies the first reviewed
+production body. Its [public API](../include/TEDS/Bridge33.h) projects one
+complete record from the same internal result. Only the selected bridge
+archive member references its table. There is no TDL parser.
 
 ### Bound records
 

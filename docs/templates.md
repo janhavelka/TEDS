@@ -8,8 +8,8 @@ Tables A.2–A.21 summarize each template and A.5 lists each one in TDL. The
 public [IEEE template tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf)
 (Table 2 and the following summary tables) prints the same maxima for the
 twelve sensor templates it covers. The names below follow Table A.1 with
-abbreviations expanded. No template codec is included; all 19 IDs are
-planned. This baseline does not close the registry.
+abbreviations expanded. [Bridge sensor](#bridge-sensor) is implemented
+for the 2004 edition. The remaining 18 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -70,3 +70,49 @@ encoding, units, access category, physical range, constant fields, array
 counts, validity constraints and golden fixtures. Test every branch and
 ensure that unknown content can be exported unchanged. Never encode a
 partial definition as if it were the full standard.
+
+Each implemented member lists the
+production paths in `implementation`. The register pins their bytes with
+the report, test and independent fixture for each branch and direction.
+The combined template and TDL coverage stays partial while TDL remains
+open.
+
+## Bridge sensor
+
+[Bridge33.h](../include/TEDS/Bridge33.h) accepts an ordinary Basic identity
+and one IEEE Template 33. See the [offline caller](../examples/host/bridge.cpp)
+and [branch evidence](reports/prompt_15.md). Only `Ieee1451_4_2004` is enabled.
+The [definition](../src/Bridge33.h) follows A.5 pp. 215–223. A.10 summarizes
+the fields. The A.2 example mixes different templates and supplies no vector.
+
+| Precision | Each electrical endpoint | Body bits | With ID | Through closure |
+| --- | --- | ---: | ---: | ---: |
+| Case 0 | −1 to 1.046 V/V in 0.001 steps | 201 | 209 | 278 |
+| Case 1 | −0.00655 to 0.00655715 V/V in 25 nV/V steps | 217 | 225 | 294 |
+| Case 2 | Binary32 V/V | 243 | 251 | 320 |
+
+Use the [unit index](../src/Bridge33.h) for physical codes 0–45. Both
+physical endpoints are binary32. Code 28 has conflicting caption and
+property units. Both properties and Table A.22 give kg/m³ (D081).
+No physical conversion is applied. Physical codes 46–63 and precision
+3 fail at the control. Bridge code 3 has a known width and no meaning.
+The reader reports it as unknown. A fresh request must select 0, 1 or 2.
+
+The descriptor uses integral mV/V, nV/V, tenths of an ohm and tenths
+of a volt for constant resolution. The API returns V/V, ohms and volts.
+For nearest-even rounding compare the decoded endpoints in those public
+units. To obtain signed error subtract the request from the decoded value.
+Response time uses 1 µs × 1.292^code. Empty numeric optionals represent
+the all-ones value. Other nonfinite Single payloads project to an engaged
+NaN. Recover every original bit from the borrowed image. Three Chr5
+initials occupy all 15 bits, including spaces and @. No field disappears
+when a value is unused. Constants occupy zero bits. No access role grants
+permission to write, energize or calibrate.
+
+`measureBridge33` validates the request. `encodeBridge33` writes fresh
+data and clears user bits up to the supplied limit. `decodeBridge33`
+requires a complete record and returns the end of closure separately
+from the final user area. Keep the original for unchanged export. The
+offline calls use fixed stack storage for 116 scratch entries, with
+20 occurrences, two paths and two sections on decode. See the
+[measured cost](../examples/README.md#bridge-load-cell) before target use.
