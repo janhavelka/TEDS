@@ -112,6 +112,20 @@ commands and the remote CI batching rules.
   interoperability. Do not create dummy tests or count self-roundtrip as
   independent evidence. No hardware claim from a host build.
 
+## Standards and technical references
+
+The owner authorizes agents to find, read and download standards and
+specifications from the owner's accessible Google Drive, local files and
+online sources without further approval. For internal project work, agents
+may unpack, convert, OCR, annotate and compare copies and extract text,
+tables, figures and technical facts. Preserve originals and follow source
+terms. Keep restricted material and private links out of Git and uploads.
+
+Verify the edition and amendments. Cite relevant clauses or tables in
+original notes. Do not purchase material, bypass access controls or
+redistribute restricted content. Record unavailable inputs and continue
+independent work.
+
 ## Commit and pull request attribution
 
 Credit human contributors for their work. Omit AI co-author trailers, AI-generated
