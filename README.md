@@ -15,6 +15,7 @@ ESP-IDF and PlatformIO examples.
 | Work with files on a host | [RawFile](examples/host/RawFile.h) reads bounded physical or logical input and exports exact originals. Unknown containers stay opaque. |
 | Inspect files from the command line | [teds_inspect](examples/README.md#offline-inspector) reports raw prefix fields and diagnostics as JSON, compares bits and exports a new file. |
 | Share a read-only record | [RecordProjection](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#read-only-projection) checks the owner's capture revision and retains the complete original alongside the raw inspection range. |
+| Associate metadata with a port | [Host examples](examples/README.md#port-snapshots) share one observation across channels, reject stale samples and check copied display updates in a standalone receiver. |
 | Map a captured image | Verify selected pages or one application register with its data page (IEEE 1451.4-2004 5.1.2). Calculate the exact spare bits and full pages required. |
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |

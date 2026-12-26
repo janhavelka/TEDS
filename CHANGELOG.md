@@ -11,6 +11,9 @@ remain pending.
 
 ### Added
 
+- Add local port and remote display examples. Exercise replacement, late
+  completion, interrupted writes and raw inspector comparisons on the host.
+
 - Verify a host archive, relocated CMake packages and disabled, logical,
   raw and region clients. The reviewed-source example now uses a static
   library so unreferenced codec objects can stay out of the executable.

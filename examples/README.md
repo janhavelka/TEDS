@@ -16,6 +16,56 @@ using a result. If replacing those checks with exhaustive switches, include
 inspection. These mechanisms are internal. None of the example entry
 points decodes a template.
 
+## Port snapshots
+
+Run the [local application](port/local.cpp) and [standalone receiver](port/remote.cpp)
+with synthetic data. Use the Release subdirectory for multi-configuration builds.
+
+```sh
+cmake -S . -B build-ports -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-ports --config Release --target teds_port teds_remote
+./build-ports/teds_port
+./build-ports/teds_remote
+```
+
+The [owner](port/Owner.h) keeps one snapshot per port. Channel numbers
+start at one. Keep the live binding at a stable address, serialize access
+and use a fresh session on restart. Advance connection on every reconnect,
+configuration on every declaration, layout or policy change and epoch
+on backend replacement. Report route and observed identity changes.
+Invalidate before mutation. After recovery require a fresh configuration
+and capture or declaration. Never reuse earlier keys.
+
+- `declare` bypasses TEDS. This example uses mV, N and ohms. Calibration
+  revision zero is invalid by example convention. An omitted revision
+  supplies no calibration information. The local application checks the
+  channel, generations and measured voltage against the declared range.
+  It displays the original sample. It never sets excitation or applies
+  a calibration.
+- `capture` reads a stable source of up to 64 bytes on a configuration
+  worker. Supply the entire region as its capacity. The simulated memory
+  profile uses exactly two simple pages and a nonzero route and epoch.
+  Imports also accept logical bytes or an opaque wrapper. They remain
+  declarations. Supply the logical bit limit explicitly when known.
+  Otherwise inspection covers the mapped capacity. No prefix proves
+  record length, identity or completeness.
+- Deliver the request ID to `complete` even after client timeout. The
+  worker reserves scratch until that completion, then clears it. Resolve
+  a ticket with `current` each time. The pointer expires at the next owner
+  operation or binding change. Check the state before using any field.
+  A failed transfer provides no bytes. A complete capture with a mapping
+  error retains its original bytes for diagnosis.
+- [Remote.h](port/Remote.h) and `remote.cpp` also compile together with
+  just C++17. The application supplies the expected session, port,
+  generations, channel and calibration revision independently. Replace
+  the subscription when these change. A newer sequence on that binding
+  supersedes the last display even if unusable. Acquisition and use share
+  a monotonic millisecond clock with a synthetic 100 ms age limit.
+  The copied update has no storage access or control authority.
+
+See [readiness and outstanding evidence](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#port-snapshot-readiness)
+before adapting this example. The example uses no driver or transport.
+
 ## Host files
 
 Build [RawFile.cpp](host/RawFile.cpp) with a C++17 host client and

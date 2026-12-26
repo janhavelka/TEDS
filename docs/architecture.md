@@ -67,8 +67,9 @@ bytes. A PC or standalone MCU can supply them directly. The current
 [example](../examples/consumer/src/InspectExample.h) uses a simulated
 page and stops at the first template ID. It cannot supply settings.
 
-In the [planned example](prompts/60_port-snapshot.md), the application
-checks the description against the actual channel before using it.
+In the [host example](../examples/README.md#port-snapshots), the application
+checks a manual declaration against the actual channel before using it.
+Raw prefixes remain diagnostic, even with matching page checksums.
 On replacement it discards the old settings for that port. A remote
 consumer can check the freshness and validity of copied results without
 linking the chip driver or the TEDS library. The product owns communication.

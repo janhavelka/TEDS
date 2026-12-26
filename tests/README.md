@@ -1,5 +1,24 @@
 # Native test provenance
 
+## Port snapshots
+
+CTest runs the local and remote examples and [test_port.py](test_port.py).
+The latter runs [the owner cases](test_port.cpp) and compares the output
+with the separate inspector. The first page is the synthetic projection
+vector below. The second has checksum FF, 30 zero bytes and a final 01.
+The sums are 768 and 256. At 64 meaningful bits only raw Basic is
+available. At 73 the ID fails at bit 66, field 6. At 74 and 77 ID 255
+ends inspection at bit 74. Changing the last byte to 02 breaks page 1.
+Also check excessive extents and unsupported editions in combination.
+
+The owner scenarios inject transfer faults, replace the backend, change
+raw Basic while balancing the checksum, and keep a timed-out request
+reserved. The interrupted-write case changes FF and 01 to FE and 02
+on the second page. Either complete image passes both sums. Neither
+clears the synthetic owner's pending state. No device is written.
+The [consumer matrix](consumers.cmake) builds just the archived receiver
+source and header and checks the resulting map and symbols where supported.
+
 ## Read-only projection
 
 [teds_projection](test_projection.cpp) uses a synthetic eight-byte Basic

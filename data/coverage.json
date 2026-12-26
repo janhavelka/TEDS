@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -235,6 +235,24 @@
         "src/Prefix.cpp",
         "src/BasicTEDS.cpp",
         "src/BitStream.cpp"
+      ]
+    },
+    {
+      "id": "port-snapshot",
+      "status": "implemented_raw_only",
+      "test": "tests/test_port.cpp",
+      "implementation": [
+        "examples/port/Owner.cpp",
+        "examples/port/Owner.h",
+        "examples/port/Remote.h",
+        "examples/port/local.cpp",
+        "examples/port/remote.cpp",
+        "include/TEDS/Projection.h",
+        "src/ReadSource.cpp",
+        "src/Prefix.cpp",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp",
+        "src/StorageImage.cpp"
       ]
     },
     {

@@ -36,14 +36,16 @@ IDF_CLIENT = ("examples/esp-idf/main/main.cpp", "examples/esp-idf/main/CMakeList
               "examples/esp-idf/CMakeLists.txt")
 BUILD_INPUTS = {
     "native-consumer-builds": ("tests/consumers.cmake", CLIENT, "examples/consumer/CMakeLists.txt",
-                               "tests/test_distribution.py", "tests/selection.cpp"),
+                               "tests/test_distribution.py", "tests/selection.cpp",
+                               "examples/port/remote.cpp", "examples/port/Remote.h"),
     "standalone-embedded-builds": IDF_CLIENT,
     "distribution-build": ("tests/test_distribution.py", CLIENT, "examples/consumer/platformio.ini",
                            *IDF_CLIENT),
 }
 PROJECT_FEATURES = {*BUILD_INPUTS, "bit-io", "scalar-mechanisms", "section-traversal",
                     "descriptor-runtime", "bounded-read-snapshot", "snapshot-owner-check",
-                    "consumer-target-builds", "raw-file-io", "host-inspector", "raw-projection"}
+                    "consumer-target-builds", "raw-file-io", "host-inspector", "raw-projection",
+                    "port-snapshot"}
 
 # Keep role-specific gaps visible even when a sibling branch has a fresh digest.
 # Replace a route only with the corresponding implementation or qualification check.
@@ -84,6 +86,7 @@ FIXTURE_SOURCES = {
     ("bit-limited-prefix", "worked-example"): ("worked-prefix", "MMF-STORAGE"),
     ("host-inspector", "raw-prefix"): ("worked-prefix", "MMF-STORAGE"),
     ("raw-projection", "borrowed-original"): ("synthetic", "IEEE1451-4"),
+    ("port-snapshot", "owner"): ("synthetic", "IEEE1451-4"),
 }
 
 # Review routes in docs/ieee1451-0.md, including the shared 6.9 container.
@@ -447,6 +450,17 @@ def review_digests(root, docs, handoffs):
                             and vector["test"] == "tests/test_projection.cpp"
                             and item["status"] == "implemented_raw_only",
                             f"wrong projection inputs {key}")
+                elif cid == "port-snapshot":
+                    require(code == ["examples/port/Owner.cpp", "examples/port/Owner.h",
+                                     "examples/port/Remote.h", "examples/port/local.cpp",
+                                     "examples/port/remote.cpp", "include/TEDS/Projection.h",
+                                     "src/ReadSource.cpp", "src/Prefix.cpp", "src/BasicTEDS.cpp",
+                                     "src/BitStream.cpp", "src/StorageImage.cpp"]
+                            and vector["test"] == "tests/test_port.cpp"
+                            and item["status"] == "implemented_raw_only",
+                            f"wrong port inputs {key}")
+                    prefixes += ("examples/port/",)
+                    pin("tests/test_port.py", ("tests/",))
                 for path in code:
                     pin(path, prefixes)
         used.update(refs)

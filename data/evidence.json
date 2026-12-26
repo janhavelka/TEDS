@@ -2046,6 +2046,35 @@
     {
       "edition": "project",
       "role": "consumer",
+      "direction": "inspect",
+      "feature": "port-snapshot",
+      "branch": "owner",
+      "coverage": "port-snapshot",
+      "source": "project",
+      "locator": "TEDS-D058, D075, D076, R028. IEEE 1451.4-2004 raw prefix and page checks per 6.2.2, 6.3.1, 6.5 and Tables 2, 3, 4 and A.1.",
+      "interpretation": "Serialized example owner, manual settings and copied remote display facts only. Raw captures remain diagnostic.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS port tests using the synthetic projection page and a second page summing to 256",
+        "revision": "46bac037b631719b99cc96ec09839555cdfe2609",
+        "test": "tests/test_port.cpp",
+        "fixture": "tests/test_port.cpp",
+        "input": "Two pages, 77 meaningful bits, raw Basic starting at 11 hex, template ID 255. Independent manual channels.",
+        "expected": "All 64 bytes retained, opaque after bit 74. One record per port, separate measurement and display handoff.",
+        "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
+        "permission": "MIT"
+      },
+      "review_sha256": "1dad3585e1eb9fa7513ed69ba2034c8e2e05148a8060355cc4d2d6d2bebe6ac8"
+    },
+    {
+      "edition": "project",
+      "role": "consumer",
       "direction": "build",
       "feature": "native-consumer-builds",
       "branch": "host",
@@ -2060,15 +2089,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection and region clients.",
-        "expected": "All six clients run with the selected definitions and installed version.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region and remote clients.",
+        "expected": "Seven clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
         "revision": "27526a233b34e62b132fb2ec88693a589bf6430b",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "48a4919c13ce24856a0b94515d698b99c8bfa71a3e7932fee9818b0b3ed7beb0"
+      "review_sha256": "d7334ee2d6093c885d8592d9b6275fefb8a7668477857473e900c843c461a2ff"
     },
     {
       "edition": "project",

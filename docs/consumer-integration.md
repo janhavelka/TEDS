@@ -294,6 +294,41 @@ configuration generation. Carry a copy of the interpreted data or retain
 immutable backing storage. Never reuse a previous sample's validity on a
 new identity. One failed port must not invalidate unrelated channels.
 
+### Port snapshot readiness
+
+The [two host programs](../examples/README.md#port-snapshots) and
+[owner tests](../tests/test_port.cpp) exercise the following boundaries
+with synthetic inputs. All product gates below remain **unmet**.
+
+| Consumer path | Public demonstration | Required product evidence |
+| --- | --- | --- |
+| SensorCore 142 | Manual bridge declaration, declared import, one immutable observation per port and separate channel keys | Review a tagged TEDS release and resolved commit, licence, exact edition, supported branches and images from two named independent editors per supported template. Test the selected and omitted builds. |
+| SensorCore 143 | The simulated source reports failures and binding changes. | Select the actual board, backend and read-only line owner. Verify a tagged driver and resolved commit for both required chip profiles, timing, power and contention independently of TEDS. |
+| SensorCore 144 | Recheck connection, configuration, ROM, raw Basic, epoch and route. Reject late completions and unrelated samples. | Pin a tagged read adapter tested with the exact driver commit from 143. Repeat snapshot and discovery tests with two fresh full reads under one lease, target participation, cleanup, replacement and the actual acquisition workload. |
+| SensorCore 145 | Pending, unreadable and missing expected owner records prevent use after restart. | Verify registered identity, reviewed extension and layout, tagged writers, authorized maintenance, board power, wear, exact readback and interruption recovery for each geometry. |
+| FieldCore | Local snapshot example plus disabled, region and remote link checks | Pin exact reviewed TEDS and, for physical use, OneWireEEPROM tags and resolved SHAs in the source manifest. Verify the adapter uses that driver commit. Repeat enabled and omitted product builds, map inspection and port tests. |
+| MachineCore local | Local configuration work runs separately from the sample join. | Qualify the bus owner, actual board limits and measurement range. Recheck identity, freshness and settings outside control deadlines. |
+| MachineCore remote | The separate receiver checks copied facts and expiry without either library. | Verify the product's session authority, time basis, health, loss and restart behavior, channel mapping and calibration revision. No local memory fallback. |
+
+For FieldCore the source of truth is `config/build_profiles.json`.
+No TEDS or OneWireEEPROM dependency pin was present in the reviewed
+manifest. After selecting qualified revisions, regenerate with
+`python scripts/generate_build_profiles.py`, check with
+`python scripts/generate_build_profiles.py --check` and run
+`python scripts/check_build_profile_matrix.py` in the product checkout.
+Build each selected and omitted profile and compare final maps for
+duplicate providers or unwanted dependencies. Leave generated files
+to the generator. No consumer checkout was changed or built here.
+
+The [example owner](../examples/port/Owner.cpp) reads one synthetic
+capture through `readSnapshot`. Its complete raw copy survives workspace
+reuse. The [projection](reader-api.md#read-only-projection) supplies
+only raw evidence. The binding's expected identity is an owner input.
+A successful prefix may supply eight raw Basic bytes but no semantic
+identity. A valid manual declaration permits a display join only. The
+driver, persistent journal and reconciliation procedures above remain
+separate work. See the [stage report](reports/prompt_60.md) for retests.
+
 ### Adoption checklist
 
 1. Review the release, exact edition, redistribution rights, supported template

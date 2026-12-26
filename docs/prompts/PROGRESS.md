@@ -76,7 +76,7 @@ stable even where a later addition appears earlier in the sequence.
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | NOT_STARTED |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
-| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | NOT_STARTED |
+| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | PARTIAL [report](../reports/prompt_60.md) |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
 | [62](62_hil-class-two.md) | Qualify Class 2 reading on a separate memory line | NOT_STARTED |
 | [63](63_hil-maintenance.md) | Qualify authorized maintenance on a test transducer | NOT_STARTED |

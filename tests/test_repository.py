@@ -309,7 +309,7 @@ def check_inventories(base):
         regression["source"] = "project"
         # Synthetic mechanisms and file transfers cannot establish an edition binding.
         for feature in ("scalar-mechanisms", "section-traversal", "descriptor-runtime",
-                        "raw-file-io", "host-inspector", "raw-projection"):
+                        "raw-file-io", "host-inspector", "raw-projection", "port-snapshot"):
             synthetic = next(r for r in rows if r["feature"] == feature)
             synthetic["source"] = "IEEE1451-4"
             change(synthetic, "edition", "Ieee1451_4_2004", "wrong coverage edition")
@@ -327,6 +327,10 @@ def check_inventories(base):
         change(projection, "implementation", projection["implementation"][1:], "wrong projection inputs")
         change(projection, "status", "implemented", "wrong projection inputs")
         change(fixtures("raw-projection", "borrowed-original")[0], "supporting", [], "wrong fixture source")
+        port = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "port-snapshot")
+        change(port, "implementation", port["implementation"][1:], "wrong port inputs")
+        change(port, "status", "implemented", "wrong port inputs")
+        change(fixtures("port-snapshot", "owner")[0], "supporting", [], "wrong fixture source")
         check_evidence(base, docs, proofs)
         change(regression["vector"], "expected", "different", "stale evidence", "record-10")
         change(regression["vector"], "test", "tests/test_reader.cpp", "wrong test identity")
@@ -341,7 +345,12 @@ def check_inventories(base):
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),
                 ("examples/host/RawFile.h", {"raw-file-io", "host-inspector"}),
                 ("examples/host/inspect.cpp", {"host-inspector"}),
-                ("include/TEDS/Projection.h", {"raw-projection", "host-inspector"}),
+                ("include/TEDS/Projection.h", {"raw-projection", "host-inspector", "port-snapshot"}),
+                ("examples/port/Owner.cpp", {"port-snapshot"}),
+                ("examples/port/Remote.h", {"port-snapshot", host}),
+                ("examples/port/remote.cpp", {"port-snapshot", host}),
+                ("tests/test_port.py", {"port-snapshot"}),
+                ("tests/test_port.cpp", {"port-snapshot"}),
                 ("tests/test_projection.cpp", {"raw-projection"}),
                 ("tests/test_inspector.py", {"host-inspector"}),
                 ("tests/test_raw_file.cpp", {"raw-file-io"}),
