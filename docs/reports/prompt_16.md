@@ -4,12 +4,28 @@
 | --- | --- |
 | Stage | 16 |
 | Status | COMPLETE |
-| Revision | df835ec7e2b70008d3f511f986fabe246633dba7 |
+| Revision | bf27959dcf7815589e050356e389cd89ff69f1a0 |
 | Outputs | `current-loop-31` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Reverification with Template 30
+
+On 2026-12-26 [stage 17](prompt_17.md) updated shared sensor fields
+and projections. The header and handoffs pin the new tested revision.
+Definition revision 2 has SHA-256
+`4c5ad6fd2b6e7c5ded45b00e05c7dacb85b141d084e5bb869fbf2e0ee5b1fbec`
+over SensorFields.h followed by src/CurrentLoop31.h with LF line endings.
+The instantiated field, type, unit and branch data matched
+`df835ec7e2b70008d3f511f986fabe246633dba7`. Reran the independent
+fixtures, isolated and combined calls, installed example, target links
+and RV32 checks. See [the updated results](prompt_17.md#local-verification)
+for the 71-file packages and stack measurements. Earlier results
+below retain their original scope.
+
+### Original delivery
 
 **Local scope on 2026-12-26.** IEEE 1451.4-2004 ordinary Basic identity,
 Template 31, termination and borrowed user area. Both directions cover
@@ -23,8 +39,8 @@ Checked the [stage 14 prompt](../prompts/14_audit-mixed-mode-core.md),
 [verdict](prompt_14.md#schema-and-runtime-verdict), code and tests.
 Since its `eb8721782004b18ec3d6efac5221802e7686f427`, only the bridge
 files and umbrella include had changed under src and include. The
-reviewed traversal and mixed audit tests remain unchanged. The table
-above pins the implementation commit. The evidence update follows it.
+reviewed traversal and mixed audit tests remain unchanged. The original implementation commit was
+`df835ec7e2b70008d3f511f986fabe246633dba7`.
 
 ### Source, branch and role review
 
@@ -117,18 +133,18 @@ as do the four all-ones images. The external limits use bipolar DC.
 
 ~~~template-handoffs
 [
-  {"template":31,"branch":"fixed-loop","direction":"decode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-loop","direction":"encode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-dc","direction":"decode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-dc","direction":"encode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-bipolar","direction":"decode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"fixed-bipolar","direction":"encode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-loop","direction":"decode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-loop","direction":"encode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-dc","direction":"decode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-dc","direction":"encode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-bipolar","direction":"decode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
-  {"template":31,"branch":"single-bipolar","direction":"encode","producer":16,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"}
+  {"template":31,"branch":"fixed-loop","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-loop","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-dc","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-dc","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-bipolar","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"fixed-bipolar","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-loop","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-loop","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-dc","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-dc","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-bipolar","direction":"decode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template":31,"branch":"single-bipolar","direction":"encode","producer":16,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/current-loop-31-v1.json","sha256":"13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"}
 ]
 ~~~
 
@@ -293,10 +309,10 @@ shared decoder. They do not predict the entire task stack.
 ## Next action
 
 - Refresh [67](prompt_67.md) for all changes since its tested revision.
-  [17](../prompts/17_voltage-30.md) needs independently reproduced
-  Template 30 branch images before extending mixed-vectors.
+  [17](prompt_17.md) supplied the Template 30 vectors and refreshed
+  all three sensors for [18](../prompts/18_audit-first-sensors.md).
   [32](../prompts/32_exact-record-sizing.md) has sensor encode handoffs
-  and needs its independent sizing worksheet. No later prompt started.
+  and needs its independent sizing worksheet.
 - For [38](../prompts/38_iso-mixed-mode.md) supply permitted paired ISO
   and IEEE images per branch. For [59](../prompts/59_editor-matrix.md)
   supply two named editor versions and permitted images for each claimed

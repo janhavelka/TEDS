@@ -4,25 +4,39 @@
 | --- | --- |
 | Stage | 15 |
 | Status | COMPLETE |
-| Revision | df835ec7e2b70008d3f511f986fabe246633dba7 |
+| Revision | bf27959dcf7815589e050356e389cd89ff69f1a0 |
 | Outputs | `bridge-33` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
+### Reverification with Template 30
+
+On 2026-12-26 [stage 17](prompt_17.md) updated shared sensor fields
+and projections. The header and handoffs pin the new tested revision.
+Definition revision 3 has SHA-256
+`506e5a270bb96bccfcc9a7e37c9eb48c3fd9ff385524305a56007ba1475258a1`
+over SensorFields.h followed by src/Bridge33.h with LF line endings.
+The instantiated field, type, unit and branch data matched
+`df835ec7e2b70008d3f511f986fabe246633dba7`. Reran the independent
+fixtures, isolated and combined calls, installed example, target links
+and RV32 checks. See [the updated results](prompt_17.md#local-verification)
+for the 71-file packages and stack measurements. Earlier results
+below retain their original scope.
+
 ### Reverification with Template 31
 
 On 2026-12-26 [stage 16](prompt_16.md) extracted shared
 [fields](../../src/SensorFields.h) and [record operations](../../src/SensorRecord.h).
-The header and all six handoffs now identify the tested revision
-of both definitions. Bridge definition revision 2 has SHA-256
+The tested revision of both definitions was
+`df835ec7e2b70008d3f511f986fabe246633dba7`. Bridge definition revision 2 has SHA-256
 `2a7a0b9b5c9173bb9f1ed1d0432d61a079582fa935234f395f1394525a718645`
 over SensorFields.h followed by src/Bridge33.h with LF line endings.
 The physical selection, types, units, field IDs, roles, extents and
 public interface matched the original. Reran the independent bridge
 fixtures, native suites, omitted and combined calls, installed example,
-target links and RV32 tests. See [current checks](prompt_16.md#local-verification)
+target links and RV32 tests. See [stage 16 checks](prompt_16.md#local-verification)
 for the 67-file package and revised stack measurements. The original
 evidence below, including package sizes and the revision 1
 digest, describes `4c1fb106d231c6505fe0195fa2556e4c863c32a4`.
@@ -123,12 +137,12 @@ ID 33 and closing 3 then 1, with no user text.
 
 ~~~template-handoffs
 [
-  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
-  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"df835ec7e2b70008d3f511f986fabe246633dba7","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
+  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-0","direction":"encode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"encode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"encode","producer":15,"revision":"bf27959dcf7815589e050356e389cd89ff69f1a0","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
 ]
 ~~~
 
@@ -274,11 +288,10 @@ execution or hardware measurement is implied.
 
 ## Next action
 
-- `python -B scripts/check_promptset.py --next` selects [67](prompt_67.md)
-  for renewed review. [16](prompt_16.md) supplied the current-loop
-  fixtures and reran the bridge checks. [32](../prompts/32_exact-record-sizing.md)
-  now has two sensor encode handoffs and still needs independent record
-  sizing vectors.
+- [17](prompt_17.md) refreshed the first three sensor handoffs for
+  [18](../prompts/18_audit-first-sensors.md). [67](prompt_67.md) still
+  needs renewed review. [32](../prompts/32_exact-record-sizing.md)
+  needs independent record sizing vectors.
 - For ISO dispatch, supply [38](../prompts/38_iso-mixed-mode.md) with
   paired permitted images. Verify any publisher corrections against
   the reviewed base before extending that scope. Additional production
