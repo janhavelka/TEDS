@@ -648,7 +648,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "2b560daadb8aefc549a041479d2fc7956ca93b6a193ba7a529efcd82884608df"
+      "review_sha256": "732bcafa9a45594aaaf3e195714ae454c03c4718d68e2a75ab5404c143e08ca5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -667,7 +667,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "ea02ab05deb685f5850f1e28022a554b11306caac617828034fe94a867b2622d"
+      "review_sha256": "75e480fdb5be2ffac9d9d1bc16bbf4c2cc5b3c6048178ff2a3b6984314b20ba1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -684,7 +684,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6c1f480a305a9ab38eb8a919ab6bb5a3c9dd4b846efd4fe6f90b5258f74288ce"
+      "review_sha256": "aeb6ab46c84c21e7ef60b77da4fa153b9dda8190080ee66bc32c948fcc20e091"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -701,7 +701,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7ac2dc2dbb91954ae88efbcc8590f5922e9098eaecad23651f77147dca8c0b0d"
+      "review_sha256": "8e7be19968255428e2a7d9bfaca94d85244477265922c59fd3ef6348e1a4af48"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -718,7 +718,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6ae5c5c032fa1cabcfca428fb289d6b7c49569ef129d205bc171d4a4ced7b363"
+      "review_sha256": "138f9f7260c8132fe7c3e7a90189cdd6eadd292c9f85e1353540c0a7dcb7174a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -735,7 +735,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "4b1bde1913b85f68016c470cb3c80eaddf821fd38c4aee8f30297e8260fe2584"
+      "review_sha256": "6972e2f536454249725159e13b6451315ba3d26fe0f16d01c7d9c50bd1fea8bd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -752,7 +752,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6fc3d52bd860967ab31647185b4ea1f6dfd0c5ee16eff1b4370c8c253e207229"
+      "review_sha256": "7c35223253523cb28cd913df163b0fcc964eb88d0c59d31057440ae673b8bb74"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -769,7 +769,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7127e92575dcfcbafdbfab0997e8f360d46477c8aee9f7d35279e6142bc8e2e5"
+      "review_sha256": "8d794cb32daab17b134546b40fd670c6503e7abe756644e7f8d6533375edaf81"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -786,7 +786,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "65318c7aa36071a52a2795d80d756a198c5cd2dcf36f0b572a4f62516bebdec3"
+      "review_sha256": "86b5fb634f02e1fc85c27c535303b5770951e352a392c8007590464f024477f2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -803,7 +803,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ad4a06d8d41cab1660a6430b1c8ac71914ae41bc123e4610790c110724f8be4d"
+      "review_sha256": "3f3632fb1ecb11002b1ee03c0a7b8afb3d74c8f8b6d97aea5fe51008edcca771"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -820,24 +820,169 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "d2718c10204b2dfe6d536778ca73d8fc997416b5af8864371517cc28fae533a1"
+      "review_sha256": "9c90e675e72c4ac44162636023006e6a83999369e7fa872dcf5486770a83c4d0"
     },
     {
       "edition": "Ieee1451_4_2004",
       "role": "sensor",
-      "direction": "review",
+      "direction": "decode",
       "feature": "template-33",
-      "branch": "unresolved",
+      "branch": "precision-0",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
-      "locator": "Table A.10 and A.5 listings",
-      "interpretation": "Verify Bridge sensor against the listing. Need branch-specific decode and encode vectors.",
-      "applicability": "unresolved",
-      "verification": "gap",
+      "locator": "Table A.10 and A.5 pp. 215-223, Table A.22, 7.4.4-5",
+      "interpretation": "11-bit ConRes at 0.001 V/V. Verify both endpoints, the fixed bridge suffix and the assigned signal and mapping codes. No equipment control.",
+      "applicability": "applicable",
+      "verification": "member",
       "supporting": [],
       "topics": [],
-      "vector": null,
-      "review_sha256": "82e551aafb00e82bb0fe254a84f138a48a4f158aa8c73237cb8b997156a52299"
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_bridge_33.cpp",
+        "fixture": "tests/fixtures/bridge-33-v1.json",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
+        "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
+        "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, literal complete images",
+        "expected": "201 body bits and 278 bits through closure. Check all property codes, units, roles, paths and endpoints.",
+        "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
+        "permission": "MIT"
+      },
+      "review_sha256": "e959c97e8199e0cfd7b8dea4742dc2f58dcce5607dbd9f4e452c7bdda82ebade"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "sensor",
+      "direction": "encode",
+      "feature": "template-33",
+      "branch": "precision-0",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.10 and A.5 pp. 215-223, Table A.22, 7.4.4-5",
+      "interpretation": "11-bit ConRes at 0.001 V/V. Verify both endpoints, the fixed bridge suffix and the assigned signal and mapping codes. No equipment control.",
+      "applicability": "applicable",
+      "verification": "member",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_bridge_33.cpp",
+        "fixture": "tests/fixtures/bridge-33-v1.json",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
+        "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
+        "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, Basic and requested values",
+        "expected": "201 body bits and 278 bits through closure. Compare the complete bytes, guard bits and retained codes at each alignment.",
+        "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
+        "permission": "MIT"
+      },
+      "review_sha256": "67adb403602ada3692dcc50675006cf222d5e3aedf2deb2632bbda9df999929f"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "sensor",
+      "direction": "decode",
+      "feature": "template-33",
+      "branch": "precision-1",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.10 and A.5 pp. 215-223, Table A.22, 7.4.4-5",
+      "interpretation": "19-bit ConRes at 25 nV/V. Verify both endpoints, the fixed bridge suffix and the assigned signal and mapping codes. No equipment control.",
+      "applicability": "applicable",
+      "verification": "member",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_bridge_33.cpp",
+        "fixture": "tests/fixtures/bridge-33-v1.json",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
+        "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
+        "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, literal complete images",
+        "expected": "217 body bits and 294 bits through closure. Check all property codes, units, roles, paths and endpoints.",
+        "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
+        "permission": "MIT"
+      },
+      "review_sha256": "a74bb5a30da380e7bb6e3e571257465330c4e8830b7f89dbe774b155cbadba27"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "sensor",
+      "direction": "encode",
+      "feature": "template-33",
+      "branch": "precision-1",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.10 and A.5 pp. 215-223, Table A.22, 7.4.4-5",
+      "interpretation": "19-bit ConRes at 25 nV/V. Verify both endpoints, the fixed bridge suffix and the assigned signal and mapping codes. No equipment control.",
+      "applicability": "applicable",
+      "verification": "member",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_bridge_33.cpp",
+        "fixture": "tests/fixtures/bridge-33-v1.json",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
+        "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
+        "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, Basic and requested values",
+        "expected": "217 body bits and 294 bits through closure. Compare the complete bytes, guard bits and retained codes at each alignment.",
+        "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
+        "permission": "MIT"
+      },
+      "review_sha256": "4c7a60e75089dd39dfcdecfbde5177076595710df4920e47836f28ba06b1756d"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "sensor",
+      "direction": "decode",
+      "feature": "template-33",
+      "branch": "precision-2",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.10 and A.5 pp. 215-223, Table A.22, 7.4.4-5",
+      "interpretation": "binary32 V/V. Verify both endpoints, the fixed bridge suffix and the assigned signal and mapping codes. No equipment control.",
+      "applicability": "applicable",
+      "verification": "member",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_bridge_33.cpp",
+        "fixture": "tests/fixtures/bridge-33-v1.json",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
+        "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
+        "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, literal complete images",
+        "expected": "243 body bits and 320 bits through closure. Check all property codes, units, roles, paths and endpoints.",
+        "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
+        "permission": "MIT"
+      },
+      "review_sha256": "a89eb98061fb0d42fbffac36c42b4efa02a06717a1191db5d61f7bdeace540e5"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "sensor",
+      "direction": "encode",
+      "feature": "template-33",
+      "branch": "precision-2",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.10 and A.5 pp. 215-223, Table A.22, 7.4.4-5",
+      "interpretation": "binary32 V/V. Verify both endpoints, the fixed bridge suffix and the assigned signal and mapping codes. No equipment control.",
+      "applicability": "applicable",
+      "verification": "member",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_bridge_33.cpp",
+        "fixture": "tests/fixtures/bridge-33-v1.json",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
+        "producer": "Independent digit placement and weighted-integer replay in tests/check_bridge_vectors.py",
+        "input": "Worksheet v1, all physical selections 0-45 and bridge codes 0-2, Basic and requested values",
+        "expected": "243 body bits and 320 bits through closure. Compare the complete bytes, guard bits and retained codes at each alignment.",
+        "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
+        "permission": "MIT"
+      },
+      "review_sha256": "9dd38c3d8fabc99228b8c23c13f3cf0eb335487ce6877630a1f4e4387ee8f006"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -854,7 +999,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0813054ee645495eb0b120256977532a2d1853db006f899a4e759321dc690d7e"
+      "review_sha256": "91fb4b5a611c8cfd64cf07fd4af80b9b67e9340322fc5c07cdbf44e1d0ad28a8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -871,7 +1016,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "71ff0b0dffb8b2d6209779bfe2031fa15f80de6117950eb145e601d0fcabad3b"
+      "review_sha256": "7bbad1cbb7fb967e1fbded884514a19f39111ccc0da24209d236eec269f65f84"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -888,7 +1033,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "73f15c928e43d92e074eb9cc751541efafac9e17475f383297f8bbb3e79a8a83"
+      "review_sha256": "ffa2b7de89f9397d1ce4bed339059e8cc3e4ccb6263658cef821b43a1b653616"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -905,7 +1050,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "96693b44be2abe7e910130304f275820b2289df84d8f3b85a281125340b246f2"
+      "review_sha256": "368e151b3071a09ef134c25a43dbbc2f83183838e30644b4f0a164b10d7b9de9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -922,7 +1067,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7d8a8a1b2d58aa0e421401a6505d0540e5782defda20fe3c329801ea9a6570f1"
+      "review_sha256": "b8b0d92477a02d405624e18c42642a9e47be97b2c5014101316f1d6d17b66a47"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -939,7 +1084,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "f1befe8f743e14da902e56c3c9cd50118136a40783ef440b34fbcf11af52a0ae"
+      "review_sha256": "dde99cf7953febdb2c97ebd5f5825d41e6ae9e5be146d4b0b5a86f527a78c281"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -956,7 +1101,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "68a28c269db9b35e34e24126639b388543e8d464449fe1bcd937e017e6aa0bd4"
+      "review_sha256": "f43b7ad40545e58ea556bb2b8e8cf28949a4709b68ffd5c0ee4171189479eea3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -973,7 +1118,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "d84fb64867cf71d45190ac7554755cb38205565923a5e1316b361067d5587c16"
+      "review_sha256": "84cefc3fd0d865d2ea4573c1d7067a39fb1a8a7e5bcc011f1ce7b2cbf6c66862"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -990,7 +1135,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ec15828d9ffb7f42febb1a5fe97de2fe3a309373ce71d1437787ae37fe3488ab"
+      "review_sha256": "0e1ce6973718f5942ee876a15de4e500624b8e33c1d267c1b0da8f33467b00e2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1007,7 +1152,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6110c15564cf6272be8142dbb3125f0c041d4ec7695e894924b48c9b3b47b5f3"
+      "review_sha256": "6de7418d2488f6259f2989ad0ee302f628f6cc915e2af6467413962fb47e45bb"
     },
     {
       "edition": "Ieee1451_0_2024",
@@ -2200,12 +2345,12 @@
         "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge and remote clients.",
         "expected": "Eight clients run with the selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "b3c7005204b2c57088b68129072dfab96c6c0296",
+        "revision": "4c1fb106d231c6505fe0195fa2556e4c863c32a4",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "12ad5ff5df4468cce2db1a20d74ac01c25754c73b0aaa83293ea6a3dc56c0f1f"
+      "review_sha256": "f158804050902e3c57933c32103be2a698216c5690efd2aa7a3e91fb08540c7b"
     },
     {
       "edition": "project",

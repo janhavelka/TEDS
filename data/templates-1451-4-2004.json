@@ -4,7 +4,7 @@
   "source": "https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf",
   "normative_source": "IEEE 1451.4-2004, Annex A: Table A.1, summary Tables A.2-A.21 and the A.5 listings. ISO/IEC/IEEE 21451-4:2010 has the same templates.",
   "source_scope": "IEEE templates 25-43 of Table A.1. public_summary_max_bits is the tutorial maximum and is null where the tutorial gives none. annex_a_min_bits and annex_a_max_bits are evaluated from the A.5 listings, include the 8-bit template ID and exclude Basic TEDS and selectors. Later registrations and manufacturer templates require separate review.",
-  "all_codecs_status": "planned",
+  "all_codecs_status": "partial",
   "templates": [
     {
       "id": 25,
@@ -103,7 +103,13 @@
       "annex_a_min_bits": 209,
       "annex_a_max_bits": 251,
       "review_focus": "Bridge configuration, excitation, electrical/physical limits; Case 0 limits are 11-bit ConRes from −1 in 0.001 V/V steps",
-      "status": "planned"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_15.md",
+      "implementation": [
+        "src/Bridge33.cpp",
+        "src/Bridge33.h",
+        "include/TEDS/Bridge33.h"
+      ]
     },
     {
       "id": 34,
