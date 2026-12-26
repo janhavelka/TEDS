@@ -132,6 +132,26 @@ byte zero. The 31 payload bytes hold 248 bits. Omit `--bits 74` and
 the same page returns exit 4 with 174 bits uninspected. Export still
 preserves all 32 bytes, including the checksum and opaque tail.
 
+To see why a matching checksum says little about the version letter,
+try a second synthetic page with a space in that field.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/space.bin').open('xb').write(bytes.fromhex('46 34 52 D1 08 A8 EF CD AB 94 B8') + bytes(21))"
+./build-tools/teds_inspect inspect --source build-tools/space.bin --layout paged --edition Ieee1451_4_2004 --bits 74 --synthetic
+```
+
+Both inspections return 0 with ID 37. Compare the raw `versionLetterCode`
+with a separate [Basic identity call](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity)
+on the mapped payload. Keep the checksum byte out of the logical input.
+
+| Page | CLI code | `decodeBasicIdentity` | `encodeBasicIdentity` with the same fields |
+| --- | ---: | --- | --- |
+| `page.bin` | 18 | R, no warning | Writes the first 64 bits |
+| `space.bin` | 0 | Space, `versionLetterWarning` set | `OutOfRange` at bit 29, destination unchanged |
+
+Use the original capture for exact export. Neither call verifies the
+manufacturer's assignment or interprets the template body.
+
 With your own complete simple-page dump, choose a fresh backup name.
 
 ```sh

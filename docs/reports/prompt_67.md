@@ -4,17 +4,123 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 490abad3b6098306fffa23f4aaf9e0bc2b22b4c4 |
+| Revision | 4904b029f25958a76f7e5687abc3d6b3a34829ae |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened 2026-12-26. [Stage 10](prompt_10.md) adds ordinary Basic
-identity and refreshes the [stage 4](prompt_4.md) shared test digest.
-The prior scope excluded 10. Its results below remain historical.
-Repeat the local review with both reports before restoring a verdict.
+### Basic identity and raw consumers, phase b, 2026-12-26
+
+**Local verdict.** The standalone IEEE 1451.4-2004 API reads ordinary
+Basic identities and writes checked fields. The inspector, projection,
+port and firmware examples still expose raw observations. The new
+[two-page example](../../examples/README.md#offline-inspector) shows
+how their results differ. No assignment, authentication, template
+body, calibration, physical operation or product is qualified.
+
+The wrapper synchronized main and origin/main at `4904b029`. The
+parent, title and three paths match request `20261226-124614`.
+Documentation receipt `20261226-125401-docs-56504` passed 7/7 over
+`6a449979`. [Stage 10 acceptance](prompt_10.md#phase-d-acceptance)
+covers that parent only. PASS here covers focused checks at the
+revision above with the example guide and changelog edits. No
+executable source changed. Integrated review and acceptance remain open.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "97ec038cf751c1352dd4533cb0caeaac029f78e4b19f629a60ffc12c9eec4948"}
+}
+~~~
+
+#### Current scope
+
+Rebuilt the [sequence](../prompts/SEQUENCE.json) scope from the
+original prompts, handoffs, reports and committed test files. All 22
+subjects have ancestor revisions and passing clean acceptance receipts.
+Verified 29 result digests including both file portions of blocked
+[35](prompt_35.md), nested review references and the four checks below
+with the proposed scope outside the report. The 54 other subjects have
+no reports, including 68–77. No alternative or template handoff applies.
+
+Only [4](prompt_4.md) and [10](prompt_10.md) changed the prior subject
+list or digests. The former tracks the updated repository regression.
+The latter adds the [worksheet](../../tests/fixtures/basic-identity-v1.json)
+and ordinary codec. Compared the [earlier inputs](#reviewed-inputs)
+and [additions](#scope-and-source-checks) with this tree. The shared
+start reader, Basic width checks and raw consumer link exclusions
+changed. Replayed their callers below. The stage 9 grammar, region
+implementation, projection, inspector and port sources still match
+their reviewed versions.
+
+The [claim matrix](#claim-boundaries) covers R001–R028 with these updates.
+
+- **R002, R003, R007, R009, R014, R018, R020.** The 14-bit classifier
+  recognizes all starts. Only 17–16381 continue to a 64-bit identity.
+  Identity decode rejects 10 and 14 as malformed and other special starts
+  as unsupported. Raw prefix inspection still stops at 14 for all 19.
+  Model, version number and serial maxima remain valid. Chr5 converts
+  all 32 codes both ways. Identity reads warn on 0 and 27–31. Requested
+  identity writes require codes 1–26 and preserve the tail. Raw writes
+  retain any in-width pattern. No alternate layout body or ISO parity.
+- **R015, R019, R026, R027.** Reconciled 15 publications, 11 edition
+  tags and 20 common-function topics. The [register](../../data/evidence.json)
+  now has 92 claims across 42 coverage entries, with 20 regressions,
+  three build records, four exclusions and 65 gaps. Checked the 19
+  planned template ranges and 16 sensor budgets. No branch has a
+  decode or encode handoff. No common-function class codec is enabled.
+- **R001, R013, R024.** Rechecked the two 50-file component archives,
+  eight ESP-IDF links and both S2 repeats against the
+  [stage 57 inputs](embedded-resources.md). The maps, binary sizes
+  and frame bounds agree. Array still adds 400 static bytes. Rechecked
+  both Arduino S3 links and ran the retained PlatformIO native client.
+  The current host package includes two more files and changed raw
+  sources. The older measurements cannot establish its target costs.
+
+#### Reproduction
+
+Windows, Python 3.12.10, MinGW GCC 15.1.0. Used a fresh
+`audit67-b-130704` and the [host recipe](#focused-checks-and-consumer-substitutions)
+with all **nine** unpacked core objects. Repeated the [grammar replay](mixed-mode-evidence.md#independent-offset-check)
+and [page sweep](#expanded-local-audit-phase-c-2026-12-26).
+
+| Required check | Result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | Region, route and raw file tests passed on the simulated and file paths. Replacement withheld a new capture. All 256 single-bit page changes failed integrity. A balanced change passed with ID 38. Damaged exports preserved the originals. Hard links passed. MinGW lacked symlink support. |
+| [edition-verdict](prompt_55.md) | Projection, inspector, 98 grammar calls, 250 page limits, 75 logical limits, 256 IDs, three other selectors, 19 special starts, 40 edition refusals and 20 damaged pages passed. The identity checks below passed separately. |
+| [packaging](prompt_56.md) | `python -B tests/test_distribution.py --host DIR` verified 52 members and archive negatives. This host archive has SHA-256 `77b6b4bcc9387bd222e959a1305ca240c044734756962543ae28508fb1b32f60`. |
+| [consumer-handoff](prompt_60.md) | Local and isolated remote examples passed. The port test matched four CLI prefixes and four mapping diagnostics. Stale settings on one port left the other usable. Rechecked the [product handoffs](../consumer-integration.md#port-snapshot-readiness) against the available product instructions, architectures and profile manifest. No product build or adoption. |
+
+Repeated the [14 host links](#focused-retest) and checked three more
+with link maps and `nm -C --defined-only`. Only the identity test,
+the [65-bit sweep](prompt_10.md#phase-d-acceptance) and the two-page
+caller selected `BasicIdentity`. All three used BasicTEDS and BitStream.
+The identity test added Prefix and the page caller added StorageImage.
+The [source, chip, layout and template substitutions](#focused-checks-and-consumer-substitutions)
+still select the same objects. The raw and ordinary paths share
+[start and extent checks](../../src/BasicLayout.h). Found one production
+field layout and alphabet, no copied parser or hidden chip dependency.
+
+- `python -B tests/check_basic_vectors.py` and [test_identity](../../tests/test_identity.cpp)
+  passed. Independently recovered all 35 worksheet tuples by successive
+  division by powers of two. Repeated all 524,288 selector and Chr5
+  pairs at 65 bits with the other fields at maximum. Observed 98,190
+  warnings, 425,490 successful writes and 608 special starts. Refusals
+  preserved output. At 65 bits an ordinary identity is complete while
+  the prefix needs one more selector bit.
+- Ran both example commands and exported both pages unchanged. Each
+  sums to 1536. Call `decodePagedImage`, then `decodeBasicIdentity` at
+  74 bits and `encodeBasicIdentity` into 31 bytes filled with `5A`.
+  Code 18 wrote exactly eight bytes. Code zero warned on read and
+  refused the write at bit 29, field 2. On both inputs the five new
+  functions refused all ten other publication tags (100 calls).
+- Foundation, reader, boundary and section tests passed. Repeated the
+  [endpoint](#phase-c-endpoint-review) and [signed error](#phase-d-signed-error-review)
+  sweeps in both math modes with zero mismatches. Version check, host
+  runner regression and Doxygen 1.13.2 passed.
+
+The remaining evidence entries describe earlier revisions.
 
 ### Local acceptance, phase d, 2026-12-26
 
@@ -459,6 +565,32 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Basic identity review, phase b, 2026-12-26
+
+Two fresh read-only reviewers worked in parallel at `4904b029`.
+The source reviewer reconstructed the worksheet, checked the edition,
+special starts, limits and result digests. The consumer reviewer
+checked error precedence, output preservation, the package and client
+isolation. Both identified the historical stage 55 exclusions. Verified
+the distinction in the code and links, qualified the matrix below and
+reproduced the consumer reviewer's space example in both APIs.
+No implementation regression found.
+
+Reopened all 11 base publications for permitted internal review with
+PyMuPDF 1.27.2.2. Rechecked IEEE 1451.4-2004 5.1.1–2, Tables 2–3,
+6.2.2, 6.3.1 Table 4, 6.5, 7.1.4, 7.4.5.2.5 Table 9 and J.1–2
+against the [stage 10 interpretation](prompt_10.md#phase-b-2026-12-26).
+All 32 character positions match worksheet v1 at `cfa8ce72`. The
+[publisher record](https://standards.ieee.org/ieee/1451.4/2168/)
+and errata search did not settle corrections. Checked the envelope
+locators in IEEE 1451.0-2024 6.1–6.3, Table 11 and 2007 8.3, Table 41.
+No additional fixture or redistribution permission follows.
+
+Read all 16 [peer paths](../prompts/SOURCE_MAP.md) and MIT notices at
+the four pins. The [stage 10 comparisons](prompt_10.md#phase-b-2026-12-26)
+still apply. OneWireEEPROM local HEAD and upstream differ but have
+identical production files. No chip provider selected.
+
 ### Expanded review, phase d, 2026-12-26
 
 Two fresh read-only reviewers worked in parallel on
@@ -686,6 +818,11 @@ do not cover every such input.
 
 ## Next action
 
+Review the integrated phase b diff on the wrapper's synchronized commit.
+Repeat the focused checks, verify the 22 subjects and 54 exclusions
+again and obtain clean local acceptance before closing the audit.
+Remote CI remains deferred to promptset end.
+
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the
 [audit scope](index.md#audit-scope). Use
@@ -693,8 +830,12 @@ Recheck affected consumers in producer order and rebuild the
 
 - **Codec and file gaps.** Follow the [input table](../prompts/PROGRESS.md#external-inputs)
   and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
-  Recheck [corrections](../ieee1451-4.md#referenced-editions-and-corrections)
-  and recheck the Basic worksheet for 10. Supply independent vectors for 74–76 and 14. Test each
+  The matrix records access and missing Basic semantics at `06515c79`.
+  Current access is in the ledger. Stage 10 now supplies standalone
+  identity only. Recheck 43, 54, 55, 57 and 60 when binding semantic
+  fields, including warnings and raw-only builds. Recheck
+  [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
+  Worksheet v1 covers 10 alone. Supply independent vectors for 74–76 and 14. Test each
   definition alone and omitted, both directions per branch. Include
   reviewed TDL files for 23–24.
   Recheck 18, 22, 30 and 31–34. For 35 supply the named specification
