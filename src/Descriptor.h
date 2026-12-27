@@ -69,6 +69,8 @@ struct Descriptor {
 using Catalogue = Span<const Descriptor>;
 /// Check every definition and key, including inactive branches. A bad table
 /// reports its row or field index. A missing key leaves selected unchanged.
+/// User owner 16382 is for explicitly keyed bodies or caller framing only.
+/// Lookup cannot establish association. RuntimeBinding rejects these rows.
 [[nodiscard]] CodecResult lookup(Catalogue table, Key key, const Descriptor*& selected) noexcept;
 
 struct Code {

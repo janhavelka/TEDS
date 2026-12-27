@@ -43,6 +43,9 @@ does not change a single-configuration generator's build type.
   [Template 41 nested counts and exact limits](../tests/test_polynomial_41.cpp),
   [Template 42 scales and unaligned continuation](../tests/test_frequency_42.cpp),
   [user TDL parsing](../tests/test_tdl.py) (`teds_tdl`),
+  [host compilation](../tests/test_tdl_compiler.py) (`teds_tdl_compiler`)
+  and [compiled user bodies](../tests/test_tdl_compiler.cpp)
+  (`teds_tdl_main`, `teds_tdl_variant`, `teds_tdl_pair`, `teds_tdl_subset`),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the

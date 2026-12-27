@@ -82,8 +82,9 @@ Each implemented member lists the
 production paths in `implementation`. The register pins their bytes with
 the report, test and independent fixture for each branch and direction.
 The [host parser](tdl.md) validates the original user TDL worksheets.
-It produces a schema 2 tree. Compiling that tree into Descriptor v1 and
-verifying each generated branch remain [open](prompts/24_tdl-compiler.md).
+The [compiler](tdl.md#compiling-isolated-user-bodies) lowers selected
+schema 2 trees to Descriptor v1. The [branch checks](reports/prompt_24.md)
+cover isolated user bodies. They add no registered template or handoff.
 
 ## Frequency response
 

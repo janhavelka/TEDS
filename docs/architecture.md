@@ -263,7 +263,10 @@ through its explicit imports. Unused sources stay unchecked. Only a
 successful parse returns an immutable schema 2 tree. Cases and nested
 array bodies retain source order. A unit reference resolves within one
 template. The portable definitions above are independent of this tree.
-Stage 24 owns compilation into Descriptor v1.
+The [host compiler](tdl.md#compiling-isolated-user-bodies) emits selected
+Descriptor v1 tables for isolated user bodies. The generic caller supplies
+the user key and framing. Both full-record operations reject a catalogue
+with owner 16382. Keep unassociated user nodes opaque (D027, D089).
 
 ### Bound records
 
@@ -443,7 +446,7 @@ results gives tools common fields without requiring a universal parser.
 C++17 core with caller-owned storage, explicit limits and no required allocator,
 tasks, global driver, GPIO, logging or exceptions. Host tools may allocate
 outside the core and provide file I/O. Embedded products select codecs statically.
-The planned [host TDL compiler](prompts/24_tdl-compiler.md) will prepare
+The optional [host TDL compiler](tdl.md#compiling-isolated-user-bodies) prepares
 bounded descriptors. The runtime must not execute unreviewed arbitrary
 code. All lengths, nested counts, bit offsets and output
 capacities must be checked before processing.

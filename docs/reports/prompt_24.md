@@ -1,0 +1,172 @@
+# Prompt 24 — Compile reviewed TDL into bounded descriptors
+
+| Field | Value |
+| --- | --- |
+| Stage | 24 |
+| Status | PARTIAL |
+| Revision | 8d9b3de16517a5286023c84b1b37dd6722848079 |
+| Outputs | `tdl-compiler` |
+| Checks | NOT RUN |
+| Classes | source-review, host-test |
+
+## Evidence
+
+### Phase b, 2026-12-27
+
+The revision above is the inspected base. The wrapper verified it on
+main and origin/main. The three-path input commit added the branch
+worksheet, derivation and ledger entry. The repository and eligibility
+checks passed on that base and selected 24. Native receipt
+`20261227-102920-native-12432` covers edits over `a0875f01` only.
+The focused checks below cover the uncommitted compiler, descriptor
+admission, tests and documentation over `8d9b3de1`. No acceptance
+receipt for these changes yet.
+
+- [13](prompt_13.md) at `a289d809` supplies Descriptor v1 and
+  DecodedResult v1. [14](prompt_14.md#schema-and-runtime-verdict)
+  at `f019370f` covers edition-bound types, roles, tags and traversal.
+  Compared [header](../../src/Descriptor.h) and [implementation](../../src/Descriptor.cpp).
+  Later commits `4c17f41` and `aedfa65` add workspace caps and flat
+  array extent checks. The original descriptor and bound runtime tests
+  match their respective reviewed versions.
+- [23](prompt_23.md) at `0e509731` supplies the unchanged
+  [parser](../../scripts/tdl.py), [structural tests](../../tests/test_tdl.py)
+  and two source worksheets. All three prerequisites are complete.
+  No alternative or template handoff applies. User IDs do not change
+  the 19-entry inventory or the [partial coverage](../../data/coverage.json).
+- Read the [comparison pins](../prompts/SOURCE_MAP.md) as Git objects.
+  AT21CS11 `7c94004` and TMP1x2 `0d5b1ab` listed paths match local
+  heads `2cdf531c` and `9cd8afe`. All listed TMP11x `922cc94` and
+  OneWireEEPROM `033b45d` paths differ at `892a93e` and `894abf4`.
+  The latter checkout's upstream reference was `88b00b6`. No peer
+  implementation or driver is used.
+
+### Inputs and scope
+
+Reopened the authorized IEEE 1451.4-2004 base edition with PyMuPDF
+1.27.2.2. Checked the cover, 14 December 2004 imprint, 6.3.1 Table 4
+p. 19, 6.5.1–2, Clause 7 pp. 22–55 and A.5 pp. 174, 176, 178, 180,
+182 and 193. See the [clause map](../ieee1451-4.md) and
+[construct matrix](../tdl.md#checked-subset-and-exclusions).
+Corrections remain unverified. No kit, disputed Template 28,
+third-party definition or restricted output. The [license](../../LICENSE)
+covers the six original files, these tests and the derived tables
+with notices retained. No permission is inferred for other inputs.
+
+Before implementation CPython 3.12.10 reproduced the
+[user](inputs/tdl-user-v1.md#reproduction) and
+[control](inputs/tdl-controls-v1.md#failures-and-reproduction) recipes.
+Both digests, 12 and 16 rejection anchors and file checksums matched.
+For the [branch worksheet](inputs/tdl-branches-v1.md) verified the
+LF digest and six source hashes and sums. Split each little-endian
+integer by successive powers of two, rebuilt it in reverse field order
+and checked shorter limits independently. Totals matched for 42 valid
+rows, four undefined selections, 1,156 cuts, 286 occurrences, 221 path
+nodes and 588 work units. No parser or runtime supplied those expectations.
+Human review of the [literal vectors](../../tests/fixtures/tdl-branches-v1.json)
+remains outstanding.
+
+### Delivery and focused checks
+
+The [compiler](../../scripts/tdl_compiler.py) parses reachable bytes
+before selecting pinned templates. It emits one deterministic C++17
+catalogue in memory. [D089](../decisions.md) keeps user bodies separate
+from full-record dispatch. The [guide](../tdl.md#compiling-isolated-user-bodies)
+lists source restrictions, roles, units, pin checks, bounds and compiler
+capabilities. [CMake](../../CMakeLists.txt) generates four separate
+native test headers. No Python or generated header enters the
+[portable source list](../../cmake/TEDSSources.cmake) or either
+D055 allowlist. No new public API or registered codec.
+
+- `python -B tests/test_tdl.py` passed 21 tests including the complete
+  Loom, Reed, Shuttle and Dye trees and the empty case. Both guide
+  examples ran and printed the expected titles and subset choices.
+- `python -B tests/test_tdl_compiler.py` passed five tests. Clean
+  subprocesses in separate temporary directories produced identical
+  bytes per profile. Pin order, cached bytes, wrong digest, owner,
+  edition, version, ID and width, duplicate keys, invalid references,
+  unsupported syntax, path and string inputs, 256 versus 257 entries,
+  sparse ordering, depth, count expansion and unit precision are covered.
+- Built [the caller](../../tests/test_tdl_compiler.cpp) directly with
+  MinGW GCC 15.1.0, C++17, `-O2 -DNDEBUG` and native CI warning,
+  exception and RTTI flags. In a separate build directory run the
+  Python test script with `--build PROFILE`. Compile the caller with
+  `TDL_HEADER` set to the quoted `tdl_PROFILE.h` and `TDL_PROFILE`
+  defined, replacing PROFILE with each name below. Include the build,
+  include and src directories. Link Descriptor, ScalarBinding, Scalar,
+  Sections, SelectorBinding, BitStream, BasicIdentity and BasicTEDS.
+  The registered equivalent after a native build is
+  `ctest --test-dir build -C Release -R teds_tdl --output-on-failure --no-tests=error`.
+
+| Profile | Isolated inputs | Rows | Shorter limits | Result |
+| --- | --- | ---: | ---: | --- |
+| main | Loom, Reed, Shuttle, Dye | 32 | 741 | PASS |
+| variant | Shuttle with empty Timed case | 12 | 391 | PASS |
+| pair | CRLF file with both definitions | 2 | 24 | PASS |
+| subset | Repeat pair Loom, omit Reed | 1 | 9 | PASS |
+
+A test-only extra bit ends the caller-framed decode. The worksheet
+ends at the preceding body boundary. Checked field indices, assignments,
+offsets, validity, roles, unit references, meanings, paths, exact costs,
+short storage and all truncation coordinates. Fresh and retained writes
+used literal codes with low and high guards. Tested rejected writes and
+unchanged destinations. Series peaks at 125 body bits, 31 fields,
+30 paths and 69 work units. Both full-record entry paths reject the
+user catalogue. Lookup rejects mixed-origin duplicates, an incompatible
+schema and a missing identity. No proof of D027 association.
+
+The repository checker detected three changed evidence digests.
+Reviewed the [prior fixture mappings](../../tests/README.md#bound-runtime)
+and repeated `test_descriptor.cpp`, `test_selector_binding.cpp` and
+`test_runtime_binding.cpp` with the same flags and objects plus Prefix.
+Used the existing selector and runtime vector scripts to build their
+includes. All three passed. Refreshed their `review_sha256` values
+in [the register](../../data/evidence.json) using `review_digests`.
+Adding the compiler to the Clause 7 map also affected five inventory
+digests. Reviewed and refreshed the edition, selectors, termination,
+assignment and services rows. All five remain gaps. The original
+expectations and producer revisions are unchanged.
+
+After adding the required verified portions and refreshing the pins,
+`python scripts/check_repository.py`, `python scripts/check_promptset.py --next`
+and `git diff --check` passed. The checker selected stage 24.
+The wrapper owns the temporary index, native suite and acceptance runs.
+
+~~~verified-portions
+{
+  "tdl-files": {"result": "PASS", "path": "tests/test_tdl_compiler.py", "sha256": "f6e276c0850bfbb119bb9f3f4441cfd789f428bbd9e8fa01c65ee8cd564033f8"},
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_tdl_compiler.cpp", "sha256": "366e5f55437002a666748078038b174bc97c7d5cf21d481bf8a4b8496bb6ad15"}
+}
+~~~
+
+## Review
+
+Reread the [full prompt](../prompts/24_tdl-compiler.md) against the
+integrated diff. Two independent read-only reviews covered work over
+`8d9b3de1` during phase b.
+
+- Host review checked lowering, limits, pins, units and escaping. Four
+  initial tests and separate boundary probes passed. Confirmed the
+  precision concern against `binding::convert`. Generated unit tables
+  now require IEC 60559 doubles with at least 53 significant bits.
+  Added a sparse ordering and branch table size regression.
+- Runtime review checked CMake isolation, D027 and the native callers.
+  Reproduced the worksheet totals and ran the four executables.
+  Confirmed that the scratch span previously trusted the generated
+  size. The test now checks the worksheet count and capacity first.
+  Added full-record write rejection. Repeated all four focused builds
+  and the 21 parser and five compiler tests after these changes.
+
+Reopened [67](prompt_67.md) because its prior scope excluded 24.
+Its historical evidence belongs to the original revisions. No remote
+CI, physical, editor, target, acceptance or release result is claimed.
+
+## Next action
+
+Verify the wrapper's native receipt and synchronized commit. Phase c
+should independently review the entire stage and repeat affected checks.
+Obtain a human review of the frozen branch worksheet against the six
+definitions and derivation, record the reviewed digest and findings,
+and rerun the four profiles on that revision before closure. Keep
+acceptance open until a clean committed source receipt exists.
+Remote CI is deferred by owner to promptset end. Release gates remain open.

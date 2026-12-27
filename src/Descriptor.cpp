@@ -139,8 +139,11 @@ CodecResult validate(Catalogue table, Writes writes, bool bound = false) noexcep
         if (d.idWidth) {
             if (d.key.edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition, absent, i};
             bool ordinary{};
+            // An isolated user body has a caller-supplied key. Full IEEE
+            // records still require user association outside this traversal.
             if (d.idWidth > 64 || d.key.id > mask(d.idWidth) ||
                 (d.key.owner == 0 ? d.idWidth != 8 :
+                 d.key.owner == 16382 ? bound :
                  d.key.owner > UINT16_MAX ||
                  ieee1451_4::isOrdinaryManufacturerId(d.key.edition,
                      static_cast<std::uint16_t>(d.key.owner), ordinary) != Status::Ok || !ordinary))

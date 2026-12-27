@@ -121,5 +121,76 @@ Other numbers are unsigned decimal integers of at most ten digits
 that fit 32 bits. Field, count, selector and ID widths range from
 1 through 32 bits. These are parser bounds. Only the worksheets'
 actual widths and definitions have independent evidence.
-The [compiler stage](prompts/24_tdl-compiler.md) still needs to check
-the target schema, workspace and permitted use for every definition.
+
+## Compiling isolated user bodies
+
+The [compiler](../scripts/tdl_compiler.py) accepts the same root and
+sources as the parser. Pin each selected template to a reviewed file
+and a nonzero 32-bit revision. Check permission for the original bytes
+and for derived tables separately. Keep restricted outputs local.
+The [six MIT inputs](reports/inputs/tdl-branches-v1.md) allow both uses
+with the project copyright and permission notice.
+
+~~~python
+import json
+from pathlib import Path
+from scripts.tdl import Source
+from scripts.tdl_compiler import Pin, compile_user_2004
+
+fixtures = Path("tests/fixtures")
+rows = json.loads((fixtures / "tdl-user-v1.json").read_bytes())["files"]
+pair = next(r["source"] for r in rows if r["name"] == "pair")
+review = json.loads((fixtures / "tdl-branches-v1.json").read_bytes())
+loom = Pin("pair", review["source_sha256"]["pair"], revision=1, number=5, id_bits=4)
+header = compile_user_2004("pair", {"pair": Source(pair.encode("ascii"))}, (loom,))
+print(b"namespace id5 " in header, b"namespace id9 " in header)
+~~~
+
+Expect `True False`. Both declarations must parse. Only Loom is emitted.
+Use the returned ASCII bytes directly or pass an existing header as
+`expected=` for exact comparison before reuse. An invalid pin, duplicate,
+stale header, unsupported schema or exceeded limit raises `ValueError`.
+Parser diagnostics retain their locations. The compiler does no file I/O.
+The caller controls the destination. Regenerate after every input change.
+The digest covers the complete original file including its key. It
+identifies source bytes and cannot authenticate a user or a template.
+
+Use one generated header per program with the matching internal
+[runtime](../src/RuntimeBinding.h). `teds::compiled::catalogue` lists
+selected IDs in ascending order. Each `idN::definition` records the
+edition, user owner 16382, ID, width, compiled origin, revision and digest.
+Compiler 1 consumes schema 2 for TDL version 2 and requires Descriptor
+and DecodedResult v1. Use [lookup](../src/Descriptor.h) to validate all
+rows, including inactive branches, before selecting a key. Never merge
+alternative definitions of the same key. Missing keys stay unknown.
+
+| Parsed construct | Emitted representation and limits |
+| --- | --- |
+| Stored UnInt or assignment | Stored or Assigned with the declared scalar width. Assignments have no wire bits or write request. Use an explicit unused request for all-ones UnInt. |
+| Enumeration | Dense meanings equal the raw indices, including all ones. Each enum label array follows code order. |
+| Access and text | All fields are read-only metadata with separate Omitted, Id, Cal or Usr roles. One-based tags index labels at tag minus one. Titles and labels use fixed-width octal escapes. Numeric IDs form the only source-dependent identifiers. |
+| Units | Zero means absent. Positive definition-local ID N references `physical[N-1]`. Named references share an entry. Use only exactly representable coefficients and IEC 60559 doubles with at least 53 significant bits. Conversion is explicit. |
+| Selection | Raw control then Select with sorted cases and exclusive ends. Empty cases are allowed alongside a nonempty case. Reject an entirely empty range. Unlisted selectors fail. |
+| StructArray | Raw count then Array. The maximum uses all count bits. Repeat the child range without unrolling. |
+
+The [parser exclusions](#checked-subset-and-exclusions) also apply here.
+Alignment, other scalar kinds, executable controls, kit definitions and
+registered templates remain outside this compiler's reviewed coverage.
+The [branch worksheet](reports/inputs/tdl-branches-v1.md) and
+[test results](reports/prompt_24.md) cover the stated sources only.
+
+`idN::bounds` gives independent maxima for body bits, occurrences,
+paths and work per pass, plus scratch entries and combined depth.
+Add sequential costs, take each maximum across cases, and multiply
+element costs by the maximum count with one path and work unit per
+iteration. Count each control field and its directive separately.
+Require at most 256 entries per table, eight nested controls and
+65,535 each for bits, occurrences, paths and work as a host policy.
+Reserve one scratch entry per field including directives. Account for
+framing separately. Use the runtime to measure an actual request.
+
+For isolated images the caller supplies the ID framing and starts
+the body at bit 4. Use caller-framed `descriptor::decode` and keyed
+`descriptor::encode`. A full IEEE record cannot use this catalogue.
+The TDL file sum supplies no user association (D027). No production
+registry, parser or generated table is linked by default.

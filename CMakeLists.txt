@@ -257,6 +257,22 @@ if(TEDS_BUILD_TESTS)
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_basic_vectors.py")
         add_test(NAME teds_tdl COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_tdl.py")
+        set(tdl_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_tdl_compiler.py")
+        add_test(NAME teds_tdl_compiler COMMAND "${Python3_EXECUTABLE}" -B "${tdl_test}")
+        foreach(profile main variant pair subset)
+            set(header "${CMAKE_CURRENT_BINARY_DIR}/tdl_${profile}.h")
+            add_custom_command(OUTPUT "${header}"
+                COMMAND "${Python3_EXECUTABLE}" -B "${tdl_test}" --build "${profile}"
+                DEPENDS "${tdl_test}" scripts/tdl.py scripts/tdl_compiler.py
+                    tests/fixtures/tdl-user-v1.json tests/fixtures/tdl-controls-v1.json
+                    tests/fixtures/tdl-branches-v1.json VERBATIM)
+            set(target teds_tdl_${profile})
+            add_executable(${target} tests/test_tdl_compiler.cpp "${header}")
+            target_compile_definitions(${target} PRIVATE TDL_HEADER="tdl_${profile}.h" TDL_${profile})
+            target_include_directories(${target} PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+            target_link_libraries(${target} PRIVATE TEDS::teds)
+            add_test(NAME ${target} COMMAND ${target})
+        endforeach()
         add_test(NAME teds_local_port COMMAND teds_port)
         add_test(NAME teds_remote_port COMMAND teds_remote)
         add_executable(teds_port_tests tests/test_port.cpp examples/port/Owner.cpp)

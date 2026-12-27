@@ -11,8 +11,11 @@ checks the original user TDL worksheets in a source checkout.
 It validates file sums, identities, fields and explicit dependencies.
 Schema 2 includes nested selections and arrays, omitted access levels
 and named or inline units. The parser returns a tree only after all
-reachable files pass. Compilation into runtime descriptors remains open.
-The embedded library and archives omit the parser.
+reachable files pass. The [host compiler](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md#compiling-isolated-user-bodies)
+checks selected source digests and produces bounded Descriptor v1 tables.
+Owner 16382 requires caller framing for isolated tests. Full records still
+require separate user association. The embedded library and archives
+omit both Python tools and their generated catalogues.
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
