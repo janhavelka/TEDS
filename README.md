@@ -63,7 +63,9 @@ physical port, lifetime, access policy and calibration decision.
 The [template inventory](https://github.com/janhavelka/TEDS/blob/main/data/templates-1451-4-2004.json) indexes the 16 sensor
 and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
 Additional registrations and manufacturer templates require separate review.
-Templates 30, 31 and 33 are implemented. Template 40 is under review. The other 15 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
+Templates 30, 31 and 33 are implemented. [Template 40](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
+passed local checks in both domains. Its handoffs are pending.
+The other 15 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
 for clause locators, test expectations and gaps. The [guide](https://github.com/janhavelka/TEDS/blob/main/docs/reports/evidence-register.md)

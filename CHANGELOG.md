@@ -6,11 +6,13 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
-covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
+The previous [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
+covered raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
 record traversal, host consumers and simulated storage. The three
 [sensor examples](examples/README.md) measure, write and read complete
-single-sensor records for IDs 30, 31 and 33. Template 40 is under review.
+single-sensor records for IDs 30, 31 and 33. The [calibration example](examples/README.md#calibration-table)
+uses an isolated Template 40 record. [Local tests](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
+passed for both domains alone and after Template 30. The handoffs and next audit remain open.
 The remaining 15 templates, candidate package and target verification, remote CI, hardware tests,
 independent editor exchange and release remain open.
 

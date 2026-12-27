@@ -83,11 +83,13 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
-at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covers the
-same local subset with the revised scalar and sensor evidence.
+at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
+subset. Reopened its local review on 2026-12-27 for the
+[Template 40 checks](../reports/prompt_19.md#phase-d-acceptance) and updated consumers.
+Stage 19 needs acceptance on the committed register changes before publication.
 
 ## External inputs
 
@@ -123,7 +125,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 delivery and independent review](../reports/prompt_19.md#phase-c-independent-review-2026-12-27) on 2026-12-27. Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) on 2026-12-27. Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |
@@ -155,10 +157,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
-| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) |
+| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) and 2026-12-27 in [stage 19](../reports/prompt_19.md#package-and-target-checks) |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
-| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. |
+| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. [Stage 19](../reports/prompt_19.md#package-and-target-checks) linked both clients on all four targets on 2026-12-27. |
 | tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
 | tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |

@@ -2,10 +2,11 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-scope.md).
 
-The [tested subset](reports/prompt_67.md) includes raw and ordinary Basic
+The last [local audit](reports/prompt_67.md) covered raw and ordinary Basic
 identity, [storage mappings](format-baseline.md) and single-sensor records
-for IEEE 1451.4-2004 Templates 30, 31 and 33. The other 16 templates,
-ISO dispatch and physical bindings remain open.
+for IEEE 1451.4-2004 Templates 30, 31 and 33. [Template 40](reports/prompt_19.md)
+passed local checks for calibration table metadata in both directions. The remaining 15
+templates, ISO dispatch and physical bindings remain open.
 
 ## Separate reusable libraries
 

@@ -4,16 +4,116 @@
 | --- | --- |
 | Stage | 19 |
 | Status | PARTIAL |
-| Revision | 3fcecb4696466b29eafb997ef49a947d088a64d7 |
+| Revision | 2a464ed764ecb7b768c7547e26c3870164ee08e5 |
 | Outputs | `calibration-table-40` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
 
+### Phase d acceptance
+
+PASS on 2026-12-27 at `2a464ed764ecb7b768c7547e26c3870164ee08e5`.
+The wrapper verified main equal to origin/main at 00:30:47. The seven
+paths match the phase c request. Native receipt `20261227-002958-native-47480`
+covered the working changes over `3fcecb4`. The separate acceptance
+receipt `20261227-003049-acceptance-55792` identifies the clean commit
+above. All nine checks passed.
+
+The wrapper deferred closure because the manifest and evidence register
+changed after that run. Receipt `20261227-005204-acceptance-29860`
+passed all nine checks again, including 30/30 native tests, on the
+proposed updates over the same commit with `clean_source=false`.
+Neither run covers this revised checkpoint. The PASS above applies to
+the tested code and the verified portions below. Phase d remains open.
+
+- MinGW GCC 15.1.0, CMake 4.0.1, Ninja 1.12.1 and Python 3.12.10.
+  Used the [Release configuration](../prompts/VERIFICATION.md#native-code-and-consumers)
+  with the [native warning flags](../../.github/workflows/ci.yml), tests
+  and examples enabled, adapter off, build and CTest parallelism four.
+  PASS 30/30 including `teds_calibration_table_40`,
+  `teds_calibration_example` and `teds_consumers`. The Basic example
+  reported 40 logical bytes and 84 free. The calibration example
+  reported 159 bits, 99.99927% physical and −0.0200% electrical.
+- PASS for Git whitespace, `python -B scripts/check_promptset.py --next`,
+  `python -B scripts/check_repository.py`, `python -B scripts/test_check_promptset.py`
+  (802 cases) and `python -B tests/test_repository.py`.
+  Separately passed `python -B tests/test_host_runner.py`,
+  `doxygen tests/Doxyfile` (1.13.2) and both worksheet commands
+  under [phase c](#phase-c-focused-checks).
+- PyMuPDF 1.27.2.2 reconfirmed internal access to the IEEE 1451.4-2004
+  base edition. Rechecked the [derivation](inputs/calibration-table-40-v1.md)
+  against pp. 29, 32, 36–38, 42–44, 55, 126–127, 165, 241 and 277.
+  No verified amendment or correction set. The publication stays private.
+
+### Template handoffs
+
+The original MIT [worksheet](../../tests/fixtures/calibration-table-40-v1.json)
+was committed at `3bef27d` before the implementation. Independent
+bit placement and [fractional replay](../../tests/check_calibration_table_vectors.py)
+agree on the 20 images and 536 pairs. Each domain covers isolated
+records and the [Template 30](prompt_17.md) `zero-ten-none` prefix.
+The [caller](../../tests/test_calibration_table_40.cpp) checks literal
+decodes, fresh writes for positive counts, retained exports including
+zero, both exclusions, omitted definitions and failure boundaries.
+The paired path uses internal traversal. The public API handles an
+isolated table. No sensor admission or exchange is established.
+
+Both `electrical` and `physical` passed decode and encode at the revision
+above. The [manifest](../../data/templates-1451-4-2004.json) stays partial
+until the four rows can be published together. The two results below
+identify the native caller and the package test used for the target links.
+
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_calibration_table_40.cpp", "sha256": "bf1b402fad0a658919528162988483737962e47b0cbdb111ce2b30cc1579d2dd"},
+  "target-sdk": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"}
+}
+~~~
+
+### Package and target checks
+
+The [consumer matrix](../../tests/consumers.cmake) exercised eleven
+clients. The installed calibration example selected its own definition
+and the shared runtime without a physical reader or any sensor code.
+Both SDK packers verified all 75 paths and bytes, including the component
+manager's manifest serialization, and rejected the altered archives.
+Use the [package and target procedure](prompt_15.md#target-and-distribution-evidence).
+
+- PlatformIO Core 6.1.19 passed `python -B tests/test_distribution.py`
+  including the isolated native 1.2.1 client. Archive SHA-256
+  `ef8070f8109fe38ce2fea3d3e39d9fb5cef559e60c46f7a6f830e9b88921ceb2`.
+  The default platform lock and uv cache denied writes. Used writable
+  build-local platform and package copies and a separate Core directory.
+  The managed 6.1.19 executable ran `pio run -d B/component/examples/consumer -e esp32s3 -j 4`
+  with platform 55.3.311 and Arduino 3.3.11. The raw client linked
+  (21,584 RAM bytes, 282,105 flash bytes). Core 6.2.2 also linked it.
+- ESP-IDF 6.1.1 at `051e4c4eb20346e043cdd47bc388fde75ff8af63`,
+  component manager 3.1.3. Activation initially lacked a readable clangd.
+  Verified the local executable against the SDK's checksum-verified
+  archive and used its bin directory on the process path as in
+  [stage 57](prompt_57.md). With build-local ccache and temporary
+  directories, `python -B tests/test_distribution.py --component B`
+  produced SHA-256 `9b7fde7efba6c8eefc7705255256ae10aea738d3661dffb822ed21e0da52f3fd`.
+- Used the isolated Windows launcher for each target, saved the raw
+  ELF, map and binary, then rebuilt with only the disposable client's
+  main.cpp changed. Use the packaged calibration example, rename main
+  to checkTable, return zero after printing and print its result from
+  app_main. Target `nm -C --defined-only` found the definition and all
+  three table entry points only in the second links and inspectPrefixBits
+  only in the raw links. Neither set included 30, 31 or 33. Sizes include
+  each caller. No board execution or measurement.
+
+| Target | Raw .bin bytes | Table .bin bytes |
+| --- | ---: | ---: |
+| ESP32-S2 | 124704 | 157472 |
+| ESP32-S3 | 153360 | 186608 |
+| ESP32-P4 | 170272 | 208688 |
+| ESP32-S31 | 153008 | 189328 |
+
 ### Phase c checkpoint, 2026-12-27
 
-Reviewed the synchronized revision above. The phase b request matches all
+Reviewed synchronized `3fcecb4696466b29eafb997ef49a947d088a64d7`. The phase b request matches all
 32 changed paths. Wrapper native receipt `20261227-000808-native-55316`
 records PASS on the working changes over
 `3bef27d3d7e34fce550ae4657fcfde1faa7e0787` with `clean_source=false`.
@@ -21,7 +121,7 @@ Inventory, whitespace, Release configure and build, 30/30 CTest tests,
 prompt eligibility and repository validation passed. The log includes
 `teds_calibration_table_40`, `teds_calibration_example` and `teds_consumers`.
 The wrapper verified main and origin/main at `3fcecb4` at 00:08:49.
-Checks in the header refer to committed acceptance, still pending.
+Committed acceptance was pending at that checkpoint.
 
 Rechecked [14](prompt_14.md#schema-and-runtime-verdict) and both
 [17](prompt_17.md#independent-fixtures-and-handoffs) directions for
@@ -67,7 +167,7 @@ implementation and tests are distributed. No ISO parity claim.
   The paired fixture follows the 220-bit voltage prefix and preserves
   the sensor's physical and electrical spans. No universal adjacency,
   repetition or ordering restriction was established by 7.2.3 or A.1.
-  No calibration is applied. No verified member rows published yet.
+  No calibration is applied. No member rows were published in phase b.
 
 ### Phase b focused checks
 
@@ -165,13 +265,67 @@ diff, including the fixture preparation from `14c708e`.
   At count 127, cut each domain at every bit limit from 74 through 4783.
   All 9,420 cuts returned `Truncated` with unchanged summary and points.
 
+### Phase d review
+
+Reread the [full prompt](../prompts/19_calibration-table-40.md) and
+checked the complete change through `2a464ed`. Two fresh read-only
+reviews ran in parallel. The source reviewer independently packed both
+prefixes and all images, verified the endpoints, role reversal, counts
+and both spans. The caller reviewer checked publication, workspace,
+omissions, the new span assertions, archive selection and receipt scope.
+Both found no codec defect. Confirmed the assertions and the
+five implementation paths in the proposed manifest.
+
+The proposed [register](../../data/evidence.json) had 54 member claims across
+four templates. Compared the five implementation paths, test, generator
+and worksheet with the accepted commit. In a separate Python process,
+substituted an all-zero file digest in `review_digests` one path at a time.
+Each table-specific implementation file, test or generator invalidated
+exactly four claims. Either shared sensor header invalidated 54. The
+example invalidated only the host consumer claim. The original digests
+passed. Rechecked the worked prefix in `teds_boundaries` when refreshing
+its guide reference. The five edition-wide gaps remain open.
+
+### Phase d checkpoint review, 2026-12-27
+
+Two further independent reviewers worked in parallel on `2a464ed` and
+the deferred changes. The source reviewer reproduced all 20 images,
+536 pairs, six cuts, the damaged count, six rounding cases and four
+binary64 ties. The caller reviewer confirmed the buffer and publication
+checks, package isolation and the handoff dependency below.
+
+Repeated both worksheets and the register mutation checks. Rechecked
+the base edition and locators, the stage 14 binding and the stage 17
+prefix at `f019370`. All 16 comparison paths gave the phase c results.
+Compared the 75 unpacked component members with the tested commit,
+using the component manager's serialization for its manifest. Checked
+the eight saved binary sizes and the raw and calibration ELF symbols.
+The [package results](#package-and-target-checks) apply to `2a464ed`
+before the README and change log revisions.
+
+All 50 rows from the prior stage 67 scope still match the producers.
+In a disposable copy, replacing the verified portions in this partial
+report with the four handoffs caused `check_report` to reject the
+producer as unverified. Changing the report digest alone invalidated
+all four proposed register pins. Both domains remain explicit review
+gaps in the register until publication.
+
 ## Next action
 
-Phase d must verify the synchronized commit containing the stronger test
-and its wrapper acceptance receipt, including installed consumers, offline
-example and regressions. Record the eleven-client host revision and publish
-both direction rows per domain with the manifest and evidence pins only
-after verified acceptance. Recheck the affected audit scope.
-Stage 22 owns wider sensor combinations. Target, physical, independent
-editor and conformance evidence remain open. Remote CI is deferred by
-the owner until the promptset ends. No release qualification.
+Verify the checkpoint commit and synchronization, then repeat clean
+acceptance and the worksheet checks. Publish both directions per domain
+with the implemented manifest entry and reviewed register pins in one
+checked update. The [prompt checker](../../scripts/check_promptset.py)
+requires a complete single-template producer for those rows. The
+[evidence checker](../../scripts/check_evidence.py) pins the full report
+in the register. A documentation-only completion cannot update those
+pins. The runner needs to support that joint metadata update.
+
+Reopened [67](prompt_67.md) for a local review of the verified portions
+and consumers. [22](../prompts/22_audit-calibration.md) owns wider sensor
+combinations. Keep aggregate TDL and template coverage partial.
+[59](../prompts/59_editor-matrix.md) needs permitted imports and exports
+from two named independent editors. ISO parity, physical operation,
+calibration suitability and conformance remain open. The owner deferred
+remote CI until the promptset ends. Repeat the workflow on the candidate
+for 71 and 61. No release qualification.

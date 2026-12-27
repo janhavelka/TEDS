@@ -65,6 +65,15 @@ exercise the individual APIs. The same bytes still stop at bit 74 in
 the prefix inspector. See [the audit](reports/prompt_67.md) for omitted
 definitions, failed writes and outstanding editor checks.
 
+## Calibration tables
+
+Run `python -B tests/check_calibration_table_vectors.py` to reproduce
+the independent [Template 40 worksheet](reports/inputs/calibration-table-40-v1.md).
+The native `teds_calibration_table_40` test checks both domains alone and
+after a voltage sensor. The [isolated example](../examples/README.md#calibration-table)
+uses 159 bits for two points. See [stage 19](reports/prompt_19.md) for
+the tested revision, malformed inputs and target link checks.
+
 ## Standalone build evidence
 
 The [embedded comparison](reports/embedded-resources.md) records local

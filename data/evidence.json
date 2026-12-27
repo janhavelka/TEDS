@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "46c1ab9eec3925911b074a8b22f98ff7395aaffd3b7a6d4618623e855dcaed9c"
+      "review_sha256": "2115ba49e4fc72cfa92cd6c16441a1c645a972310a0c24b363e7f911e3145296"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -570,13 +570,13 @@
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
       "locator": "6.3.1 Table 4, 6.5.1-2, Figure 7 and 7.2.1-4",
-      "interpretation": "Only 17-16381 lead to the Basic remainder. Resolve the owner before the ID width. Stop on unresolved 16382 or extended zero. Stage 18 covers cuts through a chain of 33, 31 and 30. Other production definitions and owner changes need independent cases.",
+      "interpretation": "Only 17-16381 lead to the Basic remainder. Resolve the owner before the ID width. Stop on unresolved 16382 or extended zero. Stage 18 covers cuts through a chain of 33, 31 and 30. Stage 19 covers 40 alone and after 30. Other production definitions and owner changes need independent cases.",
       "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c30a3766c9cee6ccf651033a4e72e1ea94f93de8469639955616bff3f56d596d"
+      "review_sha256": "2990c6afc1b1987c0b6a8372fd121bc64d2b3781c9755ee92ac9a4b5e8de6e06"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -587,13 +587,13 @@
       "coverage": "1451-4-2004-full",
       "source": "IEEE1451-4",
       "locator": "6.5, Figure 7, 7.3.3-4, 7.4.1, 7.4.4 Table 6, 7.4.12.1 and A.2",
-      "interpretation": "Close with 3 then 1. D064 fills after optional text. Preserve omitted access levels separately. Fresh records and short writes cover 30, 31 and 33. Remaining templates, preserved tails on edits and denied edits still need tests.",
+      "interpretation": "Close with 3 then 1. D064 fills after optional text. Preserve omitted access levels separately. Fresh records and short writes cover 30, 31, 33 and 40. Remaining templates, preserved tails on edits and denied edits still need tests.",
       "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ca2398f8c64fca30068b10514434a7ee81d79896ba35b6a6a6c269b3246d951c"
+      "review_sha256": "4fd63eceefc3b9c37c26400b57ddd683947d45772d3ff3f2de5b64fc5a96cb3c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "1a3c7eaa056241c46a1809106ae71ef65a9379fe00260206fb082954086db862"
+      "review_sha256": "6d8c57406d3d1d01e3a9aa5a3b951d51ee13afc54a226cb06cf6c7cddfd2e361"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3d83b5a925e82792539fb66c500a19604e30a92c75d755837648fff309664d44"
+      "review_sha256": "72ea930fec1ad08f11d8dc8e860a6065267406b2b5b51dd7da86f73983c2d59f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2245,17 +2245,34 @@
       "role": "calibration",
       "direction": "review",
       "feature": "template-40",
-      "branch": "unresolved",
+      "branch": "electrical",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
-      "locator": "Table A.18 and A.5 listings",
-      "interpretation": "Electrical and physical domains have independent isolated and paired vectors. Verify both directions at the committed implementation before publishing handoffs.",
-      "applicability": "unresolved",
+      "locator": "Table A.18 and A.5 p. 241, B.5.2.1, 7.3.4, 7.4.4-5, 7.4.7, 7.4.13",
+      "interpretation": "Position in percent of electrical span and deviation in percent of physical span. Use the listing scales and retain empty tables without application. Decode and encode passed locally. Publication of both handoffs is pending.",
+      "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "07d56fe36a1da8877c29075fcb2914bbcf5395a6595fbc1ce11ed711475c6e4f"
+      "review_sha256": "11a0a73d46f2cd005190b8841daf38cd81d35bfc593fb8be520540f9a9b828a3"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "calibration",
+      "direction": "review",
+      "feature": "template-40",
+      "branch": "physical",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.18 and A.5 p. 241, B.5.2.1, 7.3.4, 7.4.4-5, 7.4.7, 7.4.13",
+      "interpretation": "Position in percent of physical span and deviation in percent of electrical span. Use the listing scales and retain empty tables without application. Decode and encode passed locally. Publication of both handoffs is pending.",
+      "applicability": "applicable",
+      "verification": "gap",
+      "supporting": [],
+      "topics": [],
+      "vector": null,
+      "review_sha256": "08e34e901c95390bd2f25c3dd318489e66c6eed669048beab2965aa26cd6f343"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3448,7 +3465,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "4f1304f2db941089ae3da2efb540b6acb49502b9835569f3d30fd29f76d02688"
+      "review_sha256": "1536546b7843789ce29dda5e9af2c3d47f95d4802d78eab69129c7e1fbe0090d"
     },
     {
       "edition": "project",
@@ -3497,14 +3514,14 @@
         "kind": "build",
         "producer": "TEDS checkout build contract",
         "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration and remote clients.",
-        "expected": "Expect eleven clients including calibration. The recorded ten-client revision predates Template 40. The standalone receiver needs neither library.",
+        "expected": "Eleven clients run with only their selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76",
+        "revision": "2a464ed764ecb7b768c7547e26c3870164ee08e5",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "c5a814d5034ef0465f6141f528fe9c9feecbf6b803a0bf2a4d6113d0e753afb5"
+      "review_sha256": "fb883641ff012795967dea3b25e9673a947524b9eabf783cc61339880fe548f4"
     },
     {
       "edition": "project",
@@ -3526,12 +3543,12 @@
         "input": "ESP-IDF example calling inspectExample on direct and page-backed logical bytes at 64, 73 and 74 bits.",
         "expected": "Link app_main with raw projection and bounded capture, without descriptor dispatch or a chip adapter.",
         "negative": "Link failure fails the build. No board exercised.",
-        "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76",
+        "revision": "2a464ed764ecb7b768c7547e26c3870164ee08e5",
         "permission": "MIT",
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "1160b77bcca09bb115432311070ec3344aea655b437267102629e0af35312fa6"
+      "review_sha256": "eda5285260ba5e368b7dae4ee22c72b5a20638d0d8f16b747faeadd98ddf552b"
     },
     {
       "edition": "project",
@@ -3553,12 +3570,12 @@
         "input": "Disposable dirty checkout",
         "expected": "Members and bytes match the allowlist.",
         "negative": "Reject altered, duplicate and unexpected files.",
-        "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76",
+        "revision": "2a464ed764ecb7b768c7547e26c3870164ee08e5",
         "permission": "MIT",
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "09252a427f1d1736a0d5f294938606f2f5bfa147c8bbe2122aacaf6b125ecdcb"
+      "review_sha256": "c2e503c19be597a869bd3dc3f93e9098be2566409514177e2bc7d89e7eedd4aa"
     }
   ]
 }

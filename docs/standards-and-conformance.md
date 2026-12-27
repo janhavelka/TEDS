@@ -10,10 +10,11 @@ published family, ISO adoptions, companion standards, active projects and source
 acquisition gates. The [memory-budget note](teds-memory-budget.md) separates
 public field-count calculations from normative validity and physical mapping.
 
-The [local review](reports/prompt_67.md) covers the portable primitives
+The last completed [local review](reports/prompt_67.md) covered the portable primitives
 and both directions of IEEE 1451.4-2004 sensor Templates 30, 31 and 33.
-The other 16 templates include all three calibration codecs. They remain
-open, as do chip I/O, independent interoperability and edition conformance.
+The [Template 40 checks](reports/prompt_19.md) cover both calibration
+table domains and await the next local audit. The remaining 15 templates,
+chip I/O, independent interoperability and edition conformance remain open.
 No certification is claimed.
 
 ## Source register
