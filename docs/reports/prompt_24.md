@@ -3,17 +3,55 @@
 | Field | Value |
 | --- | --- |
 | Stage | 24 |
-| Status | PARTIAL |
-| Revision | a5371d3cf3c0b348c17c9de7f6ac3145a7f6e9e0 |
+| Status | BLOCKED |
+| Revision | 57b476d57fa13a19e2396231122a2d587fbdd985 |
 | Outputs | `tdl-compiler` |
-| Checks | NOT RUN |
+| Checks | BLOCKED |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase d acceptance
+
+Local acceptance passed on 2026-12-27 at the revision above. The
+[exit criteria](../prompts/24_tdl-compiler.md#verification-and-exit-criteria)
+still require human review of the literal branch vectors.
+
+The wrapper verified main equal to origin/main at 11:17:57. The title
+and four documentation paths match the request. Documentation receipt
+`20261227-111306-docs-62356` passed 7/7 over `a5371d3c`. Its saved
+inventory matches `57b476d5`. Acceptance receipt
+`20261227-111759-acceptance-63272` records `clean_source=true` and
+9/9 checks passed on `57b476d5`.
+
+- Git whitespace, Release configure and build, and 40/40 CTest,
+  including all six TDL cases. CMake and CTest 4.0.1 used Ninja 1.12.1,
+  MinGW GCC 15.1.0, C++17 and the native CI flags. The offline Basic
+  example reported 40 logical bytes and 84 free.
+- Prompt eligibility, repository validation (4,009 local links),
+  802 prompt checks and repository regressions passed.
+
+Reopened the 2004 base edition with PyMuPDF 1.27.2.2 and confirmed
+the [locators and scope](#inputs-and-scope). Before the focused runs,
+CPython 3.12.10 reproduced the [user](inputs/tdl-user-v1.md#reproduction),
+[control](inputs/tdl-controls-v1.md#failures-and-reproduction) and
+[branch](inputs/tdl-branches-v1.md#independent-reproduction) worksheets.
+All six source hashes and sums, 28 rejection anchors, five unit pairs,
+42 valid images, four undefined selections and 1,156 cuts matched.
+The branch worksheet and derivation are unchanged since `8d9b3de1`.
+
+Repeated the [focused commands](#delivery-and-focused-checks) on
+`57b476d5`. The 21 parser and five compiler tests passed. Each freshly
+generated profile header matched its phase c counterpart byte for byte.
+All four rebuilt callers reproduced the counts below with zero failures.
+The five-bit framing probe, both guide examples,
+`python -B tests/test_host_runner.py` and `doxygen tests/Doxyfile`
+(1.13.2) passed. Both verified portions retain their original digests.
+
 ### Phase c verification, 2026-12-27
 
-The wrapper synchronized the revision above with origin/main at 10:53:40.
+The wrapper synchronized `a5371d3cf3c0b348c17c9de7f6ac3145a7f6e9e0`
+with origin/main at 10:53:40.
 Its title and 19 paths match the request. Native receipt
 `20261227-105253-native-21216` passed 8/8 on edits over `8d9b3de1`.
 The saved inventory index matches `a5371d3c`. Release CTest passed
@@ -176,6 +214,17 @@ The wrapper owns the temporary index, native suite and acceptance runs.
 
 ## Review
 
+### Phase d independent review
+
+Two fresh read-only reviews ran concurrently at `57b476d5`. One checked
+the corrected guide against dispatch, bounds and both record paths.
+It confirmed the five-bit example and D027 exclusion. The other checked
+the clean receipt, source locators, fixture calculations and evidence
+digests. It confirmed the totals and the outstanding human review.
+The lead verified the four-file diff, repeated the probe and checked
+the unchanged implementation against the phase c review. No source
+repair or change to the tested scope was needed.
+
 ### Phase c independent review
 
 Two fresh read-only reviews ran concurrently on `8d9b3de1..a5371d3c`.
@@ -222,11 +271,16 @@ CI, physical, editor, target, acceptance or release result is claimed.
 
 ## Next action
 
-Phase d should verify the synchronized documentation commit and a clean
-local acceptance receipt on committed source. No human review record
-for the [branch worksheet](inputs/tdl-branches-v1.md) was found in the
-checkout, supplied inputs or Drive search. Obtain human review of the
-literals against all six definitions and the derivation. Record the
-reviewed digest and findings and rerun the four profiles before closure.
-Independent calculations and software reviews cannot meet that gate.
+Human review of [the literal vectors](../../tests/fixtures/tdl-branches-v1.json)
+is missing. No review record was found in the checkout, supplied inputs,
+Drive or repository issue search. The reviewed file must match SHA-256
+`f57d1bb5d230847898d6cf07b592be9d6d3e627d38153e2b1d0ca008c68952e2`
+for these results to apply. Have a human compare all 46 rows with the six
+definitions and [derivation](inputs/tdl-branches-v1.md), including branch
+selection, bit ordering, counts, unit references and failures. Record
+the reviewed digest and findings. Resolve any discrepancies, repeat the
+four profiles against the reviewed literals and verify clean acceptance
+on the synchronized revision before completion.
+
+Keep [67](prompt_67.md) open for review of the verified portions.
 Remote CI is deferred by owner to promptset end. Release gates remain open.
