@@ -37,6 +37,7 @@ TEMPLATE_GENERATORS = {
     "tests/test_calibration_table_40.cpp": "tests/check_calibration_table_vectors.py",
     "tests/test_frequency_42.cpp": "tests/check_frequency_vectors.py",
     "tests/test_polynomial_41.cpp": "tests/check_polynomial_vectors.py",
+    "tests/test_resistance_divider.cpp": "tests/check_resistance_divider_vectors.py",
     "tests/test_voltage_30.cpp": "tests/check_voltage_vectors.py",
 }
 # Each build starts with its test entry and includes the client it exercises.
@@ -47,6 +48,7 @@ BUILD_INPUTS = {
     "native-consumer-builds": ("tests/consumers.cmake", CLIENT, "examples/consumer/CMakeLists.txt",
                                "tests/test_distribution.py", "tests/selection.cpp",
                                "examples/host/bridge.cpp", "examples/host/current_loop.cpp",
+                               "examples/host/resistance.cpp", "examples/host/divider.cpp",
                                "examples/host/voltage.cpp", "examples/host/calibration.cpp",
                                "examples/host/polynomial.cpp", "examples/host/frequency.cpp",
                                "examples/port/remote.cpp", "examples/port/Remote.h"),
@@ -495,6 +497,8 @@ def review_digests(root, docs, handoffs):
             pin(vector["test"], ("tests/", "examples/"))
             if vector["test"] in TEMPLATE_GENERATORS:
                 pin(TEMPLATE_GENERATORS[vector["test"]], ("tests/",))
+            if vector["test"] == "tests/test_resistance_divider.cpp":
+                pin("tests/fixtures/voltage-30-v1.json", ("tests/fixtures/",))
             if vector["test"] == "tests/test_reader.cpp":
                 pin("tests/ReaderDevice.h", ("tests/",))
             if status == "regression":

@@ -515,6 +515,17 @@ and compare six large image hashes. With an output path it generates
 The [derivation](../docs/reports/inputs/polynomial-41-v1.md) gives
 the counts, exact field cuts and rounding rules for both domains.
 
+## Resistance and divider
+
+Run `python -B tests/check_resistance_divider_vectors.py` to check the
+two frozen worksheet digests and replay placement for 48 base records.
+A destination path emits `passive_vectors.inc` for the
+[caller](test_resistance_divider.cpp). Run `ctest --test-dir build -R
+teds_resistance_divider --output-on-failure` for all physical choices,
+each definition alone, together, swapped and omitted. See the
+[independent calculations](../docs/reports/inputs/resistance-divider-v1.md)
+for decimal tolerances, retained codes and invalid images.
+
 ## Frequency response
 
 Run `python -B tests/check_frequency_vectors.py` to reproduce the frozen

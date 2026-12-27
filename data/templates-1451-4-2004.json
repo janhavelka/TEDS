@@ -107,8 +107,9 @@
       "public_summary_max_bits": 222,
       "annex_a_min_bits": 172,
       "annex_a_max_bits": 222,
-      "review_focus": "Resistance ranges and representation",
-      "status": "planned"
+      "review_focus": "Four resistance precisions in ohms and all four mappings. Nominal excitation current is CAL under A.5 p. 215 (D090).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_25.md"
     },
     {
       "id": 33,
@@ -192,8 +193,9 @@
       "public_summary_max_bits": 220,
       "annex_a_min_bits": 180,
       "annex_a_max_bits": 220,
-      "review_focus": "Divider output and excitation",
-      "status": "planned"
+      "review_focus": "Assigned or stored V/V limits, separate impedance and three excitation types. Retain unknown type 3 (D090).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_25.md"
     },
     {
       "id": 40,

@@ -65,6 +65,11 @@ exercise the individual APIs. The same bytes still stop at bit 74 in
 the prefix inspector. See [the audit](reports/prompt_67.md) for omitted
 definitions, failed writes and outstanding editor checks.
 
+[Stage 25](reports/prompt_25.md) adds the [resistance and divider
+checks](../tests/README.md#resistance-and-divider). Run the two
+[examples](../examples/README.md#resistance-and-divider) separately
+and check their link maps in the installed consumer suite.
+
 ## Calibration tables
 
 Run `python -B tests/check_calibration_table_vectors.py` to reproduce

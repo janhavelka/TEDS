@@ -152,6 +152,8 @@ def check_inventories(base):
                 proofs[key] = dict(template=n, branch="case-0", direction=direction,
                                    producer=owner[n], revision="1"*40, fixture=fixture, sha256=sha)
                 test = f"tests/test_{worksheets[n]}_{n}.cpp" if n in worksheets else fixture
+                if n in {32, 39}:
+                    test = "tests/test_resistance_divider.cpp"
                 vector = dict(kind="synthetic", test=test, fixture=fixture, permission="MIT",
                               revision="1"*40, producer="hand calculation", input="07",
                               expected="7", negative="empty input truncates")
@@ -167,6 +169,16 @@ def check_inventories(base):
             path.write_bytes(saved + b"\n")
             stale_only({f"template-{n}"})
             path.write_bytes(saved)
+
+        # These two definitions share a caller and the voltage unit worksheet.
+        if first & {32, 39}:
+            for name in ("test_resistance_divider.cpp", "check_resistance_divider_vectors.py",
+                         "fixtures/voltage-30-v1.json"):
+                path = base / "tests" / name
+                saved = path.read_bytes()
+                path.write_bytes(saved + b"\n")
+                stale_only({f"template-{n}" for n in first & {32, 39}})
+                path.write_bytes(saved)
 
         def change(obj, field, value, diagnostic, unrelated=None):
             old = obj[field]
@@ -466,6 +478,8 @@ def check_inventories(base):
                 ("examples/host/bridge.cpp", {host}),
                 ("examples/host/current_loop.cpp", {host}),
                 ("examples/host/voltage.cpp", {host}),
+                ("examples/host/resistance.cpp", {host}),
+                ("examples/host/divider.cpp", {host}),
                 ("examples/host/calibration.cpp", {host}),
                 ("examples/host/polynomial.cpp", {host}),
                 ("examples/host/frequency.cpp", {host}),

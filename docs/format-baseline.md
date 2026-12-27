@@ -33,6 +33,7 @@ tests. Bit I/O and transfers are independent of edition.
 | checksum8 / checksum8Valid | Additive two's-complement checksum (6.2.2). Generation on empty input returns zero. Verification requires at least one byte. |
 | encodePage / decodePage | One-block wrappers around the paged transforms with checksum at byte zero, 31 logical bytes. Reject bad checksum before modifying payload. |
 | encodeApplicationRegisterPage / decodeApplicationRegisterImage | Application-register arrangement of 5.1.2 and 6.2.2, as on the DS2430A: separate 8-byte register plus one 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs or locks the OTP register. |
+| measure / encode / decode Resistance32 and Divider39 | [Single-sensor records](templates.md#resistance-and-divider) under D090. Explicit resistance precision or assigned versus stored divider ratios. |
 | planPagedStorage | Calculate logical rounded bytes, available payload, required physical bytes and pages, fit and exact spare capacity under the simple 32/31 mapping. Does not determine record grammar, node-list overhead or partitions. |
 
 Basic, prefix and page operations return [`CodecResult`](reader-api.md#reading-diagnostics)

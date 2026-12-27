@@ -10,6 +10,8 @@ set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/Frequency42.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/CurrentLoop31.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Voltage30.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Resistance32.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Divider39.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Scalar.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/ScalarBinding.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Sections.cpp"

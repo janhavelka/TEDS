@@ -29,6 +29,26 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Resistance and divider
+
+Build each caller separately from the package root.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_resistance_example teds_divider_example
+./build/teds_resistance_example
+./build/teds_divider_example
+~~~
+
+The [resistance example](host/resistance.cpp) describes 0 to 100 Pa
+with 10 to 1000 ohms in 10-ohm steps. It needs 241 bits. The
+[divider example](host/divider.cpp) uses 0.1 to 0.9 V/V over the same
+pressure range. It needs 289 bits. Use `FullDivider{}` for an assigned
+0 to 1 V/V pair in 249 bits. To print those limits, use
+`FullDivider::minimum` and `FullDivider::maximum` in that branch.
+An explicit `DividerRatio{0, 1}` still needs 289 bits. The excitation
+fields describe the sensor. The application controls the supply.
+
 ## Frequency response
 
 Build the [two-point frequency response example](host/frequency.cpp)

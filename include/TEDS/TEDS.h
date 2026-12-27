@@ -12,6 +12,8 @@
 #include "TEDS/Frequency42.h"
 #include "TEDS/CurrentLoop31.h"
 #include "TEDS/Voltage30.h"
+#include "TEDS/Resistance32.h"
+#include "TEDS/Divider39.h"
 #include "TEDS/StorageImage.h"
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"

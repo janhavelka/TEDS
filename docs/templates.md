@@ -15,7 +15,9 @@ and [polynomial calibration](#polynomial-calibration) passed local checks
 in both domains. [Stage 19](reports/prompt_19.md) and [stage 20](reports/prompt_20.md)
 each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-acceptance)
 verified [frequency response](#frequency-response) locally in both
-directions. Its two handoffs are pending. The remaining 13 IDs are planned.
+directions. Its two handoffs are pending. [Resistance and divider](#resistance-and-divider)
+records have focused local checks. Their handoffs are pending. The
+remaining 11 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -199,6 +201,43 @@ See [the example](../examples/host/polynomial.cpp), [memory bounds](teds-memory-
 and [independent derivation](reports/inputs/polynomial-41-v1.md).
 Only the internal [record test](../tests/test_polynomial_41.cpp)
 also pairs this definition with a voltage sensor.
+
+## Resistance and divider
+
+Choose [Resistance32](../include/TEDS/Resistance32.h) for absolute
+resistance and [Divider39](../include/TEDS/Divider39.h) for a ratio
+to excitation. Each has its own measure, encode and decode calls.
+Use an ordinary Basic identity and one IEEE section followed by closure.
+The [examples](../examples/README.md#resistance-and-divider) show both.
+The [worksheet notes](reports/inputs/resistance-divider-v1.md) give the
+field positions and [stage 25](reports/prompt_25.md) tracks verification.
+
+Both take a physical code 0 through 45 from A.22 and two binary32
+endpoints in that unit. The electrical range has its own CAL selection.
+For example, codes 1 and 100 can mean 10 and 1000 ohms, or 0.000001
+and 0.000100 V/V. The range types prevent interchanging them.
+
+| Selection | Endpoint range | Body bits | Bits through closure |
+| --- | --- | ---: | ---: |
+| 32, OhmRange 0 | 0 to 1260 ohms by 10 | 164 | 241 |
+| 32, OhmRange 1 | 0 to 1022000 ohms by 1000 | 170 | 247 |
+| 32, OhmRange 2 | 0 to 65534 ohms by 1 | 182 | 259 |
+| 32, OhmRange 3 | Binary32 ohms | 214 | 291 |
+| 39, FullDivider | Assigned 0 and 1 V/V | 172 | 249 |
+| 39, DividerRatio | 0 to 1.048574 V/V by 0.000001 | 212 | 289 |
+
+The totals include all framing once. A stored 0 to 1 pair stays stored.
+The divider is linear. Its impedance in ohms is independent of either
+ratio. Excitation uses positive magnitudes for DC, bipolar DC or AC RMS.
+An unknown type 3 preserves the original and the following fields.
+Fresh writes reject it. Resistance has four mapping codes including 3.
+They describe a function without evaluating it. Nominal excitation
+current has role CAL under the listing on p. 215 (D026).
+
+Use empty numeric optionals for exclusions and keep the borrowed
+original for exact export. A fresh request rounds to the nearest
+representable value within range, ties to even. It cannot reproduce
+other nonfinite values. Roles confer no authority to operate a device.
 
 ## Voltage-output sensor
 

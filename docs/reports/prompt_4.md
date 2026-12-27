@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "69027fc94d7c641809af977feb769fcf9e19eb163a877605c341b5076d5d15d9"
+      "sha256": "91b7346214049cea4467175d8543c4bc4d4823b63718fffb6cab6cea31a06f32"
     }
   },
   "exclusions": [],
@@ -153,6 +153,11 @@ On 2026-12-27 [stage 21](prompt_21.md) repeated `check_inventories`
 on a disposable copy with the frequency response generator and example.
 It passed. The updated test digest covers this retest. The original
 foundation verdict and revision are unchanged.
+
+On 2026-12-27 [stage 25](prompt_25.md) reran `check_inventories` on
+a disposable copy. The expanded tests passed for the shared caller,
+generator, unit worksheet and both new archive clients. The updated
+digest covers this retest. The original verdict and revision stand.
 
 ### Subjects
 

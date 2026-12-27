@@ -16,7 +16,7 @@ mixed-mode tag works for format operations. The development API can change
 by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
 live under `examples/host`. The [offline inspector](../examples/README.md#offline-inspector)
 uses the same file helper for inspection, comparison and unchanged export.
-The optional region adapter has a simulated owner. Three [sensor codecs](templates.md)
+The optional region adapter has a simulated owner. Five [sensor codecs](templates.md)
 accept complete single-sensor records. Chip access and product bindings remain open.
 
 ## Read paths
@@ -239,11 +239,13 @@ use mock definitions. Stage 76 connects the descriptor runtime.
 are the internal body interface. The [generic](../tests/test_descriptor.cpp)
 and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
 [Template 30](templates.md#voltage-output-sensor),
-[Template 33](templates.md#bridge-sensor) and [Template 31](templates.md#current-loop-sensor)
+[Template 33](templates.md#bridge-sensor), [Template 31](templates.md#current-loop-sensor)
+and [Templates 32 and 39](templates.md#resistance-and-divider)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
 They share the [physical unit index and fields](../src/SensorFields.h).
-Each archive member references only its own definition. The
+The [response and metadata fields](../src/PassiveFields.h) are shared by
+32 and 39. Each archive member references only its own definition. The
 [combined test](../tests/test_sensor_chain.cpp) exercises 31 and 33
 in both orders and inserts 30 between them. Omitting the middle
 definition leaves the tail opaque even with the last definition present.

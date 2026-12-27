@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "122c9faf0446ae214f8cac924d08655d823b0dc7c6e822e3eea5dd848fefd323"
+      "review_sha256": "10e6a6bc84804e4d646babfa7ac6638c8855249d50d480053036383345778d09"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0ac3b18655237ba29ca3c1fb45dce21a3c7149e138c79ee4e7c5816015286f30"
+      "review_sha256": "5babdcfff93316b49ddf561c7c2c898759f2249669d68c3970498fd24d3b1317"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ab57056c8e74edcb4e4b4bce9d75ae3642a6ef77da4746c24c19c883b1f7d12e"
+      "review_sha256": "7981834f6f8e70a6a83382efe4990371a91f89ec4a9153a8216678d36e83cc17"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "825852fa5f88f7e12659389862736353d439f0339a9bef9358818cded1349955"
+      "review_sha256": "e14f12e3595184981702ceb4ebfc3a413808171a9e566d32e03c9f65aac258bd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b23e68acf12ea0976075c67039b258fd44ecafabdabbaa0649d7037d77302cfa"
+      "review_sha256": "1f04ab072ffaf9b751f38ddc5331640c112cc28e515ca387e7a7319359cc86c1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1967,14 +1967,14 @@
       "branch": "unresolved",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
-      "locator": "Table A.9 and A.5 listings",
-      "interpretation": "Verify Resistance sensor against the listing. Need branch-specific decode and encode vectors.",
+      "locator": "Table A.9 and A.5 pp. 207-215",
+      "interpretation": "Four resistance precisions and four mappings tested against resistance-divider-v1. Nominal current CAL under D026. Await reviewed decode and encode handoffs.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "9c90e675e72c4ac44162636023006e6a83999369e7fa872dcf5486770a83c4d0"
+      "review_sha256": "ba8f1738e4b618be32e5e339899e1a192cb3a5c8da9d7f74c2ae71f6b32a569d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2231,14 +2231,14 @@
       "branch": "unresolved",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
-      "locator": "Table A.17 and A.5 listings",
-      "interpretation": "Verify Potentiometric voltage divider against the listing. Need branch-specific decode and encode vectors.",
+      "locator": "Table A.17 and A.5 pp. 233-240",
+      "interpretation": "Assigned and stored ratios with three excitation types tested against resistance-divider-v1. Excitation 3 retained only. Await reviewed decode and encode handoffs.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "dde99cf7953febdb2c97ebd5f5825d41e6ae9e5be146d4b0b5a86f527a78c281"
+      "review_sha256": "080ae417669d6ab92956200476eb93ef4cdd6b31268219a4cb5d3f4b9032c581"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3482,7 +3482,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "c995ea5490ad39880bf1ae05ed996f77efdfd22407e77d1e073e32daa71b5e14"
+      "review_sha256": "78ff722b79c62c70a5aeb24500d02ed71cd122d75a79c698a408dc82d081bed3"
     },
     {
       "edition": "project",
@@ -3538,7 +3538,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "1023a23cc43db1690875efefb0317edb04347a3b24bd86d42df5d04a5bca00e7"
+      "review_sha256": "6be29f0317da35314dddcfb6984d1cd342f67062cd8880121df58804e67b1a93"
     },
     {
       "edition": "project",
@@ -3565,7 +3565,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "ee3a602954ac98d81de274a1ff0ede1af8b6f3f1f3ad74551a697974da42e406"
+      "review_sha256": "9a134ee3eea78d7d1bc5f4d00016b07c0ff43e1eb600605d1119bb91a7a51388"
     },
     {
       "edition": "project",

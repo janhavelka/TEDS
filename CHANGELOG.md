@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added separate IEEE 1451.4-2004 [resistance and divider APIs](examples/README.md#resistance-and-divider).
+Template 32 supports four resistance representations. Template 39 keeps
+assigned and stored V/V ranges distinct. Both measure whole logical
+records and preserve the original on decode.
+
 The [host parser](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
 checks the original user TDL worksheets in a source checkout.
 It validates file sums, identities, fields and explicit dependencies.
