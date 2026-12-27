@@ -31,10 +31,35 @@ cmake --build build --config Release --target teds_polynomial_example
 ~~~
 
 Two segments share a flat array of three terms. The first takes one
-and the second takes two. These caps bound the workspace query before
-the example measures the record. The result uses 243 bits. The second
-start rounds from 50% to 49.9995% of the physical span. No correction
-is evaluated. Keep the original image for lossless export.
+and the second takes two. The second start rounds from 50% to 49.9995%
+of the physical span. The example writes 243 meaningful bits in 31 bytes.
+
+~~~text
+d2 c4 f9 16 b5 3a b5 94 a4 14 00 00 01 21 00 00
+f0 4f f8 13 00 01 00 00 7d 83 00 00 00 40 07
+~~~
+
+With `--layout logical --edition Ieee1451_4_2004 --bits 243 --synthetic`,
+the [offline inspector](#offline-inspector) reports ID 41, stops at bit 74
+and leaves 169 bits uninspected (exit 4). Shorten the limit to 242 and
+the prefix still reads the same. [decodePolynomial41](../include/TEDS/Polynomial41.h)
+reports `Truncated` at bit 242 because the last closure bit is missing.
+
+Use `polynomial41WorkspaceBytes` with limits of two segments, two terms
+per segment and three terms overall. Keep this workspace separate from
+the inputs and outputs. To try a smaller limit, keep the full workspace
+and change only the limits passed to the decoder.
+
+| Limits (segments, terms per segment, total terms) | Result for all 243 bits |
+| --- | --- |
+| `{2, 2, 3}` | Success. The second segment starts at term index 1. |
+| `{1, 2, 3}` | `LimitExceeded` at the segment count, bit 75 |
+| `{2, 1, 3}` | `LimitExceeded` at the second term count, bit 155 |
+| `{2, 2, 2}` | `LimitExceeded` at bit 155 because only one term remains in the total budget |
+
+The public decoder expects an isolated polynomial after Basic. It leaves
+the result and both output arrays unchanged on failure. Keep the original
+image for lossless export. No correction is evaluated.
 
 ## Calibration table
 

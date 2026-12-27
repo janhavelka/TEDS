@@ -4,19 +4,200 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | f169f391ba4114fbc4406dcaa95303f3d5f99953 |
+| Revision | b688e9b6c46b37d513933a7746577715c7e8daac |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Reopened 2026-12-27 for [Template 41](prompt_20.md#phase-d-acceptance).
-The [previous scope and 50 handoffs](https://github.com/janhavelka/TEDS/blob/0ff47bcc29a891f402e30272c22974c24e449d11/docs/reports/prompt_67.md#accepted-scope)
-cover the subset tested at `f169f391`. Results below are historical.
-Include the two verified portions, nested budgets, twelve clients and
-80-file packages in the next local review. Neither calibration template
-has published handoffs.
+### Polynomial and table audit
+
+**Local verdict, phase b, 2026-12-27.** All four prerequisite checks
+passed. The tested IEEE 1451.4-2004 subset includes measurement, encoding
+and decoding of isolated [tables](prompt_19.md) and [polynomials](prompt_20.md)
+in both domains. Only internal tests pair each with the `zero-ten-none`
+voltage case. The public inspector and port still expose raw prefixes.
+Neither calibration has published handoffs. No admission, editor,
+hardware, product or release approval follows.
+
+The wrapper synchronized the four requested stage 20 paths at
+`b688e9b6`. Receipt `20261227-034830-native-55916` passed 8/8 including
+32 native tests on edits over `8a95a4a1`. Clean acceptance
+`20261227-033718-acceptance-59940` passed 9/9 at `8a95a4a1` only.
+The intervening changes were the register, progress, index and stage 20
+report. The new package checks below include the working changes to
+[examples](../../examples/README.md#polynomial-calibration) and
+[change log](../../CHANGELOG.md). No code changed in this audit.
+
+#### Current scope and exclusions
+
+Reconciled the 77 [prompts](../prompts/SEQUENCE.json), 28
+[requirements](../requirements.md), [handoffs](../prompts/HANDOFFS.md)
+and [reports](index.md). No alternative or template prerequisite for 67.
+Rebuilt the scope outside the checkout and ran `check_audit` against it.
+
+- **32 subjects.** The 29 complete subjects in the [previous scope](https://github.com/janhavelka/TEDS/blob/0ff47bcc29a891f402e30272c22974c24e449d11/docs/reports/prompt_67.md#accepted-scope)
+  plus both `mixed-vectors` and `target-sdk` for 19 at `2abb59c3` and
+  20 at `8a95a4a1`, and `raw-dump` and `logical-image` for
+  [35](prompt_35.md) at `1ba5b793`. All three remain blocked.
+  Checked ancestor revisions, original prompts, 21 nested references
+  and 44 passing results across 31 files. Only 20 was added since
+  the linked scope. It already incorporated the [4](prompt_4.md)
+  inventory retest and [14](prompt_14.md) nesting correction.
+- **50 handoffs.** Matched both directions for every branch of 30
+  (16), 31 (six) and 33 (three) at `f019370f`, including producer,
+  [18](prompt_18.md), fixture bytes at both revisions and register.
+  Recomputed all five descriptor digests and 144 [claim digests](../../data/evidence.json).
+  There are 23 regressions, three builds, 50 members and 64 gaps across
+  45 coverage entries, plus four companion exclusions without coverage.
+  Both domains of 40 and 41 remain review gaps pending joint publication.
+- **44 exclusions.** No reports for 21–34, 36–38, 40–42, 45–53,
+  58–59, 61–66, 68–73 or 77. Only 74–76 of the ten added stages
+  supplied results. The [requirements matrix](#claims-and-limits)
+  and [sensor checks](#sensor-branch-and-field-checks) apply with the
+  revised counts and calibration scope here. IDs 25–29, 32, 34–39
+  and 42–43 have no codec result. Other editions, TDL, general sizing
+  and editing, physical interfaces and independent exchange remain
+  [open](#next-action). CI deferred until promptset end.
+
+#### Array and field reproduction
+
+Opened all 14 available publications with PyMuPDF 1.27.2.2 under
+internal review permission and checked edition identifiers. IEEE
+21451-001-2017 and verified correction sets remain unavailable.
+Rechecked IEEE 1451.4-2004 7.3.4 p. 29, Table 6, 7.4.5, Tables
+A.18–19 p. 165, A.5 pp. 241–242 and B.5.2 pp. 277–278. The listing
+governs the disputed scales. The nested StructArray exception applies
+to terms within segments. Cal roles confer no editing permission.
+
+Repeated `python -B tests/check_NAME_vectors.py` for `basic`, `bridge`,
+`current_loop`, `voltage`, `calibration_table` and `polynomial` with
+CPython 3.12.10. Passed 32 letter codes, 414, 276 and 1,472 sensor
+combinations and both calibration worksheets. Rebuilt all 28 literal
+and six large [polynomial cases](inputs/polynomial-41-v1.md) using
+the two offline calculations. Matched the frozen digest, 80 literal
+and 65,534 large-case terms, 1,224 cuts, two malformed counts and
+eight rounding cases.
+
+For domain 0 (electrical) or 1 (physical), n segments and k total
+terms use `9 + 20n + 39k` body bits. The [six fields](../templates.md#polynomial-calibration)
+retain the 13-bit start, seven-bit power and binary32 word in order.
+The last finite start and power are 100.737% and +31. All ones
+excludes those values or a coefficient but gives counts of 255 or
+127. A retained zero count flags an empty calibration. Fresh writes
+reject it. The largest isolated case uses 1,268,201 bits.
+The unequal case uses 380 bits alone and 536 after 30. A total cap
+of five fails at 292 or 448. Omitting 41 leaves the suffix opaque
+from bit 74 or 230.
+
+Compared the [shared storage](../../src/CalibrationStorage.h) with
+the former table helper. Rebuilt the [256-record caller](#template-40-field-checks)
+against the Release archive. All 16,256 point pairs, 254 writes, two
+empty rejections and failure sentinels passed. The [descriptor](../../src/Descriptor.cpp)
+checks root, child and cumulative child counts before iteration.
+Each replay receives fresh limits. Neither codec needs a second parser.
+
+#### Consumer retests
+
+The four test files still match their producer revisions byte for byte.
+Used GCC 15.1.0 Release with the optional adapter for the routes and
+external clients. Used the wrapper's unchanged core build for the
+inspector, projection, port comparison and standalone callers.
+
+| Minimum check | Local result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `834d1554` | PASS. `teds_region` and [routes](../../tests/test_storage_routes.cpp) compared file, memory and simulated owners at 128 and 512 bytes. Final-page damage, replacement and cleanup failure withheld new output. Register mapping stays offline. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. [Inspector](../../tests/test_inspector.py), projection and 2,660 separate CLI calls below. No ISO inference. |
+| [packaging](prompt_56.md) `b286b7b8` | PASS. [Archive negatives](../../tests/test_distribution.py) and `teds_consumers` trial `2037000e` with all [twelve clients](../../tests/consumers.cmake), including separate installed table and polynomial callers. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. [Port comparison](../../tests/test_port.py) matched four prefix cases and four mapping diagnostics. Stale and replaced observations stay unusable. Only copied facts reach the standalone receiver. |
+
+Repeated the [CLI procedure](#local-checks-by-prerequisite) with
+47 sensor, 20 table and 28 polynomial images. The 190 logical and
+paged inspections and 95 logical body mutations stopped at bit 74.
+Paired records expose ID 30. All 190 cuts at 73 failed at 66, 1,900
+other-edition calls refused decoding, 190 exports matched exactly and
+95 corrupted final pages failed integrity checks.
+
+Confirmed the [source substitutions](../architecture.md#what-changes-together)
+in maps and defined symbols. Minimal inspection loads Prefix, BasicTEDS
+and BitStream. Capture adds ReadSource and StorageImage. Only the
+optional region client adds Region. Switching from table to polynomial
+changes one definition and keeps the same Basic, bit, scalar, selector,
+section and descriptor objects. Neither pulls in capture or the chip
+driver. Disabled and remote clients link no TEDS objects. No copied
+parser, duplicate production table or hidden dependency found.
+
+Verified all 16 [peer paths](../prompts/SOURCE_MAP.md) and MIT notices
+at the pins. The [tracking differences and DS24B33 refusal](#local-checks-by-prerequisite)
+still apply at local OneWireEEPROM `d6ef6cd3` and tracking `8de5e9d5`.
+No reviewed two-profile driver or device test.
+
+#### Package reproduction
+
+LLVM-MinGW 23.1.8 passed 28/28 on i686 Release with the four-byte
+size assertion and 28/28 on x86-64 Debug with ASan and UBSan.
+Used the [stage 14 flags](prompt_14.md#local-reproduction) with the
+adapter on, examples off and `ctest --output-on-failure --no-tests=error -E teds_consumers`.
+The separate GCC consumer check above used the edited package.
+`python -B tests/test_host_runner.py`, `python -B scripts/generate_version.py --check`
+and `doxygen tests/Doxyfile` (1.13.2) passed.
+
+Rechecked the [stage 20 package logs](prompt_20.md#committed-package-at-8a95a4a),
+saved component digest, all eight IDF binaries and nine ELFs. The
+PlatformIO digest at that revision comes from the pinned pack log.
+Repeated the [three package commands](#local-distributions) with the
+guide and change log edits. All verified 80 members and rejected
+altered archives. Only those two documents changed in the unpacked
+trees. Only the serialized manifest differs between host and component.
+The ambient PlatformIO Core 6.2.0 and managed 6.1.19 both passed the
+isolated native client. The table uses the pinned run.
+
+| Working archive | SHA-256 |
+| --- | --- |
+| Host | `17e20ee41d2f03671659b2f2ebbbf3c50adc051ed3967bd533fd1c69cb21cf94` |
+| PlatformIO 6.1.19 | `5ca5f22c4c554151924c925140b440f7661311a23f75023c73226717729b6372` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `4f704a2d2eee9321eff57b87f3845a12bf641b88f6700062488d3db77d7b8615` |
+
+Managed PlatformIO 6.1.19 linked the unpacked raw example on Arduino
+S3 with platform 55.3.311 and framework 3.3.11. The link reported
+21,584 RAM bytes and 282,105 flash bytes. No firmware ran.
+
+Repeated the [IDF procedure](prompt_20.md#phase-c-links) for the
+unpacked component above with GNU 15.2.0. The SDK's Git probe warned
+about ownership. Verified the SDK separately at the workflow pin
+`051e4c4eb20346e043cdd47bc388fde75ff8af63` and each CMake cache's
+target and component path. For each target link the supplied raw client
+first. Then replace only the disposable client's main.cpp with each
+packaged calibration example. Rename main to checkRecord, return zero
+after printing and print its result from app_main with
+`"record result %d\n"`. Sizes include those callers.
+
+| Target | Raw .bin bytes | Table .bin bytes | Polynomial .bin bytes |
+| --- | ---: | ---: | ---: |
+| ESP32-S2 | 124704 | 157616 | 158928 |
+| ESP32-S3 | 153360 | 186736 | 188048 |
+| ESP32-P4 | 170272 | 208960 | 211360 |
+| ESP32-S31 | 153008 | 189600 | 191936 |
+
+Saved the twelve maps, ELFs and binaries. Target `nm -C --defined-only`
+on those ELFs and Arduino S3 found `inspectPrefixBits` and
+`decodePagedImage` only in raw clients. Each typed client linked only
+its selected definition, workspace query, measure, encode and decode
+of the two calibration paths. No sensor definitions or chip driver
+linked. These results cover the local component only. They supply
+no runtime resource measurements or candidate CI results.
+
+~~~verified-portions
+{
+  "target-sdk": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"}
+}
+~~~
+
+### Historical results through Template 40
+
+The [previous scope and handoffs](https://github.com/janhavelka/TEDS/blob/0ff47bcc29a891f402e30272c22974c24e449d11/docs/reports/prompt_67.md#accepted-scope)
+cover the subset tested at `f169f391`. Earlier results retain their own revisions.
 
 ### Local acceptance, phase d, 2026-12-27
 
@@ -1684,6 +1865,38 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Polynomial and table review, phase b, 2026-12-27
+
+Two fresh independent read-only reviews ran in parallel on `b688e9b6`
+before the documentation edits. Neither found a codec or fixture defect.
+
+- **Source and requirements.** The reviewer derived both calibration
+  layouts from the base edition, matched 48 literal images and six
+  large hashes, and checked cut positions, malformed counts, rounding,
+  the aggregate term limit and descriptor digests. Reproduced these
+  results with the [worksheet checks](#array-and-field-reproduction)
+  and the registered caller on both additional toolchains.
+- **Implementation and consumers.** The reviewer built the unpacked
+  component separately, checked maps and saved links, then tested an
+  electrical record with two terms followed by one. Repeated that
+  caller against the Release archive with a 1,422-byte workspace on
+  x86-64. Passed eight starting alignments, all 243 shorter limits,
+  three reduced caps, overlapping output rejection and an omitted ID
+  at bit 74. Repeated 24,570 start checks using each adjacent pair's
+  binary64 midpoint and its immediate neighbours. Failure sentinels
+  stayed intact.
+
+The [public example](../../examples/README.md#polynomial-calibration)
+uses the opposite term split in the physical domain. Placed its fields
+independently with start codes 0 and 4065, power codes 66, 64 and 65
+and coefficient words `3fc00000`, `be800000` and `40000000`.
+A temporary copy printed the same 31 bytes. Reproduced the limit
+failures at 75 and 155 and truncation at 242. The inspector still
+returned the same ID at 242 and 243, exit 4 in each case.
+Updated the example guide and change log to separate those results
+from published handoffs. Reread [67](../prompts/67_final-independent-audit.md)
+against the integrated diff. No production repair or producer reopening.
+
 ### Final calibration review, phase d, 2026-12-27
 
 Two fresh independent read-only reviews ran in parallel on
@@ -2458,11 +2671,15 @@ do not cover every such input.
 
 ## Next action
 
-Review the [Template 41 evidence](prompt_20.md) and its consumers
-alongside the [Template 40 portions](prompt_19.md). Verify the common
-runtime changes, isolated and paired cases, package inventory and
-link selection. Recheck the four handoffs for each calibration template
-when its producer publishes them. Keep remote CI deferred.
+Phase c should independently check the phase b commit against
+[67](../prompts/67_final-independent-audit.md), replay the example and
+confirm the package and link evidence. Rebuild the 32-subject scope
+and 50 sensor rows from the current reports. Reserve the scope and
+handoff blocks for phase d after clean acceptance. Recheck the four
+rows for each of [19](prompt_19.md#next-action) and
+[20](prompt_20.md#next-action) when the wrapper can commit the report,
+manifest and register together. Stage 21 still needs its own independent
+frequency response vectors. Leave wider pairing to 22.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the

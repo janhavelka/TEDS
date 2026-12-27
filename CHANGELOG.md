@@ -10,11 +10,12 @@ The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prom
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
 record traversal, host consumers and simulated storage. The three
 [sensor examples](examples/README.md) measure, write and read complete
-single-sensor records for IDs 30, 31 and 33. The [calibration example](examples/README.md#calibration-table)
-uses an isolated Template 40 record. [Local tests](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
-passed for electrical and physical tables. Only the internal traversal
-was tested with a preceding Template 30 sensor. The four Template 40
-handoffs still await publication.
+single-sensor records for IDs 30, 31 and 33. The [table](examples/README.md#calibration-table)
+and [polynomial](examples/README.md#polynomial-calibration) examples use
+isolated records. Local read and write checks passed in both electrical
+and physical domains for Templates 40 and 41. Only the internal traversal
+was tested with a specific preceding Template 30 sensor. Both calibration
+templates still await publication of their branch and direction handoffs.
 
 The other 14 templates, release candidate package and target checks,
 remote CI, hardware tests and independent editor exchange remain open.
