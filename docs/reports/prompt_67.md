@@ -4,12 +4,71 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 1de8fbcd8838556b0db70cc1c98a9c3b1931d285 |
+| Revision | 698d856c50d03a2237f3d42c3ef9074302724b0e |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Five sensor audit, phase c, 2026-12-27
+
+**Local review passed at `698d856c`.** The [two independent reviews](#five-sensor-review-phase-c-2026-12-27)
+found no defect requiring a source change. Only IEEE 1451.4-2004
+sensors 30, 31, 32, 33 and 39 have published read and write handoffs.
+The [calibration and user body limits](#scope-after-stage-25) still apply.
+Clean acceptance of the committed checkpoint remains pending.
+
+The wrapper verified main equal to origin/main at 18:35:55. The nine
+paths, title and saved inventory match this commit. Native receipt
+`20261227-183513-native-55364` passed 8/8 including 43/43 Release tests
+on the edits over `1de8fbcd`. It records `clean_source=false`.
+
+Rebuilt the proposed [audit scope](index.md#audit-scope) and handoffs
+from the 77 prompts and producer reports. Both blocks matched phase b
+byte for byte. Verified 36 subjects, 40 exclusions, 21 nested references,
+49 passing results in 35 files and 94 handoffs. This includes ten
+portions from blocked stages 19–21, 24 and 35. Checked all 28 requirement
+assignments, eight descriptor digests, 186 register claims and the
+[16 peer paths](../prompts/SOURCE_MAP.md). The [comparison results](#scope-after-stage-25)
+are unchanged. The four test files below match their producer revisions.
+
+| Required check | Reproduction at `698d856c` |
+| --- | --- |
+| storage-verdict | PASS. [Storage replay](../../tests/test_storage_routes.cpp) agreed at 64, 73 and 74 bits across RAM, files and simulated 128 and 512 byte regions. Last-page damage withheld output and preserved the original export. |
+| edition-verdict | PASS. Projection and [inspection](../../tests/test_inspector.py) passed. Repeated all [4,396 sensor and calibration calls](#consumer-checks-for-five-sensors) and 782 user calls. Confirmed stops at bits 74 and 14 respectively. Ten unsupported edition tags produced 3,140 refusals on sensor and calibration images. All 452 exports were exact. |
+| packaging | PASS. [Archive checks](../../tests/test_distribution.py) rejected tampered copies. GCC 15.1.0 trial `94ce09c4` passed all 15 [clients](../../tests/consumers.cmake), version probes, maps and defined-symbol checks. Only the region client required Region. |
+| consumer-handoff | PASS. [Port comparison](../../tests/test_port.py) matched four prefix and four failure cases. Replacement invalidated late results. The remote receiver and disabled client linked without TEDS. |
+
+Repeated the [adapter commands](#local-consumer-and-archive-checks)
+with LLVM-MinGW 23.1.8 on Windows. The initial i686 run had eight
+loader failures (`0xc000007b`). Putting the matching target runtime
+directory first on the process path resolved them. Release i686 with
+the four-byte size assertion and Debug x86-64 with ASan and UBSan
+each passed 36/36. Ran the registered consumer command separately
+with a fresh work directory.
+
+#### Five sensor archive comparison
+
+Repacked the [three distributions](#five-sensor-package-trials).
+Each archive matched all 93 paths and unpacked bytes of its phase b
+counterpart. Across formats only the verified serialization of
+`idf_component.yml` differed. The isolated PlatformIO native client
+and nine unpacked host examples passed. The tests-off build had no
+Python rule. IDF activation initially lost clangd during path cleanup.
+Verified the cached archive against the SDK manifest and all six bin
+files against that archive. Added that directory to the process path
+after version selection and before the SDK export.
+
+| Local repack | SHA-256 |
+| --- | --- |
+| Host | `b39de66d94dbfd8f8dd0080188b9a6b3bb102f0d74f0cd2f1f09b8c348182aae` |
+| PlatformIO Core 6.1.19 | `7bfd1eecbec31fa5778bf5e307de01ffaf22a76a49bbf0cfd4be089e0084aa2f` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `c473f684ae76ccdc37714765de522ed3fb4583c66734c3483e1e9a3ddcdde0b9` |
+
+Rechecked symbols in the [16 earlier IDF links and Arduino S3 link](#distribution-retest).
+No new target, physical, editor, downstream or conformance verdict.
+Remote CI stays deferred to promptset end. Release gates remain open.
 
 ### Five sensor codecs, phase b, 2026-12-27
 
@@ -28,7 +87,7 @@ Clean acceptance `20261227-175633-acceptance-65812` passed 9/9 with
 43/43 Release tests at `3383c00a` only. The package checks below include
 the change log and example guide edits over `1de8fbcd`.
 
-Integrated review and clean acceptance remain pending.
+Integrated review and clean acceptance were pending at this checkpoint.
 
 ~~~verified-portions
 {
@@ -2820,6 +2879,52 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Five sensor review, phase c, 2026-12-27
+
+Two fresh read-only reviewers worked in parallel on `1de8fbcd..698d856c`
+and the [stage 25](prompt_25.md) changes since `a9e27a1c`. The lead
+reproduced both results. No consumer evidence was invalidated.
+
+- **Source and requirements.** The reviewer derived six lengths and
+  reconstructed 2,162 ordinary images, 46 retained images and four
+  invalid cases using binary32 packing and logarithmic code recovery.
+  The lead repeated the [independent calculation](inputs/resistance-divider-v1.md#reproduction)
+  by successive decimal steps and absolute offsets. Both fixture
+  digests and all 48 placements matched. The ordinary rows cover
+  exactly the 44 new branch and direction pairs. Mapping 3 is defined
+  for 32. Excitation 3 in 39 can only be retained.
+- **Implementation and consumers.** Built and installed the unpacked
+  host library with `TEDS_INSTALL=ON`. Linked one public header and
+  definition at a time. Both maps showed shared traversal without
+  another codec or physical reader. Across the 48 worksheet rows the
+  opposite definition stopped at 74. Replacing bits 74–79 with each
+  code 46–63 gave 864 malformed results at 74. Clearing the last
+  extension bit gave 48 unsupported results. Four nonfinite binary32
+  patterns at bit 80 decoded as NaN in all 192 cases. Each record
+  retained the original bytes. Sizing a fresh write returned `NonFinite`.
+  Setting divider excitation to 3 at 190 or 230 preserved all 16 reads
+  and rejected writes at that offset with unchanged destinations.
+
+PyMuPDF 1.27.2.2 reopened all 14 available base publications for
+internal review. Rechecked the [IEEE 1451.4-2004 locators](#resistance-and-divider-evidence),
+including B.6 p. 255 and B.19 pp. 274–275. Both reviews of the
+listings agree on all 184 physical endpoint units and on CAL for
+nominal current under D026. Corrections remain unverified.
+
+Repeated the [D091 checks](#five-sensor-review-phase-b-2026-12-27)
+on a disposable copy. The `3383c00a` and current stage 25 reports
+differ only in header status. Both correct orders passed. Stale and
+duplicate pins failed. Removing both pins or changing both report
+bodies and updating the index invalidated exactly 44 claims.
+The restored inventory regressions passed.
+
+CPython 3.12.10 passed all eight vector scripts and the [TDL replays](#isolated-branch-checks).
+The 184 ID and 972 body cuts matched. All four generated headers
+matched stage 24 acceptance. The unpacked library passed 47 rows and
+1,165 cuts including the repeated subset row. Human review remains
+open. The host runner checks, version check and Doxygen 1.13.2 passed
+using the [local commands](#local-distributions) with temporary output.
+
 ### Five sensor review, phase b, 2026-12-27
 
 Two independent read-only reviews ran concurrently at `1de8fbcd`
@@ -4157,11 +4262,12 @@ do not cover every such input.
 
 ## Next action
 
-Independently review the integrated phase b changes. Rebuild the
-[scope](#scope-after-stage-25) from producer reports, verify all 94
-handoffs and repeat the [four local checks](#consumer-checks-for-five-sensors)
-and archive comparisons. Require clean acceptance on committed inputs
-before publishing the audit blocks. Keep remote CI deferred.
+Verify the phase c commit, saved inventory and sync. Require clean
+phase d acceptance on the committed tree. Rebuild the [scope](#scope-after-stage-25),
+repeat the [four checks](#five-sensor-audit-phase-c-2026-12-27) and
+compare unpacked bytes with the [phase c packages](#five-sensor-archive-comparison).
+Only after acceptance replace the partial result with the audit scope
+and all 94 verified handoffs. Keep remote CI deferred.
 Keep broader sensor and calibration pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)

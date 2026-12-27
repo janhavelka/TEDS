@@ -193,8 +193,12 @@ at `1de8fbcd` covered 36 subjects, 40 exclusions, ten verified portions
 of blocked stages and 94 published sensor handoffs. The four review
 checks passed. Two concurrent reviews confirmed the worksheet and
 consumer boundaries. Corrected stale guide and inventory counts and
-retested 15 clients and three 93-member archives. Independent review
-of the integrated changes and clean acceptance remain pending.
+retested 15 clients and three 93-member archives.
+The [integrated review](../reports/prompt_67.md#five-sensor-audit-phase-c-2026-12-27)
+at `698d856c` reproduced all four results and the same scope and
+handoffs. Two fresh parallel reviews found no defect. Both adapter
+suites passed 36/36. All three unpacked distributions matched phase b.
+Stage 67 remains PARTIAL pending clean phase d acceptance.
 Remote CI stays deferred to promptset end and release gates remain open.
 
 ## External inputs
@@ -267,6 +271,10 @@ A.9, A.17, A.22, B.6, B.19 and the A.5 listings for 32 and 39.
 Reproduced the stage 25 worksheet and retained earlier fixture scopes.
 The [local archive checks](../reports/prompt_67.md#five-sensor-package-trials)
 used PlatformIO 6.1.19 and ESP-IDF 6.1.1 without a new target build.
+The [phase c review](../reports/prompt_67.md#five-sensor-review-phase-c-2026-12-27)
+at `698d856c` on 2026-12-27 reconfirmed internal access to the same
+14 base editions, all 184 endpoint units in the two A.5 listings and
+the stage 25 worksheet for both directions. Earlier fixture scopes stand.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
