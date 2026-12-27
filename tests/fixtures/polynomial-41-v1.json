@@ -1,0 +1,126 @@
+{
+  "edition": "Ieee1451_4_2004",
+  "producer": "Polynomial 41 worksheet v1",
+  "license": "MIT",
+  "source": "IEEE 1451.4-2004, 6.5, 7.3.4, 7.4.5.3-4, Table A.19, A.5 pp. 241-242, B.5.2.2",
+  "directions": ["decode", "encode"],
+  "basic": [1234, 23527, 8, 45, 9745722],
+  "domain_by_code": ["electrical", "physical"],
+  "segment_columns": ["start_code", "start_percent", "terms"],
+  "term_columns": ["power_code", "power", "coefficient_hex", "coefficient"],
+  "segments": {
+    "empty": [],
+    "one": [
+      [0, "0.0000", [[64, "0", "3fc00000", "1.5"]]]
+    ],
+    "inner_empty": [
+      [0, "0.0000", []],
+      [1, "0.0123", [[65, "0.5", "be800000", "-0.25"]]]
+    ],
+    "unequal": [
+      [0, "0.0000", [[66, "1", "c0200000", "-2.5"]]],
+      [4065, "49.9995", [[69, "2.5", "3e000000", "0.125"], [63, "-0.5", "80000000", "-0"], [64, "0", "40400000", "3"]]],
+      [4066, "50.0118", [[0, "-32", "bfa00000", "-1.25"], [126, "31", "3f800001", "0x1.000002p0"]]]
+    ],
+    "limits": [
+      [0, "0.0000", [[0, "-32", "00000001", "0x1p-149"], [1, "-31.5", "80000001", "-0x1p-149"], [64, "0", "00000000", "0"], [125, "30.5", "7f7fffff", "0x1.fffffep127"]]],
+      [8190, "100.7370", [[126, "31", "ff7fffff", "-0x1.fffffep127"]]]
+    ],
+    "excluded": [
+      [0, "0.0000", [[127, null, "40000000", "2"], [64, "0", "ffffffff", "excluded"]]],
+      [8191, null, [[62, "-1", "bf000000", "-0.5"]]]
+    ],
+    "nonfinite": [
+      [0, "0.0000", [[64, "0", "7f800000", "+inf"], [66, "1", "ff800000", "-inf"], [68, "2", "7fc01234", "nan"], [70, "3", "ff812345", "nan"]]]
+    ]
+  },
+  "image_columns": ["case", "domain", "body_bits", "isolated_bits", "isolated_hex", "after_30_bits", "after_30_hex"],
+  "images": [
+    ["empty", 0, 9, 86, "d2c4f916b53ab594a40038", 242, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00400a8003"],
+    ["empty", 1, 9, 86, "d2c4f916b53ab594a40438", 242, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00404a8003"],
+    ["one", 0, 68, 145, "d2c4f916b53ab594a408000001200000f0cf01", 301, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00408a00001000020000ff1c"],
+    ["one", 1, 68, 145, "d2c4f916b53ab594a40c000001200000f0cf01", 301, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d0040ca00001000020000ff1c"],
+    ["inner_empty", 0, 88, 165, "d2c4f916b53ab594a410000080001008020000fa1e", 321, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00400a010000080081200000a0ef01"],
+    ["inner_empty", 1, 88, 165, "d2c4f916b53ab594a414000080001008020000fa1e", 321, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00404a010000080081200000a0ef01"],
+    ["unequal", 0, 303, 380, "d2c4f916b53ab594a4180000012100000870f81b140100007c7e000000804000002020f12700000080fefa0300007f0e", 536, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00408a010010100200800087bf41110000c0e7070000000804000002127f02000000e8af3f0000f0e7"],
+    ["unequal", 1, 303, 380, "d2c4f916b53ab594a41c0000012100000870f81b140100007c7e000000804000002020f12700000080fefa0300007f0e", 536, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d0040ca010010100200800087bf41110000c0e7070000000804000002127f02000000e8af3f0000f0e7"],
+    ["limits", 0, 244, 321, "d2c4f916b53ab594a4100000044000000040200000001008000000d0fffffffbf3ff01ffffffdfff01", 477, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00400a010040000400000004020000008100000000fdffffbf3fff1ff0fffffffd1f"],
+    ["limits", 1, 244, 321, "d2c4f916b53ab594a4140000044000000040200000001008000000d0fffffffbf3ff01ffffffdfff01", 477, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00404a010040000400000004020000008100000000fdffffbf3fff1ff0fffffffd1f"],
+    ["excluded", 0, 166, 243, "d2c4f916b53ab594a4100000823f00000010f0ffffffffff077c000000bf07", 399, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00400a010020f80300000001ffffffffff7fc0070000f07b"],
+    ["excluded", 1, 166, 243, "d2c4f916b53ab594a4140000823f00000010f0ffffffffff077c000000bf07", 399, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00404a010020f80300000001ffffffffff7fc0070000f07b"],
+    ["nonfinite", 0, 185, 262, "d2c4f916b53ab594a408000004200000e09f100000f09f482301fc672c1a09fc3f", 418, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d00408a00004000020000fe09010000ff893412c07fc6a291c0ff03"],
+    ["nonfinite", 1, 185, 262, "d2c4f916b53ab594a40c000004200000e09f100000f09f482301fc672c1a09fc3f", 418, "d2c4f916b53ab594783000007ac400007a44000040c54010a32d0040ca00004000020000fe09010000ff893412c07fc6a291c0ff03"]
+  ],
+  "large_rule": {
+    "indices": "i and j start at zero",
+    "start_code": "32*i",
+    "power_code": "j",
+    "coefficient": "(-1)^(i+j) * (j+1)"
+  },
+  "large_columns": ["domain", "segments", "terms_each", "terms_total", "body_bits", "isolated_bits", "octets", "sha256"],
+  "large": [
+    [0, 1, 127, 127, 4982, 5059, 633, "266ff81977a202b3050603cd3d7fdfdeed1e23b16f43b894e061aefe04e54d8c"],
+    [1, 1, 127, 127, 4982, 5059, 633, "68e2d2aea3b1ab506a99118ba76c243eaec7ee721a251adede4c6b55d01ee135"],
+    [0, 255, 1, 255, 15054, 15131, 1892, "8ef57b5be010776a8f4d6e7662518081b83e9364e9280b0ad9f3fcadfae973de"],
+    [1, 255, 1, 255, 15054, 15131, 1892, "9178b366df0566c17c71d4e0829d3565814898f04f4363b0029892b50a9994ec"],
+    [0, 255, 127, 32385, 1268124, 1268201, 158526, "244f11a9335a169c4aeaf8428344aea0b861cb897b596cb35275f2a322c8ed9e"],
+    [1, 255, 127, 32385, 1268124, 1268201, 158526, "574f62c156aea45fa3df0fa2af5ab36059e4dfb26aabf91a3207b69b7ef5d2ca"]
+  ],
+  "malformed_columns": ["extra_declared", "bits", "isolated_hex", "first_incomplete", "field_start"],
+  "malformed": [
+    ["segment", 380, "d2c4f916b53ab594a4240000012100000870f81b140100007c7e000000804000002020f12700000080fefa0300007f0e", "start", 377],
+    ["term", 380, "d2c4f916b53ab594a41c0000012100000870f81b140100007c7e000000804000002020f13700000080fefa0300007f0e", "power", 377]
+  ],
+  "unequal_field_columns": ["field", "start", "end"],
+  "unequal_fields": [
+    ["domain", 74, 75],
+    ["segments", 75, 83],
+    ["start", 83, 96],
+    ["terms", 96, 103],
+    ["power", 103, 110],
+    ["coefficient", 110, 142],
+    ["start", 142, 155],
+    ["terms", 155, 162],
+    ["power", 162, 169],
+    ["coefficient", 169, 201],
+    ["power", 201, 208],
+    ["coefficient", 208, 240],
+    ["power", 240, 247],
+    ["coefficient", 247, 279],
+    ["start", 279, 292],
+    ["terms", 292, 299],
+    ["power", 299, 306],
+    ["coefficient", 306, 338],
+    ["power", 338, 345],
+    ["coefficient", 345, 377],
+    ["selector", 377, 379],
+    ["extension", 379, 380]
+  ],
+  "unequal_budget_columns": ["max_segments", "max_terms_per_segment", "max_total_terms", "fits"],
+  "unequal_budgets": [
+    [3, 3, 6, true],
+    [2, 3, 6, false],
+    [3, 2, 6, false],
+    [3, 3, 5, false]
+  ],
+  "rounding_columns": ["field", "request", "code_hex", "signed_error"],
+  "rounding": [
+    ["start", "3.84375", "0138", "-0.00615"],
+    ["start", "11.53125", "03aa", "0.00615"],
+    ["start", "100", "1fc2", "-0.0010"],
+    ["power", "-31.75", "00", "-0.25"],
+    ["power", "30.75", "7e", "0.25"],
+    ["power", "0.25", "40", "-0.25"],
+    ["coefficient", "0x1.000001p0", "3f800000", "-0x1p-24"],
+    ["coefficient", "0x1.000003p0", "3f800002", "0x1p-24"]
+  ],
+  "invalid_fresh_requests": {
+    "domain": [2],
+    "segments": [0, 256],
+    "terms": [0, 128],
+    "start": ["-0.0001", "100.7371"],
+    "power": ["-32.5", "31.5", "32"],
+    "coefficient": ["-0x1p128", "0x1p128"],
+    "each_numeric_field": ["nan", "+inf", "-inf"]
+  }
+}
