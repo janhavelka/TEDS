@@ -193,6 +193,18 @@ above with `clean_source=true`.
   worksheet digests, all 48 placements, 2,162 ordinary images,
   46 retained variants and four invalid images matched.
 
+### Published handoff acceptance, 2026-12-27
+
+The wrapper confirmed main and origin/main at
+`fd04dc7ead4b69813af6c2ebdba4e66bd2c43021`. Clean receipt
+`20261227-173704-acceptance-53820` passed all nine checks there,
+including 43 native tests, both installed probes, the offline example,
+4,148 local links, 802 prompt checks and repository regressions.
+The original producer revision above still identifies all 44 handoffs.
+Both descriptor digests matched. Repeated the source and worksheet
+checks above and `python -B tests/test_host_runner.py`. All passed.
+This receipt predates the report validation change below.
+
 The following pairs replace the earlier mixed-vectors result for
 [the shared caller](../../tests/test_resistance_divider.cpp), SHA-256
 `16dfb867c95744218b4de920578020aa20a4a0fda2e36b46ecb472abdf20e13f`.
@@ -305,18 +317,37 @@ the shared fields, caller or generator invalidated all 44. Both altered
 fixtures failed their digest checks. Restoring each input restored
 validation. Other register and manifest entries are unchanged.
 
+### Report validation
+
+Two independent reviewers compared the change from `a9e27a1c` through
+`fd04dc7e` with [25](../prompts/25_resistance-divider-32-39.md).
+The source review matched all 184 physical endpoints, six layouts
+and worksheet images. The caller review confirmed rollback, omission
+at bit 74 and installed selection. Rechecked the stage 14 binding and
+all 16 comparison paths. No codec or fixture defect surfaced.
+
+At that revision a status change invalidated all 44 claims. Updating
+the register after acceptance would change a source input. Two further
+reviews considered pinning both report versions. One identified the
+need to detect an unexpected status change independently of the queue.
+Under [D091](../decisions.md) the [index](index.md#template-group-reports)
+pins the current file separately. Each claim binds both complete files.
+No other report byte can differ. All 94 handoffs keep their revisions
+and fixture digests.
+
+On the changes over `fd04dc7e`, the first inventory run found a stale
+path variable in file hashing. Corrected the lookup and reran
+[`check_inventories`](../../tests/test_repository.py) on a disposable
+copy. It passed both report versions and rejected a status change
+without a new current digest, a changed body with replaced index
+digests, duplicate pins and pins for an unimplemented group.
+
 ## Next action
 
-Repeat clean acceptance on the synchronized commit containing these
-handoffs, the implemented manifest entries and the 44 register claims.
-The wrapper treats both JSON files as source. Unlike [stage 21](prompt_21.md#next-action),
-this group can publish verified members while partial. Changing only
-the report status to COMPLETE on a disposable copy invalidated all 44
-claims because [the validator](../../scripts/check_evidence.py) pins
-the entire report. The wrapper currently permits only documentation
-changes at completion. Closure needs a checked joint update of the
-report and register even after a fresh acceptance pass. Both members
-are verified, so there is no blocked template remainder.
+For publication, require clean acceptance of the committed validator,
+register and report pins. Record the receipt in [progress](../prompts/PROGRESS.md)
+and follow the [group report procedure](index.md#template-group-reports).
+Both members are verified. No template remainder is blocked.
 
 Retest the catalogue in 30, sizing and editing in 32–33 and editor
 exchange in 59. Target builds, hardware,

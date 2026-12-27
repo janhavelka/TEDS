@@ -534,3 +534,28 @@ encode object with the completed stage 33 SHA and include the corresponding
 decode object. Verify both rows against stage 33. Record raw import, export
 and edited re-import verdicts separately.
 Move withdrawn rows to dated prose when reopening a stage.
+
+## Template group reports
+
+A group can publish every member while the stage awaits final acceptance.
+Once every ID is implemented and checks pass, the table below can
+record both reviewed versions of the report.
+Use this only when the two files differ solely in the header status,
+`PARTIAL` or `COMPLETE`. Review the exact bytes of both files. Put the
+current file's SHA-256 first and the other file's SHA-256 second.
+
+The validator verifies both full files and binds the two digests by
+status in each member's `review_sha256`. Adding or removing the pair
+requires fresh claim pins. A different body requires another review
+even if both index digests are updated. Other reports keep a single
+file digest.
+
+After clean acceptance on the committed inputs, record the receipt in
+[progress](../prompts/PROGRESS.md). Update the three status entries
+together and swap the two index digests. Neither hash establishes a
+test result or grants completion. Follow [the checkpoint rules](../prompts/COMMON.md#checkpoint-and-resume-rules)
+for failures or changes to the evidence.
+
+| Report | Current SHA-256 | Other reviewed SHA-256 |
+| --- | --- | --- |
+| prompt_25.md | 8f612d12976c6efed1a1e392326cb613750b631381c2a6d91a72a0854de0297e | abfe669612800fc7ee11ce15222b5e3d325de97cd2c8f965ffbf2b0d05f24aa8 |

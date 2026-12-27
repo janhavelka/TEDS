@@ -32,6 +32,8 @@ def check_inventories(base):
         for t in original[RECORDS]["topics"]), encoding="utf-8")
     for n in set(owner.values()):
         (base / f"docs/reports/prompt_{n}.md").write_bytes(f"Synthetic review {n}\n".encode())
+    report_index = base / "docs/reports/index.md"
+    report_index.write_bytes(b"# Synthetic reviews\n")
 
     def rejected(description, unrelated=None):
         try:
@@ -79,6 +81,57 @@ def check_inventories(base):
         stale_rows(r for r in rows if r["feature"] in features or r["source"] in affected
                    or affected.intersection(r["supporting"])
                    or ("IEEE-TEMPLATES" in affected and r["feature"].startswith("template-")))
+
+    def check_group_pins(implemented):
+        # Simulate both reports without changing the prompt queue or real results.
+        report = base / "docs/reports/prompt_25.md"
+        original_report = report.read_bytes()
+        original_index = report_index.read_bytes()
+        saved_rows = deepcopy(rows)
+        affected = {"template-32", "template-39"}
+
+        def images(body=b"Reviewed"):
+            return [b"| Status | " + state + b" |\n| Checks | PASS |\n\n## Evidence\n" + body + b"\n"
+                    for state in (b"PARTIAL", b"COMPLETE")]
+
+        def pins(current, other, stage=25):
+            a, b = (hashlib.sha256(data).hexdigest() for data in (current, other))
+            return f"| prompt_{stage}.md | {a} | {b} |\n".encode()
+
+        draft, final = images()
+        report.write_bytes(draft)
+        report_index.write_bytes(pins(draft, final))
+        if not implemented:
+            rejected("invalid group report pins")
+        else:
+            stale_only(affected)
+            for i, (_, digest) in enumerate(review_digests(base, docs, proofs)):
+                rows[i]["review_sha256"] = digest
+            check_evidence(base, docs, proofs)
+            report.write_bytes(final)
+            rejected("stale group report pins")
+            report_index.write_bytes(pins(final, draft))
+            check_evidence(base, docs, proofs)
+            for invalid in (pins(final, draft + b" "), pins(draft, final),
+                            pins(final, draft) * 2, pins(final, draft, 15)):
+                report_index.write_bytes(invalid)
+                rejected("group report pins")
+            report_index.write_bytes(original_index)
+            stale_only(affected)
+            report_index.write_bytes(pins(final, draft))
+            for bad in (final.replace(b"COMPLETE", b"BLOCKED"),
+                        b"| Status | PARTIAL |\n" + final, final.replace(b"PASS", b"FAIL")):
+                report.write_bytes(bad)
+                rejected("invalid group report header")
+            changed = images(b"Different")
+            report.write_bytes(changed[0])
+            rejected("stale group report pins")
+            report_index.write_bytes(pins(*changed))
+            stale_only(affected)
+        report.write_bytes(original_report)
+        report_index.write_bytes(original_index)
+        rows[:] = saved_rows
+        check_evidence(base, docs, proofs)
 
     # Partial can mean only an unfinished definition. Exercise every subset
     # of the first three sensors, including delivery without Template 31.
@@ -162,6 +215,8 @@ def check_inventories(base):
         for i, (_, digest) in enumerate(review_digests(base, docs, proofs)):
             rows[i]["review_sha256"] = digest
         check_evidence(base, docs, proofs)
+        if state == "planned" or reviewed:
+            check_group_pins(reviewed)
         # A generator change invalidates both directions of just that template.
         for n in first & worksheets.keys():
             path = base / f"tests/check_{worksheets[n]}_vectors.py"

@@ -114,17 +114,21 @@ RECORD_TOPICS = {
 }
 
 
-def file_digest(root, name, prefixes):
+def evidence_bytes(root, name, prefixes):
     require(isinstance(name, str) and name.startswith(prefixes)
             and ".." not in Path(name).parts and Path(name).as_posix() == name
             and ":" not in name and "\\" not in name, f"invalid evidence path {name}")
     path = root / name
     require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
             and path.stat().st_size, f"missing evidence {name}")
-    data = path.read_bytes()
+    return path.read_bytes()
+
+
+def file_digest(root, name, prefixes):
+    data = evidence_bytes(root, name, prefixes)
     # Git checks out these build scripts with native line endings on Windows.
     if name == "tests/consumers.cmake" or (name.startswith("examples/") and
-                                           path.name in {"CMakeLists.txt", "platformio.ini"}):
+                                           Path(name).name in {"CMakeLists.txt", "platformio.ini"}):
         data = data.replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
 
@@ -213,6 +217,32 @@ def report_prose(text):
     return re.sub(r"<!--.*?(?:-->|\Z)", "", "\n".join(prose), flags=re.S)
 
 
+def group_report_digests(root, templates, owners):
+    """Bind both exact reviewed reports, with the current one first in the index."""
+    index = (root / "docs/reports/index.md").read_text(encoding="utf-8")
+    pairs = {}
+    for row in rows(report_prose(index), r"prompt_[0-9]+\.md"):
+        name = "docs/reports/" + row[0]
+        group = [templates[n] for n, owner in owners.items() if row[0] == f"prompt_{owner}.md"]
+        require(len(row) == 3 and name not in pairs and len(group) > 1
+                and all(t["status"] == "implemented" and t["evidence"] == name for t in group),
+                f"invalid group report pins {name}")
+        data = evidence_bytes(root, name, ("docs/reports/",))
+        header = data.partition(b"\n## ")[0]
+        status = list(re.finditer(rb"^\| Status \| (PARTIAL|COMPLETE) \|$", header, re.M))
+        require(len(status) == 1 and b"| Checks | PASS |" in header.splitlines(),
+                f"invalid group report header {name}")
+        start, end = status[0].span(1)
+        current = data[start:end].decode("ascii")
+        other = "COMPLETE" if current == "PARTIAL" else "PARTIAL"
+        alternate = data[:start] + other.encode("ascii") + data[end:]
+        require(row[1] == hashlib.sha256(data).hexdigest()
+                and row[2] == hashlib.sha256(alternate).hexdigest(),
+                f"stale group report pins {name}")
+        pairs[name] = {current: row[1], other: row[2]}
+    return pairs
+
+
 def topic_reviews(root, topics):
     reviewed = {}
     for name, topic in topics.items():
@@ -277,6 +307,7 @@ def review_digests(root, docs, handoffs):
                     and len(code) == len(set(code)), f"invalid template implementation {n}")
         else:
             require("implementation" not in t, f"unexpected template implementation {n}")
+    report_pairs = group_report_digests(root, templates, owners)
     states = {t["status"] for t in templates.values()}
     summary = "planned" if states == {"planned"} else (
         "implemented" if states == {"implemented"} else "partial")
@@ -379,7 +410,11 @@ def review_digests(root, docs, handoffs):
                 require(status == "gap" and direction == "review", f"unsupported template {key}")
                 pending.discard(number)
             if entry.get("evidence"):
-                pin(entry["evidence"], ("docs/reports/",))
+                report = entry["evidence"]
+                if report in report_pairs:
+                    files[report] = report_pairs[report]
+                else:
+                    pin(report, ("docs/reports/",))
         else:
             require(status != "member", f"unexpected member {key}")
 

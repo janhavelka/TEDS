@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "91b7346214049cea4467175d8543c4bc4d4823b63718fffb6cab6cea31a06f32"
+      "sha256": "6e988b37607100c77503499a23be925691e162215cbdb7f4a9ff4cb35eb4e782"
     }
   },
   "exclusions": [],
@@ -158,6 +158,10 @@ On 2026-12-27 [stage 25](prompt_25.md) reran `check_inventories` on
 a disposable copy. The expanded tests passed for the shared caller,
 generator, unit worksheet and both new archive clients. The updated
 digest covers this retest. The original verdict and revision stand.
+
+On 2026-12-27 the [stage 25 validation review](prompt_25.md#report-validation)
+repeated the inventory suite with both group reports and stale inputs.
+The test digest reflects the expanded suite. The original verdict stands.
 
 ### Subjects
 

@@ -1984,7 +1984,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "a661edf0112e6bf31ef6a5b5d1d08ab7e27e2bb39331da7e9460891e791a6980"
+      "review_sha256": "b3e96cd6a76520520d9cba522b77e5cbdfd2ff487ef46f239f4c5eba75001e8c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2011,7 +2011,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "54fbf03bd5c62fdd60aa3a5b564e00f03f719cc4d747eb9fef9cae8f3b6f6a1e"
+      "review_sha256": "35e71259a9b0ddd2b361b76d935dc6f99862bb2da75e37e64221cf3c7c2f8dc8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2038,7 +2038,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "af43b5311e71d1459205e3afa8e44d5c68fae701f9d8ea1ca7ea7ab9623f6709"
+      "review_sha256": "486144d05d70ae83d362a9ce470af1acec7a7b9dcd7f3c64a69593b5ed93eac1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2065,7 +2065,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "590f4160c2d69205a1172109d3f5b37e8370b71d54e1eca3cc167dc193c66386"
+      "review_sha256": "c2d73ee67241812f24369b7b04330962fcde4f95a613343a0b9d1bcf90058fb4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2092,7 +2092,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "5b4278d3983a02eb0647935cd7edaef454a28dc63eba14e9f8f5adaadb71d493"
+      "review_sha256": "46c6727bc155b335cbbf58d25e84b15eff56bd54a1559dd105d7eba5c5bb01b9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2119,7 +2119,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "5682d489a9e45a43a445f2a76677282ba3f4c09366f47714678086e60d5b7194"
+      "review_sha256": "fd108ddf45584e04cf4018f5d11e2fff20b36c7309662e3301aba6eb6145170a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2146,7 +2146,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "c51d32f35001e960ccf184907d26fd89638ac3d5c756bab057f063e1b4054aad"
+      "review_sha256": "932cac5e41f76631a96f3f1cdf149893bbbc572af80fa52b4c7b65b73a7a4971"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2173,7 +2173,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "15a575cb3f7befb51fc7b547f40dc399b7933fa519ac5c55c3bbf53df59b7e3b"
+      "review_sha256": "039ac93f56d0cb5c7af9d1c4ec8199bd62b0f0e183cc3a299efd30124c1e37d3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2200,7 +2200,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "70783dfabf37396814286ab01c82783c200ab274cf2cdb57644a50e9c151c147"
+      "review_sha256": "700fc81388de18395a0bb1df8d095d77766804a611c0bc84e860c5c99f84cbeb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2227,7 +2227,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "e1f3867bc2fa081e9454a9a1f8384e6c1ecbb6fb3ef2f692107386ac7dccf6a5"
+      "review_sha256": "c63771fc02359aa1ebdee9693fdd1365f738375af0a634a5a34c93b2e33b4071"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2254,7 +2254,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "334d1eff123e0ae5a0fbeb46183f2d780d73fe09461d58a363da9a70b0f29775"
+      "review_sha256": "80f1b86a27f2584ba644b5231ac7903eb6d927958581342add7b889e7a358fc3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2281,7 +2281,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "c7166f9e3cb6e075a82cd5a210fac8b991c063f8ef4265112b0ad498fcefb56c"
+      "review_sha256": "34db17499de887857ebb8750dfa72b3822ed4d1e9918e7d3204bf7f09742074f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2308,7 +2308,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "f96cfaecbd4a4ea58ec4439b3c66353a7c3b30fe2465c24b931303c2d0a31c4a"
+      "review_sha256": "0bd9ddbf436c57e0e381aac8eb09282dd4464209c4f307fa76e5b7276bde7776"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2335,7 +2335,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "8d58a2476123da17b1d95655d232b9d12eb7222842b9694e08e65f97d91b1db4"
+      "review_sha256": "9c7cbabde75df4c0e4c587954a6f3235b53502b41fbc4e7e54c637f8208987cf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2362,7 +2362,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "c62a657d2d6dcf08a32825fd641f9975c275810be240f15294d46b6239a030cf"
+      "review_sha256": "6b0381ec50da70cb2350e09c4c6ccb39bee91fd2cf18a555387c969f25fba7f2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2389,7 +2389,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "783b3f5f44e603510f04e54f3e605ac301de5e2328503a5b73556eeddbd39967"
+      "review_sha256": "5df38050a55c6b975c26cd9ed66ec6bceb56571b0a1baebfff9d904fdd041ee1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2416,7 +2416,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "2b4bc5825593f5612163d901652b6fca9bd2582b8610d9ab12653f0ca99a03f5"
+      "review_sha256": "c28a69ef6fb3150010ea6d6910e7b2539895d551643eb8c353a5cef5dde29801"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2443,7 +2443,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "284391b3ccf6a38ee17ac10c48cbd639972b5dc0f117bdfd254454eee418c33f"
+      "review_sha256": "2e9c1a720e9fc92f60c21b744c2d88545a510c68cd642f99dedb7365db2a48cb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2470,7 +2470,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "605f2a564c2dcc6d5e6d7a3e770a610de8fc6d2ccab44ec117f91c26774625df"
+      "review_sha256": "dddc476f05711131ca3d4d4e3dab791c1753d3077403fe300b5899e9ddd893fc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2497,7 +2497,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "056768b82a103c81b944663459a176792599d822388eb9d6203e28ff1fe1b541"
+      "review_sha256": "438c58e0914d818593accbd94e12ba32575f5c28437c36c5adbd8d5499ddeb8b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2524,7 +2524,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "f61b5bba9f309ab5f60b9d71d25299611e700cab63dd6023c53dab0de25825aa"
+      "review_sha256": "105d614d87dd693deb5358edf01132b7194aa3f8cac83963a2dbfb41745cd39f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2551,7 +2551,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "b7da30938db870f71220b88b50fff3e60d8a3e379e23fa1e99f18d6cddde81c7"
+      "review_sha256": "b6279987be3bb20a0f2d648c52af615831651f5948bc0384214fa5bbda11a881"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2578,7 +2578,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "49cc48fc893f01f58fa316af08a395aec27f07bf5e90cdb7c631caffc3e7fe36"
+      "review_sha256": "77727b81e4802c4f2c38e9a089b7bdadd40fb589e504ac4de9ee820d1e1f4d8d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2605,7 +2605,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "bf3ed51bc43c284a7923f3df1675bab715b329f74b07f86e1f688f6708126aa2"
+      "review_sha256": "c1e80c3712fab8c62d63f08db8c2bbdb34172fbc3dfdaa219d2c696c6c2cee9c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2632,7 +2632,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "1e4a4d320d38ae47fe7db50cfde2b705ac579b6e77ea13abbcc9122dc1a5e3cd"
+      "review_sha256": "dd86b74d96c5f7ff15f6780412b787c0aef92580297ac13d58b09cabac9741df"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2659,7 +2659,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "54fef25def649bfd4a9becfdb124e7fedfb4b800fd7ffb9b7040deec8707472d"
+      "review_sha256": "d3bbfbe5ec023f69c3a36c18e06d21c847071d2ef63817ddaa99bb29a215f2cf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2686,7 +2686,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "ccf00352a299e9a542a123b157bcb6488eb2ad2bc0445ff517e9b36a7aa59df4"
+      "review_sha256": "386008637cb73569a5213fc25a5af95546824f8f6336fa1c5a576bc8167e0bce"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2713,7 +2713,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "d3486f3c9187e9ada6d3186464ca03bd50313dfedb276c6f0dc62621bb78d571"
+      "review_sha256": "5a7e326876e63ac3eb4779ed1c1df7e55bef90ab1f623fa5f3997744813cdccf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2740,7 +2740,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "304b80bf566135f125cc57b246dba2a5ea44701ea19e22d493e9ab94e89b0c1b"
+      "review_sha256": "01ac7128fce747d28e7d9e7a21eeb6be0388884eeec213f0c4c9a32dc84af143"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2767,7 +2767,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "cccd49ab570f4c731d67885d309d27f216a3742e7c51bd655f3396445f966e40"
+      "review_sha256": "4bf260006b3e1c87fa3122fbe817139c24ff9cd609434c655012c8a0b6bb5cbd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2794,7 +2794,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "890fc6e5cbd84bd63c8089dc153e47b7e5d5b71692aacdc6e58bbeb9d0792d56"
+      "review_sha256": "a8c448de502531035a5abcaa84e3a9e05482eb3685b9119d32370808b5fef914"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2821,7 +2821,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "3537a05bb3aa0bacfbeda27755710679b526bdd3fd7b240d3002c37c62f480dc"
+      "review_sha256": "52643e40bd23eab09b03b7f85392c2f981af7e1cd602ea24b7d462f29362c5c9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3095,7 +3095,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "56c9f0406f6d8bf1035d5b0bbe28cabb3ad3efee4c76bf555138135e3d0bcebb"
+      "review_sha256": "5ed829cf611ac24c5f924467e31e3563049a414ed3fed23c2b805ad4c5be46ce"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3122,7 +3122,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "f9e4bd466f3fcf059c3742b8b4e2971417dd3e8de772a0afcb06d0b81552603b"
+      "review_sha256": "f40be42add1ae30b3f7ac14b4569c82a88260c4b09a46c111337878910ac9e6d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3149,7 +3149,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "f29648d86d1b7b4c672f67d547377cbd560e9eeb6730eb0812482b221168dc7f"
+      "review_sha256": "f829f6ee52d90c56444a8e36a2044d8af56ea1da98f79cbe5bdcd6074f8d9b2f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3176,7 +3176,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "f25f280753ab6b79d740b2f94dac9d01a737e7be1dcf3eb03fa68ede2dbafc73"
+      "review_sha256": "71fc506fe18cf228216cdf06e4da97bd6487ba2889b45fb7a1c8c8624df14b43"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3203,7 +3203,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "cb6a8606757c6a7fc934a0c6cf934307016528841fb55507a68d2252d543ce6c"
+      "review_sha256": "f2e7e57fcc6b0cb4517a5e10fa68149c9c01e4c5b431c13ef844daf44674f01b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3230,7 +3230,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "6ff8d1f477051ffd26a806eced2a1639142b37f0c9c33816f2e3f9ca12f21271"
+      "review_sha256": "d4e993cece8610a6e6f1ec5db79909b705162c8f6a701af5506a8e3f4cc5c680"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3257,7 +3257,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "613b8926d8852bc8fc7f008573c53f92aa1b06dbfaddfdba61c60e4d28cb166f"
+      "review_sha256": "77fb24f8ffb3932f11857a4a77576a057bf8092746f102097acbd1dc7b88ee66"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3284,7 +3284,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "c0d3422eb52bd45d978f485ed2a122f919d17f94af18b622b009687f685c4a3d"
+      "review_sha256": "e1eed0d1440a464617f3729672a418bd2922b381fd12870db965a227b5c8ff82"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3311,7 +3311,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "76fe1279ee876d549b6f910fa2f40b4c5dbe022e470b296ae9cf13db743767e2"
+      "review_sha256": "04805ca2ca05af17e9b3816c5f730192bb05a40681a935c3f48381ee86991241"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3338,7 +3338,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "e42fa585117073ecb74ab8d719847bcc1ddc86d1928c0a307b28f3592031da9c"
+      "review_sha256": "676fe11ac86bb9567f0b31f887090edf38c1eec27aa26fd015ea16b7c9e1ebc0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3365,7 +3365,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "9269996841266b50b564ec1ff3fd746a4cac2fe341accbf87c09cbac5de3a51f"
+      "review_sha256": "20cc803579ba3b302feb28c2ece7a767833688939ab614175ff4f2f815d7d68e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3392,7 +3392,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "99445ff5c535b8977e418308f795779f92328aa8246e5778b2dcaad6f467e440"
+      "review_sha256": "36ef061f1bab9690cd5c4c06cf8e88ace52771cca6946616339f36328e283c77"
     },
     {
       "edition": "Ieee1451_4_2004",
