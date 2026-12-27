@@ -189,8 +189,15 @@ Require at most 256 entries per table, eight nested controls and
 Reserve one scratch entry per field including directives. Account for
 framing separately. Use the runtime to measure an actual request.
 
-For isolated images the caller supplies the ID framing and starts
-the body at bit 4. Use caller-framed `descriptor::decode` and keyed
-`descriptor::encode`. A full IEEE record cannot use this catalogue.
+For an isolated image, read the ID using `Pin.id_bits` (the generated
+`definition.idWidth`) and check it against the selected key. Start the
+body immediately after the ID. All six worksheet files use four-bit
+IDs, so their bodies start at bit 4. The caller supplies framing to
+`descriptor::decode`.
+The [worksheet caller](../tests/test_tdl_compiler.cpp) adds one bit
+after the image for the required End transition. Keep that test bit
+outside the body limit when calling keyed `descriptor::encode`.
+
+A full IEEE record cannot use this catalogue.
 The TDL file sum supplies no user association (D027). No production
 registry, parser or generated table is linked by default.

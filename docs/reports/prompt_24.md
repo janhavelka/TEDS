@@ -4,17 +4,52 @@
 | --- | --- |
 | Stage | 24 |
 | Status | PARTIAL |
-| Revision | 8d9b3de16517a5286023c84b1b37dd6722848079 |
+| Revision | a5371d3cf3c0b348c17c9de7f6ac3145a7f6e9e0 |
 | Outputs | `tdl-compiler` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c verification, 2026-12-27
+
+The wrapper synchronized the revision above with origin/main at 10:53:40.
+Its title and 19 paths match the request. Native receipt
+`20261227-105253-native-21216` passed 8/8 on edits over `8d9b3de1`.
+The saved inventory index matches `a5371d3c`. Release CTest passed
+40/40 including all six TDL tests. This was a precommit run.
+
+Rechecked the three producer revisions and all 16 peer paths listed
+below. The same comparisons apply. The only further descriptor changes
+since `aedfa65` are the user admission rule and its documentation.
+PyMuPDF 1.27.2.2 confirmed the edition and locators under
+[inputs and scope](#inputs-and-scope). The [publisher listing](https://standards.ieee.org/ieee/1451.4/2168/)
+and correction searches did not establish an applicable correction.
+The same six MIT inputs and derived tables remain in scope.
+
+Before testing, CPython 3.12.10 reproduced the three worksheet recipes.
+All digests, sums, 28 rejection anchors and five unit pairs matched.
+Splitting and rebuilding each of the 46 images gave 184 ID cuts and
+972 body cuts. The 42 valid rows totalled 286 fields, 221 path nodes
+and 588 work units. The other four selectors were undefined at bit 4.
+
+Repeated the [focused commands](#delivery-and-focused-checks) on
+`a5371d3c`. All 21 parser and five compiler tests passed. Regenerated
+and rebuilt the four callers separately with MinGW GCC 15.1.0.
+Each reproduced the profile counts below with zero failures. The
+subset repeats one nine-bit Loom case. Both [guide](../tdl.md)
+examples, `python -B tests/test_host_runner.py` and
+`doxygen tests/Doxyfile` (1.13.2) passed.
+On the documentation edits, `git diff --check`,
+`python scripts/check_repository.py` and
+`python scripts/check_promptset.py --next` passed. Stage 24 remains
+the next candidate. Overall acceptance has not run.
+
 ### Phase b, 2026-12-27
 
-The revision above is the inspected base. The wrapper verified it on
-main and origin/main. The three-path input commit added the branch
+The inspected base was `8d9b3de16517a5286023c84b1b37dd6722848079`.
+The wrapper verified it on main and origin/main.
+The three-path input commit added the branch
 worksheet, derivation and ledger entry. The repository and eligibility
 checks passed on that base and selected 24. Native receipt
 `20261227-102920-native-12432` covers edits over `a0875f01` only.
@@ -141,6 +176,30 @@ The wrapper owns the temporary index, native suite and acceptance runs.
 
 ## Review
 
+### Phase c independent review
+
+Two fresh read-only reviews ran concurrently on `8d9b3de1..a5371d3c`.
+The host review checked schema 2 lowering, limits, escaping, units,
+pin order and stale output. The runtime review checked the source
+locators, D027, D089, section framing, workspace, caller tests and
+CMake isolation. Both reproduced the worksheet totals. The lead
+checked the full diff and confirmed the same documentation defect.
+
+The [guide](../tdl.md#compiling-isolated-user-bodies) treated bit 4
+as universal. Replaced that instruction with the pinned ID width,
+key check and separate End transition. To reproduce, change Loom's
+ID width to five, recompute its file sum and digest and pin ID 5
+with width 5. The isolated bytes `45 02` encode 5 + 18 × 32.
+With one extra End bit, the caller decoded 18 at bit 5. Assuming
+four ID bits and ten total bits silently decoded 4. Correct framing
+without the End bit returned `Truncated`. Encoding at bit 5 with a
+ten-bit limit changed `05 fc` to `45 fe`, preserving both guards.
+Changing only the pinned revision rejected the cached header.
+This was a temporary framing probe. The frozen inputs, runtime,
+tests and verified portions are unchanged.
+
+### Phase b independent review
+
 Reread the [full prompt](../prompts/24_tdl-compiler.md) against the
 integrated diff. Two independent read-only reviews covered work over
 `8d9b3de1` during phase b.
@@ -163,10 +222,11 @@ CI, physical, editor, target, acceptance or release result is claimed.
 
 ## Next action
 
-Verify the wrapper's native receipt and synchronized commit. Phase c
-should independently review the entire stage and repeat affected checks.
-Obtain a human review of the frozen branch worksheet against the six
-definitions and derivation, record the reviewed digest and findings,
-and rerun the four profiles on that revision before closure. Keep
-acceptance open until a clean committed source receipt exists.
+Phase d should verify the synchronized documentation commit and a clean
+local acceptance receipt on committed source. No human review record
+for the [branch worksheet](inputs/tdl-branches-v1.md) was found in the
+checkout, supplied inputs or Drive search. Obtain human review of the
+literals against all six definitions and the derivation. Record the
+reviewed digest and findings and rerun the four profiles before closure.
+Independent calculations and software reviews cannot meet that gate.
 Remote CI is deferred by owner to promptset end. Release gates remain open.
