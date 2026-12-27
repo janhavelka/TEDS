@@ -29,7 +29,7 @@ stable even where a later addition appears earlier in the sequence.
 | [17](17_voltage-30.md) | Implement voltage-output sensor template 30 | COMPLETE [report](../reports/prompt_17.md) |
 | [18](18_audit-first-sensors.md) | Audit the first three sensor codecs | COMPLETE [report](../reports/prompt_18.md) |
 | [19](19_calibration-table-40.md) | Implement calibration table template 40 | BLOCKED [report](../reports/prompt_19.md) |
-| [20](20_polynomial-41.md) | Implement polynomial calibration template 41 | PARTIAL [report](../reports/prompt_20.md) |
+| [20](20_polynomial-41.md) | Implement polynomial calibration template 41 | BLOCKED [report](../reports/prompt_20.md) |
 | [21](21_frequency-response-42.md) | Implement frequency response template 42 | NOT_STARTED |
 | [22](22_audit-calibration.md) | Audit calibration sections and storage limits | NOT_STARTED |
 | [23](23_tdl-parser.md) | Parse and validate Template Description Language on the host | NOT_STARTED |
@@ -138,7 +138,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41` and `0ff47bc` on 2026-12-27. Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41`, `0ff47bc` and `8a95a4a` on 2026-12-27. Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |

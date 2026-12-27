@@ -3,23 +3,42 @@
 | Field | Value |
 | --- | --- |
 | Stage | 20 |
-| Status | PARTIAL |
-| Revision | 0ff47bcc29a891f402e30272c22974c24e449d11 |
+| Status | BLOCKED |
+| Revision | 8a95a4a150731ada5a9d24f6293301bf34c62af5 |
 | Outputs | `polynomial-41` |
-| Checks | PASS |
+| Checks | BLOCKED |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
 ### Phase d acceptance
 
+**Local acceptance passed on 2026-12-27 at `8a95a4a`.**
+The [publication blocker](#next-action) affects all four handoffs.
+The commit title and 14 paths match the request. The wrapper verified
+main equal to origin/main at 03:37:16. Native receipt
+`20261227-033639-native-44220` passed eight checks including 32/32
+tests on the working changes over `0ff47bc`. Clean acceptance receipt
+`20261227-033718-acceptance-59940` covers the committed revision above.
+
+All nine checks passed with the Release configuration below. The 32
+CTest tests included the polynomial worksheet, caller and 243-bit
+example. Trial `ade471d4` verified 80 host archive members, the archive
+regressions and all twelve clients, including the two separate calibration
+links. The offline Basic example reported 40 logical bytes and 84 free.
+Whitespace, prompt eligibility, repository validation, 802 prompt
+regressions and the repository regressions passed. These receipts
+cover the named inputs only.
+
+### Earlier acceptance at 0ff47bc
+
 **Local acceptance passed on 2026-12-27 at `0ff47bc`.** The phase c
 request matches the title and all ten paths. Native receipt
 `20261227-031928-native-15596` passed 32/32 on the changes over
 `4c17f41`. The wrapper verified main equal to origin/main at 03:20:46.
 Acceptance receipt `20261227-032051-acceptance-60456` records
-`clean_source=true` on the full revision above. The results cover that
-commit. The subsequent package text and register edits need a new receipt.
+`clean_source=true` on `0ff47bcc29a891f402e30272c22974c24e449d11`.
+The later receipt above covers the revised package text and register.
 
 All nine acceptance checks passed.
 
@@ -35,7 +54,7 @@ All nine acceptance checks passed.
   archive regressions, installation and twelve [clients](../../tests/consumers.cmake).
   The two calibration clients selected their respective definitions
   and shared traversal. Both definitions stayed out of the other ten.
-  The host register now cites this committed trial.
+  The first phase d checkpoint cited this trial.
 - CPython 3.12.10 passed `python -B scripts/check_promptset.py --next`,
   `python -B scripts/check_repository.py`, `python -B scripts/test_check_promptset.py`
   (802 cases) and `python -B tests/test_repository.py`.
@@ -47,7 +66,7 @@ All nine acceptance checks passed.
 | `electrical` | PASS, domain 0 | PASS, domain 0 |
 | `physical` | PASS, domain 1 | PASS, domain 1 |
 
-Each result at `0ff47bc` uses the independent MIT
+Each result at `8a95a4a` uses the independent MIT
 [worksheet](../../tests/fixtures/polynomial-41-v1.json) at SHA-256
 `70784487d1ad4b3f44e86873fb28946bd882a1363ec12298c1ab24498f02fbab`.
 The public calls cover isolated records. The internal traversal also
@@ -215,7 +234,34 @@ sign and nonfinite payloads without applying a correction.
 
 ### Package and target checks
 
-**Phase d comparison.** All 80 package inputs matched between
+#### Committed package at 8a95a4a
+
+Repeated the [phase c procedure](#phase-c-links) on the accepted tree.
+Both packers verified all 80 members and rejected the altered archives.
+Compared all 80 inputs with Git and all unpacked component files with
+the preceding phase d package, including the serialized manifest.
+The contents matched.
+
+| Archive | SHA-256 |
+| --- | --- |
+| PlatformIO Core 6.1.19 | `0d4532dfca30eaa5b4aeabd5847ec9604d1fd31ca3394a365bd3d8292981161f` |
+| ESP-IDF 6.1.1 | `01e4316a2e8d8203962d901ee898cbab82dfbd7570c8064fb40ed1b7a835de6e` |
+
+The first PlatformIO pack used Core 6.2.2. Repeated the pack and isolated
+native client with the pinned managed 6.1.19 executable. Use the same
+executable explicitly for Arduino when the writable Core directory
+contains a different launcher. The S3 link from the unpacked component
+used 21,584 RAM bytes and 282,105 flash bytes.
+
+Verified the ESP-IDF revision below. Rebuilt raw and polynomial clients
+for all four targets with GNU 15.2.0. Checked the component path in each
+CMake cache. All eight binary sizes and symbol selections matched the
+phase c results below. Updated the host, archive and standalone build
+references in the [register](../../data/evidence.json). No hardware ran.
+
+#### Earlier phase d comparison
+
+All 80 package inputs matched between
 `4c17f41` and `0ff47bc`. Verified the saved component digest and
 unpacked bytes, including the serialized manifest. Rechecked the
 eight binary sizes and target symbols below. The links cover `4c17f41`.
@@ -350,22 +396,54 @@ published.
 and both Git whitespace checks passed. The index diff was empty.
 `python -B scripts/check_promptset.py --next` selected stage 20.
 
+### Phase d at 8a95a4a
+
+Two new independent read-only reviews ran in parallel on
+`5c6a3c1..8a95a4a`, including the 14 changed paths since `0ff47bc`.
+The source reviewer reproduced all 28 literal images, six large hashes,
+1,224 truncation positions, two malformed counts and eight rounding
+cases. The caller reviewer traced the three limits, retained writes,
+workspace and archive selection. Both confirmed the publication problem.
+Neither found a codec or fixture defect.
+
+Rechecked IEEE 1451.4-2004 with PyMuPDF 1.27.2.2 at the cited locators,
+including 7.3.4, Table 6 and 7.4.5. Corrections remain unverified.
+Repeated both independent calculations and the three phase c worksheet
+commands. The unequal case occupies 380 or 536 bits. A total cap of
+five stops at 292 or 448. The maximum isolated image uses 1,268,201
+bits. Rechecked the stage 14 bindings, both stage 17 prefix rows,
+all 16 peer comparisons, 50 published handoffs and 144 register claims.
+Doxygen and the host runner regression passed again.
+
+Repeated the disposable publication test. The first attempt retained
+the old report revision and failed the producer check. Using `8a95a4a`
+in the report, index and four rows together with the implemented
+manifest and matching evidence passed repository validation with 54
+handoffs and 146 claims. The same four file changes tested above
+each invalidated the four trial claims. No trial rows were published.
+
+Reread the prompt against the integrated changes. On the blocked
+checkpoint, both Git whitespace checks and
+`python -B scripts/check_repository.py` passed. The two gap digests
+and three build digests changed. All 50 published rows remain intact.
+`python -B scripts/check_promptset.py --next` selected stage 67.
+
 ## Next action
 
-Verify synchronization and clean acceptance of the revised package
-text and register. Keep phase d open until that receipt is available.
-The [stage 19 publication issue](prompt_19.md#next-action) also applies
-here. The wrapper requires a documentation-only completion. The
-[prompt checker](../../scripts/check_promptset.py) requires a complete
-single-template producer and an implemented manifest entry together.
-The [evidence checker](../../scripts/check_evidence.py) pins the full
-report, so even its status change requires a new register digest.
-Both JSON files count as source for the wrapper.
+**BLOCKED until the wrapper supports a checked joint update of the
+report and both JSON files.** As in [stage 19](prompt_19.md#next-action),
+the [prompt checker](../../scripts/check_promptset.py) requires a complete
+single-template producer and an implemented [manifest](../../data/templates-1451-4-2004.json)
+entry together. The [evidence checker](../../scripts/check_evidence.py)
+requires matching member claims and pins the entire report even for the
+two review gaps. The wrapper permits only documentation at completion
+and classifies both JSON files as source.
 
-Publish the four rows only when the wrapper supports the joint update.
-If that is the only remaining impediment after acceptance, record a
-blocked checkpoint and retain both verified portions. Reopened
-[67](prompt_67.md) for a local review of these portions and consumers.
+When joint publication is available, repeat clean acceptance on
+synchronized source and replay the worksheet. Publish electrical and
+physical decode and encode rows with matching revisions, implementation
+paths and refreshed digests. Recheck both validators and affected consumers.
+Keep both verified portions in the [local audit](prompt_67.md).
 
 Stage 22 owns wider sensor combinations. Repeat package and target
 checks under [verification](../prompts/VERIFICATION.md) on any changed
