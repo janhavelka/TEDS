@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Stage | 25 |
-| Status | PARTIAL |
+| Status | COMPLETE |
 | Revision | d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b |
 | Outputs | `resistance-divider-32-39` |
 | Checks | PASS |
