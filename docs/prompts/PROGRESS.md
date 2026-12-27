@@ -32,7 +32,7 @@ stable even where a later addition appears earlier in the sequence.
 | [20](20_polynomial-41.md) | Implement polynomial calibration template 41 | BLOCKED [report](../reports/prompt_20.md) |
 | [21](21_frequency-response-42.md) | Implement frequency response template 42 | BLOCKED [report](../reports/prompt_21.md) |
 | [22](22_audit-calibration.md) | Audit calibration sections and storage limits | NOT_STARTED |
-| [23](23_tdl-parser.md) | Parse and validate Template Description Language on the host | NOT_STARTED |
+| [23](23_tdl-parser.md) | Parse and validate Template Description Language on the host | PARTIAL [report](../reports/prompt_23.md) |
 | [24](24_tdl-compiler.md) | Compile reviewed TDL into bounded descriptors | NOT_STARTED |
 | [25](25_resistance-divider-32-39.md) | Implement resistance and divider templates 32 and 39 | NOT_STARTED |
 | [26](26_displacement-strain-34-35.md) | Implement displacement and strain templates 34 and 35 | NOT_STARTED |
@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -117,9 +117,10 @@ The [independent reviews](../reports/prompt_67.md#frequency-response-review-phas
 at `a27eace8` confirmed the repair and identified a change log correction
 for short Basic writes. The focused checks, 13 host clients and three
 repacked distributions passed. [Clean local acceptance](../reports/prompt_67.md#frequency-response-and-table-acceptance)
-passed at `4facb647` on 2026-12-27. The [accepted scope](../reports/prompt_67.md#accepted-scope)
+passed at `4facb647` on 2026-12-27. The [accepted scope](https://github.com/janhavelka/TEDS/blob/af68baeebb2186e63418e4501d1addae03f9f2d4/docs/reports/prompt_67.md#accepted-scope)
 retains the eight verified portions of 19–21 and 35. Remote CI remains
-deferred and release gates stay open.
+deferred and release gates stay open. Reopened 67 for the new
+[host TDL evidence](../reports/prompt_23.md) on 2026-12-27.
 
 ## External inputs
 
@@ -172,7 +173,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41`, `0ff47bc` and `8a95a4a` on 2026-12-27. Reopened for [Template 42](../reports/prompt_21.md) at `44c0728`, `aedfa653` and `6e87af23` on 2026-12-27. Rechecked Tables A.18–20 and A.5 for the [stage 67 retest](../reports/prompt_67.md#field-and-array-checks) at `fd87b4fa`. Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41`, `0ff47bc` and `8a95a4a` on 2026-12-27. Reopened for [Template 42](../reports/prompt_21.md) at `44c0728`, `aedfa653` and `6e87af23` on 2026-12-27. Rechecked Tables A.18–20 and A.5 for the [stage 67 retest](../reports/prompt_67.md#field-and-array-checks) at `fd87b4fa`. Rechecked Clause 7 and informative C.1–2 and D.1 for the [user TDL parser](../reports/prompt_23.md) on 2026-12-27. Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |

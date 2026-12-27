@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+The [host parser](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
+checks the original user TDL worksheet subset in a source checkout.
+It validates file sums, identities, fields and explicit dependencies
+before returning a tree. The embedded library and archives omit the parser.
+
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
 record traversal, host consumers and simulated storage. The three

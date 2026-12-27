@@ -255,6 +255,8 @@ if(TEDS_BUILD_TESTS)
         add_test(NAME teds_runtime_binding COMMAND teds_runtime_tests)
         add_test(NAME teds_basic_vectors COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_basic_vectors.py")
+        add_test(NAME teds_tdl COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_tdl.py")
         add_test(NAME teds_local_port COMMAND teds_port)
         add_test(NAME teds_remote_port COMMAND teds_remote)
         add_executable(teds_port_tests tests/test_port.cpp examples/port/Owner.cpp)

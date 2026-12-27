@@ -253,7 +253,12 @@ then omits each in turn. [Template 41](templates.md#polynomial-calibration)
 adds one path per segment and one child path per term. The specific A.5
 layout contains two array levels (D085). [Template 42](templates.md#frequency-response)
 pairs a geometric frequency with a linear percentage. The [chain test](../tests/test_frequency_42.cpp)
-adds a following table at bit 381. There is no TDL parser.
+adds a following table at bit 381.
+
+The [host TDL parser](tdl.md) validates a separate subset of original
+user definitions. It takes explicit in-memory sources and returns an
+immutable tree after the complete input graph passes. None of the
+portable definitions above depend on that tree. Stage 24 owns compilation.
 
 ### Bound records
 

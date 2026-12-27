@@ -1,0 +1,95 @@
+# Checking user TDL on a host
+
+Use [scripts/tdl.py](../scripts/tdl.py) with Python 3.9 or later in a
+source checkout. The supported inputs are the [original MIT user
+worksheet](reports/inputs/tdl-user-v1.md) for IEEE 1451.4-2004. Keep
+the original bytes, including line endings. From the repository root
+this example reads the combined file.
+
+~~~python
+import json
+from pathlib import Path
+from scripts.tdl import Error, Source, parse_user_2004
+
+rows = json.loads(Path("tests/fixtures/tdl-user-v1.json").read_bytes())["files"]
+raw = next(row["source"] for row in rows if row["name"] == "pair").encode("ascii")
+try:
+    result = parse_user_2004("pair", {"pair": Source(raw)})
+except Error as error:
+    print(error.at, error.reason, error.construct)
+else:
+    for definition in result.files[0].templates:
+        print(definition.number, definition.title, definition.at.line)
+~~~
+
+Expect `5 Loom 1` and `9 Reed 5`. The [test](../tests/test_tdl.py)
+compares all nodes, including the reference from Pattern to Weave.
+Run `python -B tests/test_tdl.py` or the native CTest case `teds_tdl`.
+
+## Contract
+
+Supply stable reviewed byte strings. Use `Source(raw, ("other",))` to
+include another supplied source by key. Keys contain 1–64 ASCII letters,
+digits, underscores, dots or hyphens. The graph is host metadata (D087).
+No file search, executable input, implicit import or network access occurs.
+Only the root and its dependencies are checked. The caller verifies the
+origin, revision and permission for each input before parsing.
+
+Success returns immutable `Definitions` schema 1 with edition, files in
+dependency order and templates in source order. Each file retains its
+SHA-256 digest and checked key. Each template records both its ID width
+and its declared TDL version. Read a property's `constant` with
+`is not None` to identify a value that takes no storage. An array's
+`count_bits` describes its count. Members describe one element and
+are never expanded during parsing. No descriptor generation, user
+association, edit permission or runtime evaluation follows from success.
+
+A failure raises one `Error` without returning any file. Its `at` gives
+the key, one-based line and one-based byte column. Each tab counts once.
+A missing next statement points to column 1 of the next line. For host
+edges line 0 identifies the importing key and column counts edges from 1.
+The root request uses `<root>` at (0, 0). The reason accompanies at most
+40 characters of the failing construct. Invalid octets use hexadecimal.
+Keep diagnostics for private sources private.
+
+## Checked subset and exclusions
+
+Clause references below are to the 2004 base edition. The right column
+lists project restrictions. See the [stage 9 rules](reports/mixed-mode-evidence.md)
+and [coverage report](reports/prompt_23.md) for evidence and outstanding work.
+
+| Rule | Accepted by this parser |
+| --- | --- |
+| 7.1.3–6 | ASCII with LF or CRLF, one statement per line, spaces or tabs between tokens. Names start with a letter and continue with letters, digits or underscores. Match names and commands without case. Preserve printable quoted strings. No comments, blank lines, escapes or multiline strings. |
+| 6.3.1 Table 4 and 7.2.1–2 | User owner 16382, one ID width across the graph, unique IDs that fit, quoted title and explicit close. |
+| 7.2.5–6 Table 5 | Require version 2 immediately after each header. Reject 0, 1 and unknown versions. Require a final Validation_Keycode starting in column 1. Sum the original preceding octets modulo 2³², including line endings. This checks only the file. Storage sums and user validation remain separate. |
+| 7.3.4 | One StructArray level with explicit count width and a nonempty list of properties. Nested arrays, though possible under this clause, need separate parser fixtures. |
+| 7.4.1–5 Tables 6–7, 7.4.5.2.2, 7.4.5.4 | Named `%MDEF_` properties with explicit ID, Cal or Usr metadata. UnInt or an earlier enumeration from the same template. Require a label for every enumeration code in order from zero. Reject ambiguous labels and repeated names across properties, types and arrays within a template. |
+| 7.4.6–8, 7.4.10.1 | Empty format and unit strings only. Decimal UnInt assignments must fit without using the all-ones code (D065). |
+
+Other constructs, including omitted access, selection branches, nonempty
+units, external property definitions and general expressions, remain
+unsupported. C.1–2 and D.1 are informative. No kit or Annex A listing
+supplies a parser fixture. Corrections and kit rights remain unverified.
+
+## Resource limits
+
+Pass a `Limits` instance as the third argument to lower any ceiling.
+Negative, noninteger or increased limits raise `ValueError`.
+
+| Limit | Maximum | Accounting |
+| --- | ---: | --- |
+| octets | 1,048,576 | Total bytes of distinct reachable source keys |
+| tokens | 65,536 | Includes punctuation and closing commands |
+| declarations | 4,096 | Templates, enumerations, arrays and properties |
+| symbols | 8,192 | Enumeration names and labels, arrays and properties |
+| array_depth | 1 | Simultaneous array levels |
+| imports | 256 | Every supplied edge from a reachable source, including repeated edges |
+| import_depth | 32 | Longest dependency path in edges, including shared tails |
+
+A token may occupy 256 bytes including quotes. Decimal integers have
+at most ten digits and must fit 32 bits. Field, count and ID widths
+range from 1 through 32 bits. These are parser bounds. Only the
+worksheet's actual widths and definitions have independent evidence.
+The [compiler stage](prompts/24_tdl-compiler.md) still needs to check
+the target schema, workspace and permitted use for every definition.
