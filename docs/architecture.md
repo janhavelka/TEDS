@@ -244,6 +244,9 @@ and [Templates 32 and 39](templates.md#resistance-and-divider)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
 They share the [physical unit index and fields](../src/SensorFields.h).
+For the 19-bit bridge and 20-bit divider ranges, the binding converts
+integral nV/V to V/V before comparing rounding distances. On x87 it
+checks the division residual to avoid rounding the quotient twice.
 The [response and metadata fields](../src/PassiveFields.h) are shared by
 32 and 39. Each archive member references only its own definition. The
 [combined test](../tests/test_sensor_chain.cpp) exercises 31 and 33

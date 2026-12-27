@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 25 |
 | Status | PARTIAL |
-| Revision | 1c636cb3696cf8f3360fa577403967c38fc076c1 |
+| Revision | 3d2ffbe906d4b2c61e2b2825b7ed4e8e64479318 |
 | Outputs | `resistance-divider-32-39` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -13,9 +13,9 @@
 
 ### Phase b, 2026-12-27
 
-Focused checks passed on the working changes over the revision above.
-The full wrapper run and committed acceptance are pending. The wrapper
-confirmed main and origin/main at this input commit at 12:46:46.
+Focused checks passed on the working changes over
+`1c636cb3696cf8f3360fa577403967c38fc076c1`. The wrapper confirmed
+main and origin/main at this input commit at 12:46:46.
 The preceding native receipt `20261227-124539-native-57964` covers the
 input change over `a9e27a1c` only. Both repository and prompt checks
 passed on the synchronized base and selected 25.
@@ -82,8 +82,8 @@ specify roles, units, widths, tolerances and exclusions. Retain the
 unknown excitation type 3 on read and exact export only. Unknown physical
 choices 46–63 fail at 74. No mapping evaluation or calibration admission.
 The [manifest](../../data/templates-1451-4-2004.json) and
-[register](../../data/evidence.json) keep both IDs pending independent
-review and committed evidence. No machine-readable handoffs yet.
+[register](../../data/evidence.json) keep both IDs pending committed
+acceptance. No machine-readable handoffs yet.
 
 ### Focused checks
 
@@ -129,6 +129,49 @@ review and committed evidence. No machine-readable handoffs yet.
   whitespace checks passed with the wrapper index untouched.
   `python -B scripts/check_promptset.py --next` passed and selected 25.
 
+### Phase c verification, 2026-12-27
+
+The wrapper confirmed main and origin/main at `3d2ffbe9` at 13:09:41.
+The commit title and all 36 paths match the request. The saved inventory
+index matches the commit. Native receipt `20261227-130815-native-29336`
+passed 8/8 on working changes over `1c636cb3`, including Release CTest
+43/43 and repository validation with 4,135 local links. This precommit
+run covered the mixed audit, shared caller, examples and 15 consumer
+builds. The consumer log confirms that both installed probes ran.
+[Selection checks](../../tests/consumers.cmake) used MinGW maps and
+defined symbols to require each chosen member and exclude the other.
+
+At the reviewed revision, rechecked all 16 paths at the four comparison
+pins and compared the stage 14 binding and combined caller with
+`f019370f`. Neither changed. The descriptor changes since then concern
+arrays and user keys outside these two bodies. Repeated the edition
+and locator checks above with PyMuPDF 1.27.2.2. The [IEEE catalogue](https://standards.ieee.org/sitemap/)
+search did not establish an applicable correction. Both descriptor
+digests matched. CPython 3.12.10 repeated the independent inverse and
+placement calculations for 2,162 ordinary, 46 retained and four invalid
+images. Both fixture digests matched.
+
+Repeated the generator and linked the caller and each example separately
+with the wrapper Release archive using the phase b GCC flags and
+`-Wl,-Map,CLIENT.map`. All three ran. Maps and `nm -C --defined-only`
+showed both definitions in the caller and only the requested one in
+each example. The examples reported 241 and 289 bits.
+
+Two additional disposable probes passed with MinGW GCC 15.1.0.
+
+- Join each ID 32 worksheet row to each ID 39 row, including retained
+  type 3, in both orders. Drop the first closure and the second Basic.
+  Adapt the [sensor chain checks](../../tests/test_sensor_chain.cpp)
+  to 37 fields and four paths. All 1,024 ordered pairs measured,
+  decoded and re-encoded exactly. Omitting the second definition
+  preserved the image and stopped at its body in every pair.
+- Compare [projected and subunits](../../src/SensorRecord.h) with
+  CPython binary64 values k / 1000000 for k = 0–1048574 and k / 10
+  for k = 1–511. For each adjacent pair compare the distances at its
+  rounded midpoint and both binary64 neighbours before and after scaling.
+  With each of `-mfpmath=sse` and `-mfpmath=387`, all 1,049,086 endpoints
+  and 3,147,252 distance comparisons agreed, including ties.
+
 ~~~verified-portions
 {
   "mixed-vectors": {"result": "PASS", "path": "tests/test_resistance_divider.cpp", "sha256": "16dfb867c95744218b4de920578020aa20a4a0fda2e36b46ecb472abdf20e13f"}
@@ -136,6 +179,8 @@ review and committed evidence. No machine-readable handoffs yet.
 ~~~
 
 ## Review
+
+### Phase b review
 
 Reread [25](../prompts/25_resistance-divider-32-39.md) against the
 integrated diff. Two independent read-only reviews ran in parallel on
@@ -148,12 +193,29 @@ Changed the sweep to start with inverted bytes and checked retained
 export one bit short on every row. All five caller builds passed after these changes.
 The expanded evidence requires a new [local subset review](prompt_67.md).
 
+### Phase c independent review
+
+Reread [25](../prompts/25_resistance-divider-32-39.md) against both
+commits since `a9e27a1c`. Two fresh read-only reviews ran in parallel
+at `3d2ffbe9`. The source reviewer checked the six layouts, 184 endpoint
+declarations, roles, selectors and exclusions. Tables B.6 and B.19
+support all four mappings and three defined excitation types. Independent
+encoding matched all 2,208 images and the four invalid cases. The
+consumer reviewer checked API boundaries, aliases, rollback, omission,
+packaging and 6,055 shorter lengths. The rounding model agreed with
+the direct probes above. Neither review found a codec or fixture defect.
+
+Updated the README to distinguish review from acceptance. Two comments
+in the shared headers describe the original three sensors and the
+19-bit bridge case. Kept the pinned headers unchanged and documented
+the shared 20-bit projection in the [architecture](../architecture.md#internal-descriptor-runtime).
+
 ## Next action
 
-The wrapper owns Git writes and the native suite. Check its receipt,
-commit and synchronization before phase c. Independently review the
-whole change, rerun affected checks and verify the installed examples.
-At phase d require a clean acceptance receipt on the exact revision.
+In phase d verify synchronization and clean wrapper acceptance on the
+exact committed revision. Repeat the worksheet checks and confirm that
+the wrapper can include both JSON files with the report at closure
+given the [stage 21 limitation](prompt_21.md#next-action).
 Publish paired branch rows and matching manifest and register claims
 together only when verified. Retest the catalogue in 30, sizing and
 editing in 32–33 and editor exchange in 59. Target builds, hardware,
