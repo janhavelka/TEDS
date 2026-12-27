@@ -1,0 +1,167 @@
+{
+  "edition": "IEEE 1451.4-2004",
+  "revision": 1,
+  "license": "MIT",
+  "files": [
+    {
+      "name": "loom",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7877",
+      "octets": 129,
+      "checksum": 7877,
+      "templates": [
+        "loom"
+      ]
+    },
+    {
+      "name": "reed",
+      "source": "tEmPlAtE 16382, 4, 9, \"Reed\"\nTDL_Version_Number 2\nEnumerate Weave, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\n%MDEF_Rack, \"Tray\", ID, 4, UnInt, \"\", \"\" = 6\nStructArray Picks, \"Passes\", Cal, 3\n%MDEF_Kind, \"Pattern\", Usr, 2, weave, \"\", \"\"\nEndStructArray\nEndTemplate\nValidation_Keycode 19052",
+      "octets": 278,
+      "checksum": 19052,
+      "templates": [
+        "reed"
+      ]
+    },
+    {
+      "name": "pair",
+      "source": "Template 16382, 4, 5, \"Loom\"\r\nTDL_Version_Number 2\r\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\r\nEndTemplate\r\ntEmPlAtE 16382, 4, 9, \"Reed\"\r\nTDL_Version_Number 2\r\nEnumerate Weave, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\r\n%MDEF_Rack, \"Tray\", ID, 4, UnInt, \"\", \"\" = 6\r\nStructArray Picks, \"Passes\", Cal, 3\r\n%MDEF_Kind, \"Pattern\", Usr, 2, weave, \"\", \"\"\r\nEndStructArray\r\nEndTemplate\r\nValidation_Keycode 27085",
+      "octets": 396,
+      "checksum": 27085,
+      "templates": [
+        "loom",
+        "reed"
+      ]
+    },
+    {
+      "name": "wrong-sum",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7878",
+      "octets": 129,
+      "checksum": 7877,
+      "reject": {
+        "reason": "file checksum",
+        "line": 5,
+        "column": 20
+      }
+    },
+    {
+      "name": "beta",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 0\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7875",
+      "octets": 129,
+      "checksum": 7875,
+      "reject": {
+        "reason": "beta version",
+        "line": 2,
+        "column": 20
+      }
+    },
+    {
+      "name": "draft",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 1\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7876",
+      "octets": 129,
+      "checksum": 7876,
+      "reject": {
+        "reason": "draft version",
+        "line": 2,
+        "column": 20
+      }
+    },
+    {
+      "name": "twice",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 9746",
+      "octets": 150,
+      "checksum": 9746,
+      "reject": {
+        "reason": "repeated version",
+        "line": 3,
+        "column": 1
+      }
+    },
+    {
+      "name": "unclosed",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nValidation_Keycode 6760",
+      "octets": 117,
+      "checksum": 6760,
+      "reject": {
+        "reason": "missing EndTemplate",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "duplicate-id",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nTemplate 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 15754",
+      "octets": 236,
+      "checksum": 15754,
+      "reject": {
+        "reason": "duplicate template ID",
+        "line": 5,
+        "column": 20
+      }
+    },
+    {
+      "name": "width",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\ntEmPlAtE 16382, 5, 9, \"Reed\"\nTDL_Version_Number 2\nEnumerate Weave, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\n%MDEF_Rack, \"Tray\", ID, 4, UnInt, \"\", \"\" = 6\nStructArray Picks, \"Passes\", Cal, 3\n%MDEF_Kind, \"Pattern\", Usr, 2, weave, \"\", \"\"\nEndStructArray\nEndTemplate\nValidation_Keycode 26930",
+      "octets": 384,
+      "checksum": 26930,
+      "reject": {
+        "reason": "inconsistent ID width",
+        "line": 5,
+        "column": 17
+      }
+    },
+    {
+      "name": "undefined",
+      "source": "tEmPlAtE 16382, 4, 9, \"Reed\"\nTDL_Version_Number 2\nEnumerate Weave, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\n%MDEF_Rack, \"Tray\", ID, 4, UnInt, \"\", \"\" = 6\nStructArray Picks, \"Passes\", Cal, 3\n%MDEF_Kind, \"Pattern\", Usr, 2, Warp, \"\", \"\"\nEndStructArray\nEndTemplate\nValidation_Keycode 18926",
+      "octets": 277,
+      "checksum": 18926,
+      "reject": {
+        "reason": "unresolved type",
+        "line": 6,
+        "column": 32
+      }
+    },
+    {
+      "name": "array-command",
+      "source": "tEmPlAtE 16382, 4, 9, \"Reed\"\nTDL_Version_Number 2\nEnumerate Weave, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\n%MDEF_Rack, \"Tray\", ID, 4, UnInt, \"\", \"\" = 6\nStructArray Picks, \"Passes\", Cal, 3\nSpacing\n%MDEF_Kind, \"Pattern\", Usr, 2, weave, \"\", \"\"\nEndStructArray\nEndTemplate\nValidation_Keycode 19771",
+      "octets": 286,
+      "checksum": 19771,
+      "reject": {
+        "reason": "illegal array member",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "access",
+      "source": "Template 16382, 4, 5, \"Loom\"\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Lab, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7834",
+      "octets": 129,
+      "checksum": 7834,
+      "reject": {
+        "reason": "invalid access level",
+        "line": 3,
+        "column": 23
+      }
+    },
+    {
+      "name": "quote",
+      "source": "Template 16382, 4, 5, \"Loom\nTDL_Version_Number 2\n%MDEF_Bobbin, \"Slot\", Usr, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7843",
+      "octets": 128,
+      "checksum": 7843,
+      "reject": {
+        "reason": "unterminated title",
+        "line": 1,
+        "column": 23
+      }
+    },
+    {
+      "name": "duplicate-type",
+      "source": "tEmPlAtE 16382, 4, 9, \"Reed\"\nTDL_Version_Number 2\nEnumerate Weave, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\nEnumerate WEAVE, \"Plain\", \"Twill\", \"Satin\", \"Leno\"\n%MDEF_Rack, \"Tray\", ID, 4, UnInt, \"\", \"\" = 6\nStructArray Picks, \"Passes\", Cal, 3\n%MDEF_Kind, \"Pattern\", Usr, 2, weave, \"\", \"\"\nEndStructArray\nEndTemplate\nValidation_Keycode 22913",
+      "octets": 329,
+      "checksum": 22913,
+      "reject": {
+        "reason": "duplicate type",
+        "line": 4,
+        "column": 11
+      }
+    }
+  ]
+}
