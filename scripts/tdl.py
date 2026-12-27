@@ -1,6 +1,7 @@
 """Offline IEEE 1451.4-2004 user TDL subset. See docs/tdl.md for exclusions."""
 
 from dataclasses import dataclass
+from fractions import Fraction
 from hashlib import sha256
 import re
 from typing import Optional, Union
@@ -22,9 +23,10 @@ class Limits:
     tokens: int = 65536
     declarations: int = 4096
     symbols: int = 8192
-    array_depth: int = 1
+    array_depth: int = 8
     imports: int = 256
     import_depth: int = 32
+    selection_depth: int = 8
 
     def __post_init__(self):
         for name, value in vars(self).items():
@@ -57,15 +59,27 @@ class Enumeration:
 
 
 @dataclass(frozen=True)
+class Unit:
+    """Table 15 metadata. Inline tuples have no name. No numeric conversion."""
+
+    at: Location
+    name: Optional[str]
+    mode: int
+    twice_powers: tuple[int, ...]  # rad, sr, m, kg, s, A, K, mol, cd
+    multiplier: Fraction
+    offset: Fraction
+
+
+@dataclass(frozen=True)
 class Property:
     at: Location
     name: str
     label: str
-    access: str
+    access: Optional[str]
     bits: int
     datatype: Union[str, Enumeration]
     format: str
-    unit: str
+    unit: Optional[Unit]
     constant: Optional[int]  # assigned values occupy no storage
 
 
@@ -74,9 +88,26 @@ class Array:
     at: Location
     name: str
     label: str
-    access: str
+    access: Optional[str]
     count_bits: int
-    members: tuple[Property, ...]
+    members: tuple[Union[Property, "Array"], ...]
+
+
+@dataclass(frozen=True)
+class Case:
+    at: Location
+    label: str
+    code: int
+    body: tuple[Union[Property, Array, "Selection"], ...]
+
+
+@dataclass(frozen=True)
+class Selection:
+    at: Location
+    label: str
+    access: Optional[str]
+    bits: int
+    cases: tuple[Case, ...]  # sparse, in source order. A listed case may be empty.
 
 
 @dataclass(frozen=True)
@@ -88,7 +119,7 @@ class Template:
     title: str
     version: int
     version_at: Location
-    body: tuple[Union[Enumeration, Property, Array], ...]
+    body: tuple[Union[Enumeration, Unit, Property, Array, Selection], ...]
 
 
 @dataclass(frozen=True)
@@ -103,7 +134,7 @@ class File:
 class Definitions:
     files: tuple[File, ...]
     edition: str = "IEEE 1451.4-2004"
-    schema: int = 1
+    schema: int = 2
 
 
 @dataclass(frozen=True)
@@ -127,7 +158,7 @@ class _Budget:
 
 
 # One statement per line. A string cannot swallow a terminator or a control byte.
-_LEXEME = re.compile(rb'[ \t]+|%?[A-Za-z][A-Za-z0-9_]*|[0-9]+|[,=]|"[ !#-~]*"')
+_LEXEME = re.compile(rb'[ \t]+|%?[A-Za-z][A-Za-z0-9_]*|-?[0-9]+(?:\.[0-9]+)?|[,=()]|"[ !#-~]*"')
 # Don't let a local declaration reinterpret a command, control or built-in type.
 _RESERVED = frozenset("""
     template endtemplate tdl_version_number validation_keycode enumerate ugid
@@ -196,15 +227,43 @@ class _Line:
         return value
 
     def field(self):
-        self.take(",")
         label = self.string()
         self.take(",")
-        access = self.take()
-        level = {"id": "ID", "cal": "Cal", "usr": "Usr"}.get(access.text.lower())
-        if level is None:
-            access.fail("invalid access level")
+        level = None
+        if self.peek().text != ",":
+            access = self.take()
+            level = {"id": "ID", "cal": "Cal", "usr": "Usr"}.get(access.text.lower())
+            if level is None:
+                access.fail("invalid access level")
         self.take(",")
         return label, level, self.integer(32, 1)
+
+    def coefficient(self):
+        self.take(",")
+        token = self.take()
+        if len(token.text) > 32 or not re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", token.text):
+            token.fail("invalid unit number")
+        return token, Fraction(token.text)
+
+    def unit_tuple(self, at, name=None):
+        self.take("(")
+        token = self.peek()
+        mode = self.integer()
+        if mode > 3:
+            token.fail("unsupported unit mode")
+        powers = []
+        for _ in range(9):
+            token, power = self.coefficient()
+            doubled = power * 2
+            if doubled.denominator != 1 or not -128 <= doubled <= 126:
+                token.fail("invalid unit exponent")
+            powers.append(int(doubled))
+        token, multiplier = self.coefficient()
+        if not multiplier:
+            token.fail("zero unit multiplier")
+        _, offset = self.coefficient()
+        self.take(")")
+        return Unit(at, name, mode, tuple(powers), multiplier, offset)
 
 
 class _Parser:
@@ -283,7 +342,8 @@ class _Parser:
         self.line.finish()
         self.names = set()
         self.types = {}
-        body = self.body(0)
+        self.units = {}
+        body = self.body()
         return Template(command.at, 16382, bits, number, title, declared, version.at, body)
 
     def symbol(self, token, kind):
@@ -295,39 +355,91 @@ class _Parser:
         self.budget.charge("symbols", token)
         self.names.add(name)
 
-    def body(self, depth):
+    def body(self, selections=0, arrays=0):
         result = []
-        close = "EndStructArray" if depth else "EndTemplate"
+        close = "EndStructArray" if arrays else "EndCase" if selections else "EndTemplate"
         while True:
             command = self.statement()
             word = command.text.lower()
             if word == close.lower():
                 self.line.finish()
-                if not result:
+                if not result and close != "EndCase":
                     command.fail("empty body")
                 return tuple(result)
             if word in ("template", "validation_keycode", "endtemplate"):
                 command.fail("missing " + close)
+            if word in ("case", "endcase", "endselect", "endstructarray"):
+                command.fail("missing " + close if arrays or selections else "unexpected control")
             if word == "tdl_version_number":
                 command.fail("repeated version")
             self.budget.charge("declarations", command)
             if word.startswith("%mdef_") and len(word) > 6:
                 result.append(self.property(command))
             elif word == "structarray":
-                if depth >= self.budget.limits.array_depth:
+                if arrays >= self.budget.limits.array_depth:
                     command.fail("array depth limit")
                 name = self.line.take()
                 self.symbol(name, "array")
+                self.line.take(",")
                 label, access, bits = self.line.field()
                 self.line.finish()
-                members = self.body(depth + 1)
+                members = self.body(selections, arrays + 1)
                 result.append(Array(command.at, name.text, label, access, bits, members))
-            elif depth:
+            elif arrays:
                 command.fail("illegal array member")
-            elif word == "enumerate":
+            elif word == "selectcase":
+                if selections >= self.budget.limits.selection_depth:
+                    command.fail("selection depth limit")
+                result.append(self.selection(command, selections + 1))
+            elif not selections and word == "enumerate":
                 result.append(self.enumeration(command))
+            elif not selections and word == "physical_unit":
+                result.append(self.unit_definition(command))
             else:
                 command.fail("unsupported command")
+
+    def selection(self, command, depth):
+        label, access, bits = self.line.field()
+        self.line.finish()
+        cases = []
+        seen = set()
+        while True:
+            branch = self.statement()
+            word = branch.text.lower()
+            if word == "endselect":
+                self.line.finish()
+                if not cases:
+                    branch.fail("empty selection")
+                return Selection(command.at, label, access, bits, tuple(cases))
+            if word != "case":
+                branch.fail("missing EndSelect")
+            self.budget.charge("declarations", branch)
+            title = self.line.string()
+            self.line.take(",")
+            token = self.line.peek()
+            code = self.line.integer()
+            self.line.finish()
+            if code >= 1 << bits:
+                token.fail("case code out of range")
+            if code in seen:
+                token.fail("duplicate case code")
+            seen.add(code)
+            cases.append(Case(branch.at, title, code, self.body(depth)))
+
+    def unit_definition(self, command):
+        token = self.line.peek()
+        name = self.line.string()
+        if not name:
+            token.fail("empty unit name")
+        # Reject case-only collisions but never change the meaning of a quoted label.
+        if name.lower() in self.units:
+            token.fail("conflicting unit")
+        self.budget.charge("symbols", token)
+        self.line.take(",")
+        unit = self.line.unit_tuple(command.at, name)
+        self.line.finish()
+        self.units[name.lower()] = unit
+        return unit
 
     def enumeration(self, command):
         name = self.line.take()
@@ -352,6 +464,7 @@ class _Parser:
     def property(self, command):
         self.symbol(command, "property")
         line = self.line
+        line.take(",")
         label, access, bits = line.field()
         line.take(",")
         token = line.take()
@@ -362,11 +475,21 @@ class _Parser:
                 token.fail("unresolved type")
             if len(datatype.labels) != 1 << bits:
                 token.fail("enumeration width mismatch")
-        for field in ("format", "unit"):
-            line.take(",")
-            token = line.peek()
-            if line.string():
-                token.fail("unsupported " + field)
+        line.take(",")
+        token = line.peek()
+        if line.string():
+            token.fail("unsupported format")
+        line.take(",")
+        token = line.peek()
+        if token.text == "(":
+            unit = line.unit_tuple(token.at)
+        else:
+            name = line.string()
+            unit = self.units.get(name.lower())
+            if name and (unit is None or unit.name != name):
+                token.fail("unresolved unit")
+        if unit is not None and datatype != "UnInt":
+            token.fail("unsupported unit on enumeration")
         constant = None
         if line.peek().text == "=":
             assignment = line.take()
@@ -374,7 +497,7 @@ class _Parser:
                 assignment.fail("unsupported assignment")
             constant = line.integer((1 << bits) - 2)
         line.finish()
-        return Property(command.at, command.text[1:], label, access, bits, datatype, "", "", constant)
+        return Property(command.at, command.text[1:], label, access, bits, datatype, "", unit, constant)
 
 
 def parse_user_2004(root: str, sources: dict[str, Source], limits: Limits = Limits()) -> Definitions:

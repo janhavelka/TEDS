@@ -1,10 +1,10 @@
 # Checking user TDL on a host
 
 Use [scripts/tdl.py](../scripts/tdl.py) with Python 3.9 or later in a
-source checkout. The supported inputs are the [original MIT user
-worksheet](reports/inputs/tdl-user-v1.md) for IEEE 1451.4-2004. Keep
-the original bytes, including line endings. From the repository root
-this example reads the combined file.
+source checkout. Coverage follows the [original MIT user definitions](reports/inputs/tdl-user-v1.md)
+and [controls and units](reports/inputs/tdl-controls-v1.md) for
+IEEE 1451.4-2004. Keep the original bytes, including line endings.
+From the repository root this example reads the combined file.
 
 ~~~python
 import json
@@ -35,7 +35,7 @@ No file search, executable input, implicit import or network access occurs.
 Only the root and its dependencies are checked. The caller verifies the
 origin, revision and permission for each input before parsing.
 
-Success returns immutable `Definitions` schema 1 with edition, files in
+Success returns immutable `Definitions` schema 2 with edition, files in
 dependency order and templates in source order. Each file retains its
 SHA-256 digest and checked key. Each template records both its ID width
 and its declared TDL version. Read a property's `constant` with
@@ -43,6 +43,23 @@ and its declared TDL version. Read a property's `constant` with
 `count_bits` describes its count. Members describe one element and
 are never expanded during parsing. No descriptor generation, user
 association, edit permission or runtime evaluation follows from success.
+
+Schema 2 replaces the empty unit string with `None` and adds `Unit`,
+`Selection` and `Case` nodes. An array member can itself be an array.
+Require the supported schema before using any node. These versions
+are independent of both TDL version 2 and runtime Descriptor v1.
+
+- A selector stores only the listed cases, in declaration order. Look
+  up the code explicitly. An empty body consumes no bits after the
+  selector. An absent code is undefined (D032). No default is assumed.
+- A named unit reference points to the earlier `Unit` object in the same
+  template. Require exact spelling, including case, for quoted labels.
+  Reject declarations differing only in case to avoid ambiguity between
+  7.1.5 and 7.4.7.2. This is a conservative project rule. An inline unit
+  has `name=None`. Its location points at the opening parenthesis.
+  `twice_powers` holds nine integers in rad, sr, m, kg, s, A, K, mol,
+  cd order. `multiplier` and `offset` are exact Python fractions. See
+  the [scalar rules](format-baseline.md#scalar-types) for conversions.
 
 A failure raises one `Error` without returning any file. Its `at` gives
 the key, one-based line and one-based byte column. Each tab counts once.
@@ -63,13 +80,17 @@ and [coverage report](reports/prompt_23.md) for evidence and outstanding work.
 | 7.1.3–6 | ASCII with LF or CRLF, one statement per line, spaces or tabs between tokens. Names start with a letter and continue with letters, digits or underscores. Match names and commands without case. Preserve printable quoted strings. No comments, blank lines, escapes or multiline strings. |
 | 6.3.1 Table 4 and 7.2.1–2 | User owner 16382, one ID width across the graph, unique IDs that fit, quoted title and explicit close. |
 | 7.2.5–6 Table 5 | Require version 2 immediately after each header. Reject 0, 1 and unknown versions. Require a final Validation_Keycode starting in column 1. Sum the original preceding octets modulo 2³², including line endings. This checks only the file. Storage sums and user validation remain separate. |
-| 7.3.4 | One StructArray level with explicit count width and a nonempty list of properties. Nested arrays, though possible under this clause, need separate parser fixtures. |
-| 7.4.1–5 Tables 6–7, 7.4.5.2.2, 7.4.5.4 | Named `%MDEF_` properties with explicit ID, Cal or Usr metadata. UnInt or an earlier enumeration from the same template. Require a label for every enumeration code in order from zero. Reject ambiguous labels and repeated names across properties, types and arrays within a template. |
-| 7.4.6–8, 7.4.10.1 | Empty format and unit strings only. Decimal UnInt assignments must fit without using the all-ones code (D065). |
+| 7.3.3 | SelectCase requires at least one Case with a unique unsigned code fitting the selector. EndCase closes each branch and EndSelect closes the selection. Cases allow properties, arrays and nested selections. See D088 for zero and empty branches. |
+| 7.3.4 | StructArray with explicit count width and a nonempty list of properties or nested arrays. |
+| 7.3.3–4, 7.4.1 and 7.4.4 Table 6 | Access on selectors, counts and properties is ID, Cal, Usr or an empty position between commas. The latter yields `None` and grants no permission. |
+| 7.4.1–5 Table 7, 7.4.5.2.2, 7.4.5.4 | Named `%MDEF_` properties using UnInt or an earlier enumeration from the same template. Require a label for every enumeration code in order from zero. Reject ambiguous enumeration labels and repeated names across properties, types and arrays within a template, even in different branches. |
+| 7.4.7.1–2 Table 15 | Physical_Unit definitions and inline tuples support modes 0–3, half-step powers from −64 through 63, a nonzero multiplier and an offset that may be zero. Require unique, nonempty unit names. Allow unit metadata on UnInt only. An empty quoted unit means no unit. |
+| 7.4.6, 7.4.8, 7.4.10.1 | Empty quoted format only. Decimal UnInt assignments must fit without using the all-ones code (D065). |
 
-Other constructs, including omitted access, selection branches, nonempty
-units, external property definitions and general expressions, remain
-unsupported. C.1–2 and D.1 are informative. No kit or Annex A listing
+Declare units and enumeration types at template level only. Other
+constructs, including external property definitions, control functions,
+alignment, other scalar types and general expressions, remain unsupported.
+C.1–2 and D.1 are informative. No kit or Annex A listing
 supplies a parser fixture. Corrections and kit rights remain unverified.
 
 ## Resource limits
@@ -81,15 +102,19 @@ Negative, noninteger or increased limits raise `ValueError`.
 | --- | ---: | --- |
 | octets | 1,048,576 | Total bytes of distinct reachable source keys |
 | tokens | 65,536 | Includes punctuation and closing commands |
-| declarations | 4,096 | Templates, enumerations, arrays and properties |
-| symbols | 8,192 | Enumeration names and labels, arrays and properties |
-| array_depth | 1 | Simultaneous array levels |
+| declarations | 4,096 | Templates, enumerations, named units, selections, cases, arrays and properties |
+| symbols | 8,192 | Enumeration names and labels, named units, arrays and properties |
+| array_depth | 8 | Simultaneous array levels |
 | imports | 256 | Every supplied edge from a reachable source, including repeated edges |
 | import_depth | 32 | Longest dependency path in edges, including shared tails |
+| selection_depth | 8 | Simultaneous selection levels |
 
-A token may occupy 256 bytes including quotes. Decimal integers have
-at most ten digits and must fit 32 bits. Field, count and ID widths
-range from 1 through 32 bits. These are parser bounds. Only the
-worksheet's actual widths and definitions have independent evidence.
+A token may occupy 256 bytes including quotes. Unit powers, multipliers
+and offsets use up to 32 characters each, including an optional minus
+sign and optional decimal point between digits. No scientific notation.
+Other numbers are unsigned decimal integers of at most ten digits
+that fit 32 bits. Field, count, selector and ID widths range from
+1 through 32 bits. These are parser bounds. Only the worksheets'
+actual widths and definitions have independent evidence.
 The [compiler stage](prompts/24_tdl-compiler.md) still needs to check
 the target schema, workspace and permitted use for every definition.

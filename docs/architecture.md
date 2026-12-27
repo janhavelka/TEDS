@@ -257,8 +257,10 @@ adds a following table at bit 381.
 
 The [host TDL parser](tdl.md) validates a separate subset of original
 user definitions. It takes explicit in-memory sources and returns an
-immutable tree after the complete input graph passes. None of the
-portable definitions above depend on that tree. Stage 24 owns compilation.
+immutable schema 2 tree after the complete input graph passes. Cases and nested
+array bodies retain source order. A unit reference resolves within one
+template. The portable definitions above are independent of this tree.
+Stage 24 owns compilation into Descriptor v1.
 
 ### Bound records
 

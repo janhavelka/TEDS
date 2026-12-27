@@ -1,0 +1,148 @@
+{
+  "edition": "IEEE 1451.4-2004",
+  "revision": 1,
+  "license": "MIT",
+  "files": {
+    "shuttle": {
+      "source": "Template 16382, 4, 6, \"Shuttle\"\nTDL_Version_Number 2\nPhysical_Unit \"quarter\", (0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 0)\nSelectCase \"Route\", , 2\nCase \"Timed\", 0\n%MDEF_Wait, \"Delay\", , 6, UnInt, \"\", \"quarter\"\nEndCase\nCase \"Batched\", 2\nSelectCase \"Track\", Cal, 1\nCase \"Preset\", 0\n%MDEF_Default, \"Setting\", ID, 4, UnInt, \"\", \"\" = 3\nEndCase\nCase \"Series\", 1\nStructArray Lots, \"Batches\", , 3\nStructArray Rounds, \"Runs\", Usr, 2\n%MDEF_Span, \"Duration\", Cal, 5, UnInt, \"\", \"quarter\"\nEndStructArray\nEndStructArray\nEndCase\nEndSelect\nEndCase\nEndSelect\nEndTemplate\nValidation_Keycode 41398",
+      "octets": 571,
+      "checksum": 41398
+    },
+    "dye": {
+      "source": "Template 16382, 4, 10, \"Dye\"\nTDL_Version_Number 2\nPhysical_Unit \"portion\", (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0)\n%MDEF_Mix, \"Blend\", Usr, 7, UnInt, \"\", \"portion\"\n%MDEF_Level, \"Level\", Cal, 8, UnInt, \"\", (2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 10, 0)\n%MDEF_Gain, \"Ratio\", ID, 8, UnInt, \"\", (3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0)\n%MDEF_Root, \"Root time\", , 5, UnInt, \"\", (0, 0, 0, 0, 0, -0.5, 0, 0, 0, 0, 2.5, -1)\nEndTemplate\nValidation_Keycode 25456",
+      "octets": 439,
+      "checksum": 25456
+    }
+  },
+  "empty_timed": {"remove_line": 6, "octets": 524, "checksum": 38092},
+  "shuttle_rejections": [
+    {
+      "name": "repeat-case",
+      "edit": [8, "2", "0"],
+      "checksum": 41396,
+      "at": [8, 17],
+      "token": "0",
+      "reason": "duplicate case code"
+    },
+    {
+      "name": "large-case",
+      "edit": [8, "2", "4"],
+      "checksum": 41400,
+      "at": [8, 17],
+      "token": "4",
+      "reason": "case code out of range"
+    },
+    {
+      "name": "no-endcase",
+      "edit": [7, "EndCase", "EndSelect"],
+      "checksum": 41626,
+      "at": [7, 1],
+      "token": "EndSelect",
+      "reason": "missing EndCase"
+    },
+    {
+      "name": "no-endselect",
+      "edit": [22, "EndSelect", "EndTemplate"],
+      "checksum": 41618,
+      "at": [22, 1],
+      "token": "EndTemplate",
+      "reason": "missing EndSelect"
+    },
+    {
+      "name": "no-case",
+      "edit": [5, "Case \"Timed\", 0", "EndSelect"],
+      "checksum": 41182,
+      "at": [5, 1],
+      "token": "EndSelect",
+      "reason": "empty selection"
+    },
+    {
+      "name": "empty-array",
+      "edit": [16, "%MDEF_Span, \"Duration\", Cal, 5, UnInt, \"\", \"quarter\"", "EndStructArray"],
+      "checksum": 38926,
+      "at": [16, 1],
+      "token": "EndStructArray",
+      "reason": "empty body"
+    },
+    {
+      "name": "stray",
+      "edit": [4, "SelectCase \"Route\", , 2", "Case \"Timed\", 0"],
+      "checksum": 40684,
+      "at": [4, 1],
+      "token": "Case",
+      "reason": "unexpected control"
+    },
+    {
+      "name": "array-select",
+      "edit": [16, "%MDEF_Span, \"Duration\", Cal, 5, UnInt, \"\", \"quarter\"", "SelectCase \"Track\", Cal, 1"],
+      "checksum": 39553,
+      "at": [16, 1],
+      "token": "SelectCase",
+      "reason": "illegal array member"
+    },
+    {
+      "name": "bad-access",
+      "edit": [4, ", ,", ", Owner,"],
+      "checksum": 41921,
+      "at": [4, 21],
+      "token": "Owner",
+      "reason": "invalid access level"
+    },
+    {
+      "name": "no-unit",
+      "edit": [6, "\"quarter\"", "\"minute\""],
+      "checksum": 41284,
+      "at": [6, 38],
+      "token": "\"minute\"",
+      "reason": "unresolved unit"
+    },
+    {
+      "name": "clash",
+      "edit": [3, "4, 0)", "4, 0)\nPhysical_Unit \"quarter\", (0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 0)"],
+      "checksum": 45198,
+      "at": [4, 15],
+      "token": "\"quarter\"",
+      "reason": "conflicting unit"
+    },
+    {
+      "name": "short",
+      "edit": [3, ", 4, 0)", ", 4)"],
+      "checksum": 41274,
+      "at": [3, 58],
+      "token": ")",
+      "reason": "expected ,"
+    },
+    {
+      "name": "bad-mode",
+      "edit": [3, "(0,", "(4,"],
+      "checksum": 41402,
+      "at": [3, 27],
+      "token": "4",
+      "reason": "unsupported unit mode"
+    },
+    {
+      "name": "fraction",
+      "edit": [3, ", 1,", ", 0.25,"],
+      "checksum": 41546,
+      "at": [3, 42],
+      "token": "0.25",
+      "reason": "invalid unit exponent"
+    },
+    {
+      "name": "exponent",
+      "edit": [3, ", 1,", ", -64.5,"],
+      "checksum": 41599,
+      "at": [3, 42],
+      "token": "-64.5",
+      "reason": "invalid unit exponent"
+    },
+    {
+      "name": "scale",
+      "edit": [3, "4, 0)", "0, 0)"],
+      "checksum": 41394,
+      "at": [3, 57],
+      "token": "0",
+      "reason": "zero unit multiplier"
+    }
+  ]
+}
