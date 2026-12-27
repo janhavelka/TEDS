@@ -7,10 +7,15 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
-To check a user template definition, run the [Python example](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
-from a source checkout. It reads two definitions from one worksheet and
-prints their IDs, titles and starting lines. The C++ examples use the
-definitions built into the library. They cannot load TDL files.
+From a source checkout, run the [Python parser example](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
+to list Loom and Reed from the same user file. The
+[compiler example](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md#compiling-isolated-user-bodies)
+checks that file against its pinned digest and emits only Loom. Its
+output is `True False`. To exercise the generated tables after building
+the native tests, run `ctest --test-dir build -R teds_tdl --output-on-failure --no-tests=error`.
+These tests supply the user ID framing. The packaged examples cannot
+load TDL files. Inspection of a record starting with user code 16382
+stops after the first 14 bits and leaves the rest opaque.
 
 For each sensor example select `Ieee1451_4_2004` and measure before
 writing. Initialize two disjoint byte arrays for scratch and destination.

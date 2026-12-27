@@ -140,6 +140,13 @@ at `a5371d3c` confirmed the worksheet totals and corrected the guide's
 ID framing instructions. [Clean local acceptance](../reports/prompt_24.md#phase-d-acceptance)
 passed at `57b476d5` on 2026-12-27. Stage 24 retains both verified
 portions and awaits [human review of the literal branch vectors](../reports/prompt_24.md#next-action).
+The [stage 67 compiler review](../reports/prompt_67.md#compiled-user-bodies-and-the-tested-subset)
+at `0c408cc6` on 2026-12-27 covers 35 subjects, including all ten
+verified portions of the five blocked stages. It excludes 41 stages.
+The [parallel reviews](../reports/prompt_67.md#compiler-review-phase-b-2026-12-27)
+and four local checks passed. The 50 published sensor handoffs are
+unchanged. Integrated review and clean acceptance remain due.
+Remote CI stays deferred to promptset end and release gates remain open.
 
 ## External inputs
 
@@ -191,8 +198,13 @@ TDL worksheets and all three package inventories. On 2026-12-27 the
 [phase d review](../reports/prompt_67.md#host-tdl-review-phase-d-2026-12-27)
 at `74e442dc` verified internal access again to all 14 base editions,
 including IEEE 1451.4-2004 Table 4, Clause 7 and A.5. Both stage 23
-worksheet digests and rejection locations matched. Target links retain
-their prior scope.
+worksheet digests and rejection locations matched. On 2026-12-27 the
+[isolated branch audit](../reports/prompt_67.md#isolated-branch-checks)
+at `0c408cc6` reopened all 14 for internal review. Rechecked IEEE
+1451.4-2004 Table 4, 6.5.1–2, Clause 7 and A.5 and reproduced all
+three TDL worksheets. The [local package trials](../reports/prompt_67.md#package-trials-with-the-example-guide)
+used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the guide and change log
+edits. Target links retain their prior scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

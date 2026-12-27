@@ -16,6 +16,9 @@ checks selected source digests and produces bounded Descriptor v1 tables.
 Owner 16382 requires caller framing for isolated tests. Full records still
 require separate user association. The embedded library and archives
 omit both Python tools and their generated catalogues.
+Local tests cover six original sources, 42 valid isolated images and four
+undefined selections. Human review of the [literal vectors](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_24.md#next-action)
+is pending.
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
