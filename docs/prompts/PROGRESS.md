@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -130,8 +130,11 @@ at `5021769e` covers 34 subjects, 42 exclusions and the same 50 sensor
 handoffs. The host parser adds no compiled definition. The
 [independent reviews](../reports/prompt_67.md#host-tdl-review-phase-c-2026-12-27)
 and all four focused checks passed at `62642ecf`. Clarified which
-imports the parser validates. Clean acceptance of the committed
-checkpoint remains due in phase d.
+imports the parser validates. [Clean local acceptance](../reports/prompt_67.md#host-tdl-acceptance)
+passed at `74e442dc` on 2026-12-27. The [accepted scope](../reports/prompt_67.md#accepted-scope)
+includes the two user worksheets and retains the eight verified portions
+of 19–21 and 35. Remote CI is deferred to promptset end. Release gates
+remain open.
 
 ## External inputs
 
@@ -179,7 +182,11 @@ used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the documentation edits.
 The [phase c retest](../reports/prompt_67.md#host-tdl-review-phase-c-2026-12-27)
 at `62642ecf` on 2026-12-27 reopened all 14 editions for internal
 review, verified IEEE 1451.4-2004 Clause 7 and A.5 and reproduced both
-TDL worksheets and all three package inventories. Target links retain
+TDL worksheets and all three package inventories. On 2026-12-27 the
+[phase d review](../reports/prompt_67.md#host-tdl-review-phase-d-2026-12-27)
+at `74e442dc` verified internal access again to all 14 base editions,
+including IEEE 1451.4-2004 Table 4, Clause 7 and A.5. Both stage 23
+worksheet digests and rejection locations matched. Target links retain
 their prior scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
