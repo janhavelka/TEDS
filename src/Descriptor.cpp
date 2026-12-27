@@ -336,6 +336,11 @@ struct Walk {
             if (!code.retained) return {Status::OutOfRange, bad.bitOffset, bad.index};
             if (publish && slots) slots->fields.data[code.occurrence].belowMinimum = true;
         }
+        const bool nested = path != absent;
+        if (code.raw > (nested ? workspace.nestedCount : workspace.rootCount) ||
+            (nested && code.raw > workspace.nestedTotal))
+            return {Status::LimitExceeded, code.offset, f.index};
+        if (nested) workspace.nestedTotal -= static_cast<std::size_t>(code.raw);
         for (std::size_t i = 0; i < code.raw; ++i) {
             if (!workspace.work) return {Status::LimitExceeded, size.next, id};
             --workspace.work;

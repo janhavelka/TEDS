@@ -80,6 +80,8 @@ struct Code {
 struct Workspace {
     Span<Code> scratch; // one per field in the current definition, dirty on return
     std::size_t work;   // per pass, one per visited field and array iteration
+    // Optional array caps per pass. Nested means inside any array or case.
+    std::size_t rootCount{SIZE_MAX}, nestedCount{SIZE_MAX}, nestedTotal{SIZE_MAX};
 };
 struct Path {
     std::size_t parent; // absent at root

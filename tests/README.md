@@ -506,6 +506,15 @@ and a reverse fold over the closure. It emits literal inputs for
 notes](../docs/reports/inputs/calibration-table-40-v1.md) for units,
 bit positions, exclusions, negative cases and the voltage prefix.
 
+## Polynomial calibration
+
+Run `python -B tests/check_polynomial_vectors.py` to check the pinned
+[worksheet](fixtures/polynomial-41-v1.json), reconstruct 28 literal images
+and compare six large image hashes. With an output path it generates
+`polynomial_vectors.inc` for [the caller](test_polynomial_41.cpp).
+The [derivation](../docs/reports/inputs/polynomial-41-v1.md) gives
+the counts, exact field cuts and rounding rules for both domains.
+
 ## Repository checks
 
 [Repository tests](test_repository.py) alter a disposable copy to verify

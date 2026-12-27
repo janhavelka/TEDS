@@ -6,6 +6,7 @@ set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/BitStream.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Bridge33.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Calibration40.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Polynomial41.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/CurrentLoop31.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Voltage30.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Scalar.cpp"

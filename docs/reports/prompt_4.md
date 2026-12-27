@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "fcfbf28fab5b74ce47d6af53dc0026da00a42b7a0cfdcfb44f5106fa5258b768"
+      "sha256": "3d4d13908d3f331172c5263dfdcd6740d9919364fbad7b8b3cb72e39d4a256c7"
     }
   },
   "exclusions": [],
@@ -143,6 +143,11 @@ On 2026-12-27 [stage 19](prompt_19.md) added the Template 40 worksheet
 generator and offline example to the inventory regressions. Repeated
 `check_inventories` on a disposable copy with both additions. It passed.
 The digest above tracks this retest. The acceptance revision is unchanged.
+
+On 2026-12-27 [stage 20](prompt_20.md) repeated `check_inventories`
+with the polynomial generator and example on a disposable copy. It
+passed. The regression digest tracks the expanded test. The scope
+and original acceptance revision are unchanged.
 
 ### Subjects
 

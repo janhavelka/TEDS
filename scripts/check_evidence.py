@@ -35,6 +35,7 @@ TEMPLATE_GENERATORS = {
     "tests/test_bridge_33.cpp": "tests/check_bridge_vectors.py",
     "tests/test_current_loop_31.cpp": "tests/check_current_loop_vectors.py",
     "tests/test_calibration_table_40.cpp": "tests/check_calibration_table_vectors.py",
+    "tests/test_polynomial_41.cpp": "tests/check_polynomial_vectors.py",
     "tests/test_voltage_30.cpp": "tests/check_voltage_vectors.py",
 }
 # Each build starts with its test entry and includes the client it exercises.
@@ -46,6 +47,7 @@ BUILD_INPUTS = {
                                "tests/test_distribution.py", "tests/selection.cpp",
                                "examples/host/bridge.cpp", "examples/host/current_loop.cpp",
                                "examples/host/voltage.cpp", "examples/host/calibration.cpp",
+                               "examples/host/polynomial.cpp",
                                "examples/port/remote.cpp", "examples/port/Remote.h"),
     "standalone-embedded-builds": IDF_CLIENT,
     "distribution-build": ("tests/test_distribution.py", CLIENT, "examples/consumer/platformio.ini",

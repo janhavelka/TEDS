@@ -83,7 +83,8 @@ def check_inventories(base):
     # Partial can mean only an unfinished definition. Exercise every subset
     # of the first three sensors, including delivery without Template 31.
     partial = [set(), {25}, {30}, {31}, {33}, {30, 31}, {30, 33}, {31, 33}, {30, 31, 33}]
-    worksheets = {30: "voltage", 31: "current_loop", 33: "bridge", 40: "calibration_table"}
+    worksheets = {30: "voltage", 31: "current_loop", 33: "bridge", 40: "calibration_table",
+                  41: "polynomial"}
     scenarios = [("planned", set()), *(("partial", ids) for ids in partial),
                  ("implemented", set(owner))]
     for state, first in scenarios:
@@ -466,6 +467,7 @@ def check_inventories(base):
                 ("examples/host/current_loop.cpp", {host}),
                 ("examples/host/voltage.cpp", {host}),
                 ("examples/host/calibration.cpp", {host}),
+                ("examples/host/polynomial.cpp", {host}),
                 ("tests/test_distribution.py", {host, archive}),
                 ("examples/consumer/CMakeLists.txt", {host}),
                 ("examples/consumer/platformio.ini", {archive}),

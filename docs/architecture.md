@@ -74,8 +74,8 @@ The [host bridge example](../examples/host/bridge.cpp) reads the sensor
 record including calibration date and interval. The separate
 [calibration example](../examples/host/calibration.cpp) reads and writes
 an isolated Template 40 table. Neither example associates a table with
-a bridge or applies a correction. Polynomial and frequency response
-codecs remain open.
+a bridge or applies a correction. The [polynomial example](../examples/host/polynomial.cpp)
+preserves segment and term order. Frequency response remains open.
 
 In the [host example](../examples/README.md#port-snapshots), the application
 checks a manual declaration against the actual channel before using it.
@@ -249,7 +249,9 @@ definition leaves the tail opaque even with the last definition present.
 with a seven-bit raw array count. Its public functions use caller storage
 for variable-length requests or decoded occurrences and paths. The
 [paired test](../tests/test_calibration_table_40.cpp) selects 30 and 40,
-then omits each in turn. There is no TDL parser.
+then omits each in turn. [Template 41](templates.md#polynomial-calibration)
+adds one path per segment and one child path per term. The specific A.5
+layout contains two array levels (D085). There is no TDL parser.
 
 ### Bound records
 
@@ -335,6 +337,10 @@ Use one caller-owned `Code` per field ID in the largest selected body,
 reused across sections. Treat scratch as dirty after every call. Each pass
 charges one unit of `Workspace::work` per executed directive or property
 and one per array iteration. Counts also obey their structural maxima.
+Optional workspace caps bound each root array and each array inside
+a branch or array separately. The nested total covers all such child
+arrays across the pass. Each count is checked before its first iteration.
+A replay starts with the original budget. All three default to SIZE_MAX.
 Even a body of assignments costs work. Framing has its own limits above.
 
 ### Calls and publication

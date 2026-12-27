@@ -8,6 +8,7 @@
 #include "TEDS/BasicTEDS.h"
 #include "TEDS/Bridge33.h"
 #include "TEDS/Calibration40.h"
+#include "TEDS/Polynomial41.h"
 #include "TEDS/CurrentLoop31.h"
 #include "TEDS/Voltage30.h"
 #include "TEDS/StorageImage.h"

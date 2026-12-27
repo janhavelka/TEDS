@@ -12,7 +12,8 @@ abbreviations expanded. The 2004 implementation covers the
 [voltage-output sensor](#voltage-output-sensor), [current-loop sensor](#current-loop-sensor)
 and [bridge sensor](#bridge-sensor). The [calibration table](#calibration-table)
 passed local checks in both domains. [Stage 19](reports/prompt_19.md)
-still needs to publish the four handoffs. The remaining 15 IDs are planned.
+still needs to publish the four handoffs. [Polynomial calibration](#polynomial-calibration)
+is under review. The remaining 14 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -116,6 +117,46 @@ a decoded sensor with the table. The [paired cases](reports/prompt_19.md)
 use the immediately preceding voltage sensor. Its section supplies the
 physical and electrical spans. An isolated table carries no such spans.
 An unknown body stops traversal before any later association.
+
+## Polynomial calibration
+
+[Polynomial41.h](../include/TEDS/Polynomial41.h) handles an ordinary
+Basic, one Template 41 and closure. Select electrical (0) or physical (1)
+as the independent variable. Each segment starts at its recorded percentage
+of full span and ends just before the next start. There is no end field.
+For example, adjacent starts 4065 and 4066 delimit [49.9995%, 50.0118%).
+The codec preserves starts and terms in wire order without sorting,
+evaluating a polynomial or deciding whether the intervals are usable.
+
+Use Table A.19 p. 165, A.5 pp. 241–242 and B.5.2.2 pp. 277–278. The
+listing controls the step size (S022, D026). Its nested counts are
+specific to this definition (D085). All six properties have the Cal
+role, which grants no permissions.
+
+| Field in wire order | Bits | Interpretation |
+| --- | ---: | --- |
+| Domain | 1 | Independent variable |
+| Segment count | 8 | Up to 255 segments |
+| Start per segment | 13 | Code × 0.0123%, through 100.737% |
+| Term count per segment | 7 | Up to 127 terms |
+| Power per term | 7 | (code − 64) / 2, from −32 to +31 |
+| Coefficient per term | 32 | Single, retaining the original binary32 word |
+
+Both counts use every code. A zero at either depth sets `empty` and
+precludes use. Keep parsing later segments. Only a retained write may
+reproduce zero counts (D033, D068). For start, power and coefficient,
+all ones means excluded. Request it with an empty optional. Other
+nonfinite coefficient words set `nonFinite` and project to quiet NaN.
+The raw word preserves sign and payload. Numeric requests must be finite
+and in range before nearest rounding with even ties.
+
+Use `polynomial41WorkspaceBytes` with three caps. Separate output arrays
+hold starts and a flat list of terms. Use `firstTerm` and `termCount`
+to locate each segment's terms. Supply that same order for fresh writes.
+See [the example](../examples/host/polynomial.cpp), [memory bounds](teds-memory-budget.md#polynomial-records)
+and [independent derivation](reports/inputs/polynomial-41-v1.md).
+Only the internal [record test](../tests/test_polynomial_41.cpp)
+also pairs this definition with a voltage sensor.
 
 ## Voltage-output sensor
 

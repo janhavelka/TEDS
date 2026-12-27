@@ -19,6 +19,23 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Polynomial calibration
+
+Build the [segmented polynomial example](host/polynomial.cpp) from the
+package root.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_polynomial_example
+./build/teds_polynomial_example
+~~~
+
+Two segments share a flat array of three terms. The first takes one
+and the second takes two. These caps bound the workspace query before
+the example measures the record. The result uses 243 bits. The second
+start rounds from 50% to 49.9995% of the physical span. No correction
+is evaluated. Keep the original image for lossless export.
+
 ## Calibration table
 
 Build the [two-point example](host/calibration.cpp) from the package root.

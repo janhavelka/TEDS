@@ -176,6 +176,16 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_table_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_table_tests PRIVATE TEDS::teds)
         add_test(NAME teds_calibration_table_40 COMMAND teds_table_tests)
+        set(polynomial_vectors "${CMAKE_CURRENT_BINARY_DIR}/polynomial_vectors.inc")
+        add_custom_command(OUTPUT "${polynomial_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_polynomial_vectors.py"
+                    "${polynomial_vectors}"
+            DEPENDS tests/check_polynomial_vectors.py tests/fixtures/polynomial-41-v1.json
+                    tests/fixtures/voltage-30-v1.json VERBATIM)
+        add_executable(teds_polynomial_tests tests/test_polynomial_41.cpp "${polynomial_vectors}")
+        target_include_directories(teds_polynomial_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_polynomial_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_polynomial_41 COMMAND teds_polynomial_tests)
         # Compile the record caller once, then vary only its linked catalogue.
         set(sensor_audit "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_sensor_audit.py")
         set(sensor_inputs "${CMAKE_CURRENT_BINARY_DIR}/sensor_audit.inc")
@@ -273,6 +283,11 @@ if(TEDS_BUILD_EXAMPLES)
     target_link_libraries(teds_calibration_example PRIVATE TEDS::teds)
     if(TEDS_BUILD_TESTS)
         add_test(NAME teds_calibration_example COMMAND teds_calibration_example)
+    endif()
+    add_executable(teds_polynomial_example examples/host/polynomial.cpp)
+    target_link_libraries(teds_polynomial_example PRIVATE TEDS::teds)
+    if(TEDS_BUILD_TESTS)
+        add_test(NAME teds_polynomial_example COMMAND teds_polynomial_example)
     endif()
     add_executable(teds_basic_example examples/host/basic.cpp)
     target_link_libraries(teds_basic_example PRIVATE TEDS::teds)

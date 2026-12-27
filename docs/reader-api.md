@@ -357,6 +357,10 @@ or [bridge API](templates.md#bridge-sensor) for Template 33.
 For an isolated [Template 40 table](templates.md#calibration-table)
 use `decodeCalibration40`. It keeps point order and both raw codes.
 The caller supplies point capacity and separate workspace.
+For [Template 41](templates.md#polynomial-calibration) use `decodePolynomial41`.
+Set separate segment, per-segment term and total term limits. Allocate
+the two output arrays and workspace separately. Keep the original image
+for unchanged export. An empty table or segment must never be applied.
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
 byte contains padding. After the edition and data pointer checks, a count

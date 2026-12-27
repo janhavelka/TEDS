@@ -13,7 +13,8 @@ checks exact lengths through closure for single bridge records (278,
 294 or 320 bits), current-loop records (227, 243, 291 or 307 bits)
 and voltage records (223, 245, 258, 280, 287 or 322 bits).
 The [Template 40 checks](reports/prompt_19.md) cover isolated tables and
-one voltage prefix. Other calibration budgets are estimates.
+one voltage prefix. [Template 41](reports/prompt_20.md) has focused
+checks for those placements. Other calibration budgets are estimates.
 Physical qualification remains pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
@@ -266,6 +267,22 @@ bridge_plus_40_bits = 338 + 37*n
 bridge_plus_41_bits = 339 + sum(20 + 39*m_i)
 bridge_plus_42_bits = 337 + 36*n
 ```
+
+### Polynomial records
+
+For [Template 41](templates.md#polynomial-calibration), n segments
+containing k total terms occupy 9 + 20n + 39k body bits. Add 10 for
+selector and ID, then three for closure. After Basic alone this gives
+86 + 20n + 39k bits. The [unequal case](reports/inputs/polynomial-41-v1.md)
+has three segments of one, three and two terms. It uses 380 bits in
+isolation and 536 after the 220-bit sensor prefix. The maximum isolated
+image takes 1,268,201 bits or 158,526 bytes.
+
+For limits s segments, m terms per segment and t terms overall, allow
+at most k = min(t, s × m). The workspace query allows for s + k paths
+and 2 + 2(s + k) properties, including alignment. The operation reuses
+that space for write requests. Caller arrays, staging and destination
+are separate. The host bound gives no embedded memory guarantee.
 
 ### Calibration point records
 

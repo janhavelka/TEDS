@@ -215,8 +215,9 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 17,
       "annex_a_max_bits": 1268132,
-      "review_focus": "8-bit segment count and 7-bit term count per segment, stated from 1 although 0 decodes; a zero count is flagged as empty and must not be applied, encoders require 1 or more (TEDS-D033); 17 + sum(20 + 39*m_i) bits",
-      "status": "planned"
+      "review_focus": "Electrical or physical domain, 17 + sum(20 + 39*m_i) bits including ID. New counts 1 to 255 segments and 1 to 127 terms each. Retain empty counts without application. Start step 0.0123 %, powers -32 to +31 in half steps, binary32 coefficient words (D085).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_20.md"
     },
     {
       "id": 42,

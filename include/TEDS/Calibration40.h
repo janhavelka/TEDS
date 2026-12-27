@@ -4,7 +4,7 @@
 #include <optional>
 
 namespace teds::ieee1451_4 {
-/// Independent variable of a Template 40 table. Deviation is in the other variable.
+/// Independent variable for calibration metadata. Deviation is in the other variable.
 enum class CalibrationDomain : unsigned { Electrical, Physical };
 
 /// Percent of full span. Empty means the explicit all-ones NaN code.

@@ -74,6 +74,12 @@ after a voltage sensor. The [isolated example](../examples/README.md#calibration
 uses 159 bits for two points. See [stage 19](reports/prompt_19.md) for
 the tested revision, malformed inputs and target link checks.
 
+Run `python -B tests/check_polynomial_vectors.py` for the
+[Template 41 worksheet](reports/inputs/polynomial-41-v1.md).
+The registered `teds_polynomial_41` caller checks isolated and paired
+records, omitted definitions, count limits and exact field cuts.
+See [stage 20](reports/prompt_20.md) for the focused results.
+
 ## Standalone build evidence
 
 The [embedded comparison](reports/embedded-resources.md) records local
