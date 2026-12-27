@@ -87,7 +87,8 @@ Run `python -B tests/check_frequency_vectors.py` for the
 The registered `teds_frequency_42` caller checks both directions,
 truncation, point limits and the following unaligned section.
 The [example](../examples/README.md#frequency-response) uses 156 bits.
-See [stage 21](reports/prompt_21.md) for the current review status.
+See [stage 21](reports/prompt_21.md#phase-d-acceptance) for the tested
+revision and [pending handoffs](reports/prompt_21.md#next-action).
 
 ## Standalone build evidence
 

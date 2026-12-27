@@ -13,11 +13,13 @@ record traversal, host consumers and simulated storage. The three
 single-sensor records for IDs 30, 31 and 33. The [table](examples/README.md#calibration-table)
 and [polynomial](examples/README.md#polynomial-calibration) examples use
 isolated records. Local read and write checks passed in both electrical
-and physical domains for Templates 40 and 41. Only the internal traversal
-was tested with a specific preceding Template 30 sensor. Both calibration
-templates still await publication of their branch and direction handoffs.
+and physical domains for Templates 40 and 41. The [frequency response
+example](examples/README.md#frequency-response) passed local checks for
+Template 42. Only the internal traversal was tested with a specific
+preceding Template 30 sensor and a following Template 40 table.
+All three calibration templates await publication of their handoffs.
 
-Template 42 is under review. The other 13 templates, release candidate
+The other 13 templates, release candidate
 package and target checks, remote CI, hardware tests and independent
 editor exchange remain open.
 

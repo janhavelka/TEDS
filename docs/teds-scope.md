@@ -6,8 +6,9 @@ The last [local audit](reports/prompt_67.md) covered raw and ordinary Basic
 identity, [storage mappings](format-baseline.md) and single-sensor records
 for IEEE 1451.4-2004 Templates 30, 31 and 33. [Template 40](reports/prompt_19.md)
 and [Template 41](reports/prompt_20.md) passed local checks for table and
-polynomial metadata in both directions. The remaining 14
-templates, ISO dispatch and physical bindings remain open.
+polynomial metadata in both directions. [Template 42](reports/prompt_21.md#phase-d-acceptance)
+passed local read and write checks for frequency response. The remaining
+13 templates, ISO dispatch and physical bindings remain open.
 
 ## Separate reusable libraries
 

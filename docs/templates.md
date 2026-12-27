@@ -13,8 +13,9 @@ abbreviations expanded. The 2004 implementation covers the
 and [bridge sensor](#bridge-sensor). The [calibration table](#calibration-table)
 and [polynomial calibration](#polynomial-calibration) passed local checks
 in both domains. [Stage 19](reports/prompt_19.md) and [stage 20](reports/prompt_20.md)
-each have four handoffs pending. The [frequency response](#frequency-response)
-is under review. The remaining 13 IDs are planned.
+each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-acceptance)
+verified [frequency response](#frequency-response) locally in both
+directions. Its two handoffs are pending. The remaining 13 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the

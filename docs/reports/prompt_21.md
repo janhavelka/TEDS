@@ -3,21 +3,75 @@
 | Field | Value |
 | --- | --- |
 | Stage | 21 |
-| Status | PARTIAL |
-| Revision | aedfa653880c8bf5e47e60800a95ae3a85a0e4ab |
+| Status | BLOCKED |
+| Revision | 6e87af233369bd57888918e74a9453d4e5a14811 |
 | Outputs | `frequency-response-42` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | BLOCKED |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Phase d acceptance
+
+**Local acceptance passed on 2026-12-27 at `6e87af23`.** The
+[publication blocker](#next-action) affects both directions. The phase c
+commit matches the requested title and four paths. Native receipt
+`20261227-051611-native-51720` passed eight checks including 34 tests
+on the working changes over `aedfa653`. Its saved index matches the
+commit. The wrapper verified main equal to origin/main at 05:16:46.
+
+Acceptance receipt `20261227-051648-acceptance-62064` records
+`clean_source=true` on the full revision above. All nine checks passed.
+
+- Git whitespace, [Release configure and build](../prompts/VERIFICATION.md#native-code-and-consumers)
+  and 34/34 CTest tests. MinGW GCC 15.1.0, CMake 4.0.1, Ninja 1.12.1,
+  C++17 with the [native warning flags](../../.github/workflows/ci.yml),
+  tests and examples enabled, adapter off and four build jobs.
+- The 40, 41 and 42 callers passed. `teds_frequency_example` reported
+  156 bits and a second point of 999.999660 Hz at −0.2500%. The offline
+  Basic example reported 40 logical bytes and 84 free.
+- `teds_consumers` trial `cbbc2dfb` verified the host archive's 84
+  members, archive regressions, installation and all thirteen
+  [clients](../../tests/consumers.cmake). Only the installed frequency
+  client selected Frequency42. The host build entry now cites this trial.
+- CPython 3.12.10 passed `python -B scripts/check_promptset.py --next`,
+  `python -B scripts/check_repository.py`, `python -B scripts/test_check_promptset.py`
+  (802 cases) and `python -B tests/test_repository.py`.
+
+The receipt covers the committed inputs. The documentation and register
+updates below follow acceptance. No codec, test or build logic changed.
+
+### Template handoffs
+
+| Branch | Decode at `6e87af23` | Encode at `6e87af23` |
+| --- | --- | --- |
+| `frequency-response` | PASS, including empty and excluded values | PASS, fresh positive counts and retained codes including zero count |
+
+Both results use the independent MIT [worksheet](../../tests/fixtures/frequency-response-42-v1.json)
+and [derivation](inputs/frequency-response-42-v1.md) frozen before
+implementation. The [caller](../../tests/test_frequency_42.cpp) checks
+isolated records and both directions with the `zero-ten-none` prefix
+from [stage 17](prompt_17.md) at `f019370f`. The unaligned trailing
+physical table from [stage 19](prompt_19.md) at `2abb59c3` checks
+framing only. It supplies no published Template 40 handoff.
+
+The [manifest](../../data/templates-1451-4-2004.json) remains partial.
+These verified portions identify the host test and the packer used for
+the [local links](#package-and-target-checks).
+
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_frequency_42.cpp", "sha256": "9f366c328c60891db2b390a18808faf27010bbcea355e4be061296eceb8ca0f3"},
+  "target-sdk": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"}
+}
+~~~
 
 ### Phase c checkpoint, 2026-12-27
 
 Reviewed all 37 paths from `637a04b51857a422e9e4f3aa6f06122a30b41190`
-through the revision above. The implementation commit matches the
+through `aedfa653880c8bf5e47e60800a95ae3a85a0e4ab`. The implementation commit matches the
 requested title and 36 paths. The wrapper verified main equal to
-origin/main at 05:06:06. Clean acceptance has not run. The two
-`frequency-response` handoffs remain unpublished.
+origin/main at 05:06:06. Clean acceptance and handoffs were pending.
 
 Native receipt `20261227-050529-native-58944` covers the working
 changes over `44c07282de2329ccce2a6fafd6a882fc3c729be1` with
@@ -36,6 +90,27 @@ runtime. Updated all three build revisions in the [register](../../data/evidence
 using this comparison and the independent package checks below.
 
 ### Package and target checks
+
+**Phase d comparison.** All 84 package paths and contents matched
+between `aedfa653` and `6e87af23`. Checked the saved component digest,
+every unpacked member and the serialized manifest. The SDK build
+entries retain the committed phase c revision.
+
+Repeated both packers using the procedure below after updating the
+README and change log over `6e87af23`. Both verified 84 members and
+rejected altered archives. Only the two documents changed in the
+unpacked component. The isolated native client passed and Arduino S3
+linked with the same RAM and flash sizes. Rebuilt both ESP-IDF clients
+on all four targets using the unpacked component. Verified the component
+path in each CMake cache. All eight binary sizes and symbol selections
+matched the phase c results below. These were link checks only.
+
+| Archive with phase d documentation | SHA-256 |
+| --- | --- |
+| PlatformIO Core 6.1.19 | `6653cba43a724f1191636a55e0dac2247a3801e15afcbdb42b1eda28c66c6cca` |
+| ESP-IDF 6.1.1 | `fbe08a1139a191f24e5a5d9bdd3474d0faab281de696db752ed15242fcdd746b` |
+
+#### Phase c links
 
 PASS at `aedfa653`. Compared all 84 package inputs with Git, normalizing
 checkout line endings. Both packers verified paths and bytes, including
@@ -187,6 +262,57 @@ The three Cal roles grant no editing rights.
 
 ## Review
 
+### Phase d at 6e87af23
+
+Two fresh independent read-only reviews ran in parallel on the
+accepted tree. Both checked the implementation and the phase c
+evidence changes. Neither found a source, fixture or caller defect.
+
+- The source reviewer used 100-digit decimal arithmetic and bit
+  packing to reproduce both scales, 12 images, 274 point placements,
+  all 11 rounding cases, the following section, damaged count and
+  308 cuts. Rechecked the [base edition and locators](#sources-and-dependencies)
+  with PyMuPDF 1.27.2.2. Corrections remain unverified.
+- The caller reviewer exercised 30,688 read and write cuts across
+  40, 41 and 42, including a second polynomial segment. Checked
+  diagnostics and unchanged destinations. All 127 positive frequency
+  counts passed separate limit, capacity, array and closure checks.
+  The 128 synthetic 42 then 40 chains and 256 omissions retained
+  boundaries and opaque suffixes. The reviewer confirmed the archive,
+  client trial and acceptance scope.
+
+Replayed `python -B tests/check_frequency_vectors.py` and the
+corresponding `check_voltage_vectors.py`, `check_calibration_table_vectors.py`
+and `check_polynomial_vectors.py` under `tests/`. All passed, including
+1,472 voltage combinations, 20 table images and 28 literal and six
+large polynomial images. The worksheet and descriptor digests match.
+`python -B tests/test_host_runner.py` passed. The stage 14 and 17
+inputs, following table and sixteen peer files still match the phase c
+comparison. Rebuilt the [array and frequency probes](#phase-c-at-aedfa653)
+against the acceptance archive. All 15,008 cuts in each direction and
+98,298 frequency requests passed again, including 16,427 ties.
+
+#### Publication trial
+
+In a disposable copy, paired the two directions with the same worksheet
+and accepted revision. A partial producer failed validation. A complete
+report without a matching manifest failed the producer check. Updating
+the manifest alone still left the register without matching claims.
+With all three records aligned, `check_promptset.validate` and
+`check_evidence` passed with 52 handoffs and 145 claims. Changed the
+public header, definition, implementation, shared traversal, generator,
+caller and report one at a time. Each invalidated both trial claims.
+The traversal change also invalidated the descriptor and binding claims.
+No trial rows were published.
+
+Reread the prompt against the integrated diff. The working register
+retains 50 published rows and 144 claims. Refreshed the Template 42
+gap and host build pins. The [verification guide](../verification.md)
+also affects the prefix and standalone build digests. Their original
+test revisions remain unchanged. Both Git whitespace checks and
+`python -B scripts/check_repository.py` passed. The [next-stage check](../prompts/COMMON.md#start-or-resume)
+selected 67 for local review.
+
 ### Phase c at aedfa653
 
 Two fresh independent read-only reviews ran in parallel. The source
@@ -264,13 +390,21 @@ request storage on writes, including an invalid first request.
 
 ## Next action
 
-In phase d verify the synchronized checkpoint and clean acceptance
-receipt, replay the worksheet and compare package inputs with `aedfa653`.
-Repeat [package and target checks](../prompts/VERIFICATION.md) on any
-changed package. Recheck the [stage 20 blocker](prompt_20.md#next-action).
-Both direction rows require joint publication of the report, manifest
-and register. If unavailable, record the accepted portions and blocker
-without publishing either row. Refresh the local audit when portions land.
+**BLOCKED until the wrapper can check and commit the report, manifest
+and register together at closure.** Rechecked the [stage 20 blocker](prompt_20.md#next-action).
+The wrapper requires a new COMPLETE row and matching marker at closure
+and allows only documentation changes in that commit. It classifies
+both JSON files as source. The [prompt checker](../../scripts/check_promptset.py)
+requires both directions and the implemented manifest entry together
+for this single ID. The [register](../../scripts/check_evidence.py) pins
+the full report even for the review gap.
+
+When joint publication is available, repeat clean acceptance on
+synchronized source, replay the worksheets and publish both
+`frequency-response` rows with the matching revision, fixture digest,
+implementation paths and register claims. Repeat affected consumers
+and both validators. Reopened [67](prompt_67.md) for a local review
+of the verified portions and shared traversal.
 
 Stage 22 owns wider combinations, 57 target resource measurements
 and 59 exchange with two named independent editors. No hardware,
