@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -147,7 +147,10 @@ The [parallel reviews](../reports/prompt_67.md#compiler-review-phase-b-2026-12-2
 and four local checks passed. The 50 published sensor handoffs are
 unchanged. The [integrated audit](../reports/prompt_67.md#integrated-compiler-audit-phase-c-2026-12-27)
 at `98a2ad5f` on 2026-12-27 repeated all four checks and confirmed
-both reviewers' findings. Stage 67 awaits clean local acceptance.
+both reviewers' findings. [Clean local acceptance](../reports/prompt_67.md#local-compiler-acceptance-phase-d-2026-12-27)
+passed at `a11ccc3f` on 2026-12-27. The [accepted scope](../reports/prompt_67.md#accepted-scope)
+retains all ten verified portions and 50 published sensor handoffs.
+Stage 24 still requires human review of its literal vectors.
 Remote CI stays deferred to promptset end and release gates remain open.
 
 ## External inputs
@@ -209,7 +212,11 @@ used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the guide and change log
 edits. The [phase c review](../reports/prompt_67.md#compiler-review-phase-c-2026-12-27)
 at `98a2ad5f` on 2026-12-27 verified internal access again to all
 14 editions, including the same 2004 locators. The three worksheets
-and package inventories matched phase b. Target links retain their prior scope.
+and package inventories matched phase b. The [phase d review](../reports/prompt_67.md#compiler-review-phase-d-2026-12-27)
+at `a11ccc3f` on 2026-12-27 reconfirmed internal access to all 14
+base editions and checked IEEE 1451.4-2004 Table 4, 6.5.1–2, Clause 7
+and A.5. All three TDL worksheets and the three package inventories
+matched phase c. Target links retain their prior scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

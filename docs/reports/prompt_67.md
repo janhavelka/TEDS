@@ -3,13 +3,185 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | 98a2ad5f5809a3edf1d9054f54449d2b281a6bbc |
+| Status | COMPLETE |
+| Revision | a11ccc3f3baf35a0bc31b0b852eaf8270e04deb1 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Local compiler acceptance, phase d, 2026-12-27
+
+**Local audit passed at `a11ccc3f`.** The [tested subset](#accepted-scope)
+includes 35 subjects and excludes 41. The [compiler](../tdl.md#compiling-isolated-user-bodies)
+supports isolated bodies from six pinned user sources. Inspection of
+a full record starting with 16382 stops at bit 14. The [literal vectors](prompt_24.md#next-action)
+still need human review. Only sensors 30, 31 and 33 have published
+handoffs. Calibration records 40–42 retain their local evidence.
+
+The wrapper verified main equal to origin/main at 12:07:32. The
+phase c request matches the title and three documentation paths.
+Receipt `20261227-120046-docs-54588` passed 7/7 over `98a2ad5f`.
+Its saved inventory matches `a11ccc3f`. Clean acceptance receipt
+`20261227-120735-acceptance-65424` records `clean_source=true` and
+9/9 checks passed on the full revision above.
+
+- Git whitespace, Release configure and build with the [native C++17 flags](../../.github/workflows/ci.yml),
+  40/40 CTest and the offline Basic example (40 logical bytes, 84 free).
+- Prompt eligibility, repository validation (4,065 local links),
+  802 prompt checks and repository regressions.
+
+Rechecked all four [minimum results](#integrated-compiler-audit-phase-c-2026-12-27)
+against their original producer files. The [adapter commands](#local-consumer-and-archive-checks)
+passed 35/35 on i686 Release and 35/35 on x86-64 Debug with ASan
+and UBSan under LLVM-MinGW 23.1.8. Both exercised region faults
+and storage routes at 64, 73 and 74 bits. Projection, inspector and
+port tests passed, including the four prefix and four failure cases.
+Repeated all 3,052 CLI calls and 782 [user checks](#consumer-checks-with-the-compiler).
+The ten unsupported tags yielded 2,180 refusals on the sensor and
+calibration records. All 138 user exports preserved the original bytes.
+
+Acceptance trial `2bdf0d6e` passed 13 isolated clients, link maps,
+symbol checks and version probes. Repeated the [package procedure](#package-trials-with-the-example-guide).
+Every archive passed its 84 member checks and tamper tests. The
+unpacked files matched their phase c counterparts byte for byte.
+Across formats only the component manifest serialization differed.
+The isolated PlatformIO native client and seven unpacked host examples
+passed. With tests off, the host build had no Python rule.
+
+| Local repack at `a11ccc3f` | SHA-256 |
+| --- | --- |
+| Host | `f19bfb33078ce105f4c34a901a7a67d8de01af0e0a4170b432772bc263a5a1f1` |
+| PlatformIO Core 6.1.19 | `109c25e034de799a8c6ddf360292643f061bbd0fc79adf9cff53861cc6f11b98` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `5a5114776c9c5bb4bbb37bd57b38793857f8e9b633dc5ba178a6bfe6c9008fc5` |
+
+Rechecked symbols in the [16 earlier IDF links and Arduino S3 link](#distribution-retest).
+No new target build, physical test, editor exchange or downstream
+approval. Remote CI is deferred to promptset end. The [release gates](../prompts/VERIFICATION.md#release-scope)
+remain open.
+
+### Accepted scope
+
+Rebuilt the [scope after stage 24](#scope-after-stage-24) from the
+77 prompts and current reports. The blocks below match the phase c
+proposal. They include both verified portions of each blocked stage
+19–21, 24 and 35. Verified 21 nested references, 49 results across
+35 files, six descriptor digests and 50 sensor handoffs covering
+25 branches in both directions. Among stages 68–77 only 74–76 have
+delivered evidence.
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "4eafc91363fdddfb22453f4bed3c676941b63a25151733c5646d40132678c3ca"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "c399b24156a81d61da0f617a2095a5a49276697c8f34be3cf53debcc5c456f53"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
+    "10": {"revision": "6a449979e5635583e2f00f28eae838fffba8dabd", "sha256": "d430b8316ab71e149e64f11a568e79dfe4f5950d8afbf477ebea353d2b4a9a5c"},
+    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "aeb4b1be6595f12e1e658331da93717c8530b83a1affbb422167523c78e0d7f2"},
+    "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
+    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"},
+    "14": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "5b372130d0d4dcdb90b3ef2c9a9df8df510e8f6fca81ecb2332dd04d7117d637"},
+    "15": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "6afb26d537e52ba438a9b2bc46bedf6642b224a64f16ab4e0fda247d0c43912d"},
+    "16": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "049e200c31cf87cf4364b24c3c7ab2fa0d3bd0a6b4bb1e5340f27b26b05cebd9"},
+    "17": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "33144b7077f422ff369416f122f55d02868f1989ee63f7a423d24e2a072a24ed"},
+    "18": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "d6ce38e07e6f7fc13bd5fe4953b3acefb0920b41f2ef769dff37a632af47554e"},
+    "19": {"revision": "a27eace8aa2116f492916701a27ae7b86d7ba2df", "sha256": "7085db62d9304c87dedf97673dfaae4c4b420926027f2fa5e097bfa46039f04b"},
+    "20": {"revision": "8a95a4a150731ada5a9d24f6293301bf34c62af5", "sha256": "736b8decb21f7ca8b507905cc7e6900012077d127773475afd2890573be52739"},
+    "21": {"revision": "6e87af233369bd57888918e74a9453d4e5a14811", "sha256": "565a5442527456c50a9d2ee4bdf5a99cca32f3f6b1af54fb01a82e8cb84be9a4"},
+    "23": {"revision": "0e509731ff5d4cdef2e3b5cd6ffac619d987cb67", "sha256": "99062f52f2d7825b91fe6013a8bc87985b73df62ff5c254e9dd6e8f7f662390b"},
+    "24": {"revision": "57b476d57fa13a19e2396231122a2d587fbdd985", "sha256": "52b3279a89f52186046934ec18f0b2c0bf470d0a740f35c33d18ead1712d5d1c"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "834d1554de5f81d8674433c4ce06957cfd087ac0", "sha256": "293332a4b60f0a0782a7fda04a93583a1d623dcf18fd84c30926181774c71101"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "b286b7b8e6a58cb14f62384a13e4da4089e02a75", "sha256": "44f46ed4a821baa3bfe66bef1ecccdba26d9405a8f2aa8a44feea2537c8b5578"},
+    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.py", "sha256": "29127079c6f4d9c2a09c877d0f0f83312dbacf3bef72cb799ce52dce7b760aa1"}
+  },
+  "exclusions": [22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 40, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stages 19, 20 and 21 have verified host and target portions. No published Template 40, 41 or 42 handoffs. Paired coverage uses only the internal Template 30 case.",
+    "Stage 35 has raw dumps and logical images only. Named virtual containers need a specification and an independent sample.",
+    "IEEE 1451.4-2004 only. IDs 25-29, 32, 34-39 and 43, general TDL, private definitions, general sizing and edits, other publication codecs and correction sets remain open.",
+    "Stage 24 covers six pinned sources and isolated bodies only. Literal vectors await human review. Full user association remains open.",
+    "No reviewed driver for both chip profiles, verified register state, multi-node assembly, maintenance, recovery or draft support.",
+    "No independent editor exchange, physical campaign, downstream approval, candidate distribution or integrated CI verdict."
+  ]
+}
+~~~
+
+~~~template-handoffs
+[
+  {"template": 33, "branch": "precision-0", "direction": "decode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-0", "direction": "encode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "decode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "encode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "decode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "encode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 31, "branch": "fixed-loop", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-loop", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"}
+]
+~~~
 
 ### Integrated compiler audit, phase c, 2026-12-27
 
@@ -18,7 +190,7 @@ passed again. The [independent reviews](#compiler-review-phase-c-2026-12-27)
 found no regression. The compiler handles the six pinned inputs as
 isolated user bodies. Inspection still stops at bit 14 for owner 16382.
 Stage 24 awaits [human review of the literals](prompt_24.md#next-action).
-Stage 67 remains PARTIAL pending clean acceptance.
+Clean acceptance was still pending at this checkpoint.
 
 The wrapper verified main equal to origin/main at 11:50:41. The
 five paths and title match the request. The saved inventory for
@@ -77,12 +249,6 @@ three stage 24 report paths match receipt `20261227-113016-docs-28224`
 passed 9/9 including 40/40 CTest on `57b476d5` only. The package
 trials below include the example guide and change log edits over
 `0c408cc6`.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_tdl_compiler.cpp", "sha256": "366e5f55437002a666748078038b174bc97c7d5cf21d481bf8a4b8496bb6ad15"}
-}
-~~~
 
 #### Scope after stage 24
 
@@ -415,7 +581,7 @@ Rechecked the [earlier 16 IDF ELFs and Arduino S3 symbols](#distribution-retest)
 with target `nm`. Those links retain their prior scope. No target build
 of these archives, physical operation or candidate qualification.
 
-### Accepted scope
+### Earlier scope through stage 23
 
 Rebuilt from the subject reports at `74e442dc`. The stage 23
 [`tdl-files` result](prompt_23.md#phase-d-acceptance) covers parser
@@ -2623,6 +2789,56 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Compiler review, phase d, 2026-12-27
+
+Two fresh read-only reviews ran in parallel on `a0875f01..a11ccc3f`.
+The lead checked both against the integrated changes and reread
+[67](../prompts/67_final-independent-audit.md). No regression or
+invalidated consumer evidence was found. Closure changes only this
+report, the index and progress.
+
+- **Source and requirements.** The reviewer verified publication
+  locators, rights, field boundaries, the proposed scope and all ten
+  blocked-stage portions. Before testing, the reviewer and lead
+  independently reproduced the [three worksheets](#isolated-branch-checks).
+  Six sums and digests, 28 rejection anchors, five unit pairs, 46
+  images and 1,156 cuts matched. For an additional Shuttle Series
+  case use two lots with zero and two runs. Spans 31 (unused) and 30
+  start at bits 14 and 19. The lead confirmed `66 e1 f7` in 24 bits
+  with reverse radix packing. The [caller](../../tests/test_tdl_compiler.cpp)
+  passed that row and all 24 shorter limits separately.
+- **Implementation and consumers.** The reviewer checked admission,
+  preservation, replacement, projections, ports, archives and client
+  isolation. The lead verified a sparse three-bit selection with empty
+  cases 0 and 7. Case 3 holds a two-bit count and two UnInt fields
+  of widths two and three per iteration. The maxima matched 20 body
+  bits, eight fields, four paths, 13 work units, six scratch entries
+  and depth two. Changing source or version failed the pin check.
+  Changing revision or shortening the expected header failed the
+  stale header check.
+
+Repeated the [array probes](#compiler-review-phase-c-2026-12-27)
+and extended both nested count widths to 1–12 with Span widths
+`w` of 1, 5, 16 and 32. The lead's first calculation omitted Timed
+when Series was shorter. The maximum is `max(8, 3 + a + bx + wy)`
+bits. With that correction all 295 in-budget cases matched all six
+bounds. The compiler rejected the other 281. No code change was needed.
+
+PyMuPDF 1.27.2.2 confirmed all 14 available editions and the [2004
+locators](#isolated-branch-checks), including the six A.5 pages.
+IEEE 21451-001-2017 is unavailable. Corrections, kit rights and
+disputed Template 28 remain open. The 16 peer paths and four MIT
+notices gave the [same comparison](#host-tdl-review-phase-b-2026-12-27).
+
+Repeated all seven vector scripts, both guide examples, the [graph
+and width checks](#host-definitions-and-opaque-user-nodes) and
+[maximum-width probe](#compiler-review-phase-b-2026-12-27).
+All four profile headers matched stage 24 acceptance. The unpacked
+library passed 47 rows and 1,165 cuts including the repeated subset
+row. Maps and symbols showed only selected user IDs and no standard
+definitions or capture code. The host runner checks, version check
+and Doxygen 1.13.2 passed using the [phase c commands](#compiler-review-phase-c-2026-12-27).
+
 ### Compiler review, phase c, 2026-12-27
 
 Two fresh read-only reviews ran in parallel on the 22-file diff
@@ -3867,10 +4083,13 @@ do not cover every such input.
 
 ## Next action
 
-Verify clean wrapper acceptance on the synchronized phase c commit.
-Rebuild the [scope](#scope-after-stage-24), recheck the [four results](#integrated-compiler-audit-phase-c-2026-12-27)
-and publish the audit and handoff blocks together in phase d after
-acceptance passes. Repeat the review on any subsequent delivery.
+The wrapper owns the documentation commit and sync. After closure,
+`python scripts/check_promptset.py --next` found no eligible stage.
+The first skipped input is the independent vector set for
+[25](../prompts/25_resistance-divider-32-39.md). Review Tables A.9
+and A.17 and their listings, then derive and reproduce each member's
+expectations under the [input procedure](../prompts/EVIDENCE.md#preparing-missing-inputs).
+Repeat this audit when a delivery, producer report or handoff changes.
 Keep broader sensor and calibration pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)
