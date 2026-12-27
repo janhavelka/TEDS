@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -116,8 +116,10 @@ sensor handoffs. Fixed early point reads in the [stage 19 writer](../reports/pro
 The [independent reviews](../reports/prompt_67.md#frequency-response-review-phase-c-2026-12-27)
 at `a27eace8` confirmed the repair and identified a change log correction
 for short Basic writes. The focused checks, 13 host clients and three
-repacked distributions passed. Clean acceptance of the phase c checkpoint
-is pending. Remote CI remains deferred and release gates stay open.
+repacked distributions passed. [Clean local acceptance](../reports/prompt_67.md#frequency-response-and-table-acceptance)
+passed at `4facb647` on 2026-12-27. The [accepted scope](../reports/prompt_67.md#accepted-scope)
+retains the eight verified portions of 19–21 and 35. Remote CI remains
+deferred and release gates stay open.
 
 ## External inputs
 
@@ -153,7 +155,10 @@ review permission. Rechecked all 14 for the [frequency response audit](../report
 at `fd87b4fa` and the [independent review](../reports/prompt_67.md#frequency-response-review-phase-c-2026-12-27)
 at `a27eace8` on 2026-12-27. The [package retest](../reports/prompt_67.md#repacked-change-log)
 used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the change log edits
-over `a27eace8`. Target links retain their earlier scope.
+over `a27eace8`. Target links retain their earlier scope. The
+[phase d review](../reports/prompt_67.md#frequency-response-review-phase-d-2026-12-27)
+reopened all 14 publications at `4facb647` on 2026-12-27 under the
+same internal review permission.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
