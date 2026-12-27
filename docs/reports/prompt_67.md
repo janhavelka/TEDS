@@ -4,12 +4,66 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | fd87b4fa9dd60c995967aa1b2cc96612cb4b1d48 |
+| Revision | a27eace8aa2116f492916701a27ae7b86d7ba2df |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Committed writer and package checks
+
+**Phase c, 2026-12-27.** The local review passed at `a27eace8`.
+The change log now explains when a short write reports a field
+location. The [stage 19 report](prompt_19.md#writer-capacity-retest)
+and both Template 40 review digests now refer to the committed repair.
+Clean acceptance of this checkpoint remains pending. Remote CI is
+deferred to promptset end.
+
+The wrapper synchronized the eleven requested paths and title at the
+revision above. Receipt `20261227-055426-native-53376` passed eight
+checks including 34 tests on the edits over `fd87b4fa` before commit.
+It does not cover the phase c changes.
+
+Rebuilt the [proposed scope](#scope-reconciliation-for-template-42)
+from the accepted scope at `6e87af23` and the current reports. Updated
+the stage 19 reference and added stage 21. Verified 33 subjects, 43
+exclusions, 21 nested references, 46 passing results across 32 files
+and 50 sensor handoffs. Eleven results reference tests revised since
+their original base commits. All eleven match the versions at
+`6e87af23`. The updated table caller matches `a27eace8`.
+Recomputed all six descriptor hashes and 144 register digests.
+The eight verified portions of 19–21 and 35 remain in scope.
+No calibration handoffs or named containers were added.
+
+Repeated all four [consumer checks](#consumer-paths-after-the-repair).
+The 3,052 CLI calls reproduced every status count. LLVM-MinGW 23.1.8
+passed the same 29 tests on i686 Release and 29 with x86-64 ASan
+and UBSan, including storage routes, region, projection, inspector
+and port cases. The port still exposes only raw prefix fields.
+The sensor decode handoffs now exist, but the port does not bind them.
+
+#### Repacked change log
+
+Repeated the [distribution checks](#distribution-retest) with the
+phase c wording. Compared both retained phase b archives to the
+committed files. Five Windows files differed from Git blobs only in
+line endings. Checked the serialized component manifest separately.
+All three new archives passed the 84-member and tamper checks.
+Only `CHANGELOG.md` changed in the payload.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `7c5705d0c0f7c1993648ca96cd3113ae355a1f8a51f381d185011ec54663b90d` |
+| PlatformIO Core 6.1.19 | `3a52d5ea248e79dd8d9855573d84daa417990ff12e876549b8467b8719b664a9` |
+| ESP-IDF 6.1.1 | `83146cfd74a33b4fd4f8dd3576cd41642748f6a6ab11fcf9f64226e312ddc7fb` |
+
+The isolated PlatformIO native client passed. All 13 GCC clients,
+version probes, maps and defined-symbol checks passed in
+[`tests/consumers.cmake`](../../tests/consumers.cmake) trial `42e56664`.
+Rechecked the 16 IDF ELFs and Arduino S3 symbols against the phase b
+selection rules. Those links belong to the previous package trials.
+No new target builds, physical operation or candidate qualification.
 
 ### Frequency response and calibration audit
 
@@ -91,7 +145,7 @@ Verified identifiers for 14 available publications using PyMuPDF
 1.27.2.2 under internal review permission. IEEE 21451-001-2017 and
 correction sets remain unverified. For IEEE 1451.4-2004 checked 7.3.4
 p. 29, 7.4.4–7, Tables A.18–20 pp. 165–166, A.5 pp. 241–242,
-B.5.2 and B.5.3.12 pp. 281–282. Applied D026 and D084–086.
+B.5.2 pp. 276–278 and B.5.3.12 pp. 281–282. Applied D026 and D084–086.
 
 Repeated `python -B tests/check_NAME_vectors.py` for basic, bridge,
 current_loop, voltage, calibration_table, polynomial and frequency
@@ -2125,6 +2179,39 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Frequency response review, phase c, 2026-12-27
+
+Two fresh independent read-only reviews ran in parallel on all eleven
+files in `fd87b4fa..a27eace8`. Reread [67](../prompts/67_final-independent-audit.md)
+against the integrated changes.
+
+- **Source and requirements.** The reviewer independently decoded
+  20 table, 28 polynomial and 12 frequency images, including 536
+  table pairs, 80 polynomial terms and 274 frequency pairs. All six
+  large polynomial digests matched. Confirmed the table extent of
+  82 bits before the first pair, 37 per pair and three for closure.
+  The lead reopened all 14 available publications, using the PDF title
+  for IEEE 1451.2-1997, rechecked the [2004 locators](#field-and-array-checks)
+  and repeated all seven worksheet scripts. Corrections remain unverified.
+- **Implementation and consumers.** The reviewer found that the
+  [change log](../../CHANGELOG.md) promised field coordinates below
+  the 64-bit Basic boundary. Confirmed the early return in
+  [the framing writer](../../src/SelectorBinding.cpp) and corrected
+  the wording. Linked the [two-point example](../../examples/host/calibration.cpp)
+  against the wrapper Release archive with the phase b GCC flags.
+  Checked every limit from 0 to 158 with sufficient workspace and
+  both buffers covering the limit. All returned `BufferTooSmall`
+  with unchanged output. Limits 0–63 had no coordinates. Limits
+  64–158 identified the first incomplete field, starting with the
+  selector at 64 and ending with the last closure bit at 158.
+  The full 159-bit image decoded successfully.
+
+Repeated the [5,080 workspace comparisons](#table-writer-repair),
+624,332 signaling-NaN calls and all three calibration callers with
+the committed writer. All passed. Rechecked the 16 pinned peer files
+and four licences. The [peer comparison](#consumer-paths-after-the-repair)
+still holds. No codec change was needed.
+
 ### Frequency response review, phase b, 2026-12-27
 
 Two concurrent independent read-only reviews covered `fd87b4fa`.
@@ -3033,12 +3120,12 @@ do not cover every such input.
 
 ## Next action
 
-Verify the synchronized repair and its native receipt. Independently
-review the integrated diff, repeat the table failure cases, confirm the
-committed stage 19 caller digest and rebuild the scope including the
-[Template 42 portions](prompt_21.md#template-handoffs). Check the
-package inputs against the tested archives. Require clean local
-acceptance on committed source before closing. Keep broader pairing with 22.
+Verify the synchronized phase c checkpoint and obtain clean local
+acceptance on that commit. Recheck the integrated diff and the
+[proposed scope](#committed-writer-and-package-checks), including
+the [Template 42 portions](prompt_21.md#template-handoffs). At closure
+replace the partial evidence block with the verified audit scope
+and 50 sensor handoffs. Keep broader pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)
 still need joint publication of each report, manifest and register.

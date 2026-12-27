@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 19 |
 | Status | BLOCKED |
-| Revision | fd87b4fa9dd60c995967aa1b2cc96612cb4b1d48 |
+| Revision | a27eace8aa2116f492916701a27ae7b86d7ba2df |
 | Outputs | `calibration-table-40` |
 | Checks | BLOCKED |
 | Classes | source-review, host-test, target-build |
@@ -15,9 +15,9 @@
 
 On 2026-12-27 the [local audit](prompt_67.md#table-writer-repair)
 found that the public writer converted points before checking output
-capacity. The revision above identifies the inspected base. The updated
-caller digest below covers the working repair over that base. Earlier
-acceptance covers only its named commit.
+capacity at `fd87b4fa`. The revision above contains the repair and the
+updated caller. Both verified portions below match their committed
+files. Earlier acceptance covers only its named commit.
 
 The [writer](../../src/Calibration40.cpp) now checks the bit limit,
 both buffers and space for closure before reading points. Repeated the
@@ -25,7 +25,9 @@ both buffers and space for closure before reading points. Repeated the
 tables and omitted definitions. The [regression](../../tests/test_calibration_table_40.cpp)
 checks each cut through the last pair and closure with an invalid first
 position, plus short buffers. The [consumer checks](prompt_67.md#distribution-retest)
-cover the updated package. Repeat clean acceptance before publishing.
+cover the updated package. The [independent review](prompt_67.md#frequency-response-review-phase-c-2026-12-27)
+repeated the point and closure cuts and checked the 64-bit Basic
+boundary. Repeat clean acceptance before publishing.
 The [joint update](#next-action) remains blocked.
 
 ### Phase d acceptance

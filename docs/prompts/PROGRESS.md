@@ -113,9 +113,11 @@ handoffs need the [same joint publication](../reports/prompt_21.md#next-action).
 The [stage 67 audit](../reports/prompt_67.md#frequency-response-and-calibration-audit)
 over `fd87b4fa` includes 33 subjects, 43 exclusions and 50 published
 sensor handoffs. Fixed early point reads in the [stage 19 writer](../reports/prompt_19.md#writer-capacity-retest).
-The focused checks and 13 host clients passed. Review the committed
-repair and repeat clean acceptance. Remote CI remains deferred and
-release gates stay open.
+The [independent reviews](../reports/prompt_67.md#frequency-response-review-phase-c-2026-12-27)
+at `a27eace8` confirmed the repair and identified a change log correction
+for short Basic writes. The focused checks, 13 host clients and three
+repacked distributions passed. Clean acceptance of the phase c checkpoint
+is pending. Remote CI remains deferred and release gates stay open.
 
 ## External inputs
 
@@ -148,7 +150,10 @@ at `b688e9b6` and the [independent review](../reports/prompt_67.md#polynomial-an
 at `4743ba45`. The [phase d review](../reports/prompt_67.md#polynomial-and-table-review-phase-d-2026-12-27)
 rechecked all 14 at `54a22d54` on 2026-12-27 under the same internal
 review permission. Rechecked all 14 for the [frequency response audit](../reports/prompt_67.md#field-and-array-checks)
-at `fd87b4fa` on 2026-12-27.
+at `fd87b4fa` and the [independent review](../reports/prompt_67.md#frequency-response-review-phase-c-2026-12-27)
+at `a27eace8` on 2026-12-27. The [package retest](../reports/prompt_67.md#repacked-change-log)
+used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the change log edits
+over `a27eace8`. Target links retain their earlier scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
