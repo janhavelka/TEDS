@@ -2317,13 +2317,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.20 and A.5 p. 242, B.5.3.12, 7.3.4, 7.4.4-5, 7.4.7",
-      "interpretation": "Preserve frequency in Hz, signed percent deviation from nominal, independent exclusions and empty counts. Both direction handoffs await review and acceptance.",
+      "interpretation": "Preserve frequency in Hz, signed percent deviation from nominal, independent exclusions and empty counts. Both direction handoffs await clean acceptance and joint publication.",
       "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "39a0d3e6f15d26eafaab6878a7c682de40237efb7f9ada7af969cc8874400418"
+      "review_sha256": "2b0176adc25d8b791c26f26b6a42bbef4fc80820145ca858024a63f635c387cb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3530,15 +3530,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration, polynomial and remote clients.",
-        "expected": "Twelve clients run with only their selected definitions. The standalone receiver needs neither library.",
+        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration, polynomial, frequency and remote clients.",
+        "expected": "Thirteen clients run with only their selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "8a95a4a150731ada5a9d24f6293301bf34c62af5",
+        "revision": "aedfa653880c8bf5e47e60800a95ae3a85a0e4ab",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "7f00d6a49b997d0055ce997ca562312c36afb148eefc68b2543cd308869b488b"
+      "review_sha256": "f3335ee8d4348b65cc682e25bfb92f94397c7b3049da6a3fa054d495f028c380"
     },
     {
       "edition": "project",
@@ -3560,12 +3560,12 @@
         "input": "ESP-IDF example calling inspectExample on direct and page-backed logical bytes at 64, 73 and 74 bits.",
         "expected": "Link app_main with raw projection and bounded capture, without descriptor dispatch or a chip adapter.",
         "negative": "Link failure fails the build. No board exercised.",
-        "revision": "8a95a4a150731ada5a9d24f6293301bf34c62af5",
+        "revision": "aedfa653880c8bf5e47e60800a95ae3a85a0e4ab",
         "permission": "MIT",
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "7b8a362d46aeebc122680ae39212c4fe971e7e9de04b8cde3b6152e40e4fb44b"
+      "review_sha256": "2bffa010718d6bdd47244f3f023400364f76256e064c19fa9fa0bcacbe5e94a4"
     },
     {
       "edition": "project",
@@ -3587,12 +3587,12 @@
         "input": "Disposable dirty checkout",
         "expected": "Members and bytes match the allowlist.",
         "negative": "Reject altered, duplicate and unexpected files.",
-        "revision": "8a95a4a150731ada5a9d24f6293301bf34c62af5",
+        "revision": "aedfa653880c8bf5e47e60800a95ae3a85a0e4ab",
         "permission": "MIT",
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "d47c7debf8ed19c46587b7b7607f625a30c57d5854e423c5f71a6d8663ad6188"
+      "review_sha256": "e63342c0ff3936727d10c1905825a38adf77f4644c65cd95ce49783ec960c87b"
     }
   ]
 }
