@@ -33,9 +33,11 @@ Start i at zero. Preserve pairs in order, even the decrease and duplicate
 frequency in `interior` (7.4.13 p. 55). Hz uses mode 0, seconds exponent
 −1 and scale 1. Percent uses mode 1, all exponents zero and scale 100.
 Both offsets are zero (7.4.7, Table 15). Divide the percentage by 100 for
-the ratio. Preserve signed percentages without adding a baseline or
-converting to dB. There is no phase field. B.5.3.11 describes a separate
-property. Leave interpolation and correction to the application.
+the deviation ratio. The A.5 listing identifies a signed deviation
+from nominal. Zero percent means nominal response. Preserve the sign
+without adding a baseline or converting to dB. There is no phase field.
+B.5.3.11 describes a separate property. Leave interpolation and
+correction to the application.
 
 - Under 7.3.4 p. 29 the count controls repetitions. It has no UnInt
   exclusion ([D067 field review](../prompt_74.md#d067-field-review)).

@@ -13,7 +13,8 @@ abbreviations expanded. The 2004 implementation covers the
 and [bridge sensor](#bridge-sensor). The [calibration table](#calibration-table)
 and [polynomial calibration](#polynomial-calibration) passed local checks
 in both domains. [Stage 19](reports/prompt_19.md) and [stage 20](reports/prompt_20.md)
-each have four handoffs pending. The remaining 14 IDs are planned.
+each have four handoffs pending. The [frequency response](#frequency-response)
+is under review. The remaining 13 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -81,6 +82,41 @@ production paths in `implementation`. The register pins their bytes with
 the report, test and independent fixture for each branch and direction.
 The combined template and TDL coverage stays partial while TDL remains
 open.
+
+## Frequency response
+
+[Frequency42.h](../include/TEDS/Frequency42.h) handles one ordinary
+Basic, Template 42 and closure. Each point gives frequency in Hz and
+signed amplitude deviation from nominal in percent. Zero percent means
+nominal response. There is no phase field (S025). Keep the recorded
+order, including repeated or decreasing frequencies. The consumer
+decides whether to use the table and owns interpolation and correction.
+
+Table A.20 p. 166, A.5 p. 242 and B.5.3.12 pp. 281–282 define one
+layout. All three properties carry the Cal role. It conveys no write
+permission. Follow the listing and the 7.4.5.3 formulas where the
+summary rounds the precision or range (D026, D086).
+
+| Property | Codes and units |
+| --- | --- |
+| Count | Seven bits, 0–127 repetitions under 7.3.4. A retained zero flags an empty table that must never be applied. Fresh requests require 1–127 (S024, D033, D068). |
+| Frequency | 15 bits, ConRelRes from 1 Hz with tolerance 0.000215. For code k through 32766, raise 1.00043 to k. The binary64 ratio gives about 1311066.716714268 Hz at the upper endpoint. |
+| Amplitude | 21 bits, ConRes from −100% in steps of 0.0001 percentage point through +109.7150%. Divide by 100 for the deviation ratio. |
+
+All ones in either point field excludes that value independently.
+Use an empty optional to request that code. Numeric NaN and infinity
+give `NonFinite`. Requests outside the decoded range give `OutOfRange`.
+Choose the nearest decoded number in Hz or percent with even ties.
+For signed rounding error subtract the request from the decoded value.
+At the top of the range the exact decimal frequency exceeds the binary64
+endpoint by about 0.000003 Hz. Use the local decoded endpoint for a
+fresh maximum. Preserve both raw codes for unchanged export.
+
+See the [example](../examples/host/frequency.cpp), [memory bounds](teds-memory-budget.md#frequency-response-records)
+and [independent derivation](reports/inputs/frequency-response-42-v1.md).
+The [internal caller](../tests/test_frequency_42.cpp) also exercises
+a preceding Template 30 and following Template 40. This checks framing
+only. No association or calibration admission follows.
 
 ## Calibration table
 

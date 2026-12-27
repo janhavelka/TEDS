@@ -186,6 +186,17 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_polynomial_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_polynomial_tests PRIVATE TEDS::teds)
         add_test(NAME teds_polynomial_41 COMMAND teds_polynomial_tests)
+
+        set(frequency_vectors "${CMAKE_CURRENT_BINARY_DIR}/frequency_vectors.inc")
+        add_custom_command(OUTPUT "${frequency_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_frequency_vectors.py"
+                    "${frequency_vectors}"
+            DEPENDS tests/check_frequency_vectors.py tests/fixtures/frequency-response-42-v1.json
+                    tests/fixtures/voltage-30-v1.json tests/fixtures/calibration-table-40-v1.json VERBATIM)
+        add_executable(teds_frequency_tests tests/test_frequency_42.cpp "${frequency_vectors}")
+        target_include_directories(teds_frequency_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_frequency_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_frequency_42 COMMAND teds_frequency_tests)
         # Compile the record caller once, then vary only its linked catalogue.
         set(sensor_audit "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_sensor_audit.py")
         set(sensor_inputs "${CMAKE_CURRENT_BINARY_DIR}/sensor_audit.inc")
@@ -288,6 +299,12 @@ if(TEDS_BUILD_EXAMPLES)
     target_link_libraries(teds_polynomial_example PRIVATE TEDS::teds)
     if(TEDS_BUILD_TESTS)
         add_test(NAME teds_polynomial_example COMMAND teds_polynomial_example)
+    endif()
+
+    add_executable(teds_frequency_example examples/host/frequency.cpp)
+    target_link_libraries(teds_frequency_example PRIVATE TEDS::teds)
+    if(TEDS_BUILD_TESTS)
+        add_test(NAME teds_frequency_example COMMAND teds_frequency_example)
     endif()
     add_executable(teds_basic_example examples/host/basic.cpp)
     target_link_libraries(teds_basic_example PRIVATE TEDS::teds)

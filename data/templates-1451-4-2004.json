@@ -227,8 +227,9 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 15,
       "annex_a_max_bits": 4587,
-      "review_focus": "7-bit point count, stated as 1 to 127 although 0 decodes; a zero count is an empty table that must not be applied, encoders require 1 or more (TEDS-D033); frequency and amplitude only, no phase; 15 + 36*n bits",
-      "status": "planned"
+      "review_focus": "15 + 36*n bits including ID. Fresh counts 1 to 127. Preserve a retained empty table without application. Frequency from 1 Hz with ratio 1.00043, signed deviation from -100 % to +109.7150 % in 0.0001 % steps. Independent exclusions, no phase (D086).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_21.md"
     },
     {
       "id": 43,

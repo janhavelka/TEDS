@@ -84,7 +84,7 @@ def check_inventories(base):
     # of the first three sensors, including delivery without Template 31.
     partial = [set(), {25}, {30}, {31}, {33}, {30, 31}, {30, 33}, {31, 33}, {30, 31, 33}]
     worksheets = {30: "voltage", 31: "current_loop", 33: "bridge", 40: "calibration_table",
-                  41: "polynomial"}
+                  41: "polynomial", 42: "frequency"}
     scenarios = [("planned", set()), *(("partial", ids) for ids in partial),
                  ("implemented", set(owner))]
     for state, first in scenarios:
@@ -468,6 +468,7 @@ def check_inventories(base):
                 ("examples/host/voltage.cpp", {host}),
                 ("examples/host/calibration.cpp", {host}),
                 ("examples/host/polynomial.cpp", {host}),
+                ("examples/host/frequency.cpp", {host}),
                 ("tests/test_distribution.py", {host, archive}),
                 ("examples/consumer/CMakeLists.txt", {host}),
                 ("examples/consumer/platformio.ini", {archive}),

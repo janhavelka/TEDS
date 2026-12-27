@@ -17,8 +17,9 @@ and physical domains for Templates 40 and 41. Only the internal traversal
 was tested with a specific preceding Template 30 sensor. Both calibration
 templates still await publication of their branch and direction handoffs.
 
-The other 14 templates, release candidate package and target checks,
-remote CI, hardware tests and independent editor exchange remain open.
+Template 42 is under review. The other 13 templates, release candidate
+package and target checks, remote CI, hardware tests and independent
+editor exchange remain open.
 
 ### Fixed
 
@@ -42,6 +43,11 @@ remote CI, hardware tests and independent editor exchange remain open.
   and descriptor tests use synthetic parameters.
 
 ### Added
+
+- Measure, write and read [Template 42](examples/README.md#frequency-response)
+  frequency response records for IEEE 1451.4-2004. Keep signed amplitude
+  deviation, frequency and both codes in wire order. Check the full extent
+  of fixed-width property arrays before traversing their elements.
 
 - Add [Template 41](examples/README.md#polynomial-calibration) for isolated
   IEEE 1451.4-2004 polynomial records. Keep interval starts, term order and

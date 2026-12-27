@@ -315,6 +315,29 @@ struct Walk {
         return run(first, end, path);
     }
 
+    // Bound flat StructArrays have a known stride. Check the entire span
+    // before visiting any element, retaining the first short field's offset.
+    CodecResult arrayExtent(std::size_t first, std::size_t end, std::size_t count) const noexcept {
+        const auto* fields = definition->fields.data;
+        const auto* types = definition->types.data;
+        std::size_t stride = 0; // at most maxEntries validated widths of at most 64
+        for (auto i = first; i < end; ++i) {
+            if (fields[i].op != Op::Stored) return ok; // variable layout
+            stride += types[fields[i].index].ieee.width;
+        }
+        const auto fit = (limit - size.next) / stride;
+        if (count <= fit) return ok;
+        auto bit = size.next + fit * stride;
+        for (auto i = first; i < end; ++i) {
+            const auto width = types[fields[i].index].ieee.width;
+            if (width > absent - bit) return {Status::OutOfRange, bit, i};
+            if (width > limit - bit)
+                return {body ? Status::BufferTooSmall : Status::Truncated, bit, i};
+            bit += width;
+        }
+        return ok;
+    }
+
     CodecResult group(std::size_t id, std::size_t path) noexcept {
         const auto& f = definition->fields.data[id];
         const auto code = workspace.scratch.data[f.index];
@@ -341,6 +364,10 @@ struct Walk {
             (nested && code.raw > workspace.nestedTotal))
             return {Status::LimitExceeded, code.offset, f.index};
         if (nested) workspace.nestedTotal -= static_cast<std::size_t>(code.raw);
+        if (definition->idWidth && code.raw) {
+            const auto extent = arrayExtent(id + 1, f.end, static_cast<std::size_t>(code.raw));
+            if (extent.status != Status::Ok) return extent;
+        }
         for (std::size_t i = 0; i < code.raw; ++i) {
             if (!workspace.work) return {Status::LimitExceeded, size.next, id};
             --workspace.work;

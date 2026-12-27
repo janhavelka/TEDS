@@ -242,7 +242,7 @@ no runtime resource measurements or candidate CI results.
     "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
     "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
     "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
-    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "8549ee52446f53a49a2ab72713d59c2649a9773ae6e173bd716479ef1f350870"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "4eafc91363fdddfb22453f4bed3c676941b63a25151733c5646d40132678c3ca"},
     "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
     "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
     "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
@@ -2905,8 +2905,11 @@ are the 44 exclusions and the three blocked subjects above.
 
 Recheck the four rows for each of [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) when the wrapper can commit the report,
-manifest and register together. Stage 21 still needs its own independent
-frequency response vectors. Leave wider pairing to 22.
+manifest and register together. The later [frequency response worksheet](inputs/frequency-response-42-v1.md)
+enabled [stage 21](prompt_21.md). The stage 4 subject digest reflects
+its inventory regression retest. This verdict excludes Template 42
+and the added array extent check. Reopen when verified portions land.
+Leave wider pairing to 22.
 
 Repeat this local review when a delivery or its evidence changes.
 Recheck affected consumers in producer order and rebuild the

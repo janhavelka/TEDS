@@ -26,6 +26,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [current-loop sensor](examples/README.md#current-loop-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 31. Choose fixed 4–20 mA or binary32 ampere endpoints independently of the physical unit and power source. |
 | Read or write a [calibration table](examples/README.md#calibration-table) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 40 records. Preserve both point codes, percentages and order. |
 | Read or write a [segmented polynomial](examples/README.md#polynomial-calibration) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 41 records. Bound segment and term counts separately and retain binary32 coefficient words. |
+| Read or write a [frequency response](examples/README.md#frequency-response) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 42 records. Keep frequency in Hz, signed deviation in percent and both raw codes. |
 | Develop template codecs | Internal [record traversal](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#bound-records) applies [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) and selector framing to caller-supplied definitions. Tests cover inspection, complete decode and writes. |
 | Decode other templates, IEEE 1451.0 or other editions | Research and planned codecs. The [paired example](https://github.com/janhavelka/TEDS/blob/main/examples/README.md#same-prefix-different-template-result) shows how a successful prefix inspection can hide a malformed body. No conformance claim. |
 | Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
@@ -67,7 +68,8 @@ Additional registrations and manufacturer templates require separate review.
 Templates 30, 31 and 33 are implemented. [Template 40](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
 and [Template 41](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_20.md)
 passed local read and write checks in both domains. Their handoffs are pending.
-The other 14 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
+[Template 42](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_21.md)
+is under review. The other 13 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
 for clause locators, test expectations and gaps. The [guide](https://github.com/janhavelka/TEDS/blob/main/docs/reports/evidence-register.md)

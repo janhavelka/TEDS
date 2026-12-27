@@ -19,6 +19,28 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Frequency response
+
+Build the [two-point frequency response example](host/frequency.cpp)
+from the package root.
+
+~~~sh
+cmake -S . -B build -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target teds_frequency_example
+./build/teds_frequency_example
+~~~
+
+The example measures 156 bits and uses two 20-byte buffers. The second
+point requests 1000 Hz and −0.25% deviation from nominal. Frequency
+code 16068 decodes to about 999.999660 Hz. Keep both raw codes for
+unchanged export. A missing optional excludes only that coordinate.
+
+Pass the same point limit to `frequency42WorkspaceBytes` and
+`decodeFrequency42`. Lowering the limit to one gives `LimitExceeded`
+at the count, bit 74. Keeping the limit at two but providing only
+one output slot gives `BufferTooSmall`. Both failures preserve the
+result and point array. An empty response cannot be applied.
+
 ## Polynomial calibration
 
 Build the [segmented polynomial example](host/polynomial.cpp) from the

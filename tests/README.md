@@ -515,6 +515,15 @@ and compare six large image hashes. With an output path it generates
 The [derivation](../docs/reports/inputs/polynomial-41-v1.md) gives
 the counts, exact field cuts and rounding rules for both domains.
 
+## Frequency response
+
+Run `python -B tests/check_frequency_vectors.py` to reproduce the frozen
+[worksheet](fixtures/frequency-response-42-v1.json) with integer bounds
+for both frequency scales. Supply a path to emit `frequency_vectors.inc`
+for the [C++ caller](test_frequency_42.cpp). The [derivation](../docs/reports/inputs/frequency-response-42-v1.md)
+covers the 12 records, the following section, damaged count, exact cuts
+and rounding expectations.
+
 ## Repository checks
 
 [Repository tests](test_repository.py) alter a disposable copy to verify

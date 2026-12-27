@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "3d4d13908d3f331172c5263dfdcd6740d9919364fbad7b8b3cb72e39d4a256c7"
+      "sha256": "69027fc94d7c641809af977feb769fcf9e19eb163a877605c341b5076d5d15d9"
     }
   },
   "exclusions": [],
@@ -148,6 +148,11 @@ On 2026-12-27 [stage 20](prompt_20.md) repeated `check_inventories`
 with the polynomial generator and example on a disposable copy. It
 passed. The regression digest tracks the expanded test. The scope
 and original acceptance revision are unchanged.
+
+On 2026-12-27 [stage 21](prompt_21.md) repeated `check_inventories`
+on a disposable copy with the frequency response generator and example.
+It passed. The updated test digest covers this retest. The original
+foundation verdict and revision are unchanged.
 
 ### Subjects
 

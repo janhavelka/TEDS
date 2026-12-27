@@ -82,6 +82,13 @@ The [isolated example](../examples/README.md#polynomial-calibration)
 uses 243 bits for two segments and three terms. See [stage 20](reports/prompt_20.md#phase-d-acceptance)
 for the tested revision and pending handoffs.
 
+Run `python -B tests/check_frequency_vectors.py` for the
+[Template 42 worksheet](reports/inputs/frequency-response-42-v1.md).
+The registered `teds_frequency_42` caller checks both directions,
+truncation, point limits and the following unaligned section.
+The [example](../examples/README.md#frequency-response) uses 156 bits.
+See [stage 21](reports/prompt_21.md) for the current review status.
+
 ## Standalone build evidence
 
 The [embedded comparison](reports/embedded-resources.md) records local

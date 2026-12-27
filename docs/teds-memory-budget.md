@@ -14,7 +14,8 @@ checks exact lengths through closure for single bridge records (278,
 and voltage records (223, 245, 258, 280, 287 or 322 bits).
 The [Template 40 checks](reports/prompt_19.md) cover isolated tables and
 one voltage prefix. [Template 41](reports/prompt_20.md#phase-d-acceptance) passed
-local checks in the same two placements. Other calibration budgets are estimates.
+local checks in the same two placements. [Template 42](reports/prompt_21.md)
+also has an unaligned following table. Other combinations are estimates.
 Physical qualification remains pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).
@@ -267,6 +268,20 @@ bridge_plus_40_bits = 338 + 37*n
 bridge_plus_41_bits = 339 + sum(20 + 39*m_i)
 bridge_plus_42_bits = 337 + 36*n
 ```
+
+### Frequency response records
+
+For [Template 42](templates.md#frequency-response) with n points, the
+body uses 7 + 36n bits. With selector, ID and closure this gives 84 + 36n
+bits after including Basic, or 240 + 36n for the [220-bit voltage prefix](reports/inputs/frequency-response-42-v1.md).
+One point after that prefix needs 276 bits, exceeding one simple page
+payload by 28 bits. At 127 points the records use 4656 and 4812 bits
+respectively. Both exceed the 3968 payload bits of 16 simple pages.
+
+For a limit of n points, reserve workspace with `frequency42WorkspaceBytes`.
+It covers 1 + 2n properties and n paths including alignment, or the write
+requests. The binding uses four scratch codes. Allocate the point array,
+staging and destination separately.
 
 ### Polynomial records
 

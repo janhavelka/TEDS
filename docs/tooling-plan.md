@@ -41,6 +41,7 @@ does not change a single-configuration generator's build type.
   [sensor chains](../tests/test_sensor_chain.cpp),
   [Template 40 tables alone and after Template 30](../tests/test_calibration_table_40.cpp),
   [Template 41 nested counts and exact limits](../tests/test_polynomial_41.cpp),
+  [Template 42 scales and unaligned continuation](../tests/test_frequency_42.cpp),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the
@@ -149,10 +150,11 @@ manager's serialized bytes. Run clients outside the extracted library.
 
 CTest runs the host archive check through `teds_consumers`. The client
 comes from the unpacked example. On Linux and MinGW the test checks
-link maps and defined symbols for all twelve clients. These include four
+link maps and defined symbols for all thirteen clients. These include four
 providers, two [installed clients](../tests/selection.cpp), the three
-installed sensor examples, two installed calibration examples
-([table](../examples/host/calibration.cpp) and [polynomial](../examples/host/polynomial.cpp))
+installed sensor examples, three installed calibration examples
+([table](../examples/host/calibration.cpp), [polynomial](../examples/host/polynomial.cpp)
+and [frequency response](../examples/host/frequency.cpp))
 and the standalone [remote receiver](../examples/port/remote.cpp). The receiver links
 without TEDS or a chip driver. The logical client calls the
 projection without the physical reader. The region client checks capacity

@@ -251,7 +251,9 @@ for variable-length requests or decoded occurrences and paths. The
 [paired test](../tests/test_calibration_table_40.cpp) selects 30 and 40,
 then omits each in turn. [Template 41](templates.md#polynomial-calibration)
 adds one path per segment and one child path per term. The specific A.5
-layout contains two array levels (D085). There is no TDL parser.
+layout contains two array levels (D085). [Template 42](templates.md#frequency-response)
+pairs a geometric frequency with a linear percentage. The [chain test](../tests/test_frequency_42.cpp)
+adds a following table at bit 381. There is no TDL parser.
 
 ### Bound records
 
@@ -341,6 +343,10 @@ and one per array iteration. Counts also obey their structural maxima.
 Optional workspace caps bound each root array and each array inside
 a branch or array separately. The nested total covers all such child
 arrays across the pass. Each count is checked before its first iteration.
+For a bound array containing only stored properties, the traversal sums
+their widths once and divides remaining bits by this stride before visiting
+any element. On shortage it locates the first incomplete field in the
+partial element. Nested layouts still check each child as its count arrives.
 A replay starts with the original budget. All three default to SIZE_MAX.
 Even a body of assignments costs work. Framing has its own limits above.
 

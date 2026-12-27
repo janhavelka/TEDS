@@ -361,6 +361,10 @@ For [Template 41](templates.md#polynomial-calibration) use `decodePolynomial41`.
 Set separate segment, per-segment term and total term limits. Allocate
 the two output arrays and workspace separately. Keep the original image
 for unchanged export. An empty table or segment must never be applied.
+For an isolated [Template 42](templates.md#frequency-response) use
+`decodeFrequency42` with a processing limit and a separate output capacity.
+Each point carries Hz, signed percentage deviation and both raw codes.
+Test each optional value independently before use.
 
 `Uninspected` is the initial state. Use `inspectPrefixBits` when the last
 byte contains padding. After the edition and data pointer checks, a count

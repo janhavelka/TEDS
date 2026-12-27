@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "9010d3bf9949b7cc0af12fb923914335ceebc5eeb7a34bb19c55e525e8f2f262"
+      "review_sha256": "c49986aa23a71ba481d3ac2b397528729bd19cc9af3cc5db2cbe92ed3c8a6078"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "e0d7c53916487aad2f0feff85ce752b8cc367bed0a8b46bc3b395c52ff8a33f9"
+      "review_sha256": "d7e0a039e1cb19474d99d0d41764b2cfb32d35815f8be44aeffd7b967f939b28"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "52f7885c37426d9e11f4b647e5ee89cca7d19d48cafa82af9be1bb04928a1454"
+      "review_sha256": "bf09b120edaa9db858fa5c3c132cc0d2bdbef2d63e3125af8ccc9aefa3812ed1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "4e90e2f0dbb85e9719edc496f1322eea16f0105f9f33c570ea7a9290c2b98ef1"
+      "review_sha256": "052dd4cd7005551947ad37fb6fdda1af2a1785a2aadbdb127828306cea6a1fa5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c9818a62b3dc51dad56d3bec89ffb8d32bc0b5d1e896071787950b39518b756a"
+      "review_sha256": "e41a67e30c58017dffd1af1f13fc273450732145eccc59f87c4386f6becff7df"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2313,17 +2313,17 @@
       "role": "calibration",
       "direction": "review",
       "feature": "template-42",
-      "branch": "unresolved",
+      "branch": "frequency-response",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
-      "locator": "Table A.20 and A.5 listings",
-      "interpretation": "Verify Frequency response table against the listing. Need branch-specific decode and encode vectors.",
-      "applicability": "unresolved",
+      "locator": "Table A.20 and A.5 p. 242, B.5.3.12, 7.3.4, 7.4.4-5, 7.4.7",
+      "interpretation": "Preserve frequency in Hz, signed percent deviation from nominal, independent exclusions and empty counts. Both direction handoffs await review and acceptance.",
+      "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0e1ce6973718f5942ee876a15de4e500624b8e33c1d267c1b0da8f33467b00e2"
+      "review_sha256": "39a0d3e6f15d26eafaab6878a7c682de40237efb7f9ada7af969cc8874400418"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3071,7 +3071,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "04d2dd4cd4f47a3c85786abe9316bd1473cdcf90745629037836b1cd2daf9bb7"
+      "review_sha256": "b9408271c3f77567fe61fd942a441d9c77f20c2f09a73c7a7e5784834d7ed995"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3208,7 +3208,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "3e74c4eb4022e19e461599156036027de41ee54761d4be0c47f6ca632d8b1093"
+      "review_sha256": "9c0baa32716d93e8afd30ae29d44bc54d3c45ca0d7bc3127b128e6509d550225"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3482,7 +3482,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "2ae3876dc18ea7956823a9c64abb9745bcf3cf0754ad9ef4b58ae190770d3c0e"
+      "review_sha256": "bd7f6988107980710c1e56d8b88eb678c46d66925fe20b035c737f4f51e6d421"
     },
     {
       "edition": "project",
@@ -3538,7 +3538,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "170184297d11bf493b1347c912a1a12b97b11ce4a86b46adde5dab49e2ea6310"
+      "review_sha256": "7f00d6a49b997d0055ce997ca562312c36afb148eefc68b2543cd308869b488b"
     },
     {
       "edition": "project",
@@ -3565,7 +3565,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "84cb9330d9ad9aab0ae20b9221915ba668f15484474aa94b7b2982f8cb19ee97"
+      "review_sha256": "7b8a362d46aeebc122680ae39212c4fe971e7e9de04b8cde3b6152e40e4fb44b"
     },
     {
       "edition": "project",
