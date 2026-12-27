@@ -162,8 +162,8 @@ _LEXEME = re.compile(rb'[ \t]+|%?[A-Za-z][A-Za-z0-9_]*|-?[0-9]+(?:\.[0-9]+)?|[,=
 # Don't let a local declaration reinterpret a command, control or built-in type.
 _RESERVED = frozenset("""
     template endtemplate tdl_version_number validation_keycode enumerate ugid
-    structarray endstructarray selectcase case endcase endselect align spacing
-    id cal usr physical_unit initialize function readwrite functiontype ctrlfunctionmask
+    structarray endstructarray selectcase case endcase endselect abstract align spacing
+    id cal usr physical_unit default initialize function readwrite functiontype ctrlfunctionmask
     unint date bit_digit bitbin chr5 ascii unicode string5 string7 string16 stringn
     single conres conrelres
 """.split())

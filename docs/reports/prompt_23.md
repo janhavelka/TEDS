@@ -4,16 +4,65 @@
 | --- | --- |
 | Stage | 23 |
 | Status | PARTIAL |
-| Revision | 3dd6537ef456371f764d42bbacc20527082d7778 |
+| Revision | 80aca1ad72abbc43b39c595cc7e5bf3cbd01a55f |
 | Outputs | `tdl-parser` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c checkpoint, 2026-12-27
+
+Reviewed all 14 paths from `d5310af677a47726765597548468fdc3b917c38b`
+through the revision above. The second commit matches the requested
+title and 12 paths. The wrapper verified main equal to origin/main at
+07:16:06. Native receipt `20261227-071531-native-56636` passed eight
+checks on edits over `3dd6537e`. Its saved inventory index matches
+`80aca1ad`. Release CTest passed 35/35 including `teds_tdl`.
+That run predates the [review fixes](#phase-c-independent-review).
+Clean acceptance of the repaired parser has not run.
+
+Rechecked [stage 9](prompt_9.md) against `b7ec2e8e` and repeated the
+read-only [peer comparisons](../prompts/SOURCE_MAP.md). The paths and
+differences listed [below](#inputs) still apply. No alternative or
+template handoff is needed. PyMuPDF 1.27.2.2 confirmed the 2004 base
+edition, Clause 7 pp. 22–55 and the A.5 cases and arrays cited in
+[D085 and D088](../decisions.md). C.1–2 and D.1 remain informative.
+The [source and rights limits](inputs/tdl-user-v1.md#source-and-limits)
+still apply to both worksheets.
+
+CPython 3.12.10 reproduced the [user](inputs/tdl-user-v1.md#reproduction)
+and [controls](inputs/tdl-controls-v1.md#failures-and-reproduction)
+recipes and the [guide example](../tdl.md). The following focused
+checks passed on the working changes over `80aca1ad`.
+
+- `python -B tests/test_tdl.py -v` passed 21 tests, including the
+  six positive inputs and all 28 worksheet failures. The phase b
+  sweeps again rejected 2,337 cuts and 20,547 byte mutations.
+  All 96 selector and 521 power checks matched.
+- Tested each maximum and one beyond it. Pad before the header to
+  reach 1 MiB. Use 8,191 labels plus one enumeration for symbols,
+  or 4,095 properties plus one template for declarations. For 65,536
+  tokens use 13 framing tokens and 1,820 properties with inline
+  units at 36 tokens each, adding three explicit access levels.
+  A chain of 32 edges passed and 33 failed.
+- For each of 39 reserved names in lower, upper and title case,
+  rejected both declaration kinds at their name tokens and accepted
+  the prefixed property. All 351 outcomes matched.
+- Both Git whitespace checks, `python -B scripts/check_repository.py`
+  and `python -B scripts/check_promptset.py --next` passed. The
+  candidate remains 23. The wrapper owns the new native run, commit
+  and synchronization.
+
+~~~verified-portions
+{
+  "tdl-files": {"result": "PASS", "path": "tests/test_tdl.py", "sha256": "0979ff4d51030b957e7939d1c3689cdcba5f1d18c651b188bcc716ff39dc80eb"}
+}
+~~~
+
 ### Phase b controls and units, 2026-12-27
 
-The revision above matches the first request's title and 12 paths.
+Commit `3dd6537e` matches the first request's title and 12 paths.
 The wrapper verified main equal to origin/main. Native receipt
 `20261227-070245-native-55152` passed eight checks including 35/35
 CTest on edits over `d5310af6`. The original 12 Python tests also
@@ -28,12 +77,6 @@ The [caller](../../tests/test_tdl.py) checks both worksheets in the
 existing native-only test. No portable source, dependency or
 manifest change. The compiler gap and [local audit](prompt_67.md)
 remain open.
-
-~~~verified-portions
-{
-  "tdl-files": {"result": "PASS", "path": "tests/test_tdl.py", "sha256": "1ddf1322418b096ec1297a99ef2aded693b77e84621410cdfb366bf419f225c4"}
-}
-~~~
 
 - The stage 9 inputs and comparison results below remain unchanged.
   Verified the base edition, imprint, Clause 7 pp. 22–55 and informative
@@ -120,6 +163,36 @@ parser stays outside the core and both D055 package lists.
 
 ## Review
 
+### Phase c independent review
+
+Two independent read-only reviews ran in parallel on `d5310af6..80aca1ad`.
+Both reproduced the worksheets, guide example and 20 original tests.
+
+- The source reviewer checked controls, units and access against the
+  base edition. Reproduced the reported spacing ambiguity for
+  Physical_Unit, SelectCase and Case. The [guide](../tdl.md) now
+  explains that a quote delimits its argument. A regression checks
+  adjacent and tab-separated arguments against the original tree.
+- The caller reviewer checked immutability, failed imports, limits,
+  diagnostics, CMake and packaging. All 7,040 ordering and budget
+  checks across 1,024 five-vertex graphs passed. No caller defect
+  was found. The parser stays in the source checkout.
+
+The integrated review found that both enumeration and array names
+could shadow Abstract and Default. Reproduced all four failures with
+valid file sums. Reserved both names under the existing project rule
+(7.3.1 p. 27, 7.4.9.2 Table 16 p. 48 and informative C.1 p. 287).
+The [tests](../../tests/test_tdl.py) check the construct and exact
+coordinates. Keeping each exception check inside its subtest also
+prevents a secondary missing-exception error on unexpected success.
+
+A fresh independent review of the working repair passed 21 tests,
+1,194 name probes, 64 spacing combinations and 64 diagnostic checks.
+Whole-name comparison preserves `%MDEF_Default`. In `%MDEF_7` the
+suffix after `%MDEF` starts with an underscore (7.1.6 and 7.4.10.1).
+Reread [prompt 23](../prompts/23_tdl-parser.md) against the integrated
+changes. [Stage 67](prompt_67.md) remains open for this subject.
+
 ### Phase b control and unit reviews
 
 Two independent read-only reviewers checked the original control
@@ -176,9 +249,10 @@ review under [COMMON](../prompts/COMMON.md) and retained its previous
 
 ## Next action
 
-Phase c should verify the wrapper receipt and review the whole stage
-from `d5310af6`, including both input sets, [schema 2](../tdl.md)
-and unsupported forms. Repeat the worksheet recipes and host checks.
+Phase d should verify the repair commit, sync and wrapper receipts.
+Require clean local acceptance on that committed source including
+`teds_tdl`. Repeat both worksheet recipes and the [schema 2](../tdl.md)
+example. Keep the stage partial if a source repair needs new acceptance.
 Only the documented user subset has evidence. Other scalar types,
 alignment, display formats, executable control functions and third-party
 definitions have no support claim. Before extending the subset, follow
@@ -186,6 +260,6 @@ the [input procedure](../prompts/EVIDENCE.md#preparing-missing-inputs).
 Stage 24 still requires its own independent vectors and compiler review.
 
 Before any kit use obtain the specific revision and terms, register
-its digest and resolve disputed fields. Keep independent stage review
-and clean acceptance open. Remote CI is deferred by owner to promptset
-end. No hardware, editor exchange, conformance or release claim.
+its digest and resolve disputed fields. The owner deferred remote CI
+until the promptset ends. No hardware, editor exchange, conformance
+or release claim.

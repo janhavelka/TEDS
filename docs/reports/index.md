@@ -31,7 +31,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 19 | [report](prompt_19.md) | a27eace8aa2116f492916701a27ae7b86d7ba2df | BLOCKED |
 | 20 | [report](prompt_20.md) | 8a95a4a150731ada5a9d24f6293301bf34c62af5 | BLOCKED |
 | 21 | [report](prompt_21.md) | 6e87af233369bd57888918e74a9453d4e5a14811 | BLOCKED |
-| 23 | [report](prompt_23.md) | 3dd6537ef456371f764d42bbacc20527082d7778 | PARTIAL |
+| 23 | [report](prompt_23.md) | 80aca1ad72abbc43b39c595cc7e5bf3cbd01a55f | PARTIAL |
 | 35 | [report](prompt_35.md) | 1ba5b793d2022ba90760295c84c6a55369ca2f2d | BLOCKED |
 | 39 | [report](prompt_39.md) | d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972 | COMPLETE |
 | 43 | [report](prompt_43.md) | 7603b20da165f0a40ee17f3271726a1514db81c6 | COMPLETE |

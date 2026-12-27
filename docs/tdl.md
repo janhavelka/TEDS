@@ -77,7 +77,7 @@ and [coverage report](reports/prompt_23.md) for evidence and outstanding work.
 
 | Rule | Accepted by this parser |
 | --- | --- |
-| 7.1.3–6 | ASCII with LF or CRLF, one statement per line, spaces or tabs between tokens. Names start with a letter and continue with letters, digits or underscores. Match names and commands without case. Preserve printable quoted strings. No comments, blank lines, escapes or multiline strings. |
+| 7.1.3–6 | ASCII with LF or CRLF, one statement per line. Separate words with spaces or tabs. Quotes and punctuation delimit tokens themselves, so a quoted argument may touch its command. Names start with a letter and continue with letters, digits or underscores. Match names and commands without case. Preserve printable quoted strings. No comments, blank lines, escapes or multiline strings. |
 | 6.3.1 Table 4 and 7.2.1–2 | User owner 16382, one ID width across the graph, unique IDs that fit, quoted title and explicit close. |
 | 7.2.5–6 Table 5 | Require version 2 immediately after each header. Reject 0, 1 and unknown versions. Require a final Validation_Keycode starting in column 1. Sum the original preceding octets modulo 2³², including line endings. This checks only the file. Storage sums and user validation remain separate. |
 | 7.3.3 | SelectCase requires at least one Case with a unique unsigned code fitting the selector. EndCase closes each branch and EndSelect closes the selection. Cases allow properties, arrays and nested selections. See D088 for zero and empty branches. |
@@ -87,9 +87,14 @@ and [coverage report](reports/prompt_23.md) for evidence and outstanding work.
 | 7.4.7.1–2 Table 15 | Physical_Unit definitions and inline tuples support modes 0–3, half-step powers from −64 through 63, a nonzero multiplier and an offset that may be zero. Require unique, nonempty unit names. Allow unit metadata on UnInt only. An empty quoted unit means no unit. |
 | 7.4.6, 7.4.8, 7.4.10.1 | Empty quoted format only. Decimal UnInt assignments must fit without using the all-ones code (D065). |
 
-Declare units and enumeration types at template level only. Other
-constructs, including external property definitions, control functions,
-alignment, other scalar types and general expressions, remain unsupported.
+Declare units and enumeration types at template level only. As a project
+rule, type and array names cannot reuse commands, access levels, control
+names or built-in types. This includes `Abstract` (7.3.1) and `Default`
+(7.4.9.2, Table 16), even though the parser does not implement them.
+The rule compares whole names, so `%MDEF_Default` remains valid.
+
+External property definitions, control functions, alignment, other
+scalar types and general expressions remain unsupported.
 C.1–2 and D.1 are informative. No kit or Annex A listing
 supplies a parser fixture. Corrections and kit rights remain unverified.
 

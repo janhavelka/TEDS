@@ -76,14 +76,15 @@ class Worksheet(unittest.TestCase):
         for name, row in ROWS.items():
             if "reject" not in row:
                 continue
-            with self.subTest(name=name), self.assertRaises(tdl.Error) as caught:
-                parse(row["source"].encode("ascii"))
-            error = caught.exception
-            expected = row["reject"]
-            self.assertEqual(error.at, tdl.Location("input", expected["line"], expected["column"]))
-            self.assertEqual(error.reason, "unterminated string" if name == "quote" else expected["reason"])
-            line = row["source"].splitlines()[error.at.line - 1]
-            self.assertTrue(error.construct and line[error.at.column - 1:].startswith(error.construct))
+            with self.subTest(name=name):
+                with self.assertRaises(tdl.Error) as caught:
+                    parse(row["source"].encode("ascii"))
+                error = caught.exception
+                expected = row["reject"]
+                self.assertEqual(error.at, tdl.Location("input", expected["line"], expected["column"]))
+                self.assertEqual(error.reason, "unterminated string" if name == "quote" else expected["reason"])
+                line = row["source"].splitlines()[error.at.line - 1]
+                self.assertTrue(error.construct and line[error.at.column - 1:].startswith(error.construct))
 
     def test_all_cuts_and_trailing_content(self):
         for data in (LOOM, REED, ROWS["pair"]["source"].encode("ascii"), SHUTTLE, DYE):
@@ -124,10 +125,11 @@ class Worksheet(unittest.TestCase):
             (REED, b"EndStructArray\n", b"", "missing EndStructArray"),
             (REED, b"%MDEF_Kind", b"StructArray Nested\n%MDEF_Kind", "missing ,"),
         ):
-            with self.subTest(new=new), self.assertRaises(tdl.Error) as caught:
-                parse(change(raw, old, new))
-            self.assertEqual(caught.exception.reason, reason)
-            self.assertLessEqual(len(caught.exception.construct), 40)
+            with self.subTest(new=new):
+                with self.assertRaises(tdl.Error) as caught:
+                    parse(change(raw, old, new))
+                self.assertEqual(caught.exception.reason, reason)
+                self.assertLessEqual(len(caught.exception.construct), 40)
 
     def test_bad_byte_inside_long_title(self):
         with self.assertRaises(tdl.Error) as caught:
@@ -137,13 +139,15 @@ class Worksheet(unittest.TestCase):
 
     def test_control_names(self):
         for word in (b"EndCase", b"Initialize", b"Function", b"UGID", b"Physical_Unit",
-                     b"ReadWrite", b"FunctionType", b"CtrlFunctionMask"):
+                     b"ReadWrite", b"FunctionType", b"CtrlFunctionMask", b"aBsTrAcT", b"Default"):
             shadow = change(change(REED, b"Weave", word), b"weave", word.lower())
-            for data, line in ((shadow, 3), (change(REED, b"Picks", word), 5)):
-                with self.subTest(word=word, line=line), self.assertRaises(tdl.Error) as caught:
-                    parse(data)
-                self.assertEqual(caught.exception.reason, "invalid or reserved name")
-                self.assertEqual(caught.exception.at.line, line)
+            for data, line, column in ((shadow, 3, 11), (change(REED, b"Picks", word), 5, 13)):
+                with self.subTest(word=word, line=line):
+                    with self.assertRaises(tdl.Error) as caught:
+                        parse(data)
+                    self.assertEqual(caught.exception.reason, "invalid or reserved name")
+                    self.assertEqual(caught.exception.at, at(line, column))
+                    self.assertEqual(caught.exception.construct, word.decode("ascii"))
 
     def test_only_properties_take_a_percent_prefix(self):
         bad_type = change(change(REED, b"Weave", b"%Weave"), b"weave", b"%weave")
@@ -174,6 +178,15 @@ def at(line, column=1):
 
 
 class Controls(unittest.TestCase):
+    def test_quoted_arguments_delimit_themselves(self):
+        expected = parse(SHUTTLE).files[0].templates
+        for command in (b"Physical_Unit", b"SelectCase", b"Case"):
+            for space in (b"", b"\t"):
+                with self.subTest(command=command, space=space):
+                    start = b"\n" + command
+                    raw = change(SHUTTLE, start + b' "', start + space + b'"')
+                    self.assertEqual(parse(raw).files[0].templates, expected)
+
     def test_shuttle(self):
         self.assertEqual(sha256(CONTROL_RAW).hexdigest(),
                          "ee444fcb77051cf79cee55289983dd20ef7fe4a6bcb7938ae43c588933d93c0a")
@@ -231,11 +244,12 @@ class Controls(unittest.TestCase):
             lines[number - 1] = lines[number - 1].replace(old, new)
             prefix = "".join(lines).encode("ascii")
             self.assertEqual(sum(prefix), row["checksum"])
-            with self.subTest(name=row["name"]), self.assertRaises(tdl.Error) as caught:
-                parse(prefix + b"Validation_Keycode %d" % row["checksum"])
-            error = caught.exception
-            self.assertEqual((error.reason, error.at, error.construct),
-                             (row["reason"], at(*row["at"]), row["token"]))
+            with self.subTest(name=row["name"]):
+                with self.assertRaises(tdl.Error) as caught:
+                    parse(prefix + b"Validation_Keycode %d" % row["checksum"])
+                error = caught.exception
+                self.assertEqual((error.reason, error.at, error.construct),
+                                 (row["reason"], at(*row["at"]), row["token"]))
 
     def test_unit_scope_and_precision(self):
         declaration = DYE.splitlines(True)[2]
@@ -271,9 +285,10 @@ class Controls(unittest.TestCase):
         parse(SHUTTLE, array_depth=2, selection_depth=2, declarations=13, symbols=6)
         for limits, line in (({"array_depth": 1}, 15), ({"selection_depth": 1}, 9),
                              ({"declarations": 12}, 16), ({"symbols": 5}, 16)):
-            with self.subTest(limits=limits), self.assertRaisesRegex(tdl.Error, "limit") as caught:
-                parse(SHUTTLE, **limits)
-            self.assertEqual(caught.exception.at.line, line)
+            with self.subTest(limits=limits):
+                with self.assertRaisesRegex(tdl.Error, "limit") as caught:
+                    parse(SHUTTLE, **limits)
+                self.assertEqual(caught.exception.at.line, line)
 
     def test_depth_ceilings(self):
         def nested(choices, arrays):
