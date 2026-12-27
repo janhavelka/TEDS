@@ -127,9 +127,11 @@ passed [clean local acceptance](../reports/prompt_23.md#phase-d-acceptance)
 at `0e509731` on 2026-12-27 for the two original user worksheets.
 The [expanded local audit](../reports/prompt_67.md#host-tdl-and-the-tested-subset)
 at `5021769e` covers 34 subjects, 42 exclusions and the same 50 sensor
-handoffs. The host parser adds no compiled definition. All four focused
-checks passed. The integrated documentation still needs independent
-review and clean acceptance.
+handoffs. The host parser adds no compiled definition. The
+[independent reviews](../reports/prompt_67.md#host-tdl-review-phase-c-2026-12-27)
+and all four focused checks passed at `62642ecf`. Clarified which
+imports the parser validates. Clean acceptance of the committed
+checkpoint remains due in phase d.
 
 ## External inputs
 
@@ -174,7 +176,11 @@ at `5021769e` rechecked all 14 editions, including IEEE 1451.4-2004
 Clause 7 and A.5, and reproduced both stage 23 worksheets. The
 [package retest](../reports/prompt_67.md#local-consumer-and-archive-checks)
 used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the documentation edits.
-Target links retain their prior scope.
+The [phase c retest](../reports/prompt_67.md#host-tdl-review-phase-c-2026-12-27)
+at `62642ecf` on 2026-12-27 reopened all 14 editions for internal
+review, verified IEEE 1451.4-2004 Clause 7 and A.5 and reproduced both
+TDL worksheets and all three package inventories. Target links retain
+their prior scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

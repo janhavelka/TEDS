@@ -258,8 +258,9 @@ pairs a geometric frequency with a linear percentage. The [chain test](../tests/
 adds a following table at bit 381.
 
 The [host TDL parser](tdl.md) validates a separate subset of original
-user definitions. It takes explicit in-memory sources and returns an
-immutable schema 2 tree after the complete input graph passes. Cases and nested
+user definitions. It checks the selected root and every source reachable
+through its explicit imports. Unused sources stay unchecked. Only a
+successful parse returns an immutable schema 2 tree. Cases and nested
 array bodies retain source order. A unit reference resolves within one
 template. The portable definitions above are independent of this tree.
 Stage 24 owns compilation into Descriptor v1.
@@ -442,8 +443,9 @@ results gives tools common fields without requiring a universal parser.
 C++17 core with caller-owned storage, explicit limits and no required allocator,
 tasks, global driver, GPIO, logging or exceptions. Host tools may allocate
 outside the core and provide file I/O. Embedded products select codecs statically.
-A host TDL compiler can prepare bounded descriptors; the runtime must not execute
-unreviewed arbitrary code. All lengths, nested counts, bit offsets and output
+The planned [host TDL compiler](prompts/24_tdl-compiler.md) will prepare
+bounded descriptors. The runtime must not execute unreviewed arbitrary
+code. All lengths, nested counts, bit offsets and output
 capacities must be checked before processing.
 
 In the [December review](prompts/AUDIT.md#architecture-review-20-december-2026),

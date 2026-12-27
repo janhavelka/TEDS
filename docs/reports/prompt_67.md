@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 5021769e7791aa12ac9782a0fb8bc057f857e4da |
+| Revision | 62642ecf877030242a43127c66e7047dbfa28e66 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -13,20 +13,26 @@
 
 ### Host TDL and the tested subset
 
-**Local verdict, phase b, 2026-12-27.** [Stage 23](prompt_23.md) adds
+**Local verdict, phase c, 2026-12-27.** [Stage 23](prompt_23.md) adds
 offline validation of two original user TDL worksheets in a source
 checkout. It returns a schema 2 tree. The C++ record reader still stops
 at a user node after 14 bits. No generated descriptors, additional
-template handoffs or wider edition support follow. The four local
-checks passed. Independent review of the integrated documentation and
-clean acceptance remain due. Remote CI is deferred to promptset end.
+template handoffs or wider edition support follow. Both
+[independent reviews](#host-tdl-review-phase-c-2026-12-27) and all four
+local checks passed at `62642ecf`. Clean acceptance remains due.
+Remote CI is deferred to promptset end.
+
+The wrapper synchronized `62642ecf` on main. Its title and eight
+documentation paths matched the request. Receipt
+`20261227-091759-native-616` passed 8/8 including 35/35 CTest on edits
+over `5021769e`. It covers the phase b changes only.
 
 The wrapper synchronized the stage 23 closure at `5021769e`. Its title
 and three paths matched the request. Receipt `20261227-073011-native-61868`
 passed 8/8 on edits over `80aca1ad`. Clean acceptance
 `20261227-073046-acceptance-59348` passed 9/9 including 35/35 CTest
 at `0e509731` only. The closure changed the report, index and progress.
-The checks below used `5021769e` with the documentation edits described
+The phase b checks below used `5021769e` with the documentation edits described
 in the [review](#host-tdl-review-phase-b-2026-12-27) for package trials.
 
 #### Scope after stage 23
@@ -2373,6 +2379,78 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Host TDL review, phase c, 2026-12-27
+
+Two fresh read-only reviews ran in parallel on the 19-file diff
+`af68bae..62642ecf`. Neither found a behavior regression.
+
+- **Source and requirements.** The reviewer checked the base edition,
+  Table 4, Clause 7, A.5 and the informative annexes against D085 and
+  D088. Both recipes, six accepted inputs, 28 rejection locations,
+  seven bit lengths, 6,230 boundary probes, 24 dependency orders and
+  144 graph refusals agreed. Kit terms, corrections and the disputed
+  Template 28 field remain outside the verdict.
+- **Implementation and consumers.** The reviewer checked the parser,
+  raw stop, ownership, failure paths and package boundaries. Passed
+  256 selector and constant probes, 240 graph cases and the 32/33-edge
+  depth boundary. A failed replacement left the earlier tree intact.
+  The reviewer checked the phase b archives and client logs. Both
+  reviewers ran the 21 Python tests and the guide example.
+
+The lead repeated the [scope reconciliation](#scope-after-stage-23)
+from all 77 prompts and current reports. The proposed scope matched
+phase b byte for byte, including 34 subjects, 42 exclusions and 50
+handoffs. Verified 21 nested references, 47 results across 33 files,
+six descriptor hashes and 144 review digests. The 16 peer files and
+four licences gave the [same comparison](#host-tdl-review-phase-b-2026-12-27).
+Reopened all 14 available editions with PyMuPDF 1.27.2.2. Checked
+the [2004 locators](#host-definitions-and-opaque-user-nodes), including
+Table 4 p. 19, Table 16 p. 48 and the zero, empty and nested cases.
+IEEE 21451-001-2017 remains unavailable.
+
+Repeated both TDL recipes, the example, `python -B tests/test_tdl.py`
+(21/21) and the seven vector scripts with CPython 3.12.10. Repeated
+the [Shuttle probes](#host-definitions-and-opaque-user-nodes) with LF
+and CRLF, recalculating the key each time. All 384 outcomes matched.
+The 24 graph orders and 144 failures reproduced. Added an unused
+self-importing source to each graph, then imported it from the root.
+All 24 returned the original tree until the new edge made the cycle
+reachable. Then all 24 rejected it. Clarified the [architecture](../architecture.md#internal-descriptor-runtime)
+to distinguish the reachable files from the supplied set and mark
+compilation as planned. No parser or runtime change.
+
+Repeated all four [minimum checks](#local-consumer-and-archive-checks).
+The result files match the revisions of 44, 55, 56 and 60. Since 55
+the prefix reader shares `readBasicStart`. Since 56 the client matrix
+includes remote and typed clients. Both changes predate `af68bae`.
+The 3,052 CLI calls reproduced the counts above. The unpacked host
+inspector also passed all 21 limit checks and seven exact exports
+for the synthetic user suffixes. Reusing an export path correctly
+returned `Exists`. Two further runs with fresh destinations passed.
+
+Using the same commands and flags, LLVM-MinGW 23.1.8 passed 30/30 on
+i686 Release and 30/30 on x86-64 Debug with ASan and UBSan. Both
+enabled the adapter. GCC 15.1.0 trial `5a486d4c` passed all 13 clients,
+map and symbol checks and install probes. The isolated PlatformIO
+native client and seven unpacked host examples passed. The host build
+with tests off had no Python rule. Doxygen 1.13.2,
+`python -B tests/test_host_runner.py` and
+`python -B scripts/generate_version.py --check` passed.
+
+| Local repack at `62642ecf` | SHA-256 |
+| --- | --- |
+| Host | `8f6422bf46dae1c5984b4209afc13bcaa8a0562495e1d980fb20335f904aee3a` |
+| PlatformIO Core 6.1.19 | `080047e223aa8d84de1cac7be1ac1d80fb6d0eeb19c6b02c067e7d30f31858ef` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `2fd6249de91767f6d0dd574aa0e42d7a3d32447a8bd9e78f0939af65019d9eaf` |
+
+All three packers passed the 84-file and tamper checks. A separate
+comparison first used the older frequency archive and then compared
+literal component paths including `./`. Rechecked the four historical
+file changes listed above and applied the [component path rule](../../tests/test_distribution.py).
+All 84 file contents matched their phase b counterparts in each
+archive. Rechecked the 16 earlier IDF ELFs and Arduino S3 symbols.
+No new target, driver, hardware, editor or remote CI evidence.
+
 ### Host TDL review, phase b, 2026-12-27
 
 Two fresh read-only reviews ran in parallel on `af68bae..5021769e`.
@@ -3384,10 +3462,10 @@ do not cover every such input.
 
 ## Next action
 
-Review the integrated diff and [expanded scope](#scope-after-stage-23)
-in phase c with two fresh independent reviewers. Repeat the worksheet,
-opaque suffix and package checks on the committed changes. Require clean
-acceptance on the reviewed source before phase d publishes the scope.
+In phase d verify the synchronized phase c commit and require a passing
+clean acceptance receipt for that revision. Recheck the [expanded scope](#scope-after-stage-23)
+and four minimum results before publishing the audit and handoff blocks.
+Repeat affected checks on any changed inputs.
 Keep broader sensor and calibration pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)
