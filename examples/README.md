@@ -49,6 +49,16 @@ pressure range. It needs 289 bits. Use `FullDivider{}` for an assigned
 An explicit `DividerRatio{0, 1}` still needs 289 bits. The excitation
 fields describe the sensor. The application controls the supply.
 
+Code 3 has different meanings in these two records. A resistance
+mapping of 3 supports both reading and writing. A divider excitation
+of 3 is unknown. Keep the borrowed original for exact export.
+A fresh divider write requires excitation 0, 1 or 2.
+
+To inspect either record, save its logical bytes and pass the exact
+bit count to the [offline inspector](#offline-inspector). It reports
+the template ID and stops at bit 74. Use `decodeResistance32` or
+`decodeDivider39` to validate the body and closure.
+
 ## Frequency response
 
 Build the [two-point frequency response example](host/frequency.cpp)
@@ -251,7 +261,7 @@ using a result. If replacing those checks with exhaustive switches, include
 `UnsupportedFormat` and `NonFinite` for scalar conversions, plus
 `UnsupportedContent`, `Malformed` and `LimitExceeded` for section
 inspection. The firmware and port examples use raw prefixes. Only the
-three host sensor examples above decode complete sensor records.
+five host sensor examples above decode complete sensor records.
 
 ## Port snapshots
 

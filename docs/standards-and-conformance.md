@@ -10,14 +10,13 @@ published family, ISO adoptions, companion standards, active projects and source
 acquisition gates. The [memory-budget note](teds-memory-budget.md) separates
 public field-count calculations from normative validity and physical mapping.
 
-The last completed [local review](reports/prompt_67.md#polynomial-and-table-acceptance)
-covered the portable primitives and both directions of IEEE 1451.4-2004
-sensor Templates 30, 31 and 33, [tables](reports/prompt_19.md) and
-[polynomials](reports/prompt_20.md). [Frequency response](reports/prompt_21.md#phase-d-acceptance)
-passed local acceptance and awaits the next audit. All three calibration
-templates still need published handoffs. The remaining 13 templates,
-chip I/O, independent interoperability and edition conformance remain open.
-No certification is claimed.
+The [local review](reports/prompt_67.md) covers the portable primitives
+and both directions of IEEE 1451.4-2004 sensor Templates 30, 31, 32,
+33 and 39. Local checks also cover [tables](reports/prompt_19.md),
+[polynomials](reports/prompt_20.md) and [frequency response](reports/prompt_21.md).
+All three calibration templates still need published handoffs. The other
+11 sensor templates, chip I/O, independent interoperability and edition
+conformance remain open. No certification is claimed.
 
 ## Source register
 

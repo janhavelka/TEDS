@@ -27,9 +27,9 @@ is pending.
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
-record traversal, host consumers and simulated storage. The three
+record traversal, host consumers and simulated storage. The five
 [sensor examples](examples/README.md) measure, write and read complete
-single-sensor records for IDs 30, 31 and 33. The [table](examples/README.md#calibration-table)
+single-sensor records for IDs 30, 31, 32, 33 and 39. The [table](examples/README.md#calibration-table)
 and [polynomial](examples/README.md#polynomial-calibration) examples use
 isolated records. Local read and write checks passed in both electrical
 and physical domains for Templates 40 and 41. The [frequency response
@@ -45,15 +45,15 @@ For a valid request with sufficient workspace and both buffers covering
 the limit, a short write at 64 bits or above identifies the first
 incomplete field. The destination stays unchanged on failure.
 
-The other 13 templates, release candidate
-package and target checks, remote CI, hardware tests and independent
-editor exchange remain open.
+The other 11 sensor templates, release candidate package and target
+checks, remote CI, hardware tests and independent editor exchange
+remain open.
 
 ### Fixed
 
 - Correct 25 nV/V bridge rounding on x87 when the math library rounds
-  the product before addition. Check the three sensor example sources
-  and their worksheet generators for changes to reviewed evidence.
+  the product before addition. Check the sensor examples and their
+  worksheet generators for changes to reviewed evidence.
 
 - Preserve linear and geometric results when the math library rounds
   the product to double or x87 extended precision before addition.
@@ -91,7 +91,7 @@ editor exchange remain open.
 - Measure, write and read a [current-loop sensor](examples/README.md#current-loop-sensor)
   with IEEE 1451.4-2004 Template 31. The fixed span assigns 4 and 20 mA
   without consuming bits. The other span stores two binary32 values in A.
-  Choose loop power or an external DC or bipolar DC supply. All three
+  Choose loop power or an external DC or bipolar DC supply. All five
   sensor codecs share physical units and framing and link independently.
 
 - Measure, write and read a complete IEEE 1451.4-2004 [bridge load cell](examples/README.md#bridge-load-cell).
@@ -161,7 +161,7 @@ editor exchange remain open.
   `UnsupportedContent`, `Malformed` and `LimitExceeded`.
 - Add internal Descriptor v1 and DecodedResult v1 with bounded sizing,
   inspection, decode and body encoding. Tests cover synthetic layouts
-  and the three reviewed sensor definitions.
+  and the five reviewed sensor definitions.
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
   for the register and page checksum. Reject empty checksum verification
   and overlapping multi-page transforms. Empty checksum generation returns zero.

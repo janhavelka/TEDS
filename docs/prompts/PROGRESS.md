@@ -188,6 +188,13 @@ installed selection and both full report digests.
 The 44 stage 25 handoffs retain producer revision `d09e40fd` and
 the original fixture digest. The report body is unchanged.
 Stage 67 reopened for the expanded sensor and consumer scope on 2026-12-27.
+The [local audit](../reports/prompt_67.md#five-sensor-codecs-phase-b-2026-12-27)
+at `1de8fbcd` covered 36 subjects, 40 exclusions, ten verified portions
+of blocked stages and 94 published sensor handoffs. The four review
+checks passed. Two concurrent reviews confirmed the worksheet and
+consumer boundaries. Corrected stale guide and inventory counts and
+retested 15 clients and three 93-member archives. Independent review
+of the integrated changes and clean acceptance remain pending.
 Remote CI stays deferred to promptset end and release gates remain open.
 
 ## External inputs
@@ -254,6 +261,12 @@ at `a11ccc3f` on 2026-12-27 reconfirmed internal access to all 14
 base editions and checked IEEE 1451.4-2004 Table 4, 6.5.1–2, Clause 7
 and A.5. All three TDL worksheets and the three package inventories
 matched phase c. Target links retain their prior scope.
+On 2026-12-27 at `1de8fbcd` the [five sensor review](../reports/prompt_67.md#resistance-and-divider-evidence)
+reopened all 14 for internal use. Rechecked IEEE 1451.4-2004 Tables
+A.9, A.17, A.22, B.6, B.19 and the A.5 listings for 32 and 39.
+Reproduced the stage 25 worksheet and retained earlier fixture scopes.
+The [local archive checks](../reports/prompt_67.md#five-sensor-package-trials)
+used PlatformIO 6.1.19 and ESP-IDF 6.1.1 without a new target build.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

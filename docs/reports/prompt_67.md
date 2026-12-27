@@ -4,15 +4,163 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | a11ccc3f3baf35a0bc31b0b852eaf8270e04deb1 |
+| Revision | 1de8fbcd8838556b0db70cc1c98a9c3b1931d285 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-27 for [resistance and divider records](prompt_25.md)
-and two new consumer builds. Prior results below keep their original scope.
+### Five sensor codecs, phase b, 2026-12-27
+
+**Local verdict at `1de8fbcd`.** All four [review checks](#consumer-checks-for-five-sensors)
+passed. The five IEEE 1451.4-2004 sensor APIs read and write single
+records through closure. Only these sensors have published handoffs.
+The [calibration](#field-and-array-checks) and [isolated user body](#isolated-branch-checks)
+checks retain their narrower scope. The inspector still stops before
+the first standard body. No new target, physical, editor, product or
+conformance claim. Remote CI is deferred to promptset end.
+
+The wrapper verified main equal to origin/main at 18:14:05. The title,
+three paths and saved inventory for the stage 25 closure match this
+commit. Receipt `20261227-181030-docs-44304` passed 7/7 over `3383c00a`.
+Clean acceptance `20261227-175633-acceptance-65812` passed 9/9 with
+43/43 Release tests at `3383c00a` only. The package checks below include
+the change log and example guide edits over `1de8fbcd`.
+
+Integrated review and clean acceptance remain pending.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_resistance_divider.cpp", "sha256": "16dfb867c95744218b4de920578020aa20a4a0fda2e36b46ecb472abdf20e13f"}
+}
+~~~
+
+#### Scope after stage 25
+
+Compared the 77 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and [28 requirements](../prompts/FULL_COVERAGE.md) with producer reports
+and current files. No alternative prerequisite applies. Rebuilt the
+proposed audit and template blocks outside the checkout in sequence
+order. `check_promptset.check_audit` and `check_evidence` passed.
+
+- **36 subjects.** Compared with the [last accepted scope](https://github.com/janhavelka/TEDS/blob/a9e27a1ca5eb97adb6b0bb19b41ee3e9cab610e5/docs/reports/prompt_67.md#accepted-scope),
+  only [4](prompt_4.md) changed and [25](prompt_25.md) joined. All
+  revisions are ancestors and all producer prompts match. Confirmed
+  21 nested references and 49 results across 35 files, including both
+  verified portions of each of 19–21, 24 and 35. Eleven results use
+  tests updated after their producer revision. Of those, only the stage 4
+  [inventory regression](../../tests/test_repository.py) changed since
+  the last audit. Its new digest and the D091 retest agree.
+- **94 published handoffs.** Matched both directions, original and
+  current fixture bytes and the [register](../../data/evidence.json).
+  Retained all 50 [earlier rows](#sensor-branch-and-field-checks) at
+  `f019370f`. The 44 additions keep `d09e40fd`. All eight descriptor
+  digests and 186 claim digests across 45 coverage entries matched.
+  The ten calibration handoffs remain unpublished.
+- **40 exclusions.** No reported evidence for 22, 26–34, 36–38,
+  40–42, 45–53, 58–59, 61–66, 68–73 or 77. Only 74–76 of 68–77
+  contribute. The [raw, Basic and storage limits](#claims-and-limits)
+  and [edition exclusions](prompt_55.md#edition-and-profile-exclusions)
+  stand. All 20 common topics lack codecs. The eleven planned sensors
+  are IDs 25–29, 34–38 and 43.
+
+Read all 16 [comparison paths](../prompts/SOURCE_MAP.md) at the pins
+and compared local origin/main refs. AT21CS11 `2cdf531c` and TMP1x2
+`9cd8afe8` matched. TMP11x `892a93e6` differed on the sequence, common
+rules, checker and version header. OneWireEEPROM `8838910d` differed
+on all three design documents. No driver or sibling code was adopted.
+
+#### Resistance and divider evidence
+
+Reopened all 14 available base publications for internal review with
+PyMuPDF 1.27.2.2. Confirmed IEEE 1451.4-2004 and the 14 December imprint,
+Tables A.9 pp. 151–152, A.17 p. 164, A.22 p. 170, A.5 pp. 207–215
+and 233–240, B.6 and B.19. All 184 physical endpoint units agreed
+with the [independent unit index](../../tests/fixtures/voltage-30-v1.json).
+Under A.2 and D026 nominal current is CAL on p. 215. Maximum current
+is ID. These roles grant no write permission. Corrections and IEEE
+21451-001-2017 remain unverified. Only original MIT fixtures are shared.
+
+| Record | Decode and fresh write for each physical code 0–45 | Bits through closure | Handoffs |
+| --- | --- | --- | ---: |
+| [32](../../src/Resistance32.h) | Four resistance precisions in ohms, each with mappings 0–3 | 241, 247, 259, 291 | 32 |
+| [39](../../src/Divider39.h) | Assigned full scale or two stored ratios in V/V, each with excitation 0–2 | 249, 289 | 12 |
+
+Repeated the [worksheet calculation](inputs/resistance-divider-v1.md#reproduction)
+before testing. Both fixture hashes, inverse values, absolute positions,
+closure and cuts matched for 2,162 ordinary images, 46 retained images
+and four invalid cases. The [shared caller](../../tests/test_resistance_divider.cpp)
+checks the field roles, scales, exclusions, signed zero, rollback and
+each definition alone, together and omitted. Undefined physical codes
+46–63 fail at 74. Divider excitation 3 survives unchanged export only.
+A stored 0–1 pair consumes 40 more bits than the assigned pair.
+
+Ran all eight `python -B tests/check_*_vectors.py` scripts separately.
+The earlier [sensor](#sensor-branch-and-field-checks) and
+[calibration](#field-and-array-checks) counts matched. Repeated the
+[three TDL worksheets and profile builds](#isolated-branch-checks).
+All 184 ID and 972 body cuts matched. Main, variant, pair and subset
+headers matched the stage 24 acceptance copies. The four clients passed
+32/741, 12/391, 2/24 and 1/9 rows/cuts against the unpacked host library.
+Human review of the literals and full record association remain open.
+
+#### Consumer checks for five sensors
+
+All four test files match the producer revisions below. Repeated the
+[adapter builds and commands](#local-consumer-and-archive-checks) on
+Windows. LLVM-MinGW 23.1.8 passed 36/36 on i686 Release with four-byte
+size checks and 36/36 on x86-64 Debug with ASan and UBSan. Ran the
+registered consumer command separately with GCC 15.1.0 and fresh work
+directories before and after the package documentation corrections.
+
+| Required result | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `834d1554` | PASS. [Storage replay](../../tests/test_storage_routes.cpp) agreed on RAM, file and simulated 128 and 512 byte regions at 64, 73 and 74 bits. Last-page damage withheld output. Replacement and cleanup faults prevented publication. Register mapping remains offline. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. [Inspector](../../tests/test_inspector.py), projection and the CLI replays below preserved original bytes and rejected unsupported editions. |
+| [packaging](prompt_56.md) `b286b7b8` | PASS. [Archive verification](../../tests/test_distribution.py), tamper tests, version probes and 15 [isolated clients](../../tests/consumers.cmake) with maps and defined symbols in trials `7d139c54` and `dfa3f857`. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. [Port comparison](../../tests/test_port.py) matched four prefix cases and four failure diagnostics. Replacement invalidated late results. The remote receiver uses copied facts only. |
+
+Added the 48 worksheet rows at physical code 12 to the [109 earlier images](#local-consumer-and-archive-checks).
+The unpacked inspector passed 4,396 calls. For logical and paged input
+all 314 inspections stopped at 74. All 314 cuts at 73 failed at 66.
+Ten other tags gave 3,140 refusals. All 314 exports matched. Flipping
+bits 74–79 preserved 157 logical prefixes. Corrupting the last page
+gave 157 checksum failures. Repeated the [782 user calls](#consumer-checks-with-the-compiler)
+including 138 exact exports and the 14-bit stop.
+
+The [consumer paths](../architecture.md#what-changes-together) still
+share one prefix reader. Capture adds ReadSource and StorageImage.
+Only the region client adds Region. Disabled and remote clients omit
+TEDS. Each typed client links one definition and shared traversal.
+The new records use SensorRecord and the same descriptor runtime.
+Found no duplicate parser, production catalogue or hidden chip dependency.
+
+#### Five sensor package trials
+
+Repeated the [package procedure](#local-distributions) with the guide
+and change log edits. All 93 members in each archive passed. Compared
+with the previous host package, the additions are two examples, two
+public headers, four definition files and PassiveFields.h. No removals.
+Host and PlatformIO bytes matched. Only the verified serialization
+of the component manifest differed. The isolated PlatformIO native
+client and all nine unpacked host examples passed. The Release build
+with tests off had no Python rule.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `ed41529837afea7931f989cdd16bd8864241c92879f37bb41d9ee6583787b733` |
+| PlatformIO Core 6.1.19 | `eccab14a2c411b55b83c20eed35f99e3b099019e09425bd8804c1c95b170de25` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `dc8a6a41216bddb6a495c83e58e61f07a6400c6ceb43c96122404d3eccc5c641` |
+
+The first PlatformIO run selected 6.2.0. Repeated it with the managed
+6.1.19 installation. Initial IDF activation failed on missing clangd
+runtime DLLs. Verified the cached archive against the SDK manifest and
+added its extracted bin directory to the process path before repacking.
+Rechecked symbols in the [16 earlier IDF links and Arduino S3 link](#distribution-retest).
+They retain their original scope. No target build of these packages.
+
+### Historical results through stage 24
 
 ### Local compiler acceptance, phase d, 2026-12-27
 
@@ -2672,6 +2820,49 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Five sensor review, phase b, 2026-12-27
+
+Two independent read-only reviews ran concurrently at `1de8fbcd`
+against the original prompts and changes since `a9e27a1c`. Neither
+found a codec, fixture or validator defect.
+
+- **Source and requirements.** The reviewer derived six layouts from
+  the listings using 60-digit decimal logarithms, binary32 packing
+  and LSB-first concatenation. All 2,208 images and four invalid
+  cases matched. The lead checked the [unit and role evidence](#resistance-and-divider-evidence)
+  and reproduced the worksheet by successive decimal steps and
+  independent extraction at absolute bit positions.
+- **Implementation and consumers.** Repeated the reviewer's two
+  single-definition callers against the unpacked GCC archive. For
+  every worksheet row, test every bit limit below the full length,
+  including zero. All 12,648 truncated reads preserved the entire result.
+  The opposite definition stopped at 74 in all 48 cases. For each
+  ordinary row, write at every limit from closure through 400 over
+  A5. All 6,488 writes cleared the user area and preserved higher bits.
+  Excitation 3 refused fresh writes. Checked both maps and symbols.
+- **Report validation.** Compared both complete [stage 25 reports](index.md#template-group-reports)
+  at `3383c00a` and `1de8fbcd`. Only the header status differs. On a
+  disposable tracked copy, both status and pin orders passed when
+  paired correctly. A stale order and duplicate row failed. Removing
+  the pair or appending one byte to both reports and updating both
+  index hashes invalidated 44 claims. Restored the inputs and ran
+  [check_inventories](../../tests/test_repository.py) successfully.
+
+Confirmed stale counts against both manifests, the shared source list,
+catalogue and client registrations. Corrected the [change log](../../CHANGELOG.md),
+[example guide](../../examples/README.md#resistance-and-divider),
+[tooling plan](../tooling-plan.md#archive-boundary), [scope](../teds-scope.md),
+[standards map](../standards-map.md) and [conformance limits](../standards-and-conformance.md).
+Saved the logical bytes from temporary copies of both examples.
+At 241 and 289 bits the raw inspector reported IDs 32 and 39 with
+167 and 215 uninspected bits. The [package trials](#five-sensor-package-trials),
+`python -B tests/test_host_runner.py`, `python -B scripts/generate_version.py --check`
+and Doxygen 1.13.2 with `tests/Doxyfile` and temporary output passed.
+Reread [67](../prompts/67_final-independent-audit.md) against the full diff.
+The first prompt check caught a missing verified portion for the
+unfinished audit. Added the shared caller digest. The repeat selected
+67. Repository validation and Git whitespace checks passed.
+
 ### Compiler review, phase d, 2026-12-27
 
 Two fresh read-only reviews ran in parallel on `a0875f01..a11ccc3f`.
@@ -3966,9 +4157,11 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local audit with the current [stage 25 report](prompt_25.md)
-and the expanded consumer checks. Rebuild the accepted scope and handoffs
-from the actual producer evidence. Keep remote CI deferred.
+Independently review the integrated phase b changes. Rebuild the
+[scope](#scope-after-stage-25) from producer reports, verify all 94
+handoffs and repeat the [four local checks](#consumer-checks-for-five-sensors)
+and archive comparisons. Require clean acceptance on committed inputs
+before publishing the audit blocks. Keep remote CI deferred.
 Keep broader sensor and calibration pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)
@@ -3984,7 +4177,9 @@ Recheck affected consumers in producer order. Use
   Template 40 inputs and retested the expanded [stage 4](prompt_4.md)
   inventory regression on 2026-12-27. The current review includes both
   domains and the updated stage 4 digest. Stage 10 identity and the
-  selected 30, 31 and 33 record paths now work. Recheck 43, 54, 55,
+  selected 30, 31, 32, 33 and 39 record paths now work. Stages 26–29
+  still need independent fixtures for 34–35, 36–38, 25/26/43 and
+  27–29 respectively. Recheck 43, 54, 55,
   57 and 60 when binding semantic fields, including warnings, exact
   handoffs and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
