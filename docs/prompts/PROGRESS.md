@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -198,7 +198,11 @@ The [integrated review](../reports/prompt_67.md#five-sensor-audit-phase-c-2026-1
 at `698d856c` reproduced all four results and the same scope and
 handoffs. Two fresh parallel reviews found no defect. Both adapter
 suites passed 36/36. All three unpacked distributions matched phase b.
-Stage 67 remains PARTIAL pending clean phase d acceptance.
+The [clean acceptance](../reports/prompt_67.md#five-sensor-acceptance-phase-d-2026-12-27)
+at `93a91ffb` passed all nine checks including 43/43 Release tests.
+Two independent reviews confirmed the local scope. All four minimum
+checks passed again. The 94 published handoffs cover sensors 30, 31,
+32, 33 and 39. Stage 67 is complete for this subset.
 Remote CI stays deferred to promptset end and release gates remain open.
 
 ## External inputs
@@ -275,6 +279,11 @@ The [phase c review](../reports/prompt_67.md#five-sensor-review-phase-c-2026-12-
 at `698d856c` on 2026-12-27 reconfirmed internal access to the same
 14 base editions, all 184 endpoint units in the two A.5 listings and
 the stage 25 worksheet for both directions. Earlier fixture scopes stand.
+On 2026-12-27 at `93a91ffb` the [acceptance review](../reports/prompt_67.md#five-sensor-review-phase-d-2026-12-27)
+reopened all 14 for internal review and reproduced the same worksheet.
+The [driver checks](../reports/prompt_67.md#driver-read-input) verified
+both original read profiles on the provider's fake bus. Retain the MIT
+notices. The TEDS binding, other capabilities and hardware remain open.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
@@ -313,7 +322,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | iso-mixed-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Paired 2004 and ISO captures |
 | mixed-vectors | YES | YES | YES | YES | stages=10,74,75,76,14,15,16,17,18,19,20,21,24,25 [Basic identity worksheet v1](../../tests/fixtures/basic-identity-v1.json), [derivation and scope](EVIDENCE.md#basic-identity-worksheet), [scalar worksheet v1](../../tests/fixtures/scalar-binding-v1.json), [scalar derivation and scope](../reports/inputs/scalar-binding-v1.md), [selector worksheet v1](../../tests/fixtures/selector-binding-v1.json), [selector derivation and scope](../reports/inputs/selector-binding-v1.md), [runtime worksheet v1](../../tests/fixtures/runtime-binding-v1.json), [runtime derivation and scope](../reports/inputs/runtime-binding-v1.md), [combined traversal v1](../reports/inputs/mixed-audit-v1.md), [bridge 33 worksheet v1](../../tests/fixtures/bridge-33-v1.json) (all 46 physical choices, three precisions and three bridge types, both directions, [reproduction](../../tests/check_bridge_vectors.py)), [current-loop worksheet v1](../../tests/fixtures/current-loop-31-v1.json) (46 physical choices, both spans, loop and external DC or bipolar DC, both directions, [reproduction](../../tests/check_current_loop_vectors.py)), [voltage worksheet v1](../../tests/fixtures/voltage-30-v1.json) (46 physical choices, four precisions, both couplings, unpowered and three supply types, both directions, [reproduction](../../tests/check_voltage_vectors.py)), [three-sensor audit v1](../../tests/fixtures/first-sensors-v1.json) (33, 31 and 30, both directions, 47 ordinary producer rows across all physical selections and an independently placed three-section record), [calibration table 40 worksheet v1](../../tests/fixtures/calibration-table-40-v1.json) (both domains and directions, counts 0, 1, 2, 4 and 127, isolated and after 30, [derivation](../reports/inputs/calibration-table-40-v1.md), [reproduction](../../tests/check_calibration_table_vectors.py)), [polynomial 41 worksheet v1](../../tests/fixtures/polynomial-41-v1.json) (both domains and directions, isolated and after 30, empty and unequal segments, counts through 255 and 127, [derivation and reproduction](../reports/inputs/polynomial-41-v1.md), [fixture check](../../tests/check_polynomial_vectors.py)), [frequency response 42 worksheet v1](../../tests/fixtures/frequency-response-42-v1.json) (both directions, counts 0, 1, 2, 3, 4 and 127, isolated and after 30, unaligned following 40, [derivation and reproduction](../reports/inputs/frequency-response-42-v1.md), [fixture check](../../tests/check_frequency_vectors.py)), [TDL branch worksheet v1](../../tests/fixtures/tdl-branches-v1.json) (stage 24, six MIT user sources, isolated IDs and bodies in both directions, 42 valid cases and four undefined selections, [rights, derivation and reproduction](../reports/inputs/tdl-branches-v1.md), rechecked at `a5371d3c` and `57b476d5`, human review pending), [resistance and divider worksheet v1](../../tests/fixtures/resistance-divider-v1.json) (stage 25, IDs 32 and 39, 46 physical choices each, four resistance precisions and mappings, fixed and stored ratios with three excitation types, both directions, [source access and reproduction](../reports/inputs/resistance-divider-v1.md), reproduced at `1c636cb3`, `3d2ffbe9`, `d09e40fd`, `88ab51a8`, `fd04dc7e` and `3383c00a`, [placement check](../../tests/check_resistance_divider_vectors.py)) |
 | node-list | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Independent multi-node image |
-| onewire-driver | UNKNOWN | UNKNOWN | UNKNOWN | — | Unconfirmed chip access revision |
+| onewire-driver | YES | YES | YES | — | 3085b322077fffb498471c98f0ff61a98af99f34 |
 | onewire-profile | YES | YES | YES | — | [Original contract documents only](../reports/prompt_39.md#comparison-sources), [MIT with notices](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) |
 | onewire-tag | UNKNOWN | UNKNOWN | UNKNOWN | — | No verified OneWireEEPROM release tag for bench firmware |
 | peer-at21cs11 | YES | YES | YES | — | [AT21CS11 MIT](https://github.com/janhavelka/AT21CS11/blob/7c940041a16d85d68128a1c33f4e931a13fc22d5/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
