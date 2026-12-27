@@ -2255,7 +2255,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "11a0a73d46f2cd005190b8841daf38cd81d35bfc593fb8be520540f9a9b828a3"
+      "review_sha256": "c331b06601ab1afd62d4c8874196568dbe2ec0128b772cf84e92b7974867988a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2272,7 +2272,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "08e34e901c95390bd2f25c3dd318489e66c6eed669048beab2965aa26cd6f343"
+      "review_sha256": "786ec24c732b60af6c50b60c829f6938315722815a6f0a9beb3f1bc9b81cca77"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3516,12 +3516,12 @@
         "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration and remote clients.",
         "expected": "Eleven clients run with only their selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "2a464ed764ecb7b768c7547e26c3870164ee08e5",
+        "revision": "2abb59c3b32997beaea62aa5038dadf6c2a4cbb8",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "fb883641ff012795967dea3b25e9673a947524b9eabf783cc61339880fe548f4"
+      "review_sha256": "6ba16da95b41d5ef3139647032c1f74a752a110f78604d29907e3368acbfdc50"
     },
     {
       "edition": "project",
@@ -3543,12 +3543,12 @@
         "input": "ESP-IDF example calling inspectExample on direct and page-backed logical bytes at 64, 73 and 74 bits.",
         "expected": "Link app_main with raw projection and bounded capture, without descriptor dispatch or a chip adapter.",
         "negative": "Link failure fails the build. No board exercised.",
-        "revision": "2a464ed764ecb7b768c7547e26c3870164ee08e5",
+        "revision": "2abb59c3b32997beaea62aa5038dadf6c2a4cbb8",
         "permission": "MIT",
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "eda5285260ba5e368b7dae4ee22c72b5a20638d0d8f16b747faeadd98ddf552b"
+      "review_sha256": "32b3f2c277414886ff516743a2c6a9098d851e1e480a8964719a511309bf2dd4"
     },
     {
       "edition": "project",
@@ -3570,12 +3570,12 @@
         "input": "Disposable dirty checkout",
         "expected": "Members and bytes match the allowlist.",
         "negative": "Reject altered, duplicate and unexpected files.",
-        "revision": "2a464ed764ecb7b768c7547e26c3870164ee08e5",
+        "revision": "2abb59c3b32997beaea62aa5038dadf6c2a4cbb8",
         "permission": "MIT",
         "test": "tests/test_distribution.py",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "c2e503c19be597a869bd3dc3f93e9098be2566409514177e2bc7d89e7eedd4aa"
+      "review_sha256": "4ff574a7921d0beb78140ed3e35038b6f67654fce18cce7f96337a2f6a1f4db5"
     }
   ]
 }

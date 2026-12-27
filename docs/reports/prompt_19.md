@@ -3,15 +3,32 @@
 | Field | Value |
 | --- | --- |
 | Stage | 19 |
-| Status | PARTIAL |
-| Revision | 2a464ed764ecb7b768c7547e26c3870164ee08e5 |
+| Status | BLOCKED |
+| Revision | 2abb59c3b32997beaea62aa5038dadf6c2a4cbb8 |
 | Outputs | `calibration-table-40` |
-| Checks | PASS |
+| Checks | BLOCKED |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
 
 ### Phase d acceptance
+
+**Local acceptance passed on 2026-12-27. Publication is blocked.**
+The wrapper verified main equal to origin/main at 01:05:11. The title
+and 14 paths of `2abb59c3b32997beaea62aa5038dadf6c2a4cbb8` match the
+checkpoint request. Native receipt `20261227-010436-native-59420`
+covered the working changes over `2a464ed`. Clean acceptance receipt
+`20261227-010513-acceptance-4304` covers the committed checkpoint.
+
+All nine checks passed with the Release configuration below. CTest
+passed 30/30 including the calibration caller, example and eleven-client
+consumer matrix. The offline Basic example reported 40 logical bytes
+and 84 free. Whitespace, prompt eligibility, repository validation,
+802 prompt regressions and the repository regressions passed.
+The [publication blocker](#next-action) affects both directions in
+both domains. These results cover the named commit only.
+
+### Earlier acceptance at 2a464ed
 
 PASS on 2026-12-27 at `2a464ed764ecb7b768c7547e26c3870164ee08e5`.
 The wrapper verified main equal to origin/main at 00:30:47. The seven
@@ -24,8 +41,7 @@ The wrapper deferred closure because the manifest and evidence register
 changed after that run. Receipt `20261227-005204-acceptance-29860`
 passed all nine checks again, including 30/30 native tests, on the
 proposed updates over the same commit with `clean_source=false`.
-Neither run covers this revised checkpoint. The PASS above applies to
-the tested code and the verified portions below. Phase d remains open.
+Neither run covered the subsequent register checkpoint at `2abb59c`.
 
 - MinGW GCC 15.1.0, CMake 4.0.1, Ninja 1.12.1 and Python 3.12.10.
   Used the [Release configuration](../prompts/VERIFICATION.md#native-code-and-consumers)
@@ -59,8 +75,8 @@ zero, both exclusions, omitted definitions and failure boundaries.
 The paired path uses internal traversal. The public API handles an
 isolated table. No sensor admission or exchange is established.
 
-Both `electrical` and `physical` passed decode and encode at the revision
-above. The [manifest](../../data/templates-1451-4-2004.json) stays partial
+Both `electrical` and `physical` passed decode and encode at `2abb59c`.
+The [manifest](../../data/templates-1451-4-2004.json) stays partial
 until the four rows can be published together. The two results below
 identify the native caller and the package test used for the target links.
 
@@ -72,6 +88,27 @@ identify the native caller and the package test used for the target links.
 ~~~
 
 ### Package and target checks
+
+**Retest at `2abb59c`, 2026-12-27.** Repeated the commands below
+using the updated README and change log. Both packers verified 75
+members and rejected the altered archives. The unpacked ESP-IDF
+component differed from the previous one only in those two documents.
+
+| Archive | SHA-256 at `2abb59c` |
+| --- | --- |
+| PlatformIO Core 6.1.19 | `4111bd496c1a040d539ce0d37a4fc26a721c5eb79bad583ad720d4b501c02659` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `cadb73a1ccd97e713dea9c5c0d6e5bed1ae6dc13f3a6976c14160f7380811b56` |
+
+The isolated PlatformIO native client passed with Core 6.1.19 and
+6.2.2. Core 6.1.19 linked the Arduino S3 client from the unpacked
+component with the same RAM and flash sizes as before. Rebuilt both
+ESP-IDF clients for all four targets. All eight binary sizes matched
+the table below. Target `nm` again found the definition and three
+calibration functions only in the table clients, and `inspectPrefixBits`
+only in the raw clients. No sensor definitions or chip driver linked.
+No firmware ran on hardware.
+
+#### Original checks at 2a464ed
 
 The [consumer matrix](../../tests/consumers.cmake) exercised eleven
 clients. The installed calibration example selected its own definition
@@ -300,8 +337,8 @@ prefix at `f019370`. All 16 comparison paths gave the phase c results.
 Compared the 75 unpacked component members with the tested commit,
 using the component manager's serialization for its manifest. Checked
 the eight saved binary sizes and the raw and calibration ELF symbols.
-The [package results](#package-and-target-checks) apply to `2a464ed`
-before the README and change log revisions.
+The original [package results](#package-and-target-checks) apply to
+`2a464ed` before the README and change log revisions.
 
 All 50 rows from the prior stage 67 scope still match the producers.
 In a disposable copy, replacing the verified portions in this partial
@@ -310,16 +347,40 @@ producer as unverified. Changing the report digest alone invalidated
 all four proposed register pins. Both domains remain explicit review
 gaps in the register until publication.
 
+### Independent review at 2abb59c, 2026-12-27
+
+Two fresh read-only reviews ran in parallel. The source reviewer
+independently packed the 20 images and 536 pairs and checked the count
+error, six cuts and six rounding rows. The caller reviewer checked
+workspace, failure publication, retained zero, omitted bodies, paired
+spans, consumer isolation and both verified portions. Neither found
+a codec or fixture defect.
+
+Reread the prompt and checked the integrated diff. Repeated both
+[worksheet commands](#phase-c-focused-checks), including all 1,472
+voltage combinations. Reconfirmed the base edition and cited pages
+with PyMuPDF 1.27.2.2. Corrections remain unverified. The binding,
+voltage prefix and tests used from stages 14 and 17 still match
+`f019370`. All 50 previously published rows still match their producers.
+
 ## Next action
 
-Verify the checkpoint commit and synchronization, then repeat clean
-acceptance and the worksheet checks. Publish both directions per domain
-with the implemented manifest entry and reviewed register pins in one
-checked update. The [prompt checker](../../scripts/check_promptset.py)
-requires a complete single-template producer for those rows. The
-[evidence checker](../../scripts/check_evidence.py) pins the full report
-in the register. A documentation-only completion cannot update those
-pins. The runner needs to support that joint metadata update.
+**BLOCKED on a wrapper-supported commit of the report and both JSON
+registers together.** The [prompt checker](../../scripts/check_promptset.py)
+requires a complete single-template producer to publish handoffs and
+requires the matching implemented [manifest](../../data/templates-1451-4-2004.json)
+entry in the same tree. The [evidence checker](../../scripts/check_evidence.py)
+pins the full report in [the register](../../data/evidence.json).
+On this revision a disposable partial report with the four rows again
+failed producer validation. Changing only the report digest invalidated
+both review gaps. The wrapper accepts only documentation at completion
+and classifies both JSON files as source.
+
+Resume when the wrapper can verify that joint update. Repeat clean
+acceptance on synchronized source, replay both worksheets, and publish
+the electrical and physical decode and encode rows with the reviewed
+implementation paths and refreshed pins. Recheck the repository and
+promptset before advancing any consumer that needs these rows.
 
 Reopened [67](prompt_67.md) for a local review of the verified portions
 and consumers. [22](../prompts/22_audit-calibration.md) owns wider sensor
