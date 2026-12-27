@@ -89,8 +89,10 @@ Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
 subset. On 2026-12-27 the [local review](../reports/prompt_67.md#calibration-and-consumers)
 at `3ddef724` included both [Template 40 portions](../reports/prompt_19.md#template-handoffs),
-all 50 published sensor rows and eleven host clients. Independent review
-of the integrated checkpoint and clean acceptance remain open.
+all 50 published sensor rows and eleven host clients. The [independent
+review](../reports/prompt_67.md#calibration-review-phase-c-2026-12-27)
+at `dfa58b60` clarified failed capture and prefix results. Clean
+acceptance of the phase c changes remains open.
 Stage 19 passed clean local acceptance at `2abb59c3`. Its four handoffs
 need a [joint report and register update](../reports/prompt_19.md#next-action)
 that the wrapper cannot currently commit at closure.
@@ -119,7 +121,8 @@ and [selector framing review](../reports/prompt_67.md#selector-framing-review-ph
 rechecked access to all 11 listed IEEE and ISO base editions on 2026-12-26.
 On 2026-12-27 [stage 67](../reports/prompt_67.md#calibration-and-consumers)
 verified access again for all 11 and the three available companion
-publications. IEEE 21451-001-2017 remains unavailable for review.
+publications, including a [phase c recheck](../reports/prompt_67.md#calibration-review-phase-c-2026-12-27)
+at `dfa58b60`. IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
 Use the [source map](SOURCE_MAP.md) pins for peer API, tooling and profile

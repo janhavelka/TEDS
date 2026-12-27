@@ -4,12 +4,52 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 3ddef724225180adbcb39573e2abdc887fa4ed40 |
+| Revision | dfa58b60af8217b6b1c9e1adbaba707b708a687a |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Integrated checkpoint, phase c, 2026-12-27
+
+**Local verdict at `dfa58b60` — the four [prerequisite checks](#local-checks-by-prerequisite)
+passed.** The wrapper checked the six phase b files on `3ddef724`
+(`20261227-013847-native-6716`, 8/8 including 30 native tests), committed
+them and verified main equal to origin/main at `dfa58b60`. Clean acceptance
+of the phase c changes is pending.
+
+Regenerated the [scope](#scope-reconciliation) from current producer
+reports. All 31 subjects, 42 passing results, 45 exclusions and 50
+sensor handoffs matched phase b. This includes both verified portions
+of [19](prompt_19.md) and both of [35](prompt_35.md). The four
+Template 40 handoffs remain unpublished.
+Rechecked the 16 peer files and licences at the same pins. The local
+differences and the missing two-profile driver evidence are unchanged.
+
+Repeated the five [worksheets](#template-40-field-checks), the 256-record
+caller and the 1,876 CLI cases. Reused the GCC Release adapter build
+with unchanged code and tests. The [focused CTest command](#local-distributions)
+passed 12/12 before and after the [example clarification](../../examples/README.md#calibration-table),
+including all eleven external clients. The four primary test files
+still match stages 44, 55, 56 and 60. Since 56 the [client matrix](../../tests/consumers.cmake)
+added the remote receiver and four isolated definitions.
+
+Repeated all three [package commands](#local-distributions) with the
+phase c edit. Each verified 75 members and the negative cases. The
+isolated PlatformIO native client passed. Compared with phase b's
+second host and component trees, only `examples/README.md` changed.
+
+| Archive with phase c example guide | SHA-256 |
+| --- | --- |
+| Host | `71803eb18b15128729114f851a7813e2a1fae95a8e9d2a087e9b69a169a23c46` |
+| PlatformIO | `8a85c8b2d4a051adda572b280686d06cfc7be51366af4e8c7f74dd6089463ea8` |
+| ESP-IDF | `94dfbb2cd01daf86f6cb5f2ac198366b43d87703e019d8b4e82f8cf96f766856` |
+
+Rechecked defined symbols in all nine saved ELFs. Target builds cover
+only the first component at `3ddef724`. No new target, physical or
+editor result. Remote CI is deferred by the owner. Stages 71 and 61
+remain open.
 
 ### Calibration and consumers
 
@@ -108,7 +148,7 @@ Repeated `python -B tests/check_NAME_vectors.py` for `basic`, `bridge`,
 
 | Required check and producer revision | Retest at `3ddef724` |
 | --- | --- |
-| [storage-verdict](prompt_44.md) at `834d1554` | PASS. [Routes](../../tests/test_storage_routes.cpp) compared file, memory and simulated captures at 128 and 512 bytes. A damaged final page withheld output even for a short prefix. Replacement and cleanup faults in the region suite invalidated the view. Application register mapping remains offline. |
+| [storage-verdict](prompt_44.md) at `834d1554` | PASS. [Routes](../../tests/test_storage_routes.cpp) compared file, memory and simulated captures at 128 and 512 bytes. A damaged final page withheld output even for a short prefix. Replacement or cleanup failure prevented publication. The previous capture remained unchanged and stale. Application register mapping remains offline. |
 | [edition-verdict](prompt_55.md) at `06515c79` | PASS. [Inspector](../../tests/test_inspector.py) and projection tests plus 1,876 separate CLI checks below. No ISO inference or semantic table output. |
 | [packaging](prompt_56.md) at `b286b7b8` | PASS. [Archive negatives](../../tests/test_distribution.py) and [eleven external clients](../../tests/consumers.cmake) including the installed calibration client. See link boundaries below. |
 | [consumer-handoff](prompt_60.md) at `f95408aa` | PASS. [Port comparison](../../tests/test_port.py) matched four prefix results and four mapping diagnostics. Rechecked absent, stale and replaced observations. Only copied facts reach the standalone remote receiver. |
@@ -1598,6 +1638,39 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Calibration review, phase c, 2026-12-27
+
+Two fresh independent read-only reviews ran in parallel on the six-file
+diff `3ddef724..dfa58b60`.
+
+- The source reviewer checked the 2004 definitions, field roles, units,
+  exclusions, descriptor digests and evidence rows. Independent packing
+  reproduced 20 images, 536 pairs, six rounding cases and the example.
+  The lead reopened all 14 available publications, rechecked the
+  [2004 locators](#template-40-field-checks) and verified the four digests.
+  Unpacking each worksheet image by integer shifts confirmed the 64-
+  and 220-bit prefixes, the pairs and closure. Corrections remain unverified.
+- The consumer reviewer checked the public limits, failure paths,
+  unknown content, link maps and package boundaries. Confirmed one
+  ambiguity in the storage verdict against [Owner::capture](../../adapters/onewire/src/Region.cpp)
+  and the [region tests](../../tests/test_region.cpp). A failed refresh
+  leaves the prior capture in place. The caller must treat it as stale.
+  Corrected the verdict and repeated the fault tests.
+
+The reviewer's exit codes at 73, 74 and 159 bits also prompted a check
+of the [inspector](../../examples/host/inspect.cpp). The first probe
+incorrectly expected `partial` to clear at 74. That flag describes the
+prefix operation. For this ID, remaining bits set `unsupportedContent`.
+Clarified the example and repeated all 94 limits from 66 through 159.
+Limits 66–73 gave exit 3 at bit 66, 74 gave exit 0 and 75–159 gave
+exit 4. Flipping each bit from 74 through 158 individually at full
+length left the prefix and exit 4 unchanged in all 85 cases.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the full
+diff. No production change or invalidated consumer evidence.
+`git diff --check 3ddef724` passed. `python scripts/check_promptset.py --next`
+validated 77 stages and selected 67.
+
 ### Calibration review, phase b, 2026-12-27
 
 Two independent read-only reviews ran in parallel on `3ddef724` before
@@ -2317,10 +2390,10 @@ do not cover every such input.
 
 ## Next action
 
-Review this checkpoint independently against [67](../prompts/67_final-independent-audit.md)
-and repeat affected checks. Before completion require clean wrapper
-acceptance on the synchronized revision. Rebuild the 31 subject and
-four result references, 45 exclusions and 50 handoffs from that tree.
+In phase d verify clean wrapper acceptance on the synchronized phase c
+commit. Regenerate the 31 subject and four result references, 45
+exclusions and 50 handoffs from that tree. At closure replace the
+verified portion with the [audit scope and handoffs](index.md#audit-scope).
 Keep stage 19 blocked until its [joint publication](prompt_19.md#next-action).
 When published, recheck all four calibration rows and refresh this audit.
 

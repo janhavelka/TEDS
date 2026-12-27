@@ -42,10 +42,12 @@ d2 c4 f9 16 b5 3a b5 94 a0 14 00 00 00 09 bd a7 7f bc a0 77
 
 With `--layout logical --edition Ieee1451_4_2004 --bits 159 --synthetic`,
 the [offline inspector](#offline-inspector) reports ID 40, stops at bit 74
-and leaves 85 bits uninspected. Exit 4 means the inspection is partial.
-Use `decodeCalibration40` to check the table itself. The public decoder
-expects the table first after Basic. A voltage record followed by a table
-starts with ID 30 and requires both definitions in the internal traversal.
+and leaves 85 bits uninspected. Those remaining bits cause exit 4.
+With `--bits 74` the prefix consumes the entire selection and exits 0.
+Both results report `partial: true`. Use `decodeCalibration40` to check
+the table itself. The public decoder expects the table first after Basic.
+A voltage record followed by a table starts with ID 30 and requires both
+definitions in the internal traversal.
 
 Ask [calibration40WorkspaceBytes](../include/TEDS/Calibration40.h) for the
 workspace needed for your point limit. Keep this array separate from the
