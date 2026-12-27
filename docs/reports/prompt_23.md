@@ -3,24 +3,59 @@
 | Field | Value |
 | --- | --- |
 | Stage | 23 |
-| Status | PARTIAL |
-| Revision | 80aca1ad72abbc43b39c595cc7e5bf3cbd01a55f |
+| Status | COMPLETE |
+| Revision | 0e509731ff5d4cdef2e3b5cd6ffac619d987cb67 |
 | Outputs | `tdl-parser` |
-| Checks | NOT RUN |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase d acceptance
+
+On 2026-12-27 the [offline parser](../../scripts/tdl.py) passed local
+acceptance for the [documented user subset](../tdl.md). The phase c
+commit matches the requested title and six paths. The wrapper verified
+main equal to origin/main at 07:30:44. Native receipt
+`20261227-073011-native-61868` passed 8/8 on edits over `80aca1ad`,
+including 35/35 CTest. Its saved inventory index matches `0e509731`.
+
+Acceptance receipt `20261227-073046-acceptance-59348` records
+`clean_source=true` on the full revision above. All nine checks passed.
+
+- Git whitespace, Release configure and build, and 35/35 CTest
+  including `teds_tdl`. The wrapper used CMake and CTest 4.0.1,
+  Ninja 1.12.1, MinGW GCC 15.1.0, C++17 and the native
+  [warning flags](../../.github/workflows/ci.yml). The offline Basic
+  example reported 40 logical bytes and 84 free.
+- CPython 3.12.10 passed `scripts/check_promptset.py --next`,
+  `scripts/check_repository.py`, all 802 checks in
+  `scripts/test_check_promptset.py` and `tests/test_repository.py`.
+
+Separately, `python -B tests/test_host_runner.py` and all 21 tests in
+`python -B tests/test_tdl.py -v` passed. Reproduced the [user worksheet](inputs/tdl-user-v1.md#reproduction),
+[control worksheet](inputs/tdl-controls-v1.md#failures-and-reproduction)
+and [example](../tdl.md). Both fixture digests, all 28 rejection anchors
+and all seven bit counts matched. The example
+printed `5 Loom 1` and `9 Reed 5`. The [stage 9](prompt_9.md) rules
+still match their verified digest at `b7ec2e8e`.
+
+~~~verified-portions
+{
+  "tdl-files": {"result": "PASS", "path": "tests/test_tdl.py", "sha256": "0979ff4d51030b957e7939d1c3689cdcba5f1d18c651b188bcc716ff39dc80eb"}
+}
+~~~
+
 ### Phase c checkpoint, 2026-12-27
 
 Reviewed all 14 paths from `d5310af677a47726765597548468fdc3b917c38b`
-through the revision above. The second commit matches the requested
-title and 12 paths. The wrapper verified main equal to origin/main at
+through `80aca1ad72abbc43b39c595cc7e5bf3cbd01a55f`. The second commit
+matches the requested title and 12 paths. The wrapper verified main equal to origin/main at
 07:16:06. Native receipt `20261227-071531-native-56636` passed eight
 checks on edits over `3dd6537e`. Its saved inventory index matches
 `80aca1ad`. Release CTest passed 35/35 including `teds_tdl`.
 That run predates the [review fixes](#phase-c-independent-review).
-Clean acceptance of the repaired parser has not run.
+Clean acceptance of the repaired parser was pending at this checkpoint.
 
 Rechecked [stage 9](prompt_9.md) against `b7ec2e8e` and repeated the
 read-only [peer comparisons](../prompts/SOURCE_MAP.md). The paths and
@@ -53,12 +88,6 @@ checks passed on the working changes over `80aca1ad`.
   and `python -B scripts/check_promptset.py --next` passed. The
   candidate remains 23. The wrapper owns the new native run, commit
   and synchronization.
-
-~~~verified-portions
-{
-  "tdl-files": {"result": "PASS", "path": "tests/test_tdl.py", "sha256": "0979ff4d51030b957e7939d1c3689cdcba5f1d18c651b188bcc716ff39dc80eb"}
-}
-~~~
 
 ### Phase b controls and units, 2026-12-27
 
@@ -163,6 +192,20 @@ parser stays outside the core and both D055 package lists.
 
 ## Review
 
+### Phase d verification
+
+Reread [prompt 23](../prompts/23_tdl-parser.md) and checked the committed
+repair against the parallel reviews and fresh retest below. PyMuPDF
+1.27.2.2 confirmed the IEEE 1451.4-2004 cover and imprint, Clause 7
+pp. 22–55 including 7.3.1 and Table 16, and the A.5 nesting and empty
+cases cited by D085 and D088. C.1–2 and D.1 remain informative.
+
+All 1,152 checks across every capitalization of Abstract and Default
+passed for type, array and prefixed property names. Repeated the phase c
+sweeps on the accepted revision. All 2,337 cuts and 20,547 byte mutations
+raised bounded diagnostics. All 96 selector and 521 power checks matched.
+Closure changes only this report, its index and the progress ledger.
+
 ### Phase c independent review
 
 Two independent read-only reviews ran in parallel on `d5310af6..80aca1ad`.
@@ -249,15 +292,16 @@ review under [COMMON](../prompts/COMMON.md) and retained its previous
 
 ## Next action
 
-Phase d should verify the repair commit, sync and wrapper receipts.
-Require clean local acceptance on that committed source including
-`teds_tdl`. Repeat both worksheet recipes and the [schema 2](../tdl.md)
-example. Keep the stage partial if a source repair needs new acceptance.
+The next local [stage 67 review](prompt_67.md) must include this parser.
+The [stage 24 compiler](../prompts/24_tdl-compiler.md) can consume
+[schema 2](../tdl.md#contract) after whole-graph validation. Its
+`mixed-vectors` gate still needs independent branch expectations.
+Verify the permitted definitions and output rights separately for that stage.
+
 Only the documented user subset has evidence. Other scalar types,
 alignment, display formats, executable control functions and third-party
 definitions have no support claim. Before extending the subset, follow
 the [input procedure](../prompts/EVIDENCE.md#preparing-missing-inputs).
-Stage 24 still requires its own independent vectors and compiler review.
 
 Before any kit use obtain the specific revision and terms, register
 its digest and resolve disputed fields. The owner deferred remote CI
