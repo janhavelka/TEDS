@@ -127,6 +127,9 @@ Basic, Template 40 and closure. Use `measureCalibration40` before
 and its capacity. [The example](../examples/host/calibration.cpp) uses
 the workspace size query for two points. The summary and the populated
 points outlive the workspace. Keep the original bytes for exact export.
+Before reading the points, the writer checks that staging and destination
+cover the requested bit limit and that the limit allows the full
+`85 + 37n` bits through closure. See the [short writes](../examples/README.md#calibration-table).
 
 Table A.18, A.5 p. 241 and B.5.2.1 define two directions. Electrical
 domain (0) means position in the electrical span and deviation in the

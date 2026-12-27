@@ -4,18 +4,232 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 54a22d54b1b09050cd5078d4bee83eac644abb3c |
+| Revision | fd87b4fa9dd60c995967aa1b2cc96612cb4b1d48 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
 
-Reopened on 2026-12-27 for [Template 42](prompt_21.md#phase-d-acceptance).
+### Frequency response and calibration audit
+
+**Local verdict, phase b, 2026-12-27.** The four review checks passed
+on the working changes over `fd87b4fa`. IEEE 1451.4-2004 coverage now
+includes measuring, writing and reading an isolated [frequency response](prompt_21.md)
+as well as tables and polynomials. Fixed premature point reads in the
+table writer. The inspector and port still expose raw prefixes. Only
+internal tests join these calibrations to a sensor. All ten calibration
+handoffs remain unpublished. Clean acceptance of the repair is pending.
+Remote CI is deferred to promptset end.
+
+The wrapper synchronized the requested eleven files at `fd87b4fa`.
+Receipt `20261227-052921-native-60688` passed eight checks including
+34 tests on the stage 21 edits over `6e87af23`. Clean acceptance
+`20261227-051648-acceptance-62064` covers `6e87af23` only. Neither
+receipt tests this repair.
+
+#### Scope reconciliation for Template 42
+
+Checked the 77 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md),
+reports and [28 requirements](../requirements.md). No alternative or
+template prerequisite applies to 67. Rebuilt the proposed scope outside
+the checkout and validated it with `check_promptset.check_audit`. The
+checker requires the scope and handoff blocks at completion.
+
+- **33 subjects.** Compared revisions, original prompts, report hashes,
+  21 nested references and 46 passing results across 32 files. The
+  29 complete subjects are unchanged from the [prior scope](https://github.com/janhavelka/TEDS/blob/6e87af233369bd57888918e74a9453d4e5a14811/docs/reports/prompt_67.md#accepted-scope).
+  Retained raw dumps and logical images for [35](prompt_35.md) at
+  `1ba5b793`. Checked both `mixed-vectors` and `target-sdk` for
+  [19](prompt_19.md#writer-capacity-retest) with the repair over
+  `fd87b4fa`, [20](prompt_20.md) at `8a95a4a1` and [21](prompt_21.md)
+  at `6e87af23`. Those four stages remain blocked.
+- **50 published handoffs.** Matched fixtures at the producer revision
+  and in the checkout, both directions, [18](prompt_18.md) and the
+  [register](../../data/evidence.json). The 16 voltage, six current and
+  three bridge branches at `f019370f` are unchanged. Recomputed all six
+  descriptor hashes. The 144 claims comprise 23 regressions, three
+  builds, 50 members, 64 gaps and four companion exclusions. Only the
+  two Template 40 review pins changed.
+- **43 exclusions.** No results for stages 22–34, 36–38, 40–42,
+  45–53, 58–59, 61–66, 68–73 or 77. Of the added stages, only
+  74–76 supplied evidence. Apply the [requirements matrix](#claims-and-limits)
+  and [sensor results](#sensor-branch-and-field-checks) with the counts
+  and R006/R008 scope here. Template IDs 25–29, 32, 34–39 and 43
+  have no codec result. Other editions, association, edits, TDL,
+  products, physical interfaces and release remain [open](#next-action).
+
+#### Table writer repair
+
+[Stage 19](../prompts/19_calibration-table-40.md) requires capacity
+checks before indexing. At `fd87b4fa`, changing only the last deviation
+from 2% to 3% changed workspace bytes on **every** short write tested.
+For each count n from 1 through 127, cut at every bit of the last pair
+and the three closure bits. That gave 4,699 short-array and 381
+short-closure comparisons. The destination stayed intact. The new
+[regression](../../tests/test_calibration_table_40.cpp) failed against
+the original Release archive on its workspace sentinel.
+
+The [writer](../../src/Calibration40.cpp) now sends only domain and
+count to the traversal if a buffer or the array extent is short. If
+only closure is short, excluded coordinates in scratch let the framing
+writer diagnose the missing selector or final bit without touching
+the caller's points. The existing descriptor owns widths and errors.
+No wire, workspace size or successful conversion change.
+
+Recompiled the writer and callers with GCC 15.1.0, C++17, `-O2`,
+the workflow warnings and no exceptions or RTTI. Linked the changed
+object ahead of the wrapper's core archive. All 5,080 comparisons now
+agree with unchanged destinations and exact offsets and indices.
+Passed all three calibration callers. In the unpacked [example](../../examples/README.md#calibration-table)
+the 155-bit and 158-bit writes failed at bits 135 and 158, indices
+4 and 9. The 159-bit write decoded to 99.99927% and −0.0200%.
+
+#### Field and array checks
+
+Verified identifiers for 14 available publications using PyMuPDF
+1.27.2.2 under internal review permission. IEEE 21451-001-2017 and
+correction sets remain unverified. For IEEE 1451.4-2004 checked 7.3.4
+p. 29, 7.4.4–7, Tables A.18–20 pp. 165–166, A.5 pp. 241–242,
+B.5.2 and B.5.3.12 pp. 281–282. Applied D026 and D084–086.
+
+Repeated `python -B tests/check_NAME_vectors.py` for basic, bridge,
+current_loop, voltage, calibration_table, polynomial and frequency
+with CPython 3.12.10. Passed 32 letter codes, 414, 276 and 1,472
+sensor combinations, 20 table images, 28 polynomial images and six
+large cases. Both domains of 40 and 41 retain the [table](#template-40-field-checks)
+and [polynomial](#array-and-field-reproduction) limits. Replayed the
+[frequency worksheet](inputs/frequency-response-42-v1.md) using integer
+placement and rational bounds. Matched its frozen hash, 12 images,
+274 pair occurrences, 308 cuts, 11 rounding cases and damaged count.
+
+- The isolated record needs `84 + 36n` bits. Count 127 is valid.
+  Zero survives retained export and is unusable for fresh writes.
+  Frequency uses 15 bits with ratio 1.00043, amplitude uses 21 bits
+  with signed deviation in steps of 0.0001 percentage point. Exclude
+  32767 and 2097151 independently. Preserve order. No phase field.
+  Code 32766 gives 1311066.716717255 Hz with the exact decimal ratio
+  and 1311066.716714268 Hz with the binary64 ratio.
+- Replayed 98,298 public frequency writes at each adjacent midpoint and
+  its neighbors. All matched extended-precision distance comparisons,
+  including 16,427 even ties. Checked the amplitude conversion at the
+  midpoint and both neighbors of all 2,097,150 adjacent numeric pairs.
+- Repeated the [array cuts](prompt_21.md#review) on read and write.
+  Counts 1, 2, 4 and 127 gave 15,008 cuts beginning at 82 for 40,
+  103 for single-segment 41 and 81 for 42. Counts 1, 3, 17, 126 and
+  127 gave 30,688 cuts using a second polynomial segment at 162.
+  Matched fields, offsets, caps and unchanged destinations.
+- [Internal traversal](../../tests/test_frequency_42.cpp) placed 42
+  after the `zero-ten-none` Template 30 at bit 220. Its four points
+  start at 237. Template 40 follows at 381, its body at 391 and closure
+  at 436 of 439 bits. The separate five-point request leaves only three
+  bits at 381. Omitted bodies stop at their start. Also tested 128
+  synthetic 42 then 40 chains and 256 omissions. Opaque suffixes
+  retained their original span. No association or correction follows.
+
+#### Consumer paths after the repair
+
+The four [minimum checks](../prompts/SEQUENCE.json) keep their
+previous test digests. Inspected the producer reports, callers and
+current artifacts against each reviewed revision.
+
+| Check | Local evidence |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `834d1554` | PASS. [Routes](../../tests/test_storage_routes.cpp) compared file, memory and simulated owners at 128 and 512 bytes, including last-page damage. Region tests exercised replacement and cleanup failure. Register mapping remains offline. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. [Inspector](../../tests/test_inspector.py), projection and 3,052 CLI calls below. No edition inference. |
+| [packaging](prompt_56.md) `b286b7b8` | PASS. [Archive checks](../../tests/test_distribution.py), install, version probes and [thirteen clients](../../tests/consumers.cmake) in trial `2efea469`. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. [Port comparison](../../tests/test_port.py) matched four prefix cases and four mapping diagnostics. Stale generations stay unusable. Only copied facts reach the standalone receiver. |
+
+Repeated the [CLI procedure](#local-checks-by-prerequisite) with the
+unchanged inspector from the wrapper build. Used 47 sensor, 20 table,
+28 polynomial and 12 frequency images plus the chain and the damaged
+count. All 218 logical and paged calls stopped at 74. Flipping bits
+74–79 with XOR on all 109 logical inputs kept that result. A prefix
+cannot distinguish the damaged count. All 218 cuts at bit 73 failed
+at 66. Ten other edition tags gave 2,180 refusals. All 218 exports
+matched and all 109 last-page corruptions failed integrity checks.
+
+Checked the [substitutions](../architecture.md#what-changes-together)
+in GCC Release maps and defined symbols. Minimal inspection links
+Prefix, BasicTEDS and BitStream. Capture adds ReadSource and
+StorageImage. Region appears only on the optional route. Each typed
+client selects one definition with the same BasicIdentity, Descriptor,
+Scalar, ScalarBinding, Sections and SelectorBinding objects. Disabled
+and remote clients link no TEDS objects. No copied parser, duplicate
+production table or implicit driver dependency found.
+
+Read all 16 [peer paths](../prompts/SOURCE_MAP.md) and MIT notices at
+the pins. Compared with local tracking refs. AT21CS11 `2cdf531c` and
+TMP1x2 `9cd8afe8` match the mapped files. All four TMP11x files at
+`892a93e6` and three OneWireEEPROM documents at `8de5e9d5` differ.
+Ignored the TMP11x working change. Local OneWireEEPROM `737453e0`
+includes DS2431 work under review. No reviewed two-profile driver
+and matching capability tests were supplied.
+
+#### Distribution retest
+
+Repeated the [package procedure](#local-distributions) on the working
+tree. The host, PlatformIO and ESP-IDF trials verified 84 members
+each and rejected altered archives. Compared the unpacked host tree
+to the checkout and the component, accounting for manifest serialization.
+Only the change log, example guide and public header and implementation
+of Calibration40 changed from the [stage 21 component](prompt_21.md#package-and-target-checks).
+The three unpacked host examples passed at 159, 243 and 156 bits for
+40, 41 and 42 respectively.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `35803d34a4661da1546c4c29c2368586f169a8dcbb3da6626dd2b09c62616323` |
+| PlatformIO Core 6.1.19 | `d79a317783870e4fa6a72d5711017b72bbdee64e9fc6fa9269e60fbd1eab305b` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `2f61b1881d3bd64522fff14bc0ccfea7bfc9b57f29afd76b90e2ee748c57cd9c` |
+
+The shared platform lock was unwritable. Using the build-local platform
+and package cache, the isolated native client passed and the unpacked
+Arduino S3 client linked with platform 55.3.311 and framework 3.3.11
+(21,584 RAM and 282,105 flash bytes). SDK activation initially lacked
+a runnable clangd. Verified the cached archive against the SDK checksum
+and put its executable and runtime DLLs on the process path outside
+the SDK tree. Repeated activation and component packing successfully.
+
+Verified ESP-IDF `051e4c4eb20346e043cdd47bc388fde75ff8af63`, GNU
+15.2.0, the target and the unpacked component path in each build.
+Used the [previous link procedure](#package-reproduction) with the
+same `checkRecord` wrapper for each calibration example.
+
+| Target | Raw bytes | Table bytes | Polynomial bytes | Frequency bytes |
+| --- | ---: | ---: | ---: | ---: |
+| ESP32-S2 | 124704 | 158080 | 159184 | 157760 |
+| ESP32-S3 | 153360 | 187200 | 188304 | 186864 |
+| ESP32-P4 | 170272 | 209456 | 211616 | 208768 |
+| ESP32-S31 | 153008 | 190096 | 192192 | 189440 |
+
+Saved each IDF binary, map and ELF. Target `nm -C --defined-only`
+on the 16 ELFs and Arduino S3 found the prefix and paged reader
+only in raw clients. Each typed client linked its own definition,
+workspace query, measure, encode and decode. No sensor definitions or
+OneWireEEPROM linked. No firmware ran.
+
+LLVM-MinGW Clang 23.1.8 passed 29/29 on both i686 Release and
+x86-64 Debug with ASan and UBSan, adapter enabled, examples off.
+Used the [stage 14 flags](prompt_14.md#local-reproduction) and
+`ctest --output-on-failure --no-tests=error -E teds_consumers`.
+Seven initial i686 launches failed with the wrong runtime on PATH.
+Confirmed the libc++ import and put the i686 DLL directory first.
+Both full selections passed again after the fix. Tested consumers
+separately with GCC. Doxygen 1.13.2, `python -B tests/test_host_runner.py`
+and `python -B scripts/generate_version.py --check` passed.
+
+~~~verified-portions
+{
+  "target-sdk": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"}
+}
+~~~
+
+### Historical results through Template 41
+
 The [previous scope and 50 handoffs](https://github.com/janhavelka/TEDS/blob/6e87af233369bd57888918e74a9453d4e5a14811/docs/reports/prompt_67.md#accepted-scope)
 cover the subset tested at `54a22d54`. The results below retain their
-original dates and revisions. The next local review must include the
-two verified portions from stage 21 and the shared array checks.
+original dates and revisions.
 
 ### Polynomial and table acceptance
 
@@ -1911,6 +2125,30 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Frequency response review, phase b, 2026-12-27
+
+Two concurrent independent read-only reviews covered `fd87b4fa`.
+The source reviewer reproduced 20 table, 28 polynomial and 12
+frequency images, six large polynomial digests, 137 frequency pairs
+and 11 rounding cases. Confirmed the unaligned chain and all eight
+blocked-stage portions. The caller reviewer checked consumer boundaries,
+package contents and symbols and found the [premature reads](#table-writer-repair).
+Reproduced them before changing the writer. The source findings concern
+wire values and are consistent with this failure on short destinations.
+
+Two fresh concurrent reviews covered the repair over the same base.
+The source reviewer confirmed 536 table pairs and the extent arithmetic.
+The caller reviewer tested both domains and counts 1–127 with signaling
+NaNs. Repeated that probe against the unpacked host library. All 624,332
+calls passed. Every insufficient bit limit, short buffer, missing workspace
+and oversized limit preserved the destination without raising
+`FE_INVALID`. Full capacity exposed `NonFinite` and raised the flag
+on this host. Confirmed the backing-buffer diagnostic in
+[SelectorBinding.cpp](../../src/SelectorBinding.cpp) and clarified
+the [change log](../../CHANGELOG.md). Refreshed the stage 19 test and
+review pins. Earlier package and acceptance results keep their original
+scope. No stage 61 verdict exists to carry forward.
+
 ### Polynomial and table review, phase d, 2026-12-27
 
 Two fresh independent read-only reviews ran in parallel on
@@ -2795,10 +3033,12 @@ do not cover every such input.
 
 ## Next action
 
-Review the [Template 42 results](prompt_21.md#template-handoffs) with
-the 40 and 41 array diagnostics, the following unaligned section, all
-thirteen host clients and the 84-file distributions. Retest the affected
-consumers and the omitted definitions. Keep broader pairing with 22.
+Verify the synchronized repair and its native receipt. Independently
+review the integrated diff, repeat the table failure cases, confirm the
+committed stage 19 caller digest and rebuild the scope including the
+[Template 42 portions](prompt_21.md#template-handoffs). Check the
+package inputs against the tested archives. Require clean local
+acceptance on committed source before closing. Keep broader pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)
 still need joint publication of each report, manifest and register.

@@ -113,6 +113,12 @@ the table itself. The public decoder expects the table first after Basic.
 A voltage record followed by a table starts with ID 30 and requires both
 definitions in the internal traversal.
 
+For the same two points, pass 155 valid bits to `encodeCalibration40`
+to exercise a short write. The last deviation starts at bit 135 and
+needs 21 bits. Expect `BufferTooSmall` there and an unchanged destination.
+At 158 bits the final closure bit is missing. In both cases the writer
+checks capacity before reading either point.
+
 Ask [calibration40WorkspaceBytes](../include/TEDS/Calibration40.h) for the
 workspace needed for your point limit. Keep this array separate from the
 point arrays, staging bytes and output. Reuse it between calls. For an

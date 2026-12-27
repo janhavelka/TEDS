@@ -29,17 +29,26 @@ Value real(FieldId field, std::optional<double> percent) noexcept {
     return {field, Request::Real, 0, 0, sensor::subunits(spec, scale, *percent)};
 }
 
-CodecResult prepare(Calibration40Values values, Buffer workspace, runtime::Values& out) noexcept {
+void controls(Calibration40Values values, Value* v) noexcept {
+    v[0] = {Domain, Request::Unsigned, static_cast<unsigned>(values.domain)};
+    v[1] = {Count, Request::Unsigned, values.count};
+}
+
+CodecResult prepare(Calibration40Values values, Buffer workspace, runtime::Values& out,
+                    bool readPoints = true) noexcept {
     // Let the descriptor diagnose invalid controls in wire order without
     // touching any point for an unrepresentable count.
     const auto n = values.count <= maxPoints ? values.count : 0;
     auto* v = take<Value>(workspace, 2 + 2*n);
     if (!v) return {Status::LimitExceeded};
-    v[0] = {Domain, Request::Unsigned, static_cast<unsigned>(values.domain)};
-    v[1] = {Count, Request::Unsigned, values.count};
+    controls(values, v);
+    // If only closure is short, traverse excluded coordinates to get
+    // the framing writer's exact diagnostic without reading caller data.
+    const CalibrationPoint40 excluded{};
     for (std::size_t i = 0; i < n; ++i) {
-        v[2+2*i] = real(Position, values.points[i].domainPercent);
-        v[3+2*i] = real(Deviation, values.points[i].deviationPercent);
+        const auto& point = readPoints ? values.points[i] : excluded;
+        v[2+2*i] = real(Position, point.domainPercent);
+        v[3+2*i] = real(Deviation, point.deviationPercent);
     }
     out = {v, 2 + 2*n};
     return {Status::Ok};
@@ -76,8 +85,20 @@ CodecResult encodeCalibration40(Edition edition, BasicRaw basic,
     std::size_t validBits) noexcept {
     if (edition != key.edition) return {Status::UnsupportedEdition};
     if (!disjoint({workspace, input(values), staging, destination})) return {Status::InvalidArgument};
+    constexpr auto first = detail::basicBits + 2 + definition.idWidth
+                         + types[fields[Domain].index].ieee.width + types[fields[Count].index].ieee.width;
+    constexpr auto stride = types[fields[Position].index].ieee.width
+                          + types[fields[Deviation].index].ieee.width;
+    if (validBits < first || (validBits-1)/8 >= staging.size || (validBits-1)/8 >= destination.size ||
+        values.count > (validBits-first)/stride) {
+        // The descriptor checks the entire array before requesting a point.
+        Value header[2]{};
+        controls(values, header);
+        return record.encode(edition, basic, {header, 2}, staging, destination, validBits);
+    }
+    const auto remaining = validBits - first - values.count*stride;
     runtime::Values requests{};
-    const auto check = prepare(values, workspace, requests);
+    const auto check = prepare(values, workspace, requests, remaining >= sensor::closingBits);
     if (check.status != Status::Ok) return check;
     return record.encode(edition, basic, requests, staging, destination, validBits);
 }

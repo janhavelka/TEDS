@@ -4,12 +4,29 @@
 | --- | --- |
 | Stage | 19 |
 | Status | BLOCKED |
-| Revision | 2abb59c3b32997beaea62aa5038dadf6c2a4cbb8 |
+| Revision | fd87b4fa9dd60c995967aa1b2cc96612cb4b1d48 |
 | Outputs | `calibration-table-40` |
 | Checks | BLOCKED |
 | Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Writer capacity retest
+
+On 2026-12-27 the [local audit](prompt_67.md#table-writer-repair)
+found that the public writer converted points before checking output
+capacity. The revision above identifies the inspected base. The updated
+caller digest below covers the working repair over that base. Earlier
+acceptance covers only its named commit.
+
+The [writer](../../src/Calibration40.cpp) now checks the bit limit,
+both buffers and space for closure before reading points. Repeated the
+20 worksheet images and both directions, including empty retained
+tables and omitted definitions. The [regression](../../tests/test_calibration_table_40.cpp)
+checks each cut through the last pair and closure with an invalid first
+position, plus short buffers. The [consumer checks](prompt_67.md#distribution-retest)
+cover the updated package. Repeat clean acceptance before publishing.
+The [joint update](#next-action) remains blocked.
 
 ### Phase d acceptance
 
@@ -82,7 +99,7 @@ identify the native caller and the package test used for the target links.
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_calibration_table_40.cpp", "sha256": "bf1b402fad0a658919528162988483737962e47b0cbdb111ce2b30cc1579d2dd"},
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_calibration_table_40.cpp", "sha256": "ba2606a546268e970bedbf04141454a5e6c264914df0542dc9b025f82392a00d"},
   "target-sdk": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"}
 }
 ~~~

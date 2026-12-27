@@ -50,7 +50,8 @@ struct Calibration40Record {
 [[nodiscard]] CodecResult measureCalibration40(Edition edition, BasicRaw basic,
     Calibration40Values values, Buffer workspace, std::size_t& bits) noexcept;
 
-/// Same preflight as measurement. Round to nearest decoded percentage, ties
+/// Check both buffers and space through closure before reading points.
+/// Round to nearest decoded percentage, ties
 /// to even. Reject nonfinite or out-of-range numbers before rounding. Initialize
 /// disjoint staging and destination arrays covering validBits. Clear user bits,
 /// preserve higher bits. On failure only staging and workspace may change.

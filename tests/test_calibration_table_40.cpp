@@ -95,12 +95,31 @@ void isolated(const Case& row) {
         CHECK(write(row.bits).status == Status::OutOfRange && output == before);
     } else {
         CHECK(sized.status == Status::Ok && bits == row.bits);
-        CHECK(write(bits-1).status == Status::BufferTooSmall && output == before);
+        // A bad first point must not mask a shortage at the very end.
+        const auto first = fresh[0];
+        fresh[0].domainPercent = -1;
+        const auto end = bits-3;
+        for (auto bit = end-37; bit < bits; ++bit) {
+            std::memset(memory, 0x5a, sizeof memory);
+            const auto shortWrite = write(bit);
+            CHECK(shortWrite.status == Status::BufferTooSmall && output == before);
+            if (bit < end) {
+                CHECK(shortWrite.index == (bit < end-21 ? c::Position : c::Deviation));
+                CHECK(shortWrite.bitOffset == (bit < end-21 ? end-37 : end-21));
+                for (const auto byte : memory) CHECK(byte == 0x5a);
+            } else {
+                CHECK(shortWrite.index == (bit < end+2 ? 8u : 9u));
+                CHECK(shortWrite.bitOffset == (bit < end+2 ? end : end+2));
+            }
+        }
+        std::memset(memory, 0x5a, sizeof memory);
         const auto shortBytes = (bits-1)/8;
         CHECK(encodeCalibration40(edition, basic, request, work, {stage.data(), shortBytes},
                                   buffer(output), bits).status == Status::BufferTooSmall);
         CHECK(encodeCalibration40(edition, basic, request, work, buffer(stage),
                                   {output.data(), shortBytes}, bits).status == Status::BufferTooSmall);
+        for (const auto byte : memory) CHECK(byte == 0x5a);
+        fresh[0] = first;
         CHECK(output == before);
         CHECK(write(bits).status == Status::Ok && output == source);
         points[0].domainCode = 456;

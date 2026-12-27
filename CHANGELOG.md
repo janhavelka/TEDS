@@ -19,6 +19,12 @@ Template 42. Only the internal traversal was tested with a specific
 preceding Template 30 sensor and a following Template 40 table.
 All three calibration templates await publication of their handoffs.
 
+The Template 40 writer now checks space through closure before reading
+the caller's points. With both buffers covering the requested limit, a
+short bit limit identifies the first incomplete field. An undersized
+buffer gives `BufferTooSmall` without field coordinates. Both failures
+leave the destination unchanged.
+
 The other 13 templates, release candidate
 package and target checks, remote CI, hardware tests and independent
 editor exchange remain open.
