@@ -125,6 +125,11 @@ The [stage 23 review](../reports/prompt_23.md#phase-c-independent-review)
 at `80aca1ad` found two control name collisions. The repaired parser
 passed [clean local acceptance](../reports/prompt_23.md#phase-d-acceptance)
 at `0e509731` on 2026-12-27 for the two original user worksheets.
+The [expanded local audit](../reports/prompt_67.md#host-tdl-and-the-tested-subset)
+at `5021769e` covers 34 subjects, 42 exclusions and the same 50 sensor
+handoffs. The host parser adds no compiled definition. All four focused
+checks passed. The integrated documentation still needs independent
+review and clean acceptance.
 
 ## External inputs
 
@@ -163,7 +168,13 @@ used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the change log edits
 over `a27eace8`. Target links retain their earlier scope. The
 [phase d review](../reports/prompt_67.md#frequency-response-review-phase-d-2026-12-27)
 reopened all 14 publications at `4facb647` on 2026-12-27 under the
-same internal review permission.
+same internal review permission. On 2026-12-27 the
+[host TDL audit](../reports/prompt_67.md#host-definitions-and-opaque-user-nodes)
+at `5021769e` rechecked all 14 editions, including IEEE 1451.4-2004
+Clause 7 and A.5, and reproduced both stage 23 worksheets. The
+[package retest](../reports/prompt_67.md#local-consumer-and-archive-checks)
+used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the documentation edits.
+Target links retain their prior scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

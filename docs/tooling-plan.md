@@ -42,6 +42,7 @@ does not change a single-configuration generator's build type.
   [Template 40 tables alone and after Template 30](../tests/test_calibration_table_40.cpp),
   [Template 41 nested counts and exact limits](../tests/test_polynomial_41.cpp),
   [Template 42 scales and unaligned continuation](../tests/test_frequency_42.cpp),
+  [user TDL parsing](../tests/test_tdl.py) (`teds_tdl`),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py) and the

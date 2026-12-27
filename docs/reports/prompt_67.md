@@ -4,17 +4,176 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 4facb647cf0e5fde0269b91b4385ac13df5152c7 |
+| Revision | 5021769e7791aa12ac9782a0fb8bc057f857e4da |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-27 for [stage 23](prompt_23.md). The
-[previous scope and 50 handoffs](https://github.com/janhavelka/TEDS/blob/af68baeebb2186e63418e4501d1addae03f9f2d4/docs/reports/prompt_67.md#accepted-scope)
-excluded the user TDL parser. The acceptance results below apply to
-their original revisions. The expanded local review remains outstanding.
+### Host TDL and the tested subset
+
+**Local verdict, phase b, 2026-12-27.** [Stage 23](prompt_23.md) adds
+offline validation of two original user TDL worksheets in a source
+checkout. It returns a schema 2 tree. The C++ record reader still stops
+at a user node after 14 bits. No generated descriptors, additional
+template handoffs or wider edition support follow. The four local
+checks passed. Independent review of the integrated documentation and
+clean acceptance remain due. Remote CI is deferred to promptset end.
+
+The wrapper synchronized the stage 23 closure at `5021769e`. Its title
+and three paths matched the request. Receipt `20261227-073011-native-61868`
+passed 8/8 on edits over `80aca1ad`. Clean acceptance
+`20261227-073046-acceptance-59348` passed 9/9 including 35/35 CTest
+at `0e509731` only. The closure changed the report, index and progress.
+The checks below used `5021769e` with the documentation edits described
+in the [review](#host-tdl-review-phase-b-2026-12-27) for package trials.
+
+#### Scope after stage 23
+
+Reconciled the 77 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and [28 requirements](../prompts/FULL_COVERAGE.md). Stage 67 has four
+unconditional dependencies and no alternative or template prerequisite.
+Rebuilt the proposed scope outside the checkout from LF report digests,
+tested revisions, result files and producer rows. `check_promptset.check_audit`
+accepted it. Publish the machine-readable blocks at completion.
+
+- **34 subjects.** The 33 reports in the
+  [previous scope and 50 handoffs](https://github.com/janhavelka/TEDS/blob/af68baeebb2186e63418e4501d1addae03f9f2d4/docs/reports/prompt_67.md#accepted-scope)
+  still match. Added the `tdl-files` portion at `0e509731`. Verified
+  21 nested references and 47 passing results across 33 files. Eleven
+  references use later tests than their original bases. Those eleven
+  match `af68bae`. Retained both `mixed-vectors` and `target-sdk` for
+  [19](prompt_19.md) at `a27eace8`, [20](prompt_20.md) at `8a95a4a1`
+  and [21](prompt_21.md) at `6e87af23`, plus raw dumps and logical images
+  for [35](prompt_35.md) at `1ba5b793`. These four remain blocked.
+- **50 handoffs.** Matched both directions at `f019370f` for 16 voltage,
+  six current and three bridge branches against the original and current
+  fixtures, [18](prompt_18.md) and the [register](../../data/evidence.json).
+  Recomputed six descriptor hashes and all 144 review digests. The 45
+  coverage entries still include partial TDL and template coverage.
+- **42 exclusions.** No reports for 22, 24–34, 36–38, 40–42, 45–53,
+  58–59, 61–66, 68–73 or 77. Only 74–76 of the additions have results.
+  The [edition matrix](prompt_55.md#edition-and-profile-exclusions)
+  still excludes every other edition and all 20 common topics from
+  codec claims. No editor, hardware, product or release verdict.
+
+For IEEE 1451.4-2004 the [raw and Basic limits](#claims-and-limits)
+and [sensor fields](#sensor-branch-and-field-checks) still apply.
+The evidence for R006, R008 and R010 now includes isolated reads and writes of
+[40](#template-40-field-checks), [41](#array-and-field-reproduction)
+and [42](#field-and-array-checks) and the host validation below.
+Only internal tests pair calibrations with one Template 30 branch.
+IDs 25–29, 32, 34–39 and 43 have no codec. Repeated all seven
+[worksheet scripts](#field-and-array-checks). Passed all 32 letter codes,
+414 bridge, 276 current and 1,472 voltage combinations, 20 table,
+28 polynomial and 12 frequency images and six large polynomial cases.
+
+#### Host definitions and opaque user nodes
+
+Reopened all 14 available publications with PyMuPDF 1.27.2.2 for
+internal review. Checked edition identifiers, including the cover
+character mapping and title of IEEE 1451.2-1997. IEEE 21451-001-2017
+remains unavailable. The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+identifies the 2004 base edition. Approved corrections, kit revision
+and kit rights remain unverified. Keep the [kit and disputed Template 28](inputs/tdl-user-v1.md#source-and-limits)
+outside the claims.
+
+Checked 6.3.1 Table 4 and Clause 7 pp. 22–55, including 7.2.5–6,
+7.3.1 p. 27, 7.3.3–4, 7.4.4–5, 7.4.7 and 7.4.9.2 Table 16 p. 48.
+A.5 pp. 174, 176, 178, 180, 182, 193 and 241–242 support the nested,
+empty and zero cases and nested arrays in D085 and D088. C.1–2 and
+D.1 are informative. The MIT [user](inputs/tdl-user-v1.md) and
+[control](inputs/tdl-controls-v1.md) recipes reproduced both file
+digests and 28 rejection locations. With Python 3.12.10,
+`python -B tests/test_tdl.py` passed 21 tests. The [guide example](../tdl.md)
+printed `5 Loom 1` and `9 Reed 5`.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_tdl.py", "sha256": "0979ff4d51030b957e7939d1c3689cdcba5f1d18c651b188bcc716ff39dc80eb"}
+}
+~~~
+
+- Repacked the seven isolated field lists low bit first. Loom and Reed
+  need 9 and 13 bits. Shuttle needs 6, 12, 7 or 29 for empty, timed,
+  preset or series. Dye needs 32. For each value append those bits to
+  the 14 low bits of 16382 in a synthetic logical file with a `.tdl`
+  suffix. The unpacked inspector reported `Truncated` at a 13-bit limit. At 14
+  and full length it returned `SpecialManufacturer`, exit 4, with only
+  the raw manufacturer value. All seven exports matched byte for byte.
+  These arbitrary tails test D027 stopping, without user association.
+- Tried every permutation of the four definitions in a graph where the
+  root imports two files that share one dependency. All 24 returned
+  dependency order at 1,417 bytes, four edges and depth two. Reducing
+  any limit by one, corrupting the second import's checksum, duplicating
+  its sibling ID or linking back to the root rejected the whole graph
+  in all 144 cases. Validation covers reachable files only (D087).
+- Recomputed Shuttle sums at widths 1–32. Each second case rejected
+  duplicate zero and overflow and accepted the maximum code. The
+  assigned UnInt accepted maximum minus one and rejected maximum
+  and overflow. All 192 checks passed. No runtime conversion or
+  permission to edit follows from a unit, access field or file sum.
+
+#### Local consumer and archive checks
+
+| Required check and original producer | Retest |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `834d1554` | PASS. [Storage replay](../../tests/test_storage_routes.cpp) agreed across RAM, file and simulated regions of 128 and 512 bytes at limits 64, 73 and 74. Last-page damage withheld output. Replacement and cleanup faults prevented publication. Register mapping remains offline. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. [Inspector](../../tests/test_inspector.py), projection and the CLI replay below preserved the raw boundary. No inferred edition or semantic projection. |
+| [packaging](prompt_56.md) `b286b7b8` | PASS. [Archive verification](../../tests/test_distribution.py), tamper tests, installed versions and 13 [isolated clients](../../tests/consumers.cmake) passed. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. [Port comparison](../../tests/test_port.py) matched four prefix and four failure cases. Replacement invalidated late results. The standalone remote receiver consumes only copied facts. |
+
+Repeated the [3,052 calls](#consumer-paths-after-the-repair) with the
+unchanged wrapper inspector. For 109 fixtures the logical and paged
+views stopped at 74, all 218 cuts at 73 failed at bit 66, and ten
+other tags produced 2,180 refusals. All 218 exports matched. Flipping
+bits 74–79 preserved the 109 logical prefixes. Damaging the last page
+produced 109 checksum failures.
+
+Used the [adapter configurations](#distribution-retest) with
+`cmake --build B --parallel 3` and
+`ctest --test-dir B --output-on-failure --no-tests=error -E teds_consumers`.
+LLVM-MinGW 23.1.8 passed 30/30 on i686 Release with the 32-bit size
+assertion and 30/30 on x86-64 Debug with ASan and UBSan. Both include
+`teds_tdl`. Ran consumers separately with GCC 15.1.0. The first manual
+command omitted the executable suffix seen by `nm`. Quoting
+`"-DSUFFIX=.exe"` restored the registered Windows argument. Trial
+`72cc4c67` passed all maps and defined-symbol checks.
+
+The [source substitutions](../architecture.md#what-changes-together)
+retain one prefix reader. Capture adds ReadSource and StorageImage.
+Only the optional region client adds Region. Each typed client links
+one definition and shared traversal. Disabled and remote clients link
+no TEDS objects. Found no duplicate production table or parser.
+[CMake](../../CMakeLists.txt) registers the Python test only for native
+checkout tests. The IDF component returns before that block.
+
+Repeated the [package procedure](#local-distributions) with the updated
+change log and example guide. Each archive passed 84 member checks.
+Compared with the [last host archive](#repacked-change-log), only
+`CMakeLists.txt`, `README.md`, `CHANGELOG.md` and `examples/README.md`
+changed. Host and PlatformIO bytes matched. Only the verified manifest
+serialization differed in the component. All excluded the parser and
+worksheets.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `a5be4f4d47b712d07c0fb8156515dd271fc81cf20151635e8b7d8767d7d78e55` |
+| PlatformIO Core 6.1.19 | `b94a95b98d752b0d041879f66e4b58d55fe08f255c5e5086f7cb22e1d09ab2f8` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `71866088b84d5bd5c6e555eb857c6dd179b7cf957bd20d2f6ce5bd7096b2eb9d` |
+
+The first PlatformIO trial used ambient 6.2.0. Repeated packing and
+the isolated native client with the pinned 6.1.19 above. Built the
+unpacked host archive in Release with examples on and tests off.
+No Python build rule appeared. Basic and all six typed examples passed.
+Rechecked the [earlier 16 IDF ELFs and Arduino S3 symbols](#distribution-retest)
+with target `nm`. Those links retain their prior scope. No target build
+of these archives, physical operation or candidate qualification.
+
+### Historical results through Template 42
+
+The acceptance results below apply to their original revisions.
 
 ### Frequency response and table acceptance
 
@@ -2214,6 +2373,45 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Host TDL review, phase b, 2026-12-27
+
+Two fresh read-only reviews ran in parallel on `af68bae..5021769e`.
+Reread [67](../prompts/67_final-independent-audit.md) against the
+deliveries and the documentation changes.
+
+- **Source and requirements.** The reviewer confirmed the edition,
+  Clause 7, A.5 and calibration locators, both worksheet recipes,
+  21 tests and the three calibration checks. A separate definition
+  passed 192 probes of selector widths, constants and units. No
+  discrepancy with D085 or D088. The lead repeated the [source and
+  boundary checks](#host-definitions-and-opaque-user-nodes), including
+  rejection of six case variants of Abstract and Default as array names.
+- **Implementation and consumers.** The reviewer passed 128 constant
+  probes and 123 graph outcomes and checked projection, port and package
+  isolation. Confirmed two stale descriptions. The [frequency example](../../examples/host/frequency.cpp)
+  returned two points in 156 bits and CTest ran `teds_tdl`. Corrected
+  the [architecture](../architecture.md#firmware-example) and [test guide](../tooling-plan.md).
+  Clarified the host and compiler boundary in the [catalogue](../templates.md),
+  [example guide](../../examples/README.md) and [change log](../../CHANGELOG.md).
+  Repacked and exercised the clients. No production behavior changed.
+
+Read all 16 [comparison files](../prompts/SOURCE_MAP.md) and four MIT
+notices at the pinned commits. Compared local tracking refs. AT21CS11
+`2cdf531c` and TMP1x2 `9cd8afe8` matched. The four TMP11x files at
+`892a93e6` and three OneWireEEPROM documents at `88b00b62` differed.
+Ignored untracked peer files and the unpublished driver commit.
+The [driver README](https://github.com/janhavelka/OneWireEEPROM/blob/88b00b627da3609e4a02cfc6ed316dbd53e52a31/README.md)
+still lists DS24B33 reads as planned. DS2431 work cannot meet the
+two-profile gate in [40](../prompts/40_onewire-read.md).
+
+Passed `python -B tests/test_host_runner.py`,
+`python -B scripts/generate_version.py --check` and
+`doxygen tests/Doxyfile` with Doxygen 1.13.2. The prompt checker
+flagged the missing local result on the unfinished audit. Added the
+verified parser test digest. `python scripts/check_repository.py`,
+`git diff --check` and `python scripts/check_promptset.py --next`
+passed. The checker still selects 67.
+
 ### Frequency response review, phase d, 2026-12-27
 
 Two fresh independent read-only reviews ran in parallel on the
@@ -3186,8 +3384,10 @@ do not cover every such input.
 
 ## Next action
 
-Include the [stage 23 portion](prompt_23.md) and its host test in
-the next local review. Recheck the checkout and package boundaries.
+Review the integrated diff and [expanded scope](#scope-after-stage-23)
+in phase c with two fresh independent reviewers. Repeat the worksheet,
+opaque suffix and package checks on the committed changes. Require clean
+acceptance on the reviewed source before phase d publishes the scope.
 Keep broader sensor and calibration pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)
@@ -3210,7 +3410,9 @@ Recheck affected consumers in producer order and rebuild the
   handoffs and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
   Test each definition alone and omitted, both directions per branch.
-  Include reviewed TDL files for 23–24. Stage 77 requires the
+  [Stage 24](../prompts/24_tdl-compiler.md) needs its own independent
+  branch vectors and verified rights to definitions and generated output.
+  The two stage 23 worksheets cover parsing only. Stage 77 requires the
   [2024 framing and topology inputs](../prompts/77_common-2024-topology.md)
   and an accepted envelope from 45.
   Repeat 18 on changed sensor inputs. Check 22, 30 and 31–34.

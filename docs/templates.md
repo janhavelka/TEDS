@@ -81,8 +81,9 @@ partial definition as if it were the full standard.
 Each implemented member lists the
 production paths in `implementation`. The register pins their bytes with
 the report, test and independent fixture for each branch and direction.
-The combined template and TDL coverage stays partial while TDL remains
-open.
+The [host parser](tdl.md) validates the original user TDL worksheets.
+It produces a schema 2 tree. Compiling that tree into Descriptor v1 and
+verifying each generated branch remain [open](prompts/24_tdl-compiler.md).
 
 ## Frequency response
 

@@ -7,6 +7,11 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+To check a user template definition, run the [Python example](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
+from a source checkout. It reads two definitions from one worksheet and
+prints their IDs, titles and starting lines. The C++ examples use the
+definitions built into the library. They cannot load TDL files.
+
 For each sensor example select `Ieee1451_4_2004` and measure before
 writing. Initialize two disjoint byte arrays for scratch and destination.
 Pass the same bit limit to encode and decode. A fresh write clears the

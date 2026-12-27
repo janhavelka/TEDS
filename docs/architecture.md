@@ -75,7 +75,9 @@ record including calibration date and interval. The separate
 [calibration example](../examples/host/calibration.cpp) reads and writes
 an isolated Template 40 table. Neither example associates a table with
 a bridge or applies a correction. The [polynomial example](../examples/host/polynomial.cpp)
-preserves segment and term order. Frequency response remains open.
+preserves segment and term order. The [frequency response example](../examples/host/frequency.cpp)
+measures, writes and reads an isolated Template 42 record. The application
+decides which sensor a calibration belongs to and whether to apply it.
 
 In the [host example](../examples/README.md#port-snapshots), the application
 checks a manual declaration against the actual channel before using it.

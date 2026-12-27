@@ -10,7 +10,9 @@ The [host parser](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
 checks the original user TDL worksheets in a source checkout.
 It validates file sums, identities, fields and explicit dependencies.
 Schema 2 includes nested selections and arrays, omitted access levels
-and named or inline units. The embedded library and archives omit the parser.
+and named or inline units. The parser returns a tree only after all
+reachable files pass. Compilation into runtime descriptors remains open.
+The embedded library and archives omit the parser.
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
