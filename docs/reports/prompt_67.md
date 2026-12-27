@@ -4,12 +4,61 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 0c408cc61ac71533bf50da4fee5404664cdfdd61 |
+| Revision | 98a2ad5f5809a3edf1d9054f54449d2b281a6bbc |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Integrated compiler audit, phase c, 2026-12-27
+
+**Local verdict at `98a2ad5f`.** All four [minimum checks](#consumer-checks-with-the-compiler)
+passed again. The [independent reviews](#compiler-review-phase-c-2026-12-27)
+found no regression. The compiler handles the six pinned inputs as
+isolated user bodies. Inspection still stops at bit 14 for owner 16382.
+Stage 24 awaits [human review of the literals](prompt_24.md#next-action).
+Stage 67 remains PARTIAL pending clean acceptance.
+
+The wrapper verified main equal to origin/main at 11:50:41. The
+five paths and title match the request. The saved inventory for
+`20261227-114900-native-63064` matches this commit. Its 8/8 checks
+including 40/40 Release CTest ran on edits over `0c408cc6`.
+
+Rebuilt the [scope](#scope-after-stage-24) from the 77 prompts and
+current reports. The proposed audit and handoff blocks matched phase b
+byte for byte. Verified 35 subjects, 41 exclusions, 21 nested references,
+49 results across 35 files and 50 published handoffs. Included both
+verified portions for each of stages 19–21, 24 and 35. Among stages
+68–77, only 74–76 have evidence. All four result files match their
+producer revisions.
+
+| Check | Reproduction at `98a2ad5f` |
+| --- | --- |
+| storage-verdict | PASS. [Routes](../../tests/test_storage_routes.cpp) agreed at 64, 73 and 74 bits for direct, saved and simulated captures on both geometries. Region faults and checksum failures withheld output. |
+| edition-verdict | PASS. Projection, inspector and the [3,052 calls](#local-consumer-and-archive-checks) reproduced all counts. The [782 user cases](#consumer-checks-with-the-compiler) preserved the 14-bit stop and all 138 exports, including damaged pages. |
+| packaging | PASS. GCC 15.1.0 trial `52a54710` passed the 13 isolated clients, maps, symbol checks and version probes using the registered consumer arguments with a fresh work directory. |
+| consumer-handoff | PASS. [Port comparison](../../tests/test_port.py) reproduced four prefix and four failure cases. Replacement still invalidates late results. The remote receiver links without TEDS. |
+
+Repeated the [adapter commands](#local-consumer-and-archive-checks)
+with LLVM-MinGW 23.1.8. Both builds were current. CTest passed 35/35
+on i686 Release and 35/35 on x86-64 Debug with ASan and UBSan.
+The [package procedure](#package-trials-with-the-example-guide) verified
+84 members per archive and rejected tampered copies. Member bytes matched
+each corresponding phase b archive. Only the serialized component
+manifest differed across formats.
+
+| Local repack | SHA-256 |
+| --- | --- |
+| Host | `700611189c8ec8d4c277501090912dc6b43f640d2a65c0adf08d8a2812c674d5` |
+| PlatformIO Core 6.1.19 | `94e0629fd163d24c85f50245aacadb8aa0b21f48ccf6f17bd3dd23f4011b9181` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `3df7cd59330170fcae4c62294abbcf20d85c4898482ef4ea46035cf04d36d0c1` |
+
+The isolated PlatformIO native client and seven unpacked host examples
+passed. The tests-off build had no Python rule. Rechecked symbols in
+the [16 earlier IDF links and Arduino S3 link](#distribution-retest).
+No new target build, physical test, editor exchange or downstream
+approval. Remote CI is deferred to promptset end. Release gates remain open.
 
 ### Compiled user bodies and the tested subset
 
@@ -27,7 +76,7 @@ three stage 24 report paths match receipt `20261227-113016-docs-28224`
 (7/7 on edits over `57b476d5`). [Clean acceptance](prompt_24.md#phase-d-acceptance)
 passed 9/9 including 40/40 CTest on `57b476d5` only. The package
 trials below include the example guide and change log edits over
-`0c408cc6`. Integrated review and clean acceptance remain due.
+`0c408cc6`.
 
 ~~~verified-portions
 {
@@ -2574,6 +2623,58 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Compiler review, phase c, 2026-12-27
+
+Two fresh read-only reviews ran in parallel on the 22-file diff
+`a0875f01..98a2ad5f`. The lead reproduced both sets of results.
+Neither review required a source change or invalidated a consumer.
+
+- **Source and requirements.** The reviewer checked the edition,
+  permissions, selectors, units and reserved codes. Before testing,
+  the reviewer and lead independently reproduced the [three worksheets](#isolated-branch-checks).
+  All six source sums and digests, 28 rejection anchors, five unit
+  pairs, 46 images and 1,156 cuts agreed. The valid rows total
+  286 fields, 221 path nodes and 588 work units.
+- **Implementation and consumers.** The reviewer checked the compiler,
+  Descriptor admission, failure paths, raw inspection, optional region,
+  port owner, clients and archives. Both the phase b binaries and fresh
+  [four profile builds](prompt_24.md#delivery-and-focused-checks) passed
+  47 rows and 1,165 cuts including the repeated subset row. Generated
+  headers matched stage 24 acceptance. Maps and defined symbols showed
+  only selected user IDs, without standard definitions or capture code.
+
+For both probes, change widths in the original ASCII definitions,
+recompute the file sum and pin the new digest. Compare the six
+[bounds](../tdl.md#compiling-isolated-user-bodies) before using any
+generated table. Require rejection above 65,535 for any cost.
+
+- Vary Shuttle Lots and Rounds widths `a` and `b` independently from
+  1 through 11. For `x = 2^a − 1` and `y = x(2^b − 1)`, expect
+  `3 + a + bx + 5y` bits, `3 + x + y` fields, `2 + x + y` paths,
+  `6 + 3x + 2y` work, 11 scratch entries and depth four.
+  All 76 admissible combinations matched. The compiler rejected
+  all 45 combinations that exceeded the budget.
+- Replace the body with one array of count width `a` containing
+  one UnInt of width `b`. Sweep both from 1 through 32. Expect
+  `a + bx` bits, `1 + x` fields, `x` paths, `2 + 2x` work, three
+  scratch entries and depth one. All 378 admissible combinations
+  matched. The compiler rejected all 646 that exceeded the budget.
+
+Reopened all 14 available editions with PyMuPDF 1.27.2.2. Confirmed
+the [2004 locators](#isolated-branch-checks), including Table 16 p. 48
+and the nested, empty and zero cases in A.5. IEEE 21451-001-2017,
+corrections, kit rights and disputed Template 28 remain outside scope.
+The 16 [peer paths](../prompts/SOURCE_MAP.md) and four MIT notices
+gave the [same comparison](#host-tdl-review-phase-b-2026-12-27).
+DS24B33 reads are still planned at the driver tracking revision.
+
+CPython 3.12.10 passed both guide examples, the seven
+`tests/check_*_vectors.py` scripts, 21 parser tests and five compiler
+tests. Repeated the [import and width cases](#host-definitions-and-opaque-user-nodes),
+[selector and maximum-width probes](#compiler-review-phase-b-2026-12-27),
+`python -B tests/test_host_runner.py`, `python -B scripts/generate_version.py --check`
+and Doxygen 1.13.2 with temporary output. All passed.
+
 ### Compiler review, phase b, 2026-12-27
 
 Two independent read-only reviews ran concurrently at `0c408cc6`,
@@ -3766,11 +3867,10 @@ do not cover every such input.
 
 ## Next action
 
-Independently review the integrated changes and repeat the
-[four minimum checks](#consumer-checks-with-the-compiler) on the
-synchronized revision. After clean acceptance, rebuild the
-[scope](#scope-after-stage-24) and publish its audit and handoff
-blocks together. Repeat the review on any subsequent delivery.
+Verify clean wrapper acceptance on the synchronized phase c commit.
+Rebuild the [scope](#scope-after-stage-24), recheck the [four results](#integrated-compiler-audit-phase-c-2026-12-27)
+and publish the audit and handoff blocks together in phase d after
+acceptance passes. Repeat the review on any subsequent delivery.
 Keep broader sensor and calibration pairing with 22.
 The four handoffs each from [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) and two from [21](prompt_21.md#next-action)

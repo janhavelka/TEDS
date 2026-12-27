@@ -145,7 +145,9 @@ at `0c408cc6` on 2026-12-27 covers 35 subjects, including all ten
 verified portions of the five blocked stages. It excludes 41 stages.
 The [parallel reviews](../reports/prompt_67.md#compiler-review-phase-b-2026-12-27)
 and four local checks passed. The 50 published sensor handoffs are
-unchanged. Integrated review and clean acceptance remain due.
+unchanged. The [integrated audit](../reports/prompt_67.md#integrated-compiler-audit-phase-c-2026-12-27)
+at `98a2ad5f` on 2026-12-27 repeated all four checks and confirmed
+both reviewers' findings. Stage 67 awaits clean local acceptance.
 Remote CI stays deferred to promptset end and release gates remain open.
 
 ## External inputs
@@ -204,7 +206,10 @@ at `0c408cc6` reopened all 14 for internal review. Rechecked IEEE
 1451.4-2004 Table 4, 6.5.1–2, Clause 7 and A.5 and reproduced all
 three TDL worksheets. The [local package trials](../reports/prompt_67.md#package-trials-with-the-example-guide)
 used PlatformIO 6.1.19 and ESP-IDF 6.1.1 with the guide and change log
-edits. Target links retain their prior scope.
+edits. The [phase c review](../reports/prompt_67.md#compiler-review-phase-c-2026-12-27)
+at `98a2ad5f` on 2026-12-27 verified internal access again to all
+14 editions, including the same 2004 locators. The three worksheets
+and package inventories matched phase b. Target links retain their prior scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
