@@ -45,7 +45,8 @@ remote CI, hardware tests and independent editor exchange remain open.
 - Add [Template 41](examples/README.md#polynomial-calibration) for isolated
   IEEE 1451.4-2004 polynomial records. Keep interval starts, term order and
   binary32 words. Check individual counts and total terms before publishing.
-  Independent review and committed acceptance remain open.
+  [Local acceptance](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_20.md)
+  passed for both domains. The four handoffs await publication.
 - Measure, write and read an isolated [Template 40 table](examples/README.md#calibration-table).
   Preserve both point codes and the independent variable. Report empty tables
   without applying any calibration.

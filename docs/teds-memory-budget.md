@@ -13,8 +13,8 @@ checks exact lengths through closure for single bridge records (278,
 294 or 320 bits), current-loop records (227, 243, 291 or 307 bits)
 and voltage records (223, 245, 258, 280, 287 or 322 bits).
 The [Template 40 checks](reports/prompt_19.md) cover isolated tables and
-one voltage prefix. [Template 41](reports/prompt_20.md) has focused
-checks for those placements. Other calibration budgets are estimates.
+one voltage prefix. [Template 41](reports/prompt_20.md#phase-d-acceptance) passed
+local checks in the same two placements. Other calibration budgets are estimates.
 Physical qualification remains pending.
 See the [numerical discrepancies](ieee1451-4.md), [scope](teds-scope.md) and
 [conformance evidence](standards-and-conformance.md).

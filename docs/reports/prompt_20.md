@@ -4,29 +4,85 @@
 | --- | --- |
 | Stage | 20 |
 | Status | PARTIAL |
-| Revision | 4c17f417cfd449fff962462af2702a4a09e05721 |
+| Revision | 0ff47bcc29a891f402e30272c22974c24e449d11 |
 | Outputs | `polynomial-41` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test, target-build |
 
 ## Evidence
+
+### Phase d acceptance
+
+**Local acceptance passed on 2026-12-27 at `0ff47bc`.** The phase c
+request matches the title and all ten paths. Native receipt
+`20261227-031928-native-15596` passed 32/32 on the changes over
+`4c17f41`. The wrapper verified main equal to origin/main at 03:20:46.
+Acceptance receipt `20261227-032051-acceptance-60456` records
+`clean_source=true` on the full revision above. The results cover that
+commit. The subsequent package text and register edits need a new receipt.
+
+All nine acceptance checks passed.
+
+- Git whitespace, [Release configure and build](../prompts/VERIFICATION.md#native-code-and-consumers)
+  and 32/32 CTest tests. MinGW GCC 15.1.0, CMake 4.0.1, Ninja 1.12.1,
+  C++17 with the [native warning flags](../../.github/workflows/ci.yml),
+  examples and tests enabled, adapter off, four parallel jobs.
+- `teds_polynomial_41` passed the worksheet and the expanded failure
+  checks. `teds_polynomial_example` reported three terms in 243 bits
+  and a second start of 49.9995%. The offline Basic example reported
+  40 logical bytes and 84 free.
+- `teds_consumers` trial `f11dd68d` checked 80 host archive members,
+  archive regressions, installation and twelve [clients](../../tests/consumers.cmake).
+  The two calibration clients selected their respective definitions
+  and shared traversal. Both definitions stayed out of the other ten.
+  The host register now cites this committed trial.
+- CPython 3.12.10 passed `python -B scripts/check_promptset.py --next`,
+  `python -B scripts/check_repository.py`, `python -B scripts/test_check_promptset.py`
+  (802 cases) and `python -B tests/test_repository.py`.
+
+### Template handoffs
+
+| Branch | Decode | Encode |
+| --- | --- | --- |
+| `electrical` | PASS, domain 0 | PASS, domain 0 |
+| `physical` | PASS, domain 1 | PASS, domain 1 |
+
+Each result at `0ff47bc` uses the independent MIT
+[worksheet](../../tests/fixtures/polynomial-41-v1.json) at SHA-256
+`70784487d1ad4b3f44e86873fb28946bd882a1363ec12298c1ab24498f02fbab`.
+The public calls cover isolated records. The internal traversal also
+checks the [stage 17](prompt_17.md) `zero-ten-none` prefix in both
+directions. Fresh writes require positive counts and finite numeric
+requests. Retained writes preserve zero counts and nonfinite payloads.
+These results establish no association or calibration admission.
+
+The [manifest](../../data/templates-1451-4-2004.json) stays partial
+pending [joint publication](#next-action). These two verified portions
+identify the host caller and the package test used for the target links.
+
+~~~verified-portions
+{
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_polynomial_41.cpp", "sha256": "ce56114d50bc9e351b7e186d657d66f9dcc0153b1fe1af73afb30c004a13c60c"},
+  "target-sdk": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"}
+}
+~~~
 
 ### Phase c checkpoint, 2026-12-27
 
 Reviewed the 39 paths from `5c6a3c1f9f59bfa5058f82c51e66d224d9693ed2`
-to the revision above. The phase b request matches the commit. The
+to `4c17f417cfd449fff962462af2702a4a09e05721`. The phase b request matches the commit. The
 wrapper verified main equal to origin/main at 02:54:33. Native receipt
 `20261227-025323-native-53320` covers the working changes over
 `5c6a3c1` with `clean_source=false`. Both inventories, whitespace,
 Release configure and build, 32/32 CTest tests, prompt eligibility and
-repository checks passed. Clean acceptance and handoffs remain pending.
+repository checks passed. Clean acceptance and handoffs were pending.
 
 The CTest log for trial `35dd5290` shows 80 host archive members,
 archive regressions and all twelve [clients](../../tests/consumers.cmake).
 The polynomial and table clients each selected their own definition
 and shared runtime. The other ten excluded both. The log also shows
-the polynomial worksheet and the 243-bit example. Keep the prior host
-revision in the register until the committed matrix passes.
+the polynomial worksheet and the 243-bit example. The register kept
+the prior host revision until the committed matrix passed.
 
 ### Phase b base, 2026-12-27
 
@@ -159,6 +215,23 @@ sign and nonfinite payloads without applying a correction.
 
 ### Package and target checks
 
+**Phase d comparison.** All 80 package inputs matched between
+`4c17f41` and `0ff47bc`. Verified the saved component digest and
+unpacked bytes, including the serialized manifest. Rechecked the
+eight binary sizes and target symbols below. The links cover `4c17f41`.
+
+Repeated both packers on the updated README and change log over
+`0ff47bc` with the commands below. Each verified 80 members and the
+archive regressions. The isolated PlatformIO native client passed.
+Only those two documents changed in the unpacked component.
+
+| Working archive | SHA-256 |
+| --- | --- |
+| PlatformIO Core 6.1.19 | `02849dbadcd7f7085f0d74684114e2771ec0de4064416567e76c2cf7edf09da4` |
+| ESP-IDF 6.1.1 | `959ce36ce131c699601f2e98fe678d4adb76c382b943da94b03ffc6379b18c84` |
+
+#### Phase c links
+
 PASS at `4c17f41`. Both packers checked 80 paths and bytes and rejected
 the altered archives. Follow the [isolated procedure](prompt_15.md#target-and-distribution-evidence)
 with the following inputs.
@@ -240,14 +313,59 @@ consumer matrix affected only the host build claim. Both Git whitespace
 checks passed and `python -B scripts/check_promptset.py --next`
 selected 20.
 
+### Phase d at 0ff47bc
+
+Two fresh independent read-only reviews ran in parallel on
+`5c6a3c1..0ff47bc`. The source reviewer independently reproduced the
+28 literal images, six large hashes, 1,224 cut positions, two malformed
+counts and eight rounding rows. The caller reviewer checked count and
+workspace failures, retained requests, opaque suffixes, archive isolation
+and receipt scope. Neither found a codec or fixture defect.
+
+Reread the [prompt](../prompts/20_polynomial-41.md) against the integrated
+change. PyMuPDF 1.27.2.2 reconfirmed internal access to the IEEE
+1451.4-2004 base edition and the locators above, including the 7.3.4
+nesting exception. Corrections remain unverified. Repeated the
+[two independent calculations](inputs/polynomial-41-v1.md) and all
+three phase c worksheet commands. The descriptor and fixture digests
+matched. The stage 14 comparison and both stage 17 prefix rows still
+apply. All 16 peer comparisons reproduced the phase b results.
+
+Rechecked all 50 published handoffs and 144 register claims. The five
+edition digests track the clause map. The verification guide changed
+the prefix and standalone build digests without adding a target result.
+Changing this report invalidated just the two Template 41 review gaps.
+
+In a disposable copy, adding four rows to the partial report failed
+producer validation. Marking it complete failed against the partial
+manifest. Marking the definition implemented then failed against the
+two review gaps. Replacing those gaps with the four matching member
+claims passed `python -B scripts/check_repository.py` with 54 handoffs
+and 146 claims. All 50 earlier rows were unchanged. Appending a newline
+to the report, Polynomial41.cpp, the C++ test or the fixture checker
+in turn invalidated exactly those four claims. No trial rows were
+published.
+
+`doxygen tests/Doxyfile` (1.13.2), `python -B tests/test_host_runner.py`
+and both Git whitespace checks passed. The index diff was empty.
+`python -B scripts/check_promptset.py --next` selected stage 20.
+
 ## Next action
 
-In phase d verify wrapper sync and clean acceptance on the new commit,
-including the expanded tests, twelve clients and offline regressions.
-Recheck the worksheet and register pins. Publish both directions for
-each domain only after acceptance.
-Check the [joint publication issue](prompt_19.md#next-action) before
-closure. Repeat the local subset audit when verified portions land.
+Verify synchronization and clean acceptance of the revised package
+text and register. Keep phase d open until that receipt is available.
+The [stage 19 publication issue](prompt_19.md#next-action) also applies
+here. The wrapper requires a documentation-only completion. The
+[prompt checker](../../scripts/check_promptset.py) requires a complete
+single-template producer and an implemented manifest entry together.
+The [evidence checker](../../scripts/check_evidence.py) pins the full
+report, so even its status change requires a new register digest.
+Both JSON files count as source for the wrapper.
+
+Publish the four rows only when the wrapper supports the joint update.
+If that is the only remaining impediment after acceptance, record a
+blocked checkpoint and retain both verified portions. Reopened
+[67](prompt_67.md) for a local review of these portions and consumers.
 
 Stage 22 owns wider sensor combinations. Repeat package and target
 checks under [verification](../prompts/VERIFICATION.md) on any changed

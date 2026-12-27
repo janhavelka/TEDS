@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -138,7 +138,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md) at `5c6a3c1` and `4c17f41` on 2026-12-27. Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41` and `0ff47bc` on 2026-12-27. Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |

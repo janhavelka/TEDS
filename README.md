@@ -65,9 +65,9 @@ The [template inventory](https://github.com/janhavelka/TEDS/blob/main/data/templ
 and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
 Additional registrations and manufacturer templates require separate review.
 Templates 30, 31 and 33 are implemented. [Template 40](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
-passed local checks in both domains. Its handoffs are pending.
-[Template 41](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_20.md)
-is under review. The other 14 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
+and [Template 41](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_20.md)
+passed local read and write checks in both domains. Their handoffs are pending.
+The other 14 entries are planned. The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
 for clause locators, test expectations and gaps. The [guide](https://github.com/janhavelka/TEDS/blob/main/docs/reports/evidence-register.md)

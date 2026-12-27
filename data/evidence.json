@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "f1df26e2fc4eb02807de2e3fa01deb52cb73419fe0cd97bbe991aa7bdde78786"
+      "review_sha256": "9010d3bf9949b7cc0af12fb923914335ceebc5eeb7a34bb19c55e525e8f2f262"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "50b293f32ed45aedebdbf5ab94aa37dc07154cf787590daa20b6f1f2fe2b24f9"
+      "review_sha256": "e0d7c53916487aad2f0feff85ce752b8cc367bed0a8b46bc3b395c52ff8a33f9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "edcda54700b79ef4836899a6bae9c62fe6f1105b227b89a1fa415537cbcf21be"
+      "review_sha256": "52f7885c37426d9e11f4b647e5ee89cca7d19d48cafa82af9be1bb04928a1454"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "3f964d703df19cc34a9687fea9ea0a98db2edf871cb766458cced170b0ef42e4"
+      "review_sha256": "4e90e2f0dbb85e9719edc496f1322eea16f0105f9f33c570ea7a9290c2b98ef1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "143e0332b4883a933ee7b5b06244b835ea7f14b02f2850c92c5f2c52c69f7a8f"
+      "review_sha256": "c9818a62b3dc51dad56d3bec89ffb8d32bc0b5d1e896071787950b39518b756a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2279,17 +2279,34 @@
       "role": "calibration",
       "direction": "review",
       "feature": "template-41",
-      "branch": "unresolved",
+      "branch": "electrical",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.19 and A.5 pp. 241-242, B.5.2.2, 7.3.4, 7.4.4-5",
-      "interpretation": "Independent images cover electrical and physical domains, unequal segments, empty counts and both maxima. Check both directions on committed source before publishing handoffs.",
-      "applicability": "unresolved",
+      "interpretation": "Segment starts are percentages of electrical span. Preserve powers, binary32 words and empty counts in wire order. Both directions passed locally. Publication of the two handoffs is pending.",
+      "applicability": "applicable",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6e0922b121e527b77b8b1393c98810658dce09802b2a9a29b0f517c3bcae796f"
+      "review_sha256": "dfde523b78af1dd373e2fa728955a490315ac56b57d2d4a76cd90b73e26e9916"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "calibration",
+      "direction": "review",
+      "feature": "template-41",
+      "branch": "physical",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.19 and A.5 pp. 241-242, B.5.2.2, 7.3.4, 7.4.4-5",
+      "interpretation": "Segment starts are percentages of physical span. Preserve powers, binary32 words and empty counts in wire order. Both directions passed locally. Publication of the two handoffs is pending.",
+      "applicability": "applicable",
+      "verification": "gap",
+      "supporting": [],
+      "topics": [],
+      "vector": null,
+      "review_sha256": "469b8fe11f5f75700d4b2eaf507febeecbc39f438fd2e4fcbefac9f3452121fa"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3465,7 +3482,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "28a98bdea4d766e28124fb3f2a8cd1db54e02816881c0cd571257dbe573aed71"
+      "review_sha256": "2ae3876dc18ea7956823a9c64abb9745bcf3cf0754ad9ef4b58ae190770d3c0e"
     },
     {
       "edition": "project",
@@ -3514,14 +3531,14 @@
         "kind": "build",
         "producer": "TEDS checkout build contract",
         "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration, polynomial and remote clients.",
-        "expected": "Expect twelve clients with only their selected definitions. The recorded eleven-client revision predates Template 41. The standalone receiver needs neither library.",
+        "expected": "Twelve clients run with only their selected definitions. The standalone receiver needs neither library.",
         "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "2abb59c3b32997beaea62aa5038dadf6c2a4cbb8",
+        "revision": "0ff47bcc29a891f402e30272c22974c24e449d11",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "cdc6720fabb9c86eedcd988b9f2e59f8c406ca254ce30c8563e98145fc11764b"
+      "review_sha256": "3f1bdf9e56aafabe312f65eeceb27ba224e191b6e60ec0c9e402a0ffde4557bb"
     },
     {
       "edition": "project",
@@ -3548,7 +3565,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "a93d8f08c1a142a9590207132a86a11a5074ec8c8744cfbd2ff039c88113d70a"
+      "review_sha256": "4e14cdc812b7e9f332073731ce4a196d4e6d5da0d222db3735431b00fdfb0119"
     },
     {
       "edition": "project",

@@ -78,7 +78,9 @@ Run `python -B tests/check_polynomial_vectors.py` for the
 [Template 41 worksheet](reports/inputs/polynomial-41-v1.md).
 The registered `teds_polynomial_41` caller checks isolated and paired
 records, omitted definitions, count limits and exact field cuts.
-See [stage 20](reports/prompt_20.md) for the focused results.
+The [isolated example](../examples/README.md#polynomial-calibration)
+uses 243 bits for two segments and three terms. See [stage 20](reports/prompt_20.md#phase-d-acceptance)
+for the tested revision and pending handoffs.
 
 ## Standalone build evidence
 

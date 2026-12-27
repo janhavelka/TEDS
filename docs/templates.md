@@ -11,9 +11,9 @@ twelve sensor templates it covers. The names below follow Table A.1 with
 abbreviations expanded. The 2004 implementation covers the
 [voltage-output sensor](#voltage-output-sensor), [current-loop sensor](#current-loop-sensor)
 and [bridge sensor](#bridge-sensor). The [calibration table](#calibration-table)
-passed local checks in both domains. [Stage 19](reports/prompt_19.md)
-still needs to publish the four handoffs. [Polynomial calibration](#polynomial-calibration)
-is under review. The remaining 14 IDs are planned.
+and [polynomial calibration](#polynomial-calibration) passed local checks
+in both domains. [Stage 19](reports/prompt_19.md) and [stage 20](reports/prompt_20.md)
+each have four handoffs pending. The remaining 14 IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
