@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | b688e9b6c46b37d513933a7746577715c7e8daac |
+| Revision | 4743ba457b5f06b2738679ab3571d1764956a283 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test, target-build |
@@ -12,6 +12,13 @@
 ## Evidence
 
 ### Polynomial and table audit
+
+**Phase c, 2026-12-27.** The [independent reviews](#polynomial-and-table-review-phase-c-2026-12-27)
+confirmed the local verdict below. Corrected the mutation count and
+clarified the exclusion codes. Clean acceptance remains open.
+The wrapper synchronized `4743ba45` with origin/main. Its title and
+five paths match the request. Receipt `20261227-040559-native-4660`
+passed 8/8 checks including 32 native tests on edits over `b688e9b6`.
 
 **Local verdict, phase b, 2026-12-27.** All four prerequisite checks
 passed. The tested IEEE 1451.4-2004 subset includes measurement, encoding
@@ -83,9 +90,10 @@ eight rounding cases.
 For domain 0 (electrical) or 1 (physical), n segments and k total
 terms use `9 + 20n + 39k` body bits. The [six fields](../templates.md#polynomial-calibration)
 retain the 13-bit start, seven-bit power and binary32 word in order.
-The last finite start and power are 100.737% and +31. All ones
-excludes those values or a coefficient but gives counts of 255 or
-127. A retained zero count flags an empty calibration. Fresh writes
+Start code 8190 represents 100.737% and power code 126 represents +31.
+All ones marks an excluded start (8191), power (127) or coefficient
+(`0xffffffff`). In the two count fields, all ones means 255 segments
+or 127 terms. A retained zero count flags an empty calibration. Fresh writes
 reject it. The largest isolated case uses 1,268,201 bits.
 The unequal case uses 380 bits alone and 536 after 30. A total cap
 of five fails at 292 or 448. Omitting 41 leaves the suffix opaque
@@ -114,7 +122,8 @@ inspector, projection, port comparison and standalone callers.
 
 Repeated the [CLI procedure](#local-checks-by-prerequisite) with
 47 sensor, 20 table and 28 polynomial images. The 190 logical and
-paged inspections and 95 logical body mutations stopped at bit 74.
+paged inspections stopped at bit 74. Setting bits 74–79 on the 95
+logical images changed 94 inputs. All 95 still stopped at bit 74.
 Paired records expose ID 30. All 190 cuts at 73 failed at 66, 1,900
 other-edition calls refused decoding, 190 exports matched exactly and
 95 corrupted final pages failed integrity checks.
@@ -1865,6 +1874,58 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Polynomial and table review, phase c, 2026-12-27
+
+Two fresh independent read-only reviews ran in parallel on the full
+five-file diff `b688e9b6..4743ba45`.
+
+- **Source and requirements.** The reviewer independently assembled
+  48 literal records and checked six large hashes against the base
+  edition and worksheets. The reviewer flagged ambiguous wording
+  about the [maximum codes](#array-and-field-reproduction). Confirmed
+  the distinction in [the definition](../../src/Polynomial41.h).
+  A separate GCC 15.1.0 caller measured, wrote and read 16 isolated
+  145-bit records. In each domain use one segment and one term with
+  start 100.737%, power +31 and coefficient 1.5. Replace every subset
+  of these three values with empty optionals. All bytes matched
+  independently placed codes at bits 83, 103 and 110, including
+  coefficient words `3fc00000` and `ffffffff`.
+- **Implementation and consumers.** The reviewer found one unchanged
+  input in the [CLI replay](#consumer-retests). Confirmed that byte 9
+  of the isolated physical [maximum table](../../tests/fixtures/calibration-table-40-v1.json)
+  already held `fc`. Repeated all 2,660 calls with byte 9 XOR `fc`
+  in the logical mutation cases. Asserted that exactly bits 74–79
+  changed in all 95. Each returned the expected ID, partial result,
+  exit 4 and stop at 74. All other results matched phase b.
+  The reviewer also checked eight workspace alignments, all 243
+  shorter read and write limits, 11 short output combinations,
+  35 reduced budgets and preservation on failure.
+
+Reopened all 14 available publications and rechecked the [2004
+locators and six worksheet checks](#array-and-field-reproduction).
+Repeated both polynomial calculations and verified all five descriptor
+digests and 144 register claims. The [scope](#current-scope-and-exclusions)
+matched on regeneration, including 21 nested references, all six
+blocked-stage portions and 50 sensor rows. No calibration rows.
+Rechecked the 16 peer paths and four licences. The [comparison
+results](#local-checks-by-prerequisite) still hold.
+
+Linked both unpacked host examples against the Release archive with
+GCC 15.1.0, C++17, `-O2 -fno-exceptions -fno-rtti` and linker maps.
+Only Calibration40 and Polynomial41 differed among the nine library
+objects. Reproduced the [example bytes and four failures](#polynomial-and-table-review-phase-b-2026-12-27)
+and both inspector limits. Region, storage routes, inspector and port
+replays passed. Checked all twelve host client results. Both saved
+80-file host and component archives matched the checkout except for
+the component manifest serialization. Verified the pinned PlatformIO
+log, twelve IDF binary sizes and symbol selection across those links
+and Arduino S3 using the [phase b artifacts](#package-reproduction).
+No new target builds or hardware runs.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the
+integrated diff. Only the report, index and progress changed in phase c.
+No producer evidence was invalidated. Remote CI remains deferred.
+
 ### Polynomial and table review, phase b, 2026-12-27
 
 Two fresh independent read-only reviews ran in parallel on `b688e9b6`
@@ -2671,11 +2732,11 @@ do not cover every such input.
 
 ## Next action
 
-Phase c should independently check the phase b commit against
-[67](../prompts/67_final-independent-audit.md), replay the example and
-confirm the package and link evidence. Rebuild the 32-subject scope
-and 50 sensor rows from the current reports. Reserve the scope and
-handoff blocks for phase d after clean acceptance. Recheck the four
+In phase d verify synchronization and clean local acceptance on the
+committed phase c revision. Rebuild the 32-subject scope and 50 sensor
+rows from the current reports. Check the four prerequisite results and
+repeat the corrected [CLI replay](#polynomial-and-table-review-phase-c-2026-12-27)
+before recording the scope and handoff blocks. Recheck the four
 rows for each of [19](prompt_19.md#next-action) and
 [20](prompt_20.md#next-action) when the wrapper can commit the report,
 manifest and register together. Stage 21 still needs its own independent

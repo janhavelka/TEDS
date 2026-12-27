@@ -102,8 +102,10 @@ Stage 20 passed clean local acceptance at `8a95a4a1` and has the
 [same blocker](../reports/prompt_20.md#next-action). The [stage 67
 retest](../reports/prompt_67.md#polynomial-and-table-audit) at
 `b688e9b6` includes both verified portions of each calibration stage,
-50 published sensor handoffs and twelve host clients. Independent
-review of the integrated changes and clean acceptance remain open.
+50 published sensor handoffs and twelve host clients. The [independent
+reviews](../reports/prompt_67.md#polynomial-and-table-review-phase-c-2026-12-27)
+at `4743ba45` confirmed the subset and corrected the mutation count.
+Clean local acceptance remains open.
 
 ## External inputs
 
@@ -132,7 +134,8 @@ verified access again for all 11 and the three available companion
 publications at `f169f391` in the
 [final review](../reports/prompt_67.md#final-calibration-review-phase-d-2026-12-27).
 Reopened all 14 for the [polynomial and table audit](../reports/prompt_67.md#array-and-field-reproduction)
-at `b688e9b6` on 2026-12-27 under the same internal review permission.
+at `b688e9b6` and the [independent review](../reports/prompt_67.md#polynomial-and-table-review-phase-c-2026-12-27)
+at `4743ba45` on 2026-12-27 under the same internal review permission.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
