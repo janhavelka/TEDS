@@ -71,8 +71,11 @@ bytes. A PC or standalone MCU can supply them directly. The current
 [example](../examples/consumer/src/InspectExample.h) uses a simulated
 page and stops at the first template ID. It cannot supply settings.
 The [host bridge example](../examples/host/bridge.cpp) reads the sensor
-record including calibration date and interval. Calibration tables,
-polynomials and frequency response need their own codecs.
+record including calibration date and interval. The separate
+[calibration example](../examples/host/calibration.cpp) reads and writes
+an isolated Template 40 table. Neither example associates a table with
+a bridge or applies a correction. Polynomial and frequency response
+codecs remain open.
 
 In the [host example](../examples/README.md#port-snapshots), the application
 checks a manual declaration against the actual channel before using it.

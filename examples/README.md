@@ -34,6 +34,19 @@ through closure. The second request at 100% of physical span rounds to
 99.99927%. Its electrical deviation is −0.0200%. The example describes
 a table in isolation and establishes no association with a sensor.
 
+The example produces the 20 bytes below, with 159 meaningful bits.
+
+~~~text
+d2 c4 f9 16 b5 3a b5 94 a0 14 00 00 00 09 bd a7 7f bc a0 77
+~~~
+
+With `--layout logical --edition Ieee1451_4_2004 --bits 159 --synthetic`,
+the [offline inspector](#offline-inspector) reports ID 40, stops at bit 74
+and leaves 85 bits uninspected. Exit 4 means the inspection is partial.
+Use `decodeCalibration40` to check the table itself. The public decoder
+expects the table first after Basic. A voltage record followed by a table
+starts with ID 30 and requires both definitions in the internal traversal.
+
 Ask [calibration40WorkspaceBytes](../include/TEDS/Calibration40.h) for the
 workspace needed for your point limit. Keep this array separate from the
 point arrays, staging bytes and output. Reuse it between calls. For an

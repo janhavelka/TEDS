@@ -87,8 +87,10 @@ stable even where a later addition appears earlier in the sequence.
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
-subset. Reopened its local review on 2026-12-27 for the
-[Template 40 checks](../reports/prompt_19.md#phase-d-acceptance) and updated consumers.
+subset. On 2026-12-27 the [local review](../reports/prompt_67.md#calibration-and-consumers)
+at `3ddef724` included both [Template 40 portions](../reports/prompt_19.md#template-handoffs),
+all 50 published sensor rows and eleven host clients. Independent review
+of the integrated checkpoint and clean acceptance remain open.
 Stage 19 passed clean local acceptance at `2abb59c3`. Its four handoffs
 need a [joint report and register update](../reports/prompt_19.md#next-action)
 that the wrapper cannot currently commit at closure.
@@ -115,6 +117,9 @@ availability on the executing machine before use. The [Basic identity review](..
 [independent scalar review](../reports/prompt_67.md#scalar-field-review-phase-d-2026-12-26)
 and [selector framing review](../reports/prompt_67.md#selector-framing-review-phase-d-2026-12-26)
 rechecked access to all 11 listed IEEE and ISO base editions on 2026-12-26.
+On 2026-12-27 [stage 67](../reports/prompt_67.md#calibration-and-consumers)
+verified access again for all 11 and the three available companion
+publications. IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
 Use the [source map](SOURCE_MAP.md) pins for peer API, tooling and profile
@@ -159,10 +164,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
-| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) and 2026-12-27 at `2abb59c` in [stage 19](../reports/prompt_19.md#package-and-target-checks) |
+| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) and 2026-12-27 at `2abb59c` in [stage 19](../reports/prompt_19.md#package-and-target-checks) and `3ddef724` in [stage 67](../reports/prompt_67.md#local-distributions) |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
-| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. [Stage 19](../reports/prompt_19.md#package-and-target-checks) linked both clients on all four targets at `2abb59c` on 2026-12-27. |
+| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. [Stage 19](../reports/prompt_19.md#package-and-target-checks) linked both clients on all four targets at `2abb59c` on 2026-12-27. [Stage 67](../reports/prompt_67.md#local-distributions) repeated all eight links at `3ddef724`. |
 | tdl-files | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Reviewed and permitted definitions |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
 | tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |
