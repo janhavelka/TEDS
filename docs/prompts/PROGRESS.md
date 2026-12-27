@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -105,7 +105,9 @@ retest](../reports/prompt_67.md#polynomial-and-table-audit) at
 50 published sensor handoffs and twelve host clients. The [independent
 reviews](../reports/prompt_67.md#polynomial-and-table-review-phase-c-2026-12-27)
 at `4743ba45` confirmed the subset and corrected the mutation count.
-Clean local acceptance remains open.
+[Clean local acceptance](../reports/prompt_67.md#polynomial-and-table-acceptance)
+passed at `54a22d54` on 2026-12-27. The audit covers 32 subjects
+and excludes 44. Remote CI remains deferred and release gates stay open.
 
 ## External inputs
 
@@ -135,7 +137,9 @@ publications at `f169f391` in the
 [final review](../reports/prompt_67.md#final-calibration-review-phase-d-2026-12-27).
 Reopened all 14 for the [polynomial and table audit](../reports/prompt_67.md#array-and-field-reproduction)
 at `b688e9b6` and the [independent review](../reports/prompt_67.md#polynomial-and-table-review-phase-c-2026-12-27)
-at `4743ba45` on 2026-12-27 under the same internal review permission.
+at `4743ba45`. The [phase d review](../reports/prompt_67.md#polynomial-and-table-review-phase-d-2026-12-27)
+rechecked all 14 at `54a22d54` on 2026-12-27 under the same internal
+review permission.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
