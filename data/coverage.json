@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -243,8 +243,8 @@
     },
     {
       "id": "onewireeeprom-adapter",
-      "status": "planned",
-      "test": "tests/test_region.cpp"
+      "status": "not_qualified",
+      "test": "tests/test_onewire_read.cpp"
     },
     {
       "id": "class-1-physical",

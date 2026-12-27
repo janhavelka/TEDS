@@ -470,7 +470,9 @@ before splitting small source files solely to save flash.
 The optional [region contract](consumer-integration.md#binding-and-storage-adapter)
 is target `TEDS::onewire` in `adapters/onewire`,
 namespace `teds::onewire`, built only with `TEDS_BUILD_ONEWIRE_ADAPTER`, which
-is off by default (TEDS-D054). Tests supply the driver callbacks.
+is off by default (TEDS-D054). The [ordinary memory reader](consumer-integration.md#ordinary-memory-reader)
+connects that contract to an explicitly supplied OneWireEEPROM provider.
+Without that selection, the contract accepts owner callbacks alone.
 Neither core imports the other. The TEDS core builds and tests without the
 adapter or driver headers. The [read-only source](reader-api.md) operates on one
 bound region today. The adapter owns the 8-byte ROM identity type,

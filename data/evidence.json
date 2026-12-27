@@ -4041,7 +4041,7 @@
       "coverage": "onewireeeprom-adapter",
       "source": "IEEE1451-4",
       "locator": "5.1.2 and 6.2",
-      "interpretation": "The host contract uses a fake owner. Physical capture still needs a reviewed driver, region mapping and lock-state evidence.",
+      "interpretation": "Host simulation covers the ordinary read binding on DS2431 and original DS24B33. Physical capture still needs a target-compatible provider and bench evidence. Register mapping and lock state remain separate.",
       "applicability": "external",
       "verification": "gap",
       "supporting": [
@@ -4049,7 +4049,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "3c1c054b30cba4affed3ed99a785d6336c8823c7d4c77a146ae7b3e8f981823a"
+      "review_sha256": "d80c72d58ab47d7568a8a98bbfaa4d9d5b117cff63af979ec5e225e7d0c29636"
     },
     {
       "edition": "Ieee1451_4_2004",

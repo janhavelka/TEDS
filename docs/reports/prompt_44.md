@@ -3,13 +3,23 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | 834d1554de5f81d8674433c4ce06957cfd087ac0 |
 | Outputs | `audit-storage` |
-| Checks | PASS |
-| Classes | source-review, host-test |
+| Checks | NOT RUN |
+| Classes | None |
 
 ## Evidence
+
+### Reopened for stage 40, 2026-12-27
+
+The [ordinary reader](prompt_40.md) adds two driver-backed storage paths.
+Repeat the storage comparisons, error campaign and provider isolation
+with both profiles. Include the failed SDK builds as a separate gap.
+
+The revision above and the dated results below describe the earlier
+scope only. The previous report is preserved at
+[daa0b49a](https://github.com/janhavelka/TEDS/blob/daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34/docs/reports/prompt_44.md).
 
 ### Phase d, acceptance, 2026-12-25
 
@@ -49,27 +59,6 @@ revisions. Stage 35 contributes both `logical-image` and `raw-dump`.
 No template handoff or alternative applies. All 16 comparison paths
 and four MIT notices gave the same results as phase b. None of the
 five inspected OneWireEEPROM revisions provides chip access.
-
-~~~audit-scope
-{
-  "subjects": {
-    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
-    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
-    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
-  },
-  "checks": {
-    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "174087a38e2738cd6c7f374ac5485d2fc3e6aa96ec506491d7a8073138957250"},
-    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
-  },
-  "exclusions": [36, 73, 37, 38, 40, 68, 72, 41, 42, 69],
-  "gaps": [
-    "Stage 35 lacks a permitted named container specification and independent sample.",
-    "Register status and association, draft records, multi-node assembly and ISO parity lack qualified inputs.",
-    "No reviewed chip driver, physical adapter, maintenance plan, verified writes or durable recovery.",
-    "POSIX symlink and file-limit cases, target builds, hardware and independent reader exchange remain open."
-  ]
-}
-~~~
 
 ### Phase c, 2026-12-25
 
@@ -285,6 +274,11 @@ unmodified helper passed the seven tests above. Reread [44](../prompts/44_audit-
 against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
+
+Repeat both profile checks under the [expanded scope](#reopened-for-stage-40-2026-12-27).
+Remote CI stays deferred to promptset end.
+
+### Earlier handoff
 
 The wrapper owns the documentation checks, commit and sync.
 `git diff --check` passed. `python scripts/check_promptset.py --next`

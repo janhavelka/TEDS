@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added an optional [ordinary memory reader](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#ordinary-memory-reader)
+for DS2431 and original DS24B33. The serialized owner supplies the
+driver, binding and grant. Host tests use the driver's fake bus.
+Discard any previous DS24B33 staging after a read attempt.
+
 Added separate IEEE 1451.4-2004 [resistance and divider APIs](examples/README.md#resistance-and-divider).
 Template 32 supports four resistance representations. Template 39 keeps
 assigned and stored V/V ranges distinct. Both measure whole logical

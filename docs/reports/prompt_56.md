@@ -3,13 +3,24 @@
 | Field | Value |
 | --- | --- |
 | Stage | 56 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | b286b7b8e6a58cb14f62384a13e4da4089e02a75 |
 | Outputs | `consumer-packaging` |
-| Checks | PASS |
+| Checks | NOT RUN |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Reopened for stage 40, 2026-12-27
+
+The [ordinary reader](prompt_40.md) changes the shipped files, provider
+selection and installed exports. Repeat the client matrix with the
+reviewed driver and preserve the separate SDK failure. Refresh the
+adapter inputs when the producer qualifies.
+
+The revision above and the dated results below describe the earlier
+scope only. The previous report is preserved at
+[daa0b49a](https://github.com/janhavelka/TEDS/blob/daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34/docs/reports/prompt_56.md).
 
 ### Phase d, local acceptance, 2026-12-26
 
@@ -207,6 +218,11 @@ replay, optional paths and the full diff from `ce4d37ab` against the
 prompt. No further source change was needed.
 
 ## Next action
+
+Retest the [changed exports](#reopened-for-stage-40-2026-12-27) in the client matrix.
+Remote CI stays deferred to promptset end.
+
+### Earlier handoff
 
 Use the tested host matrix as the baseline for stage 71. Remote CI is
 deferred by the owner until promptset completion. Keep release gates open.

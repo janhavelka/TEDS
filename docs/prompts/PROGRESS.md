@@ -50,14 +50,14 @@ stable even where a later addition appears earlier in the sequence.
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
 | [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | COMPLETE [report](../reports/prompt_39.md) |
-| [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | NOT_STARTED |
+| [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | BLOCKED [report](../reports/prompt_40.md) |
 | [68](68_multi-node-adapter.md) | Capture multiple regions through one serialized owner | NOT_STARTED |
 | [72](72_legacy-register-adapter.md) | Preserve DS2430A register provenance through the adapter | NOT_STARTED |
 | [41](41_maintenance-plan.md) | Plan a bounded maintenance edit with backup | NOT_STARTED |
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
 | [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | COMPLETE [report](../reports/prompt_43.md) |
-| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | COMPLETE [report](../reports/prompt_44.md) |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | PARTIAL [report](../reports/prompt_44.md) |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
 | [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
@@ -71,7 +71,7 @@ stable even where a later addition appears earlier in the sequence.
 | [53](53_rfid-records.md) | Implement RFID sensor and actuator data by publication | NOT_STARTED |
 | [54](54_record-projection.md) | Project records into read-only views with source provenance | COMPLETE [report](../reports/prompt_54.md) |
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | COMPLETE [report](../reports/prompt_55.md) |
-| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | COMPLETE [report](../reports/prompt_56.md) |
+| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | PARTIAL [report](../reports/prompt_56.md) |
 | [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | COMPLETE [report](../reports/prompt_57.md) |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -202,8 +202,13 @@ The [clean acceptance](../reports/prompt_67.md#five-sensor-acceptance-phase-d-20
 at `93a91ffb` passed all nine checks including 43/43 Release tests.
 Two independent reviews confirmed the local scope. All four minimum
 checks passed again. The 94 published handoffs cover sensors 30, 31,
-32, 33 and 39. Stage 67 is complete for this subset.
+32, 33 and 39. That verdict covers the earlier subset.
 Remote CI stays deferred to promptset end and release gates remain open.
+
+[Stage 40](../reports/prompt_40.md) tested ordinary reads on the host.
+The pinned driver fails to compile on the ESP targets. Stages 44 and
+56 need the new binding and package in their scope. Stage 67 awaits
+both refreshes. Earlier verdicts remain historical.
 
 ## External inputs
 
@@ -283,7 +288,10 @@ On 2026-12-27 at `93a91ffb` the [acceptance review](../reports/prompt_67.md#five
 reopened all 14 for internal review and reproduced the same worksheet.
 The [driver checks](../reports/prompt_67.md#driver-read-input) verified
 both original read profiles on the provider's fake bus. Retain the MIT
-notices. The TEDS binding, other capabilities and hardware remain open.
+notices. [Stage 40](../reports/prompt_40.md) rechecked all 65 exported
+files and the provider tests on 2026-12-27. The host binding passed.
+The [target error](../reports/prompt_40.md#target-builds) remains open.
+No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
@@ -297,7 +305,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | 1451-0-2024 | YES | YES | NO | — | IEEE 1451.0-2024, private review copy |
 | 1451-2-1997 | YES | YES | NO | UNKNOWN | IEEE 1451.2-1997, private review copy |
 | 1451-3-2003 | YES | YES | NO | UNKNOWN | IEEE 1451.3-2003, private review copy |
-| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41`, `0ff47bc` and `8a95a4a` on 2026-12-27. Reopened for [Template 42](../reports/prompt_21.md) at `44c0728`, `aedfa653` and `6e87af23` on 2026-12-27. Rechecked Tables A.18–20 and A.5 for the [stage 67 retest](../reports/prompt_67.md#field-and-array-checks) at `fd87b4fa`. Rechecked Clause 7 and informative C.1–2 and D.1 for the [user TDL parser](../reports/prompt_23.md) on 2026-12-27. Verified 7.3.3–4, 7.4.4, 7.4.7 and A.5 case boundaries for [controls and units](../reports/inputs/tdl-controls-v1.md) at `3dd6537e`. Rechecked Clause 7 including 7.3.1 and Table 16, and A.5 for [stage 23 review](../reports/prompt_23.md#phase-c-independent-review) at `80aca1ad` and [acceptance](../reports/prompt_23.md#phase-d-acceptance) at `0e509731`. Rechecked Table 4, 6.5.1–2, Clause 7 and A.5 for [user bodies](../reports/inputs/tdl-branches-v1.md) at `8d9b3de1` and [stage 24 review](../reports/prompt_24.md#phase-c-verification-2026-12-27) at `a5371d3c`. Rechecked the same locators for [stage 24 acceptance](../reports/prompt_24.md#phase-d-acceptance) at `57b476d5` on 2026-12-27. Rechecked Tables A.9, A.17, A.22 and A.5 for [32 and 39](../reports/prompt_25.md) at `1c636cb3`, `3d2ffbe9`, `d09e40fd`, `88ab51a8`, `fd04dc7e` and `3383c00a` on 2026-12-27. Corrections unverified. |
+| 1451-4-2004 | YES | YES | NO | — | IEEE 1451.4-2004 base edition, internal access rechecked 2026-12-26 for [grammar and integration roles](../reports/prompt_9.md), [Basic identity acceptance](../reports/prompt_10.md#phase-d-acceptance), [prefix review](../reports/prompt_57.md), the [expanded local audit](../reports/prompt_67.md), [scalar acceptance](../reports/prompt_74.md#phase-d-acceptance), [selector acceptance](../reports/prompt_75.md#phase-d-acceptance), [disputed template fields](../reports/prompt_74.md#d067-field-review), [Template 33](../reports/prompt_15.md), [Template 31](../reports/prompt_16.md), [Template 30](../reports/prompt_17.md) and [the sensor audit](../reports/prompt_18.md). Rechecked for [Template 40 acceptance](../reports/prompt_19.md#phase-d-acceptance) at `2abb59c` and [Template 41](../reports/prompt_20.md#phase-d-acceptance) at `5c6a3c1`, `4c17f41`, `0ff47bc` and `8a95a4a` on 2026-12-27. Reopened for [Template 42](../reports/prompt_21.md) at `44c0728`, `aedfa653` and `6e87af23` on 2026-12-27. Rechecked Tables A.18–20 and A.5 for the [stage 67 retest](../reports/prompt_67.md#field-and-array-checks) at `fd87b4fa`. Rechecked Clause 7 and informative C.1–2 and D.1 for the [user TDL parser](../reports/prompt_23.md) on 2026-12-27. Verified 7.3.3–4, 7.4.4, 7.4.7 and A.5 case boundaries for [controls and units](../reports/inputs/tdl-controls-v1.md) at `3dd6537e`. Rechecked Clause 7 including 7.3.1 and Table 16, and A.5 for [stage 23 review](../reports/prompt_23.md#phase-c-independent-review) at `80aca1ad` and [acceptance](../reports/prompt_23.md#phase-d-acceptance) at `0e509731`. Rechecked Table 4, 6.5.1–2, Clause 7 and A.5 for [user bodies](../reports/inputs/tdl-branches-v1.md) at `8d9b3de1` and [stage 24 review](../reports/prompt_24.md#phase-c-verification-2026-12-27) at `a5371d3c`. Rechecked the same locators for [stage 24 acceptance](../reports/prompt_24.md#phase-d-acceptance) at `57b476d5` on 2026-12-27. Rechecked Tables A.9, A.17, A.22 and A.5 for [32 and 39](../reports/prompt_25.md) at `1c636cb3`, `3d2ffbe9`, `d09e40fd`, `88ab51a8`, `fd04dc7e` and `3383c00a` on 2026-12-27. Rechecked 5.1.2, 6.2.2 and 6.3.1 for [ordinary reads](../reports/prompt_40.md#source-review) on 2026-12-27. Corrections unverified. |
 | 1451-5-2007 | YES | YES | NO | UNKNOWN | IEEE 1451.5-2007, private review copy |
 | 1451-7-2010 | YES | YES | NO | UNKNOWN | IEEE 1451.7-2010, private review copy |
 | 2007-vectors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 2007 class images, D047 |
@@ -329,10 +337,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | peer-onewire | YES | YES | YES | — | [OneWireEEPROM MIT](https://github.com/janhavelka/OneWireEEPROM/blob/033b45dd6d2607fa70d157b352c6d26ad50d9b41/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
 | peer-tmp1x2 | YES | YES | YES | — | [TMP1x2 MIT](https://github.com/janhavelka/TMP1x2/blob/0d5b1ab0858db48cb7ce5210097498e2b95461ca/LICENSE) with notices, [scope](../reports/prompt_1.md#peer-snapshots) |
-| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) and 2026-12-27 at `2abb59c` in [stage 19](../reports/prompt_19.md#package-and-target-checks) and `3ddef724` in [stage 67](../reports/prompt_67.md#local-distributions). [Stage 67](../reports/prompt_67.md#package-reproduction) repeated the isolated native and Arduino S3 links with the documentation edits over `b688e9b6`. [Stage 21](../reports/prompt_21.md#package-and-target-checks) repeated both at `aedfa653` and with the documentation edits over `6e87af23` on 2026-12-27. [Stage 67](../reports/prompt_67.md#distribution-retest) retested the native and S3 clients with the writer repair over `fd87b4fa`. |
+| platformio | YES | YES | UNKNOWN | — | PlatformIO Core 6.1.19, local native and Arduino S3 builds rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md) and 2026-12-27 at `2abb59c` in [stage 19](../reports/prompt_19.md#package-and-target-checks) and `3ddef724` in [stage 67](../reports/prompt_67.md#local-distributions). [Stage 67](../reports/prompt_67.md#package-reproduction) repeated the isolated native and Arduino S3 links with the documentation edits over `b688e9b6`. [Stage 21](../reports/prompt_21.md#package-and-target-checks) repeated both at `aedfa653` and with the documentation edits over `6e87af23` on 2026-12-27. [Stage 67](../reports/prompt_67.md#distribution-retest) retested the native and S3 clients with the writer repair over `fd87b4fa`. [Stage 40](../reports/prompt_40.md#target-builds) passed native 6.1.19 reader checks on 2026-12-27. Arduino S3 failed in the provider. |
 | reference-reader | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Named reader and version |
 | remote-ci | UNKNOWN | UNKNOWN | UNKNOWN | — | Repository Actions workflow |
-| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. [Stage 19](../reports/prompt_19.md#package-and-target-checks) linked both clients on all four targets at `2abb59c` on 2026-12-27. [Stage 67](../reports/prompt_67.md#local-distributions) repeated all eight links at `3ddef724`. [Stage 20](../reports/prompt_20.md#package-and-target-checks) linked raw and polynomial clients on all four targets at `4c17f41` on 2026-12-27. [Stage 67](../reports/prompt_67.md#package-reproduction) linked raw, table and polynomial clients on all four targets with the documentation edits over `b688e9b6`. [Stage 21](../reports/prompt_21.md#package-and-target-checks) linked raw and frequency clients on all four targets at `aedfa653` and with the documentation edits over `6e87af23` on 2026-12-27. [Stage 67](../reports/prompt_67.md#distribution-retest) retested raw, table, polynomial and frequency clients on all four targets with the writer repair over `fd87b4fa`. |
+| target-sdk | YES | YES | UNKNOWN | — | ESP-IDF v6.1.1 at 051e4c4eb20346e043cdd47bc388fde75ff8af63, local S2, S3, P4 and S31 links rechecked 2026-12-26 in [stage 57](../reports/prompt_57.md). [Stage 74](../reports/prompt_74.md#phase-d-acceptance) used the RV32 and Xtensa S3 toolchains for scalar tests. [Stage 19](../reports/prompt_19.md#package-and-target-checks) linked both clients on all four targets at `2abb59c` on 2026-12-27. [Stage 67](../reports/prompt_67.md#local-distributions) repeated all eight links at `3ddef724`. [Stage 20](../reports/prompt_20.md#package-and-target-checks) linked raw and polynomial clients on all four targets at `4c17f41` on 2026-12-27. [Stage 67](../reports/prompt_67.md#package-reproduction) linked raw, table and polynomial clients on all four targets with the documentation edits over `b688e9b6`. [Stage 21](../reports/prompt_21.md#package-and-target-checks) linked raw and frequency clients on all four targets at `aedfa653` and with the documentation edits over `6e87af23` on 2026-12-27. [Stage 67](../reports/prompt_67.md#distribution-retest) retested raw, table, polynomial and frequency clients on all four targets with the writer repair over `fd87b4fa`. [Stage 40](../reports/prompt_40.md#target-builds) verified component packing on 2026-12-27. All four IDF reader builds failed in the provider. |
 | tdl-files | YES | YES | YES | YES | Reviewed and permitted definitions for stage 23, [original MIT user TDL v1](../../tests/fixtures/tdl-user-v1.json) and [independent trees, errors and reproduction](../reports/inputs/tdl-user-v1.md), plus [MIT controls and units v1](../../tests/fixtures/tdl-controls-v1.json) and [reviewed trees and failures](../reports/inputs/tdl-controls-v1.md). IEEE 1451.4-2004 base edition, corrections unverified. Both recipes reproduced at `80aca1ad` and `0e509731`. Stage 24 covers the six MIT sources and derived tables in the [branch worksheet](../reports/inputs/tdl-branches-v1.md). Reproduced all three recipes at `8d9b3de1`, `a5371d3c` and `57b476d5`. Excludes kit files and third-party definitions. |
 | template-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent editors for selected members |
 | tooling-tmp11x | YES | YES | YES | — | [TMP11x MIT](https://github.com/janhavelka/TMP11x/blob/922cc94d9bb517f137aa8f408d4b7b57686f5c08/LICENSE) with notices, [scope](../reports/prompt_2.md#tooling-comparisons) |

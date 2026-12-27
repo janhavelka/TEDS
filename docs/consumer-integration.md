@@ -29,8 +29,8 @@ and tests without the adapter or driver headers. The adapter owns the
 with the actual transfer count and underlying diagnostics, repeated-read
 comparison and the blank-device definition for each exact chip profile.
 EPROM devices are out of scope. The [comparison pin](prompts/SOURCE_MAP.md)
-provides ROM and CRC helpers only. Require a reviewed chip-access revision
-before binding a driver.
+provides ROM and CRC helpers only. See the [ordinary memory reader](#ordinary-memory-reader)
+for the separate read provider.
 
 Use one `Owner` per serialized bus. The caller holds one exclusive lease
 through both acquisitions. Supply an immutable `Binding` with a nonzero
@@ -99,6 +99,71 @@ requires a OneWireEEPROM tag and its tested resolved commit (TEDS-D056).
 For multiple nodes record the topology, cable length, supply or pull-up,
 node count, order and each ROM. Claim only that setup. Electrical claims
 need separate measurements against applicable limits (TEDS-D040).
+
+### Ordinary memory reader
+
+The [reader](../adapters/onewire/include/TEDS/onewire/Reader.h) uses
+[OneWireEEPROM 3085b322](https://github.com/janhavelka/OneWireEEPROM/tree/3085b322077fffb498471c98f0ff61a98af99f34).
+Host tests cover DS2431 and original DS24B33. The pin has an
+[ESP compiler error](reports/prompt_40.md#target-builds).
+No physical access, programming or register path is qualified.
+
+1. Initialize the driver on a unique or isolated target. Under one exclusive
+   port lease, bind the port and route keys to that bus, master and channel.
+   The driver reserves and releases the wire and master itself per chunk.
+   Never enter with those lower-level resources reserved. Retire DS24B33
+   staging before a read attempt, even if it fails.
+2. Construct `teds::onewire::Reader` with that driver, a `Binding`, a
+   `MemoryGrant` for exactly that ordinary region and a `Port`. Set the
+   grant to `MemoryOp::Read` with no other regions or copies. Match ROM,
+   chip provenance key, bus epoch, line configuration, connection and nonzero
+   content revision. Use a known empty external checksum scope, unknown
+   erased byte and no register lock observation. Report the live binding
+   and extended driver clock from `observe`. Advance the owner's revisions
+   on replacement, reconfiguration or mutation.
+3. Use `planMemory` for the longest possible callback at the last legal
+   start. A raw stream may cross units. At this pin only its length affects
+   cost on a given transport. Budget both full passes as above. Include
+   master occupancy in the wire allowance, callback recording in each
+   transfer and planning in the first start. The earlier of the absolute
+   deadline and blocking limit must fit the driver's signed half range.
+4. Call `capture` with disjoint scratch. Each range needs a fresh target
+   search on both sides of the data. The driver reports malformed short or
+   excess counts as protocol errors. The reader returns `TransportError`
+   and keeps the original count. Inspect `ReadTrace::last` for each pass's
+   final chunk, including prefix, primary error and release. Use `record`
+   for every chunk. Even when scratch is prefilled to expose dropped writes,
+   the backend must deliver every reported byte.
+5. On success retain the complete raw capture. For IEEE 1451.4-2004 select
+   `Whole1451_4`, compare capacity and pass all 128 or 512 bytes to
+   `decodePagedImage`, including unused pages. Apply the chosen record
+   decoder only on mapping success. Changing the edition on saved bytes
+   needs no bus traffic. A partition or nonzero origin needs `Non1451_4`.
+
+#### Build selection
+
+Supply a clean local export of the exact revision with original bytes
+and notices. Keep `CMakeLists.txt`, `LICENSE`, `include` and `src`.
+Host tests additionally use that revision's `tests/support`.
+The [provider check](../adapters/onewire/cmake/Provider.cmake) verifies
+the pin, file names and bytes. Use one of the following arrangements.
+
+- Native source builds use the [README options](../README.md#native-build-from-a-source-checkout).
+  Link `TEDS::onewire`. Use the same `OneWireEEPROM::OneWireEEPROM` for the
+  application. Adding a second provider fails configuration.
+- For an installation built with those options and `TEDS_INSTALL=ON`,
+  add the provider once in the application, set `TEDS_ONEWIRE_REVISION`
+  and call `find_package(TEDS CONFIG REQUIRED COMPONENTS onewire)`.
+  A core-only import needs no provider. A region-only installation has
+  the headers and region contract but no compiled reader.
+- For ESP-IDF use the [client project](../tests/onewire_client/CMakeLists.txt)
+  with the core, `adapters/onewire` and `OneWireEEPROM` as separate component
+  directories. Pass the core directory name as `TEDS_COMPONENT_NAME` via
+  `idf_build_set_property`. Require `onewire` from the client component.
+- For PlatformIO use the [explicit source filter](../tests/onewire_client/platformio.ini)
+  with local `TEDS` and `OneWireEEPROM` exports beside `main`. Keep the CMake
+  verification command on its own build flag line. Disable automatic library
+  discovery and include each source tree once. No nested manifest is needed.
 
 ## SensorCore, FieldCore and MachineCore
 

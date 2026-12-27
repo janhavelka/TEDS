@@ -31,7 +31,8 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [frequency response](examples/README.md#frequency-response) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 42 records. Keep frequency in Hz, signed deviation in percent and both raw codes. |
 | Develop template codecs | Internal [record traversal](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#bound-records) applies [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) and selector framing to caller-supplied definitions. Tests cover inspection, complete decode and writes. |
 | Decode other templates, IEEE 1451.0 or other editions | Research and planned codecs. The [paired example](https://github.com/janhavelka/TEDS/blob/main/examples/README.md#same-prefix-different-template-result) shows how a successful prefix inspection can hide a malformed body. No conformance claim. |
-| Program a sensor or apply a calibration | External responsibilities. No physical adapter or automatic application. |
+| Capture ordinary memory | Optional read binding for DS2431 and original DS24B33, tested on a simulated bus. No hardware qualification. |
+| Program a sensor or apply a calibration | External responsibilities. No adapter write path or automatic application. |
 
 ## Implementation plan
 
@@ -46,8 +47,8 @@ records the completed work.
 
 TEDS handles data interpretation. [OneWireEEPROM](https://github.com/janhavelka/OneWireEEPROM)
 owns chip-specific discovery, commands, memory regions and verified programming.
-The optional region contract has host tests with a simulated owner.
-The physical driver connection remains open. A firmware or application owns the
+The optional adapter can use a simulated owner or a reviewed driver.
+A firmware or application owns the
 physical port, lifetime, access policy and calibration decision.
 
 ## Documentation
@@ -114,6 +115,13 @@ configure with `-DTEDS_BUILD_ONEWIRE_ADAPTER=ON`, link `TEDS::onewire`
 and include `<TEDS/onewire/Region.h>`. With tests enabled this adds
 `teds_region` and, on native hosts, `teds_storage_routes`. The default
 build omits the adapter.
+
+For the [read binding](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#ordinary-memory-reader)
+also pass an absolute `-DTEDS_ONEWIRE_ROOT=...` pointing to the caller's
+OneWireEEPROM source export and
+`-DTEDS_ONEWIRE_REVISION=3085b322077fffb498471c98f0ff61a98af99f34`.
+Include `<TEDS/onewire/Reader.h>`. The build verifies the local files and
+provides one shared `OneWireEEPROM::OneWireEEPROM` target. No downloads.
 
 ## Packages
 

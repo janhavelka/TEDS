@@ -51,6 +51,20 @@ truncation. Compare all other edition selections on the same logical
 bytes. Change the first byte to 02 only after invalidating the borrow.
 The new capture stops at bit 14 without an ordinary identity.
 
+## Ordinary driver reads
+
+With the [reviewed provider](../docs/consumer-integration.md#build-selection)
+and tests on, run `ctest --test-dir build -R teds_onewire --output-on-failure`.
+[The bus test](test_onewire_read.cpp) uses the real driver and that
+revision's fake transport. It checks both full captures and all selections,
+counts, cleanup and release traces. The independent [bridge worksheet](fixtures/bridge-33-v1.json)
+row for precision 1 and full bridge has 294 bits. Its first 31 bytes and
+remaining six require checksum bytes C4 and 39. The last user byte 91
+requires 6F. The 74-bit prefix fixture uses A6. No encoder supplies these images.
+[The configuration test](onewire_provider.cmake) rejects a second provider
+and a conflicting comparison pin by diagnostic. See the [external client](onewire_client/CMakeLists.txt)
+and [results](../docs/reports/prompt_40.md) for SDK limits.
+
 ## Optional region contract
 
 With `TEDS_BUILD_ONEWIRE_ADAPTER=ON`, [teds_region](test_region.cpp)
