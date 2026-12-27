@@ -108,8 +108,16 @@
       "annex_a_min_bits": 172,
       "annex_a_max_bits": 222,
       "review_focus": "Four resistance precisions in ohms and all four mappings. Nominal excitation current is CAL under A.5 p. 215 (D090).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_25.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_25.md",
+      "implementation": [
+        "src/Resistance32.cpp",
+        "src/Resistance32.h",
+        "include/TEDS/Resistance32.h",
+        "src/PassiveFields.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 33,
@@ -194,8 +202,16 @@
       "annex_a_min_bits": 180,
       "annex_a_max_bits": 220,
       "review_focus": "Assigned or stored V/V limits, separate impedance and three excitation types. Retain unknown type 3 (D090).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_25.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_25.md",
+      "implementation": [
+        "src/Divider39.cpp",
+        "src/Divider39.h",
+        "include/TEDS/Divider39.h",
+        "src/PassiveFields.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 40,

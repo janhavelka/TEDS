@@ -4,9 +4,9 @@
 | --- | --- |
 | Stage | 25 |
 | Status | PARTIAL |
-| Revision | 3d2ffbe906d4b2c61e2b2825b7ed4e8e64479318 |
+| Revision | d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b |
 | Outputs | `resistance-divider-32-39` |
-| Checks | NOT RUN |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
@@ -81,9 +81,8 @@ The [layout notes](inputs/resistance-divider-v1.md#logical-images)
 specify roles, units, widths, tolerances and exclusions. Retain the
 unknown excitation type 3 on read and exact export only. Unknown physical
 choices 46–63 fail at 74. No mapping evaluation or calibration admission.
-The [manifest](../../data/templates-1451-4-2004.json) and
-[register](../../data/evidence.json) keep both IDs pending committed
-acceptance. No machine-readable handoffs yet.
+Both IDs remained partial in the [manifest](../../data/templates-1451-4-2004.json)
+and [register](../../data/evidence.json) until phase d acceptance.
 
 ### Focused checks
 
@@ -172,10 +171,85 @@ Two additional disposable probes passed with MinGW GCC 15.1.0.
   With each of `-mfpmath=sse` and `-mfpmath=387`, all 1,049,086 endpoints
   and 3,147,252 distance comparisons agreed, including ties.
 
-~~~verified-portions
-{
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_resistance_divider.cpp", "sha256": "16dfb867c95744218b4de920578020aa20a4a0fda2e36b46ecb472abdf20e13f"}
-}
+### Phase d acceptance
+
+On 2026-12-27 the wrapper verified main equal to origin/main at
+`d09e40fd` at 13:30:02. The phase c title, six paths and saved inventory
+match this commit. Native receipt `20261227-132851-native-62224`
+passed 8/8 on edits over `3d2ffbe9`. Clean acceptance receipt
+`20261227-133004-acceptance-39988` passed 9/9 on the full revision
+above with `clean_source=true`.
+
+- Git whitespace, native Release configure and build, 43/43 CTest
+  including the mixed audit, shared caller, both examples and installed
+  consumer checks. The offline example reported 40 logical bytes
+  and 84 free bytes.
+- Prompt eligibility, repository validation with 4,142 local links,
+  802 prompt checks and repository regressions passed.
+- Rechecked the edition, imprint, tables and A.5 listings above with
+  PyMuPDF 1.27.2.2. Both definition digests matched. Corrections remain
+  unverified. CPython 3.12.10 repeated the [independent calculation](inputs/resistance-divider-v1.md#reproduction)
+  and `python -B tests/check_resistance_divider_vectors.py`. Both
+  worksheet digests, all 48 placements, 2,162 ordinary images,
+  46 retained variants and four invalid images matched.
+
+The following pairs replace the earlier mixed-vectors result for
+[the shared caller](../../tests/test_resistance_divider.cpp), SHA-256
+`16dfb867c95744218b4de920578020aa20a4a0fda2e36b46ecb472abdf20e13f`.
+Each pair covers all 46 physical choices. For 32, `pN-mapM` gives
+the precision and mapping codes. For 39, `assigned` or `stored`
+identifies the ratio pair and the suffix gives the excitation type.
+Boundary profiles use mapping 0 or DC at each precision. Divider
+excitation code 3 has retention tests only. Resistance mapping 3 and
+precision 3 both have fresh encode handoffs.
+
+~~~template-handoffs
+[
+  {"template":32,"branch":"p0-map0","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map0","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map1","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map1","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map2","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map2","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map3","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p0-map3","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map0","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map0","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map1","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map1","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map2","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map2","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map3","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p1-map3","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map0","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map0","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map1","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map1","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map2","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map2","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map3","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p2-map3","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map0","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map0","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map1","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map1","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map2","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map2","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map3","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":32,"branch":"p3-map3","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"assigned-dc","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"assigned-dc","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"assigned-bipolar","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"assigned-bipolar","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"assigned-ac-rms","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"assigned-ac-rms","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"stored-dc","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"stored-dc","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"stored-bipolar","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"stored-bipolar","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"stored-ac-rms","direction":"decode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template":39,"branch":"stored-ac-rms","direction":"encode","producer":25,"revision":"d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b","fixture":"tests/fixtures/resistance-divider-v1.json","sha256":"7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"}
+]
 ~~~
 
 ## Review
@@ -210,14 +284,41 @@ in the shared headers describe the original three sensors and the
 19-bit bridge case. Kept the pinned headers unchanged and documented
 the shared 20-bit projection in the [architecture](../architecture.md#internal-descriptor-runtime).
 
+### Phase d review
+
+Compared the phase c commit with the integrated change since `a9e27a1c`
+and reread [25](../prompts/25_resistance-divider-32-39.md). The reviewed
+code, caller, examples, build inputs and fixtures are unchanged since
+`3d2ffbe9`. The stage 14 binding and combined caller still match
+`f019370f`. The accepted branches support local logical records only.
+
+Two independent read-only reviews ran in parallel on the publication
+changes over `d09e40fd`. The source review matched the 44 rows, six
+layouts and all worksheet images. The checkpoint review confirmed
+the acceptance receipt, partial member rules and 94 handoffs including
+the 50 earlier ones. Clarified the README and the distinction between
+divider excitation 3 and resistance mapping 3.
+
+On a disposable copy, changing the resistance header invalidated 32
+claims and changing the divider implementation invalidated 12. Changing
+the shared fields, caller or generator invalidated all 44. Both altered
+fixtures failed their digest checks. Restoring each input restored
+validation. Other register and manifest entries are unchanged.
+
 ## Next action
 
-In phase d verify synchronization and clean wrapper acceptance on the
-exact committed revision. Repeat the worksheet checks and confirm that
-the wrapper can include both JSON files with the report at closure
-given the [stage 21 limitation](prompt_21.md#next-action).
-Publish paired branch rows and matching manifest and register claims
-together only when verified. Retest the catalogue in 30, sizing and
-editing in 32–33 and editor exchange in 59. Target builds, hardware,
+Repeat clean acceptance on the synchronized commit containing these
+handoffs, the implemented manifest entries and the 44 register claims.
+The wrapper treats both JSON files as source. Unlike [stage 21](prompt_21.md#next-action),
+this group can publish verified members while partial. Changing only
+the report status to COMPLETE on a disposable copy invalidated all 44
+claims because [the validator](../../scripts/check_evidence.py) pins
+the entire report. The wrapper currently permits only documentation
+changes at completion. Closure needs a checked joint update of the
+report and register even after a fresh acceptance pass. Both members
+are verified, so there is no blocked template remainder.
+
+Retest the catalogue in 30, sizing and editing in 32–33 and editor
+exchange in 59. Target builds, hardware,
 independent interoperability and conformance remain unclaimed.
 Remote CI is deferred to promptset end. Release gates remain open.

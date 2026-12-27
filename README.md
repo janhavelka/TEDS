@@ -67,14 +67,15 @@ physical port, lifetime, access policy and calibration decision.
 The [template inventory](https://github.com/janhavelka/TEDS/blob/main/data/templates-1451-4-2004.json) indexes the 16 sensor
 and three calibration IDs in Table A.1 of IEEE 1451.4-2004, also listed in Table 2 of the [IEEE tutorial](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/teds.pdf).
 Additional registrations and manufacturer templates require separate review.
-Templates 30, 31 and 33 are implemented. [Template 40](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
+Templates 30, 31, 33 and the [resistance and divider templates](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_25.md)
+(32 and 39) have verified read and write branches.
+[Template 40](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_19.md)
 and [Template 41](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_20.md)
 passed local read and write checks in both domains.
 [Template 42](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_21.md)
 passed local checks for frequency response in both directions. All three
-calibration templates await publication of their handoffs. [Templates 32 and 39](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_25.md)
-passed independent review and focused local checks. Committed acceptance
-and both handoffs are pending. The other 11 entries are planned.
+calibration templates await publication of their handoffs. The other 11
+entries are planned.
 The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
