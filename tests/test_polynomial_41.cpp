@@ -139,6 +139,11 @@ void isolated(const Case& row) {
         CHECK(read(cap, starts.size()-1, pairs.size()).status == Status::BufferTooSmall);
         CHECK(read(cap, starts.size(), pairs.size()-1).status == Status::BufferTooSmall);
         if (row.rows == &unequal) {
+            // All 20 occurrences fit, but none of the nine paths do.
+            alignas(d::Occurrence) std::uint8_t fieldsOnly[20 * sizeof(d::Occurrence)]{};
+            CHECK(decodePolynomial41(edition, input, cap, {fieldsOnly, sizeof fieldsOnly},
+                                     starts.data(), starts.size(), pairs.data(), pairs.size(),
+                                     result).status == Status::LimitExceeded);
             for (const auto budget : {Polynomial41Limits{2,3,6}, {3,2,6}, {3,3,5}}) {
                 const auto bit = budget.segments == 2 ? 75u : budget.totalTerms < 6 ? 292u : 155u;
                 const auto bad = read(budget, starts.size(), pairs.size());
@@ -280,6 +285,14 @@ void traverse(const Case& row, d::Catalogue table, std::size_t stop = 0) {
     CHECK(write(row.bits).status == Status::LimitExceeded && output == before);
     ++work.work;
     if (row.rows == &unequal) {
+        // Retaining the counts must still charge the combined term budget.
+        work.nestedTotal = 5;
+        const auto limited = write(row.bits);
+        CHECK(limited.status == Status::LimitExceeded && limited.bitOffset == row.start-64+292);
+        CHECK(limited.index == p::TermCount && output == before);
+        work.nestedTotal = 6;
+        CHECK(write(row.bits).status == Status::Ok && output == source);
+        output = before;
         for (const auto& cut : cuts) {
             auto shortRecord = record;
             const auto delta = row.start-64;

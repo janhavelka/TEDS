@@ -88,8 +88,10 @@ and decisions D052, D061, D063, D070–71 and D077–80.
 - **R006, R007, R020.** Use earlier unsigned siblings for controls,
   sorted unique cases and forward ranges with exclusive ends.
   Choose `Control` only for reviewed raw selections or counts. For
-  7.3.4 StructArray, require properties in the repeated list even
-  though generic runtime tests can nest other constructs. Assignment
+  7.3.4 StructArray, allow properties and nested StructArrays in the
+  repeated list. [Stage 20](prompt_20.md#review) corrected the omitted
+  exception on 2026-12-27 after checking p. 29 against Template 41.
+  The original common tests cover the same subset as before. Assignment
   consumes zero bits. Align advances 1 through one full word. Preserve
   the original gap in scratch. Check raw value, validity, resolved unit,
   section, definition, field ID, parent path, absolute offset and width.

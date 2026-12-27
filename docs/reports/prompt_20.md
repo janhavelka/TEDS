@@ -4,17 +4,35 @@
 | --- | --- |
 | Stage | 20 |
 | Status | PARTIAL |
-| Revision | 5c6a3c1f9f59bfa5058f82c51e66d224d9693ed2 |
+| Revision | 4c17f417cfd449fff962462af2702a4a09e05721 |
 | Outputs | `polynomial-41` |
 | Checks | NOT RUN |
 | Classes | None |
 
 ## Evidence
 
-Phase b, 2026-12-27. The revision is the synchronized base with the
-[worksheet](../../tests/fixtures/polynomial-41-v1.json) frozen before
-implementation. Results below cover the working changes only. The wrapper
-has yet to build this checkpoint. No committed result or published member.
+### Phase c checkpoint, 2026-12-27
+
+Reviewed the 39 paths from `5c6a3c1f9f59bfa5058f82c51e66d224d9693ed2`
+to the revision above. The phase b request matches the commit. The
+wrapper verified main equal to origin/main at 02:54:33. Native receipt
+`20261227-025323-native-53320` covers the working changes over
+`5c6a3c1` with `clean_source=false`. Both inventories, whitespace,
+Release configure and build, 32/32 CTest tests, prompt eligibility and
+repository checks passed. Clean acceptance and handoffs remain pending.
+
+The CTest log for trial `35dd5290` shows 80 host archive members,
+archive regressions and all twelve [clients](../../tests/consumers.cmake).
+The polynomial and table clients each selected their own definition
+and shared runtime. The other ten excluded both. The log also shows
+the polynomial worksheet and the 243-bit example. Keep the prior host
+revision in the register until the committed matrix passes.
+
+### Phase b base, 2026-12-27
+
+The [worksheet](../../tests/fixtures/polynomial-41-v1.json) was frozen
+at `5c6a3c1` before implementation. The phase b checks below covered
+working changes over that base.
 
 ### Sources and dependencies
 
@@ -51,8 +69,8 @@ into caller arrays. The [implementation](../../src/Polynomial41.cpp)
 shares [workspace and overlap checks](../../src/CalibrationStorage.h)
 with Template 40. Workspace scales with caller bounds.
 
-D085 follows the two array levels specific to the listing. Clause 7.3.4
-does not establish general nested TDL support. The six Cal properties
+D085 follows the listing's two levels of StructArray under the nesting
+exception in 7.3.4 p. 29. The six Cal properties
 grant no permissions. Follow [the field rules](../templates.md#polynomial-calibration)
 for S022, S024, D026, D033 and D065–D069. Start code 8190 reaches
 100.737%, power code 126 reaches +31. All ones excludes a start, power
@@ -61,7 +79,7 @@ at either level. Reject fresh empty requests, retain unchanged codes
 through the binding and continue past empty segments. Preserve order,
 sign and nonfinite payloads without applying a correction.
 
-### Focused checks on the diff
+### Phase b focused checks
 
 - PASS with CPython 3.12.10. Repeated both offline calculations before
   coding. The frozen digest matched. Ran
@@ -111,30 +129,129 @@ sign and nonfinite payloads without applying a correction.
   an empty index diff. `python -B scripts/check_promptset.py --next`
   selected stage 20.
 
+### Phase c focused checks
+
+- PASS on `4c17f41`. Repeated both [offline calculations](inputs/polynomial-41-v1.md)
+  and `python -B tests/check_polynomial_vectors.py` with CPython 3.12.10.
+  The frozen digest, 28 literal images, six large hashes, 1,224 cuts,
+  two malformed counts and eight rounding rows agreed. Rechecked the
+  LF digest of the definition and the unchanged stage 17 prefix.
+  `python -B tests/check_voltage_vectors.py` passed 1,472 combinations.
+  `python -B tests/check_calibration_table_vectors.py` passed 20 images
+  and 536 pairs. The 16 peer comparisons matched the phase b results.
+- PASS for `doxygen tests/Doxyfile` (1.13.2) and
+  `python -B tests/test_host_runner.py`. Compared all 80 package inputs
+  to `4c17f41` with checkout line endings normalized. The phase c edits
+  leave those files unchanged. Updated the two SDK build references,
+  the five open edition claims and the Template 41 review digest.
+- PASS on the expanded caller over `4c17f41` in all five phase b builds.
+  Use the absolute GCC path for x87. The LLVM tools directory also
+  supplies a g++ launcher that rejected `-mfpmath=387`. The i686 binary
+  initially picked up the wrong libc++.dll. Put the matching LLVM-MinGW
+  target bin directory first on PATH at execution.
+- A disposable public encoder probe passed on SSE and x87 with
+  GCC 15.1.0 at `-O2`. For each adjacent start or power pair form the
+  binary64 midpoint and both immediate neighbors. Compute endpoints
+  as 123i / 10000 and i / 2 − 32 respectively. Compare distances in
+  extended precision, choosing even codes on ties. Read the resulting
+  bits at 83 and 103 in a single-term isolated record. Each build passed
+  24,570 start requests (3,028 ties) and 378 power requests (126 ties).
+
+### Package and target checks
+
+PASS at `4c17f41`. Both packers checked 80 paths and bytes and rejected
+the altered archives. Follow the [isolated procedure](prompt_15.md#target-and-distribution-evidence)
+with the following inputs.
+
+| Archive | SHA-256 |
+| --- | --- |
+| PlatformIO Core 6.1.19 | `5bc3e4c57c5dd00ebaaed995092e88ac132a4aa5c3b2a6cd72866da5db202a77` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `670bf4e0ba3ddd5454382037e06d85ee2aef40e4c7d380431ba67ca5bbca8247` |
+
+- `python -B tests/test_distribution.py` ran the isolated native 1.2.1
+  client. Arduino S3 initially failed to open the default uv cache.
+  Use the managed 6.1.19 executable with writable build-local Core,
+  platform, packages and cache as in [stage 19](prompt_19.md#package-and-target-checks).
+  `pio run -d B/component/examples/consumer -e esp32s3 -j 4` linked
+  the raw client from the unpacked component with platform 55.3.311
+  and Arduino 3.3.11 (21,584 RAM bytes, 282,105 flash bytes).
+- Verified ESP-IDF `051e4c4eb20346e043cdd47bc388fde75ff8af63` and the
+  local clangd against the SDK archive and checksum. Activated 6.1.1
+  and ran `python -B tests/test_distribution.py --component B`.
+  Built the packaged raw client via the Windows IDF launcher with GNU
+  15.2.0. Saved each binary, ELF and map. For the second link change
+  only the disposable client's main.cpp. Use the packaged polynomial
+  example with main renamed to checkPolynomial, return zero after
+  printing and print the return code from app_main.
+
+| Target | Raw .bin bytes | Polynomial .bin bytes |
+| --- | ---: | ---: |
+| ESP32-S2 | 124704 | 158928 |
+| ESP32-S3 | 153360 | 188064 |
+| ESP32-P4 | 170272 | 211360 |
+| ESP32-S31 | 153008 | 191936 |
+
+Target `nm -C --defined-only` found the definition, workspace query,
+measure, encode and decode only in the polynomial clients and
+`inspectPrefixBits` only in the raw ones. Neither set linked sensor
+definitions, Template 40 or a chip driver. No firmware ran.
+
 ## Review
+
+### Phase b
 
 Reread the [prompt](../prompts/20_polynomial-41.md) against the integrated
 changes. Two parallel read-only reviews covered the base plus the working
 implementation. The source reviewer rebuilt all literal records and large
-hashes, confirmed roles, scales and maxima, and identified the general
-grammar caveat now recorded in D085. The caller reviewer traced bounds,
+hashes, confirmed roles, scales and maxima, and raised a grammar question
+resolved in phase c. The caller reviewer traced bounds,
 publication and overlap. Added fresh paired requests, missing segment
 storage, surplus terms and separate byte-short staging and destination
 checks. All five focused builds passed after those additions.
 
+### Phase c at 4c17f41
+
+Two fresh independent read-only reviews ran in parallel. The source
+reviewer reconstructed the literal images, large hashes and unequal
+cut map. The review found an omitted exception in the clause map.
+Rechecked the base edition and locators above with PyMuPDF 1.27.2.2.
+Clause 7.3.4 p. 29 allows another StructArray inside the repeated list.
+A.5 pp. 241–242 uses exactly that structure. Corrected [D085](../decisions.md),
+the [clause map](../ieee1451-4.md), [architecture](../architecture.md#bound-records)
+and [stage 14 guidance](prompt_14.md#schema-and-runtime-verdict).
+The common audit tested no Template 41 body. Refreshed the stage 14
+reference in [67](prompt_67.md) without extending its accepted scope.
+
+The caller reviewer traced nested limits, storage sharing with 40,
+publication on failure, omitted definitions and installed selection.
+Added the suggested decode check with room for all 20 occurrences
+and no paths. The record and both output arrays retain their sentinels.
+Also checked retained writes in both placements. A total cap of five
+rejects the last count at bit 292 or 448 without changing the destination.
+Six reproduces the exact image. Reread the prompt against the integrated
+change. No production code change was needed.
+
+The [inventory regression](../../tests/test_repository.py) passed via
+`check_inventories` on a disposable copy. The register validated 143
+claims and 50 existing handoffs. Substituting a zero digest in memory
+for this report invalidated just the Template 41 gap. Changing the
+clause map invalidated five edition gaps. The polynomial example or
+consumer matrix affected only the host build claim. Both Git whitespace
+checks passed and `python -B scripts/check_promptset.py --next`
+selected 20.
+
 ## Next action
 
-Review the complete committed changes independently in phase c. Verify
-the wrapper receipt and sync, then check the twelve installed and host
-clients, omitted definitions, package contents and refreshed pins.
-The register keeps the previous eleven-client revision pending that run.
-Require clean acceptance before publishing both direction rows per domain.
+In phase d verify wrapper sync and clean acceptance on the new commit,
+including the expanded tests, twelve clients and offline regressions.
+Recheck the worksheet and register pins. Publish both directions for
+each domain only after acceptance.
 Check the [joint publication issue](prompt_19.md#next-action) before
 closure. Repeat the local subset audit when verified portions land.
 
 Stage 22 owns wider sensor combinations. Repeat package and target
-checks under [verification](../prompts/VERIFICATION.md) on committed
-source. Stage 57 needs target resource measurements. Stage 59 needs
+checks under [verification](../prompts/VERIFICATION.md) on any changed
+package. Stage 57 needs target resource measurements. Stage 59 needs
 permitted exchange fixtures from two named editors. Physical operation,
 calibration admission and conformance remain open. Remote CI is deferred
 by the owner to promptset end. No release qualification.

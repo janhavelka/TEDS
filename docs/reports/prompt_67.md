@@ -293,7 +293,7 @@ between them. Target links cover the first component. No firmware ran.
     "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "aeb4b1be6595f12e1e658331da93717c8530b83a1affbb422167523c78e0d7f2"},
     "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
     "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"},
-    "14": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "2e72371bcf80a2379ad65f4ac8e591ab0e3ff3bb904c79b5464ef44cfbe6f780"},
+    "14": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "5b372130d0d4dcdb90b3ef2c9a9df8df510e8f6fca81ecb2332dd04d7117d637"},
     "15": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "6afb26d537e52ba438a9b2bc46bedf6642b224a64f16ab4e0fda247d0c43912d"},
     "16": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "049e200c31cf87cf4364b24c3c7ab2fa0d3bd0a6b4bb1e5340f27b26b05cebd9"},
     "17": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "33144b7077f422ff369416f122f55d02868f1989ee63f7a423d24e2a072a24ed"},
@@ -2565,7 +2565,9 @@ do not cover every such input.
 and found no eligible candidate at that checkpoint. The later
 [polynomial inputs](inputs/polynomial-41-v1.md) enabled [stage 20](prompt_20.md).
 The stage 4 subject digest tracks the inventory regression retest
-for its generator and example. Template 41 and the expanded runtime
+for its generator and example. The stage 14 digest tracks the
+[7.3.4 clarification](prompt_20.md#review) for nested arrays. Its
+tested common subset is unchanged. Template 41 and the expanded runtime
 remain outside this verdict. Reopen for their verified portions.
 
 Keep stage 19 blocked until its [joint publication](prompt_19.md#next-action).

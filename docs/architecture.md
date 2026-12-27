@@ -258,7 +258,8 @@ layout contains two array levels (D085). There is no TDL parser.
 The [stage 14 verdict](reports/prompt_14.md#schema-and-runtime-verdict)
 defines the reviewed subset for template authors and the host compiler.
 Check the source grammar before emitting a descriptor. In particular,
-7.3.4 restricts the repeated list of a StructArray to properties.
+7.3.4 allows properties and nested StructArrays in a repeated list.
+Template 41 uses that exception for its per-segment terms.
 The generic machine's nesting limit alone cannot validate a TDL file.
 
 Use [RuntimeBinding.h](../src/RuntimeBinding.h) for an IEEE 1451.4-2004
