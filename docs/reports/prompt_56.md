@@ -3,20 +3,57 @@
 | Field | Value |
 | --- | --- |
 | Stage | 56 |
-| Status | PARTIAL |
-| Revision | 0f19ff144d23f76aff171403b6bba3364463d792 |
+| Status | COMPLETE |
+| Revision | 0e0011a17c76402d1368ff683b9293ab10138332 |
 | Outputs | `consumer-packaging` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Ordinary reader, phase d acceptance, 2026-12-28
+
+**Native packaging passed at `0e0011a1`.** The wrapper verified main equal
+to origin/main. The five paths and title match request `20261228-023703`.
+Native receipt `20261228-024348-native-56204` passed 8/8 checks including
+43 Release tests on edits over `0f19ff14`. Clean acceptance receipt
+`20261228-024428-acceptance-55520` passed 9/9 at `0e0011a1`, including
+43/43 Release tests, the offline example, 802 prompt checks and repository
+regressions. The example returned model 9029, serial 11259375, Chr5 code
+18 and 84 free bytes.
+
+Repeated the [native checks](#native-results) with the same tools, flags
+and [driver export](#inputs). Both matrices passed the archive regressions,
+installed header and license comparisons, relocation and link checks.
+
+| Trial | Clients | Version and selection probes | Result |
+| --- | ---: | ---: | --- |
+| Wrapper `7f2f56bf` | 15 | 19 | PASS without a driver. Disabled and remote clients linked neither library. |
+| Provider `5c61ba35` | 18 | 21 | PASS with the installed reader, core from the same prefix and driver-only owner. Missing, mismatched and modified providers each failed as expected. |
+
+All 96 regular members matched the tracked inventory, both manifests,
+checkout bytes and the phase c archive contents. The standalone host
+archive for this run had SHA-256
+`c929f4ec270440947be33e863aced4378a53bcf173a3357c1540035e5e79a737`.
+The 27 archive negatives passed. The focused run passed 10/10 including
+the simulated reads and four TDL profiles. The separate [driver suite](prompt_67.md#driver-read-input)
+passed 33/33. Version generation in check mode, the host runner regression
+and Doxygen 1.13.2 passed. The rendered reader contract specifies the
+deadline and preservation of the previous view on failure.
+
+Rechecked all 16 comparison paths and four licenses, the 65 driver files
+against the pinned Git blobs, the stage 8 replay, the stage 40 report
+digest and all 94 sensor handoffs against their original fixture revisions.
+The [inputs](#inputs) and example branches are unchanged. PyMuPDF 1.27.2.2
+confirmed internal access to IEEE 1451.4-2004 and the [phase c locators](#ordinary-reader-phase-c-2026-12-28).
+Corrections remain unverified. No new fixture or hardware qualification.
+
 ### Ordinary reader, phase c, 2026-12-28
 
 The wrapper verified main equal to origin/main at `0f19ff14`. Its nine
 paths matched request `20261228-022203`. Receipt
 `20261228-023605-native-61076` passed 8/8 including 43/43 Release tests
-on the working changes over `722cb534`. Clean acceptance is pending.
+on the working changes over `722cb534`.
 
 Repeated the [native commands](#native-results) on `0f19ff14` with the
 same tools and flags. Rechecked the [stage 8](prompt_8.md) replay and raw
@@ -324,6 +361,18 @@ matched and `check_inventories` passed in a disposable tracked copy.
 
 ## Review
 
+### Phase d, 2026-12-28
+
+Two fresh independent read-only reviews of `722cb534..0e0011a1` ran in
+parallel. The consumer review confirmed API calls, provider isolation,
+omitted definitions and driver-free CI registration. The installed reader
+tests a refusal. Successful reads use the simulated bus in separate tests.
+The inventory review confirmed the six adapter paths, archive negatives,
+corrected evidence pin and acceptance scope. Neither found a blocker.
+Reread [prompt 56](../prompts/56_consumer-packaging.md) against the full
+diff and checked both trial logs. The package and executable inputs still
+match `0f19ff14`. No source repair was needed.
+
 ### Phase c, 2026-12-28
 
 Two independent read-only reviews ran in parallel on `722cb534..0f19ff14`.
@@ -401,26 +450,10 @@ prompt. No further source change was needed.
 
 ## Next action
 
-Verify the phase c commit, synchronization and clean local acceptance
-receipt in phase d. Repeat the provider-enabled matrix separately.
-Retest on any new adapter or driver revision and bind qualifying reports.
-Stage 71 owns SDK distributions. Remote CI is deferred to promptset
-end. Firmware adoption, hardware, editor exchange and release remain open.
-
-### Earlier handoff
-
-Use the tested host matrix as the baseline for stage 71. Remote CI is
-deferred by the owner until promptset completion. Keep release gates open.
-
-- No redistributable generated definitions or selected templates exist.
-  Repeat generation, permission checks, calls and omission tests after
-  reviewed bindings, independent fixtures and a permitted compiler input.
-- Stages 40, 42, 68, 69 and 72 have no delivered paths. No driver or
-  driver example was selected. Repeat the matrix with one reviewed driver
-  SHA, transport capability tests and current report digests for every
-  delivered path. Check a driver-only owner without TEDS then. Check a
-  remote snapshot receiver without either library when stage 60 lands.
-- Stage 71 owns actual PlatformIO and ESP-IDF packers and target clients.
-  Repeat the [workflow](../prompts/VERIFICATION.md) with its pinned tools
-  for Linux, 32-bit, Clang, Graphviz and SDK evidence. Firmware adoption,
-  independent exchange, hardware and conformance remain open.
+Use the native matrix as the baseline for [stage 71](../prompts/71_platformio-distribution.md).
+That stage owns PlatformIO and ESP-IDF archives and target clients. Repeat
+the [matrix](#native-results) on a changed driver, adapter report or feature
+selection. Bind [qualifying adapters](index.md#packaged-adapters) when
+available. Stage 40 still needs a provider that passes the [ESP builds](prompt_40.md#target-builds).
+Remote CI is deferred to promptset end. Firmware adoption, editor exchange,
+hardware, conformance and release remain open.

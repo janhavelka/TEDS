@@ -41,7 +41,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 44 | [report](prompt_44.md) | d5ddf249806199cf0504b93a8e5850af199c887a | COMPLETE |
 | 54 | [report](prompt_54.md) | b39628a6870fa996b576ea50ea86b68f84476ad3 | COMPLETE |
 | 55 | [report](prompt_55.md) | 06515c7982a19e913a119ab12218edc0d99bffb8 | COMPLETE |
-| 56 | [report](prompt_56.md) | 0f19ff144d23f76aff171403b6bba3364463d792 | PARTIAL |
+| 56 | [report](prompt_56.md) | 0e0011a17c76402d1368ff683b9293ab10138332 | COMPLETE |
 | 57 | [report](prompt_57.md) | 217d92293087380a9bca42382d512fe2739b0cd0 | COMPLETE |
 | 60 | [report](prompt_60.md) | f95408aa67227c0acd143eba0afba801e37e09d9 | COMPLETE |
 | 67 | [report](prompt_67.md) | 93a91ffba75e4520be706aee6b4b2ce976c5822a | PARTIAL |

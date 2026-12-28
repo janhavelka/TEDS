@@ -71,7 +71,7 @@ stable even where a later addition appears earlier in the sequence.
 | [53](53_rfid-records.md) | Implement RFID sensor and actuator data by publication | NOT_STARTED |
 | [54](54_record-projection.md) | Project records into read-only views with source provenance | COMPLETE [report](../reports/prompt_54.md) |
 | [55](55_audit-editions.md) | Audit edition isolation and evidence for the available codecs | COMPLETE [report](../reports/prompt_55.md) |
-| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | PARTIAL [report](../reports/prompt_56.md) |
+| [56](56_consumer-packaging.md) | Verify distribution and selectable codec builds | COMPLETE [report](../reports/prompt_56.md) |
 | [71](71_platformio-distribution.md) | Verify the shipped PlatformIO archive and consumer | NOT_STARTED |
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | COMPLETE [report](../reports/prompt_57.md) |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
@@ -216,7 +216,9 @@ passed 9/9 at `d5ddf249`. Stage 44 covers the available host paths.
 passed 15 native clients without the driver and 18 with the reader
 options on edits over `722cb534`. The [phase c review](../reports/prompt_56.md#ordinary-reader-phase-c-2026-12-28)
 repeated both runs at `0f19ff14` and corrected the 96-file inventory
-and tested revision in the build evidence. Clean acceptance remains.
+and tested revision in the build evidence. [Clean acceptance](../reports/prompt_56.md#ordinary-reader-phase-d-acceptance-2026-12-28)
+passed 9/9 at `0e0011a1`. Both native matrices passed again, including
+the three installed provider refusals. Stage 71 owns SDK distribution.
 Stage 67 awaits the packaging and storage refresh. Remote CI remains
 deferred to promptset end.
 
@@ -305,7 +307,9 @@ verified the same export against 65 Git blobs and passed 33 provider tests.
 Internal access to IEEE 1451.4-2004 was rechecked for 5.1.2, 6.2.2,
 6.3.1, 7.2.2 and Table A.1. The [phase c retest](../reports/prompt_56.md#ordinary-reader-phase-c-2026-12-28)
 at `0f19ff14` reconfirmed the same access, export and 33 passing driver
-tests. The existing fixture scopes are unchanged.
+tests. [Stage 56 acceptance](../reports/prompt_56.md#ordinary-reader-phase-d-acceptance-2026-12-28)
+at `0e0011a1` rechecked the same IEEE locators and 65 driver files and
+repeated all 33 tests successfully. The existing fixture scopes are unchanged.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.
