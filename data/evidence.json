@@ -4676,7 +4676,7 @@
       "coverage": "native-consumer-builds",
       "source": "project",
       "locator": "TEDS-D020",
-      "interpretation": "Host archive, installation and link selection only. The optional region contract uses no chip driver.",
+      "interpretation": "Native archive, installation and link selection. The region contract needs no driver. The optional reader uses the owner's verified OneWireEEPROM export.",
       "applicability": "applicable",
       "verification": "build",
       "supporting": [],
@@ -4684,15 +4684,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with subdirectory, sources, package, disabled, logical projection, region, bridge, current-loop, voltage, calibration, polynomial, frequency and remote clients.",
-        "expected": "Thirteen clients run with only their selected definitions. The standalone receiver needs neither library.",
-        "negative": "Reject unexpected headers, changed bytes, incompatible version requests and unselected code.",
-        "revision": "6e87af233369bd57888918e74a9453d4e5a14811",
+        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, five sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
+        "expected": "Fifteen independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
+        "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
+        "revision": "722cb53494d1714c1d21cf86c7a67793f3d3f20b",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "6be29f0317da35314dddcfb6984d1cd342f67062cd8880121df58804e67b1a93"
+      "review_sha256": "a2037c88631ce76bc871658df3659cced9727f54459fcf7d1e714d976dee3134"
     },
     {
       "edition": "project",

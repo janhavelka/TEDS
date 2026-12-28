@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 #include <TEDS/TEDS.h>
 #include <string_view>
+#ifdef WITH_READER
+#include <TEDS/onewire/Reader.h>
+#endif
 #ifdef WITH_REGION
 #include <TEDS/onewire/Region.h>
 #include "InspectExample.h"
@@ -9,6 +12,17 @@
 int main() {
     using namespace teds;
     static_assert(std::string_view(VERSION) == EXPECTED_VERSION);
+#ifdef WITH_READER
+    // The owner and reader share one driver. An incomplete binding must
+    // fail without opening a session or touching a physical line.
+    onewireeeprom::Driver driver;
+    onewire::Reader reader(driver, {}, {}, {});
+    onewire::ReadTrace trace{};
+    onewire::Capture raw{};
+    if (reader.capture({}, {}, {}, raw, trace) != ReadStatus::InvalidArgument ||
+        driver.isInitialized())
+        return 1;
+#endif
 #ifdef WITH_REGION
     onewire::Binding target{};
     target.chip = 1;

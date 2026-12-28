@@ -322,6 +322,7 @@ if(TEDS_BUILD_TESTS)
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_inspector.py" "$<TARGET_FILE:teds_inspect>")
         add_test(NAME teds_consumers COMMAND "${CMAKE_COMMAND}"
             "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/consumers"
+            "-DTEDS_ONEWIRE_ROOT=${TEDS_ONEWIRE_ROOT}" "-DTEDS_ONEWIRE_REVISION=${TEDS_ONEWIRE_REVISION}"
             "-DPYTHON=${Python3_EXECUTABLE}" "-DNM=${CMAKE_NM}"
             "-DSUFFIX=${CMAKE_EXECUTABLE_SUFFIX}" "-DMINGW=${MINGW}"
             "-DFLAGS=${CMAKE_CXX_FLAGS}"

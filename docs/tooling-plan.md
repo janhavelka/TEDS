@@ -155,7 +155,7 @@ manager's serialized bytes. Run clients outside the extracted library.
 
 CTest runs the host archive check through `teds_consumers`. The client
 comes from the unpacked example. On Linux and MinGW the test checks
-link maps and defined symbols for all fifteen clients. These include four
+link maps and defined symbols for fifteen clients without a driver. These include four
 providers, two [installed clients](../tests/selection.cpp), the five
 installed sensor examples, three installed calibration examples
 ([table](../examples/host/calibration.cpp), [polynomial](../examples/host/polynomial.cpp)
@@ -168,9 +168,12 @@ This matrix covers neither SDK packer.
 
 D054 places the region contract in `adapters/onewire`, target `TEDS::onewire`
 under the default-off `TEDS_BUILD_ONEWIRE_ADAPTER`. The native inspector
-links only the core. The chip driver remains pending.
-Keep fakes and fixtures separate, include public headers in Doxygen and
-repeat the absent-driver build.
+links only the core. With the [reviewed provider](consumer-integration.md#build-selection)
+the matrix adds three clients. A relocated reader installation supplies
+the logical client without a driver and the reader client with one
+owner-supplied driver. A separate driver owner builds without TEDS.
+Only the storage replay and [reader tests](../tests/test_onewire_read.cpp)
+use the provider's fake bus. The native CI jobs run the driver-free matrix.
 
 ## Workflow pins and evidence limits
 

@@ -417,7 +417,12 @@ from a Git checkout with the native tests configured. For the archive and
 negative cases alone, use `python -B tests/test_distribution.py --host build-host-trial`
 with a new directory. That command keeps the dirty and unpacked copies.
 The matrix also checks the [logical and region clients](selection.cpp),
-installed headers, license and version probes. Linux and MinGW use linker
+installed headers, license and version probes. With the [reader options](../docs/consumer-integration.md#build-selection),
+the same test installs the reader from the archive and moves the provider.
+It checks a core import without a driver, an explicit `onewire` import
+with one driver and a separate driver-only executable. An absent provider,
+a conflicting revision and an extra production source must each fail
+with the expected diagnostic. Linux and MinGW use linker
 maps and `nm` to check which implementations the executable contains. The
 [example commands](../examples/README.md) cover PlatformIO and ESP-IDF.
 

@@ -4,12 +4,135 @@
 | --- | --- |
 | Stage | 56 |
 | Status | PARTIAL |
-| Revision | b286b7b8e6a58cb14f62384a13e4da4089e02a75 |
+| Revision | 722cb53494d1714c1d21cf86c7a67793f3d3f20b |
 | Outputs | `consumer-packaging` |
-| Checks | NOT RUN |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Ordinary reader, phase b, 2026-12-28
+
+**Native packaging passed with and without the reviewed driver.**
+Results cover the working changes over the listed base. The wrapper
+verified main equal to origin/main there. The three stage 44 closure
+paths match request `20261228-020320`. Receipt
+`20261228-021322-docs-66464` passed 7/7 over `d5ddf249`.
+The [stage 44 acceptance](prompt_44.md#ordinary-reads-phase-d-acceptance-2026-12-28)
+covers that earlier revision only.
+
+~~~verified-portions
+{
+  "local": {
+    "result": "PASS",
+    "path": "tests/selection.cpp",
+    "sha256": "4e3e8356f2ab2135a0e047275ef0e5ea9260419f401ba62e1542d1b7efb8d3d5"
+  }
+}
+~~~
+
+#### Inputs
+
+- [Stage 8](prompt_8.md) at `25cdde3577223568bddbb1369bcfe7d421814306`
+  remains the sole prerequisite. No alternative or template gate.
+  Compared the replay, boundary and reader tests and five raw sources.
+  BitStream, ReadSource, StorageImage and the replay still match.
+  BasicTEDS and Prefix now share layout checks. The current boundary
+  and storage tests replay the 64, 73 and 74-bit stops.
+- Rechecked all 16 [comparison files](../prompts/SOURCE_MAP.md) and four
+  MIT licenses at the table pins. The paths match local upstream refs
+  `2cdf531c` and `9cd8afe8` for AT21CS11 and TMP1x2. All four TMP11x
+  paths changed at `892a93e6`, as did all three OneWireEEPROM documents
+  at `b3db81e3`. The latter changes memory and transport test inputs
+  relative to the selected driver. The comparison pin `033b45dd` has
+  only CRC and ROM helpers.
+- Verified all 65 files of a separate OneWireEEPROM export against
+  `3085b322077fffb498471c98f0ff61a98af99f34` including the MIT notice.
+  Preserve the notices. No provider example, driver or test bus ships
+  with TEDS. [Stage 40](prompt_40.md) reports base
+  `daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34`, report SHA-256
+  `3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f`.
+  The adapter, client, installed config and reader suite match
+  `ea347de9bb63f577e4f52ae3d2cf5d4fc119dee8`. Only its host portion
+  passed. The [adapter references](index.md#packaged-adapters) await a
+  qualifying producer. Stage 40 remains BLOCKED by the provider's
+  `std::max` mismatch at Transport.cpp:566 on ESP. Stages 42, 68, 69
+  and 72 have no implementation to select.
+- PyMuPDF 1.27.2.2 verified internal access to IEEE 1451.4-2004 and
+  checked 5.1.2, 6.2.2, 6.3.1, 7.2.2 and Table A.1 against the
+  [storage evidence](prompt_44.md#sources-and-fixtures). Corrections
+  remain unverified. No redistribution or new format claim.
+
+#### Native results
+
+Windows, Python 3.12.10, CMake 4.0.1, Ninja 1.12.1, MinGW GCC 15.1.0.
+Use fresh directories and the [stage 40 options](prompt_40.md#host-verification)
+with that exact export. The [CTest registration](../../CMakeLists.txt)
+now forwards the provider path and pin to the [matrix](../../tests/consumers.cmake).
+
+~~~sh
+python -B tests/test_distribution.py --host H
+ctest --test-dir B -R '^teds_consumers$' --no-tests=error -V
+cmake --build B --parallel 5 --target teds_onewire_read teds_region_tests teds_storage_routes teds_boundary_tests teds_tdl_main teds_tdl_variant teds_tdl_pair teds_tdl_subset
+ctest --test-dir B -R '^teds_(onewire_read|region|storage_routes|boundaries|onewire_provider|tdl_.*)$' --no-tests=error --output-on-failure
+~~~
+
+- **D055, R024.** Both manifests matched the tracked inventory including
+  all six adapter files. Verified 96 regular members, 12 excluded
+  sentinels and 27 archive negatives including missing BasicTEDS.h,
+  changed bytes and an extra source. Standalone archive SHA-256
+  `d24e069d8aad7b38b971b502990f1cac7dc1fc7af3aac43b38fa669d4159b85e`
+  identifies this trial only. Dirty region, archived region and reader
+  installs each matched 20 headers, core 18. All four licenses matched.
+  Moved the prefixes, producer trees and driver. Trial `1091ab44`
+  passed 21 installed version and selection configurations plus three
+  expected provider refusals. Missing target, wrong revision and
+  extra source each produced the specific diagnostic.
+- **D020, D054, D092, R001, R011, R019.** All 18 Release clients ran
+  with maps and defined symbols. The disabled product and [stage 60
+  receiver](prompt_60.md) used neither library. The driver owner called
+  `isInitialized` without TEDS. Both logical clients used only Prefix,
+  BasicTEDS and BitStream, including a core import from the reader
+  installation. Subdirectory, source list and installed raw clients
+  added ReadSource and StorageImage. Region added capacity and preflight.
+  The [reader selection](../../tests/selection.cpp) linked only
+  `TEDS::onewire` directly. It rejected an incomplete binding, with
+  one Reader::capture and one Driver::read definition. No fake bus.
+  Also built and ran [the source client](../../tests/onewire_client/CMakeLists.txt)
+  with `-DROOT=H/unpacked -Dprovider=P` using absolute paths and the
+  same Release options. Both definitions occurred once there too.
+- Ran the [standalone matrix command](#host-results) without the driver
+  in trial `31418e38`, injecting the checkout through `-I`, CPATH,
+  CXXFLAGS, TEDS_DIR and CMAKE_PREFIX_PATH. All 15 clients passed.
+  Native, native-32 and Clang CI register this driver-free path.
+  The sanitizer step excludes the matrix. Remote CI remains deferred.
+- Each installed codec example measured, encoded and decoded its
+  own record and omitted the other seven implementations. Rechecked
+  94 published fixture references. The example branches in both directions
+  are [33 precision-1](prompt_15.md), [31 fixed-loop](prompt_16.md)
+  and [30 stepped-dc](prompt_17.md) at `f019370f`, and
+  [32 p0-map0 and 39 stored-dc](prompt_25.md) at `d09e40fd`.
+  [40](prompt_19.md), [41](prompt_20.md) and [42](prompt_21.md) ran
+  as local examples only. Their handoffs remain blocked. All eight
+  `tests/check_*vectors.py` scripts passed separately.
+- The [provider build](prompt_67.md#driver-read-input) with all targets
+  passed 33/33 tests including ds2431_read, ds2431_evidence, ds24b33_read
+  and read_blocks. The focused run above passed 10/10 including the
+  [real driver on the test bus](../../tests/test_onewire_read.cpp),
+  both simulated geometries and four compiled TDL profiles. The compiler
+  suite passed 5/5 including two clean generations of each profile.
+  Reproduced the 34-bit series_2 example by radix accumulation.
+  The [six original definitions and derived tables](inputs/tdl-branches-v1.md#sources-and-permission)
+  permit MIT redistribution with notices. They remain test inputs outside
+  the package. [Stage 24](prompt_24.md) awaits human vector review.
+- **D051.** Repeated version generation in check mode, host runner
+  regression and the Doxygen command below. Doxygen 1.13.2 rendered
+  0.1.0-dev.1 and the reader ownership and refusal contract. In a
+  disposable tree, a stale Version.h and an undocumented declaration
+  in Reader.h each failed the corresponding check with exit 1. Reviewed
+  examples, flags, notices and both manifests. Updated the
+  [native build claim](../../data/evidence.json) for the actual client
+  counts and provider checks. Only its digest changed among the 186 claims.
 
 ### Reopened for stage 40, 2026-12-27
 
@@ -18,13 +141,13 @@ selection and installed exports. Repeat the client matrix with the
 reviewed driver and preserve the separate SDK failure. Refresh the
 adapter inputs when the producer qualifies.
 
-The revision above and the dated results below describe the earlier
+Revision `b286b7b8e6a58cb14f62384a13e4da4089e02a75` and the dated results below describe the earlier
 scope only. The previous report is preserved at
 [daa0b49a](https://github.com/janhavelka/TEDS/blob/daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34/docs/reports/prompt_56.md).
 
 ### Phase d, local acceptance, 2026-12-26
 
-The wrapper verified main equal to origin/main at the listed revision.
+The wrapper verified main equal to origin/main at `b286b7b8`.
 Its five changed paths matched request `20261226-013703`. Native receipt
 `20261226-014505-native-101968` passed 8/8 on the edits over `3fde0836`.
 Acceptance receipt `20261226-014555-acceptance-93648` passed 9/9 on
@@ -63,16 +186,6 @@ are unchanged. [Stage 39](prompt_39.md) updated the page selection,
 shared fake and test evidence. The internal mechanisms and
 [raw projection](prompt_54.md) are later additions. No alternative,
 verified template member or external input is required for this subset.
-
-~~~verified-portions
-{
-  "local": {
-    "result": "PASS",
-    "path": "tests/selection.cpp",
-    "sha256": "b3e84db83cf7081f2e27cece117d289a2a35cd0f24bc0057260439f14a0659bd"
-  }
-}
-~~~
 
 ### Host results
 
@@ -178,6 +291,19 @@ matched and `check_inventories` passed in a disposable tracked copy.
 
 ## Review
 
+Two parallel read-only reviews of the working changes over `722cb534`
+checked installation and isolation, API calls and link exclusions.
+Both identified a linked source directory risk in the provider copy.
+A disposable Windows junction reproduced CMake's attempt to copy the
+link. Windows denied link creation. On hosts permitting it, adding the
+extra source could have changed the input. The matrix now copies individual
+files into new directories. The junction test left the input untouched.
+A fresh independent review checked all ten source files and the isolated
+sentinel. The full 18-client retest passed. Phase c still needs to
+review the integrated commit.
+
+### Earlier review
+
 Reread [prompt 56](../prompts/56_consumer-packaging.md) against the
 integrated changes. Direct source linkage forced unused objects into the
 example. A private static library now permits the same selection as the
@@ -219,8 +345,11 @@ prompt. No further source change was needed.
 
 ## Next action
 
-Retest the [changed exports](#reopened-for-stage-40-2026-12-27) in the client matrix.
-Remote CI stays deferred to promptset end.
+Verify the wrapper's checked commit and synchronization. Review the
+whole diff in phase c and repeat the native matrix before acceptance.
+Retest on any new adapter or driver revision and bind qualifying reports.
+Stage 71 owns SDK distributions. Remote CI is deferred to promptset
+end. Firmware adoption, hardware, editor exchange and release remain open.
 
 ### Earlier handoff
 

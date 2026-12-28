@@ -212,9 +212,11 @@ at `d31fb7e3` found a fixture inconsistency. The corrected replay passed
 on both simulated chips. Cancellation after two full reads preserved
 the prior capture. [Clean acceptance](../reports/prompt_44.md#ordinary-reads-phase-d-acceptance-2026-12-28)
 passed 9/9 at `d5ddf249`. Stage 44 covers the available host paths.
-Stage 56 still needs the new binding and package. Stage 67 awaits
-that review and the updated storage evidence. Remote CI remains
-deferred to promptset end.
+[Stage 56](../reports/prompt_56.md#ordinary-reader-phase-b-2026-12-28)
+passed 15 native clients without the driver and 18 with the reader
+options on edits over `722cb534`. Independent review of the committed
+changes and acceptance remain. Stage 67 awaits the packaging and storage
+refresh. Remote CI remains deferred to promptset end.
 
 ## External inputs
 
@@ -296,6 +298,10 @@ The [driver checks](../reports/prompt_67.md#driver-read-input) verified
 both original read profiles on the provider's fake bus. Retain the MIT
 notices. [Stage 40](../reports/prompt_40.md) rechecked all 65 exported
 files and the provider tests on 2026-12-27. The host binding passed.
+On 2026-12-28 the [native package review](../reports/prompt_56.md#ordinary-reader-phase-b-2026-12-28)
+verified the same export against 65 Git blobs and passed 33 provider tests.
+Internal access to IEEE 1451.4-2004 was rechecked for 5.1.2, 6.2.2,
+6.3.1, 7.2.2 and Table A.1. The existing fixture scopes are unchanged.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.
