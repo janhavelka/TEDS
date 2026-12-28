@@ -1,16 +1,29 @@
 # SPDX-License-Identifier: MIT
-"""Verify Template 36 positions and emit the frozen inputs for the runtime test."""
+"""Verify Template 36 and 37 positions and emit frozen inputs for the runtime test."""
 from decimal import Decimal
 from hashlib import sha256
 import itertools
 import json
+import math
 from pathlib import Path
+import struct
 import sys
 
 
 def check(ok):
     if not ok:
         raise ValueError("temperature worksheet mismatch")
+
+
+def image_bytes(row, codes, starts):
+    check(len(codes) + 1 == len(starts) and row['bits'] == starts[-1])
+    word = 0
+    for k, start, end in zip(codes, starts, starts[1:]):
+        check(0 <= k < 2**(end-start))
+        word += k << start
+    image = bytes.fromhex(row['hex'])
+    check(image == word.to_bytes((row['bits']+7)//8, 'little'))
+    return image
 
 
 def thermocouple(sheet, row):
@@ -25,19 +38,70 @@ def thermocouple(sheet, row):
     starts = [0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 103, 110, 114, 115, 127,
               133, 149, 154, 159, 164, 176, 187, 189, 190]
     codes = sheet['basic'] + [0, 36] + raw + [3, 1]
-    check(len(codes) + 1 == len(starts) and row['bits'] == starts[-1])
-    word = 0
-    for k, start, end in zip(codes, starts, starts[1:]):
-        check(0 <= k < 2**(end-start))
-        word += k << start
-    image = bytes.fromhex(row['hex'])
-    check(image == word.to_bytes(24, 'little'))
+    image = image_bytes(row, codes, starts)
     values = [float(Decimal(pair[1] or '0') * scale)
               for pair, scale in zip((low, high, left, right, impedance, delay),
                                      (1, 1, 1000, 1000, 1, 1))]
     columns = ','.join('{' + ','.join(map(str, items)) + '}' for items in (image, raw, values))
     volts = ','.join(pair[1] or 'std::nullopt' for pair in (left, right))
     return f'    {{{columns},{{{volts}}},"{initials[1]}"}},'
+
+
+def single(pair):
+    raw, value = pair
+    if value is None:
+        check(raw == 0xffffffff)
+    elif value == 'nan':
+        check(math.isnan(struct.unpack('>f', raw.to_bytes(4, 'big'))[0]))
+    else:
+        check(struct.pack('>f', float(value)) == raw.to_bytes(4, 'big'))
+
+
+def rtd(sheet, row):
+    p = sheet['profiles'][row['profile']]
+    r, c = row['r0'], row['curve']
+    r0 = sheet['fixed_r0_ohm'][r] if r < 3 else p['custom_r0_ohm']
+    if r < 3:
+        single(r0)
+    if c < 6:
+        abc = sheet['fixed_cvd'][c]
+    else:
+        abc = p['compact_cvd' if c == 6 else 'single_cvd']
+    if c != 6:
+        for pair in abc:
+            single(pair)
+    day, initials, interval, location = p['metadata']
+    first = p['temperature_C'] + p['resistance_ohm']
+    last = [p['response_s'], *p['current_A']]
+    signal, mapping = sheet['signal_mapping']['37']
+    raw = [signal, *(k for k, _ in first), mapping, r, r0[0], c,
+           *(k for k, _ in abc + last), day[0], *initials[0], interval[0], location[0]]
+    # Zero widths mark assignments. Keep their codes in the expected occurrences.
+    h = 145 if r == 3 else 125
+    curve_widths = [0]*3 if c < 6 else [13, 10, 7] if c == 6 else [32]*3
+    widths = [0, 11, 11, 11, 13, 0, 2, 20 if r == 3 else 0, 3,
+              *curve_widths, 6, 8, 8, 16, 5, 5, 5, 12, 11]
+    response = h + sum(curve_widths)
+    d = response + 22
+    positions = [0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 107, 120]
+    if r == 3:
+        positions.append(122)
+    positions.append(h-3)
+    if c == 6:
+        positions.extend([h, h+13, h+23])
+    if c == 7:
+        positions.extend([h, h+32, h+64])
+    positions.extend([response, response+6, response+14, d, d+16, d+21, d+26,
+                      d+31, d+43, d+54, d+56, d+57])
+    check(len(widths) == len(raw) == 21)
+    stored = [k for k, w in zip(raw, widths) if w]
+    check(positions[7:-2] == list(itertools.accumulate((w for w in widths if w), initial=74)))
+    image = image_bytes(row, sheet['basic'] + [0, 37] + stored + [3, 1], positions)
+    special = {'+inf': 'INFINITY', '-inf': '-INFINITY', 'nan': 'NAN'}
+    real = [special.get(x, repr(float(x))) if x is not None else '0.0'
+            for _, x in first + [r0] + abc + last]
+    columns = ','.join('{' + ','.join(map(str, items)) + '}' for items in (image, raw, widths, real))
+    return f"    {{{row['bits']},{columns}}},"
 
 
 def main():
@@ -51,11 +115,16 @@ def main():
     check({(r['tc'], r['junction']) for r in rows if r['tc'] < 9} ==
           set(itertools.product(range(9), range(2))))
     check({r['tc'] for r in rows if r['tc'] >= 9} == set(range(9, 16)))
-    lines = [thermocouple(sheet, row) for row in rows]
-    check(len(lines) == 28)
+    check(len(rows) == 28)
+    lines = ['constexpr Vector vectors[]{', *(thermocouple(sheet, row) for row in rows), '};']
+    rows = [r for r in sheet['ordinary'] + sheet['retained_only'] if r['profile'].startswith('37_')]
+    check({(r['r0'], r['curve']) for r in rows if r['profile'] == '37_sample'} ==
+          set(itertools.product(range(4), range(8))))
+    check(len(rows) == 39 and {r['bits'] for r in rows} == {204, 224, 234, 254, 300, 320})
+    lines += ['constexpr RtdVector rtdVectors[]{', *(rtd(sheet, row) for row in rows), '};']
     if len(sys.argv) == 2:
         Path(sys.argv[1]).write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    print('Verified 21 ordinary and 7 retained thermocouple images')
+    print('Verified 28 thermocouple and 39 RTD images')
 
 
 if __name__ == '__main__':

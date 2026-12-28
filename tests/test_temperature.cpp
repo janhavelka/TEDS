@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "TEDS/TEDS.h"
 #include "Thermocouple36.h"
+#include "Rtd37.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -15,6 +16,7 @@ using namespace teds;
 using namespace teds::ieee1451_4;
 namespace d = descriptor;
 namespace tc = thermocouple36;
+namespace rt = rtd37;
 constexpr auto edition = Edition::Ieee1451_4_2004;
 constexpr BasicRaw basic{2521, 19345, 20, 36, 7654321};
 using Image = std::array<std::uint8_t, 24>;
@@ -25,10 +27,15 @@ struct Vector {
     ThermocoupleVoltage volts;
     const char* initials;
 };
-constexpr Vector vectors[]{
-#include "temperature.inc"
+struct RtdVector {
+    unsigned bits;
+    std::array<std::uint8_t, 40> bytes;
+    unsigned raw[21], widths[21]; // includes assigned signal, mapping, R0 and coefficients
+    double real[11]; // temperatures, resistance limits, R0, A/B/C, response and currents
 };
+#include "temperature.inc"
 static_assert(std::size(vectors) == 28);
+static_assert(std::size(rtdVectors) == 39);
 static_assert(!std::is_assignable_v<CelsiusRange&, ThermocoupleVoltage>);
 static_assert(!std::is_assignable_v<ColdJunction&, ThermocoupleType>);
 constexpr unsigned starts[]{0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 103, 110, 114, 115, 127,
@@ -241,6 +248,174 @@ void boundaries() {
         CHECK(out.values.output.maximum == (inward ? 0 : 0.001));
     }
 }
+
+// The decimal worksheet checks decoded values. At a storage limit use the
+// binary64 endpoint for the fresh request, including the final compact C.
+double rtdRequest(unsigned i, unsigned width, unsigned raw, double reference) {
+    // Keep pow at runtime so constant folding cannot select another math library.
+    const volatile double exponent = raw;
+    if (i == 7 && raw == 1048574) return std::pow(1.000009, double(exponent));
+    if (i == 11 && width == 7 && raw == 126) return -3.1020000000000003e-12;
+    if ((i == 12 && raw == 62) || ((i == 13 || i == 14) && raw == 254)) {
+        const double ratio = i == 12 ? 1.292 : 1.04712854805090;
+        const volatile double upper = 1e-6 * std::pow(ratio, double(exponent));
+        return upper;
+    }
+    return reference;
+}
+
+void rtd(const RtdVector& row, bool sweep) {
+    const auto bits = row.bits;
+    const auto bytes = (bits+7)/8;
+    auto image = row.bytes;
+    for (unsigned bit = bits; bit < 320; ++bit)
+        image[bit/8] |= static_cast<std::uint8_t>(1u << (bit%8));
+    runtime::Record record{edition, rt::table, {{image.data(), bytes}, bits}, {2, 12}};
+    d::Code scratch[rt::fieldCount]{};
+    const d::Workspace work{{scratch, rt::fieldCount}, 23};
+    d::DecodedSection sections[2]{};
+    d::Occurrence fields[21]{};
+    d::Path paths[2]{};
+    const d::Slots slots{{sections, 2}, {fields, 21}, {paths, 2}};
+    selectors::Inspection framing{};
+    d::DecodedResult result{};
+    const auto size = runtime::measure(record, work);
+    CHECK(size.result.status == Status::Ok && size.fields == 21 && size.paths == 2);
+    CHECK(size.sections == 2 && size.next == bits);
+    CHECK(runtime::decode(record, work, slots, framing, result).status == Status::Ok);
+    CHECK(result.complete && sections[0].extent.body == 74 && sections[0].extent.next == bits-3);
+    CHECK(sections[1].extent.start == bits-3 && sections[1].extent.next == bits);
+    CHECK(paths[0].value == row.raw[6] && paths[1].value == row.raw[8]);
+    CHECK(paths[0].parent == d::absent && paths[1].parent == d::absent);
+
+    constexpr unsigned units[]{
+        rt::None, rt::Celsius, rt::Celsius, rt::Ohm, rt::Ohm, rt::None, rt::None,
+        rt::Ohm, rt::None, rt::PerC, rt::PerC2, rt::PerC3, rt::Second, rt::Ampere,
+        rt::Ampere, rt::None, rt::None, rt::None, rt::None, rt::Days, rt::None
+    };
+    d::Value retained[19]{}, fresh[19]{};
+    unsigned n = 0, realIndex = 0, at = 74;
+    for (unsigned i = 0; i < 21; ++i) {
+        const auto& f = fields[i];
+        const auto raw = row.raw[i], width = row.widths[i];
+        CHECK(f.definition == &rt::definition && f.value.unit == units[i]);
+        CHECK(f.value.raw == raw && f.width == width && f.offset == (width ? at : d::absent));
+        CHECK(f.path == (i == 7 ? 0 : i >= 9 && i <= 11 ? 1 : d::absent));
+        const auto& spec = rt::fields[f.field];
+        CHECK(spec.tag == (i >= 16 && i <= 18 ? 17 : i+1));
+        const bool cal = (i >= 1 && i <= 4) || i == 13 || (i >= 15 && i <= 19);
+        CHECK(spec.role == (cal ? d::Role::Cal : i == 20 ? d::Role::Usr : d::Role::Id));
+        CHECK((spec.access == d::Access::Writable) == (cal || i == 20));
+        const bool real = (i >= 1 && i <= 4) || i == 7 || (i >= 9 && i <= 14);
+        const bool single = (i == 7 || (i >= 9 && i <= 11)) && (!width || width == 32);
+        const bool reserved = real || i == 15 || i >= 19;
+        const bool unused = reserved && width && raw == (std::uint64_t{1} << width)-1;
+        const double value = real ? row.real[realIndex++] : 0;
+        const bool special = !std::isfinite(value);
+        CHECK(f.validity == (unused ? d::Validity::Excluded :
+                             special ? d::Validity::NonFinite : d::Validity::Numeric));
+        if (real && !unused && !special) {
+            if (single || i <= 4) {
+                CHECK(f.value.real == value && std::signbit(f.value.real) == std::signbit(value));
+            } else {
+                CHECK(std::abs(f.value.real-value) <= 1e-10*std::abs(value));
+            }
+        }
+        if (!width) continue;
+        at += width;
+        retained[n] = {f.field, d::Request::Retained, f.value.raw};
+        if (unused) fresh[n] = {f.field, real ? d::Request::NaN : d::Request::NotUsed};
+        else if (real) fresh[n] = {f.field, d::Request::Real, 0, 0, rtdRequest(i, width, raw, value)};
+        else fresh[n] = {f.field, d::Request::Unsigned, raw};
+        ++n;
+    }
+    CHECK(at == bits-3 && realIndex == 11);
+    const selectors::Request request{0, 0, 37};
+    auto write = [&](const d::Value* values, unsigned limit, Status expected,
+                     std::size_t offset = d::absent) {
+        const runtime::Values body{values, n};
+        const auto plan = d::measure(d::Body{rt::table, rt::key, 74, body}, work);
+        if (expected == Status::BufferTooSmall || expected == Status::Ok) {
+            CHECK(plan.result.status == Status::Ok && plan.next == bits-3);
+            CHECK(plan.fields == 21 && plan.paths == 2);
+        } else {
+            CHECK(plan.result.status == expected && plan.result.bitOffset == offset);
+        }
+        decltype(image) staging{}, output{};
+        output.fill(0xff);
+        const auto before = output;
+        const auto status = runtime::encode(edition, rt::table, basic, {&request, 1}, {&body, 1},
+            {}, record.limits, work, {staging.data(), bytes}, {output.data(), bytes}, limit);
+        CHECK(status.status == expected && output == (expected == Status::Ok ? image : before));
+        if (offset != d::absent) CHECK(status.bitOffset == offset);
+    };
+    write(retained, bits, Status::Ok);
+    if (std::isfinite(row.real[5])) {
+        write(fresh, bits, Status::Ok);
+    } else {
+        // Clear each rejected coefficient to reach the next exceptional word.
+        for (unsigned i = 0; i < 3; ++i) {
+            write(fresh, bits, Status::NonFinite, 145+32*i);
+            fresh[7+i].real = 0;
+        }
+    }
+    if (row.raw[7] == 1048574) {
+        const auto endpoint = fresh[5].real;
+        fresh[5].real = row.real[4]; // decimal R0 maximum exceeds binary64 endpoint
+        write(fresh, bits, Status::OutOfRange, 122);
+        fresh[5].real = endpoint;
+    }
+    if (row.widths[11] == 7 && row.raw[11] == 126) {
+        const auto endpoint = fresh[9].real;
+        fresh[9].real = row.real[7];
+        write(fresh, bits, Status::OutOfRange, 168);
+        fresh[9].real = endpoint;
+    }
+    if (&row == rtdVectors) {
+        // Fixed R0 and fixed coefficients. Neither accepts stored replacements.
+        auto bad = [&](unsigned index, d::Value value, Status expected, unsigned offset) {
+            const auto prior = fresh[index];
+            fresh[index] = value;
+            write(fresh, bits, expected, offset);
+            fresh[index] = prior;
+        };
+        bad(4, {6, d::Request::Unsigned, 4}, Status::OutOfRange, 120);
+        bad(5, {12, d::Request::Unsigned, 8}, Status::OutOfRange, 122);
+        bad(0, {1, d::Request::Real, 0, 0, -201}, Status::OutOfRange, 74);
+        bad(3, {4, d::Request::Real, 0, 0, 8191}, Status::OutOfRange, 107);
+        bad(0, {0, d::Request::Unsigned, 0}, Status::Malformed, 74);
+        bad(5, {8, d::Request::Real, 0, 0, 100}, Status::Malformed, 122);
+        bad(6, {14, d::Request::Real, 0, 0, 0.00381}, Status::Malformed, 125);
+    }
+    if (sweep) {
+        for (unsigned limit = 0; limit < bits; ++limit) {
+            record.image.validBits = limit;
+            unsigned stop = 0;
+            for (unsigned width : {14, 15, 5, 6, 24, 2, 8}) {
+                if (stop+width > limit) break;
+                stop += width;
+            }
+            if (stop == 74) {
+                for (auto width : row.widths) {
+                    if (stop+width > limit) break;
+                    stop += width;
+                }
+                if (limit == bits-1) stop = bits-1;
+            }
+            const auto fail = runtime::decode(record, work, slots, framing, result);
+            CHECK(fail.status == Status::Truncated && fail.bitOffset == stop);
+            CHECK(result.complete && result.image.validBits == bits && fields[20].value.raw == row.raw[20]);
+            write(fresh, limit, Status::BufferTooSmall);
+        }
+        record.image.validBits = bits;
+    }
+    record.table = {};
+    const auto omitted = runtime::inspect(record, work, slots, framing, result);
+    CHECK(omitted.status == Status::UnsupportedContent && omitted.bitOffset == 74);
+    CHECK(framing.reason == selectors::Reason::UnknownBody && !result.complete);
+    CHECK(result.image.bytes.data == image.data() && result.image.validBits == bits);
+    CHECK(result.opaque.offset == 74 && result.opaque.bits == bits-74);
+}
 } // namespace
 
 int main() {
@@ -249,4 +424,12 @@ int main() {
         project(row);
     }
     boundaries();
+    bool swept[321]{};
+    unsigned cuts = 0;
+    for (const auto& row : rtdVectors) {
+        rtd(row, !swept[row.bits]);
+        if (!swept[row.bits]) cuts += row.bits;
+        swept[row.bits] = true;
+    }
+    CHECK(cuts == 1536);
 }

@@ -558,14 +558,18 @@ omitted. See the [limits and calculations](../docs/reports/inputs/displacement-s
 ## Temperature
 
 Run `python -B tests/check_temperature_vectors.py` to check the
-[worksheet](fixtures/temperature-36-38-v1.json) digest and the 28
-thermocouple images. CMake passes a destination for `temperature.inc`.
+[worksheet](fixtures/temperature-36-38-v1.json) digest, 28 thermocouple
+images and 39 RTD images. CMake passes a destination for `temperature.inc`.
 Run `ctest --test-dir build -R teds_temperature --output-on-failure`
 for the [runtime and public calls](test_temperature.cpp). They cover
 Template 36 alone and omitted, all type and junction combinations,
 rounding across zero, short reads and transactional writes. See the
 [field positions and scales](../docs/reports/inputs/temperature-36-38-v1.md).
-The RTD, thermistor and chain cases await implementation.
+For the internal RTD body the same test checks four reference choices
+against eight curves, including assigned words, compact coefficients
+and stored Singles. It verifies all 1536 shorter limits across six
+layouts and the stop at bit 74 with the definition omitted. The RTD
+public API, thermistor and chain cases await implementation.
 
 ## Resistance and divider
 

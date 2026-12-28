@@ -20,7 +20,9 @@ directions. Its two handoffs are pending. [Displacement and strain](#displacemen
 have [verified read and write branches](reports/prompt_26.md#template-handoffs).
 The [thermocouple](#thermocouple) has focused local tests and awaits
 group review. Its manifest entry remains planned pending verified
-handoffs. Eight other IDs await implementation.
+handoffs. The [RTD body](reports/prompt_27.md#rtd-body) has internal
+tests for all 32 selections. Its public API and handoffs remain open.
+Seven other IDs await implementation.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the

@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | 96c07bfaf800279054d608739cf3f498489e9956 |
+| Revision | 40617e07619f15fd6d6db93917ebfb15b4c98563 |
 | Outputs | `temperature-36-38` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -107,12 +107,62 @@ and reference. The body still assigns signal and mapping.
   Git whitespace and `python scripts/check_promptset.py --next` passed.
   The wrapper's native checks and synchronization for this slice are pending.
 
+### RTD body
+
+On 2026-12-28 the wrapper confirmed main and origin/main at `40617e07`.
+Receipt `20261228-065055-native-38588` passed inventory, repository and
+48 native tests on the preceding API edits over `96c07bfa`. Both checkers
+passed at `40617e07`. Results below cover the working RTD edits over it.
+Stage 14 remains the only prerequisite. Neither binding nor fixture
+changed since the previous slice.
+
+PyMuPDF 1.27.2.2 reconfirmed internal access, the base edition and the
+locators above. Checked Tables A.14–15 pp. 160–162, the A.5 listing
+pp. 229–231, B.6 p. 255 and B.3.3 pp. 262–264 for 37. Compared the
+three assigned R0 values and six coefficient triples in order against
+both the worksheet and the [definition](../../src/Rtd37.h) by rounding
+the listing values to binary32. All 21 words matched. Under D026 and
+D095 use the A.5 mapping name and index 6. Corrections remain unverified.
+
+The [catalogue](../../src/Rtd37.cpp) selects only 37. Its SHA-256 over
+SensorFields.h and Rtd37.h in order with LF endings matched
+`940d0dd186e8b15f88c34f455c98080169b537b3e043598970f59027f611732e`.
+The two independent controls yield 21 occurrences and two paths. Fixed
+assignments have no wire width. The body spans 127–243 bits. The
+[worksheet](inputs/temperature-36-38-v1.md) gives all six extents and
+field offsets. Neither conversion nor compensation is implemented.
+
+- Reproduced the frozen worksheet totals. The extended generator checked
+  28 thermocouple and 39 RTD images. Repeated the focused GCC 15.1.0
+  builds above with Rtd37.cpp added and workflow warning flags on both
+  default and x87. Both passed.
+- The [caller](../../tests/test_temperature.cpp) checked 32 R0 and curve
+  pairs, six boundary or exclusion rows and one nonfinite row. All 39
+  RTD reads and retained writes matched. The 38 fresh writes matched
+  through closure with exact byte and bit capacity. Checked signed
+  zero, subnormals, infinities and a NaN payload by word. Rejected each
+  exceptional fresh coefficient at its own position.
+- Checked all 1536 shorter bit limits across six layouts for read offsets
+  and unchanged write destinations. Omission preserved the suffix from
+  bit 74. Rejected selector overflow, −201 °C, 8191 Ω, a signal override
+  and stored replacements for assignments in both sizing and writing.
+- At code 1048574, R0 reaches about 12545.57801326903 Ω. Compact C
+  at 126 reaches −3.1020000000000003 × 10⁻¹², one binary64 step below
+  the rounded decimal worksheet value. Verified the latter endpoint
+  by adding the exact rational binary64 start to 126 times the exact
+  binary64 step and rounding once. The two higher decimal requests
+  failed at bits 122 and 168 with the output unchanged.
+- The repository checker passed on a disposable snapshot including
+  both new files. Both package lists matched 111 paths. Git whitespace
+  and `python scripts/check_promptset.py --next` passed. The wrapper
+  still owns native checks, commit and synchronization for this slice.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_temperature.cpp",
-    "sha256": "d0b0df918736aaebbd2f8dc16d0bfb7285fec15f2622dba57afc13b114f9c58a"
+    "sha256": "eb7940bdb8c835e154ff31f7c9ba47567911b3e479d2775d48786b7fe90847ca"
   }
 }
 ~~~
@@ -127,9 +177,10 @@ calibration, release or conformance claim.
 
 ## Next action
 
-Continue phase b with 37 and 38 through the same binding. Extend the caller
-to every layout and chain, including omitted definitions and exceptional
-values. Add all three installed selections to the consumer matrix,
-update its evidence pins and retest. Keep the three manifest
+Continue phase b with the typed RTD API, including separate fixed,
+compact and Single choices. Add 38 and the three chains to the caller.
+Check omitted second bodies and retained prefixes. Add all three
+installed selections to the consumer matrix, update its evidence
+pins and retest. Keep the three manifest
 entries planned until each member has both directions, coverage pins
 and verified handoffs. No member is published by this checkpoint.
