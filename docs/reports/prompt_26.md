@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Stage | 26 |
-| Status | PARTIAL |
+| Status | COMPLETE |
 | Revision | ae0e172a8c2735a4c8cb32b50277819a12daf9b6 |
 | Outputs | `displacement-strain-34-35` |
 | Checks | PASS |
