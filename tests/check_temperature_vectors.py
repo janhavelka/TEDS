@@ -101,7 +101,7 @@ def rtd(sheet, row):
     real = [special.get(x, repr(float(x))) if x is not None else '0.0'
             for _, x in first + [r0] + abc + last]
     columns = ','.join('{' + ','.join(map(str, items)) + '}' for items in (image, raw, widths, real))
-    return f"    {{{row['bits']},{columns}}},"
+    return f'    {{{row["bits"]},{columns},"{initials[1]}"}},'
 
 
 def main():

@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | 40617e07619f15fd6d6db93917ebfb15b4c98563 |
+| Revision | bedc6976aabe11a82370f430ce93a05f0debadc4 |
 | Outputs | `temperature-36-38` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -157,12 +157,46 @@ field offsets. Neither conversion nor compensation is implemented.
   and `python scripts/check_promptset.py --next` passed. The wrapper
   still owns native checks, commit and synchronization for this slice.
 
+### Typed RTD API
+
+The wrapper confirmed main and origin/main at `bedc6976` on 2026-12-28.
+Receipt `20261228-065932-native-7224` passed inventory, repository and
+48 native tests on the preceding body edits over `40617e07`. Both
+checkers passed at the synchronized base. The following focused checks
+cover working edits over `bedc6976`.
+
+Rechecked the base edition and the RTD locators above with PyMuPDF
+1.27.2.2. All 21 assigned words matched again. The two controls remain
+independent under D095. Corrections remain unverified. Reproduced the
+worksheet totals of 63 ordinary records, nine retained cases, three
+chains and 2058 shorter limits. The caller still covers only 36 and 37.
+
+- The [public API](../../include/TEDS/Rtd37.h) shares
+  [CelsiusRange](../../include/TEDS/CelsiusRange.h) with 36. Separate
+  variants prevent supplying stored overrides for fixed choices.
+  Resolved R0 and coefficients accompany the original choices on reads.
+- Ran the vector generator and the focused GCC 15.1.0 builds above
+  with default math and `-mfpmath=387`. Both passed 28 thermocouple
+  images and all 39 RTD reads. The 38 finite or excluded RTD requests
+  matched at exact capacity. The exceptional request failed at bit 145.
+  Checked missing and cast-invalid choices, error order, unspecified
+  edition, overlapping destination, both upper endpoints described
+  above and all 1536 shorter RTD read and write limits.
+- Linked the [example](../../examples/host/rtd.cpp) against the GCC
+  archive. It reported R0 of 100 Ω, A of 0.00390829984 per °C and 204
+  bits. Only 37 appeared among template objects in the GNU link map.
+  Doxygen 1.13.2 passed with the same configuration as for 36.
+- The repository checker passed on a disposable snapshot with all three
+  new files and 114 package paths. Git whitespace and
+  `python scripts/check_promptset.py --next` passed. The wrapper still
+  owns native checks, commit and synchronization for these edits.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_temperature.cpp",
-    "sha256": "eb7940bdb8c835e154ff31f7c9ba47567911b3e479d2775d48786b7fe90847ca"
+    "sha256": "7ca78e4888c2fbbdb44988fcf733138942d7bb1922eb0d6945b3e24710e59710"
   }
 }
 ~~~
@@ -177,8 +211,7 @@ calibration, release or conformance claim.
 
 ## Next action
 
-Continue phase b with the typed RTD API, including separate fixed,
-compact and Single choices. Add 38 and the three chains to the caller.
+Continue phase b with Template 38 and add all three chains to the caller.
 Check omitted second bodies and retained prefixes. Add all three
 installed selections to the consumer matrix, update its evidence
 pins and retest. Keep the three manifest

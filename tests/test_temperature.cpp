@@ -32,12 +32,15 @@ struct RtdVector {
     std::array<std::uint8_t, 40> bytes;
     unsigned raw[21], widths[21]; // includes assigned signal, mapping, R0 and coefficients
     double real[11]; // temperatures, resistance limits, R0, A/B/C, response and currents
+    const char* initials;
 };
 #include "temperature.inc"
 static_assert(std::size(vectors) == 28);
 static_assert(std::size(rtdVectors) == 39);
 static_assert(!std::is_assignable_v<CelsiusRange&, ThermocoupleVoltage>);
 static_assert(!std::is_assignable_v<ColdJunction&, ThermocoupleType>);
+static_assert(!std::is_assignable_v<CelsiusRange&, RtdResistance>);
+static_assert(!std::is_assignable_v<decltype(Rtd37Values::curve)&, RtdFixedR0>);
 constexpr unsigned starts[]{0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 103, 110, 114, 115, 127,
                             133, 149, 154, 159, 164, 176, 187, 189, 190};
 
@@ -264,6 +267,107 @@ double rtdRequest(unsigned i, unsigned width, unsigned raw, double reference) {
     return reference;
 }
 
+void reject(const Rtd37Values& v, std::size_t offset, Status expected = Status::OutOfRange) {
+    std::size_t bits = 17;
+    const auto size = measureRtd37(edition, basic, v, bits);
+    CHECK(size.status == expected && size.bitOffset == offset && bits == 17);
+    std::array<std::uint8_t, 40> temp{}, bytes{};
+    bytes.fill(0xa5);
+    const auto before = bytes;
+    const auto write = encodeRtd37(edition, basic, v, {temp.data(), 40}, {bytes.data(), 40}, 320);
+    CHECK(write.status == expected && write.bitOffset == offset && write.index == size.index);
+    CHECK(bytes == before);
+}
+
+Rtd37Values project(const RtdVector& row, Bits input) {
+    using R = RtdFixedR0;
+    using F = RtdFixedCurve;
+    constexpr R refs[]{R::Ohms100, R::Ohms120, R::Ohms1000};
+    constexpr F curves[]{F::Alpha3750, F::Alpha3851, F::Alpha3911,
+                         F::Alpha3916, F::Alpha3920, F::Alpha3928};
+    auto value = [&](unsigned i, unsigned j) -> std::optional<double> {
+        const auto w = row.widths[i];
+        if (w && row.raw[i] == (std::uint64_t{1} << w)-1) return {};
+        return rtdRequest(i, w, row.raw[i], row.real[j]);
+    };
+    Rtd37Values v{};
+    v.temperature = {value(1, 0), value(2, 1)};
+    v.resistance = {value(3, 2), value(4, 3)};
+    const auto r = row.raw[6], c = row.raw[8];
+    const auto ohms = value(7, 4);
+    if (r < 3) v.r0 = refs[r];
+    else v.r0 = RtdStoredR0{ohms};
+    const RtdCoefficients abc{value(9, 5), value(10, 6), value(11, 7)};
+    if (c < 6) v.curve = curves[c];
+    else if (c == 6) v.curve = RtdCompact{abc};
+    else v.curve = RtdSingle{abc};
+    v.responseSeconds = value(12, 8);
+    v.nominalAmps = value(13, 9);
+    v.maximumAmps = value(14, 10);
+    if (row.raw[15] != 65535) v.calibrationDay = row.raw[15];
+    std::memcpy(v.initials, row.initials, 3);
+    if (row.raw[19] != 4095) v.intervalDays = row.raw[19];
+    if (row.raw[20] != 2047) v.location = row.raw[20];
+
+    Rtd37Record out{};
+    CHECK(decodeRtd37(edition, input, out).status == Status::Ok);
+    CHECK(out.basic.versionLetter == 'T' && out.basic.raw.serialNumber == basic.serialNumber);
+    CHECK(out.bodyBits == row.bits-77 && out.requiredBits == row.bits);
+    CHECK(out.original.bytes.data == input.bytes.data && out.original.validBits == row.bits);
+    CHECK(std::strcmp(out.physicalUnit, "\302\260C") == 0);
+    const auto& got = out.values;
+    CHECK(got.temperature.minimum == v.temperature.minimum && got.temperature.maximum == v.temperature.maximum);
+    CHECK(got.resistance.minimum == v.resistance.minimum && got.resistance.maximum == v.resistance.maximum);
+    CHECK(got.calibrationDay == v.calibrationDay && std::memcmp(got.initials, v.initials, 3) == 0);
+    CHECK(got.intervalDays == v.intervalDays && got.location == v.location);
+    auto compare = [](std::optional<double> x, std::optional<double> y, double tolerance) {
+        CHECK(bool(x) == bool(y));
+        if (!y) return;
+        if (!std::isfinite(*y)) CHECK(std::isnan(*x));
+        else CHECK(std::signbit(*x) == std::signbit(*y) && std::abs(*x-*y) <= tolerance*std::abs(*y));
+    };
+    compare(got.responseSeconds, v.responseSeconds, 1e-10);
+    compare(got.nominalAmps, v.nominalAmps, 1e-10);
+    compare(got.maximumAmps, v.maximumAmps, 1e-10);
+    compare(out.r0Ohms, ohms, r == 3 ? 1e-10 : 0);
+    CHECK(got.r0.index() == v.r0.index() && got.curve.index() == v.curve.index());
+    if (r < 3) CHECK(std::get<R>(got.r0) == refs[r]);
+    else CHECK(std::get<RtdStoredR0>(got.r0).ohms == out.r0Ohms);
+    auto coefficients = [&](const RtdCoefficients& actual) {
+        const auto tolerance = c == 6 ? 1e-14 : 0.;
+        compare(actual.a, abc.a, tolerance);
+        compare(actual.b, abc.b, tolerance);
+        compare(actual.c, abc.c, tolerance);
+    };
+    coefficients(out.coefficients);
+    if (c < 6) CHECK(std::get<F>(got.curve) == curves[c]);
+    else if (c == 6) coefficients(std::get<RtdCompact>(got.curve).coefficients);
+    else coefficients(std::get<RtdSingle>(got.curve).coefficients);
+
+    if (!std::isfinite(row.real[5])) {
+        reject(v, 145, Status::NonFinite);
+        return v;
+    }
+    std::size_t bits{};
+    CHECK(measureRtd37(edition, basic, v, bits).status == Status::Ok && bits == row.bits);
+    const auto n = input.bytes.size;
+    std::array<std::uint8_t, 40> temp{}, bytes{};
+    bytes.fill(0xff);
+    CHECK(encodeRtd37(edition, basic, v, {temp.data(), n}, {bytes.data(), n}, bits).status == Status::Ok);
+    CHECK(std::memcmp(bytes.data(), input.bytes.data, n) == 0);
+    if (row.raw[7] == 1048574) {
+        auto bad = v;
+        bad.r0 = RtdStoredR0{row.real[4]};
+        reject(bad, 122);
+    }
+    if (c == 6 && row.raw[11] == 126) {
+        auto bad = v;
+        bad.curve = RtdCompact{{abc.a, abc.b, row.real[7]}};
+        reject(bad, 168);
+    }
+    return v;
+}
+
 void rtd(const RtdVector& row, bool sweep) {
     const auto bits = row.bits;
     const auto bytes = (bits+7)/8;
@@ -271,6 +375,7 @@ void rtd(const RtdVector& row, bool sweep) {
     for (unsigned bit = bits; bit < 320; ++bit)
         image[bit/8] |= static_cast<std::uint8_t>(1u << (bit%8));
     runtime::Record record{edition, rt::table, {{image.data(), bytes}, bits}, {2, 12}};
+    const auto typed = project(row, record.image);
     d::Code scratch[rt::fieldCount]{};
     const d::Workspace work{{scratch, rt::fieldCount}, 23};
     d::DecodedSection sections[2]{};
@@ -406,6 +511,15 @@ void rtd(const RtdVector& row, bool sweep) {
             CHECK(fail.status == Status::Truncated && fail.bitOffset == stop);
             CHECK(result.complete && result.image.validBits == bits && fields[20].value.raw == row.raw[20]);
             write(fresh, limit, Status::BufferTooSmall);
+            Rtd37Record out{};
+            out.requiredBits = 17;
+            const auto read = decodeRtd37(edition, record.image, out);
+            CHECK(read.status == Status::Truncated && read.bitOffset == stop && out.requiredBits == 17);
+            decltype(image) temp{}, output{};
+            output.fill(0xa5);
+            const auto before = output;
+            CHECK(encodeRtd37(edition, basic, typed, {temp.data(), bytes}, {output.data(), bytes},
+                              limit).status == Status::BufferTooSmall && output == before);
         }
         record.image.validBits = bits;
     }
@@ -432,4 +546,29 @@ int main() {
         swept[row.bits] = true;
     }
     CHECK(cuts == 1536);
+    Rtd37Values v{};
+    reject(v, 120);
+    v.r0 = static_cast<RtdFixedR0>(3);
+    reject(v, 120);
+    v.r0 = RtdFixedR0::Ohms100;
+    reject(v, 122);
+    v.curve = static_cast<RtdFixedCurve>(6);
+    reject(v, 122);
+    v.r0 = RtdStoredR0{100};
+    v.curve = static_cast<RtdFixedCurve>(7);
+    reject(v, 142);
+    v.resistance.maximum = 8191;
+    reject(v, 107);
+    v.temperature.minimum = -201;
+    reject(v, 74);
+    std::size_t bits = 17;
+    CHECK(measureRtd37(Edition::Unspecified, basic, v, bits).status == Status::UnsupportedEdition);
+    CHECK(bits == 17);
+    v.temperature.minimum = -200;
+    v.resistance.maximum = 8190;
+    v.curve = RtdCompact{};
+    std::uint8_t scratch[40]{};
+    const Buffer overlap{reinterpret_cast<std::uint8_t*>(&v), sizeof v};
+    CHECK(encodeRtd37(edition, basic, v, {scratch, 40}, overlap, 254).status == Status::InvalidArgument);
+    CHECK(v.temperature.minimum == -200 && v.resistance.maximum == 8190);
 }

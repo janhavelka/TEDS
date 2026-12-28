@@ -26,6 +26,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [voltage-output sensor](examples/README.md#voltage-output-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 30. Select fixed, 20 mV step or binary32 voltage limits independently of the physical range. |
 | Read or write a [current-loop sensor](examples/README.md#current-loop-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 31. Choose fixed 4–20 mA or binary32 ampere endpoints independently of the physical unit and power source. |
 | Read or write [displacement or strain](examples/README.md#displacement-and-strain) | Template 34 distinguishes linear and rotary travel. Template 35 separates strain, signal ratios and gauge properties. |
+| Read or write an [RTD](examples/README.md#rtd) | Template 37 accepts separate choices for resistance at zero Celsius and the curve. Local checks only. |
 | Read or write a [thermocouple](examples/README.md#thermocouple) | Template 36 uses degrees Celsius and volts. Select the thermocouple type and cold-junction reference. Local checks only. |
 | Read or write a [resistance sensor or divider](examples/README.md#resistance-and-divider) | Measure, encode and decode Template 32 in ohms or Template 39 in V/V. Preserve the selected electrical range. |
 | Read or write a [calibration table](examples/README.md#calibration-table) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 40 records. Preserve both point codes, percentages and order. |

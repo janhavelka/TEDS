@@ -29,6 +29,19 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## RTD
+
+With `TEDS_BUILD_EXAMPLES=ON`, build and run the [RTD example](host/rtd.cpp).
+
+```sh
+cmake --build build --config Release --target teds_rtd_example
+./build/teds_rtd_example
+```
+
+The example writes a 100 Ω reference with the 0.003851 curve and reads
+the assigned A coefficient from the 204-bit record. It uses a synthetic
+identity. See [Template 37](../docs/templates.md#rtd) for stored choices.
+
 ## Thermocouple
 
 With `TEDS_BUILD_EXAMPLES=ON`, run the [Type K example](host/thermocouple.cpp).

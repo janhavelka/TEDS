@@ -1,15 +1,10 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "TEDS/BasicTEDS.h"
+#include "TEDS/CelsiusRange.h"
 #include <optional>
 
 namespace teds::ieee1451_4 {
-/// Physical limits in degrees Celsius.
-struct CelsiusRange {
-    std::optional<double> minimum; ///< Lower temperature.
-    std::optional<double> maximum; ///< Upper temperature.
-};
-
 /// Template 36 signal limits in volts, -0.025 to 0.101 in 0.001 V steps.
 struct ThermocoupleVoltage {
     std::optional<double> minimum; ///< Lower output voltage.

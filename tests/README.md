@@ -565,11 +565,13 @@ for the [runtime and public calls](test_temperature.cpp). They cover
 Template 36 alone and omitted, all type and junction combinations,
 rounding across zero, short reads and transactional writes. See the
 [field positions and scales](../docs/reports/inputs/temperature-36-38-v1.md).
-For the internal RTD body the same test checks four reference choices
+For the RTD body and public API the test checks four reference choices
 against eight curves, including assigned words, compact coefficients
 and stored Singles. It verifies all 1536 shorter limits across six
-layouts and the stop at bit 74 with the definition omitted. The RTD
-public API, thermistor and chain cases await implementation.
+layouts and the stop at bit 74 with the definition omitted. The public
+calls also check the resolved properties, rejected fixed selectors,
+nonfinite coefficients and binary64 limits for R0 and compact C.
+Thermistor and chain cases await implementation.
 
 ## Resistance and divider
 

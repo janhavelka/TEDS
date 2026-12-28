@@ -18,10 +18,9 @@ each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-accepta
 verified [frequency response](#frequency-response) locally in both
 directions. Its two handoffs are pending. [Displacement and strain](#displacement-and-strain)
 have [verified read and write branches](reports/prompt_26.md#template-handoffs).
-The [thermocouple](#thermocouple) has focused local tests and awaits
-group review. Its manifest entry remains planned pending verified
-handoffs. The [RTD body](reports/prompt_27.md#rtd-body) has internal
-tests for all 32 selections. Its public API and handoffs remain open.
+The [thermocouple](#thermocouple) and [RTD](#rtd) have focused local
+tests and await group review. Both manifest entries remain planned
+pending verified handoffs.
 Seven other IDs await implementation.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
@@ -360,6 +359,34 @@ from the final user area. Keep the original for unchanged export. The
 offline calls use fixed stack storage for 116 scratch entries, with
 20 occurrences, two paths and two sections on decode. See the
 [measured cost](../examples/README.md#bridge-load-cell) before target use.
+
+## RTD
+
+Use [Rtd37](../include/TEDS/Rtd37.h) with `Edition::Ieee1451_4_2004`
+for one ordinary Basic identity, Template 37 and End. Set the temperature
+in degrees Celsius, resistance in ohms, response in seconds and excitation
+in amperes. Choose both branches explicitly.
+
+- `r0` describes resistance at 0 °C. Select 100, 120 or 1000 Ω with
+  `RtdFixedR0` or supply `RtdStoredR0` for the 20-bit geometric field.
+- `curve` selects one of six `RtdFixedCurve` families by alpha, a
+  compact triple (`RtdCompact`) or three binary32 values (`RtdSingle`).
+  For example, `Alpha3851` denotes 0.003851 per degree Celsius.
+  The compact fields have separate scales for A, B and C. See the
+  [worksheet](reports/inputs/temperature-36-38-v1.md) for offsets and
+  [binary64 limits](reports/prompt_27.md#rtd-body) for fresh writes.
+
+The [example](../examples/README.md#rtd) uses a fixed pair. All 32
+pairs are representable. Measure before encoding because complete
+records range from 204 to 320 bits. Assigned properties take no bits.
+On decode, `record.values` keeps the selections. `record.r0Ohms` and
+`record.coefficients` expose the resolved values for any selection.
+
+An empty stored number requests all ones. For Single coefficients
+other nonfinite words read as engaged NaNs and fail fresh writes.
+Keep the borrowed `original` bytes unchanged for exact preservation.
+Under [D095](decisions.md) the API keeps the listing's unit labels.
+The application evaluates the curve and judges sensor suitability.
 
 ## Thermocouple
 

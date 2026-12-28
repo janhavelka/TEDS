@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added a [resistance temperature detector example](examples/README.md#rtd)
+and measure, encode and decode calls for IEEE 1451.4-2004 Template 37.
+Reads expose both the selected branches and the resolved reference
+resistance and coefficients.
+
 Added a [thermocouple example](examples/README.md#thermocouple) and
 measure, encode and decode calls for IEEE 1451.4-2004 Template 36.
 They preserve the reference choice and expose temperature in degrees

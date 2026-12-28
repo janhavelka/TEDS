@@ -241,8 +241,8 @@ and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
 [Template 30](templates.md#voltage-output-sensor),
 [Template 33](templates.md#bridge-sensor), [Template 31](templates.md#current-loop-sensor),
 [Templates 32 and 39](templates.md#resistance-and-divider),
-[Templates 34 and 35](templates.md#displacement-and-strain)
-and [Template 36](templates.md#thermocouple)
+[Templates 34 and 35](templates.md#displacement-and-strain),
+[Template 36](templates.md#thermocouple) and [Template 37](templates.md#rtd)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
 They reuse [sensor field definitions](../src/SensorFields.h).
