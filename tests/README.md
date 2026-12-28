@@ -555,6 +555,16 @@ to check unit choices, both precisions, gauge and bridge combinations,
 retained codes, truncation and the next section with either definition
 omitted. See the [limits and calculations](../docs/reports/inputs/displacement-strain-v1.md).
 
+## Temperature
+
+Run `python -B tests/check_temperature_vectors.py` to check the
+[worksheet](fixtures/temperature-36-38-v1.json) digest and the 28
+thermocouple images. CMake passes a destination for `temperature.inc`.
+Run `ctest --test-dir build -R teds_temperature --output-on-failure`
+for the [internal caller](test_temperature.cpp). It selects Template 36
+alone and then omits it. See the [field positions and scales](../docs/reports/inputs/temperature-36-38-v1.md).
+The RTD, thermistor and chain cases await implementation.
+
 ## Resistance and divider
 
 Run `python -B tests/check_resistance_divider_vectors.py` to check the

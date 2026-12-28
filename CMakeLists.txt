@@ -204,6 +204,17 @@ if(TEDS_BUILD_TESTS)
         target_link_libraries(teds_motion_tests PRIVATE TEDS::teds)
         add_test(NAME teds_displacement_strain COMMAND teds_motion_tests)
 
+        set(temperature_vectors "${CMAKE_CURRENT_BINARY_DIR}/temperature.inc")
+        add_custom_command(OUTPUT "${temperature_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_temperature_vectors.py"
+                    "${temperature_vectors}"
+            DEPENDS tests/check_temperature_vectors.py tests/fixtures/temperature-36-38-v1.json
+            VERBATIM)
+        add_executable(teds_temperature_tests tests/test_temperature.cpp "${temperature_vectors}")
+        target_include_directories(teds_temperature_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_temperature_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_temperature COMMAND teds_temperature_tests)
+
         set(passive_vectors "${CMAKE_CURRENT_BINARY_DIR}/passive_vectors.inc")
         add_custom_command(OUTPUT "${passive_vectors}"
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_resistance_divider_vectors.py"

@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: MIT
+#include "Thermocouple36.h"
+#include <iterator>
+
+namespace teds::ieee1451_4::thermocouple36 {
+// SHA-256 of SensorFields.h and Thermocouple36.h in order (LF).
+constexpr std::uint8_t digest[]{
+    0x0b,0x42,0xac,0x37,0x21,0x7e,0x68,0x8e,0x07,0x0a,0x9c,0x33,0x1d,0x66,0xcf,0x79,
+    0x24,0x98,0x6a,0x35,0x2c,0x33,0x15,0x15,0x82,0xaf,0xc8,0x1c,0x86,0x5d,0xc5,0x3a
+};
+constexpr Descriptor definition{
+    1, key, Origin::Reviewed, 1, {digest, sizeof digest},
+    {fields, std::size(fields)}, {types, std::size(types)}, {units.data(), units.size()}, 8
+};
+} // namespace teds::ieee1451_4::thermocouple36
