@@ -3,32 +3,92 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | PARTIAL |
-| Revision | d31fb7e32c1dbe8c64a74c32c336c775ac448fa2 |
+| Status | COMPLETE |
+| Revision | d5ddf249806199cf0504b93a8e5850af199c887a |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Ordinary reads, phase d acceptance, 2026-12-28
+
+**The available storage paths passed at `d5ddf249`.** Direct RAM,
+saved files, the fake owner and the pinned driver on a simulated bus
+agreed at 64, 73 and 74 bits. The [remaining evidence](#remaining-evidence)
+includes the failed ESP builds and untested device paths.
+
+The wrapper verified main equal to origin/main. The five paths and title
+match request `20261228-015203`. Native receipt `20261228-020145-native-29116`
+passed 8/8 checks including 43 Release tests on edits over `d31fb7e3`.
+Acceptance receipt `20261228-020321-acceptance-29196` passed 9/9 on
+clean `d5ddf249`, including 43/43 Release tests, 802 prompt checks and
+repository regressions. The offline example reported model 9029, serial
+11259375, Chr5 code 18 and 84 free bytes.
+
+Repeated the [focused checks](#reproduction) on that commit. Reused
+the provider, optional builds and five client builds in `44b-012208`.
+Used `44d-020320` for fresh installations, the host archive, isolated
+inspector and disposable probes.
+
+- **storage-contract PASS.** Provider 8/8, reader 10/10, region 3/3,
+  i686 5/5 and x86-64 ASan/UBSan 5/5. Cancelling after two successful
+  full reads left the prior capture of the other size unchanged.
+  A new request retained the complete dump. Damage to the last byte
+  blocked logical output at bit 768 or 3840 even for a 64-bit prefix.
+  The bridge worksheet passed all 414 combinations, limits and invalid cases.
+- **raw-inspector PASS.** All 96 host archive members matched. Built
+  the inspector from the 90 files outside adapters. Its command suite,
+  71 file cases and 27 draft-refusal checks passed, including seven
+  byte-exact exports and 44 checksum failures.
+- **Isolation PASS on Windows.** All five clients passed, including
+  220 region failures. Rechecked installed headers, Ninja dependencies
+  and linked symbols. Only the two driver tests compiled the fake bus.
+  The fresh core archive differed only in member timestamps. All 19
+  objects matched and a client rebuilt against that installation passed.
+  Doxygen 1.13.2, host runner and generated version checks passed.
+
+Rechecked all 13 prompts, [four reports](#current-subjects), five
+verified portions and the acceptance receipts for 35, 39 and 43.
+No alternative or template handoff applies. Reverified the
+[IEEE 1451.4-2004 locators](#sources-and-fixtures), 16 comparison paths,
+four licenses and all 65 provider files at `3085b322`. The phase c
+upstream comparisons still apply. The five stage 40 logs confirm the
+same provider compile error. No ESP build was repeated here.
+
+~~~audit-scope
+{
+  "subjects": {
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "40": {"revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34", "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
+  },
+  "checks": {
+    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "997c74f9a4d1a746f5ba4af4c209877f0c5773a909afb7cb96e78d0a4164a5fd"},
+    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
+  },
+  "exclusions": [36, 73, 37, 38, 68, 72, 41, 42, 69],
+  "gaps": [
+    "Named containers, independent register and multi-node captures, driver support for those paths, historical drafts and ISO pairs remain open.",
+    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
+    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
+  ]
+}
+~~~
+
 ### Ordinary reads, phase c, 2026-12-28
 
 **Cancellation preserved the prior capture after two successful reads
 on each profile.** Reviewed the six paths in `ea347de9..d31fb7e3`.
 The title and paths match request `20261228-012208`. The wrapper verified
-main and origin/main at the revision above. Receipt
+main and origin/main at `d31fb7e3`. Receipt
 `20261228-013642-native-63064` passed 8/8 checks including 43 Release
-tests on the phase b edits over `ea347de9`. Phase d acceptance is pending.
+tests on the phase b edits over `ea347de9`.
 
-The local result below covers the working [replay](../../tests/test_storage_routes.cpp)
+The phase c checks covered the working [replay](../../tests/test_storage_routes.cpp)
 and [fixture clarification](../../tests/README.md#optional-region-contract)
 over `d31fb7e3`. No production code changed.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "997c74f9a4d1a746f5ba4af4c209877f0c5773a909afb7cb96e78d0a4164a5fd"}
-}
-~~~
 
 Rechecked [the subjects](#current-subjects), all five producer portions,
 the three clean acceptance receipts and the [2004 locators](#sources-and-fixtures).
@@ -396,6 +456,22 @@ describe the independent page construction.
 
 ## Review
 
+### Ordinary reader reviews, phase d, 2026-12-28
+
+Two fresh read-only reviewers worked in parallel on `ea347de9..d5ddf249`.
+The source reviewer independently confirmed selector and ID boundaries,
+page capacities, integrity offsets and the register and bridge checksums.
+The consumer reviewer traced publication, cleanup, export and provider
+isolation. Neither found a material defect. The permanent replay checks
+the prior binding and length on late cancellation. The wider failure
+checks for those fields remain a [disposable probe](#ordinary-reader-reviews-phase-c-2026-12-28).
+
+Reproduced the fixture calculations and reran the strengthened driver
+suite, including all 1,800 count and error combinations. The replay
+rejected all five injected faults. The wider probe also rejected both
+failure-only assignments. Reread [44](../prompts/44_audit-storage.md)
+against the full diff. No source changes followed acceptance.
+
 ### Ordinary reader reviews, phase c, 2026-12-28
 
 Two concurrent read-only reviewers checked the source expectations
@@ -502,9 +578,11 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-In phase d verify the wrapper's checked commit, sync and clean acceptance
-receipt. Repeat the focused checks on that revision and regenerate the
-audit scope before closing the review of available storage paths.
+The wrapper owns the documentation commit and sync. Whitespace checks
+passed. `python scripts/check_promptset.py --next` validated 77 stages
+and selected [56](../prompts/56_consumer-packaging.md). Refresh the
+[consumer package review](prompt_56.md) for the ordinary reader.
+Keep the [subset review](prompt_67.md) open until its inputs are current.
 
 ### Remaining evidence
 
