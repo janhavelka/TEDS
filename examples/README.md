@@ -29,6 +29,21 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Thermistor
+
+With `TEDS_BUILD_EXAMPLES=ON`, run the [thermistor example](host/thermistor.cpp).
+
+```sh
+cmake --build build --config Release --target teds_thermistor_example
+./build/teds_thermistor_example
+```
+
+The example uses a synthetic identity and three Steinhart–Hart
+coefficients. It requests 33094 Ω at 0 °C and 0.00174 W/°C for
+self-heating. The 332-bit record reads back as 33093.96 Ω and
+0.0017411 W/°C at the displayed precision. See the
+[Template 38 scales](../docs/templates.md#thermistor).
+
 ## RTD
 
 With `TEDS_BUILD_EXAMPLES=ON`, build and run the [RTD example](host/rtd.cpp).

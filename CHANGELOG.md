@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added a [thermistor example](examples/README.md#thermistor) and
+measure, encode and decode calls for IEEE 1451.4-2004 Template 38.
+The application handles curve evaluation and compensation.
+
 Added a [resistance temperature detector example](examples/README.md#rtd)
 and measure, encode and decode calls for IEEE 1451.4-2004 Template 37.
 Reads expose both the selected branches and the resolved reference

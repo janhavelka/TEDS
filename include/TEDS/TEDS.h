@@ -18,6 +18,7 @@
 #include "TEDS/Strain35.h"
 #include "TEDS/Thermocouple36.h"
 #include "TEDS/Rtd37.h"
+#include "TEDS/Thermistor38.h"
 #include "TEDS/StorageImage.h"
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"

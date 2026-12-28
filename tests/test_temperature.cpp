@@ -51,6 +51,9 @@ static_assert(!std::is_assignable_v<CelsiusRange&, ThermocoupleVoltage>);
 static_assert(!std::is_assignable_v<ColdJunction&, ThermocoupleType>);
 static_assert(!std::is_assignable_v<CelsiusRange&, RtdResistance>);
 static_assert(!std::is_assignable_v<decltype(Rtd37Values::curve)&, RtdFixedR0>);
+static_assert(!std::is_assignable_v<ThermistorResistance&, ThermocoupleVoltage>);
+static_assert(!std::is_assignable_v<ThermistorResistance&, RtdResistance>);
+static_assert(!std::is_assignable_v<SteinhartHart&, RtdCoefficients>);
 constexpr unsigned starts[]{0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 103, 110, 114, 115, 127,
                             133, 149, 154, 159, 164, 176, 187, 189, 190};
 
@@ -290,6 +293,13 @@ void reject(const Rtd37Values& v, std::size_t offset, Status expected = Status::
     CHECK(bytes == before);
 }
 
+void compare(std::optional<double> x, std::optional<double> y, double tolerance) {
+    CHECK(bool(x) == bool(y));
+    if (!y) return;
+    if (!std::isfinite(*y)) CHECK(std::isnan(*x));
+    else CHECK(std::signbit(*x) == std::signbit(*y) && std::abs(*x-*y) <= tolerance*std::abs(*y));
+}
+
 Rtd37Values project(const RtdVector& row, Bits input) {
     using R = RtdFixedR0;
     using F = RtdFixedCurve;
@@ -331,12 +341,6 @@ Rtd37Values project(const RtdVector& row, Bits input) {
     CHECK(got.resistance.minimum == v.resistance.minimum && got.resistance.maximum == v.resistance.maximum);
     CHECK(got.calibrationDay == v.calibrationDay && std::memcmp(got.initials, v.initials, 3) == 0);
     CHECK(got.intervalDays == v.intervalDays && got.location == v.location);
-    auto compare = [](std::optional<double> x, std::optional<double> y, double tolerance) {
-        CHECK(bool(x) == bool(y));
-        if (!y) return;
-        if (!std::isfinite(*y)) CHECK(std::isnan(*x));
-        else CHECK(std::signbit(*x) == std::signbit(*y) && std::abs(*x-*y) <= tolerance*std::abs(*y));
-    };
     compare(got.responseSeconds, v.responseSeconds, 1e-10);
     compare(got.nominalAmps, v.nominalAmps, 1e-10);
     compare(got.maximumAmps, v.maximumAmps, 1e-10);
@@ -560,11 +564,120 @@ double thermistorRequest(unsigned i, unsigned raw, double reference) {
     return reference;
 }
 
+void reject(const Thermistor38Values& v, std::size_t offset, Status expected = Status::OutOfRange) {
+    std::size_t bits = 17;
+    const auto size = measureThermistor38(edition, basic, v, bits);
+    CHECK(size.status == expected && size.bitOffset == offset && bits == 17);
+    std::array<std::uint8_t, 42> temp{}, bytes{};
+    bytes.fill(0xa5);
+    const auto before = bytes;
+    const auto write = encodeThermistor38(edition, basic, v, {temp.data(), 42}, {bytes.data(), 42}, 332);
+    CHECK(write.status == expected && write.bitOffset == offset && write.index == size.index);
+    CHECK(bytes == before);
+}
+
+Thermistor38Values project(const ThermistorVector& row, Bits input) {
+    auto value = [&](unsigned i, unsigned j) -> std::optional<double> {
+        if (row.raw[i] == (std::uint64_t{1} << row.widths[i])-1) return {};
+        return thermistorRequest(i, row.raw[i], row.real[j]);
+    };
+    Thermistor38Values v{};
+    v.temperature = {value(1, 0), value(2, 1)};
+    v.resistance = {value(3, 2), value(4, 3)};
+    v.r0Ohms = value(6, 4);
+    v.coefficients = {value(7, 5), value(8, 6), value(9, 7)};
+    v.responseSeconds = value(10, 8);
+    v.nominalAmps = value(11, 9);
+    v.maximumAmps = value(12, 10);
+    v.selfHeatingWattsPerCelsius = value(13, 11);
+    if (row.raw[14] != 65535) v.calibrationDay = row.raw[14];
+    std::memcpy(v.initials, row.initials, 3);
+    if (row.raw[18] != 4095) v.intervalDays = row.raw[18];
+    if (row.raw[19] != 2047) v.location = row.raw[19];
+
+    Thermistor38Record out{};
+    CHECK(decodeThermistor38(edition, input, out).status == Status::Ok);
+    CHECK(out.basic.versionLetter == 'T' && out.basic.raw.serialNumber == basic.serialNumber);
+    CHECK(out.bodyBits == 255 && out.requiredBits == 332);
+    CHECK(out.original.bytes.data == input.bytes.data && out.original.validBits == row.bits);
+    CHECK(std::strcmp(out.physicalUnit, "\302\260C") == 0);
+    const auto& got = out.values;
+    CHECK(got.temperature.minimum == v.temperature.minimum && got.temperature.maximum == v.temperature.maximum);
+    CHECK(got.resistance.minimum == v.resistance.minimum && got.resistance.maximum == v.resistance.maximum);
+    compare(got.r0Ohms, v.r0Ohms, 1e-10);
+    compare(got.coefficients.a, v.coefficients.a, 0);
+    compare(got.coefficients.b, v.coefficients.b, 0);
+    compare(got.coefficients.c, v.coefficients.c, 0);
+    compare(got.responseSeconds, v.responseSeconds, 1e-10);
+    compare(got.nominalAmps, v.nominalAmps, 1e-10);
+    compare(got.maximumAmps, v.maximumAmps, 1e-10);
+    compare(got.selfHeatingWattsPerCelsius, v.selfHeatingWattsPerCelsius, 1e-10);
+    CHECK(got.calibrationDay == v.calibrationDay && std::memcmp(got.initials, v.initials, 3) == 0);
+    CHECK(got.intervalDays == v.intervalDays && got.location == v.location);
+    if (!std::isfinite(row.real[5])) {
+        reject(v, 152, Status::NonFinite);
+        reject(got, 152, Status::NonFinite);
+        auto bad = v;
+        bad.coefficients.a.reset();
+        reject(bad, 184, Status::NonFinite);
+        bad.coefficients.b.reset();
+        reject(bad, 216, Status::NonFinite);
+        return v;
+    }
+    std::size_t bits{};
+    CHECK(measureThermistor38(edition, basic, v, bits).status == Status::Ok && bits == 332);
+    std::array<std::uint8_t, 42> temp{}, bytes{};
+    bytes.fill(0xff);
+    CHECK(encodeThermistor38(edition, basic, v, {temp.data(), 42}, {bytes.data(), 42}, bits).status
+          == Status::Ok);
+    CHECK(std::memcmp(bytes.data(), input.bytes.data, bytes.size()) == 0);
+    if (row.raw[6] == 1048574) {
+        auto bad = v;
+        bad.selfHeatingWattsPerCelsius = std::nextafter(*v.selfHeatingWattsPerCelsius, INFINITY);
+        reject(bad, 270);
+        bad.r0Ohms = std::nextafter(*v.r0Ohms, INFINITY);
+        reject(bad, 132);
+    }
+    return v;
+}
+
+void thermistorBoundaries() {
+    Thermistor38Values v{};
+    v.selfHeatingWattsPerCelsius = std::nextafter(0.00025, 0.);
+    reject(v, 270);
+    v.r0Ohms = 1;
+    reject(v, 132);
+    v.resistance.maximum = 262143;
+    reject(v, 114);
+    v.temperature.minimum = -201;
+    reject(v, 74);
+    std::size_t bits = 17;
+    CHECK(measureThermistor38(Edition::Unspecified, basic, v, bits).status == Status::UnsupportedEdition);
+    CHECK(bits == 17);
+    std::uint8_t temp[42]{}, bytes[42]{};
+    CHECK(encodeThermistor38(Edition::Unspecified, basic, v, {temp, 42}, {bytes, 42}, 332).status
+          == Status::UnsupportedEdition);
+    const Buffer overlap{reinterpret_cast<std::uint8_t*>(&v), sizeof v};
+    CHECK(encodeThermistor38(edition, basic, v, {temp, 42}, overlap, 332).status == Status::InvalidArgument);
+    CHECK(encodeThermistor38(edition, basic, v, overlap, {bytes, 42}, 332).status == Status::InvalidArgument);
+    CHECK(v.temperature.minimum == -201 && v.r0Ohms == 1);
+    Thermistor38Record out{};
+    out.requiredBits = 17;
+    CHECK(decodeThermistor38(Edition::Unspecified, view(vectors[0].bytes), out).status
+          == Status::UnsupportedEdition);
+    const auto wrong = decodeThermistor38(edition, view(vectors[0].bytes), out);
+    CHECK(wrong.status == Status::UnsupportedContent && wrong.bitOffset == 74 && out.requiredBits == 17);
+    const Bits alias{{reinterpret_cast<const std::uint8_t*>(&out), sizeof out}, 332};
+    CHECK(decodeThermistor38(edition, alias, out).status == Status::InvalidArgument);
+    CHECK(out.requiredBits == 17);
+}
+
 void thermistor(const ThermistorVector& row) {
     auto image = row.bytes;
     image.back() |= 0xf0;
     const auto bits = row.bits;
     runtime::Record record{edition, th::table, {{image.data(), image.size()}, bits}, {2, 12}};
+    const auto typed = project(row, record.image);
     d::Code scratch[20]{};
     const d::Workspace work{{scratch, 20}, 20};
     d::DecodedSection sections[2]{};
@@ -637,6 +750,16 @@ void thermistor(const ThermistorVector& row) {
             CHECK(fail.status == Status::Truncated && fail.bitOffset == truncatedAt(row, limit));
             CHECK(result.complete && result.image.validBits == bits && fields[19].value.raw == row.raw[19]);
             write(fresh, limit, Status::BufferTooSmall);
+            Thermistor38Record out{};
+            out.requiredBits = 17;
+            const auto read = decodeThermistor38(edition, record.image, out);
+            CHECK(read.status == Status::Truncated && read.bitOffset == truncatedAt(row, limit));
+            CHECK(out.requiredBits == 17);
+            decltype(image) temp{}, bytes{};
+            bytes.fill(0xa5);
+            const auto before = bytes;
+            CHECK(encodeThermistor38(edition, basic, typed, {temp.data(), 42}, {bytes.data(), 42},
+                                     limit).status == Status::BufferTooSmall && bytes == before);
         }
         record.image.validBits = bits;
         auto rejectReal = [&](unsigned index, double value, unsigned offset) {
@@ -678,6 +801,7 @@ int main() {
     }
     CHECK(cuts == 1536);
     for (const auto& row : thermistorVectors) thermistor(row);
+    thermistorBoundaries();
     Rtd37Values v{};
     reject(v, 120);
     v.r0 = static_cast<RtdFixedR0>(3);

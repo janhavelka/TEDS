@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | 8616a7ee97aace42610d09650b56ceaf6650473b |
+| Revision | d9b7a516607ffce03a7f0aea1eb55bbbf885ca01 |
 | Outputs | `temperature-36-38` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -235,12 +235,52 @@ units and exclusions. No public API or curve evaluation in this slice.
   `python scripts/check_promptset.py --next` passed. The wrapper owns inventory against Git,
   repository checks, native tests, commit and synchronization.
 
+### Typed thermistor API
+
+The wrapper confirmed main and origin/main at `d9b7a516` on 2026-12-29.
+Receipt `20261229-001259-native-20528` passed inventory, repository and
+49 native tests on the preceding body edits over `8616a7ee`. The checks
+below cover working API edits over `d9b7a516`. The stage 14 binding and
+runtime test still match `f019370f`. Read all 16 pinned peer paths again.
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to the 2004 base edition
+and the locators above. Checked the mapping conflict, reference, field
+widths, currents and self-heating against A.16 and A.5 pp. 231–233.
+D096 still applies. Corrections remain unverified. Reproduced the frozen
+worksheet digest, 63 ordinary records, nine retained cases, three chains
+and 2058 shorter limits before coding. The implementation checks below
+cover standalone records only.
+
+- The [public API](../../include/TEDS/Thermistor38.h) shares CelsiusRange
+  and the single-record binding. Separate resistance and Steinhart–Hart
+  types keep RTD values out of the thermistor request. See the
+  [field guide](../templates.md#thermistor).
+- Ran `python -B tests/check_temperature_vectors.py`, regenerated
+  `temperature.inc` and repeated both focused GCC 15.1.0 builds from
+  the body check. Default and x87 passed 72 standalone images. The
+  public thermistor reader matched all five images. Four fresh writes
+  matched at 332 bits with the high nibble preserved. Nonfinite
+  coefficients failed fresh requests at 152, 184 and 216.
+- Verified all 332 shorter public read and write limits, unchanged
+  outputs on failure, wrong edition, wrong sensor, overlapping buffers
+  and error order. The first binary64 values above the R0 and self-heating
+  endpoints failed sizing and writing at 132 and 270 respectively.
+- Compiled all 24 core sources separately and archived them with
+  `ar rcs`. The [example](../../examples/host/thermistor.cpp) reported
+  33093.96 Ω, 0.0017411 W/°C and 332 bits. Only Thermistor38.o appeared
+  among template objects in the GNU link map. Registered the example
+  in CMake. Doxygen 1.13.2 passed with tests/Doxyfile as for 36.
+- The package lists agreed on 118 paths. The repository checker passed
+  on a disposable snapshot including both new files. Git whitespace and
+  `python scripts/check_promptset.py --next` passed. Wrapper checks,
+  commit and synchronization for this slice are pending.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_temperature.cpp",
-    "sha256": "fa1c2106eae3bc65dfbbc408f0b5b69e8481866d6972ee1d98d37b7e91300722"
+    "sha256": "19f0403e8f3b09e6e5b6d9d35e9ac787f33a1de20559ad48c102063fd545849d"
   }
 }
 ~~~
@@ -255,9 +295,8 @@ calibration, release or conformance claim.
 
 ## Next action
 
-Continue phase b with the typed Template 38 API using CelsiusRange,
-its example and public tests. Add all three chains to the caller.
-Check omitted second bodies and retained prefixes. Add all three
+Continue phase b with all three chains in the worksheet checker
+and caller. Check omitted second bodies and retained prefixes. Add all three
 installed selections to the consumer matrix, update its evidence
 pins and retest. Keep the three manifest
 entries planned until each member has both directions, coverage pins

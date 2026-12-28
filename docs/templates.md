@@ -18,10 +18,10 @@ each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-accepta
 verified [frequency response](#frequency-response) locally in both
 directions. Its two handoffs are pending. [Displacement and strain](#displacement-and-strain)
 have [verified read and write branches](reports/prompt_26.md#template-handoffs).
-The [thermocouple](#thermocouple) and [RTD](#rtd) have focused local
-tests and await group review. Both manifest entries remain planned
-pending verified handoffs.
-Seven other IDs await implementation.
+The [thermocouple](#thermocouple), [RTD](#rtd) and [thermistor](#thermistor)
+have focused local tests and await group review. All three manifest
+entries remain planned pending verified handoffs.
+Six other IDs await implementation.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -359,6 +359,31 @@ from the final user area. Keep the original for unchanged export. The
 offline calls use fixed stack storage for 116 scratch entries, with
 20 occurrences, two paths and two sections on decode. See the
 [measured cost](../examples/README.md#bridge-load-cell) before target use.
+
+## Thermistor
+
+Use [Thermistor38](../include/TEDS/Thermistor38.h) with
+`Edition::Ieee1451_4_2004`. The ordinary Basic identity, selector and ID
+occupy 74 bits. The 255-bit body and three closing bits bring the total
+to 332 bits in 42 bytes. The [example](../examples/README.md#thermistor)
+measures before writing.
+
+- Set `temperature` in degrees Celsius from −200 to 1846 and `resistance`
+  in ohms from 0 to 262142. Both ranges use whole-unit steps.
+- Set `r0Ohms` to the resistance at 0 °C. Its scale starts at 10 Ω.
+  Supply the three `SteinhartHart` coefficients A, B and C as separate
+  values. Each occupies one binary32 word. Mapping 5 is assigned
+  under [D096](decisions.md).
+- Response uses seconds, excitation uses amperes and
+  `selfHeatingWattsPerCelsius` starts at 0.00025 W/°C. The
+  [worksheet](reports/inputs/temperature-36-38-v1.md) gives the geometric
+  scales and field offsets for Table A.16 and A.5 pp. 231–233.
+
+Fresh writes round to nearest with ties to even. Empty numeric optionals
+request all ones. Other nonfinite coefficient words decode to engaged
+NaNs and fail fresh writes. Keep the borrowed `original` bits for exact
+export. The application evaluates the curve and judges whether the
+stored limits and reference conditions suit the sensor.
 
 ## RTD
 
