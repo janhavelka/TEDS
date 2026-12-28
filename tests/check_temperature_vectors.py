@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Verify Template 36 and 37 positions and emit frozen inputs for the runtime test."""
+"""Verify Template 36–38 positions and emit frozen inputs for the runtime test."""
 from decimal import Decimal
 from hashlib import sha256
 import itertools
@@ -57,6 +57,14 @@ def single(pair):
         check(struct.pack('>f', float(value)) == raw.to_bytes(4, 'big'))
 
 
+def resistance_row(bits, image, raw, widths, values, initials):
+    special = {'+inf': 'INFINITY', '-inf': '-INFINITY', 'nan': 'NAN'}
+    real = [special.get(x, repr(float(x))) if x is not None else '0.0'
+            for _, x in values]
+    columns = ','.join('{' + ','.join(map(str, items)) + '}' for items in (image, raw, widths, real))
+    return f'    {{{bits},{columns},"{initials}"}},'
+
+
 def rtd(sheet, row):
     p = sheet['profiles'][row['profile']]
     r, c = row['r0'], row['curve']
@@ -97,11 +105,27 @@ def rtd(sheet, row):
     stored = [k for k, w in zip(raw, widths) if w]
     check(positions[7:-2] == list(itertools.accumulate((w for w in widths if w), initial=74)))
     image = image_bytes(row, sheet['basic'] + [0, 37] + stored + [3, 1], positions)
-    special = {'+inf': 'INFINITY', '-inf': '-INFINITY', 'nan': 'NAN'}
-    real = [special.get(x, repr(float(x))) if x is not None else '0.0'
-            for _, x in first + [r0] + abc + last]
-    columns = ','.join('{' + ','.join(map(str, items)) + '}' for items in (image, raw, widths, real))
-    return f'    {{{row["bits"]},{columns},"{initials[1]}"}},'
+    return resistance_row(row['bits'], image, raw, widths, first + [r0] + abc + last, initials[1])
+
+
+def thermistor(sheet, row):
+    p = sheet['profiles'][row['profile']]
+    first = p['temperature_C'] + p['resistance_ohm']
+    for pair in p['steinhart_hart']:
+        single(pair)
+    last = [p['r0_ohm'], *p['steinhart_hart'], p['response_s'], *p['current_A'], p['heating_W_per_C']]
+    day, initials, interval, location = p['metadata']
+    signal, mapping = sheet['signal_mapping']['38']
+    raw = [signal, *(k for k, _ in first), mapping, *(k for k, _ in last),
+           day[0], *initials[0], interval[0], location[0]]
+    widths = [0, 11, 11, 18, 18, 0, 20, 32, 32, 32, 6, 8, 8, 5, 16, 5, 5, 5, 12, 11]
+    positions = [0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 114, 132, 152, 184, 216, 248,
+                 254, 262, 270, 275, 291, 296, 301, 306, 318, 329, 331, 332]
+    check(len(widths) == len(raw) == 20)
+    stored = [k for k, w in zip(raw, widths) if w]
+    check(positions[7:-2] == list(itertools.accumulate((w for w in widths if w), initial=74)))
+    image = image_bytes(row, sheet['basic'] + [0, 38] + stored + [3, 1], positions)
+    return resistance_row(row['bits'], image, raw, widths, first + last, initials[1])
 
 
 def main():
@@ -122,9 +146,14 @@ def main():
           set(itertools.product(range(4), range(8))))
     check(len(rows) == 39 and {r['bits'] for r in rows} == {204, 224, 234, 254, 300, 320})
     lines += ['constexpr RtdVector rtdVectors[]{', *(rtd(sheet, row) for row in rows), '};']
+    rows = [r for r in sheet['ordinary'] + sheet['retained_only'] if r['profile'].startswith('38_')]
+    check(len(rows) == 5 and {r['profile'] for r in rows} ==
+          {'38_sample', '38_low', '38_high', '38_excluded', '38_special'})
+    lines += ['constexpr ThermistorVector thermistorVectors[]{',
+              *(thermistor(sheet, row) for row in rows), '};']
     if len(sys.argv) == 2:
         Path(sys.argv[1]).write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    print('Verified 28 thermocouple and 39 RTD images')
+    print('Verified 28 thermocouple, 39 RTD and 5 thermistor images')
 
 
 if __name__ == '__main__':

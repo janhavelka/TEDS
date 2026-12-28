@@ -16,6 +16,7 @@ set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/Strain35.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Thermocouple36.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Rtd37.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Thermistor38.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Scalar.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/ScalarBinding.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Sections.cpp"

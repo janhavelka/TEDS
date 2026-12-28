@@ -2,6 +2,7 @@
 #include "TEDS/TEDS.h"
 #include "Thermocouple36.h"
 #include "Rtd37.h"
+#include "Thermistor38.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -17,6 +18,7 @@ using namespace teds::ieee1451_4;
 namespace d = descriptor;
 namespace tc = thermocouple36;
 namespace rt = rtd37;
+namespace th = thermistor38;
 constexpr auto edition = Edition::Ieee1451_4_2004;
 constexpr BasicRaw basic{2521, 19345, 20, 36, 7654321};
 using Image = std::array<std::uint8_t, 24>;
@@ -34,9 +36,17 @@ struct RtdVector {
     double real[11]; // temperatures, resistance limits, R0, A/B/C, response and currents
     const char* initials;
 };
+struct ThermistorVector {
+    unsigned bits;
+    std::array<std::uint8_t, 42> bytes;
+    unsigned raw[20], widths[20];
+    double real[12]; // temperatures, resistance limits, R0, A/B/C, response, currents, heating
+    const char* initials;
+};
 #include "temperature.inc"
 static_assert(std::size(vectors) == 28);
 static_assert(std::size(rtdVectors) == 39);
+static_assert(std::size(thermistorVectors) == 5);
 static_assert(!std::is_assignable_v<CelsiusRange&, ThermocoupleVoltage>);
 static_assert(!std::is_assignable_v<ColdJunction&, ThermocoupleType>);
 static_assert(!std::is_assignable_v<CelsiusRange&, RtdResistance>);
@@ -252,18 +262,19 @@ void boundaries() {
     }
 }
 
-// The decimal worksheet checks decoded values. At a storage limit use the
-// binary64 endpoint for the fresh request, including the final compact C.
-double rtdRequest(unsigned i, unsigned width, unsigned raw, double reference) {
-    // Keep pow at runtime so constant folding cannot select another math library.
+// The decimal worksheet checks decoded values. For fresh requests use the
+// binary64 endpoint. Keep pow at runtime and round the product even on x87.
+double endpoint(double start, double ratio, unsigned raw) {
     const volatile double exponent = raw;
-    if (i == 7 && raw == 1048574) return std::pow(1.000009, double(exponent));
+    const volatile double upper = start * std::pow(ratio, double(exponent));
+    return upper;
+}
+
+double rtdRequest(unsigned i, unsigned width, unsigned raw, double reference) {
+    if (i == 7 && raw == 1048574) return endpoint(1, 1.000009, raw);
     if (i == 11 && width == 7 && raw == 126) return -3.1020000000000003e-12;
-    if ((i == 12 && raw == 62) || ((i == 13 || i == 14) && raw == 254)) {
-        const double ratio = i == 12 ? 1.292 : 1.04712854805090;
-        const volatile double upper = 1e-6 * std::pow(ratio, double(exponent));
-        return upper;
-    }
+    if (i == 12 && raw == 62) return endpoint(1e-6, 1.292, raw);
+    if ((i == 13 || i == 14) && raw == 254) return endpoint(1e-6, 1.04712854805090, raw);
     return reference;
 }
 
@@ -368,6 +379,42 @@ Rtd37Values project(const RtdVector& row, Bits input) {
     return v;
 }
 
+template<class Row>
+unsigned truncatedAt(const Row& row, unsigned limit) {
+    unsigned stop = 0;
+    for (unsigned width : {14, 15, 5, 6, 24, 2, 8}) {
+        if (stop+width > limit) return stop;
+        stop += width;
+    }
+    for (unsigned width : row.widths) {
+        if (stop+width > limit) return stop;
+        stop += width;
+    }
+    return limit == row.bits-1 ? row.bits-1 : stop;
+}
+
+template<std::size_t N>
+void checkWrite(const runtime::Record& record, d::Key key, d::Workspace work, d::Size size,
+                const std::array<std::uint8_t, N>& image, runtime::Values body,
+                unsigned limit, Status expected, std::size_t offset) {
+    const auto plan = d::measure(d::Body{record.table, key, 74, body}, work);
+    if (expected == Status::BufferTooSmall || expected == Status::Ok) {
+        CHECK(plan.result.status == Status::Ok && plan.next == size.next-3);
+        CHECK(plan.fields == size.fields && plan.paths == size.paths);
+    } else {
+        CHECK(plan.result.status == expected && plan.result.bitOffset == offset);
+    }
+    const selectors::Request request{0, 0, key.id};
+    const auto bytes = (size.next+7)/8;
+    std::array<std::uint8_t, N> staging{}, output{};
+    output.fill(0xff);
+    const auto before = output;
+    const auto status = runtime::encode(edition, record.table, basic, {&request, 1}, {&body, 1},
+        {}, record.limits, work, {staging.data(), bytes}, {output.data(), bytes}, limit);
+    CHECK(status.status == expected && output == (expected == Status::Ok ? image : before));
+    if (offset != d::absent) CHECK(status.bitOffset == offset);
+}
+
 void rtd(const RtdVector& row, bool sweep) {
     const auto bits = row.bits;
     const auto bytes = (bits+7)/8;
@@ -435,24 +482,9 @@ void rtd(const RtdVector& row, bool sweep) {
         ++n;
     }
     CHECK(at == bits-3 && realIndex == 11);
-    const selectors::Request request{0, 0, 37};
     auto write = [&](const d::Value* values, unsigned limit, Status expected,
                      std::size_t offset = d::absent) {
-        const runtime::Values body{values, n};
-        const auto plan = d::measure(d::Body{rt::table, rt::key, 74, body}, work);
-        if (expected == Status::BufferTooSmall || expected == Status::Ok) {
-            CHECK(plan.result.status == Status::Ok && plan.next == bits-3);
-            CHECK(plan.fields == 21 && plan.paths == 2);
-        } else {
-            CHECK(plan.result.status == expected && plan.result.bitOffset == offset);
-        }
-        decltype(image) staging{}, output{};
-        output.fill(0xff);
-        const auto before = output;
-        const auto status = runtime::encode(edition, rt::table, basic, {&request, 1}, {&body, 1},
-            {}, record.limits, work, {staging.data(), bytes}, {output.data(), bytes}, limit);
-        CHECK(status.status == expected && output == (expected == Status::Ok ? image : before));
-        if (offset != d::absent) CHECK(status.bitOffset == offset);
+        checkWrite(record, rt::key, work, size, image, {values, n}, limit, expected, offset);
     };
     write(retained, bits, Status::Ok);
     if (std::isfinite(row.real[5])) {
@@ -495,18 +527,7 @@ void rtd(const RtdVector& row, bool sweep) {
     if (sweep) {
         for (unsigned limit = 0; limit < bits; ++limit) {
             record.image.validBits = limit;
-            unsigned stop = 0;
-            for (unsigned width : {14, 15, 5, 6, 24, 2, 8}) {
-                if (stop+width > limit) break;
-                stop += width;
-            }
-            if (stop == 74) {
-                for (auto width : row.widths) {
-                    if (stop+width > limit) break;
-                    stop += width;
-                }
-                if (limit == bits-1) stop = bits-1;
-            }
+            const auto stop = truncatedAt(row, limit);
             const auto fail = runtime::decode(record, work, slots, framing, result);
             CHECK(fail.status == Status::Truncated && fail.bitOffset == stop);
             CHECK(result.complete && result.image.validBits == bits && fields[20].value.raw == row.raw[20]);
@@ -530,6 +551,116 @@ void rtd(const RtdVector& row, bool sweep) {
     CHECK(result.image.bytes.data == image.data() && result.image.validBits == bits);
     CHECK(result.opaque.offset == 74 && result.opaque.bits == bits-74);
 }
+
+double thermistorRequest(unsigned i, unsigned raw, double reference) {
+    if (i == 6 && raw == 1048574) return endpoint(10, 1.0000126, raw);
+    if (i == 10 && raw == 62) return endpoint(1e-6, 1.292, raw);
+    if ((i == 11 || i == 12) && raw == 254) return endpoint(1e-6, 1.04712854805090, raw);
+    if (i == 13 && raw == 30) return endpoint(0.00025, 1.148698355, raw);
+    return reference;
+}
+
+void thermistor(const ThermistorVector& row) {
+    auto image = row.bytes;
+    image.back() |= 0xf0;
+    const auto bits = row.bits;
+    runtime::Record record{edition, th::table, {{image.data(), image.size()}, bits}, {2, 12}};
+    d::Code scratch[20]{};
+    const d::Workspace work{{scratch, 20}, 20};
+    d::DecodedSection sections[2]{};
+    d::Occurrence fields[20]{};
+    const d::Slots slots{{sections, 2}, {fields, 20}, {}};
+    selectors::Inspection framing{};
+    d::DecodedResult result{};
+    const auto size = runtime::measure(record, work);
+    CHECK(size.result.status == Status::Ok && size.fields == 20 && !size.paths);
+    CHECK(size.sections == 2 && size.next == 332);
+    CHECK(runtime::decode(record, work, slots, framing, result).status == Status::Ok);
+    CHECK(result.complete && sections[0].extent.body == 74 && sections[0].extent.next == 329);
+    CHECK(sections[1].extent.start == 329 && sections[1].extent.next == bits);
+    constexpr unsigned units[]{
+        th::None, th::Celsius, th::Celsius, th::Ohm, th::Ohm, th::None, th::Ohm,
+        th::PerC, th::PerC, th::PerC, th::Second, th::Ampere, th::Ampere, th::WattPerC,
+        th::None, th::None, th::None, th::None, th::Days, th::None
+    };
+    d::Value retained[18]{}, fresh[18]{};
+    unsigned n = 0, at = 74;
+    for (unsigned i = 0; i < 20; ++i) {
+        const auto& f = fields[i];
+        const auto raw = row.raw[i], width = row.widths[i];
+        CHECK(f.definition == &th::definition && f.field == i && f.value.unit == units[i]);
+        CHECK(f.value.raw == raw && f.width == width && f.offset == (width ? at : d::absent));
+        const auto& spec = th::fields[i];
+        CHECK(spec.tag == (i >= 15 && i <= 17 ? 16 : i+1));
+        const bool cal = (i >= 1 && i <= 4) || i == 11 || (i >= 14 && i <= 18);
+        CHECK(spec.role == (cal ? d::Role::Cal : i == 19 ? d::Role::Usr : d::Role::Id));
+        CHECK((spec.access == d::Access::Writable) == (cal || i == 19));
+        if (!width) continue;
+        const bool real = i <= 13;
+        const bool unused = (i <= 14 || i >= 18) && raw == (std::uint64_t{1} << width)-1;
+        const double value = real ? row.real[n] : 0;
+        const bool special = !std::isfinite(value);
+        CHECK(f.validity == (unused ? d::Validity::Excluded :
+                             special ? d::Validity::NonFinite : d::Validity::Numeric));
+        if (real && !unused && !special) {
+            if (width == 32 || i <= 4) {
+                CHECK(f.value.real == value && std::signbit(f.value.real) == std::signbit(value));
+            } else {
+                CHECK(std::abs(f.value.real-value) <= 1e-10*value);
+            }
+        }
+        retained[n] = {i, d::Request::Retained, raw};
+        if (unused) fresh[n] = {i, real ? d::Request::NaN : d::Request::NotUsed};
+        else if (real) fresh[n] = {i, d::Request::Real, 0, 0, thermistorRequest(i, raw, value)};
+        else fresh[n] = {i, d::Request::Unsigned, raw};
+        ++n;
+        at += width;
+    }
+    CHECK(n == 18 && at == 329);
+    auto write = [&](const d::Value* values, unsigned limit, Status expected,
+                     std::size_t offset = d::absent) {
+        checkWrite(record, th::key, work, size, image, {values, n}, limit, expected, offset);
+    };
+    write(retained, bits, Status::Ok);
+    if (std::isfinite(row.real[5])) {
+        write(fresh, bits, Status::Ok);
+    } else {
+        for (unsigned i = 0; i < 3; ++i) {
+            write(fresh, bits, Status::NonFinite, 152+32*i);
+            fresh[5+i].real = 0;
+        }
+    }
+    if (&row == thermistorVectors) {
+        for (unsigned limit = 0; limit < bits; ++limit) {
+            record.image.validBits = limit;
+            const auto fail = runtime::decode(record, work, slots, framing, result);
+            CHECK(fail.status == Status::Truncated && fail.bitOffset == truncatedAt(row, limit));
+            CHECK(result.complete && result.image.validBits == bits && fields[19].value.raw == row.raw[19]);
+            write(fresh, limit, Status::BufferTooSmall);
+        }
+        record.image.validBits = bits;
+        auto rejectReal = [&](unsigned index, double value, unsigned offset) {
+            const auto prior = fresh[index].real;
+            fresh[index].real = value;
+            write(fresh, bits, Status::OutOfRange, offset);
+            fresh[index].real = prior;
+        };
+        rejectReal(0, -201, 74);
+        rejectReal(3, 262143, 114);
+        rejectReal(4, 1, 132);
+        rejectReal(11, 0, 270);
+        fresh[4] = {5, d::Request::Unsigned, 6};
+        write(fresh, bits, Status::Malformed, 132);
+    }
+    record.table = {};
+    const auto omitted = runtime::inspect(record, work, slots, framing, result);
+    CHECK(omitted.status == Status::UnsupportedContent && omitted.bitOffset == 74);
+    CHECK(framing.reason == selectors::Reason::UnknownBody && !result.complete);
+    CHECK(result.image.bytes.data == image.data() && result.image.validBits == bits);
+    CHECK(result.opaque.offset == 74 && result.opaque.bits == 258);
+    image.back() &= 0x0f;
+    CHECK(image == row.bytes);
+}
 } // namespace
 
 int main() {
@@ -546,6 +677,7 @@ int main() {
         swept[row.bits] = true;
     }
     CHECK(cuts == 1536);
+    for (const auto& row : thermistorVectors) thermistor(row);
     Rtd37Values v{};
     reject(v, 120);
     v.r0 = static_cast<RtdFixedR0>(3);

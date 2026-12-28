@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: MIT
+#include "Thermistor38.h"
+#include <iterator>
+
+namespace teds::ieee1451_4::thermistor38 {
+// SHA-256 of SensorFields.h and Thermistor38.h in order (LF).
+constexpr std::uint8_t digest[]{
+    0x4a,0x87,0xed,0x7b,0xed,0xf9,0x6e,0x25,0x78,0xfa,0x89,0x3e,0x92,0xf0,0x92,0x4c,
+    0xb4,0x57,0x48,0x26,0x92,0x7b,0xcb,0x03,0x39,0xc0,0xc8,0x1a,0xe1,0x93,0x07,0x0d
+};
+constexpr Descriptor definition{
+    1, key, Origin::Reviewed, 1, {digest, sizeof digest},
+    {fields, std::size(fields)}, {types, std::size(types)}, {units.data(), units.size()}, 8
+};
+} // namespace teds::ieee1451_4::thermistor38

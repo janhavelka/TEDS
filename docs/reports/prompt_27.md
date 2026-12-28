@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | bedc6976aabe11a82370f430ce93a05f0debadc4 |
+| Revision | 8616a7ee97aace42610d09650b56ceaf6650473b |
 | Outputs | `temperature-36-38` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -191,12 +191,56 @@ chains and 2058 shorter limits. The caller still covers only 36 and 37.
   `python scripts/check_promptset.py --next` passed. The wrapper still
   owns native checks, commit and synchronization for these edits.
 
+### Thermistor body
+
+On 2026-12-29 main and origin/main matched `8616a7ee`, including
+the RTD API commit `fcae6da2`. Receipt `20261228-070819-native-10672`
+passed inventory, repository and 49 native tests on the preceding
+working edits over `bedc6976`. The following focused checks apply
+to the thermistor edits over `8616a7ee`. The stage 14 binding and
+its runtime test still match `f019370f`. Read all 16 pinned peer
+paths again for comparison only.
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to the base edition
+and the locators above. Compared Table A.16 p. 163, A.5 pp. 231–233,
+B.6 p. 255 and B.3.3 pp. 262–264 for 38. [D096](../decisions.md)
+records the mapping and R0 choices. Corrections remain unverified.
+The [body](../../src/Thermistor38.h) has 20 occurrences including
+two assignments, no branch paths and 255 stored bits. The
+[catalogue](../../src/Thermistor38.cpp) selects only 38. SHA-256
+over SensorFields.h and Thermistor38.h in order with LF endings matched
+`4a87ed7bedf96e2578fa893e92f0924cb4574826927bcb0339c0c81ae193070d`.
+The [worksheet](inputs/temperature-36-38-v1.md) gives the offsets,
+units and exclusions. No public API or curve evaluation in this slice.
+
+- Reproduced the worksheet digest, 63 ordinary records, nine retained
+  cases, three chains and 2058 shorter limits before implementation.
+  The [generator](../../tests/check_temperature_vectors.py) and
+  [caller](../../tests/test_temperature.cpp) now exercise all 72
+  standalone records. Chain execution is pending.
+- Repeated the focused GCC 15.1.0 builds above with both Rtd37.cpp
+  and Thermistor38.cpp and workflow warnings as errors. Default and
+  x87 passed all 28 thermocouple, 39 RTD and five thermistor images.
+  For 38 all five retained writes and four fresh writes matched at
+  332 bits in 42 bytes with the high nibble preserved. Verified
+  signed zero, subnormals, maximum finite magnitudes and exclusions.
+  Fresh positive infinity, negative infinity and NaN failed at
+  bits 152, 184 and 216 respectively.
+- Checked all 332 shorter read and write limits, read offsets and
+  unchanged destinations. Rejected −201 °C, 262143 Ω, R0 of 1 Ω,
+  zero self-heating and a mapping override in sizing and encoding.
+  Omitting 38 kept the original 258 bits from bit 74.
+- CMake includes the new source. Both package lists matched each
+  other at 116 paths. Git whitespace and
+  `python scripts/check_promptset.py --next` passed. The wrapper owns inventory against Git,
+  repository checks, native tests, commit and synchronization.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_temperature.cpp",
-    "sha256": "7ca78e4888c2fbbdb44988fcf733138942d7bb1922eb0d6945b3e24710e59710"
+    "sha256": "fa1c2106eae3bc65dfbbc408f0b5b69e8481866d6972ee1d98d37b7e91300722"
   }
 }
 ~~~
@@ -211,7 +255,8 @@ calibration, release or conformance claim.
 
 ## Next action
 
-Continue phase b with Template 38 and add all three chains to the caller.
+Continue phase b with the typed Template 38 API using CelsiusRange,
+its example and public tests. Add all three chains to the caller.
 Check omitted second bodies and retained prefixes. Add all three
 installed selections to the consumer matrix, update its evidence
 pins and retest. Keep the three manifest
