@@ -186,11 +186,11 @@ stale results after replacement.
 Keep the ROM CRC separate from data integrity. Ordinary Read Memory returns
 no payload CRC on [DS2431 Rev 16, pp. 12 and 21](https://www.analog.com/media/en/technical-documentation/data-sheets/DS2431.pdf#page=21)
 or [original DS24B33 Rev 6, pp. 12–13 and 22](https://www.analog.com/media/en/technical-documentation/data-sheets/DS24B33.pdf#page=22).
-Apply the planned driver's [read evidence rules](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/prompts/EVIDENCE.md#read-integrity-and-preservation)
+Apply the pinned driver's [read evidence rules](https://github.com/janhavelka/OneWireEEPROM/blob/3085b322077fffb498471c98f0ff61a98af99f34/docs/prompts/EVIDENCE.md#read-integrity-and-preservation)
 to preservation, equal-data skips, verification and reconciliation.
 The adapter compares two fresh complete captures under one lease and
 checks the selected target's participation, route, binding epoch and
-both generations for each. The [binding epoch](https://github.com/janhavelka/OneWireEEPROM/blob/9c7181de8ba2a983463f076a66a08de6aea36f49/docs/prompts/8_session-lifecycle.md)
+both generations for each. The [binding epoch](https://github.com/janhavelka/OneWireEEPROM/blob/3085b322077fffb498471c98f0ff61a98af99f34/docs/prompts/8_session-lifecycle.md)
 identifies the active bus binding. Replacing the backend invalidates
 it. A wire reset clears selection only. A bus presence pulse or a second
 copy of a cached reply cannot establish those facts. Keep conflicting captures

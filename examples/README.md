@@ -563,8 +563,9 @@ target_link_libraries(client PRIVATE TEDS::onewire)
 ```
 
 Include `<TEDS/onewire/Reader.h>`. Hold one port lease across both reads.
-Use separate buffers and check `ReadStatus::Ok` before mapping the capture.
-Retire prior DS24B33 staging even on failure. See the
+Discard prior DS24B33 staging before calling `capture`. Even an interrupted
+read can replace the scratchpad contents. Use separate buffers and check
+`ReadStatus::Ok` before mapping the capture. See the
 [owner and grant contract](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#ordinary-memory-reader).
 Core-only applications can omit the driver and request just
 `find_package(TEDS CONFIG REQUIRED)`.

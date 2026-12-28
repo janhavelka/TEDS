@@ -4,12 +4,79 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | a447f8a6bd77a67a8632d36f6423d149e67d6e50 |
+| Revision | fcdd0d3b6243b6885294f5157a6906bcc8bb3d53 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Ordinary reader audit, phase c, 2026-12-28
+
+**All four local checks passed at `fcdd0d3b`.** The [independent reviews](#ordinary-reader-review-phase-c-2026-12-28)
+led to documentation corrections. The reader remains limited to host
+simulation with DS2431 A2+ and original DS24B33. Clean acceptance of
+the corrected checkpoint is pending.
+
+The wrapper verified main equal to origin/main at 03:22:56. The title
+and ten paths match request `20261228-030703`. Native receipt
+`20261228-032216-native-58748` passed 8/8 including 43/43 Release tests
+on the edits over `a447f8a6` with `clean_source=false`.
+
+Rebuilt the [scope and handoffs](#scope-after-stage-40) from the 77
+prompts and reports. Both proposed blocks matched phase b byte for byte.
+Checked all 28 requirement assignments, 37 subjects, 22 nested references,
+50 results in 36 files, 39 exclusions, eight descriptor digests and 186
+claims. All 94 published sensor rows matched their pinned and current
+fixtures. The eleven verified portions of blocked stages remain separate.
+The [stage 40](prompt_40.md) adapter, client and reader tests still
+match `ea347de9`. No alternative prerequisite applies.
+
+Repeated the [input checks](#reader-inputs-and-independent-replay)
+including all 14 base imprints, cited 2004 locators, 16 comparison paths
+and 65 driver files. The same permissions and exclusions apply.
+All 33 provider tests passed. Rechecked the five failed ESP logs at
+Transport.cpp:566 and the [earlier core links](#distribution-retest).
+No new target result. The failed reader builds remain open.
+
+Repeated the [reader commands](#reader-and-consumer-checks) with the
+same tools and flags. GCC passed 18/18. LLVM-MinGW passed 9/9 each on
+i686 Release and x86-64 Debug with ASan and UBSan. Four i686 processes
+initially failed to load with `0xc000007b`. Putting `i686-w64-mingw32/bin`
+before the 64-bit runtime on PATH fixed the unchanged binaries.
+All eight vector scripts and the 184 ID and 972 body cut checks passed.
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. RAM, file, owner and driver agreed at 64, 73 and 74 bits. The installed library localized all 10,240 single-bit faults without publishing or modifying the destination. |
+| [edition-verdict](prompt_55.md) | PASS. Projection and inspector tests plus 4,396 sensor and calibration calls and 782 user calls on the unpacked inspector. Reproduced 3,232 edition refusals, 341 checksum failures and 452 exact exports. |
+| [packaging](prompt_56.md) | PASS. Trials `c466da26` and `a1f2bf85` passed 18 clients with the provider and 15 without, including version, map and symbol checks. Missing, mismatched and modified providers were rejected. |
+| [consumer-handoff](prompt_60.md) | PASS. Four prefix comparisons and four mapping diagnostics agreed. Replacement invalidated late results. The remote receiver linked independently. The 64-byte port example remains separate from the full-chip tests. |
+
+#### Reader archive comparison
+
+Verified the three [phase b digests](#reader-package-trials). All 96
+host members matched the unpacked checkout trial at `fcdd0d3b`. The
+license, three example CMakeLists.txt files and the consumer platformio.ini
+used CRLF in the checkout where Git stores LF.
+All other bytes matched Git. Nine host examples passed with tests off.
+The build had no Python rule.
+
+Repeated the [package trials](#reader-package-trials) with the corrections
+over `fcdd0d3b`. All 96 members and archive rejection tests passed per
+format. Only CHANGELOG.md and examples/README.md changed in each format.
+Host and PlatformIO bytes agreed. Only the verified serialization of
+idf_component.yml differed in the component. Used managed PlatformIO
+and the IDF Python environment directly. The isolated PlatformIO native
+client passed. Native trials `28ff6282` and `418233e6` repeated both
+matrices and all three provider refusals. Version generation in check
+mode and Doxygen 1.13.2 with redirected output passed.
+
+| Local archive with guide corrections | SHA-256 |
+| --- | --- |
+| Host | `a8209961576bed75af532082f74c033c7bd0dd0f57214754c1085b7ba22535c4` |
+| PlatformIO Core 6.1.19 | `b5887df30a93f8e1bb9448f56c02f43c2e181c9aa91b62ce0e854226cfefa08c` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `dfafc30f9a7e27512bb4c696156cc4a0c78004fa712f09d87a86d5fc27987b48` |
 
 ### Ordinary reader audit, phase b, 2026-12-28
 
@@ -3135,6 +3202,45 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Ordinary reader review, phase c, 2026-12-28
+
+Two fresh read-only reviewers worked in parallel on `a447f8a6..fcdd0d3b`.
+
+- **Sources and requirements.** The reviewer independently packed the
+  prefix and 294-bit bridge and checked reserved selectors and page
+  sums. Reproduced the [fault sweep](#reader-inputs-and-independent-replay).
+  Confirmed the staging warning against the pinned Driver.h and
+  `interrupted()` in the provider's test_ds24b33_read.cpp. Corrected
+  the [change log](../../CHANGELOG.md) and [example](../../examples/README.md#installed-ordinary-memory-reader)
+  to discard DS24B33 staging **before** capture. Checked both references
+  in the [read contract](../consumer-integration.md#identity-and-write-safety)
+  and replaced comparison-only links with the reviewed driver pin.
+- **Implementation and callers.** Confirmed the outdated fixture claim
+  against the [ledger](../prompts/PROGRESS.md#external-inputs), reports
+  19–21 and all three calibration vector scripts. Corrected the
+  [peer guide](../peer-api.md#what-remains-beyond-the-prefix). Broader
+  pairing, published calibration handoffs and editor exchange remain open.
+
+Built and ran the corrected installed example and repeated the consumer
+reviewer's replay with the [reader fixture](../../tests/test_onewire_read.cpp).
+Use the [synthetic Template 33 page](../../tests/test_reader.cpp) at
+address zero, then zero pages with byte 0 set to 256 minus the page
+index and byte 31 set to that index. At a 13-byte limit the two profiles
+used 10 and 40 reads per pass. The three bit cuts and ISO refusal on
+retained bytes added no traffic. Cancel at `j * events(13) + firstRx`
+for each zero-based chunk across both passes on fresh trials. All 100
+cancellations preserved the prior capture and released the reservation.
+All 80 DS24B33 trials lost prior staging. The [54 additional probes](#ordinary-reader-review-phase-b-2026-12-28)
+also passed. The adapter's only driver operation was read. The driver
+object still linked write code.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the full
+diff. Git whitespace checks passed. `python scripts/check_promptset.py --next`
+validated 77 stages and selected 67. No production change or new fixture
+claim. Remote CI is deferred
+to promptset end. Stage 61 has no run to refresh. Independent editors,
+hardware, product adoption and release remain unverified.
+
 ### Ordinary reader review, phase b, 2026-12-28
 
 Two independent read-only reviewers worked in parallel at `a447f8a6`
@@ -4587,11 +4693,12 @@ do not cover every such input.
 
 ## Next action
 
-Review the [phase b changes](#ordinary-reader-audit-phase-b-2026-12-28)
-on the synchronized commit with two new parallel reviewers. Rebuild
-the scope and handoffs, rerun the four checks and compare unpacked
-members before clean acceptance. Keep 40 blocked until a reviewed
-provider builds on both ESP compiler families. Follow its
+Verify the wrapper commit and synchronization for the [phase c changes](#ordinary-reader-audit-phase-c-2026-12-28).
+Require clean acceptance on that commit. Rebuild the audit scope and
+handoffs, repeat the four local checks and compare unpacked members
+with the [corrected archives](#reader-archive-comparison) before closure.
+Keep 40 blocked until a reviewed provider builds on both ESP compiler
+families. Follow its
 [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
 61 open for remote CI at promptset end. No release or product approval.
 

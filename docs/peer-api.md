@@ -108,7 +108,11 @@ bridge record. It reports configuration, physical and electrical ranges,
 impedance, excitation, calibration metadata and the original bit view.
 An unsupported second body prevents a complete decode. Keep the input
 for diagnosis. The [sensor audit](reports/prompt_18.md) checks partial
-inspection separately. Calibration templates still need independent vectors.
+inspection separately. Independent worksheets cover the [calibration table](reports/prompt_19.md),
+[polynomial](reports/prompt_20.md) and [frequency response](reports/prompt_21.md)
+in isolation and after Template 30. Published handoffs, [broader sensor
+pairing](prompts/22_audit-calibration.md) and independent editor exchange
+remain open.
 Only the application decides whether calibration fits the measurement chain.
 
 Today `writeUnsigned`, `encodeBasicRaw` and `encodePagedImage` operate on
