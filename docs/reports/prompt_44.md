@@ -4,29 +4,72 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | ea347de9bb63f577e4f52ae3d2cf5d4fc119dee8 |
+| Revision | d31fb7e32c1dbe8c64a74c32c336c775ac448fa2 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Ordinary reads, phase c, 2026-12-28
+
+**Cancellation preserved the prior capture after two successful reads
+on each profile.** Reviewed the six paths in `ea347de9..d31fb7e3`.
+The title and paths match request `20261228-012208`. The wrapper verified
+main and origin/main at the revision above. Receipt
+`20261228-013642-native-63064` passed 8/8 checks including 43 Release
+tests on the phase b edits over `ea347de9`. Phase d acceptance is pending.
+
+The local result below covers the working [replay](../../tests/test_storage_routes.cpp)
+and [fixture clarification](../../tests/README.md#optional-region-contract)
+over `d31fb7e3`. No production code changed.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "997c74f9a4d1a746f5ba4af4c209877f0c5773a909afb7cb96e78d0a4164a5fd"}
+}
+~~~
+
+Rechecked [the subjects](#current-subjects), all five producer portions,
+the three clean acceptance receipts and the [2004 locators](#sources-and-fixtures).
+The draft scope passed `check_audit` for the four unchanged report
+digests, nine exclusions and both test references. Rechecked
+the 16 peer paths and licenses. OneWireEEPROM local upstream advanced
+to `b3db81e3`. The same three documents differ from the comparison pin.
+Verified all 65 provider files again at `3085b322` before testing.
+
+Repeated [the focused commands](#reproduction) after the fixture fix,
+reusing the provider and four optional builds in `44b-012208`. Used
+`44c-015203` for the isolated inspector, archive and disposable probes.
+
+- **storage-contract PASS.** Provider 8/8, reader 10/10, region 3/3,
+  i686 5/5 and x86-64 ASan/UBSan 5/5. The bridge worksheet passed all
+  414 combinations, limits and invalid cases. Independently split the
+  worked bytes at bits 64, 66 and 74 and recomputed 01/FF, 7F and
+  C4/39/6F. Flipping bit zero at each of 640 physical byte positions
+  in Python identified just the affected page. All 40 register and page
+  flips broke the combined sum.
+- **raw-inspector PASS.** Verified 96 host archive members. Built from
+  the 90 files outside adapters and passed the CLI suite, 71 file cases
+  and 27 draft-refusal checks. Ran all five external clients, including
+  the 220 installed region failures. Matched 18, 20 and 20 installed
+  headers against core, region and reader sources. Ninja and nm confirmed
+  [the isolation results](#results-on-the-working-changes). Doxygen,
+  the host runner and the generated version check passed.
+
+Whitespace checks passed. `python scripts/check_promptset.py --next`
+validated 77 stages and selected 44.
+
 ### Ordinary reads, phase b, 2026-12-28
 
 **Both host profiles passed the same storage replay.** The working
 [test](../../tests/test_storage_routes.cpp), [registration](../../CMakeLists.txt)
 and [fixture notes](../../tests/README.md#optional-region-contract)
-extend `audit-storage` over the revision above. No production code changed.
+extend `audit-storage` over `ea347de9bb63f577e4f52ae3d2cf5d4fc119dee8`.
 The wrapper synchronized that revision with origin/main. The 28 paths
 match request `20261227-192203`. Receipt `20261227-194609-native-60832`
 passed 8/8 including 43 Release tests on stage 40 edits over `daa0b49a`.
 It does not cover this replay.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "e476275f813ddbd0ccf65dbe74311b01be0801de2ef386f8db2b1ab665137a15"}
-}
-~~~
 
 #### Current subjects
 
@@ -353,6 +396,33 @@ describe the independent page construction.
 
 ## Review
 
+### Ordinary reader reviews, phase c, 2026-12-28
+
+Two concurrent read-only reviewers checked the source expectations
+and integrated behavior at `ea347de9..d31fb7e3`. Both found the prior
+capture assigned known erasure to key 1 or 2. Confirmed in
+[device](../../tests/RegionOwner.h) and [the region test](../../tests/test_region.cpp).
+Kept the opposite geometry and selected synthetic key 3 for that
+capture. Both driver profiles still report unknown erasure. The replay
+now checks both original driver results for a successful, full,
+targeted acquisition before checking the cancelled call's old view.
+
+The consumer reviewer also identified missing binding and length
+assertions outside cancellation in the [stage 40 suite](../../tests/test_onewire_read.cpp).
+In a disposable copy, set the prior length to 64 and require that
+length and the original empty binding on every failure. The suite
+passed, including all 1,800 count and error combinations. Repeating
+the phase b failure-only assignments to source and length separately
+made both this copy and the replay exit 1. Dropping the first diagnostic
+on failure also failed the replay. The fake-owner byte 31 omission
+and 73-bit file omission still failed. These probes cannot establish
+delivery by a backend that reports bytes it never supplied.
+
+Two fresh parallel reviewers rechecked the working fix against the
+source and consumer contracts. Neither found a further material issue.
+Reread [44](../prompts/44_audit-storage.md) against the full changes.
+No producer evidence was invalidated.
+
 ### Ordinary reader reviews, phase b, 2026-12-28
 
 Two concurrent read-only reviewers checked `ea347de9`. The source
@@ -432,9 +502,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Verify the wrapper's checked commit and sync. Independently review
-the integrated changes in phase c and repeat the focused tests.
-Reserve acceptance and the current audit scope block for phase d.
+In phase d verify the wrapper's checked commit, sync and clean acceptance
+receipt. Repeat the focused checks on that revision and regenerate the
+audit scope before closing the review of available storage paths.
 
 ### Remaining evidence
 
@@ -448,7 +518,7 @@ failure cases and the common replay.
 | 73 | Exact historical draft revisions and independent draft records. Replay ambiguous layouts under explicit selection. |
 | 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
-| 40 | Checked the five [stage 40 build logs](prompt_40.md#target-builds). Transport.cpp:566 mixes unsigned int and uint32_t in std::max. The expression remains at local upstream `106a07b5`. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
+| 40 | Checked the five [stage 40 build logs](prompt_40.md#target-builds). Transport.cpp:566 mixes unsigned int and uint32_t in std::max. The expression remains at local upstream `b3db81e3`. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
 | 41, 42, 69 | Stage 33 edited branch and independent mixed vectors for planning. Require 40 and same-pin `driver-write` for execution, plus 31 for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
 
 Repeat file and CLI suites on POSIX for symlinks and file-size limits.

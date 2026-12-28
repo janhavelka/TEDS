@@ -95,8 +95,10 @@ The raw capture and exact file export must still include the damaged byte.
 
 Selecting the [ordinary reader](#ordinary-driver-reads) also runs these
 same four dumps through the pinned driver in `teds_storage_routes`.
-Cancel after the second full stream and check that a synthetic prior
-capture of the other size retains its binding, view, blank state and bytes.
+Cancel after the second full stream and check both targeted read results.
+The prior capture uses key 3 and the opposite size. Its binding, view,
+blank state and bytes must survive. Both driver profiles keep unknown
+erased values.
 Clear both scratch buffers and issue a new request. Compare both
 acquisitions, the mapped payload, source capacity and failure offsets
 with the saved dump. Only the two driver tests link the test transport.

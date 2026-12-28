@@ -95,6 +95,7 @@ bool readDriver(bool large, Bytes pages, Buffer first, Buffer second, Capture& r
     // A prior image with the opposite geometry makes even a length-only
     // publication visible. Its erased value is known to the synthetic owner.
     auto other = device(!large);
+    other.chip = 3; // Only the invented profile has a known erased byte.
     other.erasedKnown = true;
     other.erased = 0xFF;
     std::array<std::uint8_t, 512> old{};
@@ -104,6 +105,10 @@ bool readDriver(bool large, Bytes pages, Buffer first, Buffer second, Capture& r
     auto capture = prior;
     REQUIRE(reader.capture(limits, first, second, capture, trace) == ReadStatus::Cancelled);
     REQUIRE(owner.cancelled && !upstream.lease && (large ? big.frames : small.frames) == 2);
+    for (const auto& read : trace.last) {
+        REQUIRE(read && read->status().ok() && read->result.validPrefix == pages.size &&
+                read->origin == ow::ReadOrigin::Targeted && read->acquisitions == 1);
+    }
     REQUIRE(capture.source.matches(prior.source) &&
             capture.blank == prior.blank && capture.bytes.data == prior.bytes.data &&
             capture.bytes.size == prior.bytes.size && old == saved);
