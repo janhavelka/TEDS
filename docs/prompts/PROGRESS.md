@@ -256,6 +256,15 @@ Stage 26 is complete for local logical records. Stage 67 remains open.
 Remote CI is deferred to promptset end. Target builds, editor exchange,
 hardware and release qualification remain open.
 
+On 2026-12-28 the [stage 67 local review](../reports/prompt_67.md#seven-sensor-audit-phase-b-2026-12-28)
+at `9d35b62d` included 38 subjects, 38 exclusions and 216 handoffs.
+All four checks passed. The [parallel reviews](../reports/prompt_67.md#seven-sensor-review-phase-b-2026-12-28)
+confirmed the new field boundaries and found incomplete example
+instructions and stale counts. With the corrections, all three local
+archives passed with 105 files each. The native matrices passed 17
+clients without a driver and 20 with the provider. Phase c review and
+clean acceptance remain pending. Remote CI is deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -355,6 +364,11 @@ the 65-file export and all 33 provider tests. Fixture scopes are unchanged.
 [Stage 67 acceptance](../reports/prompt_67.md#ordinary-reader-acceptance-phase-d-2026-12-28)
 at `b0530197` confirmed the same internal access, locators, driver bytes
 and 33 passing provider tests. No new fixture or hardware claim.
+On 2026-12-28 at `9d35b62d` the [seven sensor replay](../reports/prompt_67.md#displacement-and-strain-replay)
+reconfirmed internal access to all 14 base editions. Rechecked IEEE
+1451.4-2004 Tables A.11–12, A.5 pp. 223–227 and B.3.2 pp. 256–262.
+Reproduced the 105 stage 26 images, the same driver export and all
+33 provider tests. Fixture scope and redistribution limits are unchanged.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.

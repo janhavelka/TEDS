@@ -40,9 +40,9 @@ is pending.
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
-record traversal, host consumers and simulated storage. The five
+record traversal, host consumers and simulated storage. The seven
 [sensor examples](examples/README.md) measure, write and read complete
-single-sensor records for IDs 30, 31, 32, 33 and 39. The [table](examples/README.md#calibration-table)
+single-sensor records for IDs 30–35 and 39. The [table](examples/README.md#calibration-table)
 and [polynomial](examples/README.md#polynomial-calibration) examples use
 isolated records. Local read and write checks passed in both electrical
 and physical domains for Templates 40 and 41. The [frequency response
@@ -174,7 +174,7 @@ remain open.
   `UnsupportedContent`, `Malformed` and `LimitExceeded`.
 - Add internal Descriptor v1 and DecodedResult v1 with bounded sizing,
   inspection, decode and body encoding. Tests cover synthetic layouts
-  and the five reviewed sensor definitions.
+  and the seven reviewed sensor definitions.
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
   for the register and page checksum. Reject empty checksum verification
   and overlapping multi-page transforms. Empty checksum generation returns zero.

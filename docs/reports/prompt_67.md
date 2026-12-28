@@ -4,16 +4,181 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | b05301975afefc2fd2bcc84525335845d45249b1 |
+| Revision | 9d35b62d4692ae5fcd4387e300286e11aad6608c |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-28 for [stage 26](prompt_26.md) and the expanded
-[stage 4 register checks](prompt_4.md). The dated audit results below
-apply to the earlier scope only.
+### Seven sensor audit, phase b, 2026-12-28
+
+**All four local checks passed.** The tested subset now includes
+IEEE 1451.4-2004 Templates 30–35 and 39 in both directions. The two
+new installed clients select independent definitions. The raw inspector
+still stops before each body. This review covers host behavior and
+local packages. Integrated review and clean acceptance remain pending.
+Remote CI is deferred to promptset end. All release gates remain open.
+
+The wrapper verified main equal to origin/main at 05:27:40. The title
+and three paths match request `20261228-051439`. Documentation receipt
+`20261228-052319-docs-2464` passed 7/7 over `f5a9d6bc`. The [stage 26
+acceptance](../prompts/PROGRESS.md) passed 9/9 with 46 Release tests
+at `f5a9d6bc` only. The closure changed three evidence files.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_displacement_strain.cpp", "sha256": "accf6580feb4dde9c8a2785f804ffb0980c598c6c4d559ea11e7c37747128252"}
+}
+~~~
+
+#### Scope after stage 26
+
+Rebuilt the proposed [scope and handoffs](index.md#audit-scope) outside
+the checkout from the 77 [prompts](../prompts/SEQUENCE.json), their
+[outputs](../prompts/HANDOFFS.md), all 28 [requirements](../prompts/FULL_COVERAGE.md)
+and current reports. No alternative prerequisite applies.
+`check_promptset.check_audit` and `check_evidence` passed.
+
+- **38 subjects.** Compared with the [last accepted scope](https://github.com/janhavelka/TEDS/blob/9c75d3f9efc1546ab19d87c380ed402ff6fc7d6f/docs/reports/prompt_67.md#accepted-reader-scope),
+  [26](prompt_26.md) joined and only [4](prompt_4.md) changed. All
+  subject revisions are ancestors and their prompts match. Checked
+  22 nested references and 50 passing results in 36 files. Eleven
+  results use later tests. Only the [register regression](../../tests/test_repository.py)
+  changed among those eleven since the previous verdict. Stage 40
+  still records its base, with the test delivered at `ea347de9`.
+- **216 handoffs.** Matched original and current fixture bytes and
+  both directions per branch. The [first three sensors](#sensor-branch-and-field-checks)
+  retain 50 rows at `f019370f`, [32 and 39](#resistance-and-divider-evidence)
+  retain 44 at `d09e40fd` and [34 and 35](prompt_26.md#template-handoffs)
+  add 122 at `ae0e172a`. All ten descriptor digests matched.
+  The [register](../../data/evidence.json) has 306 claims across 45
+  coverage entries, including 216 members, 23 regressions, three builds,
+  four exclusions and 60 gaps.
+- **Eleven verified portions of blocked stages.** Keep host and target
+  evidence for each of 19–21 separate. [Calibration](#field-and-array-checks)
+  has ten unpublished handoffs and limited internal pairing with 30.
+  Stage 24 covers six pinned sources and isolated user bodies, pending
+  human review. Stage 35 covers raw dumps and logical images. Stage 40
+  covers ordinary reads on the provider's fake bus.
+- **38 exclusions.** Stages 22, 27–34, 36–38, 41–42, 45–53,
+  58–59, 61–66, 68–73 and 77 have no reported portions. Only 74–76 of
+  68–77 contribute. IDs 25–29, 36–38 and 43, general editing, named
+  containers and [other editions](prompt_55.md#edition-and-profile-exclusions)
+  remain open. No common topic has a codec. No independent editor,
+  physical campaign or [product approval](../consumer-integration.md#port-snapshot-readiness).
+
+#### Displacement and strain replay
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 base editions,
+including the IEEE 1451.4-2004 imprint. Rechecked 5.1.1–2, 6.2.2,
+6.3.1, 6.5.1, 7.2.2, 7.4.4, 7.4.5.4, Tables A.1, A.7–12 and A.17–20,
+A.5 pp. 223–227 and B.3.2 pp. 256–262. IEEE 21451-001-2017 and
+applicable corrections remain unverified. Keep publication text private.
+The [worksheet](inputs/displacement-strain-v1.md) is original MIT
+synthetic evidence. It supplies no installation or measurement.
+
+Read the [105 images](../../tests/fixtures/displacement-strain-v1.json)
+as little-endian integers independently of the library.
+For the 102 single records checked the five Basic slices, selector at
+64, ID at 66, controls and three closing bits. Checked both IDs and
+closure in all three chains. Rebuilt the branch keys from the travel,
+gauge and bridge lists, crossing each with both directions.
+
+| Selection | Independent checks on sample fields | Bits through closure |
+| --- | --- | ---: |
+| 34 compact, five travel units | Travel at 74, binary32 endpoints −12.5 and 33.25 at 77 and 109. Precision 0 at 141. Codes 985 and 1023 give −0.015 and 0.023 V/V. | 286 |
+| 34 Single, same units | Precision 1 selects two 32-bit ratios, −0.125 and 0.25 V/V. Both precisions give 2000, 401 and 3999 Hz from the three 12-bit codes starting 22 bits after the ratios. | 328 |
+| 35, gauges 0–16 × quarter, half and full | Strain codes 7925 and 8123, output codes 7977 and 8041. Gauge at 130, offset 490250 at 157, area 45 in seven bits at 205, bridge at 212 and impedance 2967 at 214. | 306 |
+
+Metadata starts at 229, 271 and 249 respectively. The samples give
+day 9555, Chr5 codes 26/0/1, interval 366 and location 1325. Separate
+offset cases give 500000 for zero and 1048575 for absent. Under
+[D093](../decisions.md) the A.5 list gives full bridge code 2.
+Code 3 and gauge codes 17–31 stay unknown. Undefined travel prevents
+traversal. Neither retained nor invalid cases add fresh write claims.
+
+All nine `python -B tests/check_*_vectors.py` scripts passed. The
+[caller](../../tests/test_displacement_strain.cpp) checked 78 ordinary,
+18 retention-only, six invalid and three chained records, including
+920 shorter limits, unchanged destinations and omitted definitions.
+The generated input matched the stage 26 acceptance replay byte for byte.
+Repeated the [user worksheet](inputs/tdl-branches-v1.md) radix checks
+at 184 ID and 972 body cuts.
+
+#### Seven sensor consumer checks
+
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md) and
+four MIT licenses. AT21CS11 `2cdf531c` and TMP1x2 `9cd8afe8` matched
+their pins. TMP11x `892a93e6` differed on all four paths and
+OneWireEEPROM `b3db81e3` on all three documents. Verified all 65 files
+of the separate [driver export](#driver-read-input) against `3085b322`.
+All 33 provider tests passed. Retain the MIT notices.
+
+Repeated the [reader commands](#reader-and-consumer-checks) on Windows
+with Python 3.12.10, CMake 4.0.1 and Ninja 1.12.1. Add targets
+`teds_motion_tests` and `teds_mixed_tests` and alternatives
+`displacement_strain|mixed_audit` to the test filter. GCC 15.1.0
+Release passed 20/20. The same nine reader checks as before plus
+these two passed 11/11 each with LLVM-MinGW 23.1.8 i686 Release
+(four-byte size check) and x86-64 Debug with workflow ASan and UBSan.
+The first i686 run missed the runtime DLL. Verified the imports,
+prepended the i686 toolchain runtime directory to PATH and reran all
+eleven unchanged. Host runner regressions, version generation in check
+mode and Doxygen 1.13.2 with redirected output passed.
+
+| Required check | Reproduction at `9d35b62d` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. [RAM, file, owner and simulated driver](../../tests/test_storage_routes.cpp) agreed at 64, 73 and 74 bits. Cancellation after both reads preserved the prior capture. Repeated the [single-bit sweep](#reader-inputs-and-independent-replay) against the unpacked core. All 10,240 faults identified the page, withheld the view and preserved the destination. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Projection, [inspection](../../tests/test_inspector.py) and the unpacked CLI preserved opaque tails. Added 105 images to the [157 earlier cases](#consumer-checks-for-five-sensors). All 524 logical and paged inspections stopped at 74. Cuts at 73 failed at 66. Ten other tags gave 5,240 refusals. All 524 exports matched. Flipping bits 74–79 preserved 262 logical prefixes. Final-page damage gave 262 checksum failures. Repeated the separate 782 user calls with the 14-bit stop. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. [Archive negatives](../../tests/test_distribution.py), installed version, symbol and map checks passed. The reader refused a missing provider, wrong revision and altered export. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. [Four port prefixes and four failure diagnostics](../../tests/test_port.py) matched. Replacement invalidated late results. The remote receiver used copied observations. The 64-byte port demo leaves full-chip integration open. |
+
+#### Seven sensor package trials
+
+Repacked the three [local distributions](#reader-package-trials) with
+the guide and change log edits over `9d35b62d`. All 105 regular members
+passed per archive. Compared with the earlier 96, each definition adds
+two headers, a source and an example. The ninth addition is
+[MotionFields.h](../../src/MotionFields.h). Host and PlatformIO bytes
+matched. Only the verified serialization of idf_component.yml differed
+in the component. Repeated the initial PlatformIO 6.2.0 trial with
+managed 6.1.19. Used the IDF Python environment directly for packing.
+The isolated PlatformIO native client and eleven unpacked host examples
+passed. The tests-off build had no Python rule.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `9733c2d8c724fff32782f8f54ed4f32b47e2c6543c393aaa8fa5130f0de983e5` |
+| PlatformIO Core 6.1.19 | `8a7969dc72b8471f5a4a85c72ca4737663b4c3629ab0bdd685e093290d19e864` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `5cecf512bad135b26e43ff288bf7f9210b03be09e3cee8519acec4720b820f89` |
+
+The [installed matrix](../../tests/consumers.cmake) passed 17 clients
+without a driver (`f7923d1d`) and 20 with the provider (`0fe62792`).
+Rechecked the [stage 1 substitutions](../architecture.md#what-changes-together).
+
+- Logical input uses Prefix, BasicTEDS and BitStream. Captured pages
+  add ReadSource and StorageImage. Switching to an application register
+  changes the offline mapper. Changing edition needs no new read.
+  Disabled and remote clients omit both libraries.
+- The region client adds the Region object. Switching between DS2431 A2+ and original
+  DS24B33 changes profile and extent. The [installed reader example](../../examples/README.md#installed-ordinary-memory-reader)
+  ran with one capture and one driver read definition. The adapter
+  imports only planMemory, resolveProfile, romCrcValid and Driver::read
+  from the provider. Its driver object also contains Driver::write.
+- Changing sensor selects one definition with BasicIdentity, BasicTEDS,
+  BitStream, Descriptor, Scalar, ScalarBinding, Sections and SelectorBinding.
+  Both new APIs use [SingleRecord](../../src/SensorRecord.h).
+  No copied parser, duplicate production table, physical reader or
+  hidden driver dependency appeared in the typed clients.
+
+Rechecked the [historical symbols](#distribution-retest) for 16 IDF
+links and Arduino S3 and the five [reader failure logs](prompt_40.md#target-builds).
+The provider still has the conflicting `std::max` types at Transport.cpp:566.
+No new target build. The local packages establish no candidate or
+target result for 34 or 35.
+
+### Historical results through the ordinary reader
 
 ### Ordinary reader acceptance, phase d, 2026-12-28
 
@@ -3268,6 +3433,40 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Seven sensor review, phase b, 2026-12-28
+
+Two independent read-only reviewers worked in parallel on clean
+`9d35b62d` before the documentation edits.
+
+- **Sources and requirements.** Reverse packing with decimal logarithms,
+  binary32 words and calendar arithmetic reproduced all 61 ordinary
+  branch samples. The reviewer confirmed D093, the 122 new rows and
+  both descriptor digests. The [independent extraction](#displacement-and-strain-replay)
+  agreed on 401 Hz, seven-bit area, bridge order and closure boundaries.
+  No codec or register correction was needed.
+- **Implementation and callers.** The reviewer found stale inventory
+  counts and incomplete instructions for linear travel and an absent
+  offset. Reproduced exit 4 in each modified example. Single precision
+  with 36-byte buffers returned 2. Updated the [guide](../../examples/README.md#displacement-and-strain)
+  and compiled the three variants against the fresh installation.
+  Compact and Single both gave 5 mm (0.005 m) at 286 and 328 bits.
+  The 306-bit gauge example printed an excluded offset without reading
+  its value. Checked the maps, corrected the [package counts](../tooling-plan.md#archive-boundary),
+  [architecture](../architecture.md#bound-records), [change log](../../CHANGELOG.md),
+  [standards map](../standards-map.md), [scope](../teds-scope.md)
+  and [conformance limits](../standards-and-conformance.md).
+
+Repeated `tests/test_repository.py`'s `check_inventories` on a disposable
+snapshot. Also changed one file at a time in the actual register inputs
+there. Appending a newline to the shared caller or worksheet checker
+invalidated exactly the 122 new claims. Changing either host example
+invalidated only the host consumer build. Restoring the inputs passed.
+The [stage 4](prompt_4.md) digest matches the revised regression.
+Reread [67](../prompts/67_final-independent-audit.md) against the full
+diff. The initial checker run identified the missing local result for
+the partial audit. Added the verified caller digest above. No stage 61
+remote result exists to refresh.
+
 ### Ordinary reader review, phase d, 2026-12-28
 
 Two fresh read-only reviewers worked in parallel on `a447f8a6..b0530197`,
@@ -4790,17 +4989,12 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local tested subset review with the current producer
-reports and both new host selections. Rebuild the scope and handoffs
-from the actual evidence. Keep remote CI deferred to promptset end.
-
-### Previous handoff after the reader audit
-
-The wrapper owns the documentation commit and synchronization.
-`python scripts/check_promptset.py --next` validated all 77 stages and
-found no eligible candidate. The 45 unresolved stages include the six
-blocked subjects above. Resume when the required inputs change. Reopen
-this review when deliveries or their evidence change. Keep 40 blocked
+The wrapper owns the checked documentation commit and synchronization.
+In phase c review the full diff from `9d35b62d` and repeat the four
+local checks on the committed guide and packages. Rebuild the 38
+subject references and 216 handoffs from the producers. Reserve the
+machine-readable blocks for closure after clean acceptance in phase d.
+Repeat the review on changed inputs. Keep 40 blocked
 until a reviewed provider builds on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
 61 open for remote CI at promptset end.
@@ -4819,8 +5013,8 @@ Recheck affected consumers in producer order. Use
   Template 40 inputs and retested the expanded [stage 4](prompt_4.md)
   inventory regression on 2026-12-27. The current review includes both
   domains and the updated stage 4 digest. Stage 10 identity and the
-  selected 30, 31, 32, 33 and 39 record paths now work. Stages 26–29
-  still need independent fixtures for 34–35, 36–38, 25/26/43 and
+  selected 30–35 and 39 record paths now work. Stages 27–29
+  still need independent fixtures for 36–38, 25/26/43 and
   27–29 respectively. Recheck 43, 54, 55,
   57 and 60 when binding semantic fields, including warnings, exact
   handoffs and raw-only builds. Recheck

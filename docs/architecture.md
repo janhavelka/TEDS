@@ -239,11 +239,14 @@ use mock definitions. Stage 76 connects the descriptor runtime.
 are the internal body interface. The [generic](../tests/test_descriptor.cpp)
 and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
 [Template 30](templates.md#voltage-output-sensor),
-[Template 33](templates.md#bridge-sensor), [Template 31](templates.md#current-loop-sensor)
-and [Templates 32 and 39](templates.md#resistance-and-divider)
+[Template 33](templates.md#bridge-sensor), [Template 31](templates.md#current-loop-sensor),
+[Templates 32 and 39](templates.md#resistance-and-divider)
+and [Templates 34 and 35](templates.md#displacement-and-strain)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
-They share the [physical unit index and fields](../src/SensorFields.h).
+They reuse [sensor field definitions](../src/SensorFields.h).
+Templates 34 and 35 share [response, excitation and calibration fields](../src/MotionFields.h).
+The travel selector belongs to 34. Gauge and bridge choices belong to 35.
 For the 19-bit bridge and 20-bit divider ranges, the binding converts
 integral nV/V to V/V before comparing rounding distances. On x87 it
 checks the division residual to avoid rounding the quotient twice.

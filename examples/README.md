@@ -41,13 +41,19 @@ cmake --build build --config Release --target teds_transformer_example teds_stra
 
 The [rotary transformer](host/transformer.cpp) stores degrees and a
 compact V/V span. Its 286-bit record includes Basic and closure.
-To describe linear travel, assign `LinearTravel{LinearUnit::Millimetre, -5, 5}`
-to `sensor.travel`. Use a 41-byte buffer for Single output precision.
+To try linear travel, assign `LinearTravel{LinearUnit::Millimetre, -5, 5}`
+to `sensor.travel`. Read it back with `std::get_if<LinearTravel>(&v.travel)`
+and change the SI label from `rad` to `m`. The maximum is 5 mm (0.005 m).
+For `TransformerRatio::Precision::Single`, increase **both** `scratch`
+and `image` to 41 bytes. The record then uses 328 bits.
 
 The [strain gauge](host/strain.cpp) uses 306 bits. A stored zero offset
 remains present. Calling `sensor.offset.reset()` requests an excluded
-offset in the same slot. The gauge factor is quantized. No code here
-applies a correction or establishes how the sensor is wired.
+offset in the same slot. To test that case, change the last failure
+condition from `!v.offset` to `v.offset`. Replace `offset %g V/V` with
+`offset excluded` and remove the final `*v.offset` argument from
+`printf`. The gauge factor is quantized. No code here applies a
+correction or establishes how the sensor is wired.
 
 ## Resistance and divider
 
@@ -281,7 +287,7 @@ using a result. If replacing those checks with exhaustive switches, include
 `UnsupportedFormat` and `NonFinite` for scalar conversions, plus
 `UnsupportedContent`, `Malformed` and `LimitExceeded` for section
 inspection. The firmware and port examples use raw prefixes. Only the
-five host sensor examples above decode complete sensor records.
+seven host sensor examples above decode complete sensor records.
 
 ## Port snapshots
 
