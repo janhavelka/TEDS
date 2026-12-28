@@ -214,9 +214,11 @@ the prior capture. [Clean acceptance](../reports/prompt_44.md#ordinary-reads-pha
 passed 9/9 at `d5ddf249`. Stage 44 covers the available host paths.
 [Stage 56](../reports/prompt_56.md#ordinary-reader-phase-b-2026-12-28)
 passed 15 native clients without the driver and 18 with the reader
-options on edits over `722cb534`. Independent review of the committed
-changes and acceptance remain. Stage 67 awaits the packaging and storage
-refresh. Remote CI remains deferred to promptset end.
+options on edits over `722cb534`. The [phase c review](../reports/prompt_56.md#ordinary-reader-phase-c-2026-12-28)
+repeated both runs at `0f19ff14` and corrected the 96-file inventory
+and tested revision in the build evidence. Clean acceptance remains.
+Stage 67 awaits the packaging and storage refresh. Remote CI remains
+deferred to promptset end.
 
 ## External inputs
 
@@ -301,7 +303,9 @@ files and the provider tests on 2026-12-27. The host binding passed.
 On 2026-12-28 the [native package review](../reports/prompt_56.md#ordinary-reader-phase-b-2026-12-28)
 verified the same export against 65 Git blobs and passed 33 provider tests.
 Internal access to IEEE 1451.4-2004 was rechecked for 5.1.2, 6.2.2,
-6.3.1, 7.2.2 and Table A.1. The existing fixture scopes are unchanged.
+6.3.1, 7.2.2 and Table A.1. The [phase c retest](../reports/prompt_56.md#ordinary-reader-phase-c-2026-12-28)
+at `0f19ff14` reconfirmed the same access, export and 33 passing driver
+tests. The existing fixture scopes are unchanged.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.

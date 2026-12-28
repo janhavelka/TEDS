@@ -4,17 +4,50 @@
 | --- | --- |
 | Stage | 56 |
 | Status | PARTIAL |
-| Revision | 722cb53494d1714c1d21cf86c7a67793f3d3f20b |
+| Revision | 0f19ff144d23f76aff171403b6bba3364463d792 |
 | Outputs | `consumer-packaging` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Ordinary reader, phase c, 2026-12-28
+
+The wrapper verified main equal to origin/main at `0f19ff14`. Its nine
+paths matched request `20261228-022203`. Receipt
+`20261228-023605-native-61076` passed 8/8 including 43/43 Release tests
+on the working changes over `722cb534`. Clean acceptance is pending.
+
+Repeated the [native commands](#native-results) on `0f19ff14` with the
+same tools and flags. Rechecked the [stage 8](prompt_8.md) replay and raw
+source differences, all 16 comparison paths, four licenses and the 65
+driver files against the [pins below](#inputs). The local upstream
+differences and the stage 40 report digest still match. PyMuPDF 1.27.2.2
+confirmed internal access to IEEE 1451.4-2004 and the cited locators
+on pp. 11, 16, 18–19, 24 and 126. Corrections remain unverified.
+
+- PASS. Both manifests and the standalone host archive matched an
+  independent count from tracked paths. All 96 regular members matched
+  checkout bytes. The 27 archive refusals passed. Local archive SHA-256
+  `8d50a004afd74c17db58befa970a2e3ceb9b39e8b8e9c7da9f02108f6a5a76a8`.
+- PASS. Trial `30873e68` covered four installations, 21 version and
+  selection probes, 18 clients with link checks and all three expected
+  provider refusals. The separate source client ran from the unpacked
+  archive with one definition each of `Reader::capture` and `Driver::read`.
+  Trial `77cf31d0` repeated the [driver-free command](#host-results)
+  with checkout includes in `-I`, `CPATH` and `CXXFLAGS` and the provider
+  build in `TEDS_DIR` and `CMAKE_PREFIX_PATH`. All 15 clients passed.
+- PASS. The focused run passed 10/10 and the separate [driver build](prompt_67.md#driver-read-input)
+  with all targets passed 33/33. Rechecked the 94 sensor handoffs
+  against their fixture bytes at the recorded revisions and both directions
+  of the five example branches. Calibration examples remain local only.
+  Version generation in check mode and Doxygen 1.13.2 passed. The rendered
+  reader contract covers ownership, deadlines and preservation on failure.
+
 ### Ordinary reader, phase b, 2026-12-28
 
 **Native packaging passed with and without the reviewed driver.**
-Results cover the working changes over the listed base. The wrapper
+Results cover the working changes over `722cb53494d1714c1d21cf86c7a67793f3d3f20b`. The wrapper
 verified main equal to origin/main there. The three stage 44 closure
 paths match request `20261228-020320`. Receipt
 `20261228-021322-docs-66464` passed 7/7 over `d5ddf249`.
@@ -291,6 +324,30 @@ matched and `check_inventories` passed in a disposable tracked copy.
 
 ## Review
 
+### Phase c, 2026-12-28
+
+Two independent read-only reviews ran in parallel on `722cb534..0f19ff14`.
+Reread [prompt 56](../prompts/56_consumer-packaging.md) against the full
+diff and reproduced both findings.
+
+- The consumer review checked isolation, calls and link maps. The
+  [native build claim](../../data/evidence.json) cited the base, which
+  lacks the installed reader and driver-only probes. Compared the listed
+  inputs and CTest registration, pinned the tested commit and refreshed
+  only that digest. All 186 claims validated. Reverting the revision in
+  memory invalidated only `native-consumer-builds`.
+- The packaging review checked inventory, archive negatives, CI registration
+  and producer evidence. The [tooling guide](../tooling-plan.md#archive-boundary)
+  still counted 93 files. Added the three reader paths to the count and
+  documented the installed exports. Checked all six adapter names against
+  the manifest and the reader imports against the installation log.
+
+Phase c changed only documentation and evidence. Stage 40 remains blocked
+on ESP. Its host evidence stays in prose until the producer qualifies for
+[adapter references](index.md#packaged-adapters).
+
+### Phase b, 2026-12-28
+
 Two parallel read-only reviews of the working changes over `722cb534`
 checked installation and isolation, API calls and link exclusions.
 Both identified a linked source directory risk in the provider copy.
@@ -299,8 +356,7 @@ link. Windows denied link creation. On hosts permitting it, adding the
 extra source could have changed the input. The matrix now copies individual
 files into new directories. The junction test left the input untouched.
 A fresh independent review checked all ten source files and the isolated
-sentinel. The full 18-client retest passed. Phase c still needs to
-review the integrated commit.
+sentinel. The full 18-client retest passed.
 
 ### Earlier review
 
@@ -345,8 +401,8 @@ prompt. No further source change was needed.
 
 ## Next action
 
-Verify the wrapper's checked commit and synchronization. Review the
-whole diff in phase c and repeat the native matrix before acceptance.
+Verify the phase c commit, synchronization and clean local acceptance
+receipt in phase d. Repeat the provider-enabled matrix separately.
 Retest on any new adapter or driver revision and bind qualifying reports.
 Stage 71 owns SDK distributions. Remote CI is deferred to promptset
 end. Firmware adoption, hardware, editor exchange and release remain open.

@@ -52,7 +52,9 @@ does not change a single-configuration generator's build type.
   [inspector command tests](../tests/test_inspector.py) and the
   [consumer matrix](../tests/consumers.cmake). Enabling the adapter adds
   [region faults](../tests/test_region.cpp) and, on native builds,
-  [storage replay](../tests/test_storage_routes.cpp). Each program
+  [storage replay](../tests/test_storage_routes.cpp). Selecting the reviewed
+  driver also adds [reader tests](../tests/test_onewire_read.cpp) and
+  [provider checks](../tests/onewire_provider.cmake). Each program
   reports failures through its exit status even with Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
   and runs each from the checkout. [Repository validation](../scripts/check_repository.py)
@@ -114,6 +116,11 @@ configuration-specific import, `TEDSNumericVersion.cmake` and the configured
 [package](../cmake/TEDSConfig.cmake.in) and [version](../cmake/TEDSConfigVersion.cmake.in)
 files under `<libdir>/cmake/TEDS`. It installs the static library, the
 manifest's public headers and `<datadir>/licenses/TEDS/LICENSE`.
+Reader builds also install `TEDSReaderTargets.cmake`, its configuration-specific
+import and `Provider.cmake`. Request `COMPONENTS onewire` after adding the
+[reviewed driver](consumer-integration.md#build-selection) to load that target.
+The installed core remains usable without the driver.
+
 The matrix installs from a dirty tree with local headers and private notes
 and from the verified host archive. It checks every installed header path
 and byte against the component list, compares the license and relocates
@@ -130,7 +137,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 93 paths including five sensor APIs, three calibration APIs
+D055 selects 96 paths including five sensor APIs, three calibration APIs
 and their examples.
 [`package_inventory`](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
@@ -144,7 +151,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | Public headers under include/TEDS/ | 18 |
 | Portable sources (19) and internal headers (19) under src/ | 38 |
 | Consumer, host, ESP-IDF and port examples including their guide | 25 |
-| Under adapters/onewire/ — CMakeLists.txt, include/TEDS/onewire/Region.h and src/Region.cpp | 3 |
+| Under `adapters/onewire/` — `CMakeLists.txt`, `cmake/Provider.cmake`, `include/TEDS/onewire/Region.h`, `include/TEDS/onewire/Reader.h`, `src/Region.cpp` and `src/Reader.cpp` | 6 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
 local headers and generated builds outside all archives. The [distribution test](../tests/test_distribution.py)

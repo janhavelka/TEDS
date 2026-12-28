@@ -4687,12 +4687,12 @@
         "input": "Dirty checkout and host archive with four provider modes, logical projection, region, five sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
         "expected": "Fifteen independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
-        "revision": "722cb53494d1714c1d21cf86c7a67793f3d3f20b",
+        "revision": "0f19ff144d23f76aff171403b6bba3364463d792",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "a2037c88631ce76bc871658df3659cced9727f54459fcf7d1e714d976dee3134"
+      "review_sha256": "a2cb7563afefe14dd1a4e4f39045024d3710ef4f64483ae52cc11fb0f4c639c5"
     },
     {
       "edition": "project",
