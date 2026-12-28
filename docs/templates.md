@@ -17,7 +17,8 @@ in both domains. [Stage 19](reports/prompt_19.md) and [stage 20](reports/prompt_
 each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-acceptance)
 verified [frequency response](#frequency-response) locally in both
 directions. Its two handoffs are pending. [Displacement and strain](#displacement-and-strain)
-passed independent review and await local acceptance. The remaining nine IDs are planned.
+have [verified read and write branches](reports/prompt_26.md#template-handoffs).
+The remaining nine IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -363,7 +364,7 @@ or [Strain35](../include/TEDS/Strain35.h) record. Each call handles
 Basic, one section and closure. The [worksheet notes](reports/inputs/displacement-strain-v1.md)
 give all field offsets, roles, units, limits and interpretation of
 Tables A.11–12 and A.5 pp. 223–227. See [stage 26](reports/prompt_26.md)
-for local checks and remaining acceptance work.
+for the tested revision and limits of the local checks.
 
 | Record | Body bits | Through closure |
 | --- | ---: | ---: |

@@ -147,8 +147,16 @@
       "annex_a_min_bits": 217,
       "annex_a_max_bits": 259,
       "review_focus": "Three distance and two angle units, compact or Single V/V, AC RMS and 1 Hz steps (D093).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_26.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_26.md",
+      "implementation": [
+        "src/Transformer34.cpp",
+        "src/Transformer34.h",
+        "include/TEDS/Transformer34.h",
+        "src/MotionFields.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 35,
@@ -159,8 +167,16 @@
       "annex_a_min_bits": 237,
       "annex_a_max_bits": 237,
       "review_focus": "Strain and signal ratios, 17 gauge choices, seven-bit ID area and three bridge ordinals. Preserve unknown codes (D093).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_26.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_26.md",
+      "implementation": [
+        "src/Strain35.cpp",
+        "src/Strain35.h",
+        "include/TEDS/Strain35.h",
+        "src/MotionFields.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 36,
