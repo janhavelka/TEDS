@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -271,6 +271,13 @@ matched phase b. Clarified which register claims have coverage entries.
 Phase d needs clean acceptance of the synchronized checkpoint.
 Remote CI remains deferred to promptset end.
 
+On 2026-12-28 [stage 67 acceptance](../reports/prompt_67.md#seven-sensor-acceptance-phase-d-2026-12-28)
+passed 9/9 at `6d432839`, including 46 Release tests. The local review
+covers 38 subjects and 216 published sensor handoffs. Both independent
+reviews and all four checks passed. The 38 excluded stages and the
+unfinished portions of six subjects remain open. Remote CI is deferred
+to promptset end. No release or downstream approval follows.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -379,6 +386,11 @@ At `1baac408` the [phase c review](../reports/prompt_67.md#seven-sensor-checks-p
 reconfirmed internal access to IEEE 1451.4-2004 and the same A.11–12,
 A.5 and B.3.2 page ranges. Corrections remain unverified. The pinned
 driver export matched and all 33 provider tests passed again.
+At `6d432839` on 2026-12-28 the [acceptance review](../reports/prompt_67.md#accepted-seven-sensor-scope)
+reconfirmed internal access to 14 base editions and the same IEEE
+1451.4-2004 locators. All 65 provider files and 33 tests matched the
+reviewed input. No change to fixture scope or redistribution rights.
+Corrections remain unverified.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.
