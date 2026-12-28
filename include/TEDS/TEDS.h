@@ -16,6 +16,7 @@
 #include "TEDS/Divider39.h"
 #include "TEDS/Transformer34.h"
 #include "TEDS/Strain35.h"
+#include "TEDS/Thermocouple36.h"
 #include "TEDS/StorageImage.h"
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"

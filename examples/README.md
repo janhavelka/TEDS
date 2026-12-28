@@ -29,6 +29,21 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Thermocouple
+
+With `TEDS_BUILD_EXAMPLES=ON`, run the [Type K example](host/thermocouple.cpp).
+
+~~~sh
+cmake --build build --config Release --target teds_thermocouple_example
+./build/teds_thermocouple_example
+~~~
+
+The synthetic record uses 190 bits in 24 bytes. Its −55 to 910 °C
+limits and −0.004 to 0.037 V outputs are independent example fields.
+`ColdJunction::External` leaves compensation to the reader. Choose
+`ColdJunction::SensorZeroC` only for a sensor supplying that reference.
+Neither choice evaluates a curve.
+
 ## Displacement and strain
 
 With `TEDS_BUILD_EXAMPLES=ON`, build and run each sensor independently.

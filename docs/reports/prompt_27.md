@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | 7b6da3eb0e342a847297ec1a8ad6cdfbfe9d88e0 |
+| Revision | 96c07bfaf800279054d608739cf3f498489e9956 |
 | Outputs | `temperature-36-38` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -13,9 +13,9 @@
 
 ### Phase b, 2026-12-28
 
-The revision identifies the synchronized input commit. Focused results
-below cover working edits over it. Group checks and acceptance remain
-open. The wrapper's 46 native tests on `369039cf` predate these edits.
+The first body checks covered working edits over `7b6da3eb`. Group
+checks and acceptance remain open. The wrapper's 46 native tests on
+`369039cf` predate these edits.
 Both repository and prompt checks passed at the base and selected 27.
 
 The only prerequisite is [14](prompt_14.md#schema-and-runtime-verdict).
@@ -66,12 +66,53 @@ build included the workflow conversion warnings.
   paths before indexing. The wrapper owns the temporary inventory check,
   native build, CTest, commit and synchronization.
 
+### Thermocouple API
+
+On 2026-12-28 the wrapper confirmed main and origin/main at `96c07bfa`.
+Receipt `20261228-064319-native-50100` passed inventory, repository and
+47 native tests on the preceding body edits over `7b6da3eb`. The two
+previously untracked package paths passed that inventory. Both checkers
+passed again at `96c07bfa`. The following focused checks apply to
+working API changes over that revision.
+
+Rechecked the base edition and locators above with PyMuPDF 1.27.2.2,
+including the type order and Tables B.9–10. Reproduced the same
+worksheet totals before adding the [public API](../../include/TEDS/Thermocouple36.h).
+The API uses the [single-record binding](../../src/SensorRecord.h).
+Separate Celsius and voltage ranges prevent swapping quantities. Both
+enumerations start unspecified so a fresh request must select the curve
+and reference. The body still assigns signal and mapping.
+
+- Regenerated `temperature.inc` with the [worksheet checker](../../tests/check_temperature_vectors.py).
+  Repeated both GCC builds above with the workflow warning flags.
+  Public reads checked all 28 images. Fresh requests matched 21 images
+  and rejected seven unknown types at bit 110. Measurement and encoding
+  rejected an unspecified junction at 114. Verified all 190 short read and
+  write limits, wrong edition, overlapping scratch, nonfinite requests,
+  both voltage bounds and ties on either side of zero.
+- For each of 126 adjacent voltage pairs, form the exact rational mean
+  of the binary64 endpoints. Test its nearest double and both adjacent
+  doubles. Compare exact distances, breaking ties by even code. A
+  temporary Python Fraction calculation and public writer probe agreed
+  at bit 96 for all 378 inputs on SSE and x87.
+- Built the core sources as individual GCC objects and archived them
+  with `ar rcs`. The [standalone example](../../examples/host/thermocouple.cpp)
+  printed Type K, external reference, −55 to 910 °C and 190 bits.
+  Its GNU link map included only 36 among template objects. Registered
+  the example in CMake and added it and the header to both manifests.
+  Doxygen 1.13.2 passed with [tests/Doxyfile](../../tests/Doxyfile)
+  and output redirected to the build directory.
+- `python -B scripts/check_repository.py` passed on a disposable snapshot
+  containing both new paths. Both manifests matched 109 package files.
+  Git whitespace and `python scripts/check_promptset.py --next` passed.
+  The wrapper's native checks and synchronization for this slice are pending.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_temperature.cpp",
-    "sha256": "9bc19b48f139fc26bf9e8f958ccc04f0803aaadf0172638efae02599aabf8f05"
+    "sha256": "d0b0df918736aaebbd2f8dc16d0bfb7285fec15f2622dba57afc13b114f9c58a"
   }
 }
 ~~~
@@ -86,9 +127,9 @@ calibration, release or conformance claim.
 
 ## Next action
 
-Continue phase b. Add typed quantity and reference checks for 36,
-then implement 37 and 38 through the same binding. Extend the caller
+Continue phase b with 37 and 38 through the same binding. Extend the caller
 to every layout and chain, including omitted definitions and exceptional
-values. Retest consumers and package selection. Keep the three manifest
+values. Add all three installed selections to the consumer matrix,
+update its evidence pins and retest. Keep the three manifest
 entries planned until each member has both directions, coverage pins
 and verified handoffs. No member is published by this checkpoint.

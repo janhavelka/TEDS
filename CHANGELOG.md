@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added a [thermocouple example](examples/README.md#thermocouple) and
+measure, encode and decode calls for IEEE 1451.4-2004 Template 36.
+They preserve the reference choice and expose temperature in degrees
+Celsius and output in volts. Application code owns compensation.
+
 Added [transformer and strain gauge examples](examples/README.md#displacement-and-strain)
 and separate read, measure and write APIs for IEEE 1451.4-2004 Templates
 34 and 35. Unknown fixed-width gauge choices survive inspection and exact

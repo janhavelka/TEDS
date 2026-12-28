@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MIT
+#include "TEDS/TEDS.h"
 #include "Thermocouple36.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <iterator>
+#include <type_traits>
 
 namespace {
 using namespace teds;
@@ -19,11 +22,15 @@ struct Vector {
     Image bytes;
     unsigned raw[14];
     double real[6]; // Celsius, mV, ohms, seconds
+    ThermocoupleVoltage volts;
+    const char* initials;
 };
 constexpr Vector vectors[]{
 #include "temperature.inc"
 };
 static_assert(std::size(vectors) == 28);
+static_assert(!std::is_assignable_v<CelsiusRange&, ThermocoupleVoltage>);
+static_assert(!std::is_assignable_v<ColdJunction&, ThermocoupleType>);
 constexpr unsigned starts[]{0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 103, 110, 114, 115, 127,
                             133, 149, 154, 159, 164, 176, 187, 189, 190};
 
@@ -117,8 +124,129 @@ void thermocouple(const Vector& row) {
     image.back() &= 0x3f;
     CHECK(image == row.bytes);
 }
+Buffer buffer(Image& bytes) { return {bytes.data(), bytes.size()}; }
+Bits view(const Image& bytes, unsigned limit = 190) { return {{bytes.data(), bytes.size()}, limit}; }
+
+void reject(const Thermocouple36Values& v, std::size_t offset, Status expected = Status::OutOfRange) {
+    std::size_t bits = 17;
+    const auto size = measureThermocouple36(edition, basic, v, bits);
+    CHECK(size.status == expected && size.bitOffset == offset && bits == 17);
+    Image temp{}, bytes{};
+    bytes.fill(0xa5);
+    const auto before = bytes;
+    const auto write = encodeThermocouple36(edition, basic, v, buffer(temp), buffer(bytes), 190);
+    CHECK(write.status == expected && write.bitOffset == offset && write.index == size.index);
+    CHECK(bytes == before);
+}
+
+void project(const Vector& row) {
+    using Type = ThermocoupleType;
+    constexpr Type types[]{Type::B, Type::E, Type::J, Type::K, Type::N,
+                           Type::R, Type::S, Type::T, Type::Other};
+    Thermocouple36Values v{};
+    v.type = row.raw[4] < std::size(types) ? types[row.raw[4]] : static_cast<Type>(row.raw[4]);
+    v.junction = row.raw[5] ? ColdJunction::SensorZeroC : ColdJunction::External;
+    if (row.raw[0] != 2047) v.temperature.minimum = row.real[0];
+    if (row.raw[1] != 2047) v.temperature.maximum = row.real[1];
+    v.output = row.volts;
+    if (row.raw[6] != 4095) v.impedanceOhms = row.real[4];
+    if (row.raw[7] != 63) v.responseSeconds = row.real[5];
+    if (row.raw[8] != 65535) v.calibrationDay = row.raw[8];
+    std::memcpy(v.initials, row.initials, 3);
+    if (row.raw[12] != 4095) v.intervalDays = row.raw[12];
+    if (row.raw[13] != 2047) v.location = row.raw[13];
+
+    Thermocouple36Record out{};
+    auto image = row.bytes;
+    image.back() |= 0xc0;
+    CHECK(decodeThermocouple36(edition, view(image), out).status == Status::Ok);
+    CHECK(out.basic.versionLetter == 'T' && out.basic.raw.serialNumber == basic.serialNumber);
+    CHECK(out.bodyBits == 113 && out.requiredBits == 190 && out.original.validBits == 190);
+    CHECK(out.original.bytes.data == image.data() && std::strcmp(out.physicalUnit, "\302\260C") == 0);
+    const auto& got = out.values;
+    CHECK(got.type == v.type && got.junction == v.junction);
+    CHECK(got.temperature.minimum == v.temperature.minimum && got.temperature.maximum == v.temperature.maximum);
+    CHECK(got.output.minimum == v.output.minimum && got.output.maximum == v.output.maximum);
+    CHECK(got.calibrationDay == v.calibrationDay && std::memcmp(got.initials, v.initials, 3) == 0);
+    CHECK(got.intervalDays == v.intervalDays && got.location == v.location);
+    auto geometric = [](std::optional<double> actual, std::optional<double> expected) {
+        CHECK(bool(actual) == bool(expected));
+        if (expected) CHECK(std::abs(*actual - *expected) <= 1e-10 * *expected);
+    };
+    geometric(got.impedanceOhms, v.impedanceOhms);
+    geometric(got.responseSeconds, v.responseSeconds);
+    if (row.raw[4] > 8) {
+        reject(v, 110);
+        return;
+    }
+
+    std::size_t bits{};
+    CHECK(measureThermocouple36(edition, basic, v, bits).status == Status::Ok && bits == 190);
+    Image temp{}, bytes{};
+    bytes.fill(0xff);
+    CHECK(encodeThermocouple36(edition, basic, v, buffer(temp), buffer(bytes), bits).status == Status::Ok);
+    CHECK(bytes == image);
+    if (&row != vectors) return;
+    CHECK(measureThermocouple36(Edition::Unspecified, basic, v, bits).status == Status::UnsupportedEdition);
+    CHECK(encodeThermocouple36(Edition::Unspecified, basic, v, buffer(temp), buffer(bytes), bits).status
+          == Status::UnsupportedEdition);
+    CHECK(decodeThermocouple36(Edition::Unspecified, view(image), out).status == Status::UnsupportedEdition);
+    const Buffer alias{reinterpret_cast<std::uint8_t*>(&v), sizeof v};
+    CHECK(encodeThermocouple36(edition, basic, v, alias, buffer(bytes), bits).status == Status::InvalidArgument);
+    CHECK(bytes == image && bits == 190);
+    bytes.fill(0xa5);
+    const auto before = bytes;
+    out.requiredBits = 17;
+    for (unsigned limit = 0; limit < 190; ++limit) {
+        const auto read = decodeThermocouple36(edition, view(image, limit), out);
+        const auto stop = std::upper_bound(std::begin(starts), std::end(starts), limit)[-1];
+        CHECK(read.status == Status::Truncated && read.bitOffset == stop && out.requiredBits == 17);
+        CHECK(encodeThermocouple36(edition, basic, v, buffer(temp), buffer(bytes), limit).status
+              == Status::BufferTooSmall && bytes == before);
+    }
+}
+
+void boundaries() {
+    Thermocouple36Values v{};
+    reject(v, 110);
+    v.type = ThermocoupleType::K;
+    reject(v, 114);
+    v.junction = ColdJunction::External;
+    v.temperature.minimum = -274;
+    reject(v, 74);
+    v.temperature.minimum = -0.5;
+    v.temperature.maximum = 1774;
+    reject(v, 85);
+    v.temperature.maximum = 0.5;
+    v.output.minimum = std::nextafter(-0.025, -1.);
+    reject(v, 96);
+    v.output.minimum = -0.0005;
+    v.output.maximum = std::nextafter(0.101, 1.);
+    reject(v, 103);
+    v.output.maximum = INFINITY;
+    reject(v, 103, Status::NonFinite);
+    v.impedanceOhms = NAN;
+    v.output.maximum = 0.0005;
+    reject(v, 115, Status::NonFinite);
+    v.impedanceOhms.reset();
+    // Code 25 is zero mV and 273 is zero Celsius. Both are odd.
+    for (bool inward : {false, true}) {
+        if (inward) v.output = {std::nextafter(-0.0005, 0.), std::nextafter(0.0005, 0.)};
+        Image temp{}, bytes{};
+        Thermocouple36Record out{};
+        CHECK(encodeThermocouple36(edition, basic, v, buffer(temp), buffer(bytes), 190).status == Status::Ok);
+        CHECK(decodeThermocouple36(edition, view(bytes), out).status == Status::Ok);
+        CHECK(out.values.temperature.minimum == -1 && out.values.temperature.maximum == 1);
+        CHECK(out.values.output.minimum == (inward ? 0 : -0.001));
+        CHECK(out.values.output.maximum == (inward ? 0 : 0.001));
+    }
+}
 } // namespace
 
 int main() {
-    for (const auto& row : vectors) thermocouple(row);
+    for (const auto& row : vectors) {
+        thermocouple(row);
+        project(row);
+    }
+    boundaries();
 }

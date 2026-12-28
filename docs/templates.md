@@ -18,7 +18,9 @@ each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-accepta
 verified [frequency response](#frequency-response) locally in both
 directions. Its two handoffs are pending. [Displacement and strain](#displacement-and-strain)
 have [verified read and write branches](reports/prompt_26.md#template-handoffs).
-The remaining nine IDs are planned.
+The [thermocouple](#thermocouple) has focused local tests and awaits
+group review. Its manifest entry remains planned pending verified
+handoffs. Eight other IDs await implementation.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -356,6 +358,28 @@ from the final user area. Keep the original for unchanged export. The
 offline calls use fixed stack storage for 116 scratch entries, with
 20 occurrences, two paths and two sections on decode. See the
 [measured cost](../examples/README.md#bridge-load-cell) before target use.
+
+## Thermocouple
+
+Use [Thermocouple36](../include/TEDS/Thermocouple36.h) with
+`Ieee1451_4_2004`. Basic, selector and ID take 74 bits, the body 113
+and closure three. The [worksheet](reports/inputs/temperature-36-38-v1.md)
+gives the offsets for Table A.13 and A.5 pp. 227–228. The
+[example](../examples/README.md#thermocouple) measures before writing.
+
+Specify `CelsiusRange` in whole-degree steps and `ThermocoupleVoltage`
+in volts. The codec rounds in those units to nearest, ties to even
+codes. The listing gives −273 to 1773 °C and −0.025 to 0.101 V in
+0.001 V steps (D026, D094). These limits describe representation.
+The application decides whether the endpoints suit the curve.
+
+Choose B, E, J, K, N, R, S, T or Other and select `ColdJunction::External`
+or `ColdJunction::SensorZeroC` (B.3.4 Tables B.9–10). The latter records
+a zero Celsius reference supplied by the sensor. No conversion or
+compensation runs here. Unspecified selections, unknown type codes and
+nonfinite requests fail before writing. Empty numeric optionals request
+all ones. Decoding preserves type codes 9–15 and subsequent fields.
+Keep the borrowed original for exact export, including user data.
 
 ## Displacement and strain
 

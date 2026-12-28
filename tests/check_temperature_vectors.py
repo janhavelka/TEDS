@@ -35,8 +35,9 @@ def thermocouple(sheet, row):
     values = [float(Decimal(pair[1] or '0') * scale)
               for pair, scale in zip((low, high, left, right, impedance, delay),
                                      (1, 1, 1000, 1000, 1, 1))]
-    return '    {' + ','.join('{' + ','.join(map(str, items)) + '}'
-                              for items in (image, raw, values)) + '},'
+    columns = ','.join('{' + ','.join(map(str, items)) + '}' for items in (image, raw, values))
+    volts = ','.join(pair[1] or 'std::nullopt' for pair in (left, right))
+    return f'    {{{columns},{{{volts}}},"{initials[1]}"}},'
 
 
 def main():

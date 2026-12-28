@@ -240,8 +240,9 @@ are the internal body interface. The [generic](../tests/test_descriptor.cpp)
 and [bound](../tests/test_runtime_binding.cpp) catalogues are test inputs.
 [Template 30](templates.md#voltage-output-sensor),
 [Template 33](templates.md#bridge-sensor), [Template 31](templates.md#current-loop-sensor),
-[Templates 32 and 39](templates.md#resistance-and-divider)
-and [Templates 34 and 35](templates.md#displacement-and-strain)
+[Templates 32 and 39](templates.md#resistance-and-divider),
+[Templates 34 and 35](templates.md#displacement-and-strain)
+and [Template 36](templates.md#thermocouple)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
 They reuse [sensor field definitions](../src/SensorFields.h).
