@@ -43,7 +43,12 @@ struct ThermistorVector {
     double real[12]; // temperatures, resistance limits, R0, A/B/C, response, currents, heating
     const char* initials;
 };
+struct Chain {
+    unsigned first, second, split, bits;
+    std::array<std::uint8_t, 74> bytes;
+};
 #include "temperature.inc"
+static_assert(std::size(chains) == 3);
 static_assert(std::size(vectors) == 28);
 static_assert(std::size(rtdVectors) == 39);
 static_assert(std::size(thermistorVectors) == 5);
@@ -60,6 +65,40 @@ constexpr unsigned starts[]{0, 14, 29, 34, 40, 64, 66, 74, 85, 96, 103, 110, 114
 #define CHECK(expr) do { if (!(expr)) { \
     std::fprintf(stderr, "stage 27 line %d: %s\n", __LINE__, #expr); \
     std::abort(); } } while (false)
+
+void omittedFirst(runtime::Record record, d::Workspace work, d::Slots slots,
+                  unsigned id, runtime::Values body) {
+    const d::Descriptor others[]{id == 36 ? rt::definition : tc::definition,
+                                 id == 38 ? rt::definition : th::definition};
+    const auto bits = record.image.validBits;
+    const auto bytes = (bits+7)/8;
+    const selectors::Request request{0, 0, id};
+    for (auto table : {d::Catalogue{}, d::Catalogue{others, 2}}) {
+        record.table = table;
+        selectors::Inspection framing{};
+        d::DecodedResult result{};
+        const auto size = runtime::measure(record, work);
+        CHECK(size.result.status == Status::UnsupportedContent && size.result.bitOffset == 74);
+        CHECK(size.next == 64 && !size.fields && !size.sections && !size.paths);
+        result.complete = true;
+        const auto failure = runtime::decode(record, work, slots, framing, result);
+        CHECK(failure.status == Status::UnsupportedContent && failure.bitOffset == 74);
+        CHECK(result.complete && !result.image.bytes.data);
+        const auto omitted = runtime::inspect(record, work, slots, framing, result);
+        CHECK(omitted.status == Status::UnsupportedContent && omitted.bitOffset == 74);
+        CHECK(framing.reason == selectors::Reason::UnknownBody && !result.complete);
+        CHECK(result.image.bytes.data == record.image.bytes.data && result.image.validBits == bits);
+        CHECK(result.opaque.offset == 74 && result.opaque.bits == bits-74);
+
+        std::array<std::uint8_t, 42> temp{}, destination{};
+        CHECK(bytes <= destination.size());
+        destination.fill(0xa5);
+        const auto before = destination;
+        const auto write = runtime::encode(edition, table, basic, {&request, 1}, {&body, 1},
+            {}, record.limits, work, {temp.data(), bytes}, {destination.data(), bytes}, bits);
+        CHECK(write.status == Status::UnsupportedContent && write.bitOffset == 74 && destination == before);
+    }
+}
 
 void thermocouple(const Vector& row) {
     auto image = row.bytes;
@@ -139,11 +178,7 @@ void thermocouple(const Vector& row) {
         }
         record.image.validBits = 190;
     }
-    record.table = {};
-    const auto omitted = runtime::inspect(record, work, slots, framing, result);
-    CHECK(omitted.status == Status::UnsupportedContent && omitted.bitOffset == 74);
-    CHECK(framing.reason == selectors::Reason::UnknownBody && !result.complete);
-    CHECK(result.image.bytes.data == image.data() && result.opaque.offset == 74 && result.opaque.bits == 116);
+    omittedFirst(record, work, slots, 36, {retained, 14});
     image.back() &= 0x3f;
     CHECK(image == row.bytes);
 }
@@ -386,7 +421,7 @@ Rtd37Values project(const RtdVector& row, Bits input) {
 template<class Row>
 unsigned truncatedAt(const Row& row, unsigned limit) {
     unsigned stop = 0;
-    for (unsigned width : {14, 15, 5, 6, 24, 2, 8}) {
+    for (unsigned width : {14u, 15u, 5u, 6u, 24u, 2u, 8u}) {
         if (stop+width > limit) return stop;
         stop += width;
     }
@@ -548,12 +583,7 @@ void rtd(const RtdVector& row, bool sweep) {
         }
         record.image.validBits = bits;
     }
-    record.table = {};
-    const auto omitted = runtime::inspect(record, work, slots, framing, result);
-    CHECK(omitted.status == Status::UnsupportedContent && omitted.bitOffset == 74);
-    CHECK(framing.reason == selectors::Reason::UnknownBody && !result.complete);
-    CHECK(result.image.bytes.data == image.data() && result.image.validBits == bits);
-    CHECK(result.opaque.offset == 74 && result.opaque.bits == bits-74);
+    omittedFirst(record, work, slots, 37, {retained, n});
 }
 
 double thermistorRequest(unsigned i, unsigned raw, double reference) {
@@ -775,14 +805,100 @@ void thermistor(const ThermistorVector& row) {
         fresh[4] = {5, d::Request::Unsigned, 6};
         write(fresh, bits, Status::Malformed, 132);
     }
-    record.table = {};
-    const auto omitted = runtime::inspect(record, work, slots, framing, result);
-    CHECK(omitted.status == Status::UnsupportedContent && omitted.bitOffset == 74);
-    CHECK(framing.reason == selectors::Reason::UnknownBody && !result.complete);
-    CHECK(result.image.bytes.data == image.data() && result.image.validBits == bits);
-    CHECK(result.opaque.offset == 74 && result.opaque.bits == 258);
+    omittedFirst(record, work, slots, 38, {retained, n});
     image.back() &= 0x0f;
     CHECK(image == row.bytes);
+}
+
+void chain(const Chain& row) {
+    const d::Descriptor all[]{tc::definition, rt::definition, th::definition};
+    const auto bytes = (row.bits+7)/8;
+    auto image = row.bytes;
+    runtime::Record record{edition, {all, 3}, {{image.data(), bytes}, row.bits}, {3, 12}};
+    d::Code scratch[rt::fieldCount]{};
+    const d::Workspace work{{scratch, rt::fieldCount}, 48};
+    d::DecodedSection sections[3]{};
+    d::Occurrence fields[41]{};
+    d::Path paths[2]{};
+    const d::Slots slots{{sections, 3}, {fields, 41}, {paths, 2}};
+    selectors::Inspection framing{};
+    d::DecodedResult result{};
+    const auto size = runtime::measure(record, work);
+    CHECK(size.result.status == Status::Ok && size.next == row.bits && size.sections == 3);
+    CHECK(runtime::decode(record, work, slots, framing, result).status == Status::Ok);
+    CHECK(result.complete && result.sections.size == 3 && result.fields.size == size.fields);
+    CHECK(sections[2].extent.start == row.bits-3 && sections[2].extent.next == row.bits);
+    const selectors::Request requests[]{{0, 0, row.first}, {0, 0, row.second}};
+    d::Value retained[2][19]{};
+    runtime::Values bodies[2]{};
+    unsigned index = 0, prefix = 0;
+    for (unsigned j = 0; j < 2; ++j) {
+        const auto id = j ? row.second : row.first;
+        const auto& extent = sections[j].extent;
+        CHECK(extent.start == (j ? row.split : 64) && extent.body == extent.start+10);
+        CHECK(extent.next == (j ? row.bits-3 : row.split));
+        const unsigned total = id == 36 ? 16 : id == 37 ? 21 : 20;
+        CHECK(index+total <= size.fields && sections[j].definition == &all[id-36]);
+        const auto* f = fields+index;
+        CHECK(f[0].value.raw == (id == 36 ? 0u : 2u));
+        CHECK(f[5].value.raw == (id == 36 ? 4u : id == 37 ? 6u : 5u));
+        if (id == 37) {
+            CHECK(result.paths.size == 2 && paths[0].section == j && paths[1].section == j);
+            CHECK(paths[0].value == 3 && paths[1].value == 7);
+        }
+        auto at = extent.body;
+        unsigned n = 0;
+        for (unsigned i = 0; i < total; ++i) {
+            CHECK(f[i].definition == sections[j].definition && f[i].section == j);
+            if (i == 0 || i == 5) {
+                CHECK(!f[i].width && f[i].offset == d::absent);
+                continue;
+            }
+            CHECK(f[i].width && f[i].offset == at && n < 19);
+            retained[j][n++] = {f[i].field, d::Request::Retained, f[i].value.raw};
+            at += f[i].width;
+        }
+        CHECK(at == extent.next);
+        bodies[j] = {retained[j], n};
+        index += total;
+        if (!j) prefix = index;
+    }
+    CHECK(index == size.fields);
+    decltype(image) staging{}, written{};
+    auto write = [&](unsigned limit) {
+        return runtime::encode(edition, record.table, basic, {requests, 2}, {bodies, 2}, {},
+            record.limits, work, {staging.data(), bytes}, {written.data(), bytes}, limit);
+    };
+    CHECK(write(row.bits).status == Status::Ok && written == row.bytes);
+    written.fill(0xa5);
+    const auto before = written;
+    CHECK(write(row.bits-1).status == Status::BufferTooSmall && written == before);
+
+    // Keep only the first definition. The next selector and ID are still known.
+    record.table = {&all[row.first-36], 1};
+    const auto stop = row.split+10;
+    const auto missing = runtime::measure(record, work);
+    CHECK(missing.result.status == Status::UnsupportedContent && missing.result.bitOffset == stop);
+    CHECK(missing.next == row.split && missing.sections == 1 && missing.fields == prefix);
+    const auto failure = runtime::decode(record, work, slots, framing, result);
+    CHECK(failure.status == Status::UnsupportedContent && failure.bitOffset == stop);
+    CHECK(result.complete && result.sections.size == 3 && result.fields.size == index);
+    std::fill_n(fields, prefix, d::Occurrence{});
+    const auto partial = runtime::inspect(record, work, slots, framing, result);
+    CHECK(partial.status == Status::UnsupportedContent && partial.bitOffset == stop);
+    CHECK(!result.complete && framing.reason == selectors::Reason::UnknownBody);
+    CHECK(result.sections.size == 1 && sections[0].extent.next == row.split);
+    CHECK(result.fields.size == prefix && result.paths.size == (row.first == 37 ? 2u : 0u));
+    for (unsigned i = 0, n = 0; i < prefix; ++i) {
+        CHECK(fields[i].definition == &all[row.first-36] && fields[i].section == 0);
+        if (i == 0 || i == 5) continue;
+        CHECK(fields[i].field == retained[0][n].field && fields[i].value.raw == retained[0][n].raw);
+        ++n;
+    }
+    CHECK(result.image.bytes.data == image.data() && result.image.validBits == row.bits);
+    CHECK(result.opaque.offset == stop && result.opaque.bits == row.bits-stop && image == row.bytes);
+    const auto rejected = write(row.bits);
+    CHECK(rejected.status == Status::UnsupportedContent && rejected.bitOffset == stop && written == before);
 }
 } // namespace
 
@@ -802,6 +918,7 @@ int main() {
     CHECK(cuts == 1536);
     for (const auto& row : thermistorVectors) thermistor(row);
     thermistorBoundaries();
+    for (const auto& row : chains) chain(row);
     Rtd37Values v{};
     reject(v, 120);
     v.r0 = static_cast<RtdFixedR0>(3);

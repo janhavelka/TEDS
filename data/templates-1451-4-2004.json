@@ -186,8 +186,9 @@
       "public_summary_max_bits": 121,
       "annex_a_min_bits": 121,
       "annex_a_max_bits": 121,
-      "review_focus": "Thermocouple types and temperature range",
-      "status": "planned"
+      "review_focus": "Nine thermocouple types and both junction references. Retain unknown codes 9-15 (D094).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_27.md"
     },
     {
       "id": 37,
@@ -197,8 +198,9 @@
       "public_summary_max_bits": 251,
       "annex_a_min_bits": 135,
       "annex_a_max_bits": 251,
-      "review_focus": "RTD types and range",
-      "status": "planned"
+      "review_focus": "Four R0 choices and eight independent RTD curves. Mapping 6, compact or Single stored coefficients (D095).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_27.md"
     },
     {
       "id": 38,
@@ -208,8 +210,9 @@
       "public_summary_max_bits": 263,
       "annex_a_min_bits": 263,
       "annex_a_max_bits": 263,
-      "review_focus": "Temperature/resistance characterization",
-      "status": "planned"
+      "review_focus": "Thermistor mapping 5, R0 from 10 ohms, Steinhart-Hart Singles and self-heating in watts per degree Celsius (D096).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_27.md"
     },
     {
       "id": 39,

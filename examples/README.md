@@ -330,7 +330,7 @@ using a result. If replacing those checks with exhaustive switches, include
 `UnsupportedFormat` and `NonFinite` for scalar conversions, plus
 `UnsupportedContent`, `Malformed` and `LimitExceeded` for section
 inspection. The firmware and port examples use raw prefixes. Only the
-seven host sensor examples above decode complete sensor records.
+ten host sensor examples above decode complete sensor records.
 
 ## Port snapshots
 

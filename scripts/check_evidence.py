@@ -39,6 +39,7 @@ TEMPLATE_GENERATORS = {
     "tests/test_polynomial_41.cpp": "tests/check_polynomial_vectors.py",
     "tests/test_resistance_divider.cpp": "tests/check_resistance_divider_vectors.py",
     "tests/test_displacement_strain.cpp": "tests/check_displacement_strain_vectors.py",
+    "tests/test_temperature.cpp": "tests/check_temperature_vectors.py",
     "tests/test_voltage_30.cpp": "tests/check_voltage_vectors.py",
 }
 # Each build starts with its test entry and includes the client it exercises.
@@ -51,6 +52,8 @@ BUILD_INPUTS = {
                                "examples/host/bridge.cpp", "examples/host/current_loop.cpp",
                                "examples/host/resistance.cpp", "examples/host/divider.cpp",
                                "examples/host/transformer.cpp", "examples/host/strain.cpp",
+                               "examples/host/thermocouple.cpp", "examples/host/rtd.cpp",
+                               "examples/host/thermistor.cpp",
                                "examples/host/voltage.cpp", "examples/host/calibration.cpp",
                                "examples/host/polynomial.cpp", "examples/host/frequency.cpp",
                                "examples/port/remote.cpp", "examples/port/Remote.h"),

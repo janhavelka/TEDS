@@ -209,6 +209,8 @@ def check_inventories(base):
                     test = "tests/test_resistance_divider.cpp"
                 if n in {34, 35}:
                     test = "tests/test_displacement_strain.cpp"
+                if n in {36, 37, 38}:
+                    test = "tests/test_temperature.cpp"
                 vector = dict(kind="synthetic", test=test, fixture=fixture, permission="MIT",
                               revision="1"*40, producer="hand calculation", input="07",
                               expected="7", negative="empty input truncates")
@@ -227,11 +229,12 @@ def check_inventories(base):
             stale_only({f"template-{n}"})
             path.write_bytes(saved)
 
-        # A shared caller or worksheet dependency invalidates both members.
+        # A shared caller or worksheet dependency invalidates every selected member.
         shared = [
             ({32, 39}, ("test_resistance_divider.cpp", "check_resistance_divider_vectors.py",
                         "fixtures/voltage-30-v1.json")),
             ({34, 35}, ("test_displacement_strain.cpp", "check_displacement_strain_vectors.py")),
+            ({36, 37, 38}, ("test_temperature.cpp", "check_temperature_vectors.py")),
         ]
         for group, dependencies in shared:
             if not first & group:
@@ -545,6 +548,9 @@ def check_inventories(base):
                 ("examples/host/divider.cpp", {host}),
                 ("examples/host/transformer.cpp", {host}),
                 ("examples/host/strain.cpp", {host}),
+                ("examples/host/thermocouple.cpp", {host}),
+                ("examples/host/rtd.cpp", {host}),
+                ("examples/host/thermistor.cpp", {host}),
                 ("examples/host/calibration.cpp", {host}),
                 ("examples/host/polynomial.cpp", {host}),
                 ("examples/host/frequency.cpp", {host}),

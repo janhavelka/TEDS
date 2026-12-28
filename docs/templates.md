@@ -19,8 +19,8 @@ verified [frequency response](#frequency-response) locally in both
 directions. Its two handoffs are pending. [Displacement and strain](#displacement-and-strain)
 have [verified read and write branches](reports/prompt_26.md#template-handoffs).
 The [thermocouple](#thermocouple), [RTD](#rtd) and [thermistor](#thermistor)
-have focused local tests and await group review. All three manifest
-entries remain planned pending verified handoffs.
+passed [focused local tests](reports/prompt_27.md#temperature-group-checks).
+All three manifest entries remain partial pending review and acceptance.
 Six other IDs await implementation.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,

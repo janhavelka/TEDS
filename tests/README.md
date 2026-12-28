@@ -559,7 +559,8 @@ omitted. See the [limits and calculations](../docs/reports/inputs/displacement-s
 
 Run `python -B tests/check_temperature_vectors.py` to check the
 [worksheet](fixtures/temperature-36-38-v1.json) digest, 28 thermocouple
-images and 39 RTD images. CMake passes a destination for `temperature.inc`.
+images, 39 RTD images, five thermistor images and three chains.
+CMake passes a destination for `temperature.inc`.
 Run `ctest --test-dir build -R teds_temperature --output-on-failure`
 for the [runtime and public calls](test_temperature.cpp). They cover
 Template 36 alone and omitted, all type and junction combinations,
@@ -571,7 +572,14 @@ and stored Singles. It verifies all 1536 shorter limits across six
 layouts and the stop at bit 74 with the definition omitted. The public
 calls also check the resolved properties, rejected fixed selectors,
 nonfinite coefficients and binary64 limits for R0 and compact C.
-Thermistor and chain cases await implementation.
+For 38 the same caller checks the Steinhart–Hart words, R0, self-heating,
+exclusions and all 332 shorter read and write limits. The worksheet
+checker joins pairs of standalone images at the next selector, dropping
+the first closure and the second Basic identity. The runtime checks
+36 → 37, 37 → 38 and 38 → 36 with all three definitions and with only
+the first enabled. Inspection must preserve the prefix and stop before
+the missing body at 197, 327 or 339. Complete reads and writes must
+fail without replacing the caller's result or destination.
 
 ## Resistance and divider
 

@@ -128,6 +128,20 @@ def thermistor(sheet, row):
     return resistance_row(row['bits'], image, raw, widths, first + last, initials[1])
 
 
+def chain(sheet, row):
+    first, second = (sheet['ordinary'][i] for i in row['rows'])
+    ids = [int(r['profile'][:2]) for r in (first, second)]
+    # Keep Basic only on the first record and closure only on the second.
+    split = first['bits'] - 3
+    check(split == row['next_selector'] and row['bits'] == split + second['bits'] - 64)
+    left, right = (int.from_bytes(bytes.fromhex(r['hex']), 'little') for r in (first, second))
+    word = (left & ((1 << split)-1)) | ((right >> 64) << split)
+    image = bytes.fromhex(row['hex'])
+    check(image == word.to_bytes((row['bits']+7)//8, 'little'))
+    octets = ','.join(map(str, image))
+    return f'    {{{ids[0]},{ids[1]},{split},{row["bits"]},{{{octets}}}}},'
+
+
 def main():
     source = Path(__file__).with_name('fixtures') / 'temperature-36-38-v1.json'
     data = source.read_text(encoding='utf-8')
@@ -151,9 +165,11 @@ def main():
           {'38_sample', '38_low', '38_high', '38_excluded', '38_special'})
     lines += ['constexpr ThermistorVector thermistorVectors[]{',
               *(thermistor(sheet, row) for row in rows), '};']
+    check([r['rows'] for r in sheet['chains']] == [[6, 49], [49, 50], [50, 6]])
+    lines += ['constexpr Chain chains[]{', *(chain(sheet, row) for row in sheet['chains']), '};']
     if len(sys.argv) == 2:
         Path(sys.argv[1]).write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    print('Verified 28 thermocouple, 39 RTD and 5 thermistor images')
+    print('Verified 28 thermocouple, 39 RTD and 5 thermistor images plus 3 chains')
 
 
 if __name__ == '__main__':

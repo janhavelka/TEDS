@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "9a870a44d9b832e951ff84819fe59895ce77279eef1fc7386282f5556935b5ea"
+      "review_sha256": "8de0b35d7789dc510d127b7000c8201229c0bca614efbdce0755c9b8b4c81f6b"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0f291b4d8262a2bf338d25528747f78385bc10f7c3ca7cbbe413c2f3138f68be"
+      "review_sha256": "3a68eea414cd490fe44796e030a75c1b1b05b8bfaf5b3ef6954c4849b14bd25a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "180eb0c667a0971c9d082a91fb9ea4494192f8688c6fbc1a2df9d5e3d8fdf6a9"
+      "review_sha256": "b8bf5b479ea219dc78aed921b95f8dfa7962c931cbc1d16762a4e3bc571d1eb5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "7904ec1a3af86f6369fe9671f60a7110a1f98eae7d81296528d9e436b7c9ce60"
+      "review_sha256": "d56bc3ccf09885794b9ab90b5a88f06e2a98253e1c533f80b04c836666a8e2fb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "5e093b745c6c9ee1397b130806f4840c5292a5eb1779a85fda6e5e1b413274d6"
+      "review_sha256": "653ba80ce8d510714a4fc2cd9d84b44964abb6c147acdd0ea58514f53d51a045"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6288,13 +6288,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.13 and A.5 listings",
-      "interpretation": "Verify Thermocouple against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Stage 27 checks nine thermocouple types with both junction references. Retain codes 9-15. Independent review and accepted member evidence pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ffa2b7de89f9397d1ce4bed339059e8cc3e4ccb6263658cef821b43a1b653616"
+      "review_sha256": "25cc5afd8cc67f51000be2a09014174ee9084cf95fa98e17e84adb0564d0ed07"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6305,13 +6305,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.14, A.15 and A.5 listings",
-      "interpretation": "Verify Resistance temperature detector (RTD) against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Stage 27 checks four R0 choices with eight RTD curves under D095. Independent review and accepted member evidence pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "368e151b3071a09ef134c25a43dbbc2f83183838e30644b4f0a164b10d7b9de9"
+      "review_sha256": "2c40ec850b52844f8f4348c91eb1c12701c24bd3cfe07c1ab81ca41874ed3b59"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6322,13 +6322,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.16 and A.5 listings",
-      "interpretation": "Verify Thermistor against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Stage 27 checks the thermistor R0 scale, Steinhart-Hart words and self-heating under D096. Independent review and accepted member evidence pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b8b0d92477a02d405624e18c42642a9e47be97b2c5014101316f1d6d17b66a47"
+      "review_sha256": "8c67d9f4e18315dcf2e1c6b26afa58ecd04ec8f1398e72a9eabf995ccbffb54e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7896,7 +7896,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "cae6fc4fb9277dcaade77e1bb4760c3151f20b768bd252c1f6df61914adfa3e6"
+      "review_sha256": "8f50fa6609b81b1f31f52cd3628c029f936951e450d7f4c95ac5cdb8919be335"
     },
     {
       "edition": "project",
@@ -7944,15 +7944,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, seven sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
-        "expected": "Seventeen independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
+        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, ten sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
+        "expected": "Twenty independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
-        "revision": "0f19ff144d23f76aff171403b6bba3364463d792",
+        "revision": "a026314d6ee92919b5aed229f055b9fca268d939",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "9ecc538d63971e3444d488e968def782cb4325a4166712da95986933d89933d2"
+      "review_sha256": "4cb4bd6eeeac770e978e5571f85aa1b971471e1482a198462676afce5b2af75d"
     },
     {
       "edition": "project",
@@ -7979,7 +7979,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "61eea0dbc0fc209947c581ad52409fe51c9ac3567e0451132b709079c07924c7"
+      "review_sha256": "330ee7feb2cd660edf8e0fdc9c2eacfbb21bd77637ecc2cb3b95fd5c09cd25ae"
     },
     {
       "edition": "project",

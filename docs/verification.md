@@ -75,6 +75,12 @@ checks](../tests/README.md#displacement-and-strain). Run the two
 [clients](../examples/README.md#displacement-and-strain) independently
 and check that each links only the selected definition.
 
+[Stage 27](reports/prompt_27.md) checks the three [temperature
+definitions](../tests/README.md#temperature) alone, in pairs and with
+missing bodies. Run `ctest --test-dir build -R teds_consumers
+--output-on-failure --no-tests=error` to check the installed thermocouple,
+RTD and thermistor clients and their link maps on GNU-compatible hosts.
+
 ## Calibration tables
 
 Run `python -B tests/check_calibration_table_vectors.py` to reproduce

@@ -30,6 +30,8 @@ file(COPY "${source}/examples/consumer/" DESTINATION "${WORK}/client")
 file(COPY "${ROOT}/tests/selection.cpp" "${WORK}/client/src/InspectExample.h"
      "${source}/examples/host/bridge.cpp" "${source}/examples/host/current_loop.cpp"
      "${source}/examples/host/transformer.cpp" "${source}/examples/host/strain.cpp"
+     "${source}/examples/host/thermocouple.cpp" "${source}/examples/host/rtd.cpp"
+     "${source}/examples/host/thermistor.cpp"
      "${source}/examples/host/resistance.cpp" "${source}/examples/host/divider.cpp"
      "${source}/examples/host/voltage.cpp" "${source}/examples/host/calibration.cpp"
      "${source}/examples/host/polynomial.cpp" "${source}/examples/host/frequency.cpp"
@@ -151,9 +153,9 @@ function(check_client dir program mode)
            map MATCHES "libOneWireEEPROM[.]a|\\(Reader[.]cpp[.](o|obj)\\)")
         message(FATAL_ERROR "Unselected driver or reader in ${mode}")
     endif()
-    if(mode MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|calibration|polynomial|frequency)$")
-        set(definitions Bridge33 CurrentLoop31 Voltage30 Resistance32 Divider39 Transformer34 Strain35 Calibration40 Polynomial41 Frequency42)
-        set(modes bridge current_loop voltage resistance divider transformer strain calibration polynomial frequency)
+    if(mode MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|thermocouple|rtd|thermistor|calibration|polynomial|frequency)$")
+        set(definitions Bridge33 CurrentLoop31 Voltage30 Resistance32 Divider39 Transformer34 Strain35 Thermocouple36 Rtd37 Thermistor38 Calibration40 Polynomial41 Frequency42)
+        set(modes bridge current_loop voltage resistance divider transformer strain thermocouple rtd thermistor calibration polynomial frequency)
         list(FIND modes "${mode}" index)
         list(GET definitions ${index} sensor)
         list(REMOVE_ITEM definitions "${sensor}")
@@ -172,8 +174,8 @@ function(check_client dir program mode)
         endif()
         return()
     endif()
-    if(symbols_lower MATCHES "teds::(descriptor|scalar|sections|ieee1451_4::(binding|selectors|runtime))::|basicidentity|chr5|bridge33|currentloop31|voltage30|resistance32|divider39|transformer34|strain35|calibration40|polynomial41|frequency42"
-       OR map MATCHES "\\((BasicIdentity|Bridge33|CurrentLoop31|Voltage30|Resistance32|Divider39|Transformer34|Strain35|Calibration40|Polynomial41|Frequency42|Descriptor|Scalar|ScalarBinding|Sections|SelectorBinding)\\.cpp\\.(o|obj)\\)")
+    if(symbols_lower MATCHES "teds::(descriptor|scalar|sections|ieee1451_4::(binding|selectors|runtime))::|basicidentity|chr5|bridge33|currentloop31|voltage30|resistance32|divider39|transformer34|strain35|thermocouple36|rtd37|thermistor38|calibration40|polynomial41|frequency42"
+       OR map MATCHES "\\((BasicIdentity|Bridge33|CurrentLoop31|Voltage30|Resistance32|Divider39|Transformer34|Strain35|Thermocouple36|Rtd37|Thermistor38|Calibration40|Polynomial41|Frequency42|Descriptor|Scalar|ScalarBinding|Sections|SelectorBinding)\\.cpp\\.(o|obj)\\)")
         message(FATAL_ERROR "Unselected definition linked in ${mode}")
     endif()
     if(mode STREQUAL "disabled" OR mode STREQUAL "remote")
@@ -278,7 +280,7 @@ if(EXPECTED)
         endif()
     endforeach()
     if(SELECTION)
-        if(SELECTION MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|calibration|polynomial|frequency)$")
+        if(SELECTION MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|thermocouple|rtd|thermistor|calibration|polynomial|frequency)$")
             add_executable(selection ${SELECTION}.cpp)
         else()
             add_executable(selection selection.cpp)
@@ -324,6 +326,9 @@ selection(resistance "${prefix}")
 selection(divider "${prefix}")
 selection(transformer "${prefix}")
 selection(strain "${prefix}")
+selection(thermocouple "${prefix}")
+selection(rtd "${prefix}")
+selection(thermistor "${prefix}")
 selection(calibration "${prefix}")
 selection(polynomial "${prefix}")
 selection(frequency "${prefix}")

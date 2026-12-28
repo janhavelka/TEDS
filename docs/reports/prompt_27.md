@@ -4,9 +4,9 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | d9b7a516607ffce03a7f0aea1eb55bbbf885ca01 |
+| Revision | a026314d6ee92919b5aed229f055b9fca268d939 |
 | Outputs | `temperature-36-38` |
-| Checks | NOT RUN |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
@@ -275,12 +275,100 @@ cover standalone records only.
   `python scripts/check_promptset.py --next` passed. Wrapper checks,
   commit and synchronization for this slice are pending.
 
+### Temperature group checks
+
+The wrapper verified main and origin/main at `a026314d` on 2026-12-29
+at 00:20:57. Receipt `20261229-001942-native-32632` passed inventory,
+repository and 50 native tests on the preceding API edits over
+`d9b7a516`. The checks below cover working changes over `a026314d`.
+All production definitions, public APIs and the worksheet are unchanged
+from that commit. Stage 14 remains the only prerequisite. Its binding
+and runtime test match `f019370f`. Read all 16 pinned comparison paths.
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to IEEE 1451.4-2004,
+Tables A.13–16 pp. 159–163, A.5 pp. 227–233, B.6 p. 255 and B.3.3–4
+pp. 262–265. Rechecked field widths and the mapping conflict under
+D026 and D094–96. Corrections remain unverified. SHA-256 over
+SensorFields.h followed by each internal header with LF endings matched
+all three descriptors. For 36 the digest is
+`0b42ac37217e688e070a9c331d66cf7924986a352c33151582afc81c865dc53a`.
+The 37 and 38 digests appear above.
+
+The [worksheet and derivation](inputs/temperature-36-38-v1.md) reproduced
+63 ordinary and nine retained records, three chains and 2058 shorter
+limits. The local decode and fresh encode checks cover 51 sample
+combinations plus 12 boundary or exclusion rows. The nine retained
+images supply no fresh encode branches.
+
+For every standalone record the caller also omits its definition twice,
+with an empty catalogue and with only the other two definitions enabled.
+Sizing, full decode, inspection and writing stop at 74. Inspection
+keeps the original suffix. Failed reads and writes preserve the result
+and destination.
+
+| ID | Ordinary sample choices checked in both directions | Samples | Bits through closure |
+| --- | --- | ---: | --- |
+| 36 | B, E, J, K, N, R, S, T and other, each with external or sensor zero reference | 18 | 190 |
+| 37 | R0 of 100, 120, 1000 Ω or stored, each with fixed curve 0–5, compact or Single | 32 | 204, 224, 234, 254, 300, 320 |
+| 38 | Stored R0, Steinhart–Hart Singles and self-heating | 1 | 332 |
+
+Ran `python -B tests/check_temperature_vectors.py BUILD/temperature.inc`.
+The [generator](../../tests/check_temperature_vectors.py) checks each
+chain by joining the frozen images without the first closure or the
+second Basic identity. The [caller](../../tests/test_temperature.cpp)
+checks exact-size retained writes, short writes and section offsets.
+With only the first definition enabled, complete decode and encode
+fail at the missing body. Inspection preserves the first section,
+its stored fields and paths, and the original opaque suffix.
+
+| Order | Next selector | Missing body | Total bits |
+| --- | ---: | ---: | ---: |
+| 36 → 37 | 187 | 197 | 443 |
+| 37 → 38 | 317 | 327 | 585 |
+| 38 → 36 | 329 | 339 | 455 |
+
+- Repeated the focused C++17 builds described above with all three
+  sources, workflow warnings as errors, exceptions and RTTI disabled.
+  MinGW GCC 15.1.0 default and x87, LLVM-MinGW 23.1.8 x86-64 and i686,
+  and x86-64 Clang with ASan and UBSan at `-O1` passed. All five runs
+  exercised the 72 standalone images, 2058 shorter read and write
+  limits and three chains.
+- Ran [tests/consumers.cmake](../../tests/consumers.cmake) directly
+  with the [CMake test arguments](../../CMakeLists.txt), Ninja 1.12.1,
+  CMake 4.0.3, GCC 15.1.0 and workflow warnings. Both 118-file host
+  archive comparisons passed. All 20 clients passed without the driver
+  and 23 with the [stage 40 provider](prompt_40.md#source-review)
+  at `3085b322077fffb498471c98f0ff61a98af99f34` exported to the build
+  directory. GNU maps and defined symbols confirmed isolated selections
+  for 36, 37 and 38. Missing, mismatched and modified providers failed
+  as expected. These are native tests only.
+- The [register validator](../../scripts/check_evidence.py) tracks the
+  shared generator and the three host examples. The extended
+  [inventory regression](../../tests/test_repository.py) passed on a
+  disposable copy. Refreshed the [stage 4 test digest](prompt_4.md).
+  Stage 67 remains open for the new scope. The [manifest](../../data/templates-1451-4-2004.json)
+  records each member as partial. The [register](../../data/evidence.json)
+  keeps three open claims pending independent review and acceptance.
+- Reviewed the 11 affected register digests. Five open edition claims
+  cite the clause map, three gaps cite this report and the host claim
+  covers the updated selection matrix. Two more claims cite the
+  [verification guide](../verification.md). The GCC boundary and
+  embedded host tests passed against the unchanged core archive.
+  The ESP example and shared inspection source match `aedfa653`.
+  The target build evidence retains its original revision and scope.
+- `python -B tests/test_repository.py` passed the version, link,
+  inventory, evidence and budget regressions. Git whitespace,
+  `python -B scripts/check_repository.py` and
+  `python -B scripts/check_promptset.py --next` passed. The checker
+  retained 216 earlier handoffs and selected stage 27. The wrapper
+  still owns the native suite, commit and synchronization for this diff.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_temperature.cpp",
-    "sha256": "19f0403e8f3b09e6e5b6d9d35e9ac787f33a1de20559ad48c102063fd545849d"
+    "sha256": "e84cb1b54ec5c1fe4e3e8d459455d0d2b84ec2e8f75e6ceb97bc266a4d5ac8f0"
   }
 }
 ~~~
@@ -288,6 +376,9 @@ cover standalone records only.
 ## Review
 
 Reread the prompt and checked the working changes against the worksheet.
+Clang rejected the signed width literals in the truncation loop under
+`-Wsign-conversion`. Made the literals unsigned and repeated all five
+builds without changing the warning policy.
 Independent phase c review and phase d acceptance are pending. The
 [previous audit](prompt_67.md) covers the earlier subset only.
 Remote CI deferred to promptset end. No external reader, device,
@@ -295,9 +386,10 @@ calibration, release or conformance claim.
 
 ## Next action
 
-Continue phase b with all three chains in the worksheet checker
-and caller. Check omitted second bodies and retained prefixes. Add all three
-installed selections to the consumer matrix, update its evidence
-pins and retest. Keep the three manifest
-entries planned until each member has both directions, coverage pins
-and verified handoffs. No member is published by this checkpoint.
+Verify the wrapper receipt, commit and synchronization. In phase c
+review the complete stage against the authorized source and independent
+images, including consumer and register changes. Repeat the focused
+checks on the candidate. In phase d bind the paired directions to the
+accepted source revision and retest publication under D091. No member
+is published by this checkpoint. Recheck consumers in stages 22, 30,
+32, 33 and 59 as applicable. Release gates remain open.
