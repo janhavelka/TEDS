@@ -25,6 +25,11 @@ reviews the producers' evidence and supplies no substitute firmware.
 
 ## Complete implementation work
 
+Conduct independent evidence review after the [manual campaign](HIL.md).
+Check the [80 freeze](80_audit-rehearsal.md) and case-specific build
+hashes against the capture records. No live access or software delivery
+belongs to this review.
+
 - Reconstruct the bytes presented to the decoder and reproduce reported field values. Verify
   that programming, if tested, touched only approved data and preserved unaffected regions.
   Audit replacement and cancellation paths independently.
@@ -59,8 +64,9 @@ check with its exact missing input and a reproducible way to resume.
 ## Documentation and delegation
 
 Run independent reviews of the original evidence and integrated behavior in parallel.
-Reproduce findings before fixing them. Rerun the affected stage checks and record
-unresolved claims separately.
+Return software findings to the offline producer. Require fresh checks,
+freeze and review before any further measurements. Record unresolved claims
+separately.
 Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 [source map](SOURCE_MAP.md) and [review guidance](DELEGATION.md).
 

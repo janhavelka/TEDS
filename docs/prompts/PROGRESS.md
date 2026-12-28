@@ -4,6 +4,8 @@ This ledger tracks numbered work only. The existing foundation and
 [promptset review](AUDIT.md) are separate. Use the exact
 [report format](../reports/index.md) when a stage starts. The stage ID is
 stable even where a later addition appears earlier in the sequence.
+Stages 78–80 prepare the runner offline. The [manual campaign](HIL.md)
+owns 62–66. Those rows track evidence and never enter scheduled selection.
 
 | Stage | Objective | Current state and evidence |
 | --- | --- | --- |
@@ -78,6 +80,9 @@ stable even where a later addition appears earlier in the sequence.
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
 | [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
+| [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | NOT_STARTED |
+| [79](79_bench-maintenance.md) | Implement scratch maintenance and rehearse interruption recovery | NOT_STARTED |
+| [80](80_audit-rehearsal.md) | Audit the integrated rehearsal and freeze the bench candidate | NOT_STARTED |
 | [62](62_hil-class-two.md) | Qualify Class 2 reading on a separate memory line | NOT_STARTED |
 | [63](63_hil-maintenance.md) | Qualify authorized maintenance on a test transducer | NOT_STARTED |
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |

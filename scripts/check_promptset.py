@@ -14,7 +14,7 @@ import sys
 SHARED = (
     "START_HERE", "README", "COMMON", "SOURCE_MAP", "SILICON", "EVIDENCE",
     "CONVENTIONS", "ENGINEERING", "FULL_COVERAGE", "COVERAGE", "VERIFICATION",
-    "AUDIT", "CLI_CONTRACT", "DELEGATION", "PROGRESS", "HANDOFFS",
+    "AUDIT", "CLI_CONTRACT", "DELEGATION", "PROGRESS", "HANDOFFS", "HIL",
 )
 SECTIONS = (
     "Objective and boundaries", "Source audit", "Complete implementation work",
@@ -302,7 +302,7 @@ def required_classes(stage):
         return {"independent-interoperability"}
     if n in (1, 3, 9, 66):
         return {"source-review"}
-    if n == 57 or n in CI_CHECKPOINTS:
+    if n in (57, 80) or n in CI_CHECKPOINTS:
         return {"host-test", "target-build"}
     return {"host-test"}
 
@@ -697,7 +697,11 @@ def check_stage(folder, stage, links):
     lines = text.splitlines()
     require(lines and lines[0] == f"# {stage['id']} — {stage['title']}", f"{name}: title")
     require(f"Phase: **{stage['phase']}**. Type: **{stage['kind']}**." in text, f"{name}: phase/type")
-    require(tuple(s[3:] for s in lines if s.startswith("## ")) == SECTIONS, f"{name}: sections")
+    sections = SECTIONS
+    if stage["kind"] == "physical":
+        sections = (*SECTIONS[:2], "Attended observations", *SECTIONS[3:])
+        require("](HIL.md)" in text, f"{name}: missing campaign link")
+    require(tuple(s[3:] for s in lines if s.startswith("## ")) == sections, f"{name}: sections")
     require(f"docs/reports/prompt_{stage['id']}.md" in text, f"{name}: missing report path")
     fields = {
         "Prerequisites": ", ".join(links[d] for d in stage["depends_on"]) or "None",
@@ -717,13 +721,34 @@ def check_stage(folder, stage, links):
         declarations = [s for s in lines if s.startswith(label + ":")]
         require(declarations == ([f"{label}: {value}."] if value else []),
                 f"{name}: {label} differs from manifest")
-    parts = nonempty_sections(text, SECTIONS, name)
+    parts = nonempty_sections(text, sections, name)
     objective = parts[SECTIONS[0]].strip()
     description, sep, tokens = objective.partition("[Requirements](FULL_COVERAGE.md) · ")
     keys = tokens.strip().split(", ")
     require(description.strip() and sep and len(keys) == len(set(keys)) and
             all(re.fullmatch(REQUIREMENT, key) for key in keys), f"{name}: invalid requirements")
     return set(keys), " ".join(description.split())
+
+
+def evidence_stages(manifest):
+    """Keep campaign records before the final audit while excluding them from dispatch."""
+    queue = manifest.get("prompts")
+    manual = manifest.get("campaign")
+    require(isinstance(queue, list) and queue and all(isinstance(s, dict) for s in queue),
+            "missing or empty prompts array")
+    require(isinstance(manual, dict) and manual.get("file") == "HIL.md", "missing manual campaign")
+    cases, audit = manual.get("cases"), manual.get("audit")
+    require(isinstance(cases, list) and all(isinstance(s, dict) for s in cases)
+            and [s.get("id") for s in cases] == [62, 63, 64, 65]
+            and all(s.get("kind") == "physical" for s in cases), "expected four manual cases")
+    require(isinstance(audit, dict) and audit.get("id") == 66 and audit.get("kind") == "audit"
+            and audit.get("requires_any") == [62, 63, 64, 65], "missing independent capture audit")
+    require(all(s.get("kind") != "physical" and s.get("id") not in (62, 63, 64, 65, 66)
+                for s in queue), "manual work in scheduled queue")
+    require([s.get("id") for s in queue[-4:]] == [78, 79, 80, 67]
+            and [s.get("kind") for s in queue[-4:]] == ["software", "software", "audit", "audit"],
+            "finish the offline runner, maintenance, rehearsal and subset review")
+    return [*queue[:-1], *cases, audit, queue[-1]]
 
 
 def validate(root, release=None, claims_for_release=None, stale=None):
@@ -735,7 +760,7 @@ def validate(root, release=None, claims_for_release=None, stale=None):
     manifest = json.loads((folder / "SEQUENCE.json").read_text(encoding="utf-8"),
                           object_pairs_hook=unique_keys)
     require(isinstance(manifest, dict) and type(manifest.get("version")) is int
-            and manifest["version"] == 4, "expected SEQUENCE.json version 4")
+            and manifest["version"] == 5, "expected SEQUENCE.json version 5")
     require(manifest.get("release_gate") == RELEASE_GATE, "invalid D053 release gate")
     missing, driver, permitted = availability_table(shared["PROGRESS"])
     gates, delivered, ci, issues = [], {}, {}, []
@@ -745,8 +770,7 @@ def validate(root, release=None, claims_for_release=None, stale=None):
     owners, verified = set(), {}
     for key in ("scope", "execution_order", "state"):
         require(isinstance(manifest.get(key), str) and manifest[key].strip(), f"missing {key}")
-    stages = manifest.get("prompts")
-    require(isinstance(stages, list) and stages, "missing or empty prompts array")
+    stages = evidence_stages(manifest)
     index = list(rows(shared["README"], r"[0-9]+"))
     handoffs = list(rows(shared["HANDOFFS"], r"[0-9]+"))
     progress = list(rows(shared["PROGRESS"], r"\[[0-9]+\]\(.+\)"))
@@ -796,6 +820,13 @@ def validate(root, release=None, claims_for_release=None, stale=None):
                     and "template_ids" not in stage, f"{n}: invalid template prerequisite")
         # Only unconditional predecessors may supply unconditional artifacts.
         ancestors[n] = set(deps).union(*(ancestors[d] for d in deps))
+        if n in (78, 79, 80):
+            require(deps == {78: [39], 79: [78], 80: [78, 79]}[n], f"{n}: missing offline inputs")
+        if kind == "physical":
+            require(80 in deps, f"{n}: missing rehearsal gate")
+        if n in (66, 67):
+            required = {62, 63, 64, 65, 80} if n == 66 else {62, 63, 64, 65, 66, 78, 79, 80}
+            require(required <= set(stage["audits"]), f"{n}: incomplete campaign review")
         if n == 70:
             require(60 in stage.get("audits", ()), "70: review delivered port snapshots")
             require(40 in stage["audits"] and "onewire-driver" in stage.get("external_inputs", [])
@@ -844,6 +875,8 @@ def validate(root, release=None, claims_for_release=None, stale=None):
             if n == 59 and 33 in links:
                 evidence_order.add(n, 33)  # Edited re-import checks the editor verdict.
 
+    for n in (78, 79, 80, 62, 63, 64, 65, 66, 67):
+        require(links[n] in shared["HIL"], f"HIL.md: missing stage {n}")
     require(stages_by_id.get(22, {}).get("audits") == template_producers,
             "22: review all sensor and calibration producers")
     require(60 in stages_by_id, "missing port snapshot stage")
@@ -1065,7 +1098,7 @@ def validate_exports(root, package, tracked):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--next", action="store_true", help="suggest the first eligible stage")
+    parser.add_argument("--next", action="store_true", help="suggest the first eligible offline stage")
     parser.add_argument("--release", metavar="SHA", help="check the proposed release revision")
     parser.add_argument("--claims", type=int, nargs="+", metavar="ID", help="feature stages to release")
     args = parser.parse_args()
@@ -1087,6 +1120,9 @@ def main():
                 gaps = remaining[stage["id"]]
                 if gaps:
                     print(f"Skip {stage['id']}: " + ", ".join(gaps))
+                    continue
+                if stage["kind"] == "physical" or stage["id"] == 66:
+                    print(f"Skip {stage['id']}: manual HIL.md campaign")
                     continue
                 print("Next candidate: docs/prompts/" + stage["file"])
                 break

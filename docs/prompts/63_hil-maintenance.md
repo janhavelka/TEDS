@@ -1,9 +1,9 @@
 # 63 — Qualify authorized maintenance on a test transducer
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [42](42_onewire-write.md), [62](62_hil-class-two.md).
+Prerequisites: [42](42_onewire-write.md), [62](62_hil-class-two.md), [80](80_audit-rehearsal.md).
 Produces: `hil-maintenance`.
-Consumes: `onewire-write`, `hil-class-two`.
+Consumes: `onewire-write`, `hil-class-two`, `bench-freeze`.
 
 ## Objective and boundaries
 
@@ -16,9 +16,10 @@ Verify the full plan, program and re-read cycle on an approved scratch fixture.
 Require an identified, authorized scratch fixture with a reviewed read path, exact driver and
 codec revisions, approved ordinary region, tested programming power, cycle budget and backup.
 Review verified programming, power-hold and recovery evidence for the selected setup at
-the exact OneWireEEPROM revision. Stage 63 extends the stage 62
+the exact OneWireEEPROM revision. Use the separately authorized
+[79 scratch build](79_bench-maintenance.md) of the
 [bench firmware](SILICON.md#bench-firmware) in `examples/onewire-bench/`
-with separately authorized maintenance through `TEDS::onewire`. Record the
+through `TEDS::onewire`. Record the
 pinned driver tag and resolved commit with stage 42 `driver-write` results
 for that commit (TEDS-D056). Recheck the read path if the tag changes.
 A generic maintenance test does not require the first-party extension. Only
@@ -26,7 +27,12 @@ add an extension campaign after stage 69, with its own authorization, reviewed l
 applicable registration. Include 69 and 31 in [campaign inputs](../reports/index.md#physical-campaigns)
 when testing extensions. A generic scratch test requires neither report.
 
-## Complete implementation work
+## Attended observations
+
+Use this case only inside the [manual campaign](HIL.md). Verify the
+frozen build and prior rehearsals from [80](80_audit-rehearsal.md).
+Carry out only the approved measurements and retain the original captures.
+End live access before any rework or new build.
 
 - Review the [stage 41 plan](41_maintenance-plan.md) for a permitted editable image.
   For each ordinary template edit check the exact decode and encode branch
@@ -58,8 +64,9 @@ when testing extensions. A generic scratch test requires neither report.
   authorization with enough remaining wear and power budget, or the owner's approval to
   leave the scratch fixture modified and out of service. Without a restoration record it as
   NOT RUN and keep the stage PARTIAL. Stop on any mismatch, target change or uncertain
-  outcome. Preserve the backup for explicit recovery. Use simulation for deliberate
-  interruptions unless approved separately on sacrificial hardware.
+  outcome. Preserve the backup for explicit recovery. Use the interruption
+  rehearsals from 79. Any approved sacrificial trial requires its own
+  separate authorization and frozen procedure.
 
 ## Verification and exit criteria
 
@@ -88,4 +95,4 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 Write `docs/reports/prompt_63.md` with the tested revision, source references,
 delivered `hil-maintenance` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Retain the per-case result for the [campaign review](HIL.md#evidence-and-independent-review).

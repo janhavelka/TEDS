@@ -2,8 +2,11 @@
 
 Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual images and optional storage.
 
-Begin with [START_HERE.md](START_HERE.md). The 77 prompts follow the
-`prompts` array in [SEQUENCE.json](SEQUENCE.json). IDs are stable. Use the
+Begin with [START_HERE.md](START_HERE.md). The `prompts` array in
+[SEQUENCE.json](SEQUENCE.json) contains 75 offline assignments. Stages
+78–80 deliver and rehearse the bench firmware and runner before use.
+The [manual campaign](HIL.md) keeps cases 62–65 and independent audit
+66 outside dispatch. Revisit 67 after their reports change. Use the
 first eligible NOT_STARTED or PARTIAL stage, preserving open evidence
 requirements. Revisit BLOCKED stages under [COMMON](COMMON.md#checkpoint-and-resume-rules).
 See [progress](PROGRESS.md) for stage status and the
@@ -21,7 +24,8 @@ extend the same functions.
 | --- | --- |
 | [START_HERE.md](START_HERE.md) | Instructions for one stage, the foundation review or a full run |
 | [COMMON.md](COMMON.md) | Execution, resumption and checkpoints |
-| [SEQUENCE.json](SEQUENCE.json) | Version 4 order, dependencies, inputs and review scope |
+| [SEQUENCE.json](SEQUENCE.json) | Version 5 order, dependencies, inputs and review scope |
+| [HIL.md](HIL.md) | Single manual campaign and independent capture review |
 | [PROGRESS.md](PROGRESS.md) | Current execution status |
 | [HANDOFFS.md](HANDOFFS.md) | Outputs and boundaries |
 | [SOURCE_MAP.md](SOURCE_MAP.md) | Pinned peer files and design precedents |
@@ -37,7 +41,8 @@ extend the same functions.
 
 ## Ordered prompts
 
-Use array order, including inserted IDs. The Requires column lists mandatory
+Use array order, including inserted IDs. The index below follows evidence
+order, placing the manual records before their final review in 67. The Requires column lists mandatory
 predecessors. A “one of” group needs one completed alternative **in addition**
 to the mandatory entries. A template requirement uses the separate
 [member check](HANDOFFS.md#template-evidence) for the selected branch and direction.
@@ -116,10 +121,13 @@ Check the actual capability, evidence and external conditions in the prompt.
 | 59 | [Extend independent verification to every claimed template](59_editor-matrix.md) | 3 + template (any) | software |
 | 60 | [Prepare immutable port snapshots for firmware owners](60_port-snapshot.md) | 8, 43 | software |
 | 61 | [Verify integrated offline and optional consumer jobs](61_ci-foundation.md) | 44, 55, 56, 71, 60 | ci |
-| 62 | [Qualify Class 2 reading on a separate memory line](62_hil-class-two.md) | 15, 40 | physical |
-| 63 | [Qualify authorized maintenance on a test transducer](63_hil-maintenance.md) | 42, 62 | physical |
-| 64 | [Qualify Class 1 switching and identity isolation](64_hil-class-one.md) | 40 | physical |
-| 65 | [Verify multi-node placement with an independent reader](65_hil-multi-node.md) | 15, 68 | physical |
+| 78 | [Build the campaign runner and read-only fixture firmware](78_bench-runner.md) | 39 | software |
+| 79 | [Implement scratch maintenance and rehearse interruption recovery](79_bench-maintenance.md) | 78 | software |
+| 80 | [Audit the integrated rehearsal and freeze the bench candidate](80_audit-rehearsal.md) | 78, 79 | audit |
+| 62 | [Qualify Class 2 reading on a separate memory line](62_hil-class-two.md) | 15, 40, 80 | physical |
+| 63 | [Qualify authorized maintenance on a test transducer](63_hil-maintenance.md) | 42, 62, 80 | physical |
+| 64 | [Qualify Class 1 switching and identity isolation](64_hil-class-one.md) | 40, 80 | physical |
+| 65 | [Verify multi-node placement with an independent reader](65_hil-multi-node.md) | 15, 68, 80 | physical |
 | 66 | [Review reader evidence and firmware readiness](66_audit-hardware.md) | 40 + one of 62, 63, 64, 65 | audit |
 | 67 | [Review the tested subset and outstanding evidence](67_final-independent-audit.md) | 44, 55, 56, 60 | audit |
 
@@ -128,7 +136,7 @@ Check the actual capability, evidence and external conditions in the prompt.
 Check [operator availability](PROGRESS.md#external-inputs) before starting. Stages 1, 2,
 35, 39, 50 and 53 allow [partial starts](COMMON.md). Two other partial starts need
 explicit selection, because `--next` skips them while the input is missing. Stage 57's
-host cases can run before `target-sdk`. The bench part of 62–65 can run before
+host cases can run before `target-sdk`. After the freeze, a manually selected case can run before
 `reference-reader` once every other input is YES and the run is authorized
 ([rules](SILICON.md#bench-firmware)). In groups 25–29 record a
 [blocked remainder](../reports/index.md#template-handoffs) to keep verified members
@@ -199,12 +207,14 @@ Only the Requires column above defines prerequisites. Use the
 | Gate 58 | bridge-editors | — | — | — |
 | Gate 59 | template-editors | — | — | — |
 | Gate 61 | remote-ci | — | — | Required |
+| Gate 78 | onewire-driver | — | — | — |
+| Gate 80 | onewire-driver, target-sdk | 78, 79 | read-only-builds, maintenance-recovery, campaign-rehearsal | — |
 | Gate 62 | 1451-4-2004, onewire-driver, reference-reader, bench-class-2, onewire-tag, target-sdk | — | — | — |
 | Gate 63 | onewire-driver, driver-write, reference-reader, bench-maintenance, onewire-tag, target-sdk | — | — | — |
 | Gate 64 | 1451-4-2004, onewire-driver, reference-reader, bench-class-1, onewire-tag, target-sdk | — | — | — |
 | Gate 65 | onewire-driver, driver-multi, reference-reader, bench-multi, onewire-tag, target-sdk | — | — | — |
-| Gate 66 | bench-records | 40, 57, 58, 59, 60, 62, 63, 64, 65 | reader-captures, firmware-binding | — |
-| Gate 67 | — | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 73, 37, 38, 39, 40, 68, 72, 41, 42, 69, 43, 44, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 71, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 | storage-verdict, edition-verdict, packaging, consumer-handoff | — |
+| Gate 66 | bench-records | 40, 57, 58, 59, 60, 80, 62, 63, 64, 65 | reader-captures, firmware-binding | — |
+| Gate 67 | — | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 9, 10, 74, 75, 76, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 73, 37, 38, 39, 40, 68, 72, 41, 42, 69, 43, 44, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 71, 57, 58, 59, 60, 61, 78, 79, 80, 62, 63, 64, 65, 66 | storage-verdict, edition-verdict, packaging, consumer-handoff | — |
 
 ## Release features
 

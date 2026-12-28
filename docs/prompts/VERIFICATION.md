@@ -106,7 +106,7 @@ runs at CI checkpoints, material integration changes and revised candidates.
 Reuse an applicable run for the same SHA. Keep hardware access, private fixtures
 and restricted material out of public runners.
 
-The version 4 sequence marks distribution (71) and integrated CI (61)
+The version 5 sequence marks distribution (71) and integrated CI (61)
 as mandatory `ci_checkpoint` stages. Share a successful run on one SHA
 when applicable. Record [remote evidence](../reports/index.md#remote-checkpoints)
 for each. Outside these checkpoints apply the [impact rule](../../AGENTS.md)
@@ -142,7 +142,7 @@ SHA with the full tested revision and the example IDs with the complete
 set of advertised [release features](README.md#release-features). Give
 each ID once. The scope of a partial delivery is precisely its verified
 portions or template handoffs, including branch, direction and fixture.
-List each physical campaign explicitly (62–65).
+List each physical case from the [manual campaign](HIL.md) explicitly (62–65).
 Do not advertise unreviewed features under a broader label.
 
 The release candidate is the tested SHA that the reports name. The commits

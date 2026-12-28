@@ -1,9 +1,9 @@
 # 65 — Verify multi-node placement with an independent reader
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [15](15_bridge-33.md), [68](68_multi-node-adapter.md).
+Prerequisites: [15](15_bridge-33.md), [68](68_multi-node-adapter.md), [80](80_audit-rehearsal.md).
 Produces: `hil-multi-node`.
-Consumes: `bridge-33`, `multi-node-adapter`.
+Consumes: `bridge-33`, `multi-node-adapter`, `bench-freeze`.
 
 ## Objective and boundaries
 
@@ -16,23 +16,29 @@ generations.
 
 Use a supported bridge record for the initial test. Inspect the tested multi-node
 implementation and require a permitted topology, trusted independent image and a suitable
-external reader. Stage 65 supplies the multi-node setup in `examples/onewire-bench/`.
-Create it if first, otherwise extend the [bench firmware](SILICON.md#bench-firmware)
-through `TEDS::onewire` (TEDS-D056). Record the OneWireEEPROM tag and resolved commit
+external reader. Use the multi-node configuration from
+[78](78_bench-runner.md) in `examples/onewire-bench/` with the reviewed
+[bench firmware](SILICON.md#bench-firmware) and `TEDS::onewire` (TEDS-D056).
+Record the OneWireEEPROM tag and resolved commit
 with stage 68 `driver-multi` results for per-ROM region reads, missing nodes and
 replacement. For a node with an application register also require stage 72 and
 `driver-register` at the same commit; otherwise record the fixture as unsupported. Bind
 72 and 36 in the [campaign inputs](../reports/index.md#campaign-inputs).
 
-## Complete implementation work
+## Attended observations
+
+Use this case only inside the [manual campaign](HIL.md). Verify the
+frozen build and prior rehearsals from [80](80_audit-rehearsal.md).
+Carry out only the approved measurements and retain the original captures.
+End live access before any rework or new build.
 
 - Read a complete multi-node fixture through the real optional adapter. Compare physical
   region ordering and checksums to the external capture. Verify addressing identity,
   continuity and consumer ownership at every transfer. Include the bridge
   decode row and [decode handoffs](HANDOFFS.md#template-evidence) for
   every additional template and branch in the assembled record.
-- Validate missing and replaced node cases with safe detachable fixtures or separately
-  labelled replay. Prevent fallback to a plausible shorter record on incomplete capture.
+- Validate missing and replaced node cases with safe detachable fixtures or the separately
+  labelled replay from 78. Prevent fallback to a plausible shorter record on incomplete capture.
 - Use the stage 68 adapter with stable generations for the entire selected topology. A
   separate set of independent sensors on one wire is not a multi-node record. Capture both
   cases and prove the owner cannot accidentally join them.
@@ -66,4 +72,4 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 Write `docs/reports/prompt_65.md` with the tested revision, source references,
 delivered `hil-multi-node` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Retain the per-case result for the [campaign review](HIL.md#evidence-and-independent-review).

@@ -32,7 +32,7 @@ Leave physical ownership and calibration decisions with the consumer.
 
 ## External inputs and review scope
 
-The [gate index](README.md#evidence-gates) follows version 4 of the sequence.
+The [gate index](README.md#evidence-gates) follows version 5 of the sequence.
 Each `external_inputs` ID needs YES for exact access, permitted use and
 any applicable independent fixtures. NO and UNKNOWN block that use.
 Redistribution is a separate permission. Publish only permitted references
@@ -57,7 +57,10 @@ another check failed or was blocked. The checker skips the stage if all
 remaining options require unavailable inputs.
 Keep 11–13, the raw inspector and projection independent of normative access.
 Class 1 electrical review needs IEEE 1451.4-2004 even on the raw path.
-Run editor and bench campaigns separately. Bind physical observations to
+Keep editor exchange separate from the [single manual campaign](HIL.md).
+Use 78–80 to finish all bench software and rehearsals offline. Scheduled
+work never opens a device, launches the campaign or selects 62–66.
+Only an explicitly assigned, attended campaign may use the frozen build. Bind physical observations to
 the [campaign inputs, tagged driver and target build](../reports/index.md#physical-campaigns).
 Adapter host tests need a reviewed driver commit and the corresponding
 capability tests. A release tag is required only for bench firmware.

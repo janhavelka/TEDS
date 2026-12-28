@@ -21,10 +21,10 @@ JOBS = dict.fromkeys(("native", "native-32", "clang", "api-docs", "platformio", 
 CAMPAIGN_INPUTS = {
     58: (14, 15, 32, 33),
     59: (1, 3),
-    62: (8, 14, 15, 39, 40),
-    63: (8, 14, 32, 33, 39, 40, 41, 42, 62),
-    64: (8, 39, 40),
-    65: (8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75),
+    62: (8, 14, 15, 39, 40, 80),
+    63: (8, 14, 32, 33, 39, 40, 41, 42, 62, 80),
+    64: (8, 39, 40, 80),
+    65: (8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75, 80),
 }
 
 
@@ -40,7 +40,7 @@ def report_text(stage, state, records, revision, extra="", evidence=None, result
         classes.append("physical-test")
     if stage["id"] in (58, 59) or stage["kind"] == "physical":
         classes.append("independent-interoperability")
-    if stage["id"] in (57, 61, 71) or stage["kind"] == "physical":
+    if stage["id"] in (57, 61, 71, 80) or stage["kind"] == "physical":
         classes.append("target-build")
     if evidence is not None:
         classes = evidence
@@ -115,7 +115,7 @@ def check_exports():
 def main():
     subprocess.run([sys.executable, "-B", str(ROOT / "tests/check_basic_vectors.py")], check=True)
     check_exports()
-    from check_promptset import available, validate
+    from check_promptset import available, evidence_stages, validate
 
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -132,7 +132,7 @@ def main():
                           if line.startswith("| ") and line.split("|")[5].strip() in {"YES", "NO", "UNKNOWN"}}
         manifest = folder / "SEQUENCE.json"
         original = manifest.read_text(encoding="utf-8")
-        stages = json.loads(original)["prompts"]
+        stages = evidence_stages(json.loads(original))
         by_id = {s["id"]: s for s in stages}
         owners = {item: s["id"] for s in stages for item in s["produces"]}
         catalogue = Path("data/templates-1451-4-2004.json")
@@ -208,7 +208,7 @@ def main():
                     keys = {k for k in keys if not k.startswith("bench-")}
             if stage["id"] in ADAPTER_KEYS and (evidence is None or "host-test" in evidence):
                 keys.add(ADAPTER_KEYS[stage["id"]])
-            target = ((stage["id"] == 57 or stage["kind"] == "physical") if evidence is None
+            target = ((stage["id"] in (57, 80) or stage["kind"] == "physical") if evidence is None
                       else "target-build" in evidence)
             if target:
                 keys.add("target-sdk")
@@ -396,33 +396,47 @@ def main():
 
         history({})
         run("initial state", candidate(first))
+        for choice in ("duplicate", "missing", "audit", "freeze"):
+            plan = json.loads(original)
+            manual = plan["campaign"]
+            if choice == "duplicate":
+                plan["prompts"].insert(0, manual["cases"][0])
+            elif choice == "missing":
+                manual["cases"].pop()
+            elif choice == "audit":
+                manual["audit"]["requires_any"].remove(64)
+            else:
+                manual["cases"][0]["depends_on"].remove(80)
+            reject(manifest, original, json.dumps(plan), "campaign gate " + choice)
+        reject(folder / "HIL.md", "[64](64_hil-class-one.md)", "", "missing Class 1 case",
+               ["HIL.md: missing stage 64"])
         reject(manifest, '"id": 1,', '"id": 1, "archived": true,', "runner skips stage",
                ["1: runner would skip archived prompt"])
         reject(manifest, '"version":', '"version": 4, "version":', "duplicate JSON key")
-        reject(manifest, '"version": 4', '"version": 3', "obsolete manifest version")
+        reject(manifest, '"version": 5', '"version": 4', "obsolete manifest version")
         reject(manifest, '"hardware": 66', '"hardware": 67', "weakened release gate")
         reject(manifest, '"physical": [62, 63, 64, 65]', '"physical": [62, 63, 65]',
                "undocumented release inventory change", ["release feature mismatch"])
         reject(manifest, '"software": [', '"software": [1,', "review as implementation",
                ["invalid software features"])
         data = json.loads(original)
-        data["prompts"][stages.index(by_id[64])]["external_inputs"].remove("1451-4-2004")
+        evidence_stages(data)[stages.index(by_id[64])]["external_inputs"].remove("1451-4-2004")
         reject(manifest, original, json.dumps(data), "missing Class 1 normative gate",
                ["64: missing Class 1 source"])
         for n in (62, 63, 64, 65):
             for key in ("onewire-driver", "onewire-tag", "target-sdk"):
                 data = json.loads(original)
-                data["prompts"][stages.index(by_id[n])]["external_inputs"].remove(key)
+                evidence_stages(data)[stages.index(by_id[n])]["external_inputs"].remove(key)
                 reject(manifest, original, json.dumps(data), f"{n}: missing {key}",
                        [f"{n}: missing bench firmware inputs"])
         for n, key in ADAPTER_KEYS.items():
             data = json.loads(original)
-            data["prompts"][stages.index(by_id[n])]["external_inputs"].remove(key)
+            evidence_stages(data)[stages.index(by_id[n])]["external_inputs"].remove(key)
             reject(manifest, original, json.dumps(data), f"{n}: missing {key} capability",
                    [f"{n}: missing driver capability"])
         for subject in (15, 16, 17, 25, 26, 27, 28, 29):
             data = json.loads(original)
-            data["prompts"][stages.index(by_id[22])]["audits"].remove(subject)
+            evidence_stages(data)[stages.index(by_id[22])]["audits"].remove(subject)
             reject(manifest, original, json.dumps(data), f"22: omitted sensor producer {subject}",
                    ["22: review all sensor and calibration producers"])
         reject(manifest, '"ci_checkpoint": true', '"ci_checkpoint": false', "missing checkpoint")
@@ -440,14 +454,14 @@ def main():
                                 (67, "minimum_review", []), (1, "audits", []),
                                 (45, "external_inputs", ["1451-0-2007"]), (9, "start_options", [[]])):
             data = json.loads(original)
-            data["prompts"][stages.index(by_id[n])][field] = value
+            evidence_stages(data)[stages.index(by_id[n])][field] = value
             reject(manifest, original, json.dumps(data), f"{n}: invalid {field}")
         data = json.loads(original)
-        data["prompts"][stages.index(by_id[70])]["audits"].remove(60)
+        evidence_stages(data)[stages.index(by_id[70])]["audits"].remove(60)
         reject(manifest, original, json.dumps(data), "missing snapshot review",
                ["70: review delivered port snapshots"])
         data = json.loads(original)
-        data["prompts"][stages.index(by_id[70])]["requires_any"] = [39, 40]
+        evidence_stages(data)[stages.index(by_id[70])]["requires_any"] = [39, 40]
         reject(manifest, original, json.dumps(data), "driver-free route to 70",
                ["70: every route needs the stage 40 driver"])
         reject(manifest, '"requires_template": "sensor"', '"requires_template": "other"',
@@ -534,7 +548,7 @@ def main():
         for choices in ([], [first["id"], first["id"]], [alternative["id"]], [False],
                         [alternative["depends_on"][0]]):
             data = json.loads(original)
-            data["prompts"][pos]["requires_any"] = choices
+            evidence_stages(data)[pos]["requires_any"] = choices
             reject(manifest, original, json.dumps(data), "malformed alternatives")
         reject(folder / alternative["file"], "One of: ", "Unavailable: ", "missing alternative links")
 
@@ -681,11 +695,21 @@ def main():
         reject(path_for(50), paired, ieee, "completion needs the paired publication",
                ["50: unsupported verified portions"])
 
-        raw_only = {n: "COMPLETE" for n in (*range(1, 9), 39, 40, 43, 54, 57, 60, 64)}
+        raw_only = {n: "COMPLETE" for n in (*range(1, 9), 39, 40, 43, 54, 57, 60, 78, 79, 80, 64)}
         history(raw_only)
         run("raw consumers and Class 1 without bridge", candidate(by_id[11]))
+        reject(path_for(79), "Synthetic fixture", "Changed maintenance delivery",
+               "stale rehearsal blocks physical cases",
+               ["80: review subject evidence 79", "64: incomplete prerequisite [80]"])
+        reject(path_for(80), ", target-build", "", "rehearsal needs a candidate build",
+               ["80: missing evidence class target-build"])
+        reject(path_for(80), "Synthetic fixture", "Changed candidate freeze",
+               "review the precise freeze", ["64: review campaign inputs 80"])
         no_campaign = {k: v for k, v in raw_only.items() if k != 64}
         before_64 = dict.fromkeys((s["id"] for s in stages[:stages.index(by_id[64])]), "BLOCKED")
+        history({**before_64, **no_campaign})
+        run("eligible Class 1 is manual", "Next candidate: none. Unresolved stages:",
+            diagnostics=["Skip 64: manual HIL.md campaign"])
         history({**before_64, **no_campaign}, unavailable=["1451-4-2004"])
         run("raw inspection without electrical qualification", "Next candidate: none.",
             diagnostics=["Skip 64: 1451-4-2004 (access=UNKNOWN"])
@@ -719,7 +743,7 @@ def main():
         reject(path_for(64), f"| Driver tag | {DRIVER_TAG} |", "", "untagged partial campaign",
                ["64: missing or stale driver tag"])
         reject(path_for(64), "~~~campaign-inputs", "~~~obsolete", "missing partial campaign binding",
-               ["64: review campaign inputs 39, 40, 8"])
+               ["64: review campaign inputs 39, 40, 8, 80"])
         reject(path_for(64), f"| Driver | {DRIVER} |", "", "missing partial driver pin",
                ["64: stale driver revision", candidate(by_id[11])])
         history(campaign, classes={64: [physical, target]}, unavailable=["bench-class-1"])
@@ -727,19 +751,20 @@ def main():
         history(campaign, classes={64: [exchange, target]}, unavailable=["reference-reader"])
         run("reader evidence requires reader", diagnostics=["64: reference-reader"])
         history({n: state for n, state in campaign.items() if n != 57}, classes={64: ["source-review"]},
-                unavailable=["bench-class-1", "reference-reader", "onewire-tag", "target-sdk"])
+                unavailable=["bench-class-1", "reference-reader", "onewire-tag"])
         run("electrical source review without a measurement", candidate(by_id[11]))
         history(campaign, classes={64: ["source-review"]}, unavailable=["1451-4-2004"])
         run("partial electrical review needs edition", diagnostics=["64: 1451-4-2004"])
         history({64: "PARTIAL"}, classes={64: [physical, target]})
-        run("partial physical prerequisites", diagnostics=["64: incomplete prerequisite [40]"])
+        run("partial physical prerequisites", diagnostics=["64: incomplete prerequisite [40, 80]"])
         history({**no_campaign, 58: "PARTIAL"}, classes={58: [exchange]})
         run("partial editor prerequisites", diagnostics=["58: incomplete prerequisite [15, 33]"])
         history({**no_campaign, 59: "PARTIAL"}, classes={59: [exchange]})
         run("partial editor matrix needs handoff", diagnostics=["59: incomplete prerequisite"])
-        history({**no_campaign, 57: "PARTIAL"}, classes={57: ["host-test"]}, unavailable=["target-sdk"])
+        before_freeze = {k: v for k, v in no_campaign.items() if k != 80}
+        history({**before_freeze, 57: "PARTIAL"}, classes={57: ["host-test"]}, unavailable=["target-sdk"])
         run("host evidence without SDK", candidate(by_id[11]))
-        history({**no_campaign, 57: "PARTIAL"}, classes={57: ["target-build"]}, unavailable=["target-sdk"])
+        history({**before_freeze, 57: "PARTIAL"}, classes={57: ["target-build"]}, unavailable=["target-sdk"])
         run("partial target evidence requires SDK", diagnostics=["57: target-sdk"])
         history({**dict.fromkeys(range(1, 9), "COMPLETE"), 43: "PARTIAL"},
                 classes={43: ["target-build"]}, unavailable=["target-sdk"])
@@ -954,8 +979,9 @@ def main():
         history({**subset, 30: "PARTIAL", 31: "COMPLETE", 32: "COMPLETE",
                  33: "COMPLETE", 34: "COMPLETE"})
         run("partial review cannot satisfy ordinary dependency")
-        for expected, blocked in ((16, [15]), (32, [15, 18, 30]), (62, [58, 59, 61]),
-                                  (66, [62, 63, 65]), (67, [61])):
+        for expected, blocked in ((16, [15]), (32, [15, 18, 30]), (78, [58, 59, 61]),
+                                  (67, [58, 59, 61, 62, 63, 64, 65, 66]),
+                                  (67, [62, 63, 65, 66]), (67, [61])):
             scenario(stages.index(by_id[expected]), blocked, expected)
         history({s["id"]: "COMPLETE" for s in stages if s["id"] != 71})
         run("CI without package evidence")
@@ -1131,7 +1157,7 @@ def main():
         reject(path_for(64), ", independent-interoperability", "", "hardware requires reader exchange",
                ["64: missing evidence class independent-interoperability"])
 
-        candidate_states = {**extended, **subset, **dict.fromkeys((30, 31, 32, 33, 34, 70, 71, 61),
+        candidate_states = {**extended, **subset, **dict.fromkeys((30, 31, 32, 33, 34, 70, 71, 61, 78, 79, 80),
                                                                 "COMPLETE")}
         candidate_states.pop(67)
         history({**calibrated, 16: "COMPLETE", 17: "COMPLETE"})
@@ -1525,6 +1551,13 @@ def main():
             progress.write_text(old, encoding="utf-8")
         history(hardware, revisions={66: "e" * 40}, claims=[15, 64])
         run("wrong hardware revision", args=[*release, "64"], diagnostics=["needs stage 66"])
+        history({s["id"]: "COMPLETE" for s in stages if s["id"] not in (62, 63, 64, 65, 66)})
+        run("offline queue exhausted despite available bench inputs",
+            "Next candidate: none. Unresolved stages: 62, 63, 64, 65, 66",
+            diagnostics=[f"Skip {n}: manual HIL.md campaign" for n in (62, 64, 65)])
+        history({s["id"]: "COMPLETE" for s in stages if s["id"] != 66})
+        run("capture audit belongs to the manual campaign", "Next candidate: none. Unresolved stages: 66",
+            diagnostics=["Skip 66: manual HIL.md campaign"])
         history({s["id"]: "COMPLETE" for s in stages})
         run("all finished", "Next candidate: none. All stages complete")
         for n, key in ADAPTER_KEYS.items():

@@ -2,7 +2,7 @@
 
 The [preparation ledger](https://github.com/janhavelka/TEDS/blob/00445b8364d636f5eb38e5ef9bd342769850f352/docs/prompts/pre/PROGRESS.md)
 records all six packages as complete by 19 December 2026.
-The [77-stage sequence](SEQUENCE.json) starts at [stage 1](1_ecosystem-core-audit.md).
+The [80-stage sequence](SEQUENCE.json) starts at [stage 1](1_ecosystem-core-audit.md).
 Check [progress](PROGRESS.md) for numbered work. Preparation did not start
 a numbered stage or establish access to external inputs.
 

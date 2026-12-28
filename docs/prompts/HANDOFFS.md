@@ -86,7 +86,10 @@ One verified member never supplies another ID or branch.
 - Stage 56 records the [packaged adapters](../reports/index.md#packaged-adapters)
   and their test reports at one driver commit. Repeat the matrix for any
   addition, withdrawal or changed evidence before 71 and 61.
-- Stages 62–65 record the [tag, build and handoffs](../reports/index.md#physical-campaigns)
+- [78](78_bench-runner.md) and [79](79_bench-maintenance.md) deliver
+  the software and tests. [80](80_audit-rehearsal.md) audits their
+  integration and freezes the inputs for the [campaign](HIL.md).
+- Cases 62–65 bind the 80 report and record the [tag, build and handoffs](../reports/index.md#physical-campaigns)
   used in each campaign. Stage 63 includes the plan from 41, the snapshot
   and inspector (60 and 43) once delivered, and recovery and extension
   reports (69 and 31) for an extension test. Stage 65 includes the mapping
@@ -183,6 +186,9 @@ One verified member never supplies another ID or branch.
 | 59 | `editor-matrix` | Apply the same interoperability criteria to each additional supported template and calibration branch. |
 | 60 | `port-snapshot` | Expose the facts a consumer needs without importing any product-specific policy. |
 | 61 | `ci-foundation` | Make every currently supported subset reproducible on the exact candidate revision. |
+| 78 | `bench-runner` | Prepare one offline-tested entry point and the Class 1, Class 2 and multi-node read configurations. |
+| 79 | `bench-maintenance-path` | Prepare the separate scratch build and verify every mutation and recovery boundary without hardware. |
+| 80 | `bench-freeze` | Independently verify the full campaign on fakes and freeze the tested firmware, runner and evidence procedures. |
 | 62 | `hil-class-two` | Compare the selected separate-line fixture with an independently known bridge record. Assess Class 2 electrical requirements separately from device and record identity. |
 | 63 | `hil-maintenance` | Verify the full plan, program and re-read cycle on an approved scratch fixture. |
 | 64 | `hil-class-one` | Evaluate a Class 1 binding separately from the Class 2 port and the portable format library. |

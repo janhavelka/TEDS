@@ -70,14 +70,15 @@ Electrical claims need separate measurements against applicable limits.
 
 ## Bench firmware
 
-The first eligible TEDS campaign among 62, 64 and 65 creates
-`examples/onewire-bench/` for its setup (TEDS-D056). Later campaigns
-reuse or extend that example. Each supplies its own build instructions,
-board configuration and capture procedure. Keep observation read-only.
+[Stage 78](78_bench-runner.md) creates `examples/onewire-bench/` and the
+single campaign runner. Deliver build instructions, board configurations
+and capture procedures for 62, 64 and 65 before the [campaign](HIL.md).
 Use `TEDS::onewire` for chip access and leave line control with the port
-owner. Stage 63 alone adds separately authorized maintenance to the
-stage 62 setup as a build option, off by default. Builds for 62, 64 and 65
-link no write entry point. Stage 66 audits the delivered builds and captures.
+owner (TEDS-D056). Link no write entry point into observation builds.
+[79](79_bench-maintenance.md) delivers the separately authorized maintenance
+option for case 63, off by default. [80](80_audit-rehearsal.md) verifies
+the complete rehearsal and freezes the builds. Stage 66 independently
+audits the original captures against that freeze.
 
 Before a run pin an actual OneWireEEPROM tag in the example and resolve
 it to the full commit. Record `onewire-tag` and `target-sdk` in the
@@ -92,7 +93,7 @@ and campaign completion open until the reader comparison passes. Without the
 tag or tested capability, record the missing input and leave that setup
 unqualified. No comparison pin supplies a bench release.
 
-| Producer | Driver evidence required at the resolved commit |
+| Case | Driver evidence required at the resolved commit |
 | --- | --- |
 | [62](62_hil-class-two.md), Class 2 bridge | Stage 40 ordinary reads on the selected DS2431 or original DS24B33, ROM selection, exact counts, repeated captures and disconnect detection. |
 | [64](64_hil-class-one.md), Class 1 constant-current node | Stage 40 reads for the exact profile, cancellation and safe bus release across owner-controlled mode changes. Stage 72 and `driver-register` for an application-register node. |

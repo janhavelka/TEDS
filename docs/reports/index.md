@@ -138,7 +138,7 @@ These are the minimum classes for a `COMPLETE` report.
 | Stages | Required classes |
 | --- | --- |
 | 1, 3, 9 and 66 | `source-review` |
-| 57, 71 and 61 | `host-test, target-build` |
+| 57, 71, 61 and 80 | `host-test, target-build` |
 | 58 and 59 | `independent-interoperability` |
 | 62–65 | `physical-test, independent-interoperability, target-build` |
 | All others | `host-test` |
@@ -393,7 +393,9 @@ even at the same revision. Neither exchange qualifies physical hardware.
 
 ### Physical campaigns
 
-For stages 62–65 include `target-build` with every physical observation
+[Campaign](../prompts/HIL.md) cases 62–65 bind the
+[stage 80 freeze](../prompts/80_audit-rehearsal.md), including its audit
+of 78 and 79. Include `target-build` with every physical observation
 or independent reader exchange, including unfinished campaigns. Record
 the build result under `target-sdk`. For a target build add both rows to
 the report header, replacing TAG and SHA with the full tag name and its
@@ -423,17 +425,18 @@ contract and the reviews of the raw foundation and mixed-mode core.
   "14": {"revision": "SHA", "sha256": "DIGEST"},
   "15": {"revision": "SHA", "sha256": "DIGEST"},
   "39": {"revision": "SHA", "sha256": "DIGEST"},
-  "40": {"revision": "SHA", "sha256": "DIGEST"}
+  "40": {"revision": "SHA", "sha256": "DIGEST"},
+  "80": {"revision": "SHA", "sha256": "DIGEST"}
 }
 ~~~
 ````
 
 | Campaign | Required reports | Template evidence |
 | --- | --- | --- |
-| Stage 62 | 8, 14, 15, 39, 40 | Selected template 33 decode row |
-| Stage 63 | 8, 14, 32, 33, 39, 40, 41, 42, 62 and applicable inputs below | Paired rows for each branch edited through 41, including at least one sensor on a physical or reader result |
-| Stage 64 | 8, 39, 40 | None for raw comparison. For decoding include each selected decode row, its producer report and 14. |
-| Stage 65 | 8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75 | Selected template 33 decode row |
+| Stage 62 | 8, 14, 15, 39, 40, 80 | Selected template 33 decode row |
+| Stage 63 | 8, 14, 32, 33, 39, 40, 41, 42, 62, 80 and applicable inputs below | Paired rows for each branch edited through 41, including at least one sensor on a physical or reader result |
+| Stage 64 | 8, 39, 40, 80 | None for raw comparison. For decoding include each selected decode row, its producer report and 14. |
+| Stage 65 | 8, 9, 10, 11, 12, 14, 15, 37, 39, 40, 68, 74, 75, 80 | Selected template 33 decode row |
 
 For 63 include 60 and 43 once the port snapshot is complete. An extension
 campaign must also include 69 and 31. The 69 reference selects that

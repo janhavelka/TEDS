@@ -1,9 +1,9 @@
 # 62 — Qualify Class 2 reading on a separate memory line
 
 Apply [COMMON.md](COMMON.md) and root [AGENTS.md](../../AGENTS.md). Phase: **Hardware qualification**. Type: **physical**.
-Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md).
+Prerequisites: [15](15_bridge-33.md), [40](40_onewire-read.md), [80](80_audit-rehearsal.md).
 Produces: `hil-class-two`.
-Consumes: `bridge-33`, `onewire-read`.
+Consumes: `bridge-33`, `onewire-read`, `bench-freeze`.
 
 ## Objective and boundaries
 
@@ -22,13 +22,19 @@ current-limited logic supply and the Class 1 timing (8.5, Tables 18–20). Figur
 the resistive bridge sensor as the Class 2 example (TEDS-S034), and the bridge node is the
 Class 2 fixture (TEDS-D040).
 
-Stage 62 supplies the separate-line bridge setup in `examples/onewire-bench/`.
-Create it if first, otherwise extend the [bench firmware](SILICON.md#bench-firmware)
-through `TEDS::onewire` (TEDS-D056). Record the OneWireEEPROM tag and resolved
+Use the separate-line bridge configuration from
+[78](78_bench-runner.md) in `examples/onewire-bench/` with the reviewed
+[bench firmware](SILICON.md#bench-firmware) and `TEDS::onewire` (TEDS-D056).
+Record the OneWireEEPROM tag and resolved
 commit with stage 40 tests for ROM selection, ordinary reads and replacement
 on the selected profile.
 
-## Complete implementation work
+## Attended observations
+
+Use this case only inside the [manual campaign](HIL.md). Verify the
+frozen build and prior rehearsals from [80](80_audit-rehearsal.md).
+Carry out only the approved measurements and retain the original captures.
+End live access before any rework or new build.
 
 - Record board and reader versions, memory profile, cable, supply and generation. Read both
   first-choice geometries where available. Compare the physical data, logical image and
@@ -39,8 +45,8 @@ on the selected profile.
   programming command and never changes calibration or excitation. Use redacted public
   records.
 - Use one permitted, independently known fixture and a named reference reader. Check
-  association against independent bench records. Include swapped sensors and duplicated
-  identities in replay. A matching ROM, CRC and checksum cannot prove authenticity or grant
+  association against independent bench records. Check the stage 78 replay of swapped
+  sensors and duplicated identities. A matching ROM, CRC and checksum cannot prove authenticity or grant
   calibration admission. Require reviewed normative electrical clauses and measurements for
   Class 2 claims. Observe the analog signal during digital traffic, since Class 2 provides
   both at once. A 3.3 V bus or a programming bypass outside the cited levels and current
@@ -49,8 +55,8 @@ on the selected profile.
 
 ## Verification and exit criteria
 
-Demonstrate detection of wrong profile, corrupt page and replacement using safe fixture data
-or separate simulations. Report each combination independently and retain any missing physical
+Verify the stage 78 results for wrong profile, corrupt page and replacement
+against the safe observations available. Report each combination independently and retain any missing physical
 coverage.
 
 Apply [verification](VERIFICATION.md) to the changed paths. Record every unavailable
@@ -68,4 +74,4 @@ Follow [conventions](CONVENTIONS.md), [engineering](ENGINEERING.md), the
 Write `docs/reports/prompt_62.md` with the tested revision, source references,
 delivered `hil-class-two` artifacts, checks and remaining evidence.
 Update the [report index](../reports/index.md) and [progress](PROGRESS.md).
-Reread this prompt and follow [COMMON.md](COMMON.md) for the commit and sync checkpoint.
+Retain the per-case result for the [campaign review](HIL.md#evidence-and-independent-review).

@@ -2,7 +2,11 @@
 
 Read [AGENTS.md](../../AGENTS.md), the [index](README.md) and
 [execution contract](COMMON.md). Run `python scripts/check_promptset.py --next`
-from the repository root. The command suggests a stage without executing it.
+from the repository root. The command suggests an offline stage without executing it.
+The [manual campaign](HIL.md) is outside the dispatch queue. Complete
+[78](78_bench-runner.md), [79](79_bench-maintenance.md) and
+[80](80_audit-rehearsal.md) before it. The four physical case IDs
+62–65 and independent capture audit 66 retain their own reports.
 For a fresh sequence begin at [stage 1](1_ecosystem-core-audit.md).
 For an existing run, check [progress](PROGRESS.md) and the linked reports.
 
@@ -63,7 +67,10 @@ If it names a stage, start with that file and recheck its prerequisites.
 If it lists unresolved stages without a candidate, use the skip reasons
 and [input ledger](PROGRESS.md) to identify the missing evidence.
 Follow the [input preparation procedure](EVIDENCE.md#preparing-missing-inputs)
-before going idle. Avoid repeated searches against unchanged inputs.
+for offline work before going idle. Missing only the manual campaign
+is an idle condition. Never infer authorization from a skip line, automate
+the campaign or launch a case file separately. Avoid repeated searches
+against unchanged inputs.
 An empty queue alone cannot establish
 completion or satisfy a deferred CI requirement.
 
@@ -73,7 +80,7 @@ completion or satisfy a deferred CI requirement.
 Work in TEDS. Read AGENTS.md, README.md, docs/prompts/START_HERE.md,
 COMMON.md, SEQUENCE.json, PROGRESS.md and HANDOFFS.md in docs/prompts.
 Recheck blocked items and the actual predecessor artifacts before resuming.
-Execute every eligible unfinished prompt in array order. Require all depends_on
+Execute eligible unfinished offline prompts in array order. Exclude the manual campaign. Require all depends_on
 entries and at least one requires_any entry when that list is present.
 Check requires_template separately using the selected HANDOFFS.md evidence.
 Use concurrent independent reviewers for audit stages. Reread the full prompt,

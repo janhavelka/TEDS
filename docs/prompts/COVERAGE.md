@@ -15,7 +15,9 @@
 | 41–42, 69, 43–44, 70 | Maintenance, recovery, inspector, storage and adapter audits |
 | 45, 77, 46–55 | Shared envelope, 2024 topology and classes, other editions, ISO parity and projection |
 | 56, 71, 57–61 | Native consumers, PlatformIO and ESP-IDF archives, firmware, external editors and CI |
-| 62–67 | Physical configurations, maintenance, evidence review and tested subset |
+| 78–80 | Offline campaign runner, read-only builds, scratch maintenance, rehearsal and freeze |
+| 62–66 | [Manual campaign](HIL.md) with four physical cases and independent capture review |
+| 67 | Tested-subset review, refreshed when new evidence arrives |
 
 Stage 8 opens independent paths for storage, host tooling and additional editions.
 The first bridge edit follows 14 → 15 → 32 → 33. A real memory read needs the

@@ -31,7 +31,12 @@ for any hardware claim (TEDS-D053).
 - Update public examples, change log and exclusions. Retain the sequence, open work, and
   outstanding evidence with precise resumption instructions. Do not publish, tag or modify
   consumers.
-- Include stages 68–77 wherever delivered. Check optional reviews, physical campaigns and
+- Include stages 68–80 wherever delivered. Check [78](78_bench-runner.md),
+  [79](79_bench-maintenance.md) and [80](80_audit-rehearsal.md) before the
+  [manual campaign](HIL.md). Reopen the affected software producer for
+  missing code or rehearsal and require a new freeze. Revisit this verdict
+  after [66](66_audit-hardware.md) without repeating any hardware action.
+  Check optional reviews, physical campaigns and
   independent editors explicitly. Require a reviewed candidate pin, real package test,
   applicable target results and separate physical evidence for each advertised physical
   capability. A completed audit alone grants no release or downstream approval.

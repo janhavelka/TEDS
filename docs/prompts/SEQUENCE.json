@@ -1,7 +1,7 @@
 {
-  "version": 4,
+  "version": 5,
   "scope": "Portable transducer data formats, IEEE 1451.4 first, separate editions, virtual images and optional storage",
-  "execution_order": "Use array order. Require COMPLETE for every depends_on ID and at least one requires_any ID if present. Check requires_template separately against verified member handoffs. Continue independent work past blocked stages. Apply external_inputs, audit scope and CI checkpoints per COMMON.md.",
+  "execution_order": "Use prompts in order for offline work. Use HIL.md separately for the manual campaign, its cases and capture audit. Revisit 67 after new evidence. Require COMPLETE for every depends_on ID and at least one requires_any ID if present. Check requires_template separately against verified member handoffs. Continue independent work past blocked stages. Apply external_inputs, audit scope and CI checkpoints per COMMON.md.",
   "state": "See PROGRESS.md for stage status. This sequence extends the existing foundation.",
   "release_gate": {
     "depends_on": [34, 61, 70, 71],
@@ -1299,8 +1299,8 @@
         41,
         42,
         69,
-          44,
-          60
+        44,
+        60
       ],
       "minimum_review": [
         "pinned-driver",
@@ -1721,145 +1721,69 @@
       "ci_checkpoint": true
     },
     {
-      "id": 62,
-      "file": "62_hil-class-two.md",
-      "title": "Qualify Class 2 reading on a separate memory line",
-      "phase": "Hardware qualification",
-      "kind": "physical",
+      "id": 78,
+      "file": "78_bench-runner.md",
+      "title": "Build the campaign runner and read-only fixture firmware",
+      "phase": "Offline bench preparation",
+      "kind": "software",
       "depends_on": [
-        15,
-        40
+        39
       ],
       "produces": [
-        "hil-class-two"
+        "bench-runner"
       ],
       "consumes": [
-        "bridge-33",
-        "onewire-read"
+        "storage-contract"
       ],
       "external_inputs": [
-        "1451-4-2004",
-        "onewire-driver",
-        "reference-reader",
-        "bench-class-2",
-        "onewire-tag",
-        "target-sdk"
+        "onewire-driver"
       ]
     },
     {
-      "id": 63,
-      "file": "63_hil-maintenance.md",
-      "title": "Qualify authorized maintenance on a test transducer",
-      "phase": "Hardware qualification",
-      "kind": "physical",
+      "id": 79,
+      "file": "79_bench-maintenance.md",
+      "title": "Implement scratch maintenance and rehearse interruption recovery",
+      "phase": "Offline bench preparation",
+      "kind": "software",
       "depends_on": [
-        42,
-        62
+        78
       ],
       "produces": [
-        "hil-maintenance"
+        "bench-maintenance-path"
       ],
       "consumes": [
-        "onewire-write",
-        "hil-class-two"
-      ],
-      "external_inputs": [
-        "onewire-driver",
-        "driver-write",
-        "reference-reader",
-        "bench-maintenance",
-        "onewire-tag",
-        "target-sdk"
+        "bench-runner"
       ]
     },
     {
-      "id": 64,
-      "file": "64_hil-class-one.md",
-      "title": "Qualify Class 1 switching and identity isolation",
-      "phase": "Hardware qualification",
-      "kind": "physical",
-      "depends_on": [
-        40
-      ],
-      "produces": [
-        "hil-class-one"
-      ],
-      "consumes": [
-        "onewire-read"
-      ],
-      "external_inputs": [
-        "1451-4-2004",
-        "onewire-driver",
-        "reference-reader",
-        "bench-class-1",
-        "onewire-tag",
-        "target-sdk"
-      ]
-    },
-    {
-      "id": 65,
-      "file": "65_hil-multi-node.md",
-      "title": "Verify multi-node placement with an independent reader",
-      "phase": "Hardware qualification",
-      "kind": "physical",
-      "depends_on": [
-        15,
-        68
-      ],
-      "produces": [
-        "hil-multi-node"
-      ],
-      "consumes": [
-        "bridge-33",
-        "multi-node-adapter"
-      ],
-      "external_inputs": [
-        "onewire-driver",
-        "driver-multi",
-        "reference-reader",
-        "bench-multi",
-        "onewire-tag",
-        "target-sdk"
-      ]
-    },
-    {
-      "id": 66,
-      "file": "66_audit-hardware.md",
-      "title": "Review reader evidence and firmware readiness",
+      "id": 80,
+      "file": "80_audit-rehearsal.md",
+      "title": "Audit the integrated rehearsal and freeze the bench candidate",
       "phase": "Independent review",
       "kind": "audit",
       "depends_on": [
-        40
+        78,
+        79
       ],
       "produces": [
-        "audit-hardware"
+        "bench-freeze"
       ],
       "consumes": [
-        "onewire-read"
-      ],
-      "requires_any": [
-        62,
-        63,
-        64,
-        65
+        "bench-runner",
+        "bench-maintenance-path"
       ],
       "external_inputs": [
-        "bench-records"
+        "onewire-driver",
+        "target-sdk"
       ],
       "audits": [
-        40,
-        57,
-        58,
-        59,
-        60,
-        62,
-        63,
-        64,
-        65
+        78,
+        79
       ],
       "minimum_review": [
-        "reader-captures",
-        "firmware-binding"
+        "read-only-builds",
+        "maintenance-recovery",
+        "campaign-rehearsal"
       ]
     },
     {
@@ -1955,6 +1879,9 @@
         59,
         60,
         61,
+        78,
+        79,
+        80,
         62,
         63,
         64,
@@ -1968,5 +1895,161 @@
         "consumer-handoff"
       ]
     }
-  ]
+  ],
+  "campaign": {
+    "file": "HIL.md",
+    "cases": [
+      {
+        "id": 62,
+        "file": "62_hil-class-two.md",
+        "title": "Qualify Class 2 reading on a separate memory line",
+        "phase": "Hardware qualification",
+        "kind": "physical",
+        "depends_on": [
+          15,
+          40,
+          80
+        ],
+        "produces": [
+          "hil-class-two"
+        ],
+        "consumes": [
+          "bridge-33",
+          "onewire-read",
+          "bench-freeze"
+        ],
+        "external_inputs": [
+          "1451-4-2004",
+          "onewire-driver",
+          "reference-reader",
+          "bench-class-2",
+          "onewire-tag",
+          "target-sdk"
+        ]
+      },
+      {
+        "id": 63,
+        "file": "63_hil-maintenance.md",
+        "title": "Qualify authorized maintenance on a test transducer",
+        "phase": "Hardware qualification",
+        "kind": "physical",
+        "depends_on": [
+          42,
+          62,
+          80
+        ],
+        "produces": [
+          "hil-maintenance"
+        ],
+        "consumes": [
+          "onewire-write",
+          "hil-class-two",
+          "bench-freeze"
+        ],
+        "external_inputs": [
+          "onewire-driver",
+          "driver-write",
+          "reference-reader",
+          "bench-maintenance",
+          "onewire-tag",
+          "target-sdk"
+        ]
+      },
+      {
+        "id": 64,
+        "file": "64_hil-class-one.md",
+        "title": "Qualify Class 1 switching and identity isolation",
+        "phase": "Hardware qualification",
+        "kind": "physical",
+        "depends_on": [
+          40,
+          80
+        ],
+        "produces": [
+          "hil-class-one"
+        ],
+        "consumes": [
+          "onewire-read",
+          "bench-freeze"
+        ],
+        "external_inputs": [
+          "1451-4-2004",
+          "onewire-driver",
+          "reference-reader",
+          "bench-class-1",
+          "onewire-tag",
+          "target-sdk"
+        ]
+      },
+      {
+        "id": 65,
+        "file": "65_hil-multi-node.md",
+        "title": "Verify multi-node placement with an independent reader",
+        "phase": "Hardware qualification",
+        "kind": "physical",
+        "depends_on": [
+          15,
+          68,
+          80
+        ],
+        "produces": [
+          "hil-multi-node"
+        ],
+        "consumes": [
+          "bridge-33",
+          "multi-node-adapter",
+          "bench-freeze"
+        ],
+        "external_inputs": [
+          "onewire-driver",
+          "driver-multi",
+          "reference-reader",
+          "bench-multi",
+          "onewire-tag",
+          "target-sdk"
+        ]
+      }
+    ],
+    "audit": {
+      "id": 66,
+      "file": "66_audit-hardware.md",
+      "title": "Review reader evidence and firmware readiness",
+      "phase": "Independent review",
+      "kind": "audit",
+      "depends_on": [
+        40
+      ],
+      "produces": [
+        "audit-hardware"
+      ],
+      "consumes": [
+        "onewire-read"
+      ],
+      "requires_any": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "external_inputs": [
+        "bench-records"
+      ],
+      "audits": [
+        40,
+        57,
+        58,
+        59,
+        60,
+        80,
+        62,
+        63,
+        64,
+        65
+      ],
+      "minimum_review": [
+        "reader-captures",
+        "firmware-binding"
+      ]
+    }
+  }
 }
