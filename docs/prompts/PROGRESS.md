@@ -83,7 +83,7 @@ stable even where a later addition appears earlier in the sequence.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -228,8 +228,11 @@ installed example. The [phase c reviews](../reports/prompt_67.md#ordinary-reader
 at `fcdd0d3b` confirmed the same scope and four passing local checks.
 Corrected the DS24B33 staging order, driver references and calibration
 fixture coverage. Both native matrices and all three package checks
-passed again. Clean acceptance remains pending. Remote CI stays deferred
-to promptset end.
+passed again. [Clean acceptance](../reports/prompt_67.md#ordinary-reader-acceptance-phase-d-2026-12-28)
+passed 9/9 at `b0530197` including 43 Release tests. Two fresh parallel
+reviews confirmed the same local scope. All four audit checks passed
+again. The ESP reader builds remain blocked in the driver. Remote CI
+stays deferred to promptset end. Release gates remain open.
 
 ## External inputs
 
@@ -327,6 +330,9 @@ base editions and the 2004 page and bridge locators. Verified the same
 The [phase c audit](../reports/prompt_67.md#ordinary-reader-audit-phase-c-2026-12-28)
 at `fcdd0d3b` rechecked all 14 base editions, the same IEEE locators,
 the 65-file export and all 33 provider tests. Fixture scopes are unchanged.
+[Stage 67 acceptance](../reports/prompt_67.md#ordinary-reader-acceptance-phase-d-2026-12-28)
+at `b0530197` confirmed the same internal access, locators, driver bytes
+and 33 passing provider tests. No new fixture or hardware claim.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.
