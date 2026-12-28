@@ -55,7 +55,7 @@ samples the bridge signal on its own schedule.
 flowchart TD
   cell["Load cell"] --> memory["Stored data sheet"]
   cell --> voltage["Live bridge signal"]
-  memory --> binding["1-Wire driver and optional adapter · planned"]
+  memory --> binding["1-Wire driver and optional reader · simulated bus tested"]
   binding --> pages["TEDS today · check pages and extract bytes"]
   pages --> raw["Inspection today · raw identity and first template ID"]
   pages --> full["decodeBridge33 · range, units and excitation limits"]

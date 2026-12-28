@@ -219,8 +219,13 @@ repeated both runs at `0f19ff14` and corrected the 96-file inventory
 and tested revision in the build evidence. [Clean acceptance](../reports/prompt_56.md#ordinary-reader-phase-d-acceptance-2026-12-28)
 passed 9/9 at `0e0011a1`. Both native matrices passed again, including
 the three installed provider refusals. Stage 71 owns SDK distribution.
-Stage 67 awaits the packaging and storage refresh. Remote CI remains
-deferred to promptset end.
+The [stage 67 local review](../reports/prompt_67.md#ordinary-reader-audit-phase-b-2026-12-28)
+at `a447f8a6` includes the host portion of 40 and refreshed 44 and 56.
+All four checks passed for 37 subjects, 39 exclusions and 94 published
+handoffs. Two parallel reviews identified stale reader guidance.
+Repacked the three distributions with the corrections and tested the
+installed example. Integrated review and acceptance remain open.
+Remote CI stays deferred to promptset end.
 
 ## External inputs
 
@@ -310,6 +315,11 @@ at `0f19ff14` reconfirmed the same access, export and 33 passing driver
 tests. [Stage 56 acceptance](../reports/prompt_56.md#ordinary-reader-phase-d-acceptance-2026-12-28)
 at `0e0011a1` rechecked the same IEEE locators and 65 driver files and
 repeated all 33 tests successfully. The existing fixture scopes are unchanged.
+The [stage 67 replay](../reports/prompt_67.md#reader-inputs-and-independent-replay)
+on 2026-12-28 at `a447f8a6` reconfirmed internal access to all 14
+base editions and the 2004 page and bridge locators. Verified the same
+65 provider files and repeated all 33 tests. The host reader used
+`Ds2431A2Plus` and original `Ds24b33` on a simulated bus.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.

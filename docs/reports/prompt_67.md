@@ -4,12 +4,175 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 93a91ffba75e4520be706aee6b4b2ce976c5822a |
+| Revision | a447f8a6bd77a67a8632d36f6423d149e67d6e50 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
+
+### Ordinary reader audit, phase b, 2026-12-28
+
+**All four local review checks passed.** The 37 subjects include
+ordinary reads through the real driver on a simulated bus with
+`Ds2431A2Plus` and original `Ds24b33`. The [ESP builds](prompt_40.md#target-builds)
+still fail. Neither hardware nor an integrated product was tested.
+The [package trials](#reader-package-trials) include the guide changes
+over `a447f8a6`. Integrated review and clean acceptance remain pending.
+Remote CI is deferred to promptset end. All release gates stay open.
+
+The wrapper verified main equal to origin/main at 02:57:26. The title
+and three paths match request `20261228-024428`. Documentation receipt
+`20261228-025339-docs-54816` passed 7/7 over `0e0011a1`. Clean acceptance
+`20261228-024428-acceptance-55520` passed 9/9 with 43/43 Release tests
+at `0e0011a1` only. The closure changed three evidence files.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "997c74f9a4d1a746f5ba4af4c209877f0c5773a909afb7cb96e78d0a4164a5fd"}
+}
+~~~
+
+#### Scope after stage 40
+
+Rebuilt the proposed [scope and handoffs](index.md#audit-scope) outside
+the checkout from all 77 [prompts](../prompts/SEQUENCE.json), their
+[outputs](../prompts/HANDOFFS.md), all 28 [requirements](../prompts/FULL_COVERAGE.md)
+and current reports. No alternative prerequisite applies.
+`check_promptset.check_audit` and `check_evidence` passed.
+
+- Compared with [the previous verdict](https://github.com/janhavelka/TEDS/blob/daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34/docs/reports/prompt_67.md#accepted-scope),
+  40 joined and only 44 and 56 changed. All subject revisions are
+  ancestors and all producer prompts match. Checked 22 nested references
+  and 50 results in 36 files. Eleven results use later tests, unchanged
+  since that verdict. Stage 40 records the base `daa0b49a`. Verified
+  its new test, adapter and client against the delivery at `ea347de9`.
+- Included eleven verified portions of blocked stages. The host and target
+  results of each of 19–21, both inputs of 24, both file paths of 35 and the host
+  input of 40 retain separate limits. Only 74–76 of 68–77 contribute.
+  The 39 exclusions are 22, 26–34, 36–38, 41–42, 45–53, 58–59,
+  61–66, 68–73 and 77. There is no independent editor or physical report.
+- Rechecked all 186 claims across 45 coverage entries and eight descriptor
+  digests. All 94 published rows matched the original and current fixtures
+  in both directions. The [30, 31 and 33 branches](#sensor-branch-and-field-checks)
+  retain `f019370f` and the [32 and 39 branches](#resistance-and-divider-evidence)
+  retain `d09e40fd`. These IDs have 32, 12, 6, 32 and 12 rows respectively.
+  All use IEEE 1451.4-2004. The [calibration tests](#field-and-array-checks)
+  for 40–42 supply no published handoffs. The [user compiler](#isolated-branch-checks)
+  covers isolated bodies only. IDs 25–29, 34–38 and 43, general editing,
+  named containers and the [other editions](prompt_55.md#edition-and-profile-exclusions)
+  remain open.
+
+#### Reader inputs and independent replay
+
+Reopened all 14 available base publications internally with PyMuPDF
+1.27.2.2. Confirmed the IEEE 1451.4-2004 imprint and 5.1.1–2 and Tables
+2–3 pp. 10–11, 6.2.2 p. 16, 6.3.1 pp. 18–19, 6.5.1 p. 21, 7.2.2 p. 24,
+Table A.1 p. 126 and Table A.10 pp. 153–154. Corrections and
+IEEE 21451-001-2017 remain unverified. No redistribution.
+
+Checked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and four MIT
+licenses. The [stage 56 differences](prompt_56.md#inputs) still apply.
+Verified all 65 files of the [driver export](#driver-read-input) against
+OneWireEEPROM `3085b322077fffb498471c98f0ff61a98af99f34` including the
+MIT notice. Preserve both notices. Ran the full provider build and
+`ctest --test-dir B --output-on-failure --no-tests=error`, 33/33 passed.
+DS2431 A1 and unmarked cases in that suite are provider evidence only.
+Rechecked all five stage 40 logs. The differing `std::max` argument
+types at Transport.cpp:566 prevented Arduino S3 and ESP-IDF S2, S3, P4
+and S31 links. That file still matches at local origin/main `b3db81e3`.
+
+Repacked the [worked prefix](../../tests/test_storage_routes.cpp) by
+shifting 61, 70, 1, 2, 514, 0 and 25 by 0, 14, 29, 34, 40, 64 and
+66 bits. Set bits 74–79 and put A5 and 01 at the ends of the first
+and last payloads. Separately used the [bridge worksheet](../../tests/fixtures/bridge-33-v1.json)
+precision 1, full bridge, 294 bits, with final user byte 91. For each
+128 and 512 byte image prepend the inverse sum modulo 256 to every
+31 bytes. The nonzero checksums were 01 and FF, or C4, 39 and 6F.
+Across the four images flipped each physical bit separately and called
+`decodePagedImage` from the unpacked host library. All 10,240 faults
+reported the correct page and physical bit offset at its start, returned
+no view and preserved every byte of the 496-byte destination filled
+with CD. This checks single faults only. A matching sum cannot establish
+authenticity, a register lock or calibration suitability.
+
+#### Reader and consumer checks
+
+The four test files match their respective prerequisite revisions.
+Used Windows, Python 3.12.10, CMake 4.0.1, Ninja 1.12.1 and GCC 15.1.0.
+Start with the [provider configuration](prompt_40.md#host-verification).
+Build the [storage targets](prompt_44.md#reproduction), `teds_port`,
+`teds_remote`, `teds_port_tests` and the [four TDL profiles](prompt_56.md#native-results).
+
+~~~sh
+ctest --test-dir B --output-on-failure --no-tests=error -R '^teds_(onewire_read|onewire_provider|storage_routes|region|foundation|reader|boundaries|raw_file|projection|inspector|local_port|remote_port|port_snapshot|tdl_.*)$'
+ctest --test-dir B -R '^teds_consumers$' --no-tests=error -V
+~~~
+
+PASS 18/18 plus the consumer matrix. Repeated reader, provider checks,
+storage routes, region, boundaries, projection, remote port, port snapshot
+and inspector with LLVM-MinGW 23.1.8. Passed 9/9 each on i686 Release
+with the four-byte size check and x86-64 Debug with ASan and UBSan.
+The first sanitizer configure cut the flags at an equals sign. Repeated
+with the full [workflow flags](../../.github/workflows/ci.yml).
+All eight `python -B tests/check_*_vectors.py` scripts passed separately.
+Independent radix checks matched all 184 ID and 972 body cuts in the
+[user vectors](inputs/tdl-branches-v1.md). Human review remains open.
+
+| Required result | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. [RAM, file, owner and driver](../../tests/test_storage_routes.cpp) agreed at 64, 73 and 74 bits. The middle cut failed at 66. Cancellation after two targeted reads preserved the prior capture. A fresh request succeeded. The [bridge client](../../tests/test_onewire_read.cpp) retained all 992 or 3968 bits. Register mapping remains offline. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. [Inspector](../../tests/test_inspector.py) and projection tests plus the [4,396 sensor and calibration](#consumer-checks-for-five-sensors) and [782 user calls](#consumer-checks-with-the-compiler) on the unpacked inspector. Stops at 74 and 14, 3,232 edition refusals, 341 checksum failures and 452 exact exports. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. [Archive checks](../../tests/test_distribution.py), version selection, [maps and symbols](../../tests/consumers.cmake) and installed reader refusals for a missing provider, wrong pin and changed files. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. [Port comparison](../../tests/test_port.py) matched four prefix and four failure cases. Replacement invalidated late results. The 64-byte port demo cannot establish integration with either full chip. The receiver uses copied observations only. |
+
+#### Reader package trials
+
+Repeated the [native matrix](prompt_56.md#native-results) with the public
+guide and change log edits. All 15 clients without a provider and 18
+with the reader passed (trials `4cfbcf3e` and `d29786f0`). The earlier
+reader trial `25748504` passed before the edits. Rechecked the
+[stage 1 substitutions](../peer-api.md) against the calls and link maps.
+
+- Logical clients use Prefix, BasicTEDS and BitStream. Captured pages
+  add ReadSource and StorageImage. Switching to an application register
+  changes the mapper. Changing edition on retained bytes needs no I/O.
+  The disabled client and remote receiver omit both libraries.
+- The region client adds Region. Reader selection adds the driver and
+  Reader. Compiled and ran the [installed example](../../examples/README.md#installed-ordinary-memory-reader)
+  verbatim with the [passive client](../../tests/onewire_client/main/client.cpp)
+  and the unpacked host sources. One Reader::capture and Driver::read
+  each. `nm -uC` on the adapter showed only planMemory, resolveProfile,
+  romCrcValid and Driver::read from the provider. The executable also
+  contains Driver::write from the provider object. Read-only describes
+  the calls. No binary exclusion of programming functions is implied.
+- Each typed client selects its definition with shared traversal. No
+  duplicate parser, production table or implicit driver dependency found.
+  The raw inspector never infers a body length from the selected chip.
+
+Repeated the [three package commands](prompt_40.md#target-builds).
+All 96 members and archive negatives passed per format. The three
+additions since the last audit are Provider.cmake, Reader.h and Reader.cpp.
+Host and PlatformIO bytes matched. Only the verified serialization
+of idf_component.yml differed in the component. The isolated PlatformIO
+native client and nine unpacked host examples passed. The tests-off
+build had no Python rule. Version generation in check mode, host runner
+regressions and Doxygen 1.13.2 with redirected output passed.
+
+| Local archive over `a447f8a6` | SHA-256 |
+| --- | --- |
+| Host | `27a0f54e903a188836c10fe34e3c6098f9dde2e97549b4ab34c5d8157d8eccd1` |
+| PlatformIO Core 6.1.19 | `dd4358e5c886e6c6b4c4dcf886aec2521681be30f6b5646ba41ff0f677b1ca90` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `827a6309f02447e92855d06f22391fe8f917d06368504a1b98005d681addab56` |
+
+The first PlatformIO pack used 6.2.0. Repeated with managed 6.1.19.
+SDK activation failed to locate esp-clangd. Used the installed 6.1.1
+Python environment directly for component packing. Rechecked the
+[earlier target symbols](#distribution-retest) for 16 IDF links and
+Arduino S3 within their original scope. No new target build or
+candidate verdict. Stage 61 has no remote run to refresh.
+
+### Historical results before the reader audit
 
 ### Reopened for stage 40, 2026-12-27
 
@@ -17,8 +180,8 @@ The [ordinary reader](prompt_40.md) changes the tested subset and
 package. Refresh [44](prompt_44.md) and [56](prompt_56.md) first, then
 rebuild the audit scope, checks and handoffs including blocked portions.
 
-The revision above and the dated results below describe the earlier
-scope only. The previous report is preserved at
+The dated results below describe the earlier scope only.
+The previous report is preserved at
 [daa0b49a](https://github.com/janhavelka/TEDS/blob/daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34/docs/reports/prompt_67.md).
 
 ### Five sensor acceptance, phase d, 2026-12-27
@@ -2972,6 +3135,35 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Ordinary reader review, phase b, 2026-12-28
+
+Two independent read-only reviewers worked in parallel at `a447f8a6`
+against the previous scope at `93a91ffb`.
+
+- **Sources and requirements.** Confirmed the base edition, page sums,
+  capacities, fixture rows and exact simulated profiles. Reproduced
+  the [single-bit sweep](#reader-inputs-and-independent-replay) and
+  confirmed the outdated planned adapter in the [scope](../teds-scope.md)
+  and [architecture](../architecture.md). Updated both and narrowed the
+  [consumer claim](../consumer-integration.md#ordinary-memory-reader).
+- **Implementation and callers.** Confirmed the stale driver comparison
+  and missing installed reader instructions. Corrected the peer guide,
+  README, examples and change log. Reproduced the reviewer’s 52 probes
+  plus the 13-byte limit on each profile using `Trial` from the reader
+  suite. Fill byte j with (7j + 29) mod 256. At limits 9, 11, 13, 31–33,
+  63–65, 127–129, 255, 257 and 511–513 each pass used the rounded-up
+  chunk count. Checked 32-byte separate allocations starting at 1, 7,
+  8, 23, 31, 32, 33 and the last page. With either scratch buffer one
+  byte short, the reader refused before traffic. All 54 probes and the original
+  suite passed against the unpacked library. Confirmed the link and
+  port limits above. No production change required.
+
+The first prompt check identified the missing local result for the
+partial audit. Added the verified storage replay above. Reread
+[67](../prompts/67_final-independent-audit.md) and reviewed the full
+diff. Git whitespace checks passed. `python scripts/check_promptset.py --next`
+validated 77 stages and selected 67.
+
 ### Five sensor review, phase d, 2026-12-27
 
 Two fresh read-only reviewers worked in parallel on `698d856c..93a91ffb`,
@@ -4395,8 +4587,13 @@ do not cover every such input.
 
 ## Next action
 
-Rebuild the [local audit](#reopened-for-stage-40-2026-12-27) after 44 and 56.
-Remote CI stays deferred to promptset end.
+Review the [phase b changes](#ordinary-reader-audit-phase-b-2026-12-28)
+on the synchronized commit with two new parallel reviewers. Rebuild
+the scope and handoffs, rerun the four checks and compare unpacked
+members before clean acceptance. Keep 40 blocked until a reviewed
+provider builds on both ESP compiler families. Follow its
+[retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
+61 open for remote CI at promptset end. No release or product approval.
 
 ### Earlier handoff
 

@@ -61,7 +61,7 @@ choices even where only an offline substitute exists.
 | Change | Affected calls or checks | What stays the same |
 | --- | --- | --- |
 | File to callback | Replace host I/O with `ReadSource` and `readSnapshot`. With logical RAM skip both capture and mapping. | The same prefix caller sees the same bit cuts in the replay. |
-| Chip profile only | Design for DS2431 versus original DS24B33. Rebind the exact profile, identity, region limits, timing and transfer budget. Recheck full extent and `planPagedStorage` with 4 versus 16 pages. `testRead` models sizes only, with 10 versus 40 callbacks at a 13-byte limit. | The owner can still call `readSnapshot`, `decodePagedImage` and the same inspector for compatible simple pages. No chip API exists in this core. |
+| Chip profile only | Rebind the exact profile, identity, region limits, timing and transfer budget. The [driver replay](../tests/test_onewire_read.cpp) uses `Reader::capture` on a simulated bus with `Ds2431A2Plus` and original `Ds24b33`. At a 13-byte limit each pass takes 10 or 40 reads respectively. | Check all 4 or 16 pages with `decodePagedImage`. Reuse the same prefix inspector. The core needs no chip API. |
 | Mapping only | Repack the same first 39 logical bytes offline as eight register bytes and a data page. Call `decodeApplicationRegisterImage` instead of simple page extraction. The combined checksum passes and the page alone fails. | Same logical prefix caller. Preserve both regions. A physical claim separately needs observed lock on that device. Unlocked data is outside the profile and unknown lock stays unresolved. |
 | Edition only | Change the tag to `Iso21451_4_2010` on retained logical bytes. Inspection returns `UnsupportedEdition`. Mapping also requires its own explicit supported tag when starting from a dump. | No callback or fallback. Keep the same input and reporting path. IEEE 1451.0 requires a separate family reader and access metadata. |
 | Select sensor definitions | Supply a complete record. The [same caller](../tests/test_sensor_audit.cpp) reads the bridge with either catalogue. With only 33 enabled, an initial 30 or 31 stops at bit 74 and leaves its tail opaque. | Only the [selected definitions](../tests/sensor_selection.cpp) change. Capture, mapping, raw Basic and prefix calls stay independent. |
@@ -149,6 +149,7 @@ development API under D049–D051 and D060–D061.
 - TMP11x distinguishes header and linked versions. TEDS exposes the full
   generated `teds::VERSION` string. Verify the selected package and build
   independently. No linked runtime version function is implied.
-- OneWireEEPROM owns commands and chip geometry. The compared revisions
-  expose ROM and CRC helpers only. A matching ROM CRC says nothing about
-  payload integrity. Keep the mapper usable without the proposed driver.
+- OneWireEEPROM owns commands and chip geometry. The stage 1 comparison
+  covered ROM and CRC helpers only. The [ordinary reader](consumer-integration.md#ordinary-memory-reader)
+  uses a separate driver pin. A matching ROM CRC says nothing about
+  payload integrity. The mapper still works without the driver.

@@ -31,7 +31,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [frequency response](examples/README.md#frequency-response) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 42 records. Keep frequency in Hz, signed deviation in percent and both raw codes. |
 | Develop template codecs | Internal [record traversal](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#bound-records) applies [2004 scalar rules](https://github.com/janhavelka/TEDS/blob/main/docs/format-baseline.md#scalar-types) and selector framing to caller-supplied definitions. Tests cover inspection, complete decode and writes. |
 | Decode other templates, IEEE 1451.0 or other editions | Research and planned codecs. The [paired example](https://github.com/janhavelka/TEDS/blob/main/examples/README.md#same-prefix-different-template-result) shows how a successful prefix inspection can hide a malformed body. No conformance claim. |
-| Capture ordinary memory | Optional read binding for DS2431 and original DS24B33, tested on a simulated bus. No hardware qualification. |
+| Capture ordinary memory | [Optional reader](examples/README.md#installed-ordinary-memory-reader) tested on a simulated bus with DS2431 A2+ and original DS24B33. The pinned driver fails to compile for ESP. No hardware qualification. |
 | Program a sensor or apply a calibration | External responsibilities. No adapter write path or automatic application. |
 
 ## Implementation plan

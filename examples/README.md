@@ -545,6 +545,34 @@ and requires caller-owned callbacks for capture. Check `ReadStatus::Ok`
 before using captured bytes. A successful `capacity` call can still report
 `plan.fits == false`. Neither operation grants programming permission.
 
+### Installed ordinary memory reader
+
+For a native reader, build the library with the adapter enabled and both
+[provider options](../README.md#native-build-from-a-source-checkout) before
+installing it. A region-only install has the headers but lacks the compiled
+reader. The driver is supplied separately. In the application, set
+`TEDS_ONEWIRE_ROOT` to the same clean, absolute OneWireEEPROM export and
+point `TEDS_DIR` at the installed `lib/cmake/TEDS` directory. For an existing
+executable target `client`, add the driver once.
+
+```cmake
+set(TEDS_ONEWIRE_REVISION "3085b322077fffb498471c98f0ff61a98af99f34")
+add_subdirectory("${TEDS_ONEWIRE_ROOT}" driver)
+find_package(TEDS CONFIG REQUIRED COMPONENTS onewire)
+target_link_libraries(client PRIVATE TEDS::onewire)
+```
+
+Include `<TEDS/onewire/Reader.h>`. Hold one port lease across both reads.
+Use separate buffers and check `ReadStatus::Ok` before mapping the capture.
+Retire prior DS24B33 staging even on failure. See the
+[owner and grant contract](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#ordinary-memory-reader).
+Core-only applications can omit the driver and request just
+`find_package(TEDS CONFIG REQUIRED)`.
+
+The host replay uses a simulated bus with `Ds2431A2Plus` and original
+`Ds24b33`. The [reader builds for ESP](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_40.md#target-builds)
+fail in the pinned driver. The following SDK examples use the core alone.
+
 ## PlatformIO
 
 Use Core 6.1.19 for the [example environments](consumer/platformio.ini).

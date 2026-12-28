@@ -8,8 +8,11 @@ All notable changes are documented here. The format follows
 
 Added an optional [ordinary memory reader](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#ordinary-memory-reader)
 for DS2431 and original DS24B33. The serialized owner supplies the
-driver, binding and grant. Host tests use the driver's fake bus.
-Discard any previous DS24B33 staging after a read attempt.
+driver, binding and grant. [Native clients](examples/README.md#installed-ordinary-memory-reader)
+can select the installed reader independently of the core. Host tests
+use the driver's fake bus with DS2431 A2+ and original DS24B33.
+Discard any previous DS24B33 staging after a read attempt. The pinned
+driver fails to compile for Arduino ESP32-S3 and the tested ESP-IDF targets.
 
 Added separate IEEE 1451.4-2004 [resistance and divider APIs](examples/README.md#resistance-and-divider).
 Template 32 supports four resistance representations. Template 39 keeps

@@ -30,7 +30,8 @@ without introducing a dependency on another complete firmware application.
 
 The repository and package use `TEDS`, namespace `teds`, entry header
 `TEDS/TEDS.h` and CMake target `TEDS::teds`. The [read-only source](reader-api.md)
-is available. The planned OneWireEEPROM adapter stays in this repository as
+is available. The optional [ordinary memory reader](consumer-integration.md#ordinary-memory-reader)
+uses the adapter in this repository under
 target `TEDS::onewire` in `adapters/onewire`, namespace `teds::onewire`,
 option `TEDS_BUILD_ONEWIRE_ADAPTER`, off by default (TEDS-D054).
 

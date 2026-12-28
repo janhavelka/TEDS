@@ -104,7 +104,8 @@ need separate measurements against applicable limits (TEDS-D040).
 
 The [reader](../adapters/onewire/include/TEDS/onewire/Reader.h) uses
 [OneWireEEPROM 3085b322](https://github.com/janhavelka/OneWireEEPROM/tree/3085b322077fffb498471c98f0ff61a98af99f34).
-Host tests cover DS2431 and original DS24B33. The pin has an
+Host tests exercise the reader on a simulated bus with `Ds2431A2Plus`
+and original `Ds24b33`. The pin has an
 [ESP compiler error](reports/prompt_40.md#target-builds).
 No physical access, programming or register path is qualified.
 
