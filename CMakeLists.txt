@@ -193,6 +193,17 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_voltage_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_voltage_tests PRIVATE TEDS::teds)
         add_test(NAME teds_voltage_30 COMMAND teds_voltage_tests)
+        set(motion_vectors "${CMAKE_CURRENT_BINARY_DIR}/motion.inc")
+        add_custom_command(OUTPUT "${motion_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_displacement_strain_vectors.py"
+                    "${motion_vectors}"
+            DEPENDS tests/check_displacement_strain_vectors.py tests/fixtures/displacement-strain-v1.json
+            VERBATIM)
+        add_executable(teds_motion_tests tests/test_displacement_strain.cpp "${motion_vectors}")
+        target_include_directories(teds_motion_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_motion_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_displacement_strain COMMAND teds_motion_tests)
+
         set(passive_vectors "${CMAKE_CURRENT_BINARY_DIR}/passive_vectors.inc")
         add_custom_command(OUTPUT "${passive_vectors}"
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_resistance_divider_vectors.py"
@@ -341,7 +352,7 @@ if(TEDS_BUILD_EXAMPLES)
     if(TEDS_BUILD_TESTS)
         add_test(NAME teds_current_loop_example COMMAND teds_current_loop_example)
     endif()
-    foreach(sensor voltage resistance divider)
+    foreach(sensor voltage resistance divider transformer strain)
         add_executable(teds_${sensor}_example examples/host/${sensor}.cpp)
         target_link_libraries(teds_${sensor}_example PRIVATE TEDS::teds)
         if(TEDS_BUILD_TESTS)

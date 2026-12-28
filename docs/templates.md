@@ -16,7 +16,8 @@ and [polynomial calibration](#polynomial-calibration) passed local checks
 in both domains. [Stage 19](reports/prompt_19.md) and [stage 20](reports/prompt_20.md)
 each have four handoffs pending. [Stage 21](reports/prompt_21.md#phase-d-acceptance)
 verified [frequency response](#frequency-response) locally in both
-directions. Its two handoffs are pending. The remaining 11 IDs are planned.
+directions. Its two handoffs are pending. [Displacement and strain](#displacement-and-strain)
+have focused tests pending review. The remaining nine IDs are planned.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -354,3 +355,40 @@ from the final user area. Keep the original for unchanged export. The
 offline calls use fixed stack storage for 116 scratch entries, with
 20 occurrences, two paths and two sections on decode. See the
 [measured cost](../examples/README.md#bridge-load-cell) before target use.
+
+## Displacement and strain
+
+Select `Ieee1451_4_2004` and one [Transformer34](../include/TEDS/Transformer34.h)
+or [Strain35](../include/TEDS/Strain35.h) record. Each call handles
+Basic, one section and closure. The [worksheet notes](reports/inputs/displacement-strain-v1.md)
+give all field offsets, roles, units, limits and interpretation of
+Tables A.11–12 and A.5 pp. 223–227. See [stage 26](reports/prompt_26.md)
+for local checks and remaining review.
+
+| Record | Body bits | Through closure |
+| --- | ---: | ---: |
+| 34 compact V/V | 209 | 286 |
+| 34 Single V/V | 251 | 328 |
+| 35 strain gauge | 229 | 306 |
+
+For 34 choose `LinearTravel` in m, mm or inches, or `RotaryTravel` in
+radians or degrees. Endpoints are binary32 in the chosen unit.
+Multiply by `scaleToSI` to obtain metres or radians. The degree scale is
+0.0174533. The output ratio uses 0.001 steps or binary32. The assigned
+mapping is linear. Excitation is AC RMS. The three frequencies use the
+1 Hz step from A.5 p. 225 (D026, D093).
+
+For 35 use m/m for strain and V/V for output and offset. Transverse
+sensitivity is a fraction. The area in mm² uses seven ID bits under
+A.12 and A.5 p. 227, despite the six-bit user example in B.3.2.8.
+Gauge geometry and bridge selection are independent. Under 7.4.5.4
+the A.5 order gives 0 quarter, 1 half and 2 full. Table B.8 disagrees
+on full. Read bridge code 3 and gauge codes 17–31 as unknown (D093).
+No correction, installation or excitation type is inferred.
+
+Use the [examples](../examples/README.md#displacement-and-strain) with
+separate scratch and destination buffers. Fresh writes round to nearest
+with ties to even. An empty numeric optional requests all ones. It
+keeps the slot. Unknown codes and nonfinite numbers cannot be requested
+as fresh values. For exact export retain the borrowed original bits.
+Neither ID supplies a write grant or calibration decision.

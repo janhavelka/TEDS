@@ -29,6 +29,26 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Displacement and strain
+
+With `TEDS_BUILD_EXAMPLES=ON`, build and run each sensor independently.
+
+~~~sh
+cmake --build build --config Release --target teds_transformer_example teds_strain_example
+./build/teds_transformer_example
+./build/teds_strain_example
+~~~
+
+The [rotary transformer](host/transformer.cpp) stores degrees and a
+compact V/V span. Its 286-bit record includes Basic and closure.
+To describe linear travel, assign `LinearTravel{LinearUnit::Millimetre, -5, 5}`
+to `sensor.travel`. Use a 41-byte buffer for Single output precision.
+
+The [strain gauge](host/strain.cpp) uses 306 bits. A stored zero offset
+remains present. Calling `sensor.offset.reset()` requests an excluded
+offset in the same slot. The gauge factor is quantized. No code here
+applies a correction or establishes how the sensor is wired.
+
 ## Resistance and divider
 
 Build each caller separately from the package root.

@@ -14,6 +14,8 @@
 #include "TEDS/Voltage30.h"
 #include "TEDS/Resistance32.h"
 #include "TEDS/Divider39.h"
+#include "TEDS/Transformer34.h"
+#include "TEDS/Strain35.h"
 #include "TEDS/StorageImage.h"
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"

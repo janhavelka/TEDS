@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added [transformer and strain gauge examples](examples/README.md#displacement-and-strain)
+and separate read, measure and write APIs for IEEE 1451.4-2004 Templates
+34 and 35. Unknown fixed-width gauge choices survive inspection and exact
+export. Undefined travel selections stop decoding at the selector.
+
 Added an optional [ordinary memory reader](https://github.com/janhavelka/TEDS/blob/main/docs/consumer-integration.md#ordinary-memory-reader)
 for DS2431 and original DS24B33. The serialized owner supplies the
 driver, binding and grant. [Native clients](examples/README.md#installed-ordinary-memory-reader)

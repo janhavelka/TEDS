@@ -25,6 +25,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [bridge sensor](examples/README.md#bridge-load-cell) | Measure, encode and decode one IEEE 1451.4-2004 Template 33 record from Basic through closure. Includes all 46 physical choices and all three output precisions. |
 | Read or write a [voltage-output sensor](examples/README.md#voltage-output-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 30. Select fixed, 20 mV step or binary32 voltage limits independently of the physical range. |
 | Read or write a [current-loop sensor](examples/README.md#current-loop-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 31. Choose fixed 4–20 mA or binary32 ampere endpoints independently of the physical unit and power source. |
+| Read or write [displacement or strain](examples/README.md#displacement-and-strain) | Template 34 distinguishes linear and rotary travel. Template 35 separates strain, signal ratios and gauge properties. |
 | Read or write a [resistance sensor or divider](examples/README.md#resistance-and-divider) | Measure, encode and decode Template 32 in ohms or Template 39 in V/V. Preserve the selected electrical range. |
 | Read or write a [calibration table](examples/README.md#calibration-table) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 40 records. Preserve both point codes, percentages and order. |
 | Read or write a [segmented polynomial](examples/README.md#polynomial-calibration) | Measure, encode and decode isolated IEEE 1451.4-2004 Template 41 records. Bound segment and term counts separately and retain binary32 coefficient words. |
@@ -75,7 +76,8 @@ and [Template 41](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prom
 passed local read and write checks in both domains.
 [Template 42](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_21.md)
 passed local checks for frequency response in both directions. All three
-calibration templates await publication of their handoffs. The other 11
+calibration templates await publication of their handoffs. [Templates 34 and 35](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_26.md)
+have focused local checks pending independent review. The other nine
 entries are planned.
 The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.

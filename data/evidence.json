@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "10e6a6bc84804e4d646babfa7ac6638c8855249d50d480053036383345778d09"
+      "review_sha256": "23afa4cbe485042fe25cdfa4f9259952d0b59b78ed1d6ca7b44d63c50101d07c"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "5babdcfff93316b49ddf561c7c2c898759f2249669d68c3970498fd24d3b1317"
+      "review_sha256": "c6c1fe862d2f2f95e666b407410c3b34dd5f385dc0aca6920df352ef9177755b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7981834f6f8e70a6a83382efe4990371a91f89ec4a9153a8216678d36e83cc17"
+      "review_sha256": "bb5042008313be1a93930d837dfb281e7f1983ac0153d9ccf94c9ab9f6ecff58"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "e14f12e3595184981702ceb4ebfc3a413808171a9e566d32e03c9f65aac258bd"
+      "review_sha256": "d76c962a569dde4ab404273b7f60085553241f9c57317a5663ffe21b01abb326"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "1f04ab072ffaf9b751f38ddc5331640c112cc28e515ca387e7a7319359cc86c1"
+      "review_sha256": "522eda571f6e35f6d1b1b6d119f83bcc92e3c3fc1cf73fbf01ee12335978a9b5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2994,13 +2994,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.11 and A.5 listings",
-      "interpretation": "Verify AC linear/rotary variable differential transformer (LVDT/RVDT) sensor against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Five travel units and two output precisions. Stage 26 vectors prepared. Independent review and accepted member evidence pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "91fb4b5a611c8cfd64cf07fd4af80b9b67e9340322fc5c07cdbf44e1d0ad28a8"
+      "review_sha256": "59bbbc64ed14773a0f2a827d75943ce3b3a9f73e7fdc939cf105582f446e7539"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3011,13 +3011,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.12 and A.5 listings",
-      "interpretation": "Verify Strain gage against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Seventeen gauge and three bridge choices. Stage 26 vectors prepared. Independent review and accepted member evidence pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7bbad1cbb7fb967e1fbded884514a19f39111ccc0da24209d236eec269f65f84"
+      "review_sha256": "7e3b22a9b4bdab7d208b4dc1f3ebe2dc0138a60fbf46db992899da2cb5a5610d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4636,7 +4636,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "78ff722b79c62c70a5aeb24500d02ed71cd122d75a79c698a408dc82d081bed3"
+      "review_sha256": "cae6fc4fb9277dcaade77e1bb4760c3151f20b768bd252c1f6df61914adfa3e6"
     },
     {
       "edition": "project",
@@ -4684,15 +4684,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, five sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
-        "expected": "Fifteen independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
+        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, seven sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
+        "expected": "Seventeen independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
         "revision": "0f19ff144d23f76aff171403b6bba3364463d792",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "a2cb7563afefe14dd1a4e4f39045024d3710ef4f64483ae52cc11fb0f4c639c5"
+      "review_sha256": "9ecc538d63971e3444d488e968def782cb4325a4166712da95986933d89933d2"
     },
     {
       "edition": "project",
@@ -4719,7 +4719,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "9a134ee3eea78d7d1bc5f4d00016b07c0ff43e1eb600605d1119bb91a7a51388"
+      "review_sha256": "61eea0dbc0fc209947c581ad52409fe51c9ac3567e0451132b709079c07924c7"
     },
     {
       "edition": "project",

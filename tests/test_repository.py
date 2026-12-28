@@ -207,6 +207,8 @@ def check_inventories(base):
                 test = f"tests/test_{worksheets[n]}_{n}.cpp" if n in worksheets else fixture
                 if n in {32, 39}:
                     test = "tests/test_resistance_divider.cpp"
+                if n in {34, 35}:
+                    test = "tests/test_displacement_strain.cpp"
                 vector = dict(kind="synthetic", test=test, fixture=fixture, permission="MIT",
                               revision="1"*40, producer="hand calculation", input="07",
                               expected="7", negative="empty input truncates")
@@ -225,14 +227,20 @@ def check_inventories(base):
             stale_only({f"template-{n}"})
             path.write_bytes(saved)
 
-        # These two definitions share a caller and the voltage unit worksheet.
-        if first & {32, 39}:
-            for name in ("test_resistance_divider.cpp", "check_resistance_divider_vectors.py",
-                         "fixtures/voltage-30-v1.json"):
+        # A shared caller or worksheet dependency invalidates both members.
+        shared = [
+            ({32, 39}, ("test_resistance_divider.cpp", "check_resistance_divider_vectors.py",
+                        "fixtures/voltage-30-v1.json")),
+            ({34, 35}, ("test_displacement_strain.cpp", "check_displacement_strain_vectors.py")),
+        ]
+        for group, dependencies in shared:
+            if not first & group:
+                continue
+            for name in dependencies:
                 path = base / "tests" / name
                 saved = path.read_bytes()
                 path.write_bytes(saved + b"\n")
-                stale_only({f"template-{n}" for n in first & {32, 39}})
+                stale_only({f"template-{n}" for n in first & group})
                 path.write_bytes(saved)
 
         def change(obj, field, value, diagnostic, unrelated=None):
@@ -535,6 +543,8 @@ def check_inventories(base):
                 ("examples/host/voltage.cpp", {host}),
                 ("examples/host/resistance.cpp", {host}),
                 ("examples/host/divider.cpp", {host}),
+                ("examples/host/transformer.cpp", {host}),
+                ("examples/host/strain.cpp", {host}),
                 ("examples/host/calibration.cpp", {host}),
                 ("examples/host/polynomial.cpp", {host}),
                 ("examples/host/frequency.cpp", {host}),

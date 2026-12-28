@@ -544,6 +544,17 @@ and compare six large image hashes. With an output path it generates
 The [derivation](../docs/reports/inputs/polynomial-41-v1.md) gives
 the counts, exact field cuts and rounding rules for both domains.
 
+## Displacement and strain
+
+Run `python -B tests/check_displacement_strain_vectors.py` to reproduce
+the [worksheet](fixtures/displacement-strain-v1.json) by two placements.
+A destination path generates `motion.inc` for the
+[caller](test_displacement_strain.cpp). Run
+`ctest --test-dir build -R teds_displacement_strain --output-on-failure`
+to check unit choices, both precisions, gauge and bridge combinations,
+retained codes, truncation and the next section with either definition
+omitted. See the [limits and calculations](../docs/reports/inputs/displacement-strain-v1.md).
+
 ## Resistance and divider
 
 Run `python -B tests/check_resistance_divider_vectors.py` to check the

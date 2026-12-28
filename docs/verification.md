@@ -70,6 +70,11 @@ checks](../tests/README.md#resistance-and-divider). Run the two
 [examples](../examples/README.md#resistance-and-divider) separately
 and check their link maps in the installed consumer suite.
 
+[Stage 26](reports/prompt_26.md) adds the [displacement and strain
+checks](../tests/README.md#displacement-and-strain). Run the two
+[clients](../examples/README.md#displacement-and-strain) independently
+and check that each links only the selected definition.
+
 ## Calibration tables
 
 Run `python -B tests/check_calibration_table_vectors.py` to reproduce
