@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 #include "RawFile.h"
 #include "RegionOwner.h"
+#ifdef TEDS_TEST_ONEWIRE_READER
+#include <TEDS/onewire/Reader.h>
+#include "FakeBus.h"
+#include "TestLine.h"
+#endif
 #include <TEDS/TEDS.h>
 #include <algorithm>
 #include <array>
@@ -34,9 +39,137 @@ bool prefix(Bits input) {
             p.stop == PrefixStop::StandardTemplate && p.selector == 0 && p.templateId == 25);
 }
 
-bool replay(const fs::path& path, bool large, bool damaged) {
+#ifdef TEDS_TEST_ONEWIRE_READER
+// Start with an unrelated published view. Cancel after receiving the last
+// byte of pass two, then make a new request on the same reader.
+bool readDriver(bool large, Bytes pages, Buffer first, Buffer second, Capture& result) {
+    namespace ow = onewireeeprom;
+    namespace sim = ow::test;
+    const auto id = large ? ow::ProfileId::Ds24b33 : ow::ProfileId::Ds2431A2Plus;
+    const RomId rom = large ? RomId{0x23, 1, 2, 3, 4, 5, 6, 0x28} : RomId{0x2d, 1, 2, 3, 4, 5, 6, 0x57};
+    sim::Time clock;
+    sim::Upstream upstream;
+    sim::ReadImage small{};
+    sim::Ds24b33Image big{};
+    sim::FakeBus fake(clock, upstream);
+    auto& wire = fake.wires[0];
+    wire.owner.exclusiveRom = rom;
+    wire.devices[0] = {rom, true};
+    if (large) wire.devices[0].ds24b33 = &big;
+    else wire.devices[0].image = &small;
+    auto* memory = large ? big.bytes.data() : small.bytes.data();
+    REQUIRE(pages.size == (large ? big.bytes.size() : small.bytes.size()));
+    std::copy_n(pages.data, pages.size, memory);
+    auto transport = fake.port(0);
+    auto line = sim::searchLine(transport);
+    transport.envelope = &line;
+    transport.callbackUs = 50000;
+    ow::ClaimSlot claim;
+    ow::Bus bus;
+    ow::Driver driver;
+    const ow::Config config{rom, {id, 19}, {7, id, 2800, 5250, -40, 85}, true};
+    ow::TransportBounds init{};
+    REQUIRE(bus.bind({transport, &claim, 1}).ok() && bus.estimateSearch(1, false, init).ok());
+    REQUIRE(driver.begin(bus, config, {bus.binding(), 1, {clock.caller, init.jobUs}, init}).status().ok());
+    const ow::MemoryGrant grant{{bus.binding(), transport.line, 1, rom, config.identity, config.window, 27},
+                                ow::MemoryOp::Read, {ow::RegionKind::Ordinary, {0, pages.size}}};
+    const Binding target{large ? 2u : 1u, 3, bus.binding().epoch, rom, 19, 1, 1, 27,
+                         {StorageProfile::Whole1451_4, pages.size, 0, pages.size},
+                         Space::Data, Memory::Ordinary, Lock::Unknown, false, 0, true};
+    struct Context {
+        sim::Time& clock;
+        Binding target;
+        bool interrupt{true}, cancelled{};
+    } owner{clock, target};
+    Reader reader(driver, target, grant, {&owner, [](void* ctx) noexcept {
+        const auto& c = *static_cast<Context*>(ctx);
+        return State{c.target, c.clock.us, c.cancelled};
+    }, [](void* ctx, unsigned pass, const ow::MemoryRead& read) noexcept {
+        auto& c = *static_cast<Context*>(ctx);
+        if (c.interrupt && pass == 2 && read.result.validPrefix == c.target.pages.size)
+            c.cancelled = true;
+    }});
+    const Budget limits{pages.size, 2000000000, 1000000000, 100, 100, 8000000, 100,
+                        {8000000,8000000,0,4}, {8000000,8000000,0,4}};
+    ReadTrace trace{};
+    // A prior image with the opposite geometry makes even a length-only
+    // publication visible. Its erased value is known to the synthetic owner.
+    auto other = device(!large);
+    other.erasedKnown = true;
+    other.erased = 0xFF;
+    std::array<std::uint8_t, 512> old{};
+    old.fill(0xCC);
+    const auto saved = old;
+    const Capture prior{other, {old.data(), other.pages.size}, Blank::NotErased};
+    auto capture = prior;
+    REQUIRE(reader.capture(limits, first, second, capture, trace) == ReadStatus::Cancelled);
+    REQUIRE(owner.cancelled && !upstream.lease && (large ? big.frames : small.frames) == 2);
+    REQUIRE(capture.source.matches(prior.source) &&
+            capture.blank == prior.blank && capture.bytes.data == prior.bytes.data &&
+            capture.bytes.size == prior.bytes.size && old == saved);
+    // Neither destination may carry a successful image over from the cancelled call.
+    std::fill_n(first.data, first.size, 0x5A);
+    std::fill_n(second.data, second.size, 0xCC);
+    owner.interrupt = false;
+    owner.cancelled = false;
+    REQUIRE(reader.capture(limits, first, second, capture, trace) == ReadStatus::Ok);
+    REQUIRE((large ? big.frames : small.frames) == 4 && !upstream.lease && !fake.armed() && old == saved);
+    REQUIRE(capture.source.matches(target) && capture.blank == Blank::Unknown &&
+            capture.bytes.data == first.data && capture.bytes.size == pages.size);
+    for (auto* data : {memory, first.data, second.data})
+        REQUIRE(std::equal(pages.data, pages.data + pages.size, data));
+    result = capture;
+    return true;
+}
+#endif
+
+bool compare(const fs::path& path, RawFile& file, const Capture& capture,
+             const std::array<std::uint8_t, 512>& pages, bool large, bool damaged) {
     const std::size_t size = large ? 512 : 128;
     const std::size_t bits = large ? 3968 : 992;
+    std::array<std::uint8_t, 496> decoded{};
+    decoded.fill(0xCC);
+    const auto prior = decoded;
+    std::array<std::uint8_t, 496> expected{};
+    std::copy(worked.begin(), worked.end(), expected.begin());
+    expected[30] = 0xA5;
+    expected[bits / 8 - 1] = 1;
+    Bytes logical{};
+    const auto mapped = decodePagedImage(edition, capture.bytes, {decoded.data(), decoded.size()}, logical);
+    for (const auto limit : {64u, 73u, 74u}) {
+        REQUIRE(file.read(path, size, {Layout::Paged, edition, limit}) == FileStatus::Ok);
+        REQUIRE(file.origin() == path && file.selection().validBits == limit &&
+                file.selection().layout == Layout::Paged && file.selection().edition == edition);
+        REQUIRE(file.original().size == size &&
+                std::equal(pages.begin(), pages.begin() + size, file.original().data));
+        // A missing copy must not inherit the previous limit's payload.
+        auto saved = prior;
+        Bits view{};
+        const auto loaded = file.logical({saved.data(), saved.size()}, view);
+        if (damaged) {
+            for (const auto result : {mapped, loaded}) {
+                REQUIRE(result.status == Status::ChecksumMismatch && result.index == size / 32 - 1 &&
+                        result.bitOffset == (size - 32) * 8);
+            }
+            REQUIRE(!logical.data && !view.bytes.data && decoded == prior && saved == prior);
+            continue;
+        }
+        REQUIRE(mapped.status == Status::Ok && loaded.status == Status::Ok);
+        REQUIRE(logical.data == decoded.data() && view.bytes.data == saved.data() &&
+                logical.size == bits / 8 && view.bytes.size == logical.size && view.validBits == limit);
+        REQUIRE(decoded == saved &&
+                std::equal(expected.begin(), expected.begin() + logical.size, decoded.begin()));
+        REQUIRE(prefix({{worked.data(), worked.size()}, limit}) && prefix(view) && prefix({logical, limit}));
+        Capacity c{};
+        REQUIRE(capacity(edition, capture.source, limit, c) == Status::Ok && c.availableBits == bits &&
+                c.plan.fits && c.plan.physicalBytesRequired == 32 &&
+                c.plan.freeWholeBytes * 8 + c.plan.freePartialBits == bits - limit);
+    }
+    return std::equal(pages.begin(), pages.begin() + size, capture.bytes.data);
+}
+
+bool replay(const fs::path& path, bool large, bool damaged) {
+    const std::size_t size = large ? 512 : 128;
     // Independent first and last pages. No encoder or device supplies the oracle.
     std::array<std::uint8_t, 512> pages{};
     pages[0] = 1;
@@ -72,45 +205,13 @@ bool replay(const fs::path& path, bool large, bool damaged) {
             std::equal(pages.begin(), pages.begin() + size, b.begin()));
     REQUIRE(fake.freshReads == (large ? 80u : 20u) && fake.finishes == 2);
 
-    std::array<std::uint8_t, 496> decoded{};
-    decoded.fill(0xCC);
-    const auto prior = decoded;
-    std::array<std::uint8_t, 496> expected{};
-    std::copy(worked.begin(), worked.end(), expected.begin());
-    expected[30] = 0xA5;
-    expected[bits / 8 - 1] = 1;
-    Bytes logical{};
-    const auto mapped = decodePagedImage(edition, capture.bytes, {decoded.data(), decoded.size()}, logical);
     RawFile file;
-    for (const auto limit : {64u, 73u, 74u}) {
-        REQUIRE(file.read(path, size, {Layout::Paged, edition, limit}) == FileStatus::Ok);
-        REQUIRE(file.origin() == path && file.selection().validBits == limit &&
-                file.selection().layout == Layout::Paged && file.selection().edition == edition);
-        REQUIRE(file.original().size == size &&
-                std::equal(pages.begin(), pages.begin() + size, file.original().data));
-        // A missing copy must not inherit the previous limit's payload.
-        auto saved = prior;
-        Bits view{};
-        const auto loaded = file.logical({saved.data(), saved.size()}, view);
-        if (damaged) {
-            for (const auto result : {mapped, loaded}) {
-                REQUIRE(result.status == Status::ChecksumMismatch && result.index == size / 32 - 1 &&
-                        result.bitOffset == (size - 32) * 8);
-            }
-            REQUIRE(!logical.data && !view.bytes.data && decoded == prior && saved == prior);
-            continue;
-        }
-        REQUIRE(mapped.status == Status::Ok && loaded.status == Status::Ok);
-        REQUIRE(logical.data == decoded.data() && view.bytes.data == saved.data() &&
-                logical.size == bits / 8 && view.bytes.size == logical.size && view.validBits == limit);
-        REQUIRE(decoded == saved &&
-                std::equal(expected.begin(), expected.begin() + logical.size, decoded.begin()));
-        REQUIRE(prefix({{worked.data(), worked.size()}, limit}) && prefix(view) && prefix({logical, limit}));
-        Capacity c{};
-        REQUIRE(capacity(edition, capture.source, limit, c) == Status::Ok && c.availableBits == bits &&
-                c.plan.fits && c.plan.physicalBytesRequired == 32 &&
-                c.plan.freeWholeBytes * 8 + c.plan.freePartialBits == bits - limit);
-    }
+    REQUIRE(compare(path, file, capture, pages, large, damaged));
+#ifdef TEDS_TEST_ONEWIRE_READER
+    std::array<std::uint8_t, 512> first{}, second{};
+    REQUIRE(readDriver(large, {pages.data(), size}, {first.data(), size}, {second.data(), size}, capture));
+    REQUIRE(compare(path, file, capture, pages, large, damaged));
+#endif
     auto copy = path;
     copy += ".copy";
     REQUIRE(file.exportOriginal(copy) == FileStatus::Ok);

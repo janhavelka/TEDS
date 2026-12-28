@@ -54,7 +54,7 @@ The new capture stops at bit 14 without an ordinary identity.
 ## Ordinary driver reads
 
 With the [reviewed provider](../docs/consumer-integration.md#build-selection)
-and tests on, run `ctest --test-dir build -R teds_onewire --output-on-failure`.
+and tests on, run `ctest --test-dir build -R 'teds_(onewire|storage_routes)' --output-on-failure`.
 [The bus test](test_onewire_read.cpp) uses the real driver and that
 revision's fake transport. It checks both full captures and all selections,
 counts, cleanup and release traces. The independent [bridge worksheet](fixtures/bridge-33-v1.json)
@@ -92,6 +92,14 @@ payload ends in A5, bringing its sum to 767 and its checksum to 01. Zero
 pages separate it from the final page with checksum FF and last byte 01.
 Changing only that byte to 02 must block both mappings at bit 768 or 3840.
 The raw capture and exact file export must still include the damaged byte.
+
+Selecting the [ordinary reader](#ordinary-driver-reads) also runs these
+same four dumps through the pinned driver in `teds_storage_routes`.
+Cancel after the second full stream and check that a synthetic prior
+capture of the other size retains its binding, view, blank state and bytes.
+Clear both scratch buffers and issue a new request. Compare both
+acquisitions, the mapped payload, source capacity and failure offsets
+with the saved dump. Only the two driver tests link the test transport.
 
 ## Host files
 
