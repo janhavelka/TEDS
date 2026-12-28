@@ -265,6 +265,12 @@ archives passed with 105 files each. The native matrices passed 17
 clients without a driver and 20 with the provider. Phase c review and
 clean acceptance remain pending. Remote CI is deferred to promptset end.
 
+On 2026-12-28 both [stage 67 reviews](../reports/prompt_67.md#seven-sensor-review-phase-c-2026-12-28)
+and all four local checks passed at `1baac408`. The 216 handoffs
+matched phase b. Clarified which register claims have coverage entries.
+Phase d needs clean acceptance of the synchronized checkpoint.
+Remote CI remains deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -369,6 +375,10 @@ reconfirmed internal access to all 14 base editions. Rechecked IEEE
 1451.4-2004 Tables A.11–12, A.5 pp. 223–227 and B.3.2 pp. 256–262.
 Reproduced the 105 stage 26 images, the same driver export and all
 33 provider tests. Fixture scope and redistribution limits are unchanged.
+At `1baac408` the [phase c review](../reports/prompt_67.md#seven-sensor-checks-phase-c-2026-12-28)
+reconfirmed internal access to IEEE 1451.4-2004 and the same A.11–12,
+A.5 and B.3.2 page ranges. Corrections remain unverified. The pinned
+driver export matched and all 33 provider tests passed again.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
 IEEE 21451-001-2017 remains unavailable for review.

@@ -4,12 +4,48 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 9d35b62d4692ae5fcd4387e300286e11aad6608c |
+| Revision | 1baac408e3e7629d55f308178e0e107a57a13347 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Seven sensor checks, phase c, 2026-12-28
+
+**All four local checks passed at `1baac408`.** The [independent
+reviews](#seven-sensor-review-phase-c-2026-12-28) covered the ten
+files changed since `9d35b62d`. The title and paths matched request
+`20261228-053704`. The wrapper verified main equal to origin/main at
+05:50:54. Native receipt `20261228-055013-native-52708` passed 8/8
+including 46 tests on edits over `9d35b62d`. Clean acceptance is pending.
+
+Rebuilt the [proposed scope](#scope-after-stage-26) from the producers.
+The 38 subject references, 38 exclusions, four checks, gaps and 216
+handoffs matched phase b byte for byte. Rechecked 22 nested references,
+50 passing results, ten descriptor digests and 122 stage 26 rows.
+`check_audit`, `check_evidence` and all nine vector scripts passed.
+The 16 comparison paths and licenses gave the same results. OneWireEEPROM
+advanced to `8671d926` without changing the three comparison documents
+since `b3db81e3`. All 65 files of the separate provider still match
+`3085b322`.
+
+Replayed the [focused suites](#seven-sensor-consumer-checks) from the
+unchanged binaries. GCC passed 20/20, i686 Release and x86-64 ASan
+and UBSan each passed 11/11, and the provider passed 33/33. The initial
+sanitizer run lacked `libclang_rt.asan_dynamic-x86_64.dll` on PATH
+(0xc0000135). Checked the imports and prepended the matching LLVM-MinGW
+runtime directory for each architecture before replay.
+
+| Required check | Result at `1baac408` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Storage routes and reader tests passed. Repeated all 10,240 page faults with unchanged output and no view. |
+| [edition-verdict](prompt_55.md) | PASS. Projection, mixed records and inspector passed. The reviewer sampled ordinary, retained, invalid and chained images with opaque tails, edition rejection, truncation and exact export. |
+| [packaging](prompt_56.md) | PASS. Fresh installed trials `e209f232` and `b893ae6a` passed 17 clients without and 20 with the provider. Verified the three [phase b archives](#seven-sensor-package-trials) by hash and all 105 members each against the committed files, using the saved component manifest serialization. |
+| [consumer-handoff](prompt_60.md) | PASS. Local and remote ports and the snapshot test reproduced four prefix comparisons and four mapping diagnostics. The 64-byte limit remains. |
+
+No new target, physical, independent editor or downstream evidence.
+Remote CI is deferred to promptset end. All release gates remain open.
 
 ### Seven sensor audit, phase b, 2026-12-28
 
@@ -52,9 +88,9 @@ and current reports. No alternative prerequisite applies.
   retain 50 rows at `f019370f`, [32 and 39](#resistance-and-divider-evidence)
   retain 44 at `d09e40fd` and [34 and 35](prompt_26.md#template-handoffs)
   add 122 at `ae0e172a`. All ten descriptor digests matched.
-  The [register](../../data/evidence.json) has 306 claims across 45
-  coverage entries, including 216 members, 23 regressions, three builds,
-  four exclusions and 60 gaps.
+  Of 306 [register claims](../../data/evidence.json), 302 link to 45
+  coverage entries (216 members, 23 regressions, three builds and
+  60 gaps). Four companion exclusions have no coverage entry.
 - **Eleven verified portions of blocked stages.** Keep host and target
   evidence for each of 19–21 separate. [Calibration](#field-and-array-checks)
   has ten unpublished handoffs and limited internal pairing with 30.
@@ -3433,6 +3469,29 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Seven sensor review, phase c, 2026-12-28
+
+Two fresh read-only reviews ran in parallel on clean `1baac408`.
+
+- **Sources and requirements.** The reviewer independently reconstructed
+  102 single images and three chains, including the reserved selectors,
+  offset cases and D093 choices. The 122 directional claims matched the
+  producer fixtures. Rechecked the IEEE 1451.4-2004 imprint and the
+  [worksheet locators](inputs/displacement-strain-v1.md) with PyMuPDF.
+  Corrections remain unverified. Confirmed the reviewer's counting
+  observation by grouping the register by coverage and verification.
+  Only four exclusions have null coverage. Clarified the totals above.
+- **Implementation and callers.** The reviewer confirmed the three
+  guide variants, one sensor definition and eight shared objects per
+  map, four provider imports and three provider rejections. Rebuilt the
+  variants independently against the installed library. The wrong travel
+  alternative and missing offset each returned 4, and short Single
+  buffers returned 2. The corrected examples gave 5 mm (0.005 m) at
+  286 and 328 bits and an excluded offset at 306 bits.
+
+No behavior changed or consumer result was invalidated. Stage 61 has
+no integrated result to refresh.
+
 ### Seven sensor review, phase b, 2026-12-28
 
 Two independent read-only reviewers worked in parallel on clean
@@ -4989,11 +5048,10 @@ do not cover every such input.
 
 ## Next action
 
-The wrapper owns the checked documentation commit and synchronization.
-In phase c review the full diff from `9d35b62d` and repeat the four
-local checks on the committed guide and packages. Rebuild the 38
-subject references and 216 handoffs from the producers. Reserve the
-machine-readable blocks for closure after clean acceptance in phase d.
+In phase d verify the wrapper commit and synchronization and require a
+passing clean acceptance receipt for that revision. Recheck the four
+local results and rebuild the scope from the producers before replacing
+the partial result with the audit scope and template handoffs.
 Repeat the review on changed inputs. Keep 40 blocked
 until a reviewed provider builds on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
