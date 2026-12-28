@@ -77,7 +77,7 @@ passed local read and write checks in both domains.
 [Template 42](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_21.md)
 passed local checks for frequency response in both directions. All three
 calibration templates await publication of their handoffs. [Templates 34 and 35](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_26.md)
-have focused local checks pending independent review. The other nine
+passed independent review and await local acceptance. The other nine
 entries are planned.
 The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.

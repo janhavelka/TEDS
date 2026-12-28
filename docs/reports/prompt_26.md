@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 26 |
 | Status | PARTIAL |
-| Revision | 9c75d3f9efc1546ab19d87c380ed402ff6fc7d6f |
+| Revision | 3c6daf85bb4645ca2e80360388c49d59577bf38a |
 | Outputs | `displacement-strain-34-35` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -13,7 +13,7 @@
 
 ### Phase b, 2026-12-28
 
-Focused tests cover the working changes over the revision above. The
+Focused tests covered the working changes over `9c75d3f9`. The
 wrapper verified main and origin/main at that input commit at 04:15:59.
 Receipt `20261228-041502-native-38888` passed eight checks with 43 native
 tests on the preceding input edits over `9a59e3f1`. It does not cover
@@ -51,7 +51,7 @@ three chains. No measurements or external editor results.
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_displacement_strain.cpp", "sha256": "c95ab7fae826ceb21d61a8908815d08db8cc19361f7dc66963d85e4735d48aa2"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_displacement_strain.cpp", "sha256": "accf6580feb4dde9c8a2785f804ffb0980c598c6c4d559ea11e7c37747128252"}
 }
 ~~~
 
@@ -83,7 +83,7 @@ A.5 p. 227. Table B.8 conflicts on full. Preserve code 3 as unknown.
 Keep gauge selection independent of the installed circuit. Apply no
 compensation. Both [manifest](../../data/templates-1451-4-2004.json)
 entries stay partial and [member claims](../../data/evidence.json)
-remain gaps pending independent review and acceptance.
+remain gaps pending acceptance.
 
 ### Focused checks
 
@@ -131,7 +131,44 @@ remain gaps pending independent review and acceptance.
   `python -B scripts/check_promptset.py --next` passed. Stage 26
   remains the next candidate.
 
+### Phase c verification, 2026-12-28
+
+The wrapper verified main and origin/main at `3c6daf85` at 04:41:11.
+The commit matches the requested title, all 34 paths and the saved
+inventory index. Native receipt `20261228-044007-native-61308` passed
+8/8 on working changes over `9c75d3f9`. Release CTest passed 46/46,
+including the mixed audit, displacement and strain caller, both examples
+and installed consumers. The repository check passed 4,467 local links.
+This receipt predates the test change below and phase d acceptance.
+
+Rechecked the [stage 13 schema](prompt_13.md) at `a289d809`, the stage
+14 binding and tests at `f019370f`, and all 16 comparison paths at
+their pins. The phase b scope still applies. Reopened the authorized
+base edition with PyMuPDF 1.27.2.2 and checked the locators above.
+Both descriptor digests matched. A separate CPython 3.12.10 check
+packed the sample fields at increasing bit positions using binary32
+words, inverse linear steps and logarithms for the geometric sample
+codes. All 61 sample lengths and images matched. The seven scaled
+linear domains had one out-of-range neighbour that rounded onto an
+endpoint, the strain case guarded below. The binary64 gauge impedance
+maximum was 10752.585860682504 Ω.
+
+Repeated the phase b worksheet and all five caller builds on the
+candidate and with the revised [caller](../../tests/test_displacement_strain.cpp)
+identified by the digest above. Both passes covered 78 ordinary,
+18 retention-only, six invalid and three chained records and 920 cuts.
+Repeated the separate archive links, maps and symbol checks. Only the
+selected definition linked in each client. The examples reported 286
+and 306 bits. Doxygen 1.13.2 passed. No codec or fixture changes.
+
+Refreshed seven evidence digests for the mixed-mode clause map and
+the two open member claims. The register validator and the disposable
+`check_inventories` regression passed. Git whitespace checks passed.
+`python -B scripts/check_promptset.py --next` selected stage 26.
+
 ## Review
+
+### Phase b
 
 Reread the [full prompt](../prompts/26_displacement-strain-34-35.md)
 and reviewed the working changes. An initial boundary probe found
@@ -139,14 +176,38 @@ that the next double above 0.4191 m/m could round down to the maximum
 microstrain value during scaling. [Strain35](../../src/Strain35.cpp)
 now keeps that request outside the valid range. The regression and
 all five caller builds passed. Fixed missing public comments reported
-by Doxygen and repeated the check. Independent review remains open.
+by Doxygen and repeated the check.
+
+### Phase c independent review
+
+Two fresh read-only reviews ran in parallel at `3c6daf85`. Reviewed
+both commits since `9a59e3f1` against the full prompt.
+
+- The source reviewer checked the base edition, roles, units,
+  assignments and field widths against the listings and Tables A.11–12.
+  Independent reverse packing matched all 61 sample images, including
+  401 Hz from code 400 and transverse sensitivity 0.0036 from code 268.
+  The reviewer confirmed D093, including the conflict with Table B.8.
+  No applicable issued correction was established.
+- The caller reviewer checked projections, rounding, unknown codes,
+  omitted definitions, chains, failure atomicity and packaging. Casting
+  fixture codes to enums and back missed changes to the public names'
+  order. Swapping `Delta60` and `Delta120` in a disposable header
+  reproduced the gap. The original caller passed. The revised caller
+  uses named travel units, precisions, gauges and bridges in worksheet
+  order for both directions. It rejected the swap on decode and passed
+  all five builds with the original headers. Unlisted codes still use
+  their numeric values.
+
+Both members remain partial. No published handoff depends on this
+caller. Stage 67 remains open for stages 4 and 26.
 
 ## Next action
 
-Verify the wrapper commit, synchronization and native receipt. Run
-phase c reviews of the primary evidence and integrated callers. Repeat
-the focused checks above and [local verification](../prompts/VERIFICATION.md)
-on the candidate. Keep member publication for accepted source in phase d.
+In phase d verify the wrapper commit, synchronization and a clean
+[local acceptance](../prompts/VERIFICATION.md) receipt for that revision.
+Reproduce the worksheet and refresh both members, paired directions
+and evidence pins only on accepted source. Recheck any changed inputs.
 Recheck consumers in stages 30, 32, 33 and 59 as applicable. Target,
 editor and physical checks need their own builds, exchanges and fixtures.
 Remote CI is deferred to promptset end by owner instruction. Release

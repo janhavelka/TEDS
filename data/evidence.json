@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "23afa4cbe485042fe25cdfa4f9259952d0b59b78ed1d6ca7b44d63c50101d07c"
+      "review_sha256": "6dc754a894078377d74736b950c6dcd396d1704c35cd599933317922d88ef02a"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c6c1fe862d2f2f95e666b407410c3b34dd5f385dc0aca6920df352ef9177755b"
+      "review_sha256": "f8860943539ed11a854e7e55e070d679dafe62f63c94bdf7eb5ebdbbad75bda9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "bb5042008313be1a93930d837dfb281e7f1983ac0153d9ccf94c9ab9f6ecff58"
+      "review_sha256": "444fb141c917d85745ebb78e34bcc063a3f26744670c9821a5b3673b9e7e26f1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "d76c962a569dde4ab404273b7f60085553241f9c57317a5663ffe21b01abb326"
+      "review_sha256": "996aa11565a07ead3a8cb5af0fe0c6494fa125d7166d83394aecf38939b78e12"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "522eda571f6e35f6d1b1b6d119f83bcc92e3c3fc1cf73fbf01ee12335978a9b5"
+      "review_sha256": "cdb4bb11ca183a1fd8d3b0dab91a9f04774db4d89a022233a80d267cde7ededc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2994,13 +2994,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.11 and A.5 listings",
-      "interpretation": "Five travel units and two output precisions. Stage 26 vectors prepared. Independent review and accepted member evidence pending.",
+      "interpretation": "Five travel units and two output precisions. Stage 26 independent review passed. Local acceptance and member handoffs pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "59bbbc64ed14773a0f2a827d75943ce3b3a9f73e7fdc939cf105582f446e7539"
+      "review_sha256": "e866673f56ed73f4539487712639894d92fd9a7dcb062e50c349cefb79999fda"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3011,13 +3011,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.12 and A.5 listings",
-      "interpretation": "Seventeen gauge and three bridge choices. Stage 26 vectors prepared. Independent review and accepted member evidence pending.",
+      "interpretation": "Seventeen gauge and three bridge choices. Stage 26 independent review passed. Local acceptance and member handoffs pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7e3b22a9b4bdab7d208b4dc1f3ebe2dc0138a60fbf46db992899da2cb5a5610d"
+      "review_sha256": "4f02f6a1acc89dd3609f88113fec80a962387c75f31e88b81c86ace1cd9b590c"
     },
     {
       "edition": "Ieee1451_4_2004",

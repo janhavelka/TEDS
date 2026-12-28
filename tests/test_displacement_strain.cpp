@@ -21,6 +21,24 @@ constexpr BasicRaw basic{3141, 27182, 11, 45, 1234567};
 using Precision = TransformerRatio::Precision;
 using Real = std::optional<double>;
 using Image = std::array<std::uint8_t, 71>;
+
+// Public names in worksheet order. Cast only unlisted wire codes.
+constexpr LinearUnit lengths[]{LinearUnit::Metre, LinearUnit::Millimetre, LinearUnit::Inch};
+constexpr AngularUnit angles[]{AngularUnit::Radian, AngularUnit::Degree};
+constexpr Precision precisions[]{Precision::Compact, Precision::Single};
+constexpr Gauge gauges[]{
+    Gauge::Single, Gauge::PairPoisson, Gauge::PairOpposed, Gauge::PairAlike, Gauge::PairChevron,
+    Gauge::FourPoissonAlike, Gauge::FourPoissonOpposed, Gauge::FourAxial, Gauge::DualChevron,
+    Gauge::Tee0, Gauge::Tee90, Gauge::Delta0, Gauge::Delta60, Gauge::Delta120,
+    Gauge::Rectangular0, Gauge::Rectangular45, Gauge::Rectangular90
+};
+constexpr GaugeBridge bridges[]{GaugeBridge::Quarter, GaugeBridge::Half, GaugeBridge::Full};
+
+template<class Choice, std::size_t N>
+constexpr Choice selection(const Choice (&names)[N], unsigned code) {
+    return code < N ? names[code] : static_cast<Choice>(code);
+}
+
 struct Vector {
     unsigned id, choice, mode;
     std::size_t bits;
@@ -79,9 +97,9 @@ void metadata(const Vector& row, T& input) {
 Transformer34Values travel(const Vector& row) {
     Transformer34Values v{};
     const auto& x = row.values;
-    if (row.choice < 3) v.travel = LinearTravel{static_cast<LinearUnit>(row.choice), x[0], x[1]};
-    else v.travel = RotaryTravel{static_cast<AngularUnit>(row.choice-3), x[0], x[1]};
-    v.output = {static_cast<Precision>(row.mode), x[2], x[3]};
+    if (row.choice < 3) v.travel = LinearTravel{lengths[row.choice], x[0], x[1]};
+    else v.travel = RotaryTravel{selection(angles, row.choice-3), x[0], x[1]};
+    v.output = {precisions[row.mode], x[2], x[3]};
     v.responseSeconds = request(x[4], 1e-6, 1.292, 62);
     v.nominalVolts = x[5];
     v.maximumVolts = x[6];
@@ -98,14 +116,14 @@ Strain35Values strain(const Vector& row) {
     const auto& x = row.values;
     v.strain = {x[0], x[1]};
     v.output = {x[2], x[3]};
-    v.gauge = static_cast<Gauge>(row.choice);
+    v.gauge = selection(gauges, row.choice);
     v.factor = request(x[4], 1.5, 1.000844, 8190);
     v.transverse = x[5];
     v.offset = x[6];
     v.poisson = x[7];
     v.modulus.pascals = x[8];
     v.area.squareMillimetres = request(x[9], 0.2, 1.08, 126);
-    v.bridge = static_cast<GaugeBridge>(row.mode);
+    v.bridge = selection(bridges, row.mode);
     v.impedanceOhms = request(x[10], 50, 1.000656, 8190);
     v.responseSeconds = request(x[11], 1e-6, 1.292, 62);
     v.nominalVolts = x[12];
@@ -123,16 +141,16 @@ void compare(const Vector& row, const Transformer34Record& out) {
     CHECK(out.scaleToSI == scales[row.choice]);
     if (row.choice < 3) {
         const auto* p = std::get_if<LinearTravel>(&v.travel);
-        CHECK(p && unsigned(p->unit) == row.choice);
+        CHECK(p && p->unit == lengths[row.choice]);
         same(p->minimum, x[0]);
         same(p->maximum, x[1]);
     } else {
         const auto* p = std::get_if<RotaryTravel>(&v.travel);
-        CHECK(p && unsigned(p->unit)+3 == row.choice);
+        CHECK(p && p->unit == angles[row.choice-3]);
         same(p->minimum, x[0]);
         same(p->maximum, x[1]);
     }
-    CHECK(unsigned(v.output.precision) == row.mode);
+    CHECK(v.output.precision == precisions[row.mode]);
     same(v.output.minimum, x[2]);
     same(v.output.maximum, x[3]);
     geometric(v.responseSeconds, x[4]);
@@ -147,7 +165,8 @@ void compare(const Vector& row, const Strain35Record& out) {
     CHECK(std::strcmp(out.storedUnit, "microstrain") == 0);
     CHECK(v.strain.minimum == x[0] && v.strain.maximum == x[1]);
     CHECK(v.output.minimum == x[2] && v.output.maximum == x[3]);
-    CHECK(unsigned(v.gauge) == row.choice && unsigned(v.bridge) == row.mode);
+    CHECK(v.gauge == selection(gauges, row.choice));
+    CHECK(v.bridge == selection(bridges, row.mode));
     geometric(v.factor, x[4]);
     CHECK(v.transverse == x[5] && v.offset == x[6] && v.poisson == x[7]);
     CHECK(v.modulus.pascals == x[8]);
