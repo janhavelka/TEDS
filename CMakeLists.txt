@@ -274,6 +274,17 @@ if(TEDS_BUILD_TESTS)
         target_link_libraries(teds_temperature_tests PRIVATE TEDS::teds)
         add_test(NAME teds_temperature COMMAND teds_temperature_tests)
 
+        set(dynamic_force_vectors "${CMAKE_CURRENT_BINARY_DIR}/dynamic_force.inc")
+        add_custom_command(OUTPUT "${dynamic_force_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_dynamic_force_vectors.py"
+                    "${dynamic_force_vectors}"
+            DEPENDS tests/check_dynamic_force_vectors.py tests/fixtures/dynamic-force-v1.json
+            VERBATIM)
+        add_executable(teds_dynamic_force_tests tests/test_dynamic_force.cpp "${dynamic_force_vectors}")
+        target_include_directories(teds_dynamic_force_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_dynamic_force_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_dynamic_force COMMAND teds_dynamic_force_tests)
+
         set(passive_vectors "${CMAKE_CURRENT_BINARY_DIR}/passive_vectors.inc")
         add_custom_command(OUTPUT "${passive_vectors}"
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_resistance_divider_vectors.py"

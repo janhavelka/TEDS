@@ -69,7 +69,7 @@ scalar::Field representation(const Type& type) noexcept {
 // A control owns disjoint, forward-only ranges. Checking the entire tree
 // also proves definite assignment for each scratch read, on every iteration.
 CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
-                   unsigned depth, Writes writes) noexcept {
+                   unsigned depth, Writes writes, bool inCase = false) noexcept {
     const auto* fields = d.fields.data;
     for (auto i = first; i < end; ) {
         const auto& f = fields[i];
@@ -85,6 +85,9 @@ CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
         if (f.op == Op::Stored || f.op == Op::Assigned) {
             if (f.index >= d.types.size ||
                 f.constant > mask(representation(d.types.data[f.index]).width)) return bad;
+        } else if (f.op == Op::Unresolved) {
+            if (!inCase || i + 1 != end || f.index || !d.idWidth || d.key.owner ||
+                d.origin != Origin::Reviewed) return bad;
         } else if (f.op == Op::Align) {
             if (!f.index || f.index > 64) return bad;
         } else if (control(f.op)) {
@@ -115,7 +118,7 @@ CodecResult layout(const Descriptor& d, std::size_t first, std::size_t end,
                     if (b.code > last || (k && b.code <= f.branches.data[k - 1].code) ||
                         b.end < begin || b.end > f.end) return bad;
                     if (source.constant == b.code) matched = true;
-                    const auto check = layout(d, begin, b.end, depth + 1, writes);
+                    const auto check = layout(d, begin, b.end, depth + 1, writes, true);
                     if (check.status != Status::Ok) return check;
                     begin = b.end;
                 }
@@ -385,6 +388,7 @@ struct Walk {
             if (!workspace.work) return {Status::LimitExceeded, size.next, i};
             --workspace.work;
             const auto& f = definition->fields.data[i];
+            if (f.op == Op::Unresolved) return {Status::UnsupportedContent, size.next, i};
             if (f.op == Op::Align) {
                 const auto skip = f.index - size.next % f.index;
                 if (skip > absent - size.next) return {Status::OutOfRange, size.next, i};

@@ -555,6 +555,17 @@ to check unit choices, both precisions, gauge and bridge combinations,
 retained codes, truncation and the next section with either definition
 omitted. See the [limits and calculations](../docs/reports/inputs/displacement-strain-v1.md).
 
+## Acceleration and force
+
+Run `python -B tests/check_dynamic_force_vectors.py build/dynamic_force.inc`
+in a configured checkout or build the CMake test target to generate the
+same inputs. The [worksheet](fixtures/dynamic-force-v1.json) and
+[derivation](../docs/reports/inputs/dynamic-force-v1.md) cover 48 records
+and three chains. Run `ctest --test-dir build -R teds_dynamic_force --output-on-failure`
+for the [caller](test_dynamic_force.cpp). It checks fixed IEPE and
+amplifier-only cases, every shorter read, short writes, excluded values,
+unknown axis retention, disputed properties and omitted definitions.
+
 ## Temperature
 
 Run `python -B tests/check_temperature_vectors.py` to check the

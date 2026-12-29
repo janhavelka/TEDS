@@ -14,8 +14,9 @@
       "public_summary_max_bits": 194,
       "annex_a_min_bits": 111,
       "annex_a_max_bits": 194,
-      "review_focus": "Accelerometer/force branches, gain, sensitivity, transfer function and phase correction",
-      "status": "planned"
+      "review_focus": "Fixed IEPE acceleration and force with optional transfer. Phase belongs to programmable force. Stop before passive (D067).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_28.md"
     },
     {
       "id": 26,
@@ -25,8 +26,9 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 112,
       "annex_a_max_bits": 240,
-      "review_focus": "Amplifier-only and attached-accelerometer branches, programmable gain or sensitivity, phase correction",
-      "status": "planned"
+      "review_focus": "Fixed amplifier alone, 13-bit gain and phase. Stop before passive or attached accelerometer model (D067).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_28.md"
     },
     {
       "id": 27,
@@ -302,8 +304,9 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 111,
       "annex_a_max_bits": 252,
-      "review_focus": "Amplifier-only and attached-force-transducer branches, programmable gain or sensitivity, phase correction",
-      "status": "planned"
+      "review_focus": "Fixed amplifier alone, 12-bit gain and phase. Stop before passive or attached force transducer model (D067).",
+      "status": "partial",
+      "evidence": "docs/reports/prompt_28.md"
     }
   ]
 }

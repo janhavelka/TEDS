@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "36847d393dd31a6b2e4a1e621b08a247b6843773d9845b9ab31fc9365ffdd9f1"
+      "review_sha256": "e18f74fbff26a1605cd533d518b120f03ddbe83125f86c7622e577e28830e663"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c1314731c61952c455061c48b5fb2457aa6ea318a9724599c1098837ccf59e8b"
+      "review_sha256": "5dc7c00fb77d9ea9e75f07980dbd6c8f4791a10d6d48313c16a4761b2efb5169"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6c74ec4b950d5d1c63a83bab8b6bce2d12f5153ff10d6e4037996c8ab2b8f191"
+      "review_sha256": "740906bf7430e321645d6c6ef081ed9c7883376bda0af77a4c22ec6b7fe865d0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "19926fed360790bef2788067ec218f6720b60289d3dd0b46864fce83143f0994"
+      "review_sha256": "7286cfa9ddae0b4de841e18baa36c35becb5eec1b255b1725df2b2e442d910fe"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3d08e222ebe661b9dec5ae7ffc2c9171866d0dab7f050d8fa6b613d724d5219e"
+      "review_sha256": "0f4d661d4d999df5a40662147e40210f01cb557f63d347b93e7de35e5563912e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -695,13 +695,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.2 and A.5 listings",
-      "interpretation": "Verify Accelerometer/force transducer with constant-current amplifier against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Fixed sensitivity with and without transfer has internal vectors. Programmable acceleration and force need a ruling on the passive flag and independent semantic vectors.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "8e7be19968255428e2a7d9bfaca94d85244477265922c59fd3ef6348e1a4af48"
+      "review_sha256": "a243b44aa61b48d2f2384c64027ea4f2667853c113507a0fcf08f3dc31533fa9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -712,13 +712,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.3 and A.5 listings",
-      "interpretation": "Verify Charge amplifier including attached accelerometer against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Fixed amplifier-only gain has internal vectors. Programmable gain and attached acceleration need resolved passive and identity rules and independent semantic vectors.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "138f9f7260c8132fe7c3e7a90189cdd6eadd292c9f85e1353540c0a7dcb7174a"
+      "review_sha256": "ec1b68d914f52362312e27f83078230c43cb19de46f5863698d69777e542cdd1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9451,13 +9451,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.21 and A.5 listings",
-      "interpretation": "Verify Charge amplifier including attached force transducer against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Fixed amplifier-only gain has internal vectors. Programmable gain and attached force need resolved passive and identity rules and independent semantic vectors.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6de7418d2488f6259f2989ad0ee302f628f6cc915e2af6467413962fb47e45bb"
+      "review_sha256": "4377dde9ced05e0278cc81f9391de0089c7ead537325010e5eaf5566e786cd6d"
     },
     {
       "edition": "Ieee1451_0_2024",
@@ -10188,7 +10188,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "8aff1074c55e07357037515bb08879435aff6b5215dc9b80fdb5df26b62e9210"
+      "review_sha256": "cf2032fa84cd64145c4ec14db1a9af6a33e2aecd59a5518b567f54cb767bfd10"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10298,7 +10298,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "bc2ea302e75406c25d0447cddf65749126eeade549c3756ba96ef88f6d6fe5e6"
+      "review_sha256": "75fe7faa4fad78a91187ae29c4f6b39124c65cc3b207eeeae5a4e098f8fcaa98"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10325,7 +10325,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "2b9b78e35299a77c8a4dccee65f5ba4e634d4a9300d54aa748f55e2813c9e06d"
+      "review_sha256": "1546c25e3fc7a98a75e27353c0ae0c55efc8fa459b280fb631a76bc5d2d154a8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10655,7 +10655,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "891e2d1ce86a514e4e36606d589a86444396a06ef2851f4633f62d0a9c345b28"
+      "review_sha256": "04545ca6cdff0461d0125caf25f4c4ad70353baa5638fb87c26a2e9214d47607"
     },
     {
       "edition": "project",

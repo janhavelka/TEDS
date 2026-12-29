@@ -21,7 +21,8 @@ have [verified read and write branches](reports/prompt_26.md#template-handoffs).
 The [thermocouple](#thermocouple), [RTD](#rtd) and [thermistor](#thermistor)
 have [verified read and write branches](reports/prompt_27.md#template-handoffs)
 for 18 type and junction pairs, 32 RTD combinations and one thermistor layout.
-Six other IDs await implementation.
+[Acceleration and force](#acceleration-and-force) have six fixed layouts
+under test. Templates 27–29 await implementation.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -91,6 +92,36 @@ The [host parser](tdl.md) validates the original user TDL worksheets.
 The [compiler](tdl.md#compiling-isolated-user-bodies) lowers selected
 schema 2 trees to Descriptor v1. The [branch checks](reports/prompt_24.md)
 cover isolated user bodies. They add no registered template or handoff.
+
+## Acceleration and force
+
+The [internal caller](../tests/test_dynamic_force.cpp) selects IEEE
+1451.4-2004 bodies individually. [Stage 28](reports/prompt_28.md)
+tracks the checks. The sizes below exclude the selector and ID.
+In an isolated ordinary record add 74 bits before the body and three
+for closure. Each pair gives transfer absent then present.
+
+| Definition | Fixed arrangement | Body bits | Stored response |
+| --- | --- | --- | --- |
+| [25](../src/Iepe25.h) | IEPE acceleration | 103, 141 | 16-bit V/(m/s²) |
+| [25](../src/Iepe25.h) | IEPE force | 115, 153 | 16-bit V/N, stiffness and mass below gauge |
+| [26](../src/Amplifier26.cpp) | Charge amplifier alone | 104 | 13-bit V/C from 10⁷ |
+| [43](../src/Amplifier43.cpp) | Charge amplifier alone | 103 | 12-bit V/C from 5 × 10⁷ |
+
+On 25 the optional group adds low-pass frequency, resonance, quality
+factor, slope and temperature coefficient. Table B.5 includes axis 3,
+but the A.5 list ends at 2. Preserve 3 as unknown for unchanged
+export only (D105). Phase belongs to programmable force on 25.
+On 26 and 43 low-pass frequency and phase are present even without
+an attachment. The [worksheet](reports/inputs/dynamic-force-v1.md)
+records all 20 layouts, scales, assignments and unresolved units.
+Keep V/C and slope in their labelled units (D105).
+
+Under [D067](reports/prompt_74.md#d067-field-review), a programmable
+case stops before the passive flag. An attachment stops earlier in
+its layout, before the model. In isolation those diagnostics are at
+bits 78 and 89 respectively. Preserve the rejected section from bit 64.
+No typed public calls or complete template handoffs yet.
 
 ## Frequency response
 

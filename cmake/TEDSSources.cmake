@@ -4,6 +4,9 @@
 set(TEDS_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/../include")
 set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/BitStream.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Iepe25.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Amplifier26.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/Amplifier43.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Bridge33.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Calibration40.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Polynomial41.cpp"

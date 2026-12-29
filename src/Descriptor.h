@@ -32,7 +32,9 @@ struct Type {
     // with the same unit index convention as the generic mechanism.
     ieee1451_4::binding::Field ieee{};
 };
-enum class Op { Stored, Assigned, Select, Array, Align };
+// Unresolved ends a reviewed IEEE case before an unsupported property.
+// It consumes no bits and fails the whole body with UnsupportedContent.
+enum class Op { Stored, Assigned, Select, Array, Align, Unresolved };
 struct Branch {
     std::uint64_t code;
     std::size_t end; // exclusive field index, next case starts here

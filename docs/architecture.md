@@ -287,6 +287,14 @@ Check the source grammar before emitting a descriptor. In particular,
 Template 41 uses that exception for its per-segment terms.
 The generic machine's nesting limit alone cannot validate a TDL file.
 
+The [fixed acceleration and force paths](templates.md#acceleration-and-force)
+share this traversal. A reviewed IEEE case may end in `Op::Unresolved`
+(D105). This instruction charges one work unit, consumes no input
+and returns `UnsupportedContent` at the next property. The rejected
+section stays opaque from its selector. An omitted definition still
+stops at body start. Validation rejects this instruction in compiled
+definitions, outside a case or before another field in the same case.
+
 Use [RuntimeBinding.h](../src/RuntimeBinding.h) for an IEEE 1451.4-2004
 record with an immutable catalogue. Supply edition, catalogue, exact bits
 and framing limits. Supply separate descriptor scratch and work per pass.
