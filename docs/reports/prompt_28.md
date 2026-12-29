@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 28 |
 | Status | PARTIAL |
-| Revision | 619f749e54049251296c4913912ce8547f8a4682 |
+| Revision | 9a9e21c2dde4b3ccdb90ecc16e503e0cb584acca |
 | Outputs | `dynamic-force-25-26-43` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -28,7 +28,7 @@ same Descriptor v1 traversal. DecodedResult v1 is unchanged. Read all
 No peer implementation or alternative handoff is used.
 
 PyMuPDF 1.27.2.2 reconfirmed authorized internal access to IEEE Std
-1451.4-2004, base edition dated 14 December 2004. Rechecked Tables
+1451.4-2004, base edition with a 14 December 2004 imprint. Rechecked Tables
 A.2 pp. 128–131, A.3 pp. 132–135 and A.21 pp. 167–169, A.5 pp. 173–181
 and 242–246, 7.4.5.2.2, Tables 15–16, B.3.1.5–6, B.5.3, B.6.1.1–2 and
 B.6.2.1. The [input note](inputs/dynamic-force-v1.md) gives the edition,
@@ -172,6 +172,43 @@ Use only listed V/C and slope labels. No conversion or D067 exception.
   invalidates the native consumer claim. Updated the
   [stage 4 test digest](prompt_4.md) after the checker flagged it.
 
+### Phase c verification, 2026-12-29
+
+The wrapper verified main equal to origin/main at `9a9e21c2` at
+06:12:22. The title and 32 paths match request `20261229-055426`.
+Receipt `20261229-061043-native-53464` passed 8/8 on working edits
+over `619f749e`. All 56 Release tests passed, including the dynamic
+caller, the three examples and the installed consumers. Clean acceptance
+of the reviewed checkpoint remains open.
+
+- Rechecked [Descriptor v1](prompt_13.md) at `a289d809` and the
+  [stage 14 binding](prompt_14.md#schema-and-runtime-verdict) at
+  `f019370f`. RuntimeBinding and its test still match stage 14.
+  Confirmed the three definition digests and the caller digest below.
+  Read the 16 comparison paths at their four pins.
+- PyMuPDF 1.27.2.2 confirmed the authorized base edition and the
+  A, B and Clause 7 locators above, including 7.4.5.4. CPython 3.12.10
+  reproduced the [placement calculation](inputs/dynamic-force-v1.md#reproduction-and-failure-expectations)
+  for 48 records, three chains and 4,793 shorter limits. Of the 32
+  disputed records, 18 stop at 78 and 14 at 89. The six fixed layouts
+  support both directions. Readers retain axis 3 and fresh writes reject it.
+- Regenerated `dynamic_force.inc` with the command above. Repeated the
+  [focused caller](../../tests/test_dynamic_force.cpp) at `9a9e21c2`
+  with MinGW GCC 15.1.0 at `-mfpmath=387`, LLVM-MinGW 23.1.8 on i686
+  and x86-64, and x86-64 Clang with `-O1 -fsanitize=address,undefined`
+  and `-fno-sanitize-recover=all -fno-omit-frame-pointer`. All four passed,
+  including 11,140 shorter reads and 2,954 shorter fresh writes.
+- Checked the wrapper's [consumer trial](../../tests/consumers.cmake)
+  `8b3d60a5` for all 23 clients without a driver. Ran the same
+  `cmake -P tests/consumers.cmake` with the registered arguments and
+  the [verified provider](prompt_40.md#source-review) at
+  `3085b322077fffb498471c98f0ff61a98af99f34` on clean `9a9e21c2`.
+  Trial `43abe40c` passed 26/26 and rejected missing, mismatched and
+  modified providers. Both trials checked 136 host archive members,
+  isolated link maps and defined symbols with CMake 4.0.1, Ninja
+  1.12.1 and GCC 15.1.0. Updated the native consumer vector to the
+  reviewed commit. The three template claims remain gaps.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
@@ -197,7 +234,7 @@ reaches UnsupportedContent at the same bit.
 
 Reread the prompt against the integrated body changes and the D067
 limits. Reopened [67](prompt_67.md) for the new portion. Independent
-phase c review and phase d acceptance are pending. Remote CI deferred
+phase c review and phase d acceptance were pending. Remote CI deferred
 to promptset end. No editor, hardware, calibration, conformance or
 release result.
 
@@ -211,12 +248,42 @@ single-record rejection checks for all three chains. Both builds
 passed again. The prefilled outputs were unchanged at the omitted
 second body. Refreshed the test digest and report after review.
 
+### Phase c independent review
+
+Two fresh read-only reviewers worked in parallel on `a9b85f14..9a9e21c2`.
+The source reviewer independently reconstructed all 48 images and
+three chains and checked roles, units, assignments, phase and the
+D067 limits. The reviewer flagged a date distinction. Verified the
+14 December imprint against the copy. The [IEEE catalogue](https://standards.ieee.org/ieee/1451.4/2168/)
+lists publication on 6 December 2004. The [ANSI notice, p. 15](https://share.ansi.org/shared%20documents/Standards%20Action/2006%20PDFs/SAV3718.pdf#page=15)
+identifies a Cor 1 project. No applicable published correction verified.
+
+The consumer reviewer checked D105 stop validation and work limits,
+D106 projection, aliases, failed writes, chain retention and selection.
+Reproduced the reported [example guide](../../examples/README.md#acceleration-and-force)
+error. Switching only the sensor initializer to acceleration exited 4
+because the decoded type and length checks still expected force.
+Added the matching read and print code. Compiled the guide substitution
+against the Release archive with the same GCC flags. Acceleration with
+transfer passed at 218 bits and the original force example at 230.
+After the edit, `python -B tests/test_distribution.py --host BUILD/archive`
+verified all 136 members and archive regressions. The extracted guide
+matched byte for byte. Doxygen 1.13.2 passed with `tests/Doxyfile` and
+output under the build directory.
+
+Reread the [prompt](../prompts/28_dynamic-force-25-26-43.md) against
+the integrated changes. Confirmed one selector and ID per template
+and the separate gain scales. Failures preserved caller outputs.
+Omitted definitions left the body opaque. Disputed properties left
+the whole section opaque. No codec change needed.
+Stage 67 remains open. Remote CI is deferred to promptset end.
+No target, editor, hardware, conformance or release result.
+
 ## Next action
 
-In phase c verify the wrapper receipt, review the complete change
-since `a9b85f14` independently and check the expanded consumer matrix
-against the revision that actually ran it. Keep the
-disputed fields opaque. To extend coverage obtain an authoritative
+In phase d verify synchronization and clean wrapper acceptance of the
+reviewed checkpoint. Record the tested portion and keep the group open
+while no complete member qualifies. To extend coverage obtain an authoritative
 exception or clarification for passive and the attached model,
 numeric version and serial. Verify permitted use and independently
 derive semantic vectors for those cases before enabling either

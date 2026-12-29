@@ -45,9 +45,18 @@ cmake --build build --config Release --target teds_iepe25_example teds_amplifier
 ```
 
 The [IEPE example](host/iepe25.cpp) writes a force sensor with transfer
-data in 230 bits. For acceleration assign `IepeAcceleration{0.002}` to
-`sensor.sensor`. This changes the unit from V/N to V/(m/s²) and removes
-the two mechanical properties. Measure again before writing.
+data in 230 bits. To try acceleration, replace the force assignment
+with `sensor.sensor = IepeAcceleration{0.002};`. Keep the transfer data
+and the measurement call. Omitting stiffness and mass below the gauge
+reduces the record to 218 bits. Replace the three lines after the
+`decodeIepe25` call to check the acceleration value in V/(m/s²).
+
+```cpp
+const auto* accel = std::get_if<IepeAcceleration>(&record.values.sensor);
+if (!accel || !accel->voltsPerMetrePerSecondSquared || !record.values.transfer || bits != 218) return 4;
+std::printf("IEPE acceleration, %.6g V/(m/s^2), %zu bits\n",
+            *accel->voltsPerMetrePerSecondSquared, record.requiredBits);
+```
 
 The [26 example](host/amplifier26.cpp) and [43 example](host/amplifier43.cpp)
 write fixed gain and phase without an attached sensor in 181 and 180

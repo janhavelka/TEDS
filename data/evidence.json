@@ -701,7 +701,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "d9bba5c039e82bd521eca98f3a18b384b3ee65f378febb435c29a78930318f0c"
+      "review_sha256": "cd29987b214b44880e5c770d19fac84c9efb7f6bfd46086ea7b484523bd2bd10"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -718,7 +718,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "79a39076e4646d4a79bdd1dbc838e6ae6fe26d9e216935a1f55e7c062e47ca57"
+      "review_sha256": "a788fb5f97cc3a336fb40a5675f35378bdf822f325c110aae91463599141a0bb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9457,7 +9457,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "23511bd9747388f11f30b4af12bdb41acdb7a03686fe3ecdfe0e18b881e03190"
+      "review_sha256": "3f6d056e30af823a2914da71b652ae628530522b6cd30f000ad443433f87dd71"
     },
     {
       "edition": "Ieee1451_0_2024",
@@ -10650,12 +10650,12 @@
         "input": "Dirty checkout and host archive with four provider modes, logical projection, region, thirteen sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
         "expected": "Twenty-three independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
-        "revision": "7eb0cd920e1c5547111be334caf9a150c3aa4c4c",
+        "revision": "9a9e21c2dde4b3ccdb90ecc16e503e0cb584acca",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "de00300027dc19eda59236f6957d1b280bc09938713e7188d3c95c26f20ec3c8"
+      "review_sha256": "5f17e486e13082bc1c7e3e6dc3a11175232f192f5ef442880341409c424f8aa9"
     },
     {
       "edition": "project",
