@@ -113,6 +113,34 @@ No authentication, calibration or electrical verdict follows
 from the bytes. Application registers, partitions, ambiguous variants
 and memory mutation are excluded.
 
+### Rehearse owner failures
+
+Run `python -B tests/test_bench_attended.py B Attended.test_owner_stops`
+against the provider build above. The test exercises each fixed observer
+directly and through the attended runner on both memory sizes. Only the
+test harness adds a switch when launching the host observer. Neither
+the runner request nor the firmware accepts a fault selection.
+
+| Test switch | Simulated event | Expected observer exit |
+| --- | --- | --- |
+| `--unplug` | Selected device disappears after the first read while another device remains | 3 |
+| `--replace` | Same ROM, changed connection generation after the first read | 4 |
+| `--unconfirmed` | Owner cannot confirm continuous analog coverage or safe return | 5 |
+| `--cancel` | Cancellation after the second transfer | 6 |
+| `--mismatch` | Second acquisition differs from the first | 7 |
+| `--reconfigure` | Configuration generation changes during cleanup | 8 |
+| `--late` | Cleanup reaches the exclusive deadline | 9 |
+| `--unlock-failure` | Final bus unlock fails after both transfers | 10 |
+
+These are test executable exit codes. The observer checks the read
+status, transfer counts, release and owner confirmation and emits no
+frame. On unlock failure the simulated master retains its reservation
+in quarantine. Driver teardown cannot confirm safe return. The test
+performs no recovery. The runner stops with exit 2 and saves no case file for the
+failed action. A failure in case 64 leaves the earlier case 62 receipt
+verifiable. The summary records the stop without attributing a physical
+cause. Verification never repeats an observation.
+
 ## Select a read-only build
 
 The [ESP-IDF component](CMakeLists.txt) builds only `Observation.cpp`
@@ -285,6 +313,12 @@ and the units in [Bridge33.h](../../include/TEDS/Bridge33.h).
 | `configuration`, `element_ohms`, `response_seconds` | Bridge code, resistance and response |
 | `nominal_volts`, `minimum_volts`, `maximum_volts` | Reported excitation values |
 | `calibration_day`, `initials`, `interval_days`, `location` | Day count, three Chr5 characters, period and location code |
+
+The runner checks the five Basic integers, single version character
+and three initials before prompting or decoding. It checks the same
+structure on successful decoder output. Keep all Chr5 characters,
+including spaces and punctuation. A version letter outside A–Z carries
+a warning. A different complete identity is a comparison mismatch.
 
 Distinguish null (unused) from `"nonfinite"` (other nonfinite Single).
 Compare decoded real values as binary64, preserving zero signs. Only

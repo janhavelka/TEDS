@@ -18,6 +18,12 @@ from unittest.mock import patch
 from test_bench_replay import SCRIPT, encoded, hil, packet
 
 
+# Test executable exits after checking the cause, cleanup and unpublished
+# result. Exit 1 is an assertion failure and 2 is an invalid invocation.
+STOPS = {"--unplug": 3, "--replace": 4, "--unconfirmed": 5, "--cancel": 6,
+         "--mismatch": 7, "--reconfigure": 8, "--late": 9, "--unlock-failure": 10}
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -198,6 +204,89 @@ class Attended(unittest.TestCase):
                     hil.executable(BUILD, "teds_bench_62_" + profiles[bridge_big]),
                     hil.executable(BUILD, "teds_bench_64_" + profiles[raw_big])])
                 self.verify_result(result)
+
+    def test_owner_stops(self):
+        for case in (62, 64):
+            for big in (False, True):
+                self.request = example(BUILD, big, big)
+                item = self.request[str(case)]
+                profile = item["fixture"]["binding"]["profile"]
+                observer = hil.executable(BUILD, f"teds_bench_{case}_{profile}")
+                command = [str(observer), str(case), profile]
+                for option, code in STOPS.items():
+                    with self.subTest(case=case, profile=profile, fault=option):
+                        # Check both pipes directly. The runner discards helper stderr.
+                        proc = subprocess.run([*command, option], input=bytes.fromhex(item["memory"]),
+                                              capture_output=True, timeout=10)
+                        self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (code, b"", b""))
+                        self.stopped_run(case, command, option, code)
+
+    def stopped_run(self, case, command, option, code):
+        self.output = self.root / (Path(command[0]).name + option)
+        self.args[-1] = str(self.output)
+        first = self.output / "case-62.json"
+        prior = None
+        approvals = []
+        children = []
+        create = subprocess.Popen
+
+        def approve(prompt):
+            nonlocal prior
+            approvals.append(prompt["case"])
+            if prompt["case"] == 64:
+                prior = first.read_bytes()
+            return self.allow(prompt)
+
+        def launch(args, **kwargs):
+            # Inject only at the selected native process boundary. Run the
+            # real fixed observers, decoder, holds and receipt checks.
+            if args == command:
+                self.assertEqual(approvals[-1], case)
+                args = [*args, option]
+            child = create(args, **kwargs)
+            children.append(child)
+            return child
+
+        with patch("subprocess.Popen", side_effect=launch):
+            result = self.simulate(approve, 2)
+        self.assertEqual(approvals, [62] if case == 62 else [62, 64])
+        self.assertEqual([p.returncode for p in children], [code] if case == 62 else [0, 0, code])
+        self.assertEqual(children[-1].args, [*command, option])
+        self.summary(result, ["stopped", "not_started"] if case == 62 else ["recorded", "stopped"])
+        row = result["cases"][approvals.index(case)]
+        self.assertEqual(row["during"], "started")
+        self.assertNotIn("receipt_sha256", row)
+        self.assertNotIn("comparison", row)
+        self.assertNotIn("handoff", row)
+        self.assertEqual(result["stopped"], "input, observation or evidence failure")
+        self.assertFalse((self.output / f"case-{case}.json").exists())
+        self.verify_result(result)
+        if case == 64:
+            self.assertEqual(result["cases"][0]["receipt_sha256"], sha(prior))
+            self.assertEqual(first.read_bytes(), prior)
+
+    def test_no_fault_selection_in_request(self):
+        for record in (self.request, self.request["62"], self.request["64"]["fixture"]):
+            with patch.dict(record, fault="--unplug"):
+                self.reject_build()
+
+    def test_incomplete_bridge_before_hold(self):
+        bridge = self.request["62"]["reference"]["bridge"]
+        for key, value in (("basic", bridge["basic"][:-1]), ("letter", ""), ("initials", "AB")):
+            with patch.dict(bridge, {key: value}):
+                self.reject_build()
+
+    def test_invalid_fault_invocation(self):
+        item = self.request["62"]
+        profile = item["fixture"]["binding"]["profile"]
+        observer = hil.executable(BUILD, f"teds_bench_62_{profile}")
+        data = bytes.fromhex(item["memory"])
+        for options, payload in ((["--unknown"], data), (["--unplug", "--cancel"], data),
+                                 (["--independent", "--replace"], data * 2),
+                                 (["--unconfirmed"], data[:-1]), (["--late"], data + b"x")):
+            proc = subprocess.run([observer, "62", profile, *options], input=payload,
+                                  capture_output=True, timeout=10)
+            self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (2, b"", b""))
 
     def test_only_selected_build_required(self):
         self.request["62"] = None

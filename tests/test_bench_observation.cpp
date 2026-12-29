@@ -21,7 +21,26 @@ int failures{};
 
 enum class Fault { None, Denied, StaleGrant, Entry, Cancel, Unplug, Replace, Mismatch,
                    Corrupt, Return, Late, Reconfigure, Revoked, Stopping, Starting, ShortEntry,
-                   Ambiguous, Redirect, Withdraw };
+                   Ambiguous, Redirect, Withdraw, Unlock };
+
+// Only the native test executable accepts these switches. A distinct nonzero
+// exit identifies a checked stop, separate from a test or input error.
+struct Stop {
+    const char* option;
+    Fault fault;
+    ReadStatus status;
+    int code;
+};
+constexpr Stop stops[] {
+    {"--unplug", Fault::Unplug, ReadStatus::NoDevice, 3},
+    {"--replace", Fault::Replace, ReadStatus::SourceChanged, 4},
+    {"--unconfirmed", Fault::Return, ReadStatus::TransportError, 5},
+    {"--cancel", Fault::Cancel, ReadStatus::Cancelled, 6},
+    {"--mismatch", Fault::Mismatch, ReadStatus::IntegrityError, 7},
+    {"--reconfigure", Fault::Reconfigure, ReadStatus::SourceChanged, 8},
+    {"--late", Fault::Late, ReadStatus::Timeout, 9},
+    {"--unlock-failure", Fault::Unlock, ReadStatus::TransportError, 10},
+};
 
 struct Fixture {
     sim::ReadImage small{}, otherSmall{};
@@ -85,15 +104,22 @@ struct Fixture {
         if (fault != Fault::Denied) available = live;
     }
 
-    void trace(bool completeRead = false) {
+    void trace(bool completeRead = false, bool failedUnlock = false) {
         auto& log = fake.trace;
         CHECK(log.size + log.skip == log.total);
         unsigned releases{}, matches{}, headers{};
         for (std::size_t i = 0; i < log.size; ++i) {
             const auto& e = log.events[i];
             using sim::Op;
-            if (e.op == Op::Unlock) ++releases;
-            else if (e.op == Op::Write) {
+            if (e.op == Op::Unlock) {
+                ++releases;
+                CHECK(e.leaseBefore && e.leaseAfter == (failedUnlock ? e.leaseBefore : nullptr));
+                if (failedUnlock) CHECK(e.reply.status.is(ow::Err::StaleBinding));
+                else CHECK(e.reply.status.ok());
+            } else if (e.op == Op::Quarantine) {
+                CHECK(failedUnlock && releases == 1 && i + 1 == log.size &&
+                      e.leaseAfter && e.after == ow::Assist::Uncertain);
+            } else if (e.op == Op::Write) {
                 if (e.requested == 9) {
                     CHECK(e.data[0] == 0x55 && std::equal(live.rom.begin(), live.rom.end(), e.data.begin() + 1));
                     ++matches;
@@ -108,6 +134,7 @@ struct Fixture {
                        e.op == Op::Triplet || e.op == Op::Read);
         }
         if (completeRead) CHECK(matches == 1 && headers == 1);
+        if (failedUnlock) CHECK(log.size && log.events[log.size - 1].op == sim::Op::Quarantine);
         CHECK(releases == 1 && !fake.armed() && !upstream.lease);
         log.skip = log.total;
         log.size = 0;
@@ -153,11 +180,19 @@ struct Fixture {
     static void record(void* ctx, unsigned pass, const ow::MemoryRead& read) noexcept {
         auto& f = *static_cast<Fixture*>(ctx);
         CHECK(f.analog != f.digital && pass == ++f.passes && read.source.rom == f.live.rom);
+        if (pass == 1 && f.fault == Fault::Unlock) {
+            // Repeat the same transfer. Fail its terminal unlock after all bytes.
+            const auto& log = f.fake.trace;
+            CHECK(log.size && log.events[log.size - 1].op == sim::Op::Unlock);
+            if (log.size) f.fake.faults[0] = {log.total + log.size - 1, sim::Fault::Fail, 0,
+                                             ow::Err::StaleBinding};
+        }
         if (pass == 2 && f.fault == Fault::Withdraw) {
             CHECK(read.status().code == ow::Err::Protected && !f.fake.trace.size &&
                   f.fake.trace.total == f.fake.trace.skip && !f.upstream.lease);
         } else {
-            f.trace(read.status().ok());
+            const bool failedUnlock = pass == 2 && f.fault == Fault::Unlock;
+            f.trace(read.status().ok() || failedUnlock, failedUnlock);
         }
         if (pass == 1) {
             if (f.fault == Fault::Unplug) f.line.devices[0].present = false;
@@ -179,7 +214,8 @@ struct Fixture {
         f.analog = f.digital = false;
         if (f.fault == Fault::Late) f.clock.us = deadline;
         if (f.fault == Fault::Reconfigure) ++f.live.configuration;
-        return f.fault != Fault::Return;
+        const auto master = f.transport.master(f.transport.context);
+        return !master.lease && master.assist == ow::Assist::Off && f.fault != Fault::Return;
     }
 
     bench::Outcome run() {
@@ -195,7 +231,7 @@ void rehearse(Setup setup, bool big, Fault fault, ReadStatus expected) {
     const bool started = fault != Fault::Denied && fault != Fault::StaleGrant && fault != Fault::Ambiguous;
     CHECK(f.entries == unsigned(started) && f.entries == f.finishes);
     CHECK(out.confirmed.has_value() == started);
-    if (started) CHECK(out.confirmed == (fault != Fault::Return));
+    if (started) CHECK(out.confirmed == true);
     if (fault == Fault::Redirect || fault == Fault::Withdraw) {
         CHECK(f.passes == (fault == Fault::Redirect ? 1u : 2u));
         CHECK((big ? f.large.frames : f.small.frames) == 1 && !f.driver.isBound());
@@ -260,24 +296,64 @@ void invalid(Setup setup, bool big) {
     }
 }
 
+bool acquired(const std::optional<ow::MemoryRead>& pass, const bench::wire::Binding& target) {
+    return pass && pass->status().ok() && pass->origin == ow::ReadOrigin::Targeted &&
+           pass->acquisitions == 1 && pass->source.rom == target.rom &&
+           pass->result.validPrefix == target.pages.size &&
+           pass->result.transfer.cleanup && pass->result.transfer.cleanup->ok();
+}
+
+void checkStop(const Fixture& f, const bench::Outcome& out, ReadStatus expected) {
+    const auto& t = f.request.target;
+    CHECK(out.status == expected && !f.frame.size && !out.raw && !out.mapping &&
+          !out.logical.data && !out.logical.size);
+    CHECK(f.entries == 1 && f.finishes == 1 && !f.available && !f.driver.isBound() &&
+          !f.fake.armed() && !f.upstream.lease && !f.analog && !f.digital);
+    CHECK(out.confirmed == (f.fault != Fault::Return && f.fault != Fault::Unlock));
+    if (f.configured == Setup::ConstantCurrent) CHECK(!f.line.owner.poweredUs);
+    CHECK(acquired(out.trace.last[0], t));
+    const auto& second = out.trace.last[1];
+    const auto frames = f.small.frames + f.large.frames;
+    const auto master = f.transport.master(f.transport.context);
+    if (f.fault == Fault::Unlock) {
+        CHECK(master.lease && master.assist == ow::Assist::Uncertain);
+        CHECK(f.passes == 2 && frames == 2 && second && second->result.transfer.primary.ok() &&
+              second->result.transfer.rxBytes == t.pages.size && second->result.transfer.cleanup &&
+              second->result.transfer.cleanup->is(ow::Err::StaleBinding) &&
+              !second->result.validPrefix && second->origin == ow::ReadOrigin::Unknown);
+        CHECK(out.trace.region[1].cleanup == bench::wire::Cause::Changed);
+        return;
+    }
+    CHECK(!master.lease && master.assist == ow::Assist::Off);
+    if (f.fault == Fault::Replace) {
+        CHECK(f.live.rom == t.rom && f.live.connection != t.connection);
+        CHECK(f.passes == 1 && frames == 1 && !second);
+    } else if (f.fault == Fault::Unplug) {
+        CHECK(!f.line.devices[0].present && f.line.devices[1].present);
+        CHECK(f.passes == 2 && frames == 1 && second && second->status().is(ow::Err::NoDevice) &&
+              !second->acquisitions && !second->result.validPrefix &&
+              second->result.transfer.cleanup && second->result.transfer.cleanup->ok());
+    } else {
+        CHECK(f.passes == 2 && frames == 2 && acquired(second, t));
+        if (f.fault == Fault::Reconfigure) CHECK(f.live.configuration != t.configuration);
+        if (f.fault == Fault::Cancel) CHECK(f.cancelled);
+    }
+}
+
 // Publish one independent result before switching the owner to another
 // sensor. No borrowed views survive this call.
-bool emit(Fixture& f) {
+bool emit(Fixture& f, const Stop* stop = nullptr) {
     const auto& t = f.request.target;
-    const auto size = t.pages.size;
     const auto before = f.finishes;
     f.passes = 0;
     f.scratch = {};
     const auto out = f.run();
+    if (stop) checkStop(f, out, stop->status);
     if (failures || out.status != ReadStatus::Ok || !out.raw || !out.raw->source.matches(t) ||
         !f.live.matches(t) || out.confirmed != true || f.passes != 2 || f.finishes != before + 1 ||
         f.available || f.driver.isBound() || f.upstream.lease || f.analog || f.digital ||
         !out.mapping || out.mapping->status != teds::Status::Ok) return false;
-    for (const auto& pass : out.trace.last) {
-        if (!pass || !pass->status().ok() || pass->origin != ow::ReadOrigin::Targeted ||
-            pass->source.rom != t.rom || pass->result.validPrefix != size ||
-            !pass->result.transfer.cleanup || !pass->result.transfer.cleanup->ok()) return false;
-    }
+    for (const auto& pass : out.trace.last) if (!acquired(pass, t)) return false;
     if (!f.frame.size || f.frame.size > f.frame.data.size() ||
         std::fwrite(f.frame.data.data(), 1, f.frame.size, stdout) != f.frame.size) return false;
     return std::fflush(stdout) == 0 && !std::ferror(stdout);
@@ -338,7 +414,7 @@ int independent(Fixture& f, bool big) {
 
 // Test-only pipe. Feed independent worksheet images to fake silicon
 // and return only frames observed by the real reader.
-int stream(const char* number, const char* profile, bool pair) {
+int stream(const char* number, const char* profile, const char* option) {
 #ifdef _WIN32
     if (_setmode(_fileno(stdin), _O_BINARY) < 0 || _setmode(_fileno(stdout), _O_BINARY) < 0) return 2;
 #endif
@@ -346,18 +422,25 @@ int stream(const char* number, const char* profile, bool pair) {
                        !std::strcmp(number, "64") ? Setup::ConstantCurrent : Setup::Unknown;
     const bool big = !std::strcmp(profile, "Ds24b33");
     if (setup == Setup::Unknown || (!big && std::strcmp(profile, "Ds2431A2Plus"))) return 2;
-    Fixture f(setup, big, Fault::None);
+    const bool pair = option && !std::strcmp(option, "--independent");
+    const Stop* stop = nullptr;
+    if (option && !pair) {
+        for (const auto& scenario : stops)
+            if (!std::strcmp(option, scenario.option)) stop = &scenario;
+        if (!stop) return 2;
+    }
+    Fixture f(setup, big, stop ? stop->fault : Fault::None);
     const auto size = f.request.target.pages.size;
     if (std::fread(f.data, 1, size, stdin) != size) return 2;
     if (pair) return independent(f, big);
     if (std::getchar() != EOF || std::ferror(stdin)) return 2;
-    return emit(f) ? 0 : 1;
+    if (emit(f, stop)) return 0;
+    return stop && !failures ? stop->code : 1;
 }
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc == 3 || (argc == 4 && !std::strcmp(argv[3], "--independent")))
-        return stream(argv[1], argv[2], argc == 4);
+    if (argc == 3 || argc == 4) return stream(argv[1], argv[2], argv[3]);
     if (argc != 1) return 2;
     for (auto setup : {Setup::SeparateLineBridge, Setup::ConstantCurrent}) {
         for (bool big : {false, true}) {
@@ -377,14 +460,12 @@ int main(int argc, char** argv) {
             rehearse(setup, big, Fault::Denied, ReadStatus::Cancelled);
             rehearse(setup, big, Fault::StaleGrant, ReadStatus::SourceChanged);
             rehearse(setup, big, Fault::Entry, ReadStatus::TransportError);
-            rehearse(setup, big, Fault::Cancel, ReadStatus::Cancelled);
-            rehearse(setup, big, Fault::Unplug, ReadStatus::NoDevice);
-            rehearse(setup, big, Fault::Replace, ReadStatus::SourceChanged);
-            rehearse(setup, big, Fault::Mismatch, ReadStatus::IntegrityError);
+            for (const auto& stop : stops) {
+                Fixture f(setup, big, stop.fault);
+                const auto out = f.run();
+                checkStop(f, out, stop.status);
+            }
             rehearse(setup, big, Fault::Corrupt, ReadStatus::Ok);
-            rehearse(setup, big, Fault::Return, ReadStatus::TransportError);
-            rehearse(setup, big, Fault::Late, ReadStatus::Timeout);
-            rehearse(setup, big, Fault::Reconfigure, ReadStatus::SourceChanged);
             rehearse(setup, big, Fault::Revoked, ReadStatus::TransportError);
             rehearse(setup, big, Fault::Stopping, ReadStatus::Cancelled);
             rehearse(setup, big, Fault::Starting, ReadStatus::TransportError);

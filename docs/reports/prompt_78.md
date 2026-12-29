@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | ca9869c813ff170056ab98ad00b3bc20c4279cf1 |
+| Revision | 66c644cf7daf0206ed5356674b57ed0d6e9addc9 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,14 +12,80 @@
 
 ## Evidence
 
+### Observer failures and bridge references
+
+Phase b, 2026-12-29. Focused checks cover the working changes over
+the revision above, synchronized at 04:05:35. Request `20261229-035205`
+matches its title and ten paths. Wrapper receipt `20261229-040425-native-45332`
+passed eight checks including 52 native tests on the preceding helper
+edits over `ca9869c` only. Wrapper checks and synchronization for these
+changes are pending. The [ESP provider failure](#fixed-observation-builds)
+keeps overall checks at FAIL.
+
+The [fixed host observers](../../tests/test_bench_observation.cpp) now
+exercise [eight failures](../../examples/onewire-bench/README.md#rehearse-owner-failures)
+through the [attended tests](../../tests/test_bench_attended.py). Only
+the harness injects a fault when launching the observer. Each observer
+checks the exact cause, grant consumption, addressed transfers and
+cleanup before returning a distinct failure code with empty pipes.
+On failed final unlock, the driver reports all bytes transferred but
+no valid prefix. The fake master retains the lease in quarantine.
+The owner cannot confirm return. No automatic recovery or retry.
+
+Reproduced a four-integer Basic reference reaching the approval prompt.
+[hil.py](../../scripts/hil.py) now checks the five integers and the
+width and alphabet of both Chr5 fields before a hold or decode. It also
+checks successful decoder output. A complete differing identity remains
+a mismatch. Case 64 remains raw. No change to firmware, receipt schemas
+or live permissions. Keep the original runner and builds for older runs.
+
+Rechecked [39](prompt_39.md), [40](prompt_40.md), all 16 [comparison
+paths](#source-checks), four MIT notices and the 65-file provider export
+at the driver pin. No local tag there. Rechecked the [Basic worksheet](prompt_10.md),
+[Template 33 worksheet](prompt_15.md) and its three [decode handoffs](#offline-replay).
+Reopened IEEE 1451.4-2004 internally with PyMuPDF 1.27.2.2 at the
+[input ledger](../prompts/PROGRESS.md#external-inputs) locators including
+5.1.1 and Tables 2, 3, 9 and A.10. Corrections remain unverified.
+No new fixture, board, reader or electrical evidence.
+
+Windows, same Release provider build B and [tools](#focused-checks).
+Ran the [frame import build and CTest commands](#saved-frame-import)
+and all four [helper test commands](#bounded-helper-output), plus
+
+~~~sh
+python -B -W error::ResourceWarning tests/test_bench_route.py B/teds_bench_observation.exe B B/teds_bench_62_Ds2431A2Plus.exe B/teds_bench_62_Ds24b33.exe B/teds_bench_64_Ds2431A2Plus.exe B/teds_bench_64_Ds24b33.exe
+python -B -W error::ResourceWarning tests/check_basic_vectors.py
+~~~
+
+- PASS CTest 18/18, including fixed observers, five link inspections,
+  route, provider, region and reader. CLI and helpers 11/11, route 3/3,
+  replay 24/24, attended 43/43. No resource warnings.
+- PASS both worksheet checks including all 32 Chr5 codes and 414 bridge
+  combinations. [Replay tests](../../tests/test_bench_replay.py) cover
+  the version sweep, warning flags, malformed inputs and decoder results.
+- PASS all eight stops on both profiles for cases 62 and 64 directly
+  and through the runner. No frame, failed case file or further action.
+  Also ran 32 mixed-profile CLI simulations with a temporary process
+  launch hook. Each separate `python -B scripts/hil.py verify-run B REQUEST DIRECTORY RUN_SHA256`
+  verified the summary, returned exit 2 for the stopped run and left
+  files unchanged. All 16 earlier case 62 receipts survived byte for byte.
+  No target or package retest. Remote CI deferred to promptset end.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "68757d1badca81be24fdd5feddebb2f3c62ecfddc468c1d9e10ff6e646a788f8"}
+}
+~~~
+
 ### Bounded helper output
 
 Phase b, 2026-12-29. Focused checks cover the working changes over
-the revision above, synchronized at 03:39:09. Request
+`ca9869c813ff170056ab98ad00b3bc20c4279cf1`, synchronized at 03:39:09. Request
 `20261229-032802` matches its title and ten paths. Wrapper receipt
 `20261229-033740-native-15824` passed eight checks including 52 native
-tests on the preceding fixed-build edits over `d740438f` only. Wrapper
-checks and synchronization for this change are pending. The [ESP provider
+tests on the preceding fixed-build edits over `d740438f` only. See
+[observer failures](#observer-failures-and-bridge-references) for the
+subsequent receipt. The [ESP provider
 failure](#fixed-observation-builds) still keeps overall checks at FAIL.
 
 [D104](../decisions.md) applies one deadline per trusted helper in
@@ -341,12 +407,6 @@ doxygen tests/Doxyfile
   because `std::max` cannot deduce a single type for unsigned int and
   uint32_t here. No target ELF, link inspection or board result.
 
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "1590a7ce9d76d4d866dec7cc3be1e8a8a9ee8738c6ae039004843cf660e5d6fd"}
-}
-~~~
-
 ### Operator holds
 
 Phase b, 2026-12-29. These checks cover working changes over
@@ -649,13 +709,25 @@ reaped, both pipes closed and the worker retired. Overflow consumed
 4097 bytes. POSIX reviewed by inspection only. No physical results
 affected. Full phase c review and d acceptance remain open.
 
+Two parallel independent reviews over `66c644c` checked the first seven
+stops, rejected invocations and attended receipt handling, including
+skipped case 62. No findings. After adding failed unlock, a fresh review
+checked all eight stops across four fixed builds and three payloads,
+invalid lengths, crossed selections and success controls. A separate
+fresh review checked the incomplete identity repair against the worksheets
+and IEEE locators, replay and pre-hold rejection. All 96 initials probes
+across the three precisions passed, as did raw checks on both memory
+sizes. No outstanding findings. No prior physical results affected.
+Windows execution only.
+Full c review and d acceptance remain open.
+
 ## Next action
 
-Continue phase b offline. The [fixed observer stream](../../tests/test_bench_observation.cpp)
-always constructs the fault-free owner. Exercise the existing disconnect,
-replacement and failed return scenarios through the fixed observer and
-attended runner together. Keep injection test-only. Check release, no
-frame, no retry and prior receipts through the CLI.
+Continue phase b offline. The [attended fake request](../../scripts/hil.py)
+selects only the first of the [two independent sensors](#independent-sensors)
+per profile. Exercise a separate attended observation of either sensor
+with its own exact grant and reader reference. Check crossed bindings,
+repeated Basic identities and receipt verification without joining images.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.

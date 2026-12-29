@@ -232,6 +232,19 @@ def replay_image(binding, confirmation, capture):
     return physical
 
 
+def bridge_fields(record):
+    fields(record, BRIDGE_FIELDS)
+    basic = record["basic"]
+    require(type(basic) is list and len(basic) == 5 and all(type(n) is int for n in basic),
+            "expected five Basic integers")
+    # IEEE 1451.4-2004 Table 9. Keep spaces and punctuation on reads,
+    # including a version letter that carries a warning.
+    for key, width in (("letter", 1), ("initials", 3)):
+        text = record[key]
+        require(type(text) is str and len(text) == width and re.fullmatch(r"[ A-Z,./_@]+", text),
+                "invalid Chr5 field")
+
+
 def validate_reference(case, fixture, reference):
     binding = fixture["binding"]
     size = binding["bytes"]
@@ -245,7 +258,7 @@ def validate_reference(case, fixture, reference):
     image(reference["physical"], size)
     image(reference["logical"], size // 32 * 31)
     if case == 62:
-        fields(reference["bridge"], BRIDGE_FIELDS)
+        bridge_fields(reference["bridge"])
     else:
         require(reference["bridge"] is None, "wrong reference interpretation")
 
@@ -349,7 +362,7 @@ def compare(case, fixture, physical, reference, decoder):
     image(decoded["logical"], len(physical) // 64 * 31)
     if bridge:
         actual = decoded["bridge"]
-        fields(actual, BRIDGE_FIELDS)
+        bridge_fields(actual)
         require(type(actual["precision"]) is int and actual["precision"] in (0, 1, 2),
                 "invalid bridge result")
     if not equal:

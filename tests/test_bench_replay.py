@@ -278,6 +278,37 @@ class Replay(unittest.TestCase):
         replace_image(sample, logical)
         self.assertEqual(self.compare(sample)["comparison"], "malformed")
 
+    def test_bridge_chr5(self):
+        data = (ROOT / "tests/fixtures/basic-identity-v1.json").read_text(encoding="utf-8")
+        sweep = json.loads(data)["chr5_sweep"]
+        for code, letter in enumerate(sweep["characters"]):
+            sample = packet()
+            ref = sample["reference"]
+            logical = bytearray.fromhex(ref["logical"])
+            logical[:8] = bytes.fromhex(sweep["prefix"] + sweep["octets_3_and_4"][code] + sweep["suffix"])
+            ref["bridge"]["basic"][2] = code
+            ref["bridge"].update(letter=letter, warning=code in sweep["warn_on_read_refuse_on_write"])
+            replace_image(sample, logical)
+            self.assertEqual(self.compare(sample)["comparison"], "match")
+            ref["bridge"]["initials"] = letter * 3
+            self.assertEqual(self.compare(sample)["comparison"], "fields_mismatch")
+
+    def test_incomplete_bridge_fields(self):
+        for key, bad in (("basic", []), ("basic", [1] * 4), ("basic", [1] * 6),
+                         ("basic", [1, 2, False, 4, 5]), ("basic", "12345"),
+                         ("letter", None), ("letter", ""), ("letter", "AB"), ("letter", "a"),
+                         ("initials", "AB"), ("initials", "ABCD"), ("initials", "A\nC")):
+            sample = packet()
+            ref = sample["reference"]
+            with self.subTest(key=key, bad=bad):
+                with patch.dict(ref["bridge"], {key: bad}), \
+                        patch("subprocess.Popen", side_effect=AssertionError("unexpected decode")):
+                    self.reject(sample)
+                    self.reject(frame_input(*frame_parts(sample)), "import-frame")
+                response = dict(logical=ref["logical"], bridge=dict(ref["bridge"], **{key: bad}))
+                with patch.object(hil, "helper_output", return_value=encoded(response)):
+                    self.reject(sample)
+
     def test_fields(self):
         for key, wrong in (("unit", "kg"), ("output_min_v_per_v", 0.0), ("location", False),
                            ("element_ohms", None), ("response_seconds", 1.0001e-6),

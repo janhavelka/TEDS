@@ -329,8 +329,11 @@ checks a fixed host build per selected case and chip profile. All 38
 attended tests and 18 focused checks passed. Over `ca9869c`, bounded
 helper output, interrupted cleanup and decoder response validation
 passed 18 focused checks, 11 CLI and helper tests, 22 replay and 39
-attended tests. Continue with owner failures through the fixed observer
-and runner together. Target links and board owners remain open.
+attended tests. Over `66c644c`, eight simulated failures through the
+fixed observers and runner plus bridge reference checks passed 18 focused
+checks, 11 CLI and helper tests, 24 replay, 3 route and 43 attended tests.
+Continue with attended selection of either independent simulated sensor.
+Target links and board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -503,6 +506,13 @@ rechecked internal access at `ca9869c` to the same IEEE 1451.4-2004
 clauses, figures and tables. Corrections remain unverified. The driver
 export and independent Template 33 worksheet still match their pins.
 No new fixture, board or redistribution evidence.
+
+On 2026-12-29 [stage 78 observer failures](../reports/prompt_78.md#observer-failures-and-bridge-references)
+rechecked internal IEEE 1451.4-2004 access at `66c644c` for 5.1.1–2,
+6.2.2, 6.3.1, 7.4.5.2.5, 8.1.2.1–2, 8.2.1, 8.3–8.5, Figures 10 and 14,
+Tables 2–3, 9, 17–20 and A.10. Corrections remain unverified. Rechecked
+the driver export and existing Basic and Template 33 worksheets. No new
+rights, independent fixture, tag, reader or hardware evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

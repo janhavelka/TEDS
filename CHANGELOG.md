@@ -21,8 +21,12 @@ each selected case to a fixed host observer and chip profile. Retain the
 original runner and builds for earlier evidence.
 The runner limits each helper response during collection and stops a
 stalled child. It rejects incomplete decoder results before saving a case.
+Incomplete Basic identity and Chr5 fields in bridge references stop the
+runner before any operator prompt or decode.
 The host tests alternate independent sensors on one simulated line and
 check each frame against its own ROM and reader reference.
+They also exercise eight simulated failures through the fixed observers
+and attended runner, checking cleanup and retention of earlier receipts.
 The ESP-IDF observation component selects one case and chip profile and
 formats a bounded capture. Target linking still needs a compatible driver.
 Live operations remain disabled.
