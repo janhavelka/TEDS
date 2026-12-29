@@ -187,8 +187,16 @@
       "annex_a_min_bits": 121,
       "annex_a_max_bits": 121,
       "review_focus": "Nine thermocouple types and both junction references. Retain unknown codes 9-15 (D094).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_27.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_27.md",
+      "implementation": [
+        "src/Thermocouple36.cpp",
+        "src/Thermocouple36.h",
+        "include/TEDS/Thermocouple36.h",
+        "include/TEDS/CelsiusRange.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 37,
@@ -199,8 +207,16 @@
       "annex_a_min_bits": 135,
       "annex_a_max_bits": 251,
       "review_focus": "Four R0 choices and eight independent RTD curves. Mapping 6, compact or Single stored coefficients (D095).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_27.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_27.md",
+      "implementation": [
+        "src/Rtd37.cpp",
+        "src/Rtd37.h",
+        "include/TEDS/Rtd37.h",
+        "include/TEDS/CelsiusRange.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 38,
@@ -211,8 +227,16 @@
       "annex_a_min_bits": 263,
       "annex_a_max_bits": 263,
       "review_focus": "Thermistor mapping 5, R0 from 10 ohms, Steinhart-Hart Singles and self-heating in watts per degree Celsius (D096).",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_27.md"
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_27.md",
+      "implementation": [
+        "src/Thermistor38.cpp",
+        "src/Thermistor38.h",
+        "include/TEDS/Thermistor38.h",
+        "include/TEDS/CelsiusRange.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 39,

@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | 7eb0cd920e1c5547111be334caf9a150c3aa4c4c |
+| Revision | 3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7 |
 | Outputs | `temperature-36-38` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -403,14 +403,162 @@ The following checks ran on `7eb0cd92`.
   20/20 without a driver and 23/23 with the same stage 40 provider.
   Link maps and symbols confirmed isolated selections for all three.
 
-~~~verified-portions
-{
-  "mixed-vectors": {
-    "result": "PASS",
-    "path": "tests/test_temperature.cpp",
-    "sha256": "e84cb1b54ec5c1fe4e3e8d459455d0d2b84ec2e8f75e6ceb97bc266a4d5ac8f0"
-  }
-}
+### Phase d acceptance
+
+The wrapper verified main and origin/main at `3418b346` on 2026-12-29
+at 01:04:19. The title and ten changed paths match request
+`20261229-005205`. Only documentation and evidence changed since the
+[phase c review](#phase-c-independent-review). The codecs, caller,
+fixture and stage 14 binding are unchanged.
+
+- Native receipt `20261229-010255-native-20788` passed 8/8 on edits
+  over `7eb0cd92`. Clean acceptance `20261229-010424-acceptance-64572`
+  passed 9/9 on `3418b346` with `clean_source=true`.
+- Release passed 50/50 tests, including the mixed audit, temperature
+  caller, all three temperature examples and installed consumers.
+  The offline example reported 40 logical bytes and 84 free bytes.
+  Git whitespace, prompt selection, repository validation with 4,766
+  local links, 822 prompt checks and repository regressions passed.
+- Read all 16 comparison paths at their pins. PyMuPDF 1.27.2.2
+  confirmed the authorized IEEE 1451.4-2004 base edition and the
+  [worksheet locators](inputs/temperature-36-38-v1.md#source-and-interpretation).
+  Rechecked the named mapping assignments and R0 start under D026
+  and D094–96. All three definition digests matched. Corrections
+  remain unverified.
+- Repeated `python -B tests/check_temperature_vectors.py` on the
+  accepted source. A separate CPython 3.12.10 calculation reproduced
+  63 ordinary records, nine retained cases, three chains and 2058
+  shorter limits. Regenerated `temperature.inc` matched the acceptance
+  build byte for byte. `python -B tests/test_host_runner.py` passed.
+- These results cover the accepted implementation and tests. See
+  [progress](../prompts/PROGRESS.md) for acceptance of the separate
+  manifest, register and report changes under [D091](../decisions.md).
+
+### Template handoffs
+
+The 102 rows below replace the mixed-vectors portion for the
+[shared caller](../../tests/test_temperature.cpp), SHA-256
+`e84cb1b54ec5c1fe4e3e8d459455d0d2b84ec2e8f75e6ceb97bc266a4d5ac8f0`. They
+pair decode and fresh encode for the 51 sample combinations in the
+[worksheet](../../tests/fixtures/temperature-36-38-v1.json).
+The [register](../../data/evidence.json) identifies each sample by
+zero-based index in `ordinary`. Decode uses its literal image. Encode
+starts from the selected profile and checks every bit through closure.
+
+- For 36, pair the thermocouple type with external compensation or a
+  sensor-supplied zero Celsius reference.
+- For 37, pair R0 in ohms or stored R0 with an assigned alpha in
+  millionths per degree Celsius, compact coefficients or three Singles.
+- For 38, use the stored reference and Steinhart–Hart coefficients.
+
+The 12 boundary or exclusion rows, nine retention-only images and
+three chains provide additional checks. They supply no extra branches.
+
+~~~template-handoffs
+[
+  {"template": 36, "branch": "type-b-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-b-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-b-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-b-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 38, "branch": "steinhart-hart", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 38, "branch": "steinhart-hart", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"}
+]
 ~~~
 
 ## Review
@@ -454,15 +602,48 @@ matrix. The register validator, disposable `check_inventories` regression
 and Git whitespace checks passed. `python scripts/check_promptset.py --next`
 retained 216 earlier handoffs and selected stage 27.
 
-The three temperature claims remain gaps until acceptance.
+At phase c all three temperature claims remained open.
 The [previous audit](prompt_67.md)
 covers the earlier subset only. Remote CI is deferred to promptset end.
 No external reader, device, calibration, release or conformance claim.
 
+### Phase d publication review
+
+Two fresh read-only reviews ran in parallel on the publication changes
+over `3418b346`. The source reviewer rechecked the 17 cited pages,
+D026 and D094–96 and all 21 assigned binary32 words. Independent
+reconstruction with decimal logarithms, inverse linear scales, calendar
+subtraction and reverse packing matched all 72 records, three chains
+and 2058 shorter limits. The checkpoint reviewer verified the receipt
+scope, caller, manifest paths, handoffs and both report versions.
+Neither review found a defect.
+
+Rechecked all 102 directions against the 51 sample images, including
+the selectors, physical and electrical limits, stored coefficients
+and closure. The 216 earlier handoffs and their claims are unchanged.
+The negative cases in the register describe the shared layout checks.
+The caller sweeps one representative of each of the eight lengths
+and tests omission for every image.
+
+On a disposable copy, changing the thermocouple public header, RTD
+definition or thermistor implementation invalidated 36, 64 or two
+claims respectively. Changing the Celsius header, shared caller or
+generator invalidated all 102. Both validators rejected an altered
+fixture. Restoring it restored validation. Changing the three status
+entries alone failed the report digest check. Swapping the two index
+digests with the status change preserved all 318 handoffs. This
+simulation supplies no acceptance receipt.
+
+The host archive check passed for 118 members after the README update.
+Refreshed the two report digests and member pins after adding these
+review notes and clarifying the RTD descriptions.
+
 ## Next action
 
-In phase d verify synchronization and the clean acceptance receipt on
-the committed checkpoint. Bind 18 thermocouple, 32 RTD and one thermistor
-branch to the accepted revision in both directions. Retest publication
-under D091. All three manifest entries remain partial. Recheck consumers
-in stages 22, 30, 32, 33 and 59 as applicable. Release gates remain open.
+Record clean acceptance of the committed evidence inputs in
+[progress](../prompts/PROGRESS.md) under the [group report procedure](index.md#template-group-reports).
+All three members have paired evidence with no blocked remainder.
+Recheck applicable consumers in stages 22, 30, 32, 33 and 59.
+Stage 67 remains open for the expanded scope. Remote CI is deferred
+to promptset end. Target builds, editor exchanges, hardware and
+release qualification require separate evidence.
