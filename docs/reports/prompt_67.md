@@ -4,12 +4,82 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 3683c61d21d7f92817dc52b69f3460ce7f038fc7 |
+| Revision | 257817de547c307d04d9fcfe8674f5873e6f852e |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Record sizing audit, phase c, 2026-12-29
+
+**All four local checks passed at `257817de`.** The [independent
+reviews](#record-sizing-review-phase-c) found one incorrect page
+reference. Corrected the two notes and rechecked the four affected
+claims. The [tested subset](#current-claim-limits) is unchanged.
+Clean acceptance of the corrected evidence is pending.
+
+The wrapper verified main equal to origin/main at 23:23:30. The title,
+parent and five paths matched request `20261229-230710`. Native receipt
+`20261229-232145-native-50352` passed 8/8 including 62 Release tests
+on the working changes over `3683c61d`. The [stage 32 acceptance](prompt_32.md#phase-d-acceptance)
+covers `2ff01216` only.
+
+Rebuilt the [scope after 32](#scope-after-stage-32) from the 80 prompts
+and producer reports before and after the correction. The first result
+matched phase b byte for byte. Only the stage 32 report digest changed
+in the second. Verified 44 subjects, 35 exclusions, 22 nested references,
+54 passing results in 40 files, 13 verified portions in eight blocked
+reports and 381 references to 320 handoffs in seven fixture files.
+The [eight selected rows](prompt_32.md#template-handoffs) still cover
+both directions for three bridge precisions and encode only for the
+two other sensors in the chain. Clean receipts matched 35 subjects,
+including 44, 55, 56 and 60. Retain the [nine limits](#scope-after-stage-29).
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. RAM, file, fake owner and simulated driver routes agreed. The unpacked mapper located 10,240 single-bit faults without publishing a view or changing the destination. All 408 adapter comparisons passed. |
+| [edition-verdict](prompt_55.md) | PASS. The unpacked inspector passed 14,336 sensor and calibration, 782 user, 648 extension and 648 sizing calls. The sizing replay included 480 cross-edition refusals and 24 last-page checksum failures. |
+| [packaging](prompt_56.md) | PASS. Installed trials `f4687f14` and `5b610388` passed 26 clients without and 29 with the provider, including selection, link and rejection checks. |
+| [consumer-handoff](prompt_60.md) | PASS. Port and inspector comparisons and the [70 snapshot cases](#record-sizing-review-phase-b) passed, including route replacement and timeout. The port trial uses two pages only. |
+
+Repeated the [phase b commands](#local-checks-after-stage-32). GCC
+15.1.0 Release with the adapter passed 51/51. Clang 23.1.8 i686
+Release and x86-64 Debug with ASan and UBSan each passed 8/8.
+All twelve vector checks, host runner regressions, version check and
+Doxygen 1.13.2 passed. Regenerated sizing and extension vectors matched
+all three builds.
+
+Verified the three phase b archives against the committed files and
+repeated [distribution tests](../../tests/test_distribution.py).
+Each new archive passed 145 member checks, rejection cases and
+96 relative and 16 same-page links. All 20 unpacked host examples
+and the isolated PlatformIO native client ran. Used `pio` 6.1.19
+on PATH and the IDF 6.1.1 Python environment for component packing.
+The citation and evidence edits are outside all three inventories.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `3ace577bc23b4ad6e86bec122768cd8b2d6ce04dd430d43937897ce90054c2ae` |
+| PlatformIO Core 6.1.19 | `11cabb746e926ece787bbbf592239063551a6a8d082bf5ffe9d7f59d78fe22bd` |
+| ESP-IDF component manager 3.1.3 | `e6f4649fdebd9000720b1cc9fc8ce9bb2a34cd0fe62ba1909585c927b0673f65` |
+
+Rechecked the 16 [peer paths](../prompts/SOURCE_MAP.md) and four
+licenses. The [phase b comparison](#offline-observer-after-stage-32)
+still applies. All 65 exported files matched `3085b322` and the provider
+passed 33/33 on host. Five reader and eight observer ESP logs retain
+the failure at `Transport.cpp:566`. No new target build. Keep 40 and
+78 blocked. The change at `e7cdbd79` remains unqualified.
+
+The [offline selection](#bench-limits) passed 18/18 with interprocedural
+optimization. With and without optimization the [sizing replay](#offline-observer-after-stage-32)
+gave 38 raw matches for case 64 and 22 matches and 16 refusals for
+case 62 per run. All 76 corruptions and 304 simulated owner failures
+withheld frames. The separate extension replay gave 48 raw matches,
+48 refusals, 96 corruptions and 384 owner failures per run. No 79
+maintenance rehearsal, 80 freeze, independent editor exchange, physical
+campaign or product approval. Remote CI is deferred to promptset end.
+Keep 61, 71 and release gates open.
 
 ### Record sizing audit, phase b, 2026-12-29
 
@@ -4869,6 +4939,50 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Record sizing review, phase c
+
+Two fresh independent read-only reviewers ran in parallel on the
+five-file change `3683c61d..257817de` and the integrated changes since
+`36ca1d5e`.
+
+- **Sources and requirements.** The reviewer found that the [worksheet
+  notes](inputs/record-sizing-v1.md#physical-expectations) and [stage 32
+  report](prompt_32.md#source-and-bounds) cited p. 16 for 6.3.1.
+  Reopened all 14 available base publications with PyMuPDF 1.27.2.2
+  and repeated the [sizing source checks](#sizing-source-checks).
+  Verified the printed headings in IEEE Std 1451.4-2004. Clause 6.2.2
+  starts on p. 16, which also mentions 6.3.1. Clause 6.3.1 starts on
+  p. 18. Corrected both citations. Independent packing reproduced 414
+  bridge combinations, 12 sizing records, 2,976 physical bytes and
+  the 683-bit chain. Rechecked all 16 budgets. Corrections to the
+  publication remain unverified.
+- **Evidence repair.** Recomputed only the three precision and
+  `three-sensors` review digests in [the register](../../data/evidence.json)
+  with [review_digests](../../scripts/check_evidence.py). Restoring
+  each previous digest separately in memory made `check_evidence`
+  reject that branch. The corrected set passed all 411 claims and
+  `check_audit` passed with the updated report hash. No fixture,
+  interpretation, code or consumer input changed.
+- **Implementation and callers.** Rebuilt the reviewer's two callers
+  against the unpacked core. Across the 12 [sizing rows](../../tests/test_sizing.cpp),
+  measurement and write agreed on status, index and bit offset for
+  all 17,260 short windows at offset three. Every failure preserved
+  output. Checked 3,072 ID substitutions, 48 aliases and all 256
+  character values per row against independently packed pages or
+  expected refusals. The [public example](../../examples/README.md#from-bridge-bits-to-pages)
+  matched plans for 1–16 pages and checksums `C4 39`. The caller
+  retained 3,674 individual tail changes and rejected 294 truncations
+  and 512 physical corruptions.
+
+Repeated the [work, offset and selection sweeps](#record-sizing-review-phase-b)
+and GCC link maps. The raw prefix and read source callers stayed
+independent. The bridge planner adds StorageImage. The internal page
+writer adds RecordStorage. The three-sensor caller also selects
+CurrentLoop31 and Voltage30. Omitting RecordStorage or Bridge33 from
+the sizing trial or Voltage30 from the extension trial broke the
+respective link. No duplicated parser, production table or hidden
+driver dependency found in the reviewed paths.
+
 ### Record sizing review, phase b
 
 Two independent read-only reviews ran in parallel on `b08a8c43..3683c61d`.
@@ -6963,11 +7077,12 @@ do not cover every such input.
 
 ## Next action
 
-Review the integrated phase b diff against [67](../prompts/67_final-independent-audit.md)
-with two fresh parallel reviewers. Rebuild the [scope after 32](#scope-after-stage-32)
-and handoffs from producer reports. Repeat the [four local checks](#local-checks-after-stage-32)
-and [offline observer replay](#offline-observer-after-stage-32).
-Require clean committed acceptance before publishing the audit blocks.
+In phase d verify clean acceptance on the synchronized phase c commit.
+Rebuild the [scope after 32](#scope-after-stage-32) and handoffs from
+producer reports with the corrected stage 32 digest. Repeat the
+[four local checks](#record-sizing-audit-phase-c-2026-12-29) and
+[offline observer replay](#offline-observer-after-stage-32). Publish
+the audit blocks only after acceptance and required reviews pass.
 Repeat the review on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow

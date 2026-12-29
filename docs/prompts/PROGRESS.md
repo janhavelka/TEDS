@@ -490,6 +490,14 @@ edit expectations. Integrated review and clean acceptance remain pending.
 Keep 40 and 78 blocked and release gates open. Remote CI is deferred
 to promptset end.
 
+On 2026-12-29 [stage 67 phase c](../reports/prompt_67.md#record-sizing-audit-phase-c-2026-12-29)
+at `257817de` passed the four local checks. Two independent reviews
+found one citation error. Corrected the sizing notes and stage 32
+report and rechecked the four affected claims. The 44 subjects,
+35 exclusions and 320 handoffs remain unchanged. Phase d needs clean
+acceptance on the corrected commit. Remote CI is deferred to promptset
+end. Keep stages 40 and 78 blocked and release gates open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -757,6 +765,12 @@ the IEEE 1451.4-2004 sizing locators and reproduced the 12 sizing records
 and stage 18 chain. All 65 files of the driver export matched `3085b322`.
 The change at upstream `e7cdbd79` remains unqualified. No change to
 permissions, fixture scope or the reviewed driver pin.
+
+On 2026-12-29 at `257817de` the [phase c review](../reports/prompt_67.md#record-sizing-review-phase-c)
+verified internal access to the same 14 base publications. Rechecked
+the IEEE 1451.4-2004 printed headings for 6.2.2 p. 16 and 6.3.1 p. 18.
+Reproduced all 12 sizing records and the three-sensor chain. All 65
+driver files matched `3085b322`. No new rights, fixture scope or pin.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

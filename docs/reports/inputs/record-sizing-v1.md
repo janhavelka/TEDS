@@ -77,8 +77,8 @@ and text have no fixed aggregate maximum in this worksheet.
 
 ## Physical expectations
 
-Use 5.1.2 p. 11, 6.2.2 and 6.3.1 p. 16, Figure 7 p. 21, 7.4.5.2.6
-p. 35 and D029, D036 and D064. The length in 7.4.12.1 p. 55 belongs
+Use 5.1.2 p. 11, 6.2.2 p. 16, 6.3.1 p. 18, Figure 7 p. 21,
+7.4.5.2.6 p. 35 and D029, D036 and D064. The length in 7.4.12.1 p. 55 belongs
 to a property. Terminal text has no length or terminator.
 
 - Round `bits` up to octets, then round the octets up to 31-byte blocks.

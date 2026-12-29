@@ -10416,7 +10416,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "c25463907b8d706dc3683d2fa2dbca660e578239429c1745d77fae5bafa19ed0"
+      "review_sha256": "7bb034339d47c352b85acc7f109dd1f5cbb2776e102d0c5d7f0d2d13282b12bf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10443,7 +10443,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "fea2028c63b3a8a9767f9200a81172b6aa23d76bbbeb811164285a29cfb01682"
+      "review_sha256": "09abf65f6eb2fe0368bbacc1e3c4941fc48c965b7ff76ba78f262b23f1139a55"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10470,7 +10470,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "8459f4c6e606260dc6b1cfe42fe4fda8baa212fd5651d27304a2b046edada14a"
+      "review_sha256": "8bd41cc2395d3d5820a957aa8a3737b65ec9ead638649dc599c9c3f4a5357c3f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10497,7 +10497,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/first-sensors-v1.json"
       },
-      "review_sha256": "c400f074f620dfcb8efd72494fc584bbdae1f13462b224ac4625eaea8ee71599"
+      "review_sha256": "6c84e86fb6dc28f40fd2877ffe892bf80c0f81c75d3313d9326553576bc61f2a"
     },
     {
       "edition": "Ieee1451_4_2004",
