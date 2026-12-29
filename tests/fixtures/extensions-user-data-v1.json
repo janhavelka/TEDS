@@ -1,0 +1,54 @@
+{
+  "edition": "Ieee1451_4_2004",
+  "producer": "Extension worksheet v1",
+  "license": "MIT",
+  "basic": [
+    1234,
+    23527,
+    8,
+    45,
+    9745722
+  ],
+  "definitions": {
+    "A": {
+      "revision": 1,
+      "source": "Template 1234, 5, 30, \"Spool\"\nTDL_Version_Number 2\n%MDEF_Hub, \"Hub\", ID, 3, UnInt, \"\", \"\"\n%MDEF_Pitch, \"Pitch\", Cal, 5, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 10290",
+      "checksum": 10290,
+      "sha256": "8f86637bef12fa6e2bcf87e0ac4bfedae20eb5eb88f9dbf1bfbdb01c27c5c05e"
+    },
+    "A2": {
+      "revision": 2,
+      "source": "Template 1234, 5, 30, \"Spool\"\nTDL_Version_Number 2\n%MDEF_Hub, \"Hub\", ID, 5, UnInt, \"\", \"\"\n%MDEF_Pitch, \"Pitch\", Cal, 3, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 10290",
+      "checksum": 10290,
+      "sha256": "2497abf3364459f2b99cf021ab05a87b28e1679b60fc39699f6df0b415bd8e80"
+    },
+    "B": {
+      "revision": 1,
+      "source": "Template 4321, 6, 30, \"Rail\"\nTDL_Version_Number 2\n%MDEF_Stop, \"Stop\", , 11, UnInt, \"\", \"\"\nEndTemplate\nValidation_Keycode 7421",
+      "checksum": 7421,
+      "sha256": "8fe5a664eb96f523d01b5c3e7a81446d01959597d34ba3d949727ed9fba2bbd6"
+    },
+    "U": {
+      "revision": 1,
+      "source": "Template 16382, 7, 30, \"Thread\"\nTDL_Version_Number 2\n%TDL_CHKSUM, \"File sum\", ID, 32, UnInt, \"\", \"\"\nStructArray Turns, \"Turns\", Usr, 2\n%MDEF_Trim, \"Trim\", Cal, 4, UnInt, \"\", \"\"\nEndStructArray\nEndTemplate\nValidation_Keycode 15259",
+      "checksum": 15259,
+      "sha256": "f90ece93936fa328702b8fa0e35fb2f6bd4bde92661c0de31c89cbf8b0332001"
+    }
+  },
+  "paired": [
+    {"name": "local", "bits": 82, "hex": "d2c4f916b53ab594f9ce03", "sections": [["A", 64, 66, 71, 79, [5, 19]]], "closure": 79, "ascii": [], "fill": 0},
+    {"name": "revised", "bits": 82, "hex": "d2c4f916b53ab594f9ce03", "sections": [["A2", 64, 66, 71, 79, [29, 4]]], "closure": 79, "ascii": [], "fill": 0},
+    {"name": "return", "bits": 153, "hex": "d2c4f916b53ab5948643def3f2fa0f02b4000000", "sections": [["B", 64, 80, 86, 97, [975]], ["A", 97, 99, 104, 112, [2, 31]]], "closure": 112, "ascii": [65, 0, 90], "fill": 17},
+    {"name": "user", "bits": 136, "hex": "d2c4f916b53ab594faff9ecd1d00001e05", "sections": [["U", 64, 80, 87, 121, [15259, 0]]], "closure": 121, "ascii": [81], "fill": 5},
+    {"name": "start", "bits": 82, "hex": "febf67730700408e870000", "sections": [["U", 0, 14, 21, 63, [15259, 2, 12, 1]]], "closure": 63, "ascii": [33], "fill": 9},
+    {"name": "four", "bits": 364, "hex": "d2c4f916b53ab594783000007ac400007a44000040c54010a32d006038e43d2fdfa9ffefd9dc0100f81c8e4c0300", "sections": [["V", 64, 66, 74, 220, [12, 3296329728, 1148846080, 0, 0, 0, 0, 0, 789, 1, 2, 3, 365, 0]], ["B", 220, 236, 242, 253, [975]], ["A", 253, 255, 260, 268, [5, 19]], ["U", 268, 284, 291, 337, [15259, 3, 7, 14, 0]]], "closure": 337, "ascii": [72, 105], "fill": 10}
+  ],
+  "probes": [
+    {"name": "wrong", "bits": 183, "hex": "d2c4f916b53ab594f94efd7f0fe70e00406838e43def5a", "sections": [["A", 64, 66, 71, 79, [5, 19]], ["U", 79, 95, 102, 140, [15260, 1, 8]], ["B", 140, 156, 162, 173, [975]]], "closure": 173, "ascii": [90], "fill": 0, "expect": "reject U and later sections"},
+    {"name": "wrong_start", "bits": 82, "hex": "febf87730700408e870000", "sections": [["U", 0, 14, 21, 63, [15260, 2, 12, 1]]], "closure": 63, "ascii": [33], "fill": 9, "expect": "reject U"},
+    {"name": "absent", "bits": 130, "hex": "d2c4f916b53ab594f9ce7aa7e190f7bc03", "sections": [["A", 64, 66, 71, 79, [5, 19]], ["unknown", 79, 81, 86, 94, [5, 19]], ["B", 94, 110, 116, 127, [975]]], "closure": 127, "ascii": [], "fill": 0, "expect": "stop at unknown body"},
+    {"name": "extended_zero", "bits": 92, "hex": "d2c4f916b53ab594f9ce3d0a", "sections": [["A", 64, 66, 71, 79, [5, 19]]], "suffix_lsb": "1101111000101", "expect": "stop after extended zero"},
+    {"name": "fragment", "bits": 92, "hex": "d2c4f916b53ab594f9ce070b", "sections": [["A", 64, 66, 71, 79, [5, 19]]], "suffix_lsb": "1111000001101", "expect": "retain fragment"},
+    {"name": "short_array", "bits": 143, "hex": "d2c4f916b53ab594f94efd7fcfe60e00c076", "sections": [["A", 64, 66, 71, 79, [5, 19]], ["U", 79, 95, 102, 140, [15259, 3, 6]]], "suffix_lsb": "111", "expect": "incomplete second item"}
+  ]
+}
