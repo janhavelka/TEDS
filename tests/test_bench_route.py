@@ -12,26 +12,12 @@ import sys
 import tempfile
 import unittest
 
-from test_bench_replay import SCRIPT, encoded, frame_input, frame_parts, hil, packet, replace_image
+from test_bench_replay import SCRIPT, encoded, frame_input, frame_parts, hil, packet, sensor_packet
 
 
 def sensor(case, big, second, identical, digest):
-    sample = packet(case, big, precision=2 if second and not identical else 0)
-    selected, ref = sample["fixture"], sample["reference"]
-    binding = selected["binding"]
-    binding.update(route=3, epoch=1, connection=1, configuration=1, content=27)
-    if second:
-        binding.update(chip=20, content=28, rom="23010203040586a4" if big else "2d010203040586db")
-        ref["rom"] = binding["rom"]
-        selected["association"] = ref["association"] = "pair8"
-        selected["fixture"] = ref["fixture"] = "second-fixture"
-        if not identical:
-            logical = bytearray.fromhex(ref["logical"])
-            logical[-1] = 0x27
-            replace_image(sample, logical)
-    context, frame = frame_parts(sample)
-    frame["binding"] = binding
-    context["capture"].update(selection=selected, image_sha256=digest)
+    context, frame = frame_parts(sensor_packet(case, big, second, identical))
+    context["capture"]["image_sha256"] = digest
     return context, frame
 
 
@@ -117,6 +103,28 @@ class Route(unittest.TestCase):
                         proc = subprocess.run(args, input=pair, stdout=stream, stderr=subprocess.PIPE, timeout=10)
                     self.assertIn(proc.returncode, (1,) if os.name == "nt" else (1, -signal.SIGPIPE))
                     self.assertFalse(proc.stderr)
+
+    def test_single_second_sensor(self):
+        for selected, binary in FIXED.items():
+            case, big = selected
+            _, expected = sensor(case, big, True, False, "")
+            profile = expected["binding"]["profile"]
+            command = [binary, str(case), profile, "--sensor-b"]
+            data = bytes.fromhex(expected["reads"][0])
+            for other in FIXED.values():
+                proc = subprocess.run([other, *command[1:]], input=data, capture_output=True, timeout=10)
+                if other == binary:
+                    self.assertEqual((proc.returncode, proc.stderr), (0, b""))
+                    self.assertEqual(json.loads(proc.stdout), expected)
+                else:
+                    self.assertNotEqual(proc.returncode, 0)
+                    self.assertFalse(proc.stdout)
+            for args, payload, code in ((command, data[:-1], 2), (command, data * 2, 2),
+                                        ([*command, "--independent"], data * 2, 2),
+                                        ([*command, "--unplug"], data, 2),
+                                        (command, data[:-1] + bytes([data[-1] ^ 1]), 1)):
+                proc = subprocess.run(args, input=payload, capture_output=True, timeout=10)
+                self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (code, b"", b""))
 
     def test_selected_frames(self):
         for case in (62, 64):

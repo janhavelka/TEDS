@@ -146,6 +146,8 @@ def validate_fixture(case, fixture):
     fields(instruments, spec["instruments"])
     for value in instruments.values():
         label(value)
+    require(instruments["independent_reader"] not in (fixture["board"], fixture["owner"]),
+            "reader aliases board or owner")
     binding = fixture["binding"]
     keys = ("port", "route", "epoch", "connection", "configuration", "content", "chip")
     fields(binding, (*keys, "profile", "rom", "address", "bytes"))
@@ -249,7 +251,6 @@ def validate_reference(case, fixture, reference):
     binding = fixture["binding"]
     size = binding["bytes"]
     reader = fixture["instruments"]["independent_reader"]
-    require(reader not in (fixture["board"], fixture["owner"]), "reader aliases owner")
     expected = dict(reader=reader, version=fixture["reader_version"], fixture=fixture["fixture"],
                     association=fixture["association"], edition=fixture["edition"],
                     rom=binding["rom"], profile=binding["profile"])
@@ -500,6 +501,21 @@ def evaluate(case, data, decoder, *, framed=False, expected_decoder=None, expect
     return evidence, summary
 
 
+def fake_sensor(binding):
+    # validate_fixture has checked the exact profile, size, ROM family and
+    # checksum. The host observer has two independent targets per profile.
+    big = binding["profile"] == "Ds24b33"
+    targets = {
+        ("2301020304050628" if big else "2d01020304050657", 19, 27): "A",
+        ("23010203040586a4" if big else "2d010203040586db", 20, 28): "B",
+    }
+    key = binding["rom"], binding["chip"], binding["content"]
+    require(key in targets and binding["route"] == 3 and
+            all(binding[k] == 1 for k in ("port", "epoch", "connection", "configuration")),
+            "unavailable fake target")
+    return targets[key]
+
+
 def fake_request(data):
     request = parse(data)
     fields(request, ("schema", "decoder_sha256", "62", "64"))
@@ -515,12 +531,7 @@ def fake_request(data):
         size = validate_fixture(case, fixture)["physical_bytes"]
         validate_reference(case, fixture, item["reference"])
         image(item["memory"], size)
-        # Only the two synthetic targets in tests/test_bench_observation.cpp.
-        binding = fixture["binding"]
-        rom = "2d01020304050657" if size == 128 else "2301020304050628"
-        require(binding == dict(port=1, route=3, epoch=1, connection=1, configuration=1,
-                                content=27, chip=19, address=0, bytes=size, rom=rom,
-                                profile=binding["profile"]), "unavailable fake target")
+        fake_sensor(fixture["binding"])
     require(request["62"] or request["64"], "no fixture selected")
     return request
 
@@ -530,9 +541,10 @@ def ask_fake(case, item, scope, stream):
     challenge = os.urandom(8).hex()
     answer = f"approve {case} {challenge}"
     spec = CASES[case]
+    binding = item["fixture"]["binding"]
     question = dict(mode="offline", case=case, setup=spec["setup"],
                     action="simulate one observation with two full reads and cleanup",
-                    profile=item["fixture"]["binding"]["profile"], request_sha256=scope,
+                    profile=binding["profile"], sensor=fake_sensor(binding), request_sha256=scope,
                     observer_sha256=item["observer_sha256"],
                     check=["fixture, association, owner and build", *spec["instruments"], *spec["holds"]],
                     expires_seconds=HOLD_SECONDS, respond=answer)
@@ -548,6 +560,8 @@ def fake_frame(case, item, observer):
     fixture = item["fixture"]
     binding = fixture["binding"]
     args = [str(observer), str(case), binding["profile"]]
+    if fake_sensor(binding) == "B":
+        args.append("--sensor-b")
     return helper_output(args, bytes.fromhex(item["memory"]), 10, "fake observation failed")
 
 

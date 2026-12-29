@@ -80,7 +80,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
 | [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
-| [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | PARTIAL [report](../reports/prompt_78.md) |
+| [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | BLOCKED [report](../reports/prompt_78.md) |
 | [79](79_bench-maintenance.md) | Implement scratch maintenance and rehearse interruption recovery | NOT_STARTED |
 | [80](80_audit-rehearsal.md) | Audit the integrated rehearsal and freeze the bench candidate | NOT_STARTED |
 | [62](62_hil-class-two.md) | Qualify Class 2 reading on a separate memory line | NOT_STARTED |
@@ -332,8 +332,12 @@ passed 18 focused checks, 11 CLI and helper tests, 22 replay and 39
 attended tests. Over `66c644c`, eight simulated failures through the
 fixed observers and runner plus bridge reference checks passed 18 focused
 checks, 11 CLI and helper tests, 24 replay, 3 route and 43 attended tests.
-Continue with attended selection of either independent simulated sensor.
-Target links and board owners remain open.
+Over `618e7815`, attended selection of either independent sensor and
+reader alias checks passed 18 focused checks, 12 CLI and helper tests,
+24 replay, 4 route and 49 attended tests. Separate verification passed
+on 32 CLI runs. Further delivery needs a compatible stage 40 driver,
+board owners and the stage 37 and 68 multi-node path with an independent
+node-list image and driver-multi results. Resume b on changed inputs.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -513,6 +517,13 @@ rechecked internal IEEE 1451.4-2004 access at `66c644c` for 5.1.1–2,
 Tables 2–3, 9, 17–20 and A.10. Corrections remain unverified. Rechecked
 the driver export and existing Basic and Template 33 worksheets. No new
 rights, independent fixture, tag, reader or hardware evidence.
+
+On 2026-12-29 [stage 78 attended selection](../reports/prompt_78.md#attended-selection-of-independent-sensors)
+rechecked internal access at `618e7815` to IEEE 1451.4-2004, 4.2.2,
+5.1.1–2, 6.2.2, 6.3.1, 6.4, 8.1.2.1–2, 8.2.1, 8.3–8.5, Figures 5–6
+and 10–14, Tables 17–20 and A.10. Corrections remain unverified.
+The driver export and stage 15 worksheet still match. No new tag,
+rights, independent node-list fixture, reader or measurement evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

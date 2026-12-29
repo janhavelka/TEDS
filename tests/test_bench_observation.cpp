@@ -345,6 +345,11 @@ void checkStop(const Fixture& f, const bench::Outcome& out, ReadStatus expected)
 bool emit(Fixture& f, const Stop* stop = nullptr) {
     const auto& t = f.request.target;
     const auto before = f.finishes;
+    const bool second = t.rom == f.line.devices[1].rom;
+    const auto& readsA = t.pages.size == 128 ? f.small.frames : f.large.frames;
+    const auto& readsB = t.pages.size == 128 ? f.otherSmall.frames : f.otherLarge.frames;
+    const auto beforeA = readsA;
+    const auto beforeB = readsB;
     f.passes = 0;
     f.scratch = {};
     const auto out = f.run();
@@ -354,6 +359,7 @@ bool emit(Fixture& f, const Stop* stop = nullptr) {
         f.available || f.driver.isBound() || f.upstream.lease || f.analog || f.digital ||
         !out.mapping || out.mapping->status != teds::Status::Ok) return false;
     for (const auto& pass : out.trace.last) if (!acquired(pass, t)) return false;
+    if (readsA != beforeA + (second ? 0u : 2u) || readsB != beforeB + (second ? 2u : 0u)) return false;
     if (!f.frame.size || f.frame.size > f.frame.data.size() ||
         std::fwrite(f.frame.data.data(), 1, f.frame.size, stdout) != f.frame.size) return false;
     return std::fflush(stdout) == 0 && !std::ferror(stdout);
@@ -367,31 +373,35 @@ void refused(Fixture& f, ReadStatus expected) {
     CHECK(f.entries == entries && f.fake.trace.total == traffic);
 }
 
-// Two same-profile sensors on the same simulated route. Keep one stationary
-// bus and clock. Each observation consumes its own exact owner permission.
-int independent(Fixture& f, bool big) {
+bench::Request attachSecond(Fixture& f, bool big) {
     auto& other = f.line.devices[1];
     other.rom = big ? ow::RomId{0x23,1,2,3,4,5,0x86,0xa4} : ow::RomId{0x2d,1,2,3,4,5,0x86,0xdb};
     if (big) other.ds24b33 = &f.otherLarge;
     else other.image = &f.otherSmall;
-    const auto size = f.request.target.pages.size;
-    auto* data = big ? f.otherLarge.bytes.data() : f.otherSmall.bytes.data();
-    if (std::fread(data, 1, size, stdin) != size || std::getchar() != EOF || std::ferror(stdin)) return 2;
-    const auto& readsA = big ? f.large.frames : f.small.frames;
-    const auto& readsB = big ? f.otherLarge.frames : f.otherSmall.frames;
-    const auto a = f.request;
-    auto b = a;
+    auto b = f.request;
     b.target.rom = b.read.source.rom = other.rom;
     b.target.chip = b.read.source.identity.provenance = 20;
     b.target.content = b.read.source.content = 28;
+    return b;
+}
 
+void selectSensor(Fixture& f, const bench::Request& request) {
+    f.request = request;
+    f.live = request.target;
+    f.line.owner.exclusiveRom = request.target.rom;
+}
+
+// Two same-profile sensors on the same simulated route. Keep one stationary
+// bus and clock. Each observation consumes its own exact owner permission.
+int independent(Fixture& f, bool big, const bench::Request& b) {
+    const auto& readsA = big ? f.large.frames : f.small.frames;
+    const auto& readsB = big ? f.otherLarge.frames : f.otherSmall.frames;
+    const auto a = f.request;
     if (!emit(f)) return 1;
     CHECK(readsA == 2 && !readsB);
     refused(f, ReadStatus::Cancelled); // Already consumed.
 
-    f.live = b.target;
-    f.line.owner.exclusiveRom = other.rom;
-    f.request = b;
+    selectSensor(f, b);
     f.available = a.target;
     refused(f, ReadStatus::Cancelled); // Approval for the other sensor.
     f.available = b.target;
@@ -402,9 +412,7 @@ int independent(Fixture& f, bool big) {
     if (!emit(f)) return 1;
     CHECK(readsA == 2 && readsB == 2);
 
-    f.live = a.target;
-    f.line.owner.exclusiveRom = a.target.rom;
-    f.request = a;
+    selectSensor(f, a);
     refused(f, ReadStatus::Cancelled); // Switching back cannot refresh approval.
     f.available = a.target;
     if (!emit(f)) return 1;
@@ -423,17 +431,25 @@ int stream(const char* number, const char* profile, const char* option) {
     const bool big = !std::strcmp(profile, "Ds24b33");
     if (setup == Setup::Unknown || (!big && std::strcmp(profile, "Ds2431A2Plus"))) return 2;
     const bool pair = option && !std::strcmp(option, "--independent");
+    const bool second = option && !std::strcmp(option, "--sensor-b");
     const Stop* stop = nullptr;
-    if (option && !pair) {
+    if (option && !pair && !second) {
         for (const auto& scenario : stops)
             if (!std::strcmp(option, scenario.option)) stop = &scenario;
         if (!stop) return 2;
     }
     Fixture f(setup, big, stop ? stop->fault : Fault::None);
     const auto size = f.request.target.pages.size;
-    if (std::fread(f.data, 1, size, stdin) != size) return 2;
-    if (pair) return independent(f, big);
+    const auto b = attachSecond(f, big);
+    auto* other = big ? f.otherLarge.bytes.data() : f.otherSmall.bytes.data();
+    if (!second && std::fread(f.data, 1, size, stdin) != size) return 2;
+    if ((second || pair) && std::fread(other, 1, size, stdin) != size) return 2;
     if (std::getchar() != EOF || std::ferror(stdin)) return 2;
+    if (pair) return independent(f, big, b);
+    if (second) {
+        selectSensor(f, b);
+        f.available = b.target;
+    }
     if (emit(f, stop)) return 0;
     return stop && !failures ? stop->code : 1;
 }

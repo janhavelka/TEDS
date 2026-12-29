@@ -77,6 +77,28 @@ def replace_image(sample, logical):
         read["physical"] = pack(logical)
 
 
+def sensor_packet(case, big, second, identical, precision=0):
+    """Same Basic bytes on two separate simulated sensors of the same profile."""
+    sample = packet(case, big, precision=2 if second and not identical else precision)
+    selected, ref = sample["fixture"], sample["reference"]
+    binding = selected["binding"]
+    binding.update(route=3, epoch=1, connection=1, configuration=1, content=27)
+    if second:
+        binding.update(chip=20, content=28, rom="23010203040586a4" if big else "2d010203040586db")
+        ref["rom"] = binding["rom"]
+        selected["association"] = ref["association"] = "pair8"
+        selected["fixture"] = ref["fixture"] = "second-fixture"
+        if not identical:
+            logical = bytearray.fromhex(ref["logical"])
+            logical[-1] = 0x27
+            replace_image(sample, logical)
+    capture = sample["capture"]
+    capture.update(selection=copy.deepcopy(selected), after=binding.copy())
+    for read in capture["passes"]:
+        read["binding"] = binding.copy()
+    return sample
+
+
 def encoded(value):
     return json.dumps(value, indent=1).encode() + b"\n"
 

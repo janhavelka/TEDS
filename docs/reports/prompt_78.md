@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Stage | 78 |
-| Status | PARTIAL |
-| Revision | 66c644cf7daf0206ed5356674b57ed0d6e9addc9 |
+| Status | BLOCKED |
+| Revision | 618e7815a6b9f1d024efd5b513e1ac1c520161c3 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,14 +12,78 @@
 
 ## Evidence
 
+### Attended selection of independent sensors
+
+Phase b, 2026-12-29. Focused checks cover the working changes over
+the revision above, synchronized at 04:22:10. Request `20261229-040539`
+matches its title and nine paths. Wrapper receipt `20261229-042120-native-3772`
+passed eight checks including 52 native tests on the preceding observer
+edits over `66c644c` only. Wrapper checks and synchronization for this
+change are pending. The [ESP provider failure](#fixed-observation-builds)
+keeps overall checks at FAIL. [Missing driver and mapping work](#next-action)
+blocks further delivery.
+
+[hil.py](../../scripts/hil.py) selects one of the [two synthetic sensors](#independent-sensors)
+per case from the complete binding. The prompt shows A or B and keeps
+the ROM and association private. Each [host observer](../../tests/test_bench_observation.cpp)
+uses the same simulated route for both sensors. It checks the Match ROM
+bytes and two reads of the selected memory with no reads of the other
+before publishing a single frame. The B selection uses `--sensor-b` only
+on the test executable. No new request field, receipt format, firmware
+switch or permission. Keep the original runner and binaries with prior
+receipts. See the [request examples](../../examples/onewire-bench/README.md#rehearse-operator-holds).
+
+Rechecked the [source comparisons](#source-checks), sole prerequisite
+[39](prompt_39.md), [ordinary reader](prompt_40.md), and all three
+[Template 33 decode handoffs](#offline-replay). The same 16 comparison
+paths, four MIT notices, 65 provider files and stage 15 worksheet digest
+checked out. No local tag at the pin. Reopened IEEE 1451.4-2004 internally
+with PyMuPDF 1.27.2.2 at the [ledger](../prompts/PROGRESS.md#external-inputs)
+locators, including 4.2.2, 5.1.1–2, 6.3.1 and 6.4 for identity and node
+separation. Corrections remain unverified. Reused the independent worksheet.
+The sensor pair is synthetic. No new independent fixture or hardware result.
+
+Windows, same Release provider build B and [tools](#focused-checks).
+Ran the [build and CTest commands](#saved-frame-import), the four
+[helper commands](#bounded-helper-output) and both additional
+[route and Basic commands](#observer-failures-and-bridge-references).
+
+- PASS CTest 18/18 including five link inspections and the real ordinary
+  adapter with the fake bus. CLI and helpers 12/12, replay 24/24,
+  route 4/4, attended 49/49. No resource warnings. Both worksheets
+  passed including all 32 Chr5 codes and 414 bridge combinations.
+- [Route](../../tests/test_bench_route.py) and [attended](../../tests/test_bench_attended.py)
+  tests share the [sensor inputs](../../tests/test_bench_replay.py).
+  Checked both geometries, identical and different bytes with repeated
+  Basic identities, corrupt pages, crossed selectors, references and frames,
+  stale approval, changed request at the hold and changed sensor during
+  verification with recomputed receipts. A complete image from the other
+  sensor under the selected binding yields a physical mismatch when its
+  bytes differ. Identical bytes cannot establish association.
+- PASS 32 CLI simulations using `python -B scripts/hil.py attended --fake B REQUEST DIRECTORY`
+  with all combinations of the two profiles and A/B choices per case,
+  and both settings of `identical`. Checked ROM CRCs by polynomial
+  division, page sums, payload, prompt scope and redaction. All 64 case
+  files matched their receipts. Separate `python -B scripts/hil.py verify-run B REQUEST DIRECTORY RUN_SHA256`
+  calls with standard input redirected from the null device reproduced
+  all summaries without changing files.
+  No target or package retest. Remote CI deferred to promptset end.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "87c5bf31f058669754cc520b6546fd52b9a40e08f0a19487fe922ceebb7e1b84"}
+}
+~~~
+
 ### Observer failures and bridge references
 
 Phase b, 2026-12-29. Focused checks cover the working changes over
-the revision above, synchronized at 04:05:35. Request `20261229-035205`
+`66c644cf7daf0206ed5356674b57ed0d6e9addc9`, synchronized at 04:05:35.
+Request `20261229-035205`
 matches its title and ten paths. Wrapper receipt `20261229-040425-native-45332`
 passed eight checks including 52 native tests on the preceding helper
-edits over `ca9869c` only. Wrapper checks and synchronization for these
-changes are pending. The [ESP provider failure](#fixed-observation-builds)
+edits over `ca9869c` only. See [attended selection](#attended-selection-of-independent-sensors)
+for the subsequent receipt. The [ESP provider failure](#fixed-observation-builds)
 keeps overall checks at FAIL.
 
 The [fixed host observers](../../tests/test_bench_observation.cpp) now
@@ -70,12 +134,6 @@ python -B -W error::ResourceWarning tests/check_basic_vectors.py
   verified the summary, returned exit 2 for the stopped run and left
   files unchanged. All 16 earlier case 62 receipts survived byte for byte.
   No target or package retest. Remote CI deferred to promptset end.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "68757d1badca81be24fdd5feddebb2f3c62ecfddc468c1d9e10ff6e646a788f8"}
-}
-~~~
 
 ### Bounded helper output
 
@@ -721,19 +779,33 @@ sizes. No outstanding findings. No prior physical results affected.
 Windows execution only.
 Full c review and d acceptance remain open.
 
+Two parallel independent reviews over `618e7815` checked native targeting,
+grants, cleanup and evidence. No findings. The native review exercised
+96 single and alternating observations, 40 corrupt pages and 140 fault,
+option and length cases. The runner review checked 16 combinations and
+192 rejected mixed bindings. Separately reproduced a reader label equal
+to the owner or board passing preflight on both cases. Moved the existing
+replay restriction into shared fixture validation. Added [CLI](../../tests/test_hil.py)
+and pre-hold regressions. A fresh reviewer verified 16 alias cases across
+the input paths, passive preflight and four documented request variants.
+Reran the [focused suite](#attended-selection-of-independent-sensors).
+No earlier physical evidence affected. Full c review and d acceptance remain open.
+
 ## Next action
 
-Continue phase b offline. The [attended fake request](../../scripts/hil.py)
-selects only the first of the [two independent sensors](#independent-sensors)
-per profile. Exercise a separate attended observation of either sensor
-with its own exact grant and reader reference. Check crossed bindings,
-repeated Basic identities and receipt verification without joining images.
-Complete multi-node association, missing or reordered regions and generation
-checks as inputs permit. Only the fake observer joins driver and replay.
-No production authorization mechanism, qualified firmware or live access.
+Resume b offline when the missing inputs change. The same failing
+`Transport.cpp:566` expression remains at the reviewed pin and local
+OneWireEEPROM refs `5441421f` and `2ca18b41`. No new provider selected.
+After [40](prompt_40.md) verifies a compatible revision, rebuild the
+fixed configurations from source and packages, check target links for
+mutation paths and integrate the reviewed board and line owners. No
+qualified firmware, production authorization or live access.
 
-Stage 40 still needs a compatible reviewed driver for ESP. Case 65
-needs 37, 68 and driver-multi. Registers require 36, 72 and driver-register.
+Case 65 needs an independent node-list image, 37, 68 and driver-multi.
+Then implement ordered region capture and generation checks through
+the adapter. Rehearse missing, reordered and replaced nodes without
+falling back to a shorter record. Independent sensors cannot supply
+this evidence. Registers require 36, 72 and driver-register.
 Keep 63 disabled through 79. Require the tagged driver, actual board
 inputs, named reader, measurements, freeze and subset review separately.
 The wrapper owns Git writes, synchronization and acceptance. Remote CI is

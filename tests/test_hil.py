@@ -97,6 +97,14 @@ class Runner(unittest.TestCase):
                 self.assertEqual(result["physical_bytes"], record["binding"]["bytes"])
                 self.assertEqual(result["profile"], record["binding"]["profile"])
 
+    def test_reader_aliases(self):
+        for case in (62, 64):
+            for key in ("owner", "board"):
+                record = fixture(case)
+                record["instruments"]["independent_reader"] = record[key]
+                result = self.cli(["preflight", str(case)], 2, json.dumps(record).encode())
+                self.assertNotIn("fixture_shape", result)
+
     def reject(self, data):
         status, result = hil.run(["preflight", "62"], io.BytesIO(data))
         self.assertEqual(status, 2, result)

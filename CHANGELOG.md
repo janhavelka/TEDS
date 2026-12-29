@@ -27,6 +27,9 @@ The host tests alternate independent sensors on one simulated line and
 check each frame against its own ROM and reader reference.
 They also exercise eight simulated failures through the fixed observers
 and attended runner, checking cleanup and retention of earlier receipts.
+Attended simulations can select either sensor per case, even with
+identical memory images. Preflight rejects reader labels shared with
+the board or owner.
 The ESP-IDF observation component selects one case and chip profile and
 formats a bounded capture. Target linking still needs a compatible driver.
 Live operations remain disabled.

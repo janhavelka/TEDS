@@ -57,8 +57,9 @@ underscores, plus or minus signs, starting with a letter or digit.
 Keep underlying private records outside the checkout.
 
 Preflight reads up to 8192 UTF-8 bytes plus one byte to detect excess.
-It checks the declaration only. References, associations, measured limits,
-permission and instrument independence still require verification.
+It rejects a reader label equal to the board or owner label. Distinct
+labels alone cannot establish independence. Verify actual instruments,
+references, associations, measured limits and permission separately.
 Exit 0 means the requested check passed. Exit 2 indicates invalid input
 or an I/O failure. Exit 3 holds unsupported cases and `attended`. Every
 summary says `admitted=false` and `physical_evidence=false`. No invocation
@@ -388,15 +389,29 @@ observation and before saving its result. A skipped case needs no observer.
 There is no fallback to the matrix executable. The records detect mix-ups
 within a trusted build. They do not authenticate the binaries.
 
-Use the fixed bindings from `tests/test_bench_observation.cpp` in the
-checkout. Port, epoch, connection and configuration are 1, route is 3,
-chip is 19 and content is 27. Use address 0 and either DS2431 A2+
-(`2d01020304050657`, 128 bytes) or original DS24B33
-(`2301020304050628`, 512 bytes). The two case selections are independent.
+Select one synthetic sensor per case from the fixed host bindings in
+`tests/test_bench_observation.cpp` in the checkout.
+Port, epoch, connection and configuration are 1, route is 3 and address
+is 0. Keep the ROM, chip and content together.
+
+| Sensor | Chip | Content | DS2431 A2+ ROM (128 bytes) | Original DS24B33 ROM (512 bytes) |
+| --- | --- | --- | --- | --- |
+| A | 19 | 27 | `2d01020304050657` | `2301020304050628` |
+| B | 20 | 28 | `2d010203040586db` | `23010203040586a4` |
+
+The example selects A for both cases. To try B for case 62, use
+`example(sys.argv[1], bridge_second=True)` in the command above with
+fresh paths. Use `raw_second=True` for case 64. Add `identical=True`
+to repeat A's complete image on B. Both examples repeat the Basic bytes.
+The runner derives A or B from the binding. No extra request field is
+needed. Each case takes one memory image and its own reader reference.
+To observe another sensor in the same case, start a separate rehearsal
+with a new request, directory and approval. Never concatenate the images.
 No application register, multi-node or maintenance action is available.
 
-1. Check the request and observer digests, case, profile, owner, association,
-   instruments and listed holds at each prompt on standard error. Each prompt covers
+1. Check the request and observer digests, case, profile and sensor A or B
+   at each prompt on standard error. Check the owner, association,
+   instruments and listed holds against the private request. Each prompt covers
    one simulated observation including entry, two full reads and cleanup.
    There is no disconnect, replacement or change to a physical line.
 2. To proceed, type the exact `respond` line and press Enter. Each prompt
