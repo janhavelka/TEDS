@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -389,9 +389,15 @@ updated guide and change log.
 The [phase c review](../reports/prompt_67.md#acceleration-and-force-review-phase-c)
 at `e4f54801` reproduced the scope, decoder stops and all four local
 checks. Both independent reviews found no regression. The three
-archives matched the committed package inputs. Stage 67 remains
-PARTIAL pending clean phase d acceptance. Remote CI is deferred to
-promptset end. No release clearance.
+archives matched the committed package inputs.
+
+On 2026-12-29 [stage 67 acceptance](../reports/prompt_67.md#acceleration-and-force-acceptance-phase-d-2026-12-29)
+passed at `e270d7a1`. The local audit covers 41 subjects including
+13 verified portions of eight blocked reports. It excludes 38 subjects.
+The 318 handoffs cover 159 paired branches of 30–39. The six fixed
+layouts from 28 passed both directions without qualifying a new ID.
+Stages 40 and 78 remain blocked. Remote CI is deferred to promptset
+end. Release and physical gates remain open.
 
 ## External inputs
 
@@ -610,6 +616,11 @@ rechecked internal access to the same 14 base editions and the
 IEEE 1451.4-2004 locators above. All 48 worksheet records, three
 chains and 4,793 shorter limits matched. No change to fixture scope,
 template handoffs or redistribution rights.
+
+On 2026-12-29 [stage 67 acceptance](../reports/prompt_67.md#acceleration-and-force-review-phase-d)
+at `e270d7a1` reconfirmed internal access to the same 14 base editions
+and the IEEE 1451.4-2004 locators above. The stage 28 worksheet matched
+in full. No change to fixture scope, rights or the reviewed driver pin.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

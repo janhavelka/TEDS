@@ -3,13 +3,459 @@
 | Field | Value |
 | --- | --- |
 | Stage | 67 |
-| Status | PARTIAL |
-| Revision | e4f54801b3f6bf2ac2802814501b540fe95cf31f |
+| Status | COMPLETE |
+| Revision | e270d7a1233abefca8b630ff211f4cad4a417897 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Acceleration and force acceptance, phase d, 2026-12-29
+
+**The local audit passed at `e270d7a1`.** IEEE 1451.4-2004 Templates
+30–39 retain 159 verified branches in both directions. [Stage 28](prompt_28.md#phase-d-acceptance)
+adds six fixed layouts tested in both directions across 25, 26 and 43.
+Programmable settings and attached identities still lack authoritative
+field rules and independent semantic fixtures. None of those three
+IDs qualifies for handoff. The inspector still stops at the first
+standard ID. No general conformance, product or release approval follows.
+
+The wrapper verified main equal to origin/main at 07:21:35. The title
+and three paths matched request `20261229-070704`. Documentation receipt
+`20261229-071545-docs-61040` passed 7/7 over `e4f54801`. Clean acceptance
+`20261229-072138-acceptance-36956` passed 9/9 at `e270d7a1`, including
+56 Release tests, 5,137 local links, 822 prompt checks and repository
+regressions. The offline example reported raw model 9029, serial
+11259375, Chr5 code 18 and 84 free bytes.
+
+Rebuilt the [scope](#scope-after-stage-28) from producer evidence.
+It matched phase c byte for byte, including the 41 subjects, four
+checks, 38 exclusions, gaps and 318 handoffs. Rechecked 13 verified
+portions in eight blocked reports, 22 nested references, 52 results
+in 38 files and all 16 definition digests. Both `check_audit` and
+`check_evidence` passed.
+
+Repeated the [focused checks](#acceleration-and-force-checks-phase-c-2026-12-29)
+with the same binaries and matching runtimes. GCC Release passed 22/22,
+LLVM-MinGW i686 Release and x86-64 ASan and UBSan each passed 13/13,
+and the provider passed 33/33. All eleven vector scripts passed.
+Regenerated `dynamic_force.inc` matched the acceptance build. The
+user worksheet reproduced 184 ID and 972 body cuts. Host runner
+regressions, version generation in check mode and Doxygen 1.13.2 passed.
+
+| Required check | Reproduction at `e270d7a1` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Storage routes and reader checks agreed. All 10,240 single-bit faults identified the affected page, withheld the view and preserved the destination. |
+| [edition-verdict](prompt_55.md) | PASS. The 10,864 unpacked inspector calls reproduced 7,760 edition refusals, 776 exact exports and 388 last-page failures. The 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) | PASS. Fresh installed trials `6c1bd29d` and `1fd7b6a6` passed 23 clients without the provider and 26 with it. Maps, symbols, version probes and three provider refusals agreed. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports and the registered snapshot test reproduced four prefix comparisons and four mapping diagnostics. The 64-byte demonstration excludes full-chip integration. |
+
+Verified the three [archive digests](#acceleration-and-force-package-trials)
+and compared all 136 members of each with the accepted revision. Accounted
+for CRLF in five files and the IDF manifest serialization. Archive rejection
+tests, 87 links to other files and 15 same-page links per archive passed.
+All 17 unpacked examples passed. The three dynamic maps each selected
+one definition and the same eight shared objects.
+
+The 16 [comparison paths](../prompts/SOURCE_MAP.md), four licenses
+and 65 provider files gave the [same results](#driver-and-rehearsal-limits).
+Stages 40 and 78 remain blocked on the pinned ESP provider. The 18 offline
+checks including five symbol checks passed. The [expanded simulation](#acceleration-and-force-review-phase-d)
+adds no physical evidence. No stage 79 maintenance path, 80 freeze,
+manual campaign, independent editor exchange or new target results.
+Remote CI is deferred to promptset end. The [release gates](#next-action)
+remain open.
+
+#### Accepted acceleration and force scope
+
+~~~audit-scope
+{
+  "subjects": {
+    "1": {"revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c", "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"},
+    "2": {"revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e", "sha256": "d323fcadc11283236ec612590dd6203dc2ac8a5ebae31aac5c78300fe884bd33"},
+    "3": {"revision": "03248c50503e7fdcc37ec21ff9fd3a7130ae5a90", "sha256": "2967680c2103021f4b77aa5612b25376e20d50692ed0ba95e219be8115661544"},
+    "4": {"revision": "ca4226398ea55d58f9e62c7fd49552a1b41b08a0", "sha256": "249d62e5b719d2936f61b046a3e465986e3106fc0a4ac98dbdea88e027ab6b9f"},
+    "5": {"revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f", "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"},
+    "6": {"revision": "ce504f3c2614547c4c56709e74949be760b5f055", "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"},
+    "7": {"revision": "1aaf6465743465ef625c8bed8f3bd88098bad867", "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"},
+    "8": {"revision": "25cdde3577223568bddbb1369bcfe7d421814306", "sha256": "fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0"},
+    "11": {"revision": "3e16eecf38ced5568fe38dcab712eaf8e301596c", "sha256": "c399b24156a81d61da0f617a2095a5a49276697c8f34be3cf53debcc5c456f53"},
+    "12": {"revision": "5ff91d9e6cffa29f19b19f741927468f212c1d4e", "sha256": "6048c2c05fd87289b6329029e2c5fe9dff319adcee6b1a3af184b0ee9be9f130"},
+    "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
+    "9": {"revision": "b7ec2e8e35f50af5ba331e073cb5b722f4f0e6cf", "sha256": "5569b6e55a0aa1f10c55e4e0884f025d9d97a8265342caa44ec81b66a3b9dc63"},
+    "10": {"revision": "6a449979e5635583e2f00f28eae838fffba8dabd", "sha256": "d430b8316ab71e149e64f11a568e79dfe4f5950d8afbf477ebea353d2b4a9a5c"},
+    "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "aeb4b1be6595f12e1e658331da93717c8530b83a1affbb422167523c78e0d7f2"},
+    "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
+    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"},
+    "14": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "5b372130d0d4dcdb90b3ef2c9a9df8df510e8f6fca81ecb2332dd04d7117d637"},
+    "15": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "6afb26d537e52ba438a9b2bc46bedf6642b224a64f16ab4e0fda247d0c43912d"},
+    "16": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "049e200c31cf87cf4364b24c3c7ab2fa0d3bd0a6b4bb1e5340f27b26b05cebd9"},
+    "17": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "33144b7077f422ff369416f122f55d02868f1989ee63f7a423d24e2a072a24ed"},
+    "18": {"revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "sha256": "d6ce38e07e6f7fc13bd5fe4953b3acefb0920b41f2ef769dff37a632af47554e"},
+    "19": {"revision": "a27eace8aa2116f492916701a27ae7b86d7ba2df", "sha256": "7085db62d9304c87dedf97673dfaae4c4b420926027f2fa5e097bfa46039f04b"},
+    "20": {"revision": "8a95a4a150731ada5a9d24f6293301bf34c62af5", "sha256": "736b8decb21f7ca8b507905cc7e6900012077d127773475afd2890573be52739"},
+    "21": {"revision": "6e87af233369bd57888918e74a9453d4e5a14811", "sha256": "565a5442527456c50a9d2ee4bdf5a99cca32f3f6b1af54fb01a82e8cb84be9a4"},
+    "23": {"revision": "0e509731ff5d4cdef2e3b5cd6ffac619d987cb67", "sha256": "99062f52f2d7825b91fe6013a8bc87985b73df62ff5c254e9dd6e8f7f662390b"},
+    "24": {"revision": "57b476d57fa13a19e2396231122a2d587fbdd985", "sha256": "52b3279a89f52186046934ec18f0b2c0bf470d0a740f35c33d18ead1712d5d1c"},
+    "25": {"revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "sha256": "abfe669612800fc7ee11ce15222b5e3d325de97cd2c8f965ffbf2b0d05f24aa8"},
+    "26": {"revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "sha256": "b2a1a89aa5b763b443b9f8861121ed34a02a5c2ed1c070ff150b97b4a7a7aaf3"},
+    "27": {"revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "sha256": "789dddcbf010145e445c19b725016fc7b6f375b36a3e15fc8e211887941db7c3"},
+    "28": {"revision": "23b92265a92a70c1f5ed01c9f23c28fc36971a91", "sha256": "11bd3e1ba4339b1488dbf1a74733b44e8e13ecb65328ece60509fc571d608dcf"},
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "40": {"revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34", "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"},
+    "44": {"revision": "d5ddf249806199cf0504b93a8e5850af199c887a", "sha256": "cdbc9942ac41fa4c7d5bc5170c91c978381a1d6fd0b38c99205e80b329aa63a6"},
+    "54": {"revision": "b39628a6870fa996b576ea50ea86b68f84476ad3", "sha256": "d578d35ae43dd474a25859fa17018cc0583c417c703604050647999d8368eec0"},
+    "55": {"revision": "06515c7982a19e913a119ab12218edc0d99bffb8", "sha256": "a14ecbe5d36c65e22970fd2c155dc90960305754bc33f559f91c3f7ecf088059"},
+    "56": {"revision": "0e0011a17c76402d1368ff683b9293ab10138332", "sha256": "a2ca6672a98ac7909f6e9f1e1a7b4970fadef9331c08f9fea19bb8ee0b650248"},
+    "57": {"revision": "217d92293087380a9bca42382d512fe2739b0cd0", "sha256": "7386615c3bdc9c3da29487cff3fed87f53933fe9feb9bf172350d7de8754fd70"},
+    "60": {"revision": "f95408aa67227c0acd143eba0afba801e37e09d9", "sha256": "96f19ec76b0cfc4890e59368f3392efb9ec6685711c561d9c5cc2132caacfe01"},
+    "78": {"revision": "618e7815a6b9f1d024efd5b513e1ac1c520161c3", "sha256": "c5d1a6ad1840e74e71909c39740439ed3653f3665d03b5a59adde03531764ccc"}
+  },
+  "checks": {
+    "storage-verdict": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "997c74f9a4d1a746f5ba4af4c209877f0c5773a909afb7cb96e78d0a4164a5fd"},
+    "edition-verdict": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"},
+    "packaging": {"result": "PASS", "path": "tests/test_distribution.py", "sha256": "163efaf20609850e1e482856df05d5d07f0b92c2b6637707249b251435653249"},
+    "consumer-handoff": {"result": "PASS", "path": "tests/test_port.py", "sha256": "29127079c6f4d9c2a09c877d0f0f83312dbacf3bef72cb799ce52dce7b760aa1"}
+  },
+  "exclusions": [22, 29, 30, 31, 32, 33, 34, 36, 73, 37, 38, 68, 72, 41, 42, 69, 70, 45, 77, 46, 47, 48, 49, 50, 51, 52, 53, 71, 58, 59, 61, 79, 80, 62, 63, 64, 65, 66],
+  "gaps": [
+    "Stages 19, 20 and 21 have verified host and target portions. No published Template 40, 41 or 42 handoffs. Paired coverage uses only the internal Template 30 case.",
+    "Stage 28 verifies six fixed layouts in both directions. Programmable and attached branches of 25, 26 and 43 need D067 rulings and semantic fixtures. No handoffs.",
+    "Stage 35 has raw dumps and logical images only. Named virtual containers need a specification and an independent sample.",
+    "IEEE 1451.4-2004 only. IDs 27-29, general TDL, private definitions, general sizing and edits, other publication codecs and correction sets remain open.",
+    "Stage 24 covers six pinned sources and isolated bodies only. Literal vectors await human review. Full user association remains open.",
+    "Stage 40 passed host reads on the test bus only. ESP builds fail at the pinned provider. Register state, multi-node assembly, maintenance, recovery and draft support remain open.",
+    "Stage 78 covers simulated ordinary reads and offline comparisons only. No qualified targets, maintenance build, ordered node capture, board owners or stage 80 freeze.",
+    "No independent editor exchange, physical campaign, downstream approval, candidate distribution or integrated CI verdict."
+  ]
+}
+~~~
+
+~~~template-handoffs
+[
+  {"template": 33, "branch": "precision-0", "direction": "decode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-0", "direction": "encode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "decode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-1", "direction": "encode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "decode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 33, "branch": "precision-2", "direction": "encode", "producer": 15, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/bridge-33-v1.json", "sha256": "974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template": 31, "branch": "fixed-loop", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-loop", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-dc", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "fixed-bipolar", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-loop", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-dc", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "decode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 31, "branch": "single-bipolar", "direction": "encode", "producer": 16, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/current-loop-31-v1.json", "sha256": "13bc55b719fa741659d4c41df4ca2373a727eecb8c5d8f23e005b172510a2785"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "zero-ten-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "bipolar-ten-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "stepped-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-none", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-dc", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-bipolar", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "decode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 30, "branch": "single-ac", "direction": "encode", "producer": 17, "revision": "f019370f63e6f15aa50d5c725ae58e992cfd3c76", "fixture": "tests/fixtures/voltage-30-v1.json", "sha256": "772e2f1d38fcaa7f4c86df28b5f18ec1b155215c3fdb54c611117dcc1202d38e"},
+  {"template": 32, "branch": "p0-map0", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map0", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map1", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map1", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map2", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map2", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map3", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p0-map3", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map0", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map0", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map1", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map1", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map2", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map2", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map3", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p1-map3", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map0", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map0", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map1", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map1", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map2", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map2", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map3", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p2-map3", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map0", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map0", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map1", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map1", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map2", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map2", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map3", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 32, "branch": "p3-map3", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "assigned-dc", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "assigned-dc", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "assigned-bipolar", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "assigned-bipolar", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "assigned-ac-rms", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "assigned-ac-rms", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "stored-dc", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "stored-dc", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "stored-bipolar", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "stored-bipolar", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "stored-ac-rms", "direction": "decode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 39, "branch": "stored-ac-rms", "direction": "encode", "producer": 25, "revision": "d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b", "fixture": "tests/fixtures/resistance-divider-v1.json", "sha256": "7ed04165ee9b4fa52c9a2d6d21f9dd17ec41912a0289d54f5cdb4e3e9755ef42"},
+  {"template": 34, "branch": "m-compact", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "m-compact", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "mm-compact", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "mm-compact", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "in-compact", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "in-compact", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "rad-compact", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "rad-compact", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "deg-compact", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "deg-compact", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "m-single", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "m-single", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "mm-single", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "mm-single", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "in-single", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "in-single", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "rad-single", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "rad-single", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "deg-single", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 34, "branch": "deg-single", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-0-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-0-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-0-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-0-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-0-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-0-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-1-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-1-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-1-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-1-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-1-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-1-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-2-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-2-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-2-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-2-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-2-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-2-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-3-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-3-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-3-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-3-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-3-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-3-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-4-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-4-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-4-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-4-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-4-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-4-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-5-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-5-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-5-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-5-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-5-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-5-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-6-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-6-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-6-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-6-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-6-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-6-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-7-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-7-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-7-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-7-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-7-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-7-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-8-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-8-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-8-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-8-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-8-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-8-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-9-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-9-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-9-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-9-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-9-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-9-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-10-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-10-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-10-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-10-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-10-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-10-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-11-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-11-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-11-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-11-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-11-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-11-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-12-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-12-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-12-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-12-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-12-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-12-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-13-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-13-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-13-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-13-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-13-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-13-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-14-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-14-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-14-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-14-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-14-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-14-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-15-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-15-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-15-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-15-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-15-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-15-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-16-quarter", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-16-quarter", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-16-half", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-16-half", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-16-full", "direction": "decode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 35, "branch": "gauge-16-full", "direction": "encode", "producer": 26, "revision": "ae0e172a8c2735a4c8cb32b50277819a12daf9b6", "fixture": "tests/fixtures/displacement-strain-v1.json", "sha256": "3ceb4a4bae592971ac0b7e557335319cdfd2809d9297f88f7aa8bc7d7f78d598"},
+  {"template": 36, "branch": "type-b-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-b-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-b-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-b-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-e-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-j-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-k-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-n-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-r-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-s-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-t-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-external", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-external", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-sensor-zero", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 36, "branch": "type-other-sensor-zero", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-100-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-120-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-1000-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3750", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3750", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3851", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3851", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3911", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3911", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3916", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3916", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3920", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3920", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3928", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-alpha-3928", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-compact", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-compact", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-single", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 37, "branch": "r0-stored-single", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 38, "branch": "steinhart-hart", "direction": "decode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"},
+  {"template": 38, "branch": "steinhart-hart", "direction": "encode", "producer": 27, "revision": "3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7", "fixture": "tests/fixtures/temperature-36-38-v1.json", "sha256": "694ad4f14fa34564d6ef16a2b3c4715e7b5f05d747a95e8bafc6b3228be5ae8f"}
+]
+~~~
 
 ### Acceleration and force checks, phase c, 2026-12-29
 
@@ -17,7 +463,7 @@
 reviews](#acceleration-and-force-review-phase-c) found no regression.
 The [six fixed layouts](prompt_28.md#reviewed-arrangements) support
 both directions. The disputed branches still prevent handoffs for
-25, 26 and 43. Clean acceptance of the reviewed update remains pending.
+25, 26 and 43. Clean acceptance was pending at this checkpoint.
 
 The wrapper confirmed main equal to origin/main at 07:04:48. The title
 and seven paths matched request `20261229-065204`. Native receipt
@@ -120,12 +566,6 @@ or template gate applies to 67.
   [product gates](../consumer-integration.md#port-snapshot-readiness)
   and [remaining work](#next-action) apply. Historical target results
   such as [57](prompt_57.md) do not cover the new definitions.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_dynamic_force.cpp", "sha256": "47934ca97eeda81b0779c8baf6f8b7d504cfebf432b30b930b1e9f6d78327331"}
-}
-~~~
 
 #### Acceleration and force field replay
 
@@ -4069,6 +4509,46 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Acceleration and force review, phase d
+
+Two fresh independent read-only reviews ran in parallel at `e270d7a1`
+on the three-file phase c diff and the delivery since `2e315a21`.
+
+- **Sources and requirements.** The reviewer used 75-digit decimal
+  logarithms to verify 92 numeric pairs and reconstructed the 48
+  records (11,140 bits) and three chains. Rechecked the [edition,
+  permissions and locators](#acceleration-and-force-field-replay)
+  with PyMuPDF 1.27.2.2. The [independent calculation](inputs/dynamic-force-v1.md#reproduction-and-failure-expectations)
+  matched all records, chains and 4,793 shorter limits. No published
+  correction verified. Retain the D067 stops, axis 3 for unchanged
+  export only and the listed units without dimensional conversion.
+- **Implementation and callers.** Recompiled the reviewer's client
+  against the acceptance library with GCC 15.1.0. For worksheet rows
+  0, 1, 4, 5, 8 and 14, try every capacity from 0 to 512 bits over
+  `00`, `A5`, `5A` and `FF`. All 4,724 short writes preserved the
+  destination. All 7,588 successful writes matched the record,
+  cleared remaining user bits within the limit and preserved higher
+  bits. Scratch and destination spans of 32 bytes overlapping by
+  1–31 bytes gave 186 rejections. All 18 wrong-ID decodes stopped at 74.
+
+Relinked the [phase c probes](#acceleration-and-force-review-phase-c)
+against the acceptance library. The 99,165 negative calls passed.
+The reviewer's predicted 5,822 truncations, 5,350 unsupported results
+and 16 successes matched with minimal input and with both tail fills.
+The port regression requires `teds_port_tests` as registered in CTest.
+The example emits a different format. The registered comparison passed.
+
+The consumer reviewer exercised all 51 images on both simulated profiles.
+Repeated the [observer checks](#driver-and-rehearsal-limits) with the
+same 48 records and three chains on both sensor selections. Case 64
+gave 204 raw matches and case 62 gave 204 unsupported comparisons.
+No semantic handoffs. All 408 last-page corruptions and 1,632 simulated
+owner failures withheld frames.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the
+integrated changes. Neither review found a regression or invalidated
+consumer evidence. No source repair or prior stage 61 verdict to refresh.
+
 ### Acceleration and force review, phase c
 
 Two fresh independent read-only reviews ran in parallel at `e4f54801`.
@@ -5810,13 +6290,7 @@ do not cover every such input.
 
 ## Next action
 
-In phase d verify the synchronized review commit and its clean wrapper
-acceptance. Repeat the [local checks](#acceleration-and-force-checks-phase-c-2026-12-29)
-and reconcile the scope with the current producer reports. Replace
-the local portion with the [audit scope and handoffs](index.md#audit-scope)
-only after acceptance.
-
-Repeat the [local audit](#scope-after-stage-28)
+Repeat the [local audit](#acceleration-and-force-acceptance-phase-d-2026-12-29)
 when a delivery, reviewed pin or evidence changes. Rebuild the scope
 and handoffs from the producer reports and repeat the affected consumer
 and package checks. Keep 40 blocked
