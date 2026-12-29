@@ -4,15 +4,204 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | e270d7a1233abefca8b630ff211f4cad4a417897 |
+| Revision | 96b3a835ba7086b12e73e8dfe848d03152334104 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened 2026-12-29 for [stage 29](prompt_29.md). The dated results
-below apply only to their original revisions.
+### Microphone audit, phase b, 2026-12-29
+
+**All four local checks passed.** IEEE 1451.4-2004
+Templates 29–39 now have 160 verified branches in both directions.
+[Stage 29](prompt_29.md#template-handoffs) adds only the capacitive
+microphone. Five more fixed layouts on 27 and 28 passed local checks.
+The 25 disputed layouts on those two IDs still need authoritative field
+rules and independent semantic fixtures. The inspector still stops at
+the first standard ID. Phase c and clean acceptance remain open.
+
+At 09:36:04 the wrapper confirmed main and origin/main both pointed
+to `96b3a835`. The title and six evidence paths match request
+`20261229-091838`. Native receipt
+`20261229-093352-native-49900` passed 8/8 with 60 tests on those edits
+over `4bdfaedd`. Clean acceptance `20261229-091838-acceptance-68972`
+passed 9/9 with 60 tests on `4bdfaedd` before publication of the pair.
+The package trials below include this audit's guide and change log edits.
+
+#### Scope after stage 29
+
+Reconciled the 75 [offline prompts](../prompts/SEQUENCE.json), four
+[cases and their audit](../prompts/HIL.md), all 28
+[requirements](../prompts/FULL_COVERAGE.md), [handoffs](../prompts/HANDOFFS.md)
+and 15 [publications](../../data/standards.json). All four prerequisites
+are complete with passing receipts at their recorded revisions. No
+alternative prerequisite or template selection applies to 67.
+
+- **42 subjects.** Compared with the [last accepted scope](#accepted-acceleration-and-force-scope),
+  29 joined and only [4](prompt_4.md) changed. All revisions are ancestors
+  and all original prompts match. Checked 22 nested references and
+  52 passing results in 38 files. Compared the tests delivered at
+  `ea347de9` and `526a76bc` for the working bases in 40 and 78. Of
+  eleven results using later tests only the [inventory regression](../../tests/test_repository.py)
+  changed since the last audit. It adds acoustic clients and checks
+  partial selection and generator changes.
+- **33 complete, eight blocked and one partial.** Retained the 13
+  verified portions of [19–21, 24, 28, 35, 40 and 78](#scope-after-stage-28).
+  Stage 29 contributes its pair with a blocked remainder. Counted the
+  three bridge selections in 78 once. The overall checks for 40 and
+  78 remain FAIL on the ESP builds. Clean acceptance receipts matched
+  the revisions of 33 subjects. For the other nine, the evidence is
+  limited to the documented retests in
+  [76](prompt_76.md), [14–18](#local-retest-of-the-corrected-scalar-path-at-f019370f-2026-12-26)
+  and [19](prompt_19.md#writer-capacity-retest) and only the verified
+  portions of [40](prompt_40.md) and [78](prompt_78.md).
+- **320 handoffs.** Matched every fixture at its producer revision and
+  in this checkout. The previous 318 rows are unchanged. The new
+  `capacitive` pair uses the [worksheet](../../tests/fixtures/acoustic-27-29-v1.json)
+  at `4bdfaedd`. All 19 definition digests matched. Rebuilt the proposed
+  scope and rows outside the checkout. `check_audit` and `check_evidence`
+  passed. The [406 claims](../../data/evidence.json) include 320 members,
+  23 regressions, three builds, 56 gaps and four companion exclusions.
+- **37 exclusions.** No reported portion for 22, 30–34, 36–38, 41–42,
+  45–53, 58–59, 61–66, 68–73, 77 or 79–80. Only 74–76 and 78 contribute
+  from 68–80. All eleven edition tags match the header and refusal
+  tests. Retain the [other edition exclusions](prompt_55.md#edition-and-profile-exclusions)
+  and [product gates](../consumer-integration.md#port-snapshot-readiness).
+  The [input ledger](../prompts/PROGRESS.md#external-inputs) gives current
+  access. Historical target results do not cover the new definitions.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_acoustic.cpp", "sha256": "1458c33416dee5c9e32d110d7eba3a68fcf441befeaf3aa963fb965cdcf96112"}
+}
+~~~
+
+#### Microphone field replay
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 base publications
+and the 14 December 2004 imprint of IEEE 1451.4-2004. Rechecked the
+[interface locators](#temperature-field-replay), Tables A.4–6
+pp. 136–146, A.5 pp. 181–191, 7.3.3, 7.4.4–5, 7.4.7–10, B.3.1.5,
+B.4.2.6, B.5.3 and B.6.1–2. The first locator scan ended before
+B.4.2.6. Repeated through the end of the publication and confirmed
+it on p. 271. IEEE 21451-001-2017 and applicable published corrections
+remain unverified. The [Cor 1 notice](inputs/acoustic-27-29-v1.md#sources-and-scope)
+identifies a project only.
+
+Repeated the [independent calculation](inputs/acoustic-27-29-v1.md#independent-reproduction-and-failure-expectations)
+with rational linear scales, 72-digit geometric recurrence, calendar
+arithmetic and weighted bits. Matched 118 records, five chains, the
+undefined case and 35,259 shorter limits. All twelve
+`python -B tests/check_*_vectors.py` scripts passed. Supply
+`B/acoustic.inc` and `B/dynamic_force.inc` to those two generators.
+Both files matched all three focused builds. The [user worksheet](inputs/tdl-branches-v1.md)
+reproduced 184 ID and 972 body cuts.
+
+| Fixed layout | Field check | Bits through closure |
+| --- | --- | ---: |
+| [27](../../src/Microphone27.cpp) built-in preamplifier | Sensitivity magnitude in V/Pa with separate sign. Test presence at 101 adds ten bits even for excluded loss. Transfer at 114 or 124 adds 60. | 173, 183, 233 or 243 |
+| [28](../../src/Preamplifier28.cpp) preamplifier alone | Case 0, fixed gain at 110 in 0.025 dB steps, no appended identity at 122. The gate is ID under D026. | 185 |
+| [29](../../src/Capacitive29.cpp) capacitive | Row 30 gives active code 158 at 96 (52,400 fF) and stray code 12 at 105 on the geometric F scale. Date 9555 at 145 precedes initials at 161. Closure starts at 188. | 191 |
+
+On the unpacked core, read the ID at 66 and predict the stops directly
+from the bits. On 27 use the mode at 74. On 28 use case at 74, mode
+at 76 for case 1 or 109 otherwise, and presence at 122 for fixed case 0.
+Call each matching public decoder from zero through the exact record
+length with only the covering bytes. Of 35,377 calls, 15,362 returned
+`Truncated`, 19,995 returned `UnsupportedContent` at the disputed
+property and 20 succeeded. The input and sentinel output length on
+failure stayed unchanged.
+
+At full length, five rows stopped at 77 on 27. On 28, nine stopped
+at 79 and 36 at 112 before passive. The fixed embedded cases stopped
+before model at 137, 108 or 136 (32, 14 and two rows respectively).
+The [shared caller](../../tests/test_acoustic.cpp) also checked
+selection 3 as malformed at 74, each omitted definition, swapped
+metadata, both 30 and 31 character limits, 18 fresh records and
+3,632 short writes. Two reads retained polarization 3, rejected on
+fresh write at 99 or 90. No computed length permits skipping a dispute.
+
+#### Consumer checks after stage 29
+
+Repeated the [consumer checks](#consumer-checks-after-stage-28) with
+`teds_acoustic_tests` and the `acoustic` filter. GCC 15.1.0 Release
+passed 23/23. LLVM-MinGW i686 Release and x86-64 Debug with ASan
+and UBSan each passed 14/14. The following additional GCC selection
+passed 18/18. Host runner regressions, version generation in check
+mode and Doxygen 1.13.2 with temporary output passed.
+
+~~~sh
+ctest --test-dir B --no-tests=error --output-on-failure -R '^teds_(identity|scalar|sections|descriptor|bridge_33|current_loop_31|voltage_30|resistance_divider|calibration_table_40|polynomial_41|frequency_42|first_sensor_audit|sensor_chain|scalar_binding|selector_binding|runtime_binding|basic_vectors|tdl)$'
+~~~
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. [Routes](../../tests/test_storage_routes.cpp) agreed on RAM, file, owner and driver reads. All [10,240 single-bit faults](#reader-inputs-and-independent-replay) identified the affected page, withheld the view and preserved the destination on the unpacked library. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Added 124 acoustic images to the previous 388. Across 14,336 unpacked CLI calls, 1,024 logical and paged inspections stopped at 74, 1,024 cuts at 73 failed at 66, ten other tags gave 10,240 refusals and 1,024 exact exports matched. Changing bits 74–79 preserved 512 prefixes. Corrupting the last page gave 512 checksum failures. The separate 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. [Installed trials](../../tests/consumers.cmake) `2029666f` and `f0d3252d` passed 26 clients without the provider and 29 with it. Checked version selection, symbols, maps and refusals for missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. Both ports and the [snapshot test](../../tests/test_port.py) reproduced four prefix comparisons and four mapping diagnostics. Replacement invalidated late results. The 64-byte demonstration excludes full-chip integration. |
+
+All four referenced tests match their prerequisite revisions. The
+first CLI replay used 27 as the expected ID throughout the new group.
+Corrected the temporary comparison to select each ID from its image
+and repeated all 124 acoustic cases. Counts above include only the
+passing runs.
+
+#### Microphone package trials
+
+Repeated the [distribution tests](../../tests/test_distribution.py).
+All 144 members per archive matched the reviewed inputs, accounting
+for five CRLF files and verified IDF manifest serialization. Archive
+rejections, isolated PlatformIO native client and all 20 unpacked host
+examples passed. The tests-off build had no Python rule. After resolving
+parent paths and the component's leading `./` in the link check, all
+93 relative file links and 15 same-page links per archive resolved.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `6506aabf051766835e59630b126ce1c34ac2c7c6ceeec6e3805da5811323bfba` |
+| PlatformIO Core 6.1.19 | `859c0192f38f8a73230e7039c394bbb36a853be2b716a73fe4ea93ae13d7a0e5` |
+| ESP-IDF 6.1.1 environment, component manager 3.1.3 | `50b332e4d331e61827bdad61194db40cf378b91f93943403c405d21b94f2f0cb` |
+
+Rechecked [substitutions](../architecture.md#what-changes-together).
+The minimal client linked Prefix, BasicTEDS and BitStream. Captured
+pages add ReadSource and StorageImage. A register needs its own
+offline mapping. Changing edition on retained bytes requires no I/O.
+Disabled and remote clients omit both libraries. Region selection
+adds Region. Reader selection adds Reader, Driver and Memory.
+DS2431 A2+ and original DS24B33 change the profile and extent.
+
+Relinked `microphone27`, `preamplifier28` and `capacitive29` with
+the [map command](#package-and-link-checks). Each example pulled
+one definition and the same eight common objects. All three links
+failed without the acoustic objects. The [shared fields](../../src/AcousticFields.h),
+[single-record writer](../../src/SensorRecord.h) and
+[decoder](../../src/DynamicRecord.h) use the existing traversal.
+No copied parser, duplicate production table or implicit storage
+dependency found on these paths.
+
+#### Rehearsal after stage 29
+
+The [comparison paths and driver](#driver-and-rehearsal-limits)
+gave the same results for all 16 paths, four licenses and 65 provider
+files. The provider passed 33/33. Verified the same type mismatch
+at `Transport.cpp:566` in five reader and eight observer build logs.
+The local sibling commit `10701de3` changes the expression. Its
+local origin/main `7f6d12cc` still matches the reviewed pin there.
+No replacement selected. Keep 40 and 78 blocked.
+
+Repeated the [offline checks](#bench-limits) with optimized host
+observers. PASS 18/18 including five symbol checks. Substituted
+worksheet rows 0–4, 8, 9, 11, 30 and 41 with the same page construction
+and both simulated sensors. Case 64 gave 40 raw matches and case 62
+gave 40 unsupported comparisons. No semantic handoff. All 80 last-page
+corruptions and 320 simulated owner failures withheld frames.
+No 79 maintenance path, 80 freeze, physical campaign, independent
+editor exchange, new target build or product approval. Remote CI is
+deferred to promptset end. The [release gates](#next-action) remain open.
+
+### Historical results through stage 28
 
 ### Acceleration and force acceptance, phase d, 2026-12-29
 
@@ -4126,6 +4315,47 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Microphone review, phase b
+
+Two fresh independent read-only reviews ran in parallel on clean
+`96b3a835` against the delivery since `e270d7a1`.
+
+- **Sources and requirements.** The reviewer reconstructed all seven
+  Template 29 images with 53-digit decimal logarithms, linear inversion,
+  calendar arithmetic and bit shifts. All 118 extents, 98 disputed
+  offsets, 64 String5 placements, five chains and the undefined case
+  agreed. Reproduced the [field positions](#microphone-field-replay)
+  independently from the octets. No source or handoff discrepancy.
+- **Implementation and callers.** The reviewer built all 30 core sources
+  from the isolated manifest and checked the three links, omission
+  failures and minimal raw client. Recompiled the separate
+  [Acoustic.h](../../include/TEDS/Acoustic.h) caller against the
+  unpacked library. On row 30 all 255 other IDs stopped at 74. Active
+  codes 0–510 gave 5,000 + 300 × code fF and 511 excluded the value.
+  All 512 encodings matched. Short backing and scratch, unknown
+  polarization, clearing absent options and preserving the previous
+  result on disputes at 77, 112 and 137 passed.
+
+The reviewer found stale sensor counts. Confirmed 16 sensor examples
+against the source list and manifest. Corrected the [architecture](../architecture.md),
+[example guide](../../examples/README.md#microphones) and
+[change log](../../CHANGELOG.md). Verified the guide with the unpacked
+example. The typed decoder succeeded at 191 bits and retained that
+record on truncation at 190. The inspector stopped at 74 for both.
+
+Rechecked the [generator repair](prompt_29.md#phase-d-evidence-repair)
+on a disposable copy. Changing the generator, caller, public header,
+acoustic fields, dynamic decoder or capacitive definition individually
+invalidated exactly the two Template 29 claims. Changing the stage 29
+report also invalidated the gaps for 27 and 28. Restoring each input
+restored the register. No code regression or prior 61 verdict to refresh.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the full
+diff. The initial report check caught a missing verified portion.
+Added the local caller digest above. `git diff --check` passed and
+`python scripts/check_promptset.py --next` validated all 80 stages
+and selected 67. Reserve the full scope and handoff blocks for phase d.
+
 ### Acceleration and force review, phase d
 
 Two fresh independent read-only reviews ran in parallel at `e270d7a1`
@@ -5907,11 +6137,14 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the [local audit](#acceleration-and-force-acceptance-phase-d-2026-12-29)
-when a delivery, reviewed pin or evidence changes. Rebuild the scope
-and handoffs from the producer reports and repeat the affected consumer
-and package checks. Keep 40 blocked
-until a reviewed provider builds on both ESP compiler families. Follow
+Take the [microphone audit](#microphone-audit-phase-b-2026-12-29)
+through independent phase c review and clean phase d acceptance.
+Rebuild the scope and handoffs from the producer reports, compare
+against the proposed rows and repeat the four minimum checks. Review
+the installed consumers and archive bytes against the committed guide
+and change log. Repeat the local audit when a delivery, reviewed pin
+or evidence changes. Keep 40 blocked until a reviewed provider builds
+on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
 61 open for remote CI at promptset end.
 Keep broader sensor and calibration pairing with 22.
@@ -5929,13 +6162,16 @@ Recheck affected consumers in producer order. Use
   Template 40 inputs and retested the expanded [stage 4](prompt_4.md)
   inventory regression on 2026-12-27. The current review includes both
   domains and the updated stage 4 digest. Stage 10 identity and the
-  selected 30–39 record paths now work. Retain the six fixed layouts
+  selected 29–39 record paths now work. Retain the six fixed layouts
   from [28](prompt_28.md#reviewed-arrangements). Resume its disputed
   branches with authoritative rulings on passive (25, 26 and 43)
   and attached model, numeric version and serial (26 and 43), then
   independent semantic fixtures under [D067](prompt_28.md#next-action).
-  Recheck the [microphone worksheet](inputs/acoustic-27-29-v1.md) and
-  [stage 29](prompt_29.md) with the next local scope.
+  Retain the [capacitive handoffs](prompt_29.md#template-handoffs)
+  and five fixed layouts on 27 and 28. For their other 25 layouts
+  follow the [stage 29 resumption steps](prompt_29.md#next-action).
+  Resolve passive on both IDs and embedded model, numeric version and
+  serial on 28 before admitting new semantic fixtures.
   Recheck 43, 54, 55,
   57 and 60 when binding semantic fields, including warnings, exact
   handoffs and raw-only builds. Recheck

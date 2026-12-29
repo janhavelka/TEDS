@@ -58,9 +58,16 @@ cmake --build build --config Release --target teds_microphone27_example teds_pre
 
 These calls take ordinary Basic identity and one IEEE 1451.4-2004 body.
 Keep input bytes alive and unchanged while borrowing `original`.
-For an unknown polarization retain the input for exact export. Decoding
-stops before disputed programmable settings and embedded model numbers.
-The prefix inspector still stops before the first body.
+For example, pass the capacitive image with a limit of 190 bits to
+`decodeCapacitive29`. It returns `Truncated` and leaves the previous
+record unchanged. At 191 bits the example has a complete 114-bit body
+and three closing bits. The prefix inspector stops at bit 74 in both cases.
+
+Polarization code 3 decodes as `MicrophonePolarization::Unknown`.
+Keep the original for exact export. A fresh write with that value returns
+`OutOfRange` at bit 90 on Template 29 or bit 99 on fixed Template 27.
+Programmable settings on 27 and 28 and embedded identities on 28 still
+stop the typed decoder with `UnsupportedContent`.
 
 ## Acceleration and force
 
@@ -403,7 +410,8 @@ using a result. If replacing those checks with exhaustive switches, include
 `UnsupportedFormat` and `NonFinite` for scalar conversions, plus
 `UnsupportedContent`, `Malformed` and `LimitExceeded` for section
 inspection. The firmware and port examples use raw prefixes. Only the
-thirteen host sensor examples above decode complete sensor records.
+host sensor examples above decode complete sensor records for the
+selected layouts of IDs 25–39 and 43.
 
 ## Port snapshots
 

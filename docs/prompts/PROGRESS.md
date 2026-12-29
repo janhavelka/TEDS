@@ -413,6 +413,15 @@ cover only the fixed capacitive microphone on 29. Stage 29 stays PARTIAL
 with 27 and 28 awaiting D067 rulings and independent semantic fixtures.
 Remote CI remains deferred to promptset end.
 
+On 2026-12-29 the [stage 67 microphone audit](../reports/prompt_67.md#microphone-audit-phase-b-2026-12-29)
+at `96b3a835` passed the four local checks. The proposed scope has
+42 subjects, 37 exclusions and 320 handoffs for 160 paired branches
+of Templates 29–39. Only the capacitive pair joined. The 25 disputed
+layouts on 27 and 28 remain open. Two parallel reviews confirmed the
+boundaries and identified stale example counts. Phase c and clean
+acceptance remain pending. Remote CI is deferred to promptset end.
+Release and hardware gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -635,6 +644,13 @@ On 2026-12-29 [stage 67 acceptance](../reports/prompt_67.md#acceleration-and-for
 at `e270d7a1` reconfirmed internal access to the same 14 base editions
 and the IEEE 1451.4-2004 locators above. The stage 28 worksheet matched
 in full. No change to fixture scope, rights or the reviewed driver pin.
+
+On 2026-12-29 at `96b3a835` the [microphone replay](../reports/prompt_67.md#microphone-field-replay)
+reconfirmed authorized internal access to the same 14 base publications.
+Rechecked IEEE 1451.4-2004 Tables A.4–6, A.5 pp. 181–191, Clause 7,
+Annex B and the interface locators. Reproduced the [worksheet](../reports/inputs/acoustic-27-29-v1.md)
+and verified the 65 provider files at `3085b322`. No new fixture
+scope, redistribution rights, driver pin or physical evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

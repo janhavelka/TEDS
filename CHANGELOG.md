@@ -11,6 +11,8 @@ IEEE 1451.4-2004 microphones with built-in
 preamplifiers (27), standalone preamplifiers (28) and capacitive
 microphones (29). Programmable and embedded paths stop at the first
 disputed property and retain the rejected section on inspection.
+The [example guide](examples/README.md#microphones) shows the exact
+Template 29 input limit and how to preserve an unknown polarization.
 
 Added [typed calls and examples](examples/README.md#acceleration-and-force)
 for IEEE 1451.4-2004 sensors with fixed IEPE acceleration and
@@ -101,9 +103,10 @@ is pending.
 
 The [local audit](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_67.md)
 covers raw inspection, ordinary IEEE 1451.4-2004 Basic identity, shared
-record traversal, host consumers and simulated storage. The seven
+record traversal, host consumers and simulated storage. The sixteen
 [sensor examples](examples/README.md) measure, write and read complete
-single-sensor records for IDs 30–35 and 39. The [table](examples/README.md#calibration-table)
+single-sensor records for selected layouts of IDs 25–39 and 43.
+The [table](examples/README.md#calibration-table)
 and [polynomial](examples/README.md#polynomial-calibration) examples use
 isolated records. Local read and write checks passed in both electrical
 and physical domains for Templates 40 and 41. The [frequency response
@@ -119,9 +122,11 @@ For a valid request with sufficient workspace and both buffers covering
 the limit, a short write at 64 bits or above identifies the first
 incomplete field. The destination stays unchanged on failure.
 
-The other 11 sensor templates, release candidate package and target
-checks, remote CI, hardware tests and independent editor exchange
-remain open.
+Local branch evidence covers both directions for Templates 29–39.
+Programmable settings and embedded or attached identities still limit
+25–28 and 43 to the fixed layouts described above. Release candidate
+package and target checks, remote CI, hardware tests and independent
+editor exchange remain open.
 
 ### Fixed
 
@@ -235,7 +240,7 @@ remain open.
   `UnsupportedContent`, `Malformed` and `LimitExceeded`.
 - Add internal Descriptor v1 and DecodedResult v1 with bounded sizing,
   inspection, decode and body encoding. Tests cover synthetic layouts
-  and the seven reviewed sensor definitions.
+  and the reviewed layouts of all sixteen sensor definitions.
 - Use `encodeApplicationRegisterPage` and `decodeApplicationRegisterImage`
   for the register and page checksum. Reject empty checksum verification
   and overlapping multi-page transforms. Empty checksum generation returns zero.
