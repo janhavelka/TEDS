@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "2546785e0e6f29f4b350b98410b7c4063f0436b5247c019aec0aa0d47ed94bc6"
+      "sha256": "621f8ee3b29bff7671f321573e2280a50c89e33235e2a139d340c8e93e1fd786"
     }
   },
   "exclusions": [],
@@ -183,6 +183,11 @@ On 2026-12-29 [stage 29](prompt_29.md#typed-records) repeated
 `check_inventories` on a disposable copy. Changing any of the three
 acoustic clients invalidated the host claim. The test digest includes
 this extension. The foundation verdict and revision are unchanged.
+
+On 2026-12-29 the [stage 29 repair](prompt_29.md#phase-d-evidence-repair)
+extended the same regression to the shared acoustic caller and generator.
+Changing either invalidated both directions for each selected synthetic
+member. The digest above includes these tests. The original verdict stands.
 
 ### Subjects
 

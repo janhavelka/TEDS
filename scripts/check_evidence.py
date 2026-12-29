@@ -32,6 +32,7 @@ INVENTORIES = {"1451-4-2004-full": "docs/ieee1451-4.md",
                "tdl-and-all-templates": TEMPLATES, "1451-0-2024": RECORDS}
 # These tests compile expected values generated from the pinned worksheets.
 TEMPLATE_GENERATORS = {
+    "tests/test_acoustic.cpp": "tests/check_acoustic_vectors.py",
     "tests/test_bridge_33.cpp": "tests/check_bridge_vectors.py",
     "tests/test_current_loop_31.cpp": "tests/check_current_loop_vectors.py",
     "tests/test_calibration_table_40.cpp": "tests/check_calibration_table_vectors.py",

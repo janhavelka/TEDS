@@ -135,7 +135,7 @@ def check_inventories(base):
 
     # Partial can mean only an unfinished definition. Exercise every subset
     # of the first three sensors, including delivery without Template 31.
-    partial = [set(), {25}, {30}, {31}, {33}, {30, 31}, {30, 33}, {31, 33}, {30, 31, 33}]
+    partial = [set(), {25}, {29}, {30}, {31}, {33}, {30, 31}, {30, 33}, {31, 33}, {30, 31, 33}]
     worksheets = {30: "voltage", 31: "current_loop", 33: "bridge", 40: "calibration_table",
                   41: "polynomial", 42: "frequency"}
     scenarios = [("planned", set()), *(("partial", ids) for ids in partial),
@@ -192,7 +192,7 @@ def check_inventories(base):
                        applicability="unresolved", verification="gap", supporting=[], topics=[],
                        vector=None, review_sha256="")
             if n not in first:
-                if state == "partial" and n == 25:
+                if state == "partial" and (n == 25 or (29 in first and n in {27, 28})):
                     t.update(status="partial", evidence=f"docs/reports/prompt_{owner[n]}.md")
                 rows.append(row)
                 continue
@@ -211,6 +211,8 @@ def check_inventories(base):
                     test = "tests/test_displacement_strain.cpp"
                 if n in {36, 37, 38}:
                     test = "tests/test_temperature.cpp"
+                if n in {27, 28, 29}:
+                    test = "tests/test_acoustic.cpp"
                 vector = dict(kind="synthetic", test=test, fixture=fixture, permission="MIT",
                               revision="1"*40, producer="hand calculation", input="07",
                               expected="7", negative="empty input truncates")
@@ -235,6 +237,7 @@ def check_inventories(base):
                         "fixtures/voltage-30-v1.json")),
             ({34, 35}, ("test_displacement_strain.cpp", "check_displacement_strain_vectors.py")),
             ({36, 37, 38}, ("test_temperature.cpp", "check_temperature_vectors.py")),
+            ({27, 28, 29}, ("test_acoustic.cpp", "check_acoustic_vectors.py")),
         ]
         for group, dependencies in shared:
             if not first & group:

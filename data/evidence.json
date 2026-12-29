@@ -735,7 +735,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "278c7e4bca9aaa787d5f8b295ad15cfdeca63a14bea384a6c2202fe68bbb5937"
+      "review_sha256": "1e6d10ef70b0a6638bf70341c19a30e7295801114847c9c228aff8992cb11df6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -752,7 +752,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "e2635d52fedced0e15f26a8b60feb72c39a8f92db4c3980828e7fcc260563ffd"
+      "review_sha256": "1217b65b763231fb9a2f8c9c49e54c42436c8d5bc6ae4ca98251c3a1521f0921"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -763,13 +763,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.6 and A.5 listings",
-      "interpretation": "The fixed body has independent vectors. Typed calls passed independent review for the fixed capacitive layout. Member handoff awaits clean acceptance.",
+      "interpretation": "The fixed body has independent vectors. Typed calls passed independent review for the fixed capacitive layout. Member handoff awaits clean acceptance of the generator dependency repair.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "d8b093f22182d99ba30b56048588404f90903808747c4098c6d2ca9a690294d9"
+      "review_sha256": "c94abf034b01f997fe00fc86149d839c29592fc3971b67dbb00305b06c19d21c"
     },
     {
       "edition": "Ieee1451_4_2004",

@@ -4,12 +4,47 @@
 | --- | --- |
 | Stage | 29 |
 | Status | PARTIAL |
-| Revision | b800b2e77935bd484cfab373c1114b7a7408c0f2 |
+| Revision | e27c18cc57399f294e623034fc5d2c3b55e28609 |
 | Outputs | `acoustic-27-29` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance at e27c18cc
+
+The wrapper verified main equal to origin/main at 09:03:25 on
+2026-12-29. The title and nine paths matched request `20261229-085206`.
+Native receipt `20261229-090216-native-72628` passed 8/8 on edits over
+`b800b2e7`. Acceptance `20261229-090329-acceptance-70228` passed 9/9
+on the full revision above with `clean_source=true`. These results
+predate the [evidence repair](#phase-d-evidence-repair).
+
+- Release passed 60/60 tests including the acoustic caller and all
+  three examples. The offline example reported 40 logical bytes and
+  84 free. Git whitespace, prompt eligibility, 5,230 local links,
+  822 prompt checks and repository regressions passed. Installed
+  [consumer trial](../../tests/consumers.cmake) `5ffe9fbc` checked
+  144 archive members and passed 26/26 clients without a driver.
+  The provider trial remains scoped to `b800b2e7`.
+- Rechecked all 16 pinned comparison paths, the unchanged stage 14
+  binding and test, and the three descriptor digests. PyMuPDF 1.27.2.2
+  confirmed internal access to the 2004 base edition, imprint, Tables
+  A.4–6, A.5 listings and Clause 7 and Annex B locators below.
+  Corrections remain unverified.
+- Repeated the [two worksheet calculations](#reproduction) with
+  Python 3.12.10. All 118 images, five chains, the undefined case and
+  35,259 shorter limits matched. The generated include matched the
+  acceptance build and phase c byte for byte. With unchanged sources,
+  repeated the four [phase c binaries](#phase-c-verification-2026-12-29)
+  with their matching runtimes. All passed.
+
+Template 29 has one 114-bit body. Rows 30, 33, 36, 39, 116 and 117
+support decode and fresh encode. Row 41 retains polarization 3 at
+bit 90 and rejects a fresh write. In row 30, code 158 at 96 gives
+52,400 fF and code 43 at 131 gives 101,500 Pa. Day 9555 starts at
+145 before the initials at 161. Closure starts at 188 and ends at 191.
+Publication awaits acceptance of the generator dependency.
 
 ### Phase b body checks, 2026-12-29
 
@@ -283,11 +318,36 @@ member, hardware, editor, embedded target or conformance claim.
 Remote CI is deferred to promptset end. Run the workflow on the final
 synchronized revision. Release gates remain open.
 
+### Phase d evidence repair
+
+Two fresh parallel read-only reviews covered `6e17c1e8..e27c18cc`.
+The source reviewer independently reconstructed all seven Template 29
+images using logarithmic inversion, linear scales and calendar arithmetic.
+The caller reviewer unpacked those images and checked omission, bounds,
+aliases, retained codes, package selection and the clean receipt. Rechecked
+the field offsets above. The 98 disputed examples on 27 and 28 stop at
+the expected property. No codec or fixture change.
+
+Both reviews found that the [claim validator](../../scripts/check_evidence.py)
+omitted the [generator](../../tests/check_acoustic_vectors.py) used to
+build the caller. Reproduced on a disposable copy with the new
+[`check_inventories` regression](../../tests/test_repository.py). Changing
+only the generator left both synthetic Template 29 claims current.
+Added the generator to `TEMPLATE_GENERATORS` and repeated the regression
+successfully. Updated the [stage 4 test digest](prompt_4.md).
+
+A fresh independent review of the repair over `e27c18cc` confirmed
+that changing either the caller or generator invalidates exactly two
+claims with 29 alone and six with all three selected. The synthetic
+cases establish no member handoff. Reread the prompt against the diff.
+Clean acceptance of this repair is pending.
+
 ## Next action
 
-Verify the wrapper commit and sync, then check clean phase d acceptance
-on that exact revision. Assess Template 29 separately for both directions
-under the [member rules](index.md#template-handoffs). For 27 and 28
+Verify the repair commit, sync and fresh clean acceptance in phase d.
+Then publish both directions of Template 29 under the
+[member rules](index.md#template-handoffs) and record the blocked
+remainder while retaining PARTIAL. For 27 and 28
 obtain authoritative passive and embedded model, version
 and serial rules as applicable, then independent semantic fixtures
 for each disputed branch. Recheck consumers in stages 22, 30, 32,
