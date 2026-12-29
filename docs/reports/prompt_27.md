@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Stage | 27 |
-| Status | PARTIAL |
+| Status | COMPLETE |
 | Revision | 3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7 |
 | Outputs | `temperature-36-38` |
 | Checks | PASS |

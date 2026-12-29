@@ -35,7 +35,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 24 | [report](prompt_24.md) | 57b476d57fa13a19e2396231122a2d587fbdd985 | BLOCKED |
 | 25 | [report](prompt_25.md) | d09e40fdccfd2fe4b7d65310fbc91a9b2a80878b | COMPLETE |
 | 26 | [report](prompt_26.md) | ae0e172a8c2735a4c8cb32b50277819a12daf9b6 | COMPLETE |
-| 27 | [report](prompt_27.md) | 3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7 | PARTIAL |
+| 27 | [report](prompt_27.md) | 3418b346ae54b3cb235c036d4f6b9e7dcfdac6b7 | COMPLETE |
 | 35 | [report](prompt_35.md) | 1ba5b793d2022ba90760295c84c6a55369ca2f2d | BLOCKED |
 | 39 | [report](prompt_39.md) | d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972 | COMPLETE |
 | 40 | [report](prompt_40.md) | daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34 | BLOCKED |
@@ -566,4 +566,4 @@ for failures or changes to the evidence.
 | --- | --- | --- |
 | prompt_25.md | abfe669612800fc7ee11ce15222b5e3d325de97cd2c8f965ffbf2b0d05f24aa8 | 8f612d12976c6efed1a1e392326cb613750b631381c2a6d91a72a0854de0297e |
 | prompt_26.md | b2a1a89aa5b763b443b9f8861121ed34a02a5c2ed1c070ff150b97b4a7a7aaf3 | 42f37bef9a3f3c34e28ce617692cd6510fa507e7cb9ed2e1da017cec5e2b4677 |
-| prompt_27.md | 474de44e82210700ab0c0e941486ed1521efcdb8d63098945e5b4b73eebd8189 | 789dddcbf010145e445c19b725016fc7b6f375b36a3e15fc8e211887941db7c3 |
+| prompt_27.md | 789dddcbf010145e445c19b725016fc7b6f375b36a3e15fc8e211887941db7c3 | 474de44e82210700ab0c0e941486ed1521efcdb8d63098945e5b4b73eebd8189 |
