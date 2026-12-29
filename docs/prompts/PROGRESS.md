@@ -320,8 +320,10 @@ plan, fixture checks and ordinary reads on the provider's fake bus over
 prompts per fake observation and a run summary. Nine focused checks passed.
 Over `c4ec789e` four fixed observation builds passed host tests. The
 ESP-IDF component and probe compiled, but the reviewed driver still
-fails at Transport.cpp:566. Continue offline with independent frame
-import and preservation. Target links and board owners remain open.
+fails at Transport.cpp:566. Changes over `42c0275d` added standalone
+frame import and exact preservation in private receipts. All 18 focused
+checks passed. Continue offline with whole-run verification against
+the original request. Target links and board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -463,6 +465,13 @@ Confirmed access to ESP-IDF 6.1.1 at `051e4c4eb20346e043cdd47bc388fde75ff8af63`
 and the reviewed `3085b322` provider. Four configurations failed in
 that provider from source and again from the unpacked component. No
 release tag, board qualification, new permission or fixture evidence.
+
+On 2026-12-29 [stage 78 frame import](../reports/prompt_78.md#saved-frame-import)
+rechecked internal IEEE 1451.4-2004 access at `42c0275d` for 5.1.2,
+6.2.2, 6.3.1, 8.1.2.1–2, 8.3–8.5, Figures 10 and 14, Tables 17–20
+and A.10. Corrections remain unverified. Reverified the `3085b322`
+export and the stage 15 worksheet. No new fixture, permission, reader
+or physical evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

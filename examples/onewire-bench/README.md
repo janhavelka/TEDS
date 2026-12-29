@@ -158,7 +158,51 @@ It contains the preflight `binding`, the case-specific confirmation
 in order and the full `logical` payload. Bytes use lowercase hex. The
 caller must preserve selection, exact firmware digest, action scope,
 reader record and instrument traces separately. The frame cannot prove
-their origin. Only the fake transport currently feeds frames to the CLI.
+their origin.
+
+## Import a saved frame
+
+Use `import-frame` with the trusted native decoder B and a private
+directory D as in [replay](#compare-a-replay). No driver or observer is
+needed. Supply two LF-terminated lines on standard input, at most
+32768 bytes total. Use binary concatenation to preserve the original.
+
+1. Provide a one-line UTF-8 JSON object with `schema` set to
+   `teds-frame-1`, the expected `fixture` and separate reader `reference`
+   from the [input contract](#input-contract), and a `capture` object.
+2. Append exactly the [frame](#capture-protocol), from the opening
+   brace through the closing brace and final LF. Use printable ASCII
+   inside the line. The 4096-byte limit includes the LF.
+
+| Capture key | Source |
+| --- | --- |
+| `selection` | Full declaration recorded for the action. Compare it with the independently selected fixture. |
+| `image_sha256` | Lowercase hex SHA-256 of the acquisition executable, supplied by the caller |
+| `frame_sha256` | Lowercase hex SHA-256 of the exact frame including LF, recorded at capture |
+| `action`, `trace` | Private references to the action scope and instrument record, using the preflight label rules |
+
+For a synthetic example in a POSIX shell, run from the checkout root.
+
+~~~sh
+D=$(mktemp -d)
+python -B -c 'import sys; sys.path.insert(0,"tests"); from test_bench_replay import packet,frame_input,frame_parts; sys.stdout.buffer.write(frame_input(*frame_parts(packet())))' > "$D/input"
+python scripts/hil.py import-frame 62 B "$D" < "$D/input"
+python scripts/hil.py verify 62 B RECEIPT < "$D/case-62.json"
+~~~
+
+The importer checks the frame digest, binding, confirmation, two full
+matching reads, all logical bytes and every page checksum. A corrupt
+page contradicts a successful frame and stops import before publication.
+Use [compare](#compare-a-replay) for diagnostic raw reads. Valid frames
+follow the same reference comparisons and exit codes as replay.
+The private `teds-offline-frame-1` record stores both original lines
+together in `original`. Verification repeats the import. Keep the printed
+receipt and the exact runner and decoder versions for later checks.
+
+The references and acquisition digest are declarations. Verify their
+association externally. No import establishes who captured the data,
+freshness, permission, actual release or electrical safety. There is
+no live transport.
 
 ## Compare a replay
 
@@ -234,10 +278,16 @@ filesystem tamper resistance or power-loss durability is assumed.
 A match exits 0. Only a Class 2 match carries a template decode handoff.
 Exit 4 records a negative comparison, including checksum failure, byte
 mismatch or unsupported content. Invalid captures stop before publication.
+An interrupted comparison or frame import exits 2. If the runner confirmed
+the link before stopping it returns a receipt. Verify the file separately.
+Without a receipt treat any existing file as unconfirmed.
 Exit 5 means the record was published but temporary cleanup failed.
-Preserve the receipt, inspect the private directory for a leftover
-`.replay-*` link and verify the record before cleanup. Never retry a
-physical action to resolve a file error.
+Check for `cleanup_pending` also on exit 2 after an interrupted link.
+Inspect the private directory after any interrupted or failed publication.
+If cleanup also fails before a link is confirmed, a private `.replay-*`
+file can remain without a receipt or a cleanup flag. Keep it private.
+Preserve any receipt and verify the record before cleanup. Never retry
+a physical action to resolve a file error.
 
 ## Rehearse operator holds
 
@@ -281,15 +331,21 @@ No application register, multi-node or maintenance action is available.
 3. Keep the final JSON from standard output separately. Check `run_sha256`
    against the exact bytes of `D/run/run.json` and verify each recorded
    case using its receipt and the [replay command](#compare-a-replay).
-   Case files contain private data. No response is stored.
+   Case files contain the [original frame](#import-a-saved-frame) and a
+   generated context with the request digest as `action` and `simulated`
+   as `trace`. Keep the request separately. No response is stored.
 
 The runner creates D/run once. A zero exit covers selected simulations
 only. Inspect all four rows for comparisons, skipped, blocked or unstarted
 cases. `observation_exit` records the result before saving the summary.
 Exit 3 indicates refusal or expiry, 4 a recorded mismatch and 5 a cleanup
 problem. Exit 2 covers invalid inputs, interruption or an I/O failure.
+If the summary link was confirmed during interruption, standard output
+includes `summary_interrupted` and the digest of the saved summary.
+Check for `cleanup_pending` on individual rows and on the summary.
 An `unavailable` row retains the earlier receipt if rechecking fails.
 An `unconfirmed` row supplies only an expected digest for a publication
 the runner could not establish. On either condition, a missing summary
 or `summary_unconfirmed`, preserve available receipts and reconcile the
-directory manually. No action is retried.
+directory manually. Follow the [private evidence](#private-evidence)
+cleanup guidance even if no receipt was returned. No action is retried.

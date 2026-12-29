@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | c4ec789e2faac4011ce5282bb871154180fe444f |
+| Revision | 42c0275d1c65950ea0918f661553076024f38793 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,14 +12,74 @@
 
 ## Evidence
 
+### Saved frame import
+
+Phase b, 2026-12-29. Focused checks passed on the working changes over
+the revision above, synchronized at 02:51:15. Receipt
+`20261229-025019-native-3064` passed eight wrapper checks including
+52 native tests on the previous changes over `c4ec789e` only. New
+wrapper checks and synchronization are pending. The [ESP provider
+failure](#fixed-observation-builds) still keeps the overall checks at FAIL.
+
+[D101](../decisions.md) adds [import-frame](../../examples/onewire-bench/README.md#import-a-saved-frame)
+to [hil.py](../../scripts/hil.py). Supply the caller context and original
+frame on standard input. The private case file retains both lines exactly.
+Verification repeats the comparison with the same runner and native
+decoder. The fake observer also supplies its original frame and checks
+the selected fake memory. No generated pass status replaces the frame.
+An invalid mapping cannot produce a successful frame. Diagnostic
+replay can still report a bad page. Action, trace and acquisition image
+references alone establish no permission, association or reader independence.
+
+Rechecked [39](prompt_39.md), [40](prompt_40.md), the [15](prompt_15.md)
+decode handoffs below, and the 16 comparison paths and licenses. No
+change to the [source checks](#source-checks) or template worksheet.
+All 65 provider export files matched the pinned blobs. Rechecked the
+driver profile and read interfaces. No tag at the pin locally. The same
+failing expression is present in the local upstream ref at `5441421f`.
+No new target attempt. Reopened IEEE 1451.4-2004 with PyMuPDF 1.27.2.2
+for 5.1.2, 6.2.2, 6.3.1, 8.1.2.1–2, 8.3–8.5, Figures 10 and 14,
+Tables 17–20 and A.10. Corrections remain unverified.
+
+Reused the provider-enabled Release build B and [flags](#focused-checks).
+
+~~~sh
+cmake --build B --parallel 5 --target teds_bench_checks teds_onewire_read teds_region_tests
+ctest --test-dir B --output-on-failure --no-tests=error -R '^teds_(hil|onewire_read|region|onewire_provider|bench_.*)$'
+python -B tests/test_bench_replay.py B/teds_bench_decode.exe
+python -B tests/test_bench_attended.py B
+python -B tests/check_bridge_vectors.py
+~~~
+
+- PASS 18/18 CTest including passive planning, provider, reader, region,
+  observation and host link checks. [Route tests](../../tests/test_bench_route.py)
+  imported frames from all four fixed host builds. No board or target
+  evidence. The documented synthetic import and verification preserved
+  3772 bytes and matched the precision-1 reference.
+- PASS [replay](../../tests/test_bench_replay.py) 20/20 and
+  [attended](../../tests/test_bench_attended.py) 21/21. Checked 4096-byte
+  frames and 32768-byte inputs, overflows, truncation, duplicate keys,
+  changed bindings, wrong cases, missing confirmation, unequal reads,
+  final checksum and logical data errors, reference differences, receipt
+  tampering, changed builds and interrupted publication. The independent
+  worksheet passed 414 combinations, limits and negative cases.
+- PASS `python -B tests/test_distribution.py` with `--host H`, no
+  arguments for managed PlatformIO and `--component D` in ESP-IDF 6.1.1
+  Python. All three archives passed 124-member checks and rejection
+  tests. The isolated PlatformIO native client passed. Initial attempts
+  hit a read-only platform lock and missing clangd on activation. Used
+  writable platform, package and cache directories and the matching
+  clangd runtime on PATH. No target build claim.
+
 ### Fixed observation builds
 
 Phase b, 2026-12-29. **Host tests passed. ESP builds failed in the
-provider.** These results cover working changes over the revision above.
+provider.** These results cover working changes over
+`c4ec789e2faac4011ce5282bb871154180fe444f`.
 The previous operator hold checkpoint synchronized at 02:35:34.
 Wrapper receipt `20261229-023441-native-53476` passed eight checks
 including 52 native tests on the previous changes over `6fc618de` only.
-New wrapper checks and synchronization are pending.
+See [saved frame import](#saved-frame-import) for the subsequent receipt.
 
 Rechecked the [39](prompt_39.md) contract, unchanged adapter and core,
 the exact reader and owner interfaces, the provider export against the
@@ -324,12 +384,25 @@ and owner failures, and target selection, packaging and link boundaries.
 No blocking host findings. Confirmed that the failed provider build
 precludes target link evidence. No prior board evidence to invalidate.
 
+Reread [78](../prompts/78_bench-runner.md) against the import changes
+over `42c0275d`. Parallel independent reviews checked frame validation
+and evidence publication. Reproduced an uncaught interrupt after linking
+a case. Return the confirmed receipt on exit 2 and withhold it before
+linking or on an identical conflicting file. Two fresh parallel reviews
+confirmed the fix and found missing cleanup status after an interrupted
+link and loss of the confirmed summary digest. Reproduced both and
+retained the cleanup flag and summary receipt. Added regressions and
+reran the checks above. A fresh independent review confirmed the repairs.
+Reproduced and documented that an additional cleanup failure before
+publication can leave private temporary bytes without a flag or receipt.
+Full phase c review and phase d acceptance are outstanding.
+
 ## Next action
 
-Continue phase b with bounded offline import of the exact frame bytes
-independently of the fake child process. Preserve their provenance and
-test malformed frames and selection changes against the existing replay.
-The frame alone cannot establish consent or independent association.
+Continue phase b with offline verification of a whole fake run against
+the original request, summary receipt and individual frame receipts.
+Reject mixed requests, missing cases and altered verdicts without
+repeating observations. Keep interrupted and skipped cases explicit.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.

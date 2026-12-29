@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Exercise the pinned provider's fake bus, then import both actual passes."""
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -8,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from test_bench_replay import SCRIPT, encoded, packet
+from test_bench_replay import SCRIPT, encoded, frame_input, frame_parts, packet
 
 
 class Route(unittest.TestCase):
@@ -35,6 +36,19 @@ class Route(unittest.TestCase):
                         self.assertLessEqual(len(result.stdout), 4096)
                         self.assertTrue(result.stdout.endswith(b"}\n"))
                         self.assertEqual(json.loads(result.stdout), expected)
+                        context, _ = frame_parts(sample)
+                        context["capture"].update(selection=sample["fixture"],
+                                                  image_sha256=hashlib.sha256(Path(binary).read_bytes()).hexdigest())
+                        data = frame_input(context, result.stdout)
+                        with tempfile.TemporaryDirectory() as output:
+                            args = [sys.executable, "-B", str(SCRIPT), "import-frame", str(case), BUILD, output]
+                            proc = subprocess.run(args, input=data, capture_output=True, check=True, timeout=10)
+                            summary = json.loads(proc.stdout)
+                            self.assertEqual(summary["comparison"], "match")
+                            self.assertIs(summary["physical_evidence"], False)
+                            saved = (Path(output) / f"case-{case}.json").read_bytes()
+                            self.assertEqual(hashlib.sha256(saved).hexdigest(), summary["receipt_sha256"])
+                            self.assertEqual(base64.b64decode(json.loads(saved)["original"]), data)
 
     def test_driver_to_receipt(self):
         for case in (62, 64):

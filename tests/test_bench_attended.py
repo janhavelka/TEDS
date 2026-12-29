@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Attended runner on the pinned provider's fake bus only."""
+import base64
 from contextlib import redirect_stderr
 import hashlib
 import io
@@ -93,6 +94,13 @@ class Attended(unittest.TestCase):
             case = row["case"]
             data = (self.output / f"case-{case}.json").read_bytes()
             self.assertEqual(sha(data), row["receipt_sha256"])
+            context, raw = base64.b64decode(json.loads(data)["original"]).split(b"\n", 1)
+            capture = json.loads(context)["capture"]
+            self.assertEqual(capture["frame_sha256"], sha(raw))
+            self.assertEqual(capture["image_sha256"], self.request["observer_sha256"])
+            self.assertEqual(capture["action"], result["request_sha256"])
+            self.assertEqual(capture["trace"], "simulated")
+            self.assertEqual(json.loads(raw)["reads"], [self.request[str(case)]["memory"]] * 2)
             self.assertEqual(row["comparison"], "match")
             self.assertEqual("handoff" in row, case == 62)
             status, details = hil.run(["verify", str(case), str(BUILD), sha(data)], io.BytesIO(data))
@@ -358,6 +366,28 @@ class Attended(unittest.TestCase):
             result = self.simulate(self.allow, 2)
         self.assertIs(result["summary_unconfirmed"], True)
         self.assertNotIn("run_sha256", result)
+        self.assertEqual(result["cases"][0]["receipt_sha256"], sha((self.output / "case-62.json").read_bytes()))
+
+    def test_interrupted_summary_and_cleanup(self):
+        link, unlink = os.link, Path.unlink
+        summary = self.output / "run.json"
+
+        def interrupt(source, path):
+            link(source, path)
+            if path == summary:
+                raise KeyboardInterrupt
+
+        def cleanup(path):
+            if summary.exists():
+                raise OSError("private")
+            unlink(path)
+
+        self.request["64"] = None
+        with patch("os.link", side_effect=interrupt), patch.object(Path, "unlink", cleanup):
+            result = self.simulate(self.allow, 2)
+        self.assertIs(result.pop("summary_interrupted"), True)
+        self.assertIs(result.pop("cleanup_pending"), True)
+        self.summary(result, ["recorded", "skipped"])
         self.assertEqual(result["cases"][0]["receipt_sha256"], sha((self.output / "case-62.json").read_bytes()))
 
 

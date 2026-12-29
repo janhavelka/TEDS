@@ -10,6 +10,8 @@ Added offline campaign planning and fixture checks in the source checkout.
 The [read-only rehearsal](examples/onewire-bench/README.md) exercises the
 ordinary reader on a simulated bus. Offline replay compares whole memory,
 logical bytes and selected Template 33 fields against a supplied reference.
+Offline frame import checks both reads and retains the original frame
+and caller context for receipt verification.
 The attended rehearsal asks separately before each fake observation and
 saves a summary with individual receipts and skipped or blocked cases.
 The ESP-IDF observation component selects one case and chip profile and

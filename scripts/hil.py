@@ -14,6 +14,7 @@ import time
 DRIVER = "3085b322077fffb498471c98f0ff61a98af99f34"
 PROFILES = {"Ds2431A2Plus": (0x2D, 128), "Ds24b33": (0x23, 512)}
 MAX_INPUT = 8192
+MAX_FRAME = 4096
 MAX_REPLAY = 32768
 MAX_EVIDENCE = 49152
 MAX_REQUEST = 32768
@@ -174,16 +175,47 @@ def image(value, size):
             "invalid image or extent")
 
 
-def observations(case, packet):
+def frame_image(raw, binding, confirmation, capture):
+    fields(capture, ("selection", "image_sha256", "frame_sha256", "action", "trace"))
+    label(capture["action"])
+    label(capture["trace"])
+    require(len(raw) <= MAX_FRAME and re.fullmatch(rb"\{[ -~]*\}\n", raw), "invalid frame boundary")
+    require(hashlib.sha256(raw).hexdigest() == capture["frame_sha256"], "frame digest mismatch")
+    frame = parse(raw)
+    fields(frame, ("binding", confirmation, "reads", "logical"))
+    require(same(binding, frame["binding"]) and frame[confirmation] is True, "unconfirmed frame")
+    reads = frame["reads"]
+    require(type(reads) is list and len(reads) == 2, "need two acquisitions")
+    image(reads[0], binding["bytes"])
+    require(reads[0] == reads[1], "unequal acquisitions")
+    # Check all reported payload bytes even when the external reference
+    # differs. The native mapper checks page integrity in compare().
+    data = bytes.fromhex(reads[0])
+    logical = b"".join(data[i+1:i+32] for i in range(0, len(data), 32))
+    require(frame["logical"] == logical.hex(), "unexpected frame mapping")
+    return reads[0]
+
+
+def observations(case, packet, raw=None):
     fields(packet, ("schema", "fixture", "capture", "reference"))
-    require(packet["schema"] == "teds-replay-1", "unknown replay schema")
+    schema = "teds-replay-1" if raw is None else "teds-frame-1"
+    require(packet["schema"] == schema, "unknown replay schema")
     fixture, capture, reference = packet["fixture"], packet["capture"], packet["reference"]
-    size = validate_fixture(case, fixture)["physical_bytes"]
+    validate_fixture(case, fixture)
     binding = fixture["binding"]
     confirmation = "analog_continuous" if case == 62 else "safe_return"
-    fields(capture, ("selection", "passes", "after", confirmation, "image_sha256"))
+    if raw is None:
+        physical = replay_image(binding, confirmation, capture)
+    else:
+        physical = frame_image(raw, binding, confirmation, capture)
     image(capture["image_sha256"], 32)
     require(same(fixture, capture["selection"]), "capture selection changed")
+    validate_reference(case, fixture, reference)
+    return fixture, physical, reference
+
+
+def replay_image(binding, confirmation, capture):
+    fields(capture, ("selection", "passes", "after", confirmation, "image_sha256"))
     reads = capture["passes"]
     require(type(reads) is list and len(reads) == 2, "need two acquisitions")
     for number, read in enumerate(reads, 1):
@@ -191,13 +223,12 @@ def observations(case, packet):
         require(same(number, read["pass"]) and same(binding, read["binding"]), "stale or reordered read")
         require(read["targeted"] is True and read["released"] is True and read["status"] == "ok",
                 "incomplete acquisition")
-        image(read["physical"], size)
+        image(read["physical"], binding["bytes"])
     require(capture[confirmation] is True and same(binding, capture["after"]), "unconfirmed final state")
     physical = reads[0]["physical"]
     require(physical == reads[1]["physical"], "unequal acquisitions")
 
-    validate_reference(case, fixture, reference)
-    return fixture, physical, reference
+    return physical
 
 
 def validate_reference(case, fixture, reference):
@@ -296,6 +327,10 @@ def digest(path):
 class LinkedInterrupt(KeyboardInterrupt):
     """Interrupted after the destination became a link to this publication."""
 
+    def __init__(self, cleaned):
+        super().__init__()
+        self.cleaned = cleaned
+
 
 def publish(target, evidence):
     import tempfile
@@ -304,6 +339,7 @@ def publish(target, evidence):
     # file without replacement. Never fall back to truncation or rename.
     output = tempfile.NamedTemporaryFile(dir=target.parent, prefix=".replay-", delete=False)
     temporary = Path(output.name)
+    interrupted = False
     try:
         with output:
             output.write(evidence)
@@ -317,18 +353,20 @@ def publish(target, evidence):
             linked = not target.is_symlink() and temporary.samefile(target)
         except OSError:
             linked = False
-        if linked:
-            raise LinkedInterrupt from None
-        raise
+        if not linked:
+            raise
+        interrupted = True
     finally:
         try:
             temporary.unlink()
-        except OSError:
+        except (OSError, KeyboardInterrupt):
             # A completed link is already visible. Keep its receipt even if
             # cleanup fails. Errors before publication still propagate.
             cleaned = False
         else:
             cleaned = True
+    if interrupted:
+        raise LinkedInterrupt(cleaned)
     return cleaned
 
 
@@ -338,11 +376,13 @@ def executable(build, name):
 
 def replay(case, action, build, destination, stream):
     saved = None
+    framed = action == "import-frame"
     if action == "verify":
         saved = bounded(stream, MAX_EVIDENCE)
         require(hashlib.sha256(saved).hexdigest() == destination, "receipt mismatch")
         wrapper = parse(saved)
         require(type(wrapper) is dict and type(wrapper.get("original")) is str, "invalid evidence")
+        framed = wrapper.get("schema") == "teds-offline-frame-1"
         try:
             data = base64.b64decode(wrapper["original"], validate=True)
         except ValueError:
@@ -350,25 +390,44 @@ def replay(case, action, build, destination, stream):
         require(len(data) <= MAX_REPLAY, "input too large")
     else:
         data = bounded(stream, MAX_REPLAY)
-    evidence, summary = evaluate(case, data, executable(build, "teds_bench_decode"))
+    evidence, summary = evaluate(case, data, executable(build, "teds_bench_decode"), framed=framed)
     if saved is not None:
         require(saved == evidence, "evidence or build changed")
-    elif not publish(Path(destination) / f"case-{case}.json", evidence):
-        return 5, dict(summary, cleanup_pending=True)
+    else:
+        try:
+            cleaned = publish(Path(destination) / f"case-{case}.json", evidence)
+        except LinkedInterrupt as exc:
+            stopped = dict(case=case, error="interrupted after publication",
+                           receipt_sha256=summary["receipt_sha256"])
+            if not exc.cleaned:
+                stopped["cleanup_pending"] = True
+            return 2, stopped
+        if not cleaned:
+            return 5, dict(summary, cleanup_pending=True)
     return (0 if summary["comparison"] == "match" else 4), summary
 
 
-def evaluate(case, data, decoder, expected_decoder=None):
+def evaluate(case, data, decoder, *, framed=False, expected_decoder=None, expected_memory=None):
     require(len(data) <= MAX_REPLAY, "input too large")
-    fixture, physical, reference = observations(case, parse(data))
+    if framed:
+        context, _, raw = data.partition(b"\n")
+        fixture, physical, reference = observations(case, parse(context), raw)
+        if expected_memory is not None:
+            require(physical == expected_memory, "unexpected fake reads")
+    else:
+        fixture, physical, reference = observations(case, parse(data))
     binary = digest(decoder)
+    runner = digest(Path(__file__))
     if expected_decoder is not None:
         require(binary == expected_decoder, "decoder changed")
     result = compare(case, fixture, physical, reference, decoder)
-    require(digest(decoder) == binary, "decoder changed")
-    record = dict(schema="teds-offline-evidence-1", case=case, physical_evidence=False, admitted=False,
+    # A successful observer frame cannot represent a failed page mapping.
+    require(not framed or result["comparison"] != "checksum", "invalid frame checksum")
+    require(digest(decoder) == binary and digest(Path(__file__)) == runner, "replay build changed")
+    schema = "teds-offline-frame-1" if framed else "teds-offline-evidence-1"
+    record = dict(schema=schema, case=case, physical_evidence=False, admitted=False,
                   original=base64.b64encode(data).decode("ascii"), decoder_sha256=binary,
-                  runner_sha256=digest(Path(__file__)), result=result)
+                  runner_sha256=runner, result=result)
     evidence = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
     require(len(evidence) <= MAX_EVIDENCE, "evidence too large")
     summary = dict(case=case, receipt_sha256=hashlib.sha256(evidence).hexdigest(), **result)
@@ -418,7 +477,7 @@ def ask_fake(case, item, scope, stream):
     return deadline
 
 
-def fake_packet(case, item, observer, expected):
+def fake_packet(case, item, observer, expected, scope):
     import subprocess
 
     fixture = item["fixture"]
@@ -429,23 +488,11 @@ def fake_packet(case, item, observer, expected):
                               stderr=subprocess.DEVNULL, timeout=10)
     except subprocess.SubprocessError:
         raise ValueError("fake observation interrupted") from None
-    require(proc.returncode == 0 and len(proc.stdout) <= 4096, "fake observation failed")
-    frame = parse(proc.stdout)
-    flag = "analog_continuous" if case == 62 else "safe_return"
-    fields(frame, ("binding", flag, "reads", "logical"))
-    require(same(frame["binding"], binding) and frame[flag] is True, "unconfirmed fake observation")
-    require(frame["reads"] == [item["memory"]] * 2, "unexpected fake reads")
-    data = bytes.fromhex(item["memory"])
-    logical = b"".join(data[i+1:i+32] for i in range(0, len(data), 32))
-    require(frame["logical"] == logical.hex(), "unexpected fake mapping")
-    # This pinned test pipe emits a frame only after both targeted transfers,
-    # release, owner confirmation and the final binding check.
-    passes = [dict(binding=binding, physical=value, targeted=True, released=True,
-                   status="ok", **{"pass": i}) for i, value in enumerate(frame["reads"], 1)]
-    capture = dict(selection=fixture, image_sha256=expected, passes=passes,
-                   after=frame["binding"], **{flag: True})
-    packet = dict(schema="teds-replay-1", fixture=fixture, capture=capture, reference=item["reference"])
-    return json.dumps(packet, separators=(",", ":"), allow_nan=False).encode("ascii")
+    require(proc.returncode == 0 and len(proc.stdout) <= MAX_FRAME, "fake observation failed")
+    capture = dict(selection=fixture, image_sha256=expected, action=scope, trace="simulated",
+                   frame_sha256=hashlib.sha256(proc.stdout).hexdigest())
+    context = dict(schema="teds-frame-1", fixture=fixture, capture=capture, reference=item["reference"])
+    return json.dumps(context, separators=(",", ":"), allow_nan=False).encode("ascii") + b"\n" + proc.stdout
 
 
 def unconfirmed(row):
@@ -528,9 +575,10 @@ def attended_fake(build, source, directory, stream):
                 code = 3
                 break
             row["status"] = "started"
-            packet = fake_packet(case, item, observer, request["observer_sha256"])
+            packet = fake_packet(case, item, observer, request["observer_sha256"], scope)
             unchanged()
-            evidence, result = evaluate(case, packet, decoder, request["decoder_sha256"])
+            evidence, result = evaluate(case, packet, decoder, framed=True,
+                                        expected_decoder=request["decoder_sha256"], expected_memory=item["memory"])
             unchanged()
             row.update(result, status="publishing")
             cleaned = publish(directory / f"case-{case}.json", evidence)
@@ -552,6 +600,8 @@ def attended_fake(build, source, directory, stream):
         elif row and row["status"] == "publishing":
             if isinstance(exc, LinkedInterrupt):
                 row["status"] = "recorded"
+                if not exc.cleaned:
+                    row["cleanup_pending"] = True
             else:
                 unconfirmed(row)
     if not receipts_intact(directory, rows):
@@ -561,11 +611,15 @@ def attended_fake(build, source, directory, stream):
     record = (json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
     try:
         cleaned = publish(directory / "run.json", record)
+    except LinkedInterrupt as exc:
+        summary["summary_interrupted"] = True
+        cleaned = exc.cleaned
+        code = 2
     except (OSError, KeyboardInterrupt):
         return 2, dict(summary, summary_unconfirmed=True)
     summary["run_sha256"] = hashlib.sha256(record).hexdigest()
     if not cleaned:
-        return 5, dict(summary, cleanup_pending=True)
+        return (2 if "summary_interrupted" in summary else 5), dict(summary, cleanup_pending=True)
     return code, summary
 
 
@@ -580,7 +634,7 @@ def run(args, stream):
         except (ValueError, OSError, KeyboardInterrupt):
             return 2, dict(error="invalid rehearsal inputs, build or output")
     if ((len(args) == 2 and args[0] == "preflight" or
-         len(args) == 4 and args[0] in ("compare", "verify")) and args[1] in map(str, CASES)):
+         len(args) == 4 and args[0] in ("compare", "import-frame", "verify")) and args[1] in map(str, CASES)):
         case = int(args[1])
         if "blocked" in CASES[case]:
             return 3, dict(case=case, blocked=CASES[case]["blocked"])
@@ -590,9 +644,11 @@ def run(args, stream):
             return replay(case, args[0], args[2], args[3], stream)
         except ValueError as exc:
             return 2, dict(case=case, error=str(exc))
+        except KeyboardInterrupt:
+            return 2, dict(case=case, error="offline processing interrupted")
         except OSError:
             return 2, dict(case=case, error="offline I/O failed")
-    return 2, dict(error="usage: hil.py plan | preflight CASE | compare CASE BUILD DIRECTORY | "
+    return 2, dict(error="usage: hil.py plan | preflight CASE | compare|import-frame CASE BUILD DIRECTORY | "
                          "verify CASE BUILD SHA256 | attended --fake BUILD REQUEST NEW_DIRECTORY")
 
 

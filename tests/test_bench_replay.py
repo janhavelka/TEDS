@@ -7,6 +7,7 @@ from fractions import Fraction
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -80,6 +81,24 @@ def encoded(value):
     return json.dumps(value, indent=1).encode() + b"\n"
 
 
+def frame_parts(sample):
+    observed = sample["capture"]
+    flag = "analog_continuous" if sample["fixture"]["case"] == 62 else "safe_return"
+    frame = dict(binding=observed["after"], reads=[r["physical"] for r in observed["passes"]],
+                 logical=sample["reference"]["logical"], **{flag: observed[flag]})
+    capture = dict(selection=observed["selection"], image_sha256=observed["image_sha256"],
+                   action="private-action", trace="private-trace")
+    context = dict(schema="teds-frame-1", fixture=sample["fixture"], capture=capture,
+                   reference=sample["reference"])
+    return context, frame
+
+
+def frame_input(context, frame):
+    raw = frame if isinstance(frame, bytes) else json.dumps(frame).encode() + b"\n"
+    capture = dict(context["capture"], frame_sha256=hashlib.sha256(raw).hexdigest())
+    return json.dumps(dict(context, capture=capture)).encode() + b"\n" + raw
+
+
 class Replay(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -105,14 +124,106 @@ class Replay(unittest.TestCase):
         observation = hil.observations(case, sample)
         return hil.compare(case, *observation, DECODER)
 
-    def reject(self, sample):
+    def reject(self, sample, action="compare"):
         data = encoded(sample) if isinstance(sample, dict) else sample
         case = sample["fixture"]["case"] if isinstance(sample, dict) else 62
-        code, result = hil.run(["compare", str(case), str(DECODER.parent), str(self.directory)],
+        code, result = hil.run([action, str(case), str(DECODER.parent), str(self.directory)],
                                io.BytesIO(data))
         self.assertEqual(code, 2, result)
         self.assertNotIn("receipt_sha256", result)
         self.assertFalse(list(self.directory.iterdir()))
+
+    def test_import_frame(self):
+        for case in (62, 64):
+            sample = packet(case, big=True)
+            context, frame = frame_parts(sample)
+            # Preserve a non-default key order and spacing at both size limits.
+            raw = json.dumps(frame, sort_keys=True).encode() + b"\n"
+            raw = b"{" + b" " * (4096 - len(raw)) + raw[1:]
+            data = frame_input(context, raw).rjust(32768)
+            result = self.cli("import-frame", case, data)
+            path = self.directory / f"case-{case}.json"
+            saved = path.read_bytes()
+            receipt = hashlib.sha256(saved).hexdigest()
+            self.assertEqual(result, dict(case=case, mode="offline", admitted=False, physical_evidence=False,
+                                          receipt_sha256=receipt, **self.compare(sample)))
+            record = json.loads(saved)
+            self.assertEqual(record["schema"], "teds-offline-frame-1")
+            self.assertEqual(base64.b64decode(record["original"]), data)
+            self.assertEqual(self.cli("verify", case, saved, 0, receipt), result)
+            self.cli("import-frame", case, data, 2)
+            self.assertEqual(path.read_bytes(), saved)
+            # A recomputed outer receipt cannot excuse a stale frame digest.
+            changed = data.replace(b'"reads": [', b'"reads":[')
+            self.assertNotEqual(data, changed)
+            altered = saved.replace(base64.b64encode(data), base64.b64encode(changed))
+            self.cli("verify", case, altered, 2, hashlib.sha256(altered).hexdigest())
+
+    def test_frame_limits_and_framing(self):
+        context, frame = frame_parts(packet())
+        raw = json.dumps(frame).encode() + b"\n"
+        data = frame_input(context, raw)
+        self.reject(data)
+        self.reject(encoded(packet()), "import-frame")
+        for wrong in (b"", raw[:-1], raw[:-2]+b"\n", raw+b"\n", raw+raw, raw[:-1]+b"\r\n",
+                      b"{" + b" " * (4097 - len(raw)) + raw[1:], b'{"reads":[],' + raw[1:],
+                      raw.replace(b"true", b"\ntrue"), raw.replace(b"true", b"\xff"), b"{}\n"):
+            self.reject(frame_input(context, wrong), "import-frame")
+        self.reject(data.rjust(32769), "import-frame")
+        self.reject(data.replace(b'"reads": ', b'"reads":  '), "import-frame")
+        self.cli("import-frame", 64, data, 2)
+        for case in (63, 65):
+            self.cli("import-frame", case, data, 3)
+
+    def test_frame_binding_and_provenance(self):
+        with patch.object(hil, "compare", side_effect=AssertionError("unexpected decode")):
+            for key, wrong in (("action", ""), ("trace", "../private"), ("grant", True),
+                               ("image_sha256", "unknown"), ("selection", None)):
+                context, frame = frame_parts(packet())
+                context["capture"][key] = wrong
+                self.reject(frame_input(context, frame), "import-frame")
+            for key in ("owner", "association", "board", "fixture", "edition", "driver", "reader_version"):
+                context, frame = frame_parts(packet())
+                context["capture"]["selection"][key] = "changed"
+                self.reject(frame_input(context, frame), "import-frame")
+            for key in fixture()["binding"]:
+                context, frame = frame_parts(packet())
+                old = frame["binding"][key]
+                frame["binding"][key] = old+1 if type(old) is int else "changed"
+                self.reject(frame_input(context, frame), "import-frame")
+            context, frame = frame_parts(packet())
+            frame["binding"]["port"] = True
+            self.reject(frame_input(context, frame), "import-frame")
+            context, frame = frame_parts(packet())
+            context["reference"]["association"] = "pair8"
+            self.reject(frame_input(context, frame), "import-frame")
+
+    def test_incomplete_or_corrupt_frame(self):
+        context, frame = frame_parts(packet())
+        first = frame["reads"][0]
+        for reads in (None, [], [first], [first]*3, [first[:-2]]*2, [first.upper()]*2, [first, "00"*128]):
+            self.reject(frame_input(context, dict(frame, reads=reads)), "import-frame")
+        for change in (dict(analog_continuous=False), dict(analog_continuous=1), dict(safe_return=True),
+                       dict(logical=frame["logical"][:-2]+"00"), dict(binding=None), dict(grant=True)):
+            self.reject(frame_input(context, dict(frame, **change)), "import-frame")
+        # Damage only the last checksum. A successful frame must never contain it.
+        bad = bytearray.fromhex(first)
+        bad[-32] ^= 1
+        self.reject(frame_input(context, dict(frame, reads=[bad.hex()]*2)), "import-frame")
+
+    def test_frame_negative_receipt(self):
+        for case, key in ((62, "logical"), (64, "physical")):
+            sample = packet(case)
+            context, frame = frame_parts(sample)
+            ref = sample["reference"]
+            ref[key] = ref[key][:-2]+"00"
+            data = frame_input(context, frame)
+            result = self.cli("import-frame", case, data, 4)
+            self.assertEqual(result["comparison"], key+"_mismatch")
+            self.assertNotIn("handoff", result)
+            saved = (self.directory / f"case-{case}.json").read_bytes()
+            self.assertEqual(base64.b64decode(json.loads(saved)["original"]), data)
+            self.assertEqual(self.cli("verify", case, saved, 4, result["receipt_sha256"]), result)
 
     def test_round_trip_evidence(self):
         for case in (62, 64):
@@ -279,14 +390,56 @@ class Replay(unittest.TestCase):
             self.reject(packet())
 
     def test_post_link_cleanup_failure(self):
-        with patch.object(Path, "unlink", side_effect=OSError("private")):
-            code, result = hil.run(["compare", "62", str(DECODER.parent), str(self.directory)],
-                                   io.BytesIO(encoded(packet())))
-        self.assertEqual(code, 5)
+        for case, error in ((62, OSError("private")), (64, KeyboardInterrupt)):
+            with patch.object(Path, "unlink", side_effect=error):
+                code, result = hil.run(["compare", str(case), str(DECODER.parent), str(self.directory)],
+                                       io.BytesIO(encoded(packet(case))))
+            self.assertEqual(code, 5)
+            self.assertIs(result["cleanup_pending"], True)
+            saved = (self.directory / f"case-{case}.json").read_bytes()
+            self.assertEqual(result["receipt_sha256"], hashlib.sha256(saved).hexdigest())
+            self.cli("verify", case, saved, 0, result["receipt_sha256"])
+
+    def test_interrupted_publication(self):
+        link = os.link
+        for action, data in (("compare", encoded(packet())), ("import-frame", frame_input(*frame_parts(packet())))):
+            for when in ("before", "after", "conflict"):
+                def interrupt(source, path):
+                    if when == "after":
+                        link(source, path)
+                    elif when == "conflict":
+                        path.write_bytes(source.read_bytes())
+                    raise KeyboardInterrupt
+
+                with self.subTest(action=action, when=when), tempfile.TemporaryDirectory() as output:
+                    with patch("os.link", side_effect=interrupt):
+                        code, result = hil.run([action, "62", str(DECODER.parent), output], io.BytesIO(data))
+                    self.assertEqual(code, 2)
+                    self.assertNotIn("handoff", result)
+                    path = Path(output) / "case-62.json"
+                    self.assertEqual(path.exists(), when != "before")
+                    if when == "after":
+                        saved = path.read_bytes()
+                        self.assertEqual(result["receipt_sha256"], hashlib.sha256(saved).hexdigest())
+                        self.cli("verify", 62, saved, 0, result["receipt_sha256"])
+                    else:
+                        self.assertNotIn("receipt_sha256", result)
+
+    def test_interrupted_link_and_failed_cleanup(self):
+        link = os.link
+
+        def interrupt(source, path):
+            link(source, path)
+            raise KeyboardInterrupt
+
+        args = ["import-frame", "62", str(DECODER.parent), str(self.directory)]
+        with patch("os.link", side_effect=interrupt), patch.object(Path, "unlink", side_effect=OSError):
+            code, result = hil.run(args, io.BytesIO(frame_input(*frame_parts(packet()))))
+        self.assertEqual(code, 2)
         self.assertIs(result["cleanup_pending"], True)
-        saved = (self.directory / "case-62.json").read_bytes()
-        self.assertEqual(result["receipt_sha256"], hashlib.sha256(saved).hexdigest())
-        self.cli("verify", 62, saved, 0, result["receipt_sha256"])
+        leftover, = self.directory.glob(".replay-*")
+        self.assertTrue(leftover.samefile(self.directory / "case-62.json"))
+        self.cli("verify", 62, leftover.read_bytes(), 0, result["receipt_sha256"])
 
     def test_interruption(self):
         for operation in ("os.fsync", "os.link"):
@@ -294,8 +447,10 @@ class Replay(unittest.TestCase):
                 self.reject(packet())
         with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("private", 5)):
             self.reject(packet())
-        with patch.object(hil, "digest", side_effect=["a"*64, "b"*64]):
-            self.reject(packet())
+        # Decoder then runner at entry and again after comparison.
+        for final in (["b", "a"], ["a", "b"]):
+            with patch.object(hil, "digest", side_effect=["a", "a", *final]):
+                self.reject(packet())
 
     def test_decoder_boundary(self):
         valid = packet()["reference"]["physical"].encode()
