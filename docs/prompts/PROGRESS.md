@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -498,6 +498,14 @@ report and rechecked the four affected claims. The 44 subjects,
 acceptance on the corrected commit. Remote CI is deferred to promptset
 end. Keep stages 40 and 78 blocked and release gates open.
 
+On 2026-12-30 [stage 67 acceptance](../reports/prompt_67.md#record-sizing-acceptance-phase-d-2026-12-30)
+confirmed 9/9 clean checks at `902b3100`, including 62 Release tests.
+Both independent reviews and the four local checks passed. The audit
+covers 44 subjects and excludes 35. The 320 handoffs cover 160 paired
+branches of Templates 29–39. Stages 40 and 78 remain blocked. Remote
+CI is deferred to promptset end. Release, hardware and product gates
+remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -771,6 +779,13 @@ verified internal access to the same 14 base publications. Rechecked
 the IEEE 1451.4-2004 printed headings for 6.2.2 p. 16 and 6.3.1 p. 18.
 Reproduced all 12 sizing records and the three-sensor chain. All 65
 driver files matched `3085b322`. No new rights, fixture scope or pin.
+
+On 2026-12-30 at `902b3100` the [acceptance review](../reports/prompt_67.md#record-sizing-review-phase-d)
+verified internal access to the same 14 base publications. Rechecked
+IEEE 1451.4-2004 sizing locators, including 6.2.2 p. 16 and 6.3.1
+p. 18. Reproduced all 12 sizing records and the three-sensor chain.
+All 65 driver files matched `3085b322`. No change to permissions,
+fixture scope or driver pin.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
