@@ -322,8 +322,9 @@ Over `c4ec789e` four fixed observation builds passed host tests. The
 ESP-IDF component and probe compiled, but the reviewed driver still
 fails at Transport.cpp:566. Changes over `42c0275d` added standalone
 frame import and exact preservation in private receipts. All 18 focused
-checks passed. Continue offline with whole-run verification against
-the original request. Target links and board owners remain open.
+checks passed. Over `ccd367f5`, whole-run verification passed 31 attended
+tests and the 18 focused checks. Continue with independent sensors on
+one simulated line. Target links and board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -472,6 +473,12 @@ rechecked internal IEEE 1451.4-2004 access at `42c0275d` for 5.1.2,
 and A.10. Corrections remain unverified. Reverified the `3085b322`
 export and the stage 15 worksheet. No new fixture, permission, reader
 or physical evidence.
+
+On 2026-12-29 [stage 78 rehearsal verification](../reports/prompt_78.md#rehearsal-verification)
+rechecked internal access at `ccd367f5` to the same IEEE 1451.4-2004
+locators, driver export and stage 15 worksheet. Corrections remain
+unverified. No new permission, fixture, tag, independent reader or
+hardware evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

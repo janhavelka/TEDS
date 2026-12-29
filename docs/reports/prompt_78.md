@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | 42c0275d1c65950ea0918f661553076024f38793 |
+| Revision | ccd367f531daf981ba9bff4fc6caa8d6832845c4 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,13 +12,65 @@
 
 ## Evidence
 
+### Rehearsal verification
+
+Phase b, 2026-12-29. Focused checks passed on the working changes over
+the revision above, synchronized at 03:05:05. Wrapper receipt
+`20261229-030328-native-50544` passed eight checks including 52 native
+tests on the previous frame import edits over `42c0275d` only. New
+wrapper checks and synchronization are pending. The [ESP provider
+failure](#fixed-observation-builds) remains open.
+
+[D102](../decisions.md) binds a version 2 simulation summary and its
+case files to a fresh run ID. [verify-run](../../examples/onewire-bench/README.md#verify-a-rehearsal)
+in [hil.py](../../scripts/hil.py) checks the original bounded request,
+separate summary digest, runner, fake observer and decoder. It rebuilds
+the expected context and compares every recorded frame with the selected
+memory and reader reference. It checks case order, stop conditions, exact
+file set, results and handoffs. Only the decoder runs during verification.
+Earlier summaries require their original runner and individual receipts.
+Consistent refusal, interruption or comparison failure retains its exit
+code. Check the original console output for summary publication errors.
+The verification cannot establish approval, physical observation or
+reader independence.
+
+Rechecked [39](prompt_39.md), the [40](prompt_40.md) ordinary read path
+and [15](prompt_15.md) worksheet and decode handoffs below. No change
+to these inputs. Verified all 65 provider export files against the pin,
+its profiles, read interface and unchanged failing expression. No local
+release tag at the pin. Reopened IEEE 1451.4-2004 internally with
+PyMuPDF 1.27.2.2 at the [frame import locators](#saved-frame-import).
+Corrections remain unverified. No new board or fixture input.
+
+Reused the provider-enabled Release build B, [flags](#focused-checks)
+and [frame import commands](#saved-frame-import) plus
+`python -B tests/test_hil.py`.
+
+- PASS 18/18 CTest including the provider, ordinary region, four fixed
+  host configurations, route and link checks. PASS 6/6 CLI, 20/20 replay,
+  31/31 [attended and verification tests](../../tests/test_bench_attended.py)
+  and 414 independent worksheet combinations plus limits and invalid cases.
+  Ran the documented two-case simulation and verified it with standard
+  input redirected to the null device.
+  Both comparisons matched, 65 and 63 stayed blocked and all three
+  evidence files remained byte-identical.
+- Rejected mixed runs even with the same request, forged verdicts with
+  recomputed receipts, changed selections, references and simulated bytes,
+  changed builds, invalid stop sequences, misplaced or missing files and
+  changes during decoding. Invalid verification returned no case details.
+  Confirmed skipped cases, negative comparisons and stopped runs separately.
+- PASS the same three distribution commands as frame import. All 124
+  members and rejection checks passed for the host, PlatformIO and
+  ESP-IDF component archives. The isolated PlatformIO native client ran.
+  No new target attempt on the unchanged driver.
+
 ### Saved frame import
 
 Phase b, 2026-12-29. Focused checks passed on the working changes over
-the revision above, synchronized at 02:51:15. Receipt
+`42c0275d1c65950ea0918f661553076024f38793`, synchronized at 02:51:15. Receipt
 `20261229-025019-native-3064` passed eight wrapper checks including
-52 native tests on the previous changes over `c4ec789e` only. New
-wrapper checks and synchronization are pending. The [ESP provider
+52 native tests on the previous changes over `c4ec789e` only. See
+[rehearsal verification](#rehearsal-verification) for the next receipt. The [ESP provider
 failure](#fixed-observation-builds) still keeps the overall checks at FAIL.
 
 [D101](../decisions.md) adds [import-frame](../../examples/onewire-bench/README.md#import-a-saved-frame)
@@ -397,12 +449,26 @@ Reproduced and documented that an additional cleanup failure before
 publication can leave private temporary bytes without a flag or receipt.
 Full phase c review and phase d acceptance are outstanding.
 
+Reread [78](../prompts/78_bench-runner.md) against the changes over
+`ccd367f5`. Parallel independent reviews covered request and frame
+provenance, consumer behavior and run history. Reproduced rejection of
+interrupts between marking a refusal or expiry and leaving the loop.
+Also reproduced acceptance of a reported input failure before any hold
+or observation. The verifier now accepts those interruptions, requires
+a preceding attempt for other failures and withholds case results on
+impossible outcomes. Traced both interruptions again and retested the invalid
+history. Isolated the changed request tests to one case. A fresh reviewer
+confirmed the repairs with either case selected first. No earlier physical
+or interoperability evidence affected. Full c review and d acceptance remain open.
+
 ## Next action
 
-Continue phase b with offline verification of a whole fake run against
-the original request, summary receipt and individual frame receipts.
-Reject mixed requests, missing cases and altered verdicts without
-repeating observations. Keep interrupted and skipped cases explicit.
+Continue phase b with independent sensors on one simulated line.
+The [owner fixture](../../tests/test_bench_observation.cpp) currently
+uses the second responder only for presence on disconnect. Exercise
+alternating targeted observations with distinct images, repeated Basic
+identity and separate owner grants. Check exact ROM selection in traces
+and reject crossed evidence. Keep these records separate from case 65.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.

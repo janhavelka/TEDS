@@ -2,6 +2,7 @@
 """Attended runner on the pinned provider's fake bus only."""
 import base64
 from contextlib import redirect_stderr
+import copy
 import hashlib
 import io
 import json
@@ -18,6 +19,10 @@ from test_bench_replay import SCRIPT, encoded, hil, packet
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def canonical(record):
+    return (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
 
 def example(build):
@@ -52,6 +57,8 @@ class Attended(unittest.TestCase):
         return messages
 
     def summary(self, result, statuses):
+        self.assertEqual(result["schema"], "teds-fake-run-2")
+        self.assertRegex(result["run_id"], "^[a-f0-9]{32}$")
         self.assertEqual([x["case"] for x in result["cases"]], [62, 64, 65, 63])
         self.assertEqual([x["status"] for x in result["cases"]], statuses + ["blocked", "blocked"])
         self.assertIs(result["admitted"], False)
@@ -99,7 +106,7 @@ class Attended(unittest.TestCase):
             self.assertEqual(capture["frame_sha256"], sha(raw))
             self.assertEqual(capture["image_sha256"], self.request["observer_sha256"])
             self.assertEqual(capture["action"], result["request_sha256"])
-            self.assertEqual(capture["trace"], "simulated")
+            self.assertEqual(capture["trace"], "simulated-" + result["run_id"])
             self.assertEqual(json.loads(raw)["reads"], [self.request[str(case)]["memory"]] * 2)
             self.assertEqual(row["comparison"], "match")
             self.assertEqual("handoff" in row, case == 62)
@@ -131,6 +138,224 @@ class Attended(unittest.TestCase):
     def allow(prompt):
         return (prompt["respond"] + "\r\n").encode()
 
+    def verify(self, receipt, code=2, verified=False):
+        args = ["verify-run", str(BUILD), str(self.source), str(self.output), receipt]
+        with patch.object(hil, "ask_fake", side_effect=AssertionError("unexpected hold")), \
+                patch.object(hil, "fake_frame", side_effect=AssertionError("repeated observation")), \
+                patch.object(hil, "publish", side_effect=AssertionError("unexpected publication")):
+            status, details = hil.run(args, None)
+        self.assertEqual(status, code, details)
+        self.assertIs(details["run_verified"], verified, details)
+        if not verified:
+            self.assertEqual(set(details), {"error", "run_verified"})
+        return details
+
+    def verify_result(self, result):
+        details = self.verify(result["run_sha256"], result["observation_exit"], True)
+        self.assertEqual(details, dict(result, run_verified=True))
+
+    def test_verify_cli(self):
+        result = self.simulate(self.allow, 0)
+        before = {p.name: p.read_bytes() for p in self.output.iterdir()}
+        cmd = [sys.executable, "-B", str(SCRIPT), "verify-run", str(BUILD), str(self.source),
+               str(self.output), result["run_sha256"]]
+        for expected in (0, 2):
+            proc = subprocess.run(cmd, input=b"", capture_output=True, timeout=15)
+            self.assertEqual(proc.returncode, expected, proc.stderr)
+            self.assertFalse(proc.stderr)
+            self.assertNotIn(b"private", proc.stdout)
+            self.assertNotIn(b"approve", proc.stdout)
+            report = json.loads(proc.stdout)
+            self.assertIs(report["physical_evidence"], False)
+            self.assertIs(report["admitted"], False)
+            self.assertIs(report["run_verified"], expected == 0)
+            if expected == 0:
+                self.assertEqual(report, dict(result, run_verified=True))
+            else:
+                self.assertNotIn("cases", report)
+            cmd[-1] = "0"*64
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.output.iterdir()})
+
+    def test_verify_summary(self):
+        self.simulate(self.allow, 0)
+        path = self.output / "run.json"
+        original = json.loads(path.read_bytes())
+        rows = original["cases"]
+        for key, wrong in (("schema", "teds-fake-run-1"), ("mode", "live"), ("admitted", True),
+                           ("physical_evidence", 0), ("runner_sha256", "0"*64), ("run_id", "a"*32),
+                           ("observer_sha256", ""), ("decoder_sha256", ""), ("request_sha256", ""),
+                           ("cases", rows[:-1]), ("cases", rows[::-1]), ("cases", rows+[rows[-1]]),
+                           ("cases", None), ("observation_exit", False), ("observation_exit", 4),
+                           ("stopped", "interrupted"), ("grant", "private"), ("evidence_incomplete", True)):
+            data = canonical(dict(original, **{key: wrong}))
+            path.write_bytes(data)
+            self.verify(sha(data))
+        for index, key, wrong in ((0, "receipt_sha256", rows[1]["receipt_sha256"]),
+                                  (0, "comparison", "fields_mismatch"), (0, "handoff", None),
+                                  (1, "handoff", rows[0]["handoff"]), (1, "status", "skipped"),
+                                  (2, "status", "recorded"), (3, "reason", "private")):
+            forged = copy.deepcopy(original)
+            forged["cases"][index][key] = wrong
+            data = canonical(forged)
+            path.write_bytes(data)
+            self.verify(sha(data))
+        for bad in (b"", b"[]", b" "*8193, canonical(original)[:-1], b'{"admitted":false,'+canonical(original)[1:]):
+            path.write_bytes(bad)
+            self.verify(sha(bad))
+
+    def test_verify_missing_or_unexpected_files(self):
+        self.request["62"] = None
+        result = self.simulate(self.allow, 0)
+        self.verify_result(result)
+        receipt = result["run_sha256"]
+        for name in ("case-62.json", "case-63.json", "case-65.json", "case-99.json", ".replay-leftover"):
+            extra = self.output / name
+            extra.write_bytes(b"private")
+            self.verify(receipt)
+            extra.unlink()
+        path = self.output / "case-64.json"
+        saved = path.read_bytes()
+        for bad in (saved[:-1], saved+b" ", b"x"*49153):
+            path.write_bytes(bad)
+            self.verify(receipt)
+        path.unlink()
+        self.verify(receipt)
+        path.mkdir()
+        self.verify(receipt)
+
+    def test_verify_repeated_request(self):
+        first = self.simulate(self.allow, 0)
+        previous = (self.output / "case-62.json").read_bytes()
+        self.output = self.root / "next"
+        self.args[-1] = str(self.output)
+        second = self.simulate(self.allow, 0)
+        self.assertNotEqual(first["run_id"], second["run_id"])
+        self.assertEqual(first["request_sha256"], second["request_sha256"])
+        self.verify(first["run_sha256"])
+        self.verify_result(second)
+        (self.output / "case-62.json").write_bytes(previous)
+        self.verify(second["run_sha256"])
+        # Replace even the receipt in the new summary with the old case's receipt.
+        path = self.output / "run.json"
+        summary = json.loads(path.read_bytes())
+        summary["cases"][0] = first["cases"][0]
+        data = canonical(summary)
+        path.write_bytes(data)
+        self.verify(sha(data))
+
+    def test_verify_request_binding(self):
+        self.request["64"] = None
+        result = self.simulate(self.allow, 0)
+        path = self.output / "run.json"
+        report = json.loads(path.read_bytes())
+        self.source.write_bytes(self.source.read_bytes()+b" ")
+        self.verify(result["run_sha256"])
+        # Recompute outer receipts to isolate checks against the request.
+        case = self.output / "case-62.json"
+        record = json.loads(case.read_bytes())
+        context, raw = base64.b64decode(record["original"]).split(b"\n", 1)
+        for field in ("fixture", "reference", "memory"):
+            request = copy.deepcopy(self.request)
+            item = request["62"]
+            if field == "fixture":
+                item["fixture"]["owner"] = "different"
+            elif field == "reference":
+                item["reference"]["bridge"]["location"] += 1
+            else:
+                item["memory"] = "00"*128
+            data = encoded(request)
+            self.source.write_bytes(data)
+            forged = context.replace(result["request_sha256"].encode(), sha(data).encode())
+            record["original"] = base64.b64encode(forged+b"\n"+raw).decode()
+            case.write_bytes(canonical(record))
+            report["request_sha256"] = sha(data)
+            report["cases"][0]["receipt_sha256"] = sha(case.read_bytes())
+            path.write_bytes(canonical(report))
+            self.verify(sha(path.read_bytes()))
+
+    def test_verify_rechecks_inputs(self):
+        result = self.simulate(self.allow, 0)
+        compare = hil.compare
+        for path in (self.source, self.output / "run.json", self.output / "case-62.json"):
+            saved = path.read_bytes()
+
+            def change(case, *args):
+                verdict = compare(case, *args)
+                if case == 64:
+                    path.write_bytes(b"changed")
+                return verdict
+
+            with patch.object(hil, "compare", side_effect=change):
+                self.verify(result["run_sha256"])
+            path.write_bytes(saved)
+        with patch.object(hil, "compare", side_effect=KeyboardInterrupt):
+            self.verify(result["run_sha256"])
+        digest = hil.digest
+        observer = hil.executable(BUILD, "teds_bench_observation")
+        for target in (observer, hil.executable(BUILD, "teds_bench_decode"), SCRIPT):
+            with patch.object(hil, "digest", side_effect=lambda p: "0"*64 if p == target else digest(p)), \
+                    patch("subprocess.run", side_effect=AssertionError("changed build")):
+                self.verify(result["run_sha256"])
+        self.verify_result(result)
+
+    def test_verify_forged_verdict(self):
+        self.request["64"] = None
+        self.request["62"]["reference"]["bridge"]["location"] = 123
+        self.simulate(self.allow, 4)
+        path = self.output / "run.json"
+        case = self.output / "case-62.json"
+        report = json.loads(path.read_bytes())
+        record = json.loads(case.read_bytes())
+        forged = dict(comparison="match", handoff=hil.handoff(1))
+        record["result"] = forged
+        case.write_bytes(canonical(record))
+        report["cases"][0].update(forged, receipt_sha256=sha(case.read_bytes()))
+        report["observation_exit"] = 0
+        path.write_bytes(canonical(report))
+        with patch.object(hil, "compare", wraps=hil.compare) as compare:
+            self.verify(sha(path.read_bytes()))
+            compare.assert_called_once()
+
+    def test_verify_stop_order(self):
+        self.simulate(lambda p: b"\n", 3)
+        path = self.output / "run.json"
+        summary = json.loads(path.read_bytes())
+        for change in (dict(status="declined"), dict(status="expired"),
+                       dict(status="stopped", during="held"), dict(status="skipped")):
+            summary["cases"][1] = dict(case=64, **change)
+            path.write_bytes(canonical(summary))
+            self.verify(sha(path.read_bytes()))
+
+    def test_verify_interrupt_between_steps(self):
+        self.simulate(lambda p: b"\n", 3)
+        path = self.output / "run.json"
+        report = json.loads(path.read_bytes())
+        report["observation_exit"] = 2
+        for status in ("not_started", "declined", "expired"):
+            report["cases"][0]["status"] = status
+            for reason in ("interrupted", "input, observation or evidence failure"):
+                report["stopped"] = reason
+                data = canonical(report)
+                path.write_bytes(data)
+                self.verify(sha(data), 2, reason == "interrupted")
+
+    def test_verify_cleanup_stop(self):
+        unlink = Path.unlink
+
+        def cleanup(path):
+            if not (self.output / "run.json").exists():
+                raise OSError("private")
+            unlink(path)
+
+        with patch.object(Path, "unlink", cleanup):
+            result = self.simulate(self.allow, 5)
+        self.assertIs(result["cases"][0]["cleanup_pending"], True)
+        self.verify(result["run_sha256"])
+        leftover, = self.output.glob(".replay-*")
+        self.assertTrue(leftover.samefile(self.output / "case-62.json"))
+        leftover.unlink()
+        self.verify_result(result)
+
     def test_no_grant(self):
         with patch("subprocess.run", side_effect=AssertionError("unexpected process")):
             for i, answer in enumerate((b"", b"yes\n", b"approve 62 old\n", b"X"*64)):
@@ -149,6 +374,7 @@ class Attended(unittest.TestCase):
 
         result = self.simulate(repeat, 3)
         self.summary(result, ["recorded", "declined"])
+        self.verify_result(result)
         self.assertFalse((self.output / "case-64.json").exists())
         self.args[-1] = str(self.root / "next")
         self.output = Path(self.args[-1])
@@ -158,7 +384,9 @@ class Attended(unittest.TestCase):
     def test_expired(self):
         with patch("time.monotonic", side_effect=[2, 122]), \
                 patch("subprocess.run", side_effect=AssertionError("expired grant")):
-            self.summary(self.simulate(self.allow, 3), ["expired", "not_started"])
+            result = self.simulate(self.allow, 3)
+            self.summary(result, ["expired", "not_started"])
+            self.verify_result(result)
 
     def test_skipped(self):
         self.request["62"] = None
@@ -181,6 +409,7 @@ class Attended(unittest.TestCase):
 
         result = self.simulate(lose, 2)
         self.summary(result, ["unavailable", "stopped"])
+        self.verify(result["run_sha256"])
         self.assertIn("stopped", result)
         self.assertEqual(result["cases"][1]["during"], "held")
         self.assertFalse((self.output / "case-64.json").exists())
@@ -238,6 +467,7 @@ class Attended(unittest.TestCase):
         with patch("os.link", side_effect=interrupt):
             result = self.simulate(self.allow, 2)
         self.summary(result, ["unconfirmed", "not_started"])
+        self.verify(result["run_sha256"])
         self.assertNotIn("receipt_sha256", result["cases"][0])
         self.assertNotIn("handoff", result["cases"][0])
 
@@ -252,6 +482,7 @@ class Attended(unittest.TestCase):
         with patch("os.link", side_effect=interrupt):
             result = self.simulate(self.allow, 2)
         self.summary(result, ["recorded", "not_started"])
+        self.verify_result(result)
         self.assertEqual(result["stopped"], "interrupted")
         self.assertEqual(result["cases"][0]["receipt_sha256"], sha((self.output / "case-62.json").read_bytes()))
 
@@ -306,6 +537,7 @@ class Attended(unittest.TestCase):
 
         result = self.simulate(cancel, 2)
         self.summary(result, ["recorded", "stopped"])
+        self.verify_result(result)
         self.assertEqual(result["stopped"], "interrupted")
         self.assertEqual(result["cases"][0]["receipt_sha256"], sha((self.output / "case-62.json").read_bytes()))
 
@@ -351,6 +583,7 @@ class Attended(unittest.TestCase):
         result = self.simulate(self.allow, 4)
         self.summary(result, ["recorded", "not_started"])
         self.assertEqual(result["cases"][0]["comparison"], "fields_mismatch")
+        self.verify_result(result)
         self.assertNotIn("handoff", result["cases"][0])
 
     def test_summary_failure(self):

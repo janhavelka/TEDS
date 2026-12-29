@@ -328,12 +328,12 @@ No application register, multi-node or maintenance action is available.
    challenge stops the run. The runner waits for input and checks the
    120-second limit again before starting the fake reader. This exercise
    accepts test input and cannot authenticate a person or grant live access.
-3. Keep the final JSON from standard output separately. Check `run_sha256`
-   against the exact bytes of `D/run/run.json` and verify each recorded
-   case using its receipt and the [replay command](#compare-a-replay).
-   Case files contain the [original frame](#import-a-saved-frame) and a
-   generated context with the request digest as `action` and `simulated`
-   as `trace`. Keep the request separately. No response is stored.
+3. Keep the final JSON from standard output separately. Use its
+   `run_sha256` to [verify the run](#verify-a-rehearsal). Case files
+   contain the [original frame](#import-a-saved-frame) and a generated
+   context. The request digest is the `action`. The `trace` is
+   `simulated-` followed by the fresh 32-digit hexadecimal `run_id`.
+   Keep the request separately. No response is stored.
 
 The runner creates D/run once. A zero exit covers selected simulations
 only. Inspect all four rows for comparisons, skipped, blocked or unstarted
@@ -349,3 +349,37 @@ the runner could not establish. On either condition, a missing summary
 or `summary_unconfirmed`, preserve available receipts and reconcile the
 directory manually. Follow the [private evidence](#private-evidence)
 cleanup guidance even if no receipt was returned. No action is retried.
+
+## Verify a rehearsal
+
+Use the exact original request, the trusted build directory B and the
+same runner. Replace RUN_SHA256 with the separately retained receipt.
+
+~~~sh
+python scripts/hil.py verify-run B D/request.json D/run RUN_SHA256
+~~~
+
+This command reads the observer binary for its digest and invokes only
+the native decoder. It never prompts for approval, repeats observations
+or writes evidence. Keep the files stable during verification. Use
+regular files and a dedicated run directory without symbolic links.
+The directory must contain only `run.json` (up to 8192 bytes) and one
+`case-N.json` (up to 49152 bytes) per recorded case. Reconcile any
+leftover private files before checking the whole run.
+
+The verifier checks the `teds-fake-run-2` summary against the request,
+builds, case order and stop conditions. It checks each original frame
+against its run ID, selection, simulated memory and reader reference,
+then recomputes the verdict and any decode handoff. The run ID separates
+repeated rehearsals of identical requests. Earlier summaries lack this
+binding. For those, use the original runner and [individual case
+receipts](#compare-a-replay).
+
+On consistent evidence, `run_verified=true` and the command returns the
+saved `observation_exit`. This includes stopped runs, refusals, comparison
+failures and cleanup problems. Check the original standard output
+separately for errors saving the summary itself. Missing, changed,
+unconfirmed or extra files fail verification with exit 2,
+`run_verified=false` and no case results. A receipt can check recorded
+bytes and their consistency. It cannot authenticate the producer, confirm
+operator actions or establish physical evidence.
