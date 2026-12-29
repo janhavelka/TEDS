@@ -1,0 +1,350 @@
+{
+  "edition": "Ieee1451_4_2004",
+  "producer": "TEDS record sizing worksheet v1",
+  "license": "MIT",
+  "directions": [
+    "encode",
+    "decode"
+  ],
+  "bridge_fixture": "bridge-33-v1.json",
+  "physical_code": 4,
+  "bridge_code": 2,
+  "extension_fixture": "extensions-user-data-v1.json",
+  "profile": "Whole1451_4",
+  "origin": 0,
+  "application_register": false,
+  "records": [
+    {
+      "name": "low",
+      "precision": 0,
+      "extensions": "",
+      "trims": [],
+      "text": "",
+      "section_ends": [
+        275
+      ],
+      "bits": 278,
+      "short_bits": 277,
+      "logical_bytes": 35,
+      "minimum_pages": 2,
+      "minimum_physical_bytes": 64,
+      "pages": 4,
+      "payload_bytes": 124,
+      "image_bytes": 128,
+      "fill_bits": 714,
+      "spare_bytes_bits": [
+        89,
+        2
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44a04f7d8a3600c4c030a6622088d1160038",
+      "checksums_hex": "41e10000",
+      "image_sha256": "624f30df50fa9af2e5b4bacdfbdbe41ab47b5fff541d9620ae6cba22253d8cf3"
+    },
+    {
+      "name": "medium",
+      "precision": 1,
+      "extensions": "",
+      "trims": [],
+      "text": "",
+      "section_ends": [
+        291
+      ],
+      "bits": 294,
+      "short_bits": 293,
+      "logical_bytes": 37,
+      "minimum_pages": 2,
+      "minimum_physical_bytes": 64,
+      "pages": 16,
+      "payload_bytes": 496,
+      "image_bytes": 512,
+      "fill_bits": 3674,
+      "spare_bytes_bits": [
+        459,
+        2
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d1160038",
+      "checksums_hex": "c4390000000000000000000000000000",
+      "image_sha256": "3350a5b9e7e4ee2cad4ea5302f1f8ebef1d44297829a7b646e598e00e81e8d06"
+    },
+    {
+      "name": "high",
+      "precision": 2,
+      "extensions": "",
+      "trims": [],
+      "text": "",
+      "section_ends": [
+        317
+      ],
+      "bits": 320,
+      "short_bits": 319,
+      "logical_bytes": 40,
+      "minimum_pages": 2,
+      "minimum_physical_bytes": 64,
+      "pages": 4,
+      "payload_bytes": 124,
+      "image_bytes": 128,
+      "fill_bits": 672,
+      "spare_bytes_bits": [
+        84,
+        0
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a4402000000060000ec28da001003c3988a8120465b00e0",
+      "checksums_hex": "c8f90000",
+      "image_sha256": "ada48d874ad98597f0dbfdbc1e17261cc293c3dd35124b569949c92be56bfa12"
+    },
+    {
+      "name": "two_below",
+      "precision": 1,
+      "extensions": "BAU",
+      "trims": [
+        7,
+        14,
+        0
+      ],
+      "text": "A\u0000ZAAAAAAAAA",
+      "section_ends": [
+        291,
+        324,
+        339,
+        408
+      ],
+      "bits": 495,
+      "short_bits": 494,
+      "logical_bytes": 62,
+      "minimum_pages": 2,
+      "minimum_physical_bytes": 64,
+      "pages": 2,
+      "payload_bytes": 62,
+      "image_bytes": 64,
+      "fill_bits": 1,
+      "spare_bytes_bits": [
+        0,
+        1
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d11600301cf29e97efd4fff76cee00007c0e0f02b4c16030180c068341",
+      "checksums_hex": "c45d",
+      "image_sha256": "88e39d0ed2f0db625a0f1020fc7fde20623f6cbda9176f94bf86bc63ad1375b2"
+    },
+    {
+      "name": "two_exact",
+      "precision": 2,
+      "extensions": "U",
+      "trims": [],
+      "text": "AAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        317,
+        374
+      ],
+      "bits": 496,
+      "short_bits": 495,
+      "logical_bytes": 62,
+      "minimum_pages": 2,
+      "minimum_physical_bytes": 64,
+      "pages": 2,
+      "payload_bytes": 62,
+      "image_bytes": 64,
+      "fill_bits": 0,
+      "spare_bytes_bits": [
+        0,
+        0
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a4402000000060000ec28da001003c3988a8120465b0040ffdfb3b90300c083c16030180c0683c16030180c0683",
+      "checksums_hex": "c80d",
+      "image_sha256": "62e2dffe13a2c590ebc7f8601225bd132522eef7b0e89cb8df052511e0d90854"
+    },
+    {
+      "name": "two_above",
+      "precision": 1,
+      "extensions": "",
+      "trims": [],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        291
+      ],
+      "bits": 497,
+      "short_bits": 496,
+      "logical_bytes": 63,
+      "minimum_pages": 3,
+      "minimum_physical_bytes": 96,
+      "pages": 3,
+      "payload_bytes": 93,
+      "image_bytes": 96,
+      "fill_bits": 247,
+      "spare_bytes_bits": [
+        30,
+        7
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d116007830180c0683c16030180c0683c16030180c0683c16030180c0601",
+      "checksums_hex": "c4a5ff",
+      "image_sha256": "94a5b1174905ac03fb096b2ebcac1a5449b019453b83e64197ffcabf273fdc3d"
+    },
+    {
+      "name": "four_below",
+      "precision": 1,
+      "extensions": "BAU",
+      "trims": [
+        7
+      ],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        291,
+        324,
+        339,
+        400
+      ],
+      "bits": 991,
+      "short_bits": 990,
+      "logical_bytes": 124,
+      "minimum_pages": 4,
+      "minimum_physical_bytes": 128,
+      "pages": 4,
+      "payload_bytes": 124,
+      "image_bytes": 128,
+      "fill_bits": 1,
+      "spare_bytes_bits": [
+        0,
+        1
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d11600301cf29e97efd4fff76cee0000740f0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c068341",
+      "checksums_hex": "c4c0b43e",
+      "image_sha256": "07b2601b765411329d1d9c110d52e33a3d63840121e6f4c2a599e388c334a70a"
+    },
+    {
+      "name": "four_exact",
+      "precision": 2,
+      "extensions": "",
+      "trims": [],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        317
+      ],
+      "bits": 992,
+      "short_bits": 991,
+      "logical_bytes": 124,
+      "minimum_pages": 4,
+      "minimum_physical_bytes": 128,
+      "pages": 4,
+      "payload_bytes": 124,
+      "image_bytes": 128,
+      "fill_bits": 0,
+      "spare_bytes_bits": [
+        0,
+        0
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a4402000000060000ec28da001003c3988a8120465b00e0c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683",
+      "checksums_hex": "c83e6073",
+      "image_sha256": "3a4d80fa0d53d290c81ee2762eac29d6d057019c94267deb906f074ffc8a34fd"
+    },
+    {
+      "name": "four_above",
+      "precision": 0,
+      "extensions": "BAU",
+      "trims": [
+        7,
+        14
+      ],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        275,
+        308,
+        323,
+        388
+      ],
+      "bits": 993,
+      "short_bits": 992,
+      "logical_bytes": 125,
+      "minimum_pages": 5,
+      "minimum_physical_bytes": 160,
+      "pages": 5,
+      "payload_bytes": 155,
+      "image_bytes": 160,
+      "fill_bits": 247,
+      "spare_bytes_bits": [
+        30,
+        7
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44a04f7d8a3600c4c030a6622088d11600301cf29e97efd4fff76cee000078fe6030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0601",
+      "checksums_hex": "41e2b7deff",
+      "image_sha256": "ed6d17e4be7ddfb5580761a5d995b201395f4c6a5e1708e3bd0c09a2b78c7bd1"
+    },
+    {
+      "name": "sixteen_below",
+      "precision": 0,
+      "extensions": "",
+      "trims": [],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        275
+      ],
+      "bits": 3967,
+      "short_bits": 3966,
+      "logical_bytes": 496,
+      "minimum_pages": 16,
+      "minimum_physical_bytes": 512,
+      "pages": 16,
+      "payload_bytes": 496,
+      "image_bytes": 512,
+      "fill_bits": 1,
+      "spare_bytes_bits": [
+        0,
+        1
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44a04f7d8a3600c4c030a6622088d116007830180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c068341",
+      "checksums_hex": "41096073b7de64b4be6073b7de64b43e",
+      "image_sha256": "58be180b6b993366eea69ba10cf03cf03b9875fa14ffcb140aa6baf6caad0bfc"
+    },
+    {
+      "name": "sixteen_exact",
+      "precision": 2,
+      "extensions": "A",
+      "trims": [],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        317,
+        332
+      ],
+      "bits": 3968,
+      "short_bits": 3967,
+      "logical_bytes": 496,
+      "minimum_pages": 16,
+      "minimum_physical_bytes": 512,
+      "pages": 16,
+      "payload_bytes": 496,
+      "image_bytes": 512,
+      "fill_bits": 0,
+      "spare_bytes_bits": [
+        0,
+        0
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a4402000000060000ec28da001003c3988a8120465b0020dff96030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683",
+      "checksums_hex": "c8a8b7de64b4be6073b7de64b4be6073",
+      "image_sha256": "e4d6985a30ea5383634a54ed4ab0777f1ccee9864f15fa02688228e56dc6dd67"
+    },
+    {
+      "name": "sixteen_above",
+      "precision": 1,
+      "extensions": "",
+      "trims": [],
+      "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "section_ends": [
+        291
+      ],
+      "bits": 3969,
+      "short_bits": 3968,
+      "logical_bytes": 497,
+      "minimum_pages": 17,
+      "minimum_physical_bytes": 544,
+      "pages": 17,
+      "payload_bytes": 527,
+      "image_bytes": 544,
+      "fill_bits": 247,
+      "spare_bytes_bits": [
+        30,
+        7
+      ],
+      "logical_hex": "d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d116007830180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0683c16030180c0601",
+      "checksums_hex": "c4a564b4be6073b7de64b4be6073b7deff",
+      "image_sha256": "a6b8f83c9d07f1c45e815ca1f0adeeb90532588a97a88b93f22ac6cdf7e688ce"
+    }
+  ]
+}
