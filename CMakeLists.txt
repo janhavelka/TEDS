@@ -84,6 +84,8 @@ endif()
 if(NOT CMAKE_CROSSCOMPILING AND (TEDS_BUILD_EXAMPLES OR TEDS_BUILD_TESTS))
     add_executable(teds_inspect examples/host/inspect.cpp examples/host/RawFile.cpp)
     target_link_libraries(teds_inspect PRIVATE TEDS::teds)
+    add_executable(teds_bench_decode examples/onewire-bench/Decode.cpp)
+    target_link_libraries(teds_bench_decode PRIVATE TEDS::teds)
     add_executable(teds_port examples/port/local.cpp examples/port/Owner.cpp)
     target_link_libraries(teds_port PRIVATE TEDS::teds)
     add_executable(teds_remote examples/port/remote.cpp)
@@ -173,6 +175,13 @@ if(TEDS_BUILD_TESTS)
         find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
         add_test(NAME teds_hil COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_hil.py")
+        add_test(NAME teds_bench_replay COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_replay.py" "$<TARGET_FILE:teds_bench_decode>")
+        if(TARGET teds_bench_observation)
+            add_test(NAME teds_bench_route COMMAND "${Python3_EXECUTABLE}" -B
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_route.py"
+                "$<TARGET_FILE:teds_bench_observation>" "$<TARGET_FILE_DIR:teds_bench_decode>")
+        endif()
         if(TARGET teds_bench_observation AND CMAKE_INTERPROCEDURAL_OPTIMIZATION AND CMAKE_NM)
             add_test(NAME teds_bench_link COMMAND "${Python3_EXECUTABLE}" -B
                 "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_bench_link.py"

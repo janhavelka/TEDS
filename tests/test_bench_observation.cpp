@@ -3,6 +3,11 @@
 #include "FakeBus.h"
 #include "TestLine.h"
 #include <cstdio>
+#include <cstring>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 
 namespace {
 namespace ow = onewireeeprom;
@@ -216,9 +221,57 @@ void invalid(Setup setup, bool big) {
         CHECK(f.available && !f.entries && !f.fake.trace.total);
     }
 }
+// Test-only pipe. Feed the independent worksheet image to fake silicon
+// and return only bytes observed by the real reader under this binding.
+void hex(teds::Bytes bytes) {
+    for (std::size_t i = 0; i < bytes.size; ++i) std::printf("%02x", unsigned(bytes.data[i]));
+}
+
+int stream(const char* number, const char* profile) {
+#ifdef _WIN32
+    if (_setmode(_fileno(stdin), _O_BINARY) < 0) return 2;
+#endif
+    const auto setup = !std::strcmp(number, "62") ? Setup::SeparateLineBridge :
+                       !std::strcmp(number, "64") ? Setup::ConstantCurrent : Setup::Unknown;
+    const bool big = !std::strcmp(profile, "Ds24b33");
+    if (setup == Setup::Unknown || (!big && std::strcmp(profile, "Ds2431A2Plus"))) return 2;
+    Fixture f(setup, big, Fault::None);
+    const auto& t = f.request.target;
+    const auto size = t.pages.size;
+    if (std::fread(f.data, 1, size, stdin) != size || std::getchar() != EOF || std::ferror(stdin)) return 2;
+    const auto out = f.run();
+    if (failures || out.status != ReadStatus::Ok || !out.raw || !out.raw->source.matches(t) ||
+        !f.live.matches(t) || out.confirmed != true || f.passes != 2 || f.finishes != 1 ||
+        !out.mapping || out.mapping->status != teds::Status::Ok) return 1;
+    for (const auto& pass : out.trace.last) {
+        if (!pass || !pass->status().ok() || pass->origin != ow::ReadOrigin::Targeted ||
+            pass->source.rom != t.rom || pass->result.validPrefix != size ||
+            !pass->result.transfer.cleanup || !pass->result.transfer.cleanup->ok()) return 1;
+    }
+    // Both passes and the final check used the same target under the lease.
+    std::printf("{\"binding\":{\"port\":%llu,\"route\":%llu,\"epoch\":%llu,\"chip\":%llu,"
+                "\"connection\":%llu,\"configuration\":%llu,\"content\":%llu,"
+                "\"profile\":\"%s\",\"bytes\":%zu,\"address\":%zu,\"rom\":\"",
+                static_cast<unsigned long long>(t.port), static_cast<unsigned long long>(t.route),
+                static_cast<unsigned long long>(t.epoch), static_cast<unsigned long long>(t.chip),
+                static_cast<unsigned long long>(t.connection), static_cast<unsigned long long>(t.configuration),
+                static_cast<unsigned long long>(t.content), profile, size, t.pages.address);
+    hex({t.rom.data(), t.rom.size()});
+    std::printf("\"},\"%s\":true,\"reads\":[\"", f.request.setup == Setup::SeparateLineBridge ?
+                "analog_continuous" : "safe_return");
+    hex(out.raw->bytes);
+    std::printf("\",\"");
+    hex({f.scratch.second.data(), size});
+    std::printf("\"],\"logical\":\"");
+    hex(out.logical);
+    std::puts("\"}");
+    return std::fflush(stdout) == 0 && !std::ferror(stdout) ? 0 : 1;
+}
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 3) return stream(argv[1], argv[2]);
+    if (argc != 1) return 2;
     for (auto setup : {Setup::SeparateLineBridge, Setup::ConstantCurrent}) {
         for (bool big : {false, true}) {
             invalid(setup, big);

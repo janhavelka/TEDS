@@ -75,6 +75,7 @@
       "examples/host/calibration.cpp",
       "examples/host/polynomial.cpp",
       "examples/host/frequency.cpp",
+      "examples/onewire-bench/Decode.cpp",
       "examples/onewire-bench/Observation.cpp",
       "examples/onewire-bench/Observation.h",
       "examples/onewire-bench/README.md",

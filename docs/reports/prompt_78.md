@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | 2f3709d2945439cb6f2db5bb93d3ebf191a3b775 |
+| Revision | c5cd7de9a50022ebd9e2575159bee8c0a9220036 |
 | Outputs | `bench-runner` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -12,20 +12,78 @@
 
 ## Evidence
 
-### Phase b, 2026-12-29
+### Offline replay
 
-Passing results cover the offline plan, declaration checks and ordinary
-capture rehearsal in the working changes over the synchronized base
-above. The runner has no live backend. No board, physical observation,
-reader exchange or template result enters a campaign report.
+Phase b, 2026-12-29. Focused results cover working changes over the
+synchronized revision above. The previous checkpoint reached that
+revision on main at 02:07:54. Wrapper receipt
+`20261229-020654-native-67900` passed eight checks including 51 native
+tests on the previous changes over `2f3709d2` only.
+
+[D098](../decisions.md) adds [compare and verify](../../examples/onewire-bench/README.md#compare-a-replay)
+to the offline CLI. Both require the fixture, two complete released reads,
+the final binding and confirmation, and a separately attributed reference.
+The [native helper](../../examples/onewire-bench/Decode.cpp) calls the core
+page mapper and, only for 62, the Template 33 decoder. Compare the entire
+ordinary image including trailing bytes, all logical bytes and every
+selected bridge field. Class 1 keeps the content opaque. Preserve negative
+comparisons and original private bytes in a create-once file. Verify
+against a separate digest and repeat the computation with the same build.
+Reader independence, attribution, image provenance and physical association
+cannot be established by this import. No result admits a live action.
+
+Rechecked the pinned driver profiles and read support, the ordinary
+adapter and the stage 40 target failure. Reopened IEEE 1451.4-2004
+internally with PyMuPDF 1.27.2.2 for 5.1.1–2, 6.2.2, 6.3.1, 6.5, 7.4.5
+and 8.1.2.1–2. Checked Table A.10 (pp. 153–154) and A.5 (pp. 215–223)
+for the bridge fields and scales. Corrections remain unverified. Compared
+the codec, worksheet and checker with [15](prompt_15.md) at the producer
+revision below. The files and worksheet digest match. Only these decode
+branches are exercised. No new independent fixture or reader evidence.
+
+~~~template-handoffs
+[
+  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
+]
+~~~
+
+Configured a fresh B using the [recipe](../../examples/onewire-bench/README.md#rehearse-an-ordinary-read),
+the same verified provider export, tools and additional C++ flags under
+[focused checks](#focused-checks).
+
+~~~sh
+cmake --build B --parallel 5 --target teds_bench_decode teds_bench_observation teds_onewire_read teds_region_tests
+ctest --test-dir B --output-on-failure --no-tests=error -R '^teds_(hil|onewire_read|region|bench_observation|onewire_provider|bench_link|bench_replay|bench_route)$'
+python -B tests/check_bridge_vectors.py
+python -B tests/test_bench_replay.py B/teds_bench_decode.exe -v
+~~~
+
+- PASS 8/8 CTest including the five example checks and optimized link
+  inspection. The [route test](../../tests/test_bench_route.py) feeds a
+  synthetic image through the pinned driver and fake bus into comparison
+  and checks the receipt for cases 62 and 64 on both supported profiles.
+  Short, oversized and corrupt inputs yield no successful driver frame.
+- PASS 414 worksheet combinations plus boundary and invalid cases.
+  [Replay tests](../../tests/test_bench_replay.py) passed 13/13, including
+  18 bridge layouts, 46 measurand selections, repeated and swapped
+  identities, cancellation, stale bindings, page and field differences,
+  redaction, tampering, duplicate publication and interrupted writes.
+- PASS synthetic CLI compare and verify using byte streams. Both package
+  manifests passed `validate_exports` with 122 proposed paths each.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "bae128c8131a0b5358f3710fba212d55809063c76d50642ebf9ae56951e4b70b"}
+  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "58c0f36eaa1f60a1beaa75139ec2977b85534a0264716c2520c6180587aba088"}
 }
 ~~~
 
 ### Source checks
+
+Initial phase b checkpoint, 2026-12-29. These source and focused checks
+cover the offline plan, declarations and ordinary capture rehearsal over
+`2f3709d2945439cb6f2db5bb93d3ebf191a3b775`.
 
 [39](prompt_39.md) at `d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972`
 is the sole prerequisite. Compared Region.cpp, Region.h, RegionOwner.h
@@ -35,8 +93,8 @@ selection required. The [ordinary reader](prompt_40.md) and its test
 match `ea347de`. The stage 40 regression still uses the [stage 15](prompt_15.md)
 precision-1 Template 33 decode at `f019370f63e6f15aa50d5c725ae58e992cfd3c76`.
 The worksheet and generator match. `python -B tests/check_bridge_vectors.py`
-passed all 414 combinations, limits and negative cases. No new bench
-decode handoff.
+passed all 414 combinations, limits and negative cases. The initial
+rehearsal produced no bench decode handoff.
 
 Reopened IEEE 1451.4-2004 internally with PyMuPDF 1.27.2.2. Checked
 5.1.2, 6.2.2 and 6.3.1 for whole ordinary memory and register separation.
@@ -66,7 +124,7 @@ No target retest on this unchanged pin.
 
 Used Python 3.12.10, CMake 4.0.1, Ninja and MinGW GCC 15.1.0.
 Reproduce with the [example recipe](../../examples/onewire-bench/README.md)
-and an absolute provider export P. That recipe passed 3/3 in a fresh
+and an absolute provider export P. The original recipe passed 3/3 in a fresh
 directory. Its JSON example passed preflight without admission. For
 the broader check add the following flags to the configure command.
 
@@ -130,15 +188,21 @@ traffic, mandatory cleanup and withheld results. A fresh independent
 inspection confirmed the guard. All focused results above include the
 repairs. Full phase c review remains pending.
 
+Two parallel read-only reviews of the replay and decoder found lost
+integer-form negative zero, a match on two incomplete field sets and
+loss of the receipt when temporary cleanup failed after publication.
+Reproduced all three. Preserve signed zero, require both field sets in
+full and return the receipt with exit 5 on that cleanup failure. Added
+regressions. Two fresh parallel reviews checked the repairs and the
+fake-bus route with no outstanding findings in this slice.
+
 ## Next action
 
-Continue phase b with bounded capture and independent-reader import,
-immutable per-case evidence, association and raw, logical and decoded
-comparisons. Exercise swapped and repeated identities, missing or reordered
-regions and exact template handoffs. Connect attended holds to a fake
-transport before any live implementation. The fixture declaration and
-C++ rehearsal currently run separately. No production authorization
-mechanism, board configurations, qualified firmware or live access.
+Continue phase b with attended holds on fakes, one-use action approvals
+and run summaries. Only the test route joins driver and replay. Complete
+board configurations and capture protocols, multi-node association,
+missing or reordered regions and generation checks as inputs permit.
+No production authorization mechanism, qualified firmware or live access.
 
 Stage 40 still needs a compatible reviewed driver for ESP. Case 65
 needs 37, 68 and driver-multi. Registers require 36, 72 and driver-register.

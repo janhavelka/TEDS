@@ -8,7 +8,9 @@ All notable changes are documented here. The format follows
 
 Added offline campaign planning and fixture checks in the source checkout.
 The [read-only rehearsal](examples/onewire-bench/README.md) exercises the
-ordinary reader on a simulated bus. Live operations remain disabled.
+ordinary reader on a simulated bus. Offline replay compares whole memory,
+logical bytes and selected Template 33 fields against a supplied reference.
+Live operations remain disabled.
 
 Added a [thermistor example](examples/README.md#thermistor) and
 measure, encode and decode calls for IEEE 1451.4-2004 Template 38.

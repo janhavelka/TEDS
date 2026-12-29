@@ -314,7 +314,10 @@ qualification remain open.
 
 On 2026-12-29 [stage 78](../reports/prompt_78.md) began with the offline
 plan, fixture checks and ordinary reads on the provider's fake bus over
-`2f3709d2`. Continue with capture import, comparisons and evidence.
+`2f3709d2`. Working changes over `c5cd7de9` added bounded replay of cases
+62 and 64, private case receipts and Template 33 decode comparison for
+62. All eight focused tests passed. Continue with fake attended holds,
+board configurations and remaining adapter coverage.
 Attended access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -436,6 +439,12 @@ On 2026-12-29 [stage 78](../reports/prompt_78.md#source-checks) rechecked
 internal access to IEEE 1451.4-2004 clauses 5.1.2, 6.2.2, 6.3.1 and 8.1–8.5,
 Figures 10–14 and Tables 17–20. Reverified the 65-file driver export at
 `3085b322` and eight host checks. No change to rights or fixture scope.
+
+On 2026-12-29 [stage 78 replay](../reports/prompt_78.md#offline-replay)
+reopened IEEE 1451.4-2004 internally at `c5cd7de9` for 5.1.1–2, 6.2.2,
+6.3.1, 6.5, 7.4.5, 8.1.2.1–2, Table A.10 and A.5. Rechecked the
+existing stage 15 worksheet and driver profiles. Corrections remain
+unverified. No new rights, independent reader, fixture or board evidence.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 
