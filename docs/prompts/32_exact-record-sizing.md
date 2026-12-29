@@ -35,6 +35,14 @@ Keep disputed fields pending until confirmed.
 
 ## Complete implementation work
 
+- Extend `scripts/check_budgets.py` to check all 16 sensor rows in
+  [the memory budget](../teds-memory-budget.md). Keep the 12 tutorial
+  checks. Parse the labelled IDs 26, 28, 29 and 43 even when
+  `public_summary_max_bits` is absent. Check their Annex A table and
+  extent against the catalogue. Use `annex_a_max_bits` plus 69 framing
+  bits, round up to whole bytes and subtract that size from 124 and
+  496 usable bytes respectively. Preserve the tutorial's missing values
+  and the 355-bit maximum for template 28 (TEDS-D026).
 - Select a verified sensor encode [handoff](HANDOFFS.md#template-evidence) and
   reproduce its independent fixtures. Record the encode row for each branch
   actually sized. A calibration alone cannot size a sensor record. Add extension
@@ -73,6 +81,14 @@ Keep disputed fields pending until confirmed.
   independently of the catalogue audit in stage 30.
 
 ## Verification and exit criteria
+
+Add automated budget-checker regressions using temporary copies or
+in-memory inputs. The unchanged tables must pass, including template 28
+at 424 bits, 53 bytes and 71 / 443 free bytes. For each of the four
+labelled rows, change the bit total, rounded size and each device's free
+byte count separately. Require each change to fail for that template.
+Reject missing and duplicate rows. Keep these checks independent of
+codec availability and run them with the repository checks.
 
 Compare independent calculations and actual output for the selected sensor at exact fit,
 one bit short, page crossings and size limits. Exercise 128-byte and 512-byte examples
