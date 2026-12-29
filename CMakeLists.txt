@@ -393,6 +393,15 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_runtime_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_runtime_tests PRIVATE TEDS::teds)
         add_test(NAME teds_runtime_binding COMMAND teds_runtime_tests)
+        set(extension_vectors "${CMAKE_CURRENT_BINARY_DIR}/extension_vectors.inc")
+        add_custom_command(OUTPUT "${extension_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/extension_vectors.py"
+                    "${extension_vectors}"
+            DEPENDS tests/extension_vectors.py tests/fixtures/extensions-user-data-v1.json VERBATIM)
+        add_executable(teds_extension_tests tests/test_extensions.cpp "${extension_vectors}")
+        target_include_directories(teds_extension_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_extension_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_extensions COMMAND teds_extension_tests)
         add_test(NAME teds_basic_vectors COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_basic_vectors.py")
         add_test(NAME teds_tdl COMMAND "${Python3_EXECUTABLE}" -B

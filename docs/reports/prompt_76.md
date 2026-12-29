@@ -13,9 +13,14 @@
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_runtime_binding.cpp", "sha256": "672b0a5115f5458483eaae7b48018293a117457399e2f525c8afc6819f28f738"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_runtime_binding.cpp", "sha256": "dc800486ab86e05fc8b9d3b6e59b9ada7dc040b6eb5171519884d778a8f35cd7"}
 }
 ~~~
+
+On 2026-12-29 [stage 31](prompt_31.md) supplied the test definitions'
+revision and digest pins to the existing bound caller. Its original
+cases and assertions passed over `b55c4ab5`. The updated digest
+identifies this caller. The acceptance revision is unchanged.
 
 ### Enumeration retest on 2026-12-26
 

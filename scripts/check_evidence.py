@@ -533,6 +533,19 @@ def review_digests(root, docs, handoffs):
                 pin(vector["fixture"], ("tests/fixtures/",))
                 pin("tests/fixtures/selector-binding-v1.json", ("tests/fixtures/",))
                 pin("tests/runtime_vectors.py", ("tests/",))
+            elif cid == "extensions-1451-4":
+                require(status == "regression" and branch == "association" and direction == "decode-encode"
+                        and role == "codec" and vector["kind"] == "synthetic"
+                        and vector["test"] == item["test"] == "tests/test_extensions.cpp"
+                        and vector["fixture"] == "tests/fixtures/extensions-user-data-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/extensions-user-data-v1.md"
+                        and item["status"] == "implemented_primitive"
+                        and item["implementation"] == coverage["runtime-binding-1451-4"]["implementation"]
+                        + ["src/Voltage30.cpp", "src/Voltage30.h", "include/TEDS/Voltage30.h",
+                           "src/SensorFields.h", "src/SensorRecord.h"],
+                        f"wrong extension inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+                pin("tests/extension_vectors.py", ("tests/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

@@ -98,6 +98,11 @@ constexpr Descriptor definitions[]{
     {1, {edition, 0, 30}, Origin::Reviewed, 1, {digest, 32}, {prefix, 4}, {types, 6}, {units, 2}, 8}
 };
 constexpr Catalogue table{definitions, 3};
+constexpr runtime::Pin pins[]{
+    {{edition, 1234, 19}, 5, 1, {digest, 32}},
+    {{edition, 4321, 19}, 6, 1, {digest, 32}},
+    {{edition, 0, 30}, 8, 1, {digest, 32}}
+};
 
 struct Results {
     DecodedSection sections[4]{};
@@ -180,7 +185,7 @@ void read(const Case& test, bool high) {
         auto image = guarded(test.image, limit, high);
         const auto original = image;
         const Bits input{{image.data(), image.size()}, limit};
-        const runtime::Record record{edition, table, input, limits};
+        const runtime::Record record{edition, table, input, limits, {{pins, 3}}};
         const auto status = limit < required ? Status::Truncated : test.status;
         const auto problem = limit < required ?
             std::upper_bound(test.offsets, test.offsets + test.spans, limit)[-1] : test.problem;
@@ -275,7 +280,7 @@ struct Write {
         const auto saved = output;
         const auto result = runtime::encode(edition, table, identity, {requests, test.count},
             {bodies, test.count}, {test.text, test.length}, budget, work,
-            {scratch.data(), scratch.size()}, {output.data(), output.size()}, bits);
+            {scratch.data(), scratch.size()}, {output.data(), output.size()}, bits, {{pins, 3}});
         CHECK(result.status == status);
         CHECK(output == (status == Status::Ok ? guarded(test.image, bits, high) : saved));
         return result;
@@ -303,7 +308,8 @@ void specialStarts() {
 
 void unknown(const Case& test) {
     // Drop the isolated IEEE prefix definition. Its body extent is unknown.
-    const runtime::Record record{edition, {definitions, 2}, {{test.image.data(), 18}, test.bits}, limits};
+    const runtime::Record record{edition, {definitions, 2}, {{test.image.data(), 18}, test.bits},
+                                 limits, {{pins, 2}}};
     Code codes[11]{};
     Workspace work{{codes, 11}, 14};
     Results r;
@@ -319,7 +325,8 @@ void resources() {
     const auto& pair = cases[2];
     limit = pair.bits;
     Image image = pair.image;
-    const runtime::Record record{edition, table, {{image.data(), image.size()}, limit}, {3, 11}};
+    const runtime::Record record{edition, table, {{image.data(), image.size()}, limit},
+                                 {3, 11}, {{pins, 3}}};
     Code codes[11]{};
     const Workspace work{{codes, 11}, 21};
     const auto size = runtime::measure(record, work);
@@ -332,6 +339,7 @@ void resources() {
     firstOnly.allowed = [](std::size_t position) noexcept { return position == 0; };
     auto restricted = record;
     restricted.table = {&firstOnly, 1};
+    restricted.extensions.pins.size = 1;
     for (bool partial : {false, true}) {
         const auto order = r.run(restricted, work, exact, partial);
         CHECK(order.status == Status::Malformed && order.bitOffset == 92);
@@ -342,7 +350,7 @@ void resources() {
     const auto original = sequence.output;
     const auto denied = runtime::encode(edition, restricted.table, basic, {sequence.requests, 2},
         {sequence.bodies, 2}, {}, record.limits, work, {sequence.scratch.data(), 18},
-        {sequence.output.data(), 18}, limit);
+        {sequence.output.data(), 18}, limit, restricted.extensions);
     CHECK(denied.status == Status::Malformed && denied.bitOffset == 92 && sequence.output == original);
     for (unsigned budget = 0; budget < 7; ++budget) {
         auto space = exact;
@@ -421,7 +429,9 @@ void enumeration() {
     auto type = runtime::type({Kind::Enumeration, 2});
     const Descriptor def{1, {edition, 17, 5}, Origin::Reviewed, 1, {digest, 32},
                          {&field, 1}, {&type, 1}, {units, 1}, 3};
-    const runtime::Record record{edition, {&def, 1}, {{image.data(), image.size()}, limit}, {2, 7}};
+    const runtime::Pin pin{{edition, 17, 5}, 3, 1, {digest, 32}};
+    const runtime::Record record{edition, {&def, 1}, {{image.data(), image.size()}, limit},
+                                 {2, 7}, {{&pin, 1}}};
     Code code{};
     const Workspace work{{&code, 1}, 1};
     const selectors::Request header{1, 17, 5};
@@ -442,7 +452,7 @@ void enumeration() {
             const auto prior = output;
             const auto result = runtime::encode(edition, record.table, {17, 0, 1, 0, 0},
                 {&header, 1}, {&body, 1}, {}, record.limits, work, {scratch.data(), scratch.size()},
-                {output.data(), output.size()}, limit);
+                {output.data(), output.size()}, limit, record.extensions);
             if (request == Request::Unsigned && n < 4) {
                 CHECK(result.status == Status::OutOfRange && result.bitOffset == 69 && result.index == 0);
                 CHECK(output == prior);
@@ -495,7 +505,8 @@ void validation() {
     CHECK(runtime::measure(record, work).result.status == Status::Malformed);
     changed[10] = fields[10];
     changed[3].maximum = 2;
-    const runtime::Record capped{edition, record.table, {{cases[2].image.data(), 18}, 121}, limits};
+    const runtime::Record capped{edition, record.table, {{cases[2].image.data(), 18}, 121},
+                                 limits, {{pins, 1}}};
     const auto count = r.run(capped, {{codes, 11}, 21}, r.slots(), false);
     CHECK(count.status == Status::Malformed && count.index == 2 && count.bitOffset == 73);
 
@@ -513,7 +524,7 @@ void validation() {
     const Buffer scratch{writer.scratch.data(), writer.scratch.size()};
     auto reject = [&](Buffer stage, Buffer destination) {
         const auto result = runtime::encode(edition, table, basic, {writer.requests, 1},
-            {writer.bodies, 1}, {}, limits, work, stage, destination, limit);
+            {writer.bodies, 1}, {}, limits, work, stage, destination, limit, {{pins, 3}});
         CHECK(result.status == Status::InvalidArgument);
     };
     reject(out, out);

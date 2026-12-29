@@ -168,6 +168,12 @@ The [section](prompt_12.md) and [descriptor](prompt_13.md) tests are
 unchanged. No alternative prerequisite or template handoff applies.
 The original revisions remain attached to the original results.
 
+On 2026-12-29 [stage 31](prompt_31.md) added matching pins to the
+mixed and runtime callers over `b55c4ab5`. The identity, scalar,
+selector, runtime and mixed checks passed with the original assertions.
+Refreshed the [76](prompt_76.md) reference and traversal test digest.
+The earlier audit covers only its original scope and revision.
+
 ~~~audit-scope
 {
   "subjects": {
@@ -178,13 +184,13 @@ The original revisions remain attached to the original results.
     "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
     "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "aeb4b1be6595f12e1e658331da93717c8530b83a1affbb422167523c78e0d7f2"},
     "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
-    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "628417554557fb39882de99764f7db008dccc0b54514f3b956f05c594fa5387f"}
+    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "030432640b467042811a95d6b80ef99a0fcffca051642c4d48bd2b63771c6990"}
   },
   "checks": {
     "identity": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "d50f2cd17f58b3bd5dd7f4575f72e8876451e8141e4324bac3b2981042367f34"},
     "scalars": {"result": "PASS", "path": "tests/test_scalar_binding.cpp", "sha256": "3a1608b1c7adfd61c93b97baa1e87a24cb8f4f18905f72a774e691fcce86f0e6"},
     "selectors": {"result": "PASS", "path": "tests/test_selector_binding.cpp", "sha256": "1fa53a84bc630df9c97a38abd27a5f70dce9dda199b18739a582795c7e0250f2"},
-    "traversal": {"result": "PASS", "path": "tests/test_mixed_audit.cpp", "sha256": "bbbae5b7b0adbfa3bedd650014b2db8321499104a66667392c24811686892fc1"}
+    "traversal": {"result": "PASS", "path": "tests/test_mixed_audit.cpp", "sha256": "333676a0eeab22c1a313fb7c6f249bd1d7b5ffcd88688f023df38e32744274e8"}
   },
   "exclusions": [],
   "gaps": [

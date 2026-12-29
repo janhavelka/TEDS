@@ -208,7 +208,7 @@ prefix reader uses no callbacks and cannot authorize that handoff.
 `walk.result` reports status even before the loop starts. For a truncated
 ordinary Basic within the backing bytes, `tail` points to the first
 incomplete field. For example, at 63 bits the serial number is incomplete
-and `tail` is 40. A special start publishes `first` and sets `tail` to 14.
+and `tail` is 40. An unresolved special start publishes `first` and sets `tail` to 14.
 Otherwise `first` becomes available with the complete ordinary Basic.
 
 On each call use fresh callback state. The order check must work without
@@ -218,7 +218,7 @@ selector but establishes no property validity. Without a proven extent
 or ID width the loop stops before the unknown bits. On a forbidden repeat
 or a body failure, `tail` points back to the rejected descriptor. The
 diagnostic still identifies the failing field. Keep the whole original
-image. Only after a complete ordinary Basic does `walk.last.next`
+image. After a complete ordinary Basic or explicit user slice start, `walk.last.next`
 identify the first bit the loop did not consume.
 
 `selectors::decode` publishes a framing summary only on a complete pass.
@@ -298,8 +298,8 @@ array bodies retain source order. A unit reference resolves within one
 template. The portable definitions above are independent of this tree.
 The [host compiler](tdl.md#compiling-isolated-user-bodies) emits selected
 Descriptor v1 tables for isolated user bodies. The generic caller supplies
-the user key and framing. Both full-record operations reject a catalogue
-with owner 16382. Keep unassociated user nodes opaque (D027, D089).
+the user key and framing. These isolated files lack the reviewed user
+validation field required for [record use](#extension-definitions).
 
 ### Bound records
 
@@ -365,6 +365,43 @@ On a static link without section elimination, selecting the generic
 traversal can also pull in the IEEE selector, identity and scalar rules.
 The public prefix path needs none of those operations. Check the actual
 map when budgeting a client.
+
+### Extension definitions
+
+For manufacturer, user or later registered definitions supply
+`runtime::Extensions` in the record and as the last encode argument.
+Supply one independent `Pin` per selected catalogue row in the same
+order, including any IEEE rows. Only a table confined to owner zero
+and IDs 25–43 can omit pins. The key and ID width must agree before
+traversal. After lookup the runtime compares revision and all 32 digest
+bytes. Stale rows stop as unsupported. Duplicate keys, conflicting widths
+and invalid metadata fail setup. Keep pins, descriptions, associations
+and source bytes immutable and disjoint from all writable buffers.
+
+For owner 16382, name the validation field and checked file sum in the
+pin. The supported form is a mandatory root ID property of type
+32-bit UnInt. The unused all-ones value cannot identify a file.
+Supply a `UserAssociation` with the exact key, expected code and Basic
+tuple. Without a match, keep the user ID unread. A different ID of
+the same width cannot borrow the association. A wrong stored or
+requested code fails with `ChecksumMismatch` at that field, including
+for retained writes. On inspection the entire section remains raw.
+
+Normally request selector 2 with owner 16382. Set `atStart` only for
+an explicitly identified slice with external Basic and an ID beginning
+at bit 14. Use the same first request on write and supply the matching
+Basic separately. Only the owner precedes this ID. On read the root
+stays null. A later selector 1 uses the external manufacturer. This
+slice says nothing about physical node order or Basic placement.
+
+For a manufacturer whose body cannot be interpreted, a separate
+`Framing` row can supply the owner width and an independently reviewed
+fixed body extent for one key. Omit the extent to stop after the ID.
+Limit the framing table to 256 unique rows, disjoint from definitions.
+With a proven extent, `Stop::Opaque` has a null definition and no fields.
+Completion then describes traversal only. Fresh writes reject opaque
+bodies. Export `DecodedResult::image` directly to keep every byte and
+the original bit limit. See the [worksheet caller](../tests/test_extensions.cpp).
 
 ### Definition and resource limits
 

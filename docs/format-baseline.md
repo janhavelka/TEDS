@@ -100,8 +100,10 @@ implements the ordinary sequence in both directions. The [worksheet](reports/inp
 uses mock body definitions and manufacturer widths. The separate
 [runtime worksheet](reports/inputs/runtime-binding-v1.md) checks field
 traversal, rollback and occurrence boundaries against independent bytes.
-Actual private
-definitions and user validation remain open. A standalone Basic identity
+The [extension worksheet](reports/inputs/extensions-user-data-v1.md)
+exercises pinned manufacturer definitions and an explicit user code
+in synthetic records. Production files and actual node placement remain
+open. A standalone Basic identity
 can be read independently. An ordinary sequence needs at least one
 template before closure (5.2, A.2, D077).
 

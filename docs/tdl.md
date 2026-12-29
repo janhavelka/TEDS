@@ -198,6 +198,7 @@ The [worksheet caller](../tests/test_tdl_compiler.cpp) adds one bit
 after the image for the required End transition. Keep that test bit
 outside the body limit when calling keyed `descriptor::encode`.
 
-A full IEEE record cannot use this catalogue.
-The TDL file sum supplies no user association (D027). No production
+These six definitions have no reviewed validation property for
+[record traversal](architecture.md#extension-definitions).
+The TDL file sum alone supplies no user association (D027). No production
 registry, parser or generated table is linked by default.

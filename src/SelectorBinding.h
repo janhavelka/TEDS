@@ -29,6 +29,11 @@ struct Rules {
     void (*accept)(void*, Header, sections::Section) noexcept{}; // Body or Opaque only
     sections::BodyResult (*write)(void*, Buffer, std::size_t validBits, descriptor::Key,
                                   std::size_t start, std::size_t occurrence) noexcept{};
+    // Only the runtime can establish a reviewed user width and associated
+    // Basic. A special slice starts with the owner in place of selector 2.
+    const BasicRaw* userBasic{};
+    unsigned userWidth{};
+    bool userStart{};
 };
 
 enum class Reason {
@@ -37,9 +42,9 @@ enum class Reason {
 };
 struct Inspection {
     BasicSelector first{}; // valid for Special or a complete ordinary Basic
-    BasicIdentity basic{}; // available after a complete ordinary Basic
-    // result always reports status. Only a complete ordinary Basic starts
-    // the walk and makes last meaningful. Count includes a successful End.
+    BasicIdentity basic{}; // available after a complete ordinary Basic only
+    // A complete ordinary Basic or explicit user slice starts the walk.
+    // Count includes a successful End.
     sections::Inspection walk{};
     Header last{}; // only complete fields of the current attempt
     Reason reason{Reason::Basic}; // field or decision at the stop

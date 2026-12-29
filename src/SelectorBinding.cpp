@@ -11,8 +11,16 @@ constexpr auto supported = Edition::Ieee1451_4_2004;
 constexpr auto absent = CodecResult::absent;
 constexpr unsigned asciiBits = 7;
 
+bool associated(Rules rules, BasicRaw basic) noexcept {
+    const auto* a = rules.userBasic;
+    return a && a->manufacturerId == basic.manufacturerId && a->modelNumber == basic.modelNumber &&
+           a->versionLetterCode == basic.versionLetterCode && a->versionNumber == basic.versionNumber &&
+           a->serialNumber == basic.serialNumber;
+}
+
 unsigned idWidth(Rules rules, unsigned selector, std::uint16_t owner) noexcept {
     if (selector == 0) return 8;
+    if (owner == 16382 && selector == 2) return rules.userWidth;
     bool ordinary{};
     if (isOrdinaryManufacturerId(supported, owner, ordinary) != Status::Ok ||
         !ordinary || !rules.width) return 0;
@@ -95,14 +103,16 @@ struct Reader {
 
     Status dispatch(sections::Framing& cursor, sections::Transition& step) noexcept {
         auto& header = out.last;
-        std::uint64_t code{};
-        auto status = field(cursor, out.reason, 2, code);
+        // The first user slice has a 14-bit owner but no preceding selector.
+        std::uint64_t code = 2;
+        auto status = rules.userStart && !occurrence ? Status::Ok : field(cursor, out.reason, 2, code);
         if (status != Status::Ok) return status;
         header.selector = static_cast<unsigned>(code);
         if (code == 3) return finish(cursor, step);
 
         std::uint16_t owner = 0;
-        if (code == 1) owner = out.basic.raw.manufacturerId;
+        if (code == 1) owner = rules.userStart ? rules.userBasic->manufacturerId
+                                               : out.basic.raw.manufacturerId;
         if (code == 2) {
             status = field(cursor, Reason::Owner, detail::selectorBits, code);
             if (status != Status::Ok) return status;
@@ -201,7 +211,10 @@ struct Writer {
                         std::size_t occurrence) noexcept {
         if (request.selector > 2 || (request.selector == 0 && request.owner != 0) ||
             (request.selector == 1 && request.owner != basic)) return fail(Status::Malformed);
-        auto result = put(2, request.selector);
+        const bool start = rules.userStart && !occurrence;
+        if (start && (request.selector != 2 || request.owner != 16382))
+            return fail(Status::Malformed);
+        auto result = start ? CodecResult{Status::Ok} : put(2, request.selector);
         if (result.status != Status::Ok) return result;
         if (request.selector == 2) {
             result = put(detail::selectorBits, request.owner);
@@ -265,6 +278,7 @@ Inspection inspect(Edition edition, Bits input, sections::Limits limits, Rules r
     Inspection out{};
     auto& result = out.walk.result;
     result = decodeBasicIdentity(edition, input, out.basic);
+    std::size_t start = detail::basicBits;
     if (result.status != Status::Ok) {
         if (result.status == Status::Malformed || result.status == Status::UnsupportedContent) {
             (void)inspectBasicSelector(edition, input, out.first);
@@ -273,12 +287,19 @@ Inspection inspect(Edition edition, Bits input, sections::Limits limits, Rules r
         } else if (result.bitOffset != absent) {
             out.tail = result.bitOffset;
         }
-        return out;
+        if (out.first.layout != BasicLayout::UserDefined || !rules.userStart ||
+            !rules.userBasic || !rules.userWidth) return out;
+        start = 0;
+        out.reason = Reason::Owner;
+    } else {
+        out.first = {out.basic.raw.manufacturerId, BasicLayout::Ordinary};
+        out.reason = input.validBits == detail::basicBits ? Reason::BasicOnly : Reason::Descriptor;
+        if (rules.userStart || !associated(rules, out.basic.raw)) rules.userWidth = 0;
+        rules.userStart = false;
     }
-    out.first = {out.basic.raw.manufacturerId, BasicLayout::Ordinary};
-    out.reason = input.validBits == detail::basicBits ? Reason::BasicOnly : Reason::Descriptor;
     Reader reader{input, rules, out};
-    out.walk = sections::inspect(input, detail::basicBits, limits,
+    if (rules.userStart) reader.index = 0;
+    out.walk = sections::inspect(input, start, limits,
                                  {1, dispatch, readBody, accept}, &reader);
     out.tail = out.walk.last.next;
     if (result.status != Status::Ok) {
@@ -310,16 +331,24 @@ CodecResult encode(Edition edition, BasicRaw basic, descriptor::Span<const Reque
     constexpr auto maxSize = std::numeric_limits<std::size_t>::max();
     if (requests.size > maxSize / sizeof(Request) || text.size > maxSize / sizeof(*text.data))
         return {Status::OutOfRange};
-    if (validBits < detail::basicBits || (validBits - 1) / 8 >= scratch.size ||
+    if (validBits < (rules.userStart ? detail::selectorBits : detail::basicBits) ||
+        (validBits - 1) / 8 >= scratch.size ||
         (validBits - 1) / 8 >= output.size) return {Status::BufferTooSmall};
     if (!disjoint(scratch, output.data, output.size) ||
         !disjoint(scratch, requests.data, requests.size) || !disjoint(scratch, text.data, text.size) ||
         !disjoint(output, requests.data, requests.size) || !disjoint(output, text.data, text.size))
         return {Status::InvalidArgument};
 
-    auto result = encodeBasicIdentity(edition, basic, scratch, validBits);
-    if (result.status != Status::Ok) return result;
+    if (!associated(rules, basic)) rules.userWidth = 0;
     Writer writer{scratch, validBits, limits};
+    CodecResult result{};
+    if (rules.userStart) {
+        if (!rules.userWidth) return {Status::UnsupportedContent, detail::selectorBits, 1};
+        writer.position = writer.index = 0;
+    } else {
+        result = encodeBasicIdentity(edition, basic, scratch, validBits);
+        if (result.status != Status::Ok) return result;
+    }
     if (!requests.size) return writer.fail(Status::Malformed);
     for (std::size_t i = 0; i <= requests.size; ++i) {
         if (i == limits.sections || !writer.limits.work) return writer.fail(Status::LimitExceeded);

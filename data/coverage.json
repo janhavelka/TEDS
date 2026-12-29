@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-29",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -109,6 +109,37 @@
         "include/TEDS/BitStream.h",
         "include/TEDS/Image.h",
         "include/TEDS/Status.h"
+      ]
+    },
+    {
+      "id": "extensions-1451-4",
+      "status": "implemented_primitive",
+      "test": "tests/test_extensions.cpp",
+      "evidence": "docs/reports/inputs/extensions-user-data-v1.md",
+      "implementation": [
+        "src/RuntimeBinding.h",
+        "src/Descriptor.cpp",
+        "src/Descriptor.h",
+        "src/SelectorBinding.cpp",
+        "src/SelectorBinding.h",
+        "src/Sections.cpp",
+        "src/Sections.h",
+        "src/ScalarBinding.cpp",
+        "src/ScalarBinding.h",
+        "src/Scalar.cpp",
+        "src/Scalar.h",
+        "src/BitStream.cpp",
+        "src/BasicIdentity.cpp",
+        "src/BasicTEDS.cpp",
+        "include/TEDS/BasicTEDS.h",
+        "include/TEDS/BitStream.h",
+        "include/TEDS/Image.h",
+        "include/TEDS/Status.h",
+        "src/Voltage30.cpp",
+        "src/Voltage30.h",
+        "include/TEDS/Voltage30.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
       ]
     },
     {

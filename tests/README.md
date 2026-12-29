@@ -130,6 +130,13 @@ symbolic links where available.
 
 ## Bound runtime
 
+Run `ctest --test-dir build -C Release -R "^teds_extensions$" --output-on-failure --no-tests=error`
+for the [extension caller](test_extensions.cpp). Its [generator](extension_vectors.py)
+checks the [worksheet](fixtures/extensions-user-data-v1.json), file sums
+and digests. The [independent derivation](../docs/reports/inputs/extensions-user-data-v1.md)
+covers 809 required-field cuts and 96 tail limits. Only Template 30
+uses an existing IEEE definition. A, A2, B and U stay in the test binary.
+
 The [mixed-mode audit](test_mixed_audit.cpp) uses the separate
 [114-bit calculation](../docs/reports/inputs/mixed-audit-v1.md).
 Run `ctest --test-dir build -R teds_mixed_audit --output-on-failure --no-tests=error`.

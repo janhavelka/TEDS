@@ -45,6 +45,10 @@ constexpr Descriptor definitions[]{
     {1, {edition, 42, 9}, Origin::Reviewed, 1, {digest, 32}, {remote, 2}, {types, 4}, {units, 2}, 4}
 };
 constexpr Catalogue table{definitions, 2};
+constexpr runtime::Pin pins[]{
+    {{edition, 41, 6}, 3, 1, {digest, 32}},
+    {{edition, 42, 9}, 4, 1, {digest, 32}}
+};
 
 #define CHECK(expr) do { if (!(expr)) { \
     std::fprintf(stderr, "mixed audit line %d: %s\n", __LINE__, #expr); \
@@ -74,7 +78,8 @@ struct Output {
 
 void read(Image input, std::size_t bits, Catalogue catalogue, CodecResult expected) {
     const auto original = input;
-    const runtime::Record record{edition, catalogue, {{input.data(), input.size()}, bits}, limits};
+    const runtime::Record record{edition, catalogue, {{input.data(), input.size()}, bits}, limits,
+                                 {{pins, catalogue.size}}};
     Code codes[6]{};
     const Workspace work{{codes, 6}, 11};
     const auto size = runtime::measure(record, work);
@@ -146,7 +151,7 @@ void write(std::size_t bits, unsigned modeCode, Value index, CodecResult expecte
     }
     check(runtime::encode(edition, table, basic, {requests, 2}, {bodies, 2}, {text, 1}, limits,
                           {{codes, 6}, 11}, {scratch.data(), scratch.size()}, {output.data(), output.size()},
-                          bits), expected);
+                          bits, {{pins, 2}}), expected);
     CHECK(output == wanted);
 }
 } // namespace

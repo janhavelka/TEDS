@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "628cba246552827afb48fb3bd7c38bfadb2dc618b26a8cf99a9df85b187580ed"
+      "review_sha256": "fae19a3f465e07d34bdf30a6e9a02694d4a57ee51ce9d056888591aa66fb9e77"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "5e2a78cf8996ed26dcea60629812eb958d9f02eaafe491f1e912b25082c09c9a"
+      "review_sha256": "864dc630a380135c323fd8bf0482a751ccdff19cffafe1d26e75e03ca3d0aceb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c9b32c3a5f26f3f9a3069efea512470e0d83a2d71013df122a78019c9723900b"
+      "review_sha256": "b400678dfc751ae8445acc0991a77db48593c65b7552930da2e96b21f9cde5db"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "546a8163f67619f4ee64637a6a18705538893e5e407c72080d3552b04a6c9af3"
+      "review_sha256": "23265f44beda875086c838db98ccb2ed67e1655770635c90851e846494757635"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6d86f092db83041baa5d5f70782b9e50e25ef1721a9145d707ed30284899550f"
+      "review_sha256": "389f64beddd579c20b053d3ddd284cb0360cd84678982bdbc30ed051989fbfba"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10225,7 +10225,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "cf2032fa84cd64145c4ec14db1a9af6a33e2aecd59a5518b567f54cb767bfd10"
+      "review_sha256": "b3e63cc8a52fafbc9a1426eef5051f11904c3f664876e718e33a2090bd74712b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10335,7 +10335,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "75fe7faa4fad78a91187ae29c4f6b39124c65cc3b207eeeae5a4e098f8fcaa98"
+      "review_sha256": "74d476f5f540e16594a08a7934db9f5bd20fc5dc6b4fd02e7afdafb814e72e23"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10362,7 +10362,34 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "1546c25e3fc7a98a75e27353c0ae0c55efc8fa459b280fb631a76bc5d2d154a8"
+      "review_sha256": "90e354708b1a4244d3f22898243486c4a240cb30314d315d98f161db8331f866"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "codec",
+      "direction": "decode-encode",
+      "feature": "extensions-1451-4",
+      "branch": "association",
+      "coverage": "extensions-1451-4",
+      "source": "IEEE1451-4",
+      "locator": "6.3.1 Table 4, 6.5 Figure 7, 7.2.2-5, 7.3.4, 7.4.4-5, A.2, B.6.2.9 and J.1",
+      "interpretation": "Require pinned owner definitions and explicit user association. Only the test definition U locates its own validation property. Preserve unknown spans and the exact user tail. No production registration.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "Extension worksheet v1, independent bit strings and integer placement",
+        "input": "Six paired logical records and six probes. Four test definitions and IEEE Template 30.",
+        "expected": "In four, voltage ends at 220, B at 253, A at 268 and U at 337. Two ASCII codes follow closure at 340, then ten fill bits.",
+        "negative": "Check 809 truncations. Refuse mismatched codes at 102 and 21 and preserve the original. Require known framing to pass B.",
+        "revision": "b55c4ab5509cdc6cc3a5435599224ae3ae14557d",
+        "permission": "MIT",
+        "test": "tests/test_extensions.cpp",
+        "fixture": "tests/fixtures/extensions-user-data-v1.json"
+      },
+      "review_sha256": "2c9a0faf741a113997a87724cdbd1ec0dcb9dbb86cba1f002e64d9aee12f1c02"
     },
     {
       "edition": "Ieee1451_4_2004",

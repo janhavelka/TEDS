@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "621f8ee3b29bff7671f321573e2280a50c89e33235e2a139d340c8e93e1fd786"
+      "sha256": "7bc32d984ee6b8394c8851b68309f359b7e89c1a10d30d6cb2de03e2764d99e5"
     }
   },
   "exclusions": [],
@@ -188,6 +188,11 @@ On 2026-12-29 the [stage 29 repair](prompt_29.md#phase-d-evidence-repair)
 extended the same regression to the shared acoustic caller and generator.
 Changing either invalidated both directions for each selected synthetic
 member. The digest above includes these tests. The original verdict stands.
+
+On 2026-12-29 [stage 31](prompt_31.md) repeated `check_inventories`
+on a disposable copy. The extension claim tracks its synthetic
+fixture, generator, caller, shared runtime and voltage definition.
+The updated digest covers this retest. The original verdict stands.
 
 ### Subjects
 

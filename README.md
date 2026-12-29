@@ -14,7 +14,8 @@ lists tested operations, unsupported editions and outstanding qualification work
 | --- | --- |
 | Read a selected region | Bounded reads with optional source, deadline and cancellation checks |
 | Work with files on a host | [RawFile](examples/host/RawFile.h) reads bounded physical or logical input and exports exact originals. Unknown containers stay opaque. |
-| Compile user TDL in a source checkout | The [offline Python tools](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md) validate the 2004 user worksheet subset and emit static descriptors for isolated bodies. User nodes in full records remain opaque. |
+| Compile user TDL in a source checkout | The [offline Python tools](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md) validate the 2004 user worksheet subset and emit static descriptors for isolated bodies. |
+| Test manufacturer and user sections | The [internal runtime](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#extension-definitions) checks pinned definitions and explicit user associations. Only synthetic extensions have been tested. The public prefix reader still stops at a special start. |
 | Inspect files from the command line | [teds_inspect](examples/README.md#offline-inspector) reports raw prefix fields and diagnostics as JSON, compares bits and exports a new file. |
 | Share a read-only record | [RecordProjection](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#read-only-projection) checks the owner's capture revision and retains the complete original alongside the raw inspection range. |
 | Associate metadata with a port | [Host examples](examples/README.md#port-snapshots) share one observation across channels, reject stale samples and check copied display updates in a standalone receiver. |
