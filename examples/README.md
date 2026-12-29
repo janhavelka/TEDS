@@ -383,6 +383,22 @@ For the same 294 bits, [teds_inspect](#offline-inspector) reports raw
 ID 33 and stops at bit 74 with 220 bits uninspected (exit 4). A prefix
 alone cannot establish the bridge type, range or excitation.
 
+### From bridge bits to pages
+
+The 294 bits returned by `measureBridge33` occupy 37 logical bytes.
+Pass the bit count to [planPagedStorage](../include/TEDS/StorageImage.h).
+Each ordinary page carries 248 bits and one checksum byte. One page
+returns `Ok` with `fits == false`. Two pages give the minimum of 64
+physical bytes. Keep the 294-bit limit when decoding the logical bytes.
+
+For the [sizing worksheet](https://github.com/janhavelka/TEDS/blob/main/docs/reports/inputs/record-sizing-v1.md)
+case `medium`, the selected memory has 16 pages. The plan leaves
+459 whole bytes and two bits after closure. A fresh whole-memory image
+with no user text fills those bits with zeros and includes all 512 bytes
+from address zero. The first two checksum bytes are `C4` and `39`.
+The other 14 pages are all zero. On read the tail belongs to user data.
+Preserve it when exporting a capture.
+
 ## Bounded firmware inspection
 
 The direct input borrows ten logical bytes. The simulated source also

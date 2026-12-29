@@ -482,6 +482,14 @@ chain, 32-bit and sanitizer callers and 408 adapter comparisons passed.
 9/9 on `2ff01216` on 2026-12-29, including 62 Release tests. The local
 audit remains open. Remote CI is deferred to promptset end.
 
+On 2026-12-29 [stage 67 phase b](../reports/prompt_67.md#record-sizing-audit-phase-b-2026-12-29)
+at `3683c61d` passed the four local checks. The review includes 44
+subjects and excludes 35. Stage 32 reuses eight of the 320 handoffs.
+Both reviewers confirmed the sizing evidence. Stage 33 needs independent
+edit expectations. Integrated review and clean acceptance remain pending.
+Keep 40 and 78 blocked and release gates open. Remote CI is deferred
+to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -742,6 +750,13 @@ IEEE 1451.4-2004 Tables 2–4, Figures 5–7, clauses 6–7, Annexes A,
 B, H and J and the extension worksheet. All 65 files of the reviewed
 driver export matched `3085b322`. No new rights, driver pin or fixture
 scope.
+
+On 2026-12-29 at `3683c61d` the [sizing audit](../reports/prompt_67.md#sizing-source-checks)
+reopened all 14 available base publications for internal use. Rechecked
+the IEEE 1451.4-2004 sizing locators and reproduced the 12 sizing records
+and stage 18 chain. All 65 files of the driver export matched `3085b322`.
+The change at upstream `e7cdbd79` remains unqualified. No change to
+permissions, fixture scope or the reviewed driver pin.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

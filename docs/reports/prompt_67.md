@@ -4,16 +4,181 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | b08a8c43c776a57e5dbc2dce5d5be97c91f611ea |
+| Revision | 3683c61d21d7f92817dc52b69f3460ce7f038fc7 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-29 for [record sizing](prompt_32.md). The last
-accepted scope excluded stage 32. Repeat the local audit with the
-new subject and rebuild the handoffs. Remote CI remains deferred.
+### Record sizing audit, phase b, 2026-12-29
+
+**All four local checks passed at `3683c61d`.** [Stage 32](prompt_32.md)
+adds exact logical sizing and fresh ordinary page images for selected
+IEEE 1451.4-2004 records. The public inspector still stops at the
+prefix. No new template branch, lossless field edit, device operation
+or calibration pairing qualifies. Independent review of the integrated
+update and clean acceptance remain pending.
+
+The wrapper verified main and origin/main at 23:03:12. The title,
+parent and three documentation paths match request `20261229-215718`.
+Clean receipt `20261229-215718-acceptance-55452` passed 9/9 including
+62 Release tests on `2ff01216` only. The sizing implementation and
+fixtures match that revision. Distribution trials below include the
+working [example guide](../../examples/README.md#from-bridge-bits-to-pages)
+and [change log](../../CHANGELOG.md).
+
+#### Scope after stage 32
+
+Checked the 80 [prompts](../prompts/SEQUENCE.json), including the manual
+campaign, against the [requirements](../requirements.md), [handoffs](../prompts/HANDOFFS.md),
+reports and [previous scope](#accepted-extension-scope). No alternative
+or template gate applies to 67. All four minimum check files match
+their prerequisite revisions.
+
+- **44 subjects.** Stage 32 joined. Only [4](prompt_4.md) and
+  [31](prompt_31.md) changed their reports. Of 54 passing results in
+  40 files, 13 use tests updated since the producer revisions. Only
+  the [inventory regressions](../../tests/test_repository.py) and
+  [extension caller](../../tests/test_extensions.cpp) changed since
+  the previous audit. The latter now shares the same test definitions
+  with sizing. Verified ancestry, original prompts and 22 nested references.
+- **35 complete, eight blocked, one partial.** Retained the 13 verified
+  portions of 19–21, 24, 28, 35, 40 and 78 and the capacitive pair from
+  29. Clean acceptance receipts matched 35 subject revisions, including
+  all four prerequisites. The [nine retest limits](#scope-after-stage-29)
+  still apply. The ESP checks for 40 and 78 remain failed.
+- **320 handoffs.** Matched 381 references to 160 pairs and seven
+  fixture files at the producers and locally. Stage 32 uses [eight
+  existing rows](prompt_32.md#template-handoffs). The proposed scope
+  and handoffs were rebuilt outside the checkout. `check_audit` and
+  `check_evidence` passed. Verified 19 definition digests, 47 coverage
+  entries and [411 claims](../../data/evidence.json) comprising 320
+  members, 28 regressions, three builds, 56 gaps and four exclusions.
+- **35 exclusions.** No reported portion for 22, 30, 33–34, 36–38,
+  41–42, 45–53, 58–59, 61–66, 68–73, 77 or 79–80. Only 74–76 and 78
+  contribute from 68–80. The [product gates](../consumer-integration.md#port-snapshot-readiness)
+  and [release gates](#next-action) remain open.
+
+#### Current claim limits
+
+| Requirements | Local evidence and boundary |
+| --- | --- |
+| R001, R011, R024 | Driver-free C++17 core, files, callbacks, optional region and installed reader. The package checks below cover host clients. No candidate target result. |
+| R002, R003, R014 | Bounded 1–64 bit fields and raw Basic in both directions. [Ordinary identity](prompt_10.md) checks starts 17–16381 and warns on nonletters. Assignment, authenticity and admission remain external. |
+| R004, R005, R017, R021, R023 | Simple pages and the separate eight-byte register plus page checksum helper work both ways. The new writer requires ordinary memory and a declared range. No register lock, device pairing or node assembly. |
+| R006, R007, R009, R018, R020 | [Prefix](../../src/Prefix.cpp) stops at 14, 64, 66 or 74 bits. Internal traversal requires selected definitions. Unknown extents stop it. [Extensions](#extension-field-replay) cover synthetic owners and associations only. |
+| R006, R008, R010 | [Field rules](prompt_74.md#scope-of-the-binding) and [template descriptions](../templates.md) apply per tested branch. Isolated 40–42 have local read and write tests. Sensor and calibration examples use Template 30 only. Six user TDL sources cover isolated bodies pending human review in 24. |
+| R012, R013, R016, R022 | Bounded reads, replacement checks and two equal captures under a simulated owner. No durable backup, programming, recovery or physical interface qualification. |
+| R015, R019, R026, R027 | Of 15 publications, 11 have edition tags. Only IEEE 1451.4-2004 enables format operations. Keep the [edition and profile exclusions](prompt_55.md#edition-and-profile-exclusions), including all 20 common topics. No ISO parity, common envelope or class codec. |
+| R025, R028 | Raw and logical file inspection, exact export, expiring read-only projections and local and remote port examples. Named containers, semantic port projection and product adoption remain open. |
+
+| Producer | Template IDs | Branches with both decode and encode evidence per ID |
+| --- | --- | --- |
+| [29](prompt_29.md) | 29 | 1 |
+| [17](prompt_17.md), [16](prompt_16.md) | 30, 31 | 16, 6 |
+| [25](prompt_25.md) | 32, 39 | 16, 6 |
+| [15](prompt_15.md) | 33 | 3 |
+| [26](prompt_26.md) | 34, 35 | 10, 51 |
+| [27](prompt_27.md) | 36, 37, 38 | 18, 32, 1 |
+
+Retain the [six fixed layouts](prompt_28.md#reviewed-arrangements)
+of 25, 26 and 43 and five fixed layouts of 27 and 28 as local results
+only. D067 still blocks the disputed cases. New sizing tests cover
+neither their semantics nor production extensions.
+
+#### Sizing source checks
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 base publications
+and the 14 December 2004 imprint of IEEE Std 1451.4-2004.
+Rechecked 5.1.2, 6.2.2, 6.3.1, 6.5 Figure 7, 7.2.2–5, 7.4.5.2.6,
+7.4.10.1, 7.4.12.1, A.2 p. 127, Tables A.3, A.5–8, A.10 and A.21,
+A.5 pp. 184–189, 191–207 and 215–223 and B.6.2.9 p. 285.
+IEEE 21451-001-2017 and applicable corrections remain unverified.
+
+Repeated the [independent calculation](inputs/record-sizing-v1.md#independent-reproduction)
+with Python 3.12.10. All 12 logical records and 2,976 physical bytes
+matched, including final page sums. The three sensor sources and
+worksheets match `f019370f`. The extension worksheet matches `31c21dce`.
+
+| Input | Reproduced boundary |
+| --- | --- |
+| Full bridge in N, precisions 0, 1 and 2 | From bit 74 count 72 bits, two outputs of 11, 19 or 32 bits each, 107 further body bits and three closing bits. Read and fresh write agree at 278, 294 and 320 bits. |
+| Synthetic suffixes and text | B adds 33 bits, A adds 15 and U adds 57 plus four per trim, including each transition. In `two_below` the last section ends at 408. Closure and 12 seven-bit characters give 495 bits. Tested 496, 992 and 3968 bits and both neighbors. One bit short on write preserves the destination. |
+| [Three sensor chain](../../tests/fixtures/first-sensors-v1.json) | Reassembled bridge row 5, fixed bipolar loop row 2 and stepped AC voltage row 23. Retain one Basic and one closure. Body ends at 291, 467 and 680 give 683 bits. Four page sums give checksum bytes `c4 89 61 00` and the [stage 32 digest](prompt_32.md#focused-checks). Only the bridge contributes both directions to 32. |
+| [Sensor budgets](../teds-memory-budget.md#verified-record-sizes) | Added 69 to each of 16 ID-inclusive maxima, rounded once and checked both payload remainders. The listing gives 355 for 28 under D026, hence 424 bits, 53 bytes and 71 / 443 whole bytes remaining. This calculation grants no disputed branch. |
+
+#### Local checks after stage 32
+
+| Required check and producer | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. RAM, file, fake owner and simulated driver routes agreed. The unpacked mapper located all [10,240 single-bit faults](#reader-inputs-and-independent-replay), withheld the view and preserved the destination. The adapter matched 408 plans. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. The unpacked inspector passed 14,336 sensor and calibration calls, 782 user calls, 648 extension calls and 648 sizing calls. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. Installed trials `250d6f30` and `1a55e614` passed 26 clients without and 29 with the provider. Checked maps, version selection and refusals for missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. Both ports and snapshot tests passed four prefix comparisons and four mapping diagnostics. The [70 additional cases](#record-sizing-review-phase-b) cover a 64-byte demonstration only. |
+
+Repeated the [stage 31 commands](#local-checks-after-stage-31) with
+Ninja and MinGW GCC 15.1.0 Release, adapter enabled, 51/51. Repeated
+`ctest --test-dir B -R '^teds_consumers$' --no-tests=error --output-on-failure`
+without the adapter. Added `record_sizing` to the focused Clang 23.1.8
+selection. Both i686 Release and x86-64 Debug with ASan and UBSan
+passed 8/8. All twelve vector scripts passed. Regenerated the sizing
+and extension includes and compared all three builds. Reproduced 184
+TDL ID cuts and 972 body cuts. Host runner checks, version generation
+in check mode and Doxygen 1.13.2 passed.
+
+For each sizing row, inspect logical and paged forms with the unused
+high bits clear and set. Extend to the worksheet payload with zeros,
+recomputing each page checksum. The zero-padded forms match the image
+digests. All 48 inspections stopped at 74 with ID 33. At 73 bits all
+48 truncated at 66. Ten other tags gave 480 refusals. Flipping the
+last bit gave 24 checksum failures on the correct page. All 48 intact
+exports matched byte for byte.
+
+The [distribution tests](../../tests/test_distribution.py) passed 145
+members per archive including `RecordStorage.cpp`, rejection cases,
+96 relative file links and 16 same-page links. All 20 examples ran
+from the unpacked tests-off host build. The isolated PlatformIO native
+client used the CI pin on PATH. The managed launcher selected 6.2.0.
+Used the ESP-IDF Python environment only for packing. No new SDK target
+build or remote run.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `24747477ec637c9b455f188a017c76fb0a20da10b5f37c0b9fe08078f1dd57fc` |
+| PlatformIO Core 6.1.19 | `1ecca2f889a708e96e03018d0c8d4bee68fb56217d2baec6ab4db69a82090e90` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `449c92256c537b7536844b1906857185d5d7a50a5dd4f2405fd6b0f550069e8e` |
+
+#### Offline observer after stage 32
+
+Rechecked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and
+four licenses. Local origin/main stayed at `beb82c64` for AT21CS11,
+`04c73cdd` for TMP1x2 and `49b8fb55` for TMP11x. OneWireEEPROM now
+has [an explicit type at line 566](https://github.com/janhavelka/OneWireEEPROM/blob/e7cdbd799d9504e8d0ab825873a7f96f5c7c10e7/src/Transport.cpp#L566).
+This revision is unqualified. The 65 files of the reviewed export still
+match `3085b322`. Its host tests passed 33/33. The five reader and
+eight observer ESP logs still show the deduction failure at that pin.
+Keep 40 and 78 blocked.
+
+The [offline selection](#bench-limits) passed 18/18 with interprocedural
+optimization including five link checks. Repeated the [extension replay](#observer-replay-after-stage-31).
+For sizing, place each fitting logical row in a zeroed 124- or 496-byte
+payload and rebuild every page sum. Eight rows fit the smaller profile
+and eleven fit the larger. Use both simulated sensors and the [stage 15
+field expectations](../../tests/test_bench_replay.py). With and without
+optimization each run gave 38 raw matches in case 64. Case 62 matched
+22 bridge records and refused 16 extended records without a handoff.
+All 76 last-page corruptions and 304 simulated owner failures withheld
+frames. No maintenance rehearsal in 79 or freeze in 80. No independent
+editor, physical reader, campaign, downstream approval or release.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_sizing.cpp", "sha256": "e21bd0dbbebf58a61bdb647c41b3305939cb436c336173b72774d6aa34c5da9a"}
+}
+~~~
+
+### Historical results through stage 31
 
 ### Extension acceptance, phase d, 2026-12-29
 
@@ -4704,6 +4869,59 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Record sizing review, phase b
+
+Two independent read-only reviews ran in parallel on `b08a8c43..3683c61d`.
+Both flagged the stale instruction to obtain sizing expectations.
+Confirmed the [worksheet](inputs/record-sizing-v1.md) and its selected
+rows, then corrected [resumption](#next-action) to identify the missing
+edit expectations. Neither review found a sizing defect.
+
+- **Sources and requirements.** Independent field packing reproduced
+  the twelve images and the 683-bit chain. Rechecked the [source
+  arithmetic](#sizing-source-checks), 414 bridge, 276 current-loop
+  and 1,472 voltage combinations, all 16 budgets and the eight handoffs.
+  Rebuilt the [bridge example](../../examples/host/bridge.cpp) with
+  `planPagedStorage` calls for 1, 2 and 16 pages. Its 37 logical bytes
+  equal `medium`. The one-page plan reported a non-fit. The two-page
+  minimum and 459 bytes plus two bits left in 16 pages matched the
+  updated guide. The reader retains the entire tail.
+- **Implementation and callers.** Recompiled both independent callers
+  against the unpacked core. For each [sizing row](../../tests/test_sizing.cpp)
+  varied body work from 0 to 128 and framing work from 0 to 640.
+  Measurement and exact write agreed in 9,240 comparisons. Crossed
+  offsets and extra fill of 0–63 bits, checking all 49,152 windows
+  and both one-byte shortages. For separate selections crossed origins
+  0–63 with 1–21 pages. Verified 12,096 successful images and 102,336
+  total refusals with preserved output across both sweeps.
+- **Consumer substitutions.** Repeated the [adapter comparison](prompt_32.md#phase-c-independent-review-2026-12-29)
+  for 1–17 pages. Whole memory and guarded selections agreed on fit,
+  required bytes and spare counts. Appending one character after each
+  exact fit failed without modifying memory. In the [port owner](../../examples/port/Owner.cpp)
+  crossed five two-page images with imported and simulated sources.
+  Checked raw capture, corruption, ISO selection, truncation, epoch
+  change, route replacement and timeout. All 70 cases passed. The two
+  channels shared a live observation. Late results remained invalid.
+
+Rechecked [link boundaries](../architecture.md#what-changes-together)
+with GCC `-Wl,-Map,client.map`. The prefix caller linked only Prefix,
+BasicTEDS and BitStream and passed 10,624 calls. The snapshot transfer
+probe linked only ReadSource and passed 11 controls and 49 replacement
+failures. The ordinary page mapper linked only StorageImage. The internal
+extension caller selected Voltage30 and eight shared objects. It passed
+2,048 opaque patterns and 256 user ID checks. The sizing caller selected
+Bridge33, the same shared objects, RecordStorage and StorageImage without
+a driver. Omitting RecordStorage or Bridge33 independently broke that
+link. Omitting Voltage30 broke the extension link. The [shared measurement](../../src/SensorRecord.h)
+and [page writer](../../src/RecordStorage.cpp) use the existing selector,
+descriptor and page routines. No copied parser, duplicate production
+table or hidden driver dependency found on these paths.
+
+Reread [67](../prompts/67_final-independent-audit.md) against the full
+five-file diff. `git diff --check` passed. `python scripts/check_promptset.py --next`
+validated all 80 stages and selected 67. Stage 61 has no run to refresh.
+Remote CI remains deferred to promptset end.
+
 ### Extension review, phase d
 
 Two fresh independent read-only reviews ran in parallel on
@@ -6745,10 +6963,12 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local audit when a delivery, reviewed pin or evidence
-changes. Rebuild the [accepted scope](#accepted-extension-scope)
-and handoffs from producer reports. Repeat all four checks and the
-[extension replay](#local-checks-after-stage-31).
+Review the integrated phase b diff against [67](../prompts/67_final-independent-audit.md)
+with two fresh parallel reviewers. Rebuild the [scope after 32](#scope-after-stage-32)
+and handoffs from producer reports. Repeat the [four local checks](#local-checks-after-stage-32)
+and [offline observer replay](#offline-observer-after-stage-32).
+Require clean committed acceptance before publishing the audit blocks.
+Repeat the review on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
@@ -6788,8 +7008,12 @@ Recheck affected consumers in producer order. Use
   profiles. Keep user association separate. Stage 77 requires the
   [2024 framing and topology inputs](../prompts/77_common-2024-topology.md)
   and an accepted envelope from 45.
-  Repeat 18 on changed sensor inputs. Check 22, 30 and 32–34.
-  Stage 32 still needs independent record sizing expectations.
+  Repeat 18 and 32 on changed sensor inputs. Recheck oversized calibration
+  sizing after 22 verifies pairings. For [33](../prompts/33_lossless-record-editor.md)
+  freeze independent before and after images and authorized bit masks
+  for a paired bridge branch from 32. Include retained raw fields,
+  repeated tags, nonzero padding and refusals for shifts or dependent
+  field failures. Revisit 30 and 34 with their required inputs.
   For [production extensions](prompt_31.md#next-action) require the
   permitted definition, authority, assignment, revision, association
   and independent branch images. Recheck user tails and opaque stops

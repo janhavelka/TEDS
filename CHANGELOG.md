@@ -10,6 +10,8 @@ Added [exact record sizing](https://github.com/janhavelka/TEDS/blob/main/docs/ar
 for selected IEEE 1451.4-2004 records. The internal writer checks logical
 bit windows and complete ordinary page images, including user text and
 zero fill. Existing single-record projections share its sizing pass.
+The [bridge example](examples/README.md#from-bridge-bits-to-pages)
+shows how a 294-bit minimum maps to a complete 16-page image.
 
 Added [internal extension handling](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#extension-definitions)
 for IEEE 1451.4-2004. Decoding manufacturer and user fields requires
