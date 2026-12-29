@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -352,9 +352,14 @@ The [stage 67 phase c checks](../reports/prompt_67.md#temperature-and-bench-chec
 at `bcfa6244` on 2026-12-29 reproduced that scope, all four local
 checks and all 18 simulated bench checks. Two independent reviews
 confirmed the tested subset. Corrected the build guide's source count
-and test coverage. Clean acceptance is pending in phase d. Remote CI
-remains deferred to promptset end. No release, hardware or downstream
-approval.
+and test coverage.
+
+[Stage 67 local acceptance](../reports/prompt_67.md#temperature-and-bench-acceptance-phase-d-2026-12-29)
+passed at `0887fec2` on 2026-12-29. The wrapper passed 9/9 checks,
+including 52 native tests. Two fresh parallel reviews confirmed the
+40 subjects, 39 exclusions and 318 handoffs. The audit covers the
+tested subset. Stage 78 remains simulation-only. Remote CI remains
+deferred to promptset end. No release, hardware or downstream approval.
 
 ## External inputs
 
@@ -553,6 +558,12 @@ at `bcfa6244` reconfirmed internal access to the same 14 base
 publications and rechecked the IEEE 1451.4-2004 temperature and
 interface locators above. The existing worksheets and driver pin
 still match. No change to permitted use or independent fixture scope.
+
+On 2026-12-29 [stage 67 acceptance](../reports/prompt_67.md#accepted-temperature-and-bench-scope)
+at `0887fec2` reconfirmed internal access to the 14 available base
+publications. Rechecked IEEE 1451.4-2004 Tables A.13–16, A.5 pp. 227–233,
+B.6, B.3.3–4 and the [interface locators](../reports/prompt_67.md#temperature-field-replay).
+No new fixture, redistribution right, driver tag or hardware evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
