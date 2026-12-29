@@ -4,12 +4,72 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 0583773722251df3906b37afef04e4de1c93d878 |
+| Revision | 1218808f9b186bb50af6da4ec29144ed60d22414 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Extension checks, phase c, 2026-12-29
+
+**All four local checks passed at `1218808f`.** The [independent
+reviews](#extension-review-phase-c) found no regression. The internal
+IEEE 1451.4-2004 extension tests cover synthetic definitions only.
+Public inspection stops at the prefix. Clean phase d acceptance is pending.
+
+The wrapper confirmed main and origin/main at 15:38:29. The title,
+parent and five paths matched request `20261229-152205`. Native receipt
+`20261229-153706-native-68172` passed 8/8 including 61 Release tests
+on working changes over `05837737`. The preceding clean acceptance
+receipt covers `31c21dce` only.
+
+Rebuilt the [proposed scope](#scope-after-stage-31) from all 80 prompts
+and their available reports. The 43 subjects, four checks, 36 exclusions,
+gaps and 320 handoffs matched phase b byte for byte. Verified 13 portions
+in eight blocked reports, 22 nested references, 53 passing results in
+39 files, 19 definition digests and 407 claims. Both `check_audit` and
+`check_evidence` passed. Clean receipts matched 34 subject revisions,
+including all four prerequisites. The same nine [retest limits](#scope-after-stage-29)
+apply. No new template or direction qualifies.
+
+| Required check | Reproduction at `1218808f` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. RAM, file, fake owner and simulated driver routes agreed. The unpacked mapper located all [10,240 single-bit faults](#reader-inputs-and-independent-replay), withheld the view and left every destination byte unchanged. |
+| [edition-verdict](prompt_55.md) | PASS. The unpacked inspector passed 14,336 sensor and calibration calls, 782 user calls and the [648 extension calls](#local-checks-after-stage-31). All 48 extension exports preserved the original bytes. |
+| [packaging](prompt_56.md) | PASS. Installed trials `fdf6d947` and `24a3c842` passed 26 clients without the provider and 29 with it. Checked maps, version selection and rejection of missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports and the snapshot checks passed four prefix comparisons and four mapping diagnostics. Late results remained invalid after replacement. The 64-byte demonstration leaves full-chip qualification open. |
+
+Repeated the [focused commands](#local-checks-after-stage-31) in fresh
+builds. GCC 15.1.0 Release passed 28/28 and 22/22. LLVM-MinGW Clang
+23.1.8 passed 7/7 each on i686 Release and x86-64 Debug with ASan and
+UBSan. All twelve vector scripts passed. The regenerated extension
+include matched all three builds. Reproduced 184 TDL ID cuts and 972
+body cuts. Host runner checks, version generation in check mode and
+Doxygen 1.13.2 passed.
+
+Verified the three [phase b archives](#local-checks-after-stage-31)
+by digest. All 144 members per archive matched committed inputs after
+accounting for five CRLF conversions and the serialized IDF manifest.
+Archive rejection tests and all 94 relative file links and 16 same-page
+links per archive passed. Repacked the host with
+`python -B tests/test_distribution.py --host B` and ran all 20 examples
+with tests off. Used the IDF 6.1.1 Python environment for archive
+checks only. The earlier activation lacked `esp-clangd`. No new
+PlatformIO or IDF pack or target build.
+
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md), four
+licenses and 65 provider files. The provider passed 33/33 on host.
+The [offline observer replay](#observer-replay-after-stage-31) passed
+18/18 with interprocedural optimization, including five link checks.
+With and without that optimization, each run gave 48 raw matches for
+case 64 and 48 unsupported comparisons for case 62. All 96 corruptions
+and 384 simulated owner failures per run withheld frames. The reviewed
+driver and its local origin/main at `7f6d12cc` retain the expression
+that failed the [ESP builds](prompt_40.md#target-builds) at `Transport.cpp:566`.
+Keep 40 and 78 blocked. No 79 maintenance path, 80 freeze, independent
+editor, hardware or product evidence. Remote CI is deferred to promptset
+end. Release gates remain open.
 
 ### Extension audit, phase b, 2026-12-29
 
@@ -4575,6 +4635,41 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Extension review, phase c
+
+Two fresh independent read-only reviews ran in parallel on
+`819d7610..1218808f`.
+
+- **Sources and requirements.** The reviewer reconstructed 160 paired
+  branches of Templates 29–39 and verified fixture digests at the
+  producers and HEAD. Stages 18 and 78 reuse existing members.
+  Independent packing agreed with the [worksheet](inputs/extensions-user-data-v1.md).
+  Rechecked the [edition and locators](#extension-field-replay) with
+  PyMuPDF 1.27.2.2. Reproduced four sums and digests, twelve images,
+  809 pre-closure limits and 96 tail limits. The joined 81-bit slice
+  matched separate field packing. Voltage30 and its fixture match
+  `f019370f`. No change to rights or correction status.
+- **Implementation and callers.** Rebuilt the reviewer's expanded
+  [caller](../../tests/test_extensions.cpp) against the unpacked core.
+  For each paired image, varied all three slot counts from zero through
+  the measured requirements. All 1,222 combinations respected capacity
+  and left complete decode outputs unchanged on failure. Flipping each
+  meaningful bit gave 899 consistency checks between measure, decode
+  and inspect. All 858 writes below the minimum with text preserved
+  the destination. Only 16382 of 16,384 first owners admitted the slice.
+
+Repeated the [phase b probes](#extension-review-phase-b) for validation
+codes, Basic associations and digest changes. Both [example slices](../../examples/README.md#user-slices)
+stopped at 14 and exported exactly. The raw link map contained only
+BasicTEDS, BitStream and Prefix. The internal caller added the reviewed
+traversal and Voltage30. Removing Voltage30 from a copy of the archive
+failed the link on its definition. Neither caller linked storage.
+No duplicate parser, competing table or hidden provider dependency
+found. Reread [67](../prompts/67_final-independent-audit.md) against
+the integrated diff. No source repair or consumer evidence change.
+`git diff --check 819d7610` passed. `python scripts/check_promptset.py --next`
+validated 80 stages and selected 67.
+
 ### Extension review, phase b
 
 Two fresh read-only reviews ran in parallel on `819d7610..05837737`.
@@ -6539,11 +6634,11 @@ do not cover every such input.
 
 ## Next action
 
-In phase c review the integrated changes since `819d7610` with two
-fresh concurrent reviewers. Rebuild the [scope](#scope-after-stage-31)
-and handoffs from producer reports. Repeat all four checks and the
-[extension replay](#local-checks-after-stage-31). Reserve publication
-of the scope and handoff blocks for phase d after clean acceptance.
+In phase d verify clean acceptance on the synchronized review commit.
+Rebuild the [scope](#scope-after-stage-31) and handoffs from producer
+reports. Repeat the four checks and [extension replay](#local-checks-after-stage-31).
+Publish the scope and handoff blocks only after acceptance. Replace
+the temporary local result and update the index and progress together.
 Repeat the local audit on changed deliveries, pins or evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow

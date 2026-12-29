@@ -457,6 +457,13 @@ definitions or template handoffs. The 320 rows remain unchanged.
 Independent review of the integrated update and clean acceptance
 are pending. Remote CI is deferred to promptset end.
 
+On 2026-12-29 [stage 67 phase c](../reports/prompt_67.md#extension-checks-phase-c-2026-12-29)
+at `1218808f` passed all four local checks. Two parallel reviews
+confirmed the synthetic extension scope and public inspection stops.
+The 43 subjects, 36 exclusions and 320 handoffs matched phase b.
+Clean phase d acceptance remains pending. Remote CI is deferred
+to promptset end. Hardware and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -703,6 +710,13 @@ reconfirmed internal access to all 14 available base publications.
 Rechecked IEEE 1451.4-2004 Tables 2–4, Figures 5–7, clauses 6–7,
 Annexes A, B, H and J and the stage 31 worksheet. The provider
 export matched `3085b322`. No new rights, fixture scope or driver pin.
+
+On 2026-12-29 at `1218808f` the [independent review](../reports/prompt_67.md#extension-review-phase-c)
+reconfirmed internal access to the same 14 base publications and
+the IEEE 1451.4-2004 locators above. The four file sums and digests,
+twelve extension images and all 905 limits matched the worksheet.
+All 65 provider files matched `3085b322`. No change to redistribution
+rights, supported definitions or fixture scope.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
