@@ -22,9 +22,13 @@ All three calibration templates still need published handoffs.
 local decode and encode checks across Templates 25, 26 and 43. The
 passive flag and attached identity fields still need authoritative
 interpretations and independent semantic fixtures. None of these IDs
-qualifies for handoff. Templates 27–29, physical chip I/O, independent
-interoperability and edition conformance remain open. No certification
-is claimed.
+qualifies for handoff.
+
+[Microphone checks](reports/prompt_29.md) cover six fixed layouts in
+both directions across Templates 27–29. The 25 programmable or embedded
+layouts on 27 and 28 have placement and stop tests only. Physical chip
+I/O, independent interoperability and edition conformance remain open.
+No certification is claimed.
 
 ## Source register
 

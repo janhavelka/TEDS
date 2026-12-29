@@ -125,11 +125,13 @@ Add three closing bits for the shortest complete record.
 Keep sensitivity in V/Pa. On 27 the optional test value gives dB below
 the applied voltage. The transfer group distinguishes actuator and
 corrected response and keeps both resonance and quality pairs in order.
+The high to low lift frequency ratio is dimensionless.
 On 28 gain is signed and the gate is an ID property. Both arrangements
 assign voltage, linear mapping and AC without consuming bits. Only 27
 and 29 carry calibration initials. Only 28 and 29 carry reference pressure
 and temperature. A polarization code of 3 on 27 or 29 remains unknown.
-Use retained values for exact re-encoding. Fresh requests reject that code.
+Keep the borrowed original for exact export. The typed encoders reject
+that code on fresh writes.
 See [D107](decisions.md) for units and the [worksheet](reports/inputs/acoustic-27-29-v1.md)
 for scales, exclusions, reference conditions and enumeration order.
 

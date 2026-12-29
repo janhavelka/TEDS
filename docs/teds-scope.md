@@ -14,7 +14,12 @@ The [acceleration and force checks](reports/prompt_28.md#reviewed-arrangements)
 cover fixed IEPE sensitivity with or without transfer data (25) and
 fixed amplifier gain without an attached transducer (26 and 43).
 Programmable settings and attached transducers remain unresolved.
-Templates 27–29, ISO dispatch and physical bindings remain open.
+
+The [microphone API](templates.md#microphones) covers fixed sensitivity
+with independent test and transfer options (27), a fixed preamplifier
+alone (28) and a capacitive microphone (29). Inspection preserves the
+whole section for programmable settings on 27 or 28 and embedded
+identities on 28. ISO dispatch and physical bindings remain open.
 
 ## Separate reusable libraries
 

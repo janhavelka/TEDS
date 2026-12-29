@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 29 |
 | Status | PARTIAL |
-| Revision | 39ee23294dbafc291229f7131c86226c5ae8d292 |
+| Revision | b800b2e77935bd484cfab373c1114b7a7408c0f2 |
 | Outputs | `acoustic-27-29` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -163,6 +163,43 @@ in Table A.6 p. 146. The body and typed tests follow the listings.
   provider. Its prior revision covers only the earlier matrix. The
   wrapper owns the full native suite on these changes.
 
+### Phase c verification, 2026-12-29
+
+The wrapper verified main equal to origin/main at `b800b2e7` at
+08:41:47. The title and all 30 paths matched request `20261229-082517`.
+Native receipt `20261229-084035-native-55076` passed 8/8 on the edits
+over `39ee2329`, including 60 Release tests, the acoustic caller and
+all three examples. Clean acceptance remains pending.
+
+- Rechecked [Descriptor v1](prompt_13.md) from `a289d809`, the unchanged
+  stage 14 binding and test, the three definition digests and the
+  caller digest. Compared the 16 pinned paths with local upstream refs.
+  AT21CS11 and TMP1x2 match at `2cdf531c` and `9cd8afe8`. All four
+  TMP11x paths differ at `892a93e6`, as do all three OneWireEEPROM
+  documents at `7f6d12cc`. No peer code was adopted.
+- At `b800b2e7`, PyMuPDF 1.27.2.2 confirmed the base edition, imprint
+  and cited locators. The [Cor 1 notice](inputs/acoustic-27-29-v1.md#sources-and-scope)
+  identifies a project. No published correction verified. Repeated the
+  generator and separate placement calculation above with Python 3.12.10.
+  All 118 records, five chains, undefined case and 35,259 shorter limits
+  matched. The 25 disputed layouts retain raw expectations only.
+- Rebuilt and ran the focused caller as above with GCC 15.1.0 x87
+  and LLVM-MinGW 23.1.8 on i686 and x86-64. Repeated x86-64 with
+  `-O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer`.
+  The first x87 invocation selected LLVM's g++ alias, which rejected
+  `-mfpmath=387`. Selected GCC explicitly and repeated it. All four
+  builds passed, including 19,140 linear comparisons each.
+- Verified 26 passing clients in wrapper trial `62629378`. Checked
+  the 65 exported provider files against the Git blobs at
+  [the stage 40 pin](prompt_40.md#source-review)
+  `3085b322077fffb498471c98f0ff61a98af99f34`. On clean `b800b2e7`,
+  ran `cmake -P tests/consumers.cmake` with the registered arguments,
+  a separate work directory and that export and revision. Trial
+  `497962d4` passed 29/29 and rejected missing, mismatched and modified
+  providers. Both trials verified 144 archive members and checked
+  isolated link maps and symbols with GCC 15.1.0, CMake 4.0.1 and
+  Ninja 1.12.1.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
@@ -211,20 +248,47 @@ and initials at 161. The consumer review checked bounds, failure
 publication, package selection and all 15,348 gain and test loss
 boundary cases. It found no implementation defect.
 
-Reread the prompt against the integrated changes. Reopened
-[67](prompt_67.md) for this portion. Phase c review remains pending. No
-verified member, hardware, editor, target or conformance claim.
-The wrapper owns indexed checks, the full Release suite and sync.
-Remote CI deferred to promptset end. Run the workflow on the final
-synchronized revision for Clang, sanitizer, 32-bit and platform builds.
-Release gates remain open.
+### Phase c independent review
+
+Two fresh read-only reviews ran in parallel on `6e17c1e8..b800b2e7`.
+The source reviewer checked the worksheet digest, all extents and
+closures, 98 disputed offsets, five chains and the undefined case.
+Reproduced row 3 at bit 148 independently. Code 109 gives a lift
+ratio of about 1.3861227746. The long String5 cases put the next
+selector at 416 and 421. Rechecked three missing D026 notes against
+the 2004 text. The implementation and worksheet follow the listings.
+
+- Tables A.4 and A.5 pp. 137 and 142 give Hz for the lift ratio.
+  Use the dimensionless ratio in A.5 pp. 183 and 187 and B.5.3.9
+  p. 281. The low lift frequency itself remains in Hz.
+- On pp. 137 and 145 the tables put mapping before signal type.
+  Follow A.5 pp. 183 and 189 for signal type before mapping. Both
+  assignments consume zero bits under 7.4.8.
+- For 28 case 1, Table A.5 p. 142 gives no numeric response width
+  and shows another low-pass frequency after the second quality
+  factor. A.5 pp. 187–188 gives one response bit and ends the group
+  at that quality factor. This determines raw placement only.
+
+The caller reviewer traced publication, bounds, opaque stops, package
+selection and omission. Independent arithmetic confirmed the cut totals
+and 15,348 gain and loss comparisons. The expanded consumer vector still
+cited `9a9e21c2`, which covered [23 plus three clients](prompt_28.md#phase-c-verification-2026-12-29).
+Updated it to the reviewed revision after the two trials above.
+
+Reread the full prompt against the integrated diff. Corrected the
+README and scope notes that still treated all microphone work as
+planned. Clarified exact export for unknown polarization. No codec or
+fixture change. [Stage 67](prompt_67.md) remains reopened. No verified
+member, hardware, editor, embedded target or conformance claim.
+Remote CI is deferred to promptset end. Run the workflow on the final
+synchronized revision. Release gates remain open.
 
 ## Next action
 
-Check the wrapper receipt, commit and sync, then review the whole
-stage from `6e17c1e8` independently in phase c. Keep 29's
-member handoff pending until integration, review and acceptance. For
-27 and 28 obtain authoritative passive and embedded model, version
+Verify the wrapper commit and sync, then check clean phase d acceptance
+on that exact revision. Assess Template 29 separately for both directions
+under the [member rules](index.md#template-handoffs). For 27 and 28
+obtain authoritative passive and embedded model, version
 and serial rules as applicable, then independent semantic fixtures
 for each disputed branch. Recheck consumers in stages 22, 30, 32,
 33 and 59 as eligible and refresh the [local audit](prompt_67.md).

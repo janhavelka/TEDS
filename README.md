@@ -88,7 +88,11 @@ passed local checks for 18 thermocouple choices, 32 RTD combinations
 and one thermistor layout. [Templates 25, 26 and 43](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_28.md)
 have typed calls for fixed IEPE sensitivity and fixed amplifier-only
 gain. Programmable settings and attached transducers remain unresolved.
-Templates 27–29 are planned.
+The [microphone checks](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_29.md)
+cover four fixed sensitivity layouts on 27, a fixed preamplifier alone
+on 28 and a capacitive microphone on 29. Decoding stops at the first
+disputed field for programmable settings on 27 or 28 and embedded
+identities on 28.
 The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)
