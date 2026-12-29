@@ -346,9 +346,15 @@ All four checks passed. The [parallel reviews](../reports/prompt_67.md#temperatu
 confirmed the temperature fields and simulated bench limits. Corrected
 the public counts and two example links. All three local archives passed
 with 124 members each. The native matrices passed 20 clients without
-a driver and 23 with one. Stage 78 remains blocked. Phase c review and
-clean acceptance of 67 are pending. Remote CI remains deferred to
-promptset end. No release, hardware or downstream approval.
+a driver and 23 with one. Stage 78 remains blocked.
+
+The [stage 67 phase c checks](../reports/prompt_67.md#temperature-and-bench-checks-phase-c-2026-12-29)
+at `bcfa6244` on 2026-12-29 reproduced that scope, all four local
+checks and all 18 simulated bench checks. Two independent reviews
+confirmed the tested subset. Corrected the build guide's source count
+and test coverage. Clean acceptance is pending in phase d. Remote CI
+remains deferred to promptset end. No release, hardware or downstream
+approval.
 
 ## External inputs
 
@@ -541,6 +547,12 @@ Rechecked IEEE 1451.4-2004 Tables A.13–16, A.5 pp. 227–233, B.6,
 B.3.3–4 and the [interface locators](../reports/prompt_78.md#source-checks).
 The 65 provider files matched `3085b322` and 33 provider tests passed.
 No new fixture, correction, tag, redistribution or hardware evidence.
+
+On 2026-12-29 the [phase c review](../reports/prompt_67.md#temperature-and-bench-review-phase-c)
+at `bcfa6244` reconfirmed internal access to the same 14 base
+publications and rechecked the IEEE 1451.4-2004 temperature and
+interface locators above. The existing worksheets and driver pin
+still match. No change to permitted use or independent fixture scope.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

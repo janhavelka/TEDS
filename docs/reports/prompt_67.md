@@ -4,12 +4,71 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 526a76bc061576763e38f7172a69d8833a000597 |
+| Revision | bcfa62449ad80a494d0e7e96c34a184097fd8828 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Temperature and bench checks, phase c, 2026-12-29
+
+**All four local checks passed at `bcfa6244`.** The [independent
+reviews](#temperature-and-bench-review-phase-c) covered all eight
+files since `526a76bc`. The wrapper verified main equal to origin/main
+at 04:51:51. The title and paths matched request `20261229-043704`.
+Receipt `20261229-045102-native-64408` passed 8/8 including 52 native
+tests on the edits over `526a76bc`. Clean acceptance remains pending.
+
+Rebuilt the [proposed audit](#scope-after-stages-27-and-78) outside
+the checkout. All 40 subjects, 39 exclusions, gaps, four checks and
+318 handoffs matched phase b byte for byte. Verified 22 nested references,
+51 results in 37 files, 13 definition digests and 405 register claims.
+The 12 passing portions include the local rehearsal from 78. Its
+reported base is `618e7815` and its delivered test matches `526a76bc`.
+`check_audit`, `check_evidence`, all ten vector scripts and the separate
+[field replay](#temperature-field-replay) passed, including all 75
+temperature images and the 184 ID and 972 body cuts for user TDL.
+
+The [16 comparison paths](../prompts/SOURCE_MAP.md) and four licenses
+gave the same results against local upstream refs. Used committed
+blobs only. All 65 files of the provider export matched `3085b322`.
+Its `Transport.cpp` also matched OneWireEEPROM HEAD `2ca18b41` and
+local origin/main `5441421f`. The [ESP failure](prompt_40.md#target-builds)
+at line 566 remains open. No new target build.
+
+Repeated the [focused checks](#local-consumer-checks) with the same
+tools and unchanged binaries. GCC Release passed 21/21, LLVM-MinGW
+i686 Release and x86-64 ASan and UBSan each passed 12/12, and the
+provider passed 33/33. Used the matching runtime directory on PATH
+for each architecture.
+
+| Required check | Result at `bcfa6244` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Storage routes and reader checks agreed. All 10,240 single-bit faults identified the page, withheld the view and preserved the destination. |
+| [edition-verdict](prompt_55.md) | PASS. Repeated all 9,436 unpacked inspector calls, including 6,740 edition refusals, 674 exact exports and 337 last-page failures. The 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) | PASS. Fresh installed trials `6c46e01b` and `91fbbef6` passed 20 clients without and 23 with the provider. Maps, symbols, version probes and all three provider refusals agreed. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports and the snapshot test reproduced four prefix comparisons and four mapping diagnostics. The 64-byte demonstration still excludes full-chip integration. |
+
+Verified the three [phase b archives](#package-and-link-checks) by
+digest. All 124 members per archive matched the checkout, allowing for
+the verified component manifest serialization. Direct comparison with
+Git first differed at LICENSE. Only that file, the three example
+CMakeLists.txt files and the consumer platformio.ini used CRLF in place
+of LF. Checked every byte after accounting for those endings. Repeated
+`tests/test_distribution.py` verification and negative cases against
+each saved archive. All 81 relative links per archive resolved.
+All 14 unpacked host examples, version generation in check mode and
+Doxygen 1.13.2 with temporary output passed.
+
+Repeated the [bench checks](#bench-limits), 18/18 including five
+symbol checks. The runner, replay, route and operator hold suites ran
+12, 24, 4 and 49 tests respectively. The same 24 temperature frames
+gave 12 raw matches in case 64 and 12 unsupported results in case 62.
+All 24 corruptions and 96 simulated failures withheld frames.
+Stage 78 remains blocked. No 79 maintenance path, 80 freeze, physical
+campaign, independent editor result or downstream approval. Remote
+CI remains deferred to promptset end. All release gates remain open.
 
 ### Temperature and bench audit, phase b, 2026-12-29
 
@@ -3704,6 +3763,37 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Temperature and bench review, phase c
+
+Two fresh independent read-only reviews ran in parallel on `bcfa6244`.
+
+- **Sources and requirements.** Rechecked the IEEE 1451.4-2004 imprint,
+  [temperature and interface locators](#temperature-field-replay)
+  and access to the 14 base publications with PyMuPDF 1.27.2.2.
+  The [IEEE listing](https://standards.ieee.org/ieee/1451.4/2168/)
+  and [ANSI catalogue](https://webstore.ansi.org/standards/ieee/ieeestd14512004)
+  did not establish an applicable correction. The reviewer used
+  64-digit decimal calculations and bit placement to reproduce all
+  63 ordinary records, nine retention-only records and three chains.
+  The eight lengths, 21 assigned RTD words and 102 stage 27 handoffs
+  agreed. No change to source interpretation or fixture scope.
+- **Implementation and callers.** The reviewer checked the API,
+  failure paths, package boundaries and [runner](../../scripts/hil.py).
+  Across 48 simulated frames case 62 gave four bridge matches and
+  20 unsupported temperatures. Case 64 gave 24 raw matches. None
+  granted admission or physical evidence. All 48 corrupted and 96
+  wrong-length inputs withheld frames. No implementation defect found.
+  Confirmed stale [build notes](../tooling-plan.md) against the
+  [24 compilation units](../../cmake/TEDSSources.cmake),
+  [test registration](../../CMakeLists.txt) and
+  [fake bus fixture](../../tests/test_bench_observation.cpp).
+  Corrected the count, documented the five observer builds and
+  distinguished the provider-dependent tests from offline replay.
+  Added the missing displacement and strain test reference.
+
+These guide and report changes are outside the archive. No producer
+evidence or stage 61 verdict changed.
+
 ### Temperature and bench review
 
 Two fresh independent read-only reviews ran in parallel on clean
@@ -5334,11 +5424,10 @@ do not cover every such input.
 
 ## Next action
 
-In phase c review the full change from `526a76bc` with two fresh
-independent reviewers. Rebuild the [scope](#scope-after-stages-27-and-78)
-and all 318 handoffs, verify the [packages](#package-and-link-checks)
-against the committed files and repeat the four local checks. Require
-clean acceptance before publishing the audit blocks in d. Keep 40 blocked
+In phase d verify the wrapper's clean acceptance receipt for the
+committed phase c changes. Recheck the [scope](#scope-after-stages-27-and-78),
+all 318 handoffs and [packages](#package-and-link-checks) against that
+revision before publishing the audit blocks. Keep 40 blocked
 until a reviewed provider builds on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
 61 open for remote CI at promptset end.

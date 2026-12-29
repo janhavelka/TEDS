@@ -39,6 +39,7 @@ does not change a single-configuration generator's build type.
   [bound traversal](../tests/test_runtime_binding.cpp),
   [sensor worksheets and catalogue comparisons](../tests/README.md#first-three-sensors),
   [resistance and divider records](../tests/test_resistance_divider.cpp),
+  [displacement and strain records](../tests/test_displacement_strain.cpp),
   [temperature records and omitted bodies](../tests/test_temperature.cpp),
   [sensor chains](../tests/test_sensor_chain.cpp),
   [Template 40 tables alone and after Template 30](../tests/test_calibration_table_40.cpp),
@@ -50,13 +51,22 @@ does not change a single-configuration generator's build type.
   (`teds_tdl_main`, `teds_tdl_variant`, `teds_tdl_pair`, `teds_tdl_subset`),
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
-  [inspector command tests](../tests/test_inspector.py) and the
+  [inspector command tests](../tests/test_inspector.py),
+  [offline runner checks](../tests/test_hil.py),
+  [saved frame replay](../tests/test_bench_replay.py) and the
   [consumer matrix](../tests/consumers.cmake). Enabling the adapter adds
   [region faults](../tests/test_region.cpp) and, on native builds,
   [storage replay](../tests/test_storage_routes.cpp). Selecting the reviewed
-  driver also adds [reader tests](../tests/test_onewire_read.cpp) and
-  [provider checks](../tests/onewire_provider.cmake). Each program
-  reports failures through its exit status even with Release assertions off.
+  driver also adds [reader tests](../tests/test_onewire_read.cpp),
+  [provider checks](../tests/onewire_provider.cmake),
+  [bench selection](../tests/bench_selection.cmake),
+  [simulated observations](../tests/test_bench_observation.cpp),
+  [routing](../tests/test_bench_route.py) and
+  [operator hold rehearsals](../tests/test_bench_attended.py).
+  With interprocedural optimization and `CMAKE_NM`, CTest also
+  [checks the five observer binaries](../tests/check_bench_link.py).
+  Each program reports failures through its exit status even with
+  Release assertions off.
 - Register Python suites once in `CHECKS`. The runner uses its own interpreter
   and runs each from the checkout. [Repository validation](../scripts/check_repository.py)
   includes prompt, version, inventory, link, coverage and budget checks.
@@ -79,7 +89,7 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and lists the 19 portable compilation units
+to the library's `include` and lists the 24 portable compilation units
 in `TEDS_SOURCES`. Include `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
@@ -181,8 +191,12 @@ links only the core. With the [reviewed provider](consumer-integration.md#build-
 the matrix adds three clients for a total of 23. A relocated reader installation supplies
 the logical client without a driver and the reader client with one
 owner-supplied driver. A separate driver owner builds without TEDS.
-Only the storage replay and [reader tests](../tests/test_onewire_read.cpp)
-use the provider's fake bus. The native CI jobs run the driver-free matrix.
+The storage replay, [reader tests](../tests/test_onewire_read.cpp)
+and five [host observers](../tests/test_bench_observation.cpp) use the
+provider's fake bus. One observer exercises all four combinations of
+case (62 or 64) and chip profile (DS2431 A2+ or original DS24B33).
+Each remaining observer selects one fixed combination. The native CI
+jobs run the driver-free matrix.
 
 ## Workflow pins and evidence limits
 
