@@ -2,7 +2,17 @@
 
 Research provenance: adapted from the public MIT-licensed [OneWireEEPROM research record](https://github.com/janhavelka/OneWireEEPROM/blob/b7127364fcf6d0a39f32a9f443c3171ca34f1001/docs/teds-standards-catalog.md).
 
-Research review: **2026-12-14**; IEEE 1451.4, IEEE 1451.0-2024 and ISO/IEC/IEEE 21451-4 catalogue entries rechecked 2026-12-15. Facts rechecked against the normative texts on 2026-12-16; see the [standards audit](audit-2026-12-16-standards.md). This is the TEDS source inventory and development plan. The [tested subset](reports/prompt_67.md) includes three IEEE 1451.4-2004 sensor codecs. Physical qualification remains open. Licensed copies of the normative texts are held by the owner and kept outside the repository.
+The **2026-12-14** research review covers the TEDS source inventory and
+development plan. The IEEE 1451.4, IEEE 1451.0-2024 and ISO/IEC/IEEE 21451-4
+catalogue entries were rechecked on 2026-12-15. The [standards audit](audit-2026-12-16-standards.md)
+checked the normative texts on 2026-12-16. The owner keeps licensed copies
+outside the repository.
+
+The [local audit](reports/prompt_67.md) covers verified read and write
+handoffs for IEEE 1451.4-2004 sensor Templates 29–39. For Templates 25–28
+and 43, only [selected fixed layouts](templates.md) passed local checks.
+Programmable settings and embedded or attached identities remain unresolved.
+Physical qualification remains open.
 
 TEDS is the independent format library; its codecs operate on caller-owned images. Optional storage adapters connect to OneWireEEPROM and other systems. See [the layer boundary](teds-scope.md) and [consumer integration](consumer-integration.md).
 

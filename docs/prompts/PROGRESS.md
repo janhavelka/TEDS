@@ -422,6 +422,14 @@ boundaries and identified stale example counts. Phase c and clean
 acceptance remain pending. Remote CI is deferred to promptset end.
 Release and hardware gates remain open.
 
+On 2026-12-29 the [phase c review](../reports/prompt_67.md#microphone-checks-phase-c-2026-12-29)
+at `8372fd17` reproduced the four local checks and all 320 proposed
+handoffs. Two independent reviews confirmed the six fixed layouts and
+98 disputed examples. Corrected the [catalogue](../teds-standards-catalog.md)
+to distinguish paired handoffs from fixed layouts. Stage 67 awaits
+clean phase d acceptance. Stages 40 and 78 remain blocked. Remote CI
+is deferred to promptset end. Release and hardware gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -651,6 +659,11 @@ Rechecked IEEE 1451.4-2004 Tables A.4–6, A.5 pp. 181–191, Clause 7,
 Annex B and the interface locators. Reproduced the [worksheet](../reports/inputs/acoustic-27-29-v1.md)
 and verified the 65 provider files at `3085b322`. No new fixture
 scope, redistribution rights, driver pin or physical evidence.
+
+On 2026-12-29 at `8372fd17` the [independent review](../reports/prompt_67.md#microphone-review-phase-c)
+rechecked internal access to all 14 available editions, the 2004 imprint,
+acoustic and interface locators and the unchanged driver export. The
+existing fixture permissions and branch limits still apply.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

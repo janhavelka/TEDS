@@ -4,12 +4,70 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 96b3a835ba7086b12e73e8dfe848d03152334104 |
+| Revision | 8372fd1754067c884ecb48a7f04fe3dd00f4a0f6 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Microphone checks, phase c, 2026-12-29
+
+**All four local checks passed at `8372fd17`.** The [parallel reviews](#microphone-review-phase-c)
+confirmed 160 paired branches across IEEE 1451.4-2004 Templates 29–39.
+Only the capacitive pair qualifies from [stage 29](prompt_29.md#template-handoffs).
+The five fixed layouts on 27 and 28 remain local results. The other
+25 layouts require D067 rulings and independent semantic fixtures.
+Clean phase d acceptance is pending.
+
+The wrapper confirmed main and origin/main at this revision at 09:53:58.
+The title, parent and six paths matched request `20261229-093705`.
+Receipt `20261229-095256-native-68808` passed 8/8 with 60 tests on the
+edits over `96b3a835`. Clean acceptance `20261229-091838-acceptance-68972`
+covers `4bdfaedd` only.
+
+Rebuilt the [proposed scope](#scope-after-stage-29) from the producers.
+The 42 subjects, four checks, 37 exclusions, gaps and 320 handoffs
+matched phase b byte for byte. Verified all 13 portions in eight blocked
+reports, 22 nested references, 52 results in 38 files, 19 definition
+digests and 406 claims. Both `check_audit` and `check_evidence` passed.
+Matched clean acceptance to 33 subject revisions including 44, 55, 56
+and 60. The other nine retain the limits recorded in phase b.
+
+Repeated the [focused checks](#consumer-checks-after-stage-29) with
+the same binaries and matching runtimes. GCC 15.1.0 Release passed
+23/23 and 18/18. LLVM-MinGW i686 Release and x86-64 Debug with ASan
+and UBSan each passed 14/14. All twelve vector scripts passed.
+Both regenerated includes matched all three builds. Reproduced 184
+user ID cuts and 972 body cuts. Host runner regressions, version
+generation in check mode and Doxygen 1.13.2 passed.
+
+| Required check | Reproduction at `8372fd17` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Storage routes and reader checks agreed. All 10,240 single-bit faults identified the affected page and withheld the view without changing the destination. |
+| [edition-verdict](prompt_55.md) | PASS. One corrected replay covered 512 images and 14,336 unpacked inspector calls, including 10,240 edition refusals, 1,024 exact exports and 512 last-page failures. The 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) | PASS. Installed trials `5f953c23` and `756ccfae` passed 26 clients without the provider and 29 with it. Checked maps, version selection and refusals for missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports and the snapshot test passed. The separate caller below rejected replacement at each source check. The 64-byte trial gives no full-chip qualification. |
+
+Verified the three [saved archives](#microphone-package-trials) by
+digest. All 144 members per archive matched committed inputs including
+the change log and example guide, accounting for five CRLF conversions
+and the serialized IDF manifest. Archive rejection tests passed. All
+93 relative file links and 15 same-page links per archive resolved.
+All 20 unpacked examples passed. ESP-IDF activation could not locate
+`esp-clangd`. Used the 6.1.1 environment's Python directly for the
+archive comparison. No new pack or target build.
+
+Rechecked the [16 comparison paths](../prompts/SOURCE_MAP.md), four
+licenses and 65 provider files. The [driver mismatch](#driver-and-rehearsal-limits)
+at line 566 persists at the reviewed pin and local origin/main.
+The provider passed 33/33 on host. Repeated the [offline rehearsal](#rehearsal-after-stage-29).
+All 18 checks passed, including five link checks. Case 64 gave 40 raw
+matches and case 62 gave 40 unsupported comparisons. All 80 corruptions
+and 320 simulated owner failures withheld frames. Keep 40 and 78
+blocked. No 79 maintenance path, 80 freeze, independent editor,
+physical result or product approval. Remote CI is deferred to promptset
+end. Release gates remain open.
 
 ### Microphone audit, phase b, 2026-12-29
 
@@ -4315,6 +4373,51 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Microphone review, phase c
+
+Two fresh independent read-only reviews ran in parallel on
+`e270d7a1..8372fd17`, including the phase b changes over `96b3a835`.
+Neither found a codec or consumer regression.
+
+- **Sources and requirements.** The reviewer checked the [2004 locators](#microphone-field-replay),
+  roles, exclusions and permissions. Absolute bit extraction and
+  85-digit decimal arithmetic agreed on 20 admitted or retained
+  records, 98 disputed boundaries, 64 strings, five chains and the
+  undefined case. Reopened the 14 base publications with PyMuPDF
+  1.27.2.2 and confirmed the imprint and locators through B.6.2.5.
+  Published corrections remain unverified. Independently calculated
+  lengths and stop positions from the bits. Recompiled the cut probe
+  against the unpacked core. All 15,362 truncations, 19,995 disputed
+  stops and 20 successes matched.
+- **Implementation and callers.** The reviewer installed a fresh
+  Release build. The acoustic clients measured 243, 185 and 191 bits.
+  Removing the acoustic objects broke all three links. Verified each
+  map had one selected definition and eight common objects. Rebuilt
+  the reviewer's caller with GCC `-O3` against the unpacked core using
+  independently regenerated inputs. For all 118 rows, form two
+  checked pages and read five bytes at a time. Replacing the source
+  at each check gave 1,652 refusals. Flipping bit 6 in each page
+  byte gave 7,552 checksum failures. Substituting each of the 255
+  other IDs per row gave 30,090 stops at bit 74. Flipping each bit
+  from the disputed property through closure
+  preserved all 19,897 stops. Passed 3,632 short writes and 5,874
+  read limits from closure through bit 496, including user data.
+
+Separately checked every adjacent pair of usable gain and test loss
+codes. For each endpoint convert the exact value in dB to binary64,
+then use Python `Fraction` for the midpoint and distances. Encode
+the midpoint rounded to binary64 and both immediate neighbors.
+The nearer endpoint wins, with even codes on ties. All 15,348 writes
+matched the expected code at bit 102 on 27 or 110 on 28.
+
+The [catalogue](../teds-standards-catalog.md) still named three sensor
+codecs. Compared the manifest, installed selections and producer rows
+and corrected the summary. No package member changed. Stage 61 has no
+run to refresh. Reread [67](../prompts/67_final-independent-audit.md)
+against the integrated diff. `git diff --check e270d7a1` passed and
+`python scripts/check_promptset.py --next` validated 80 stages and
+selected 67. Reserve the scope and handoff blocks for phase d.
+
 ### Microphone review, phase b
 
 Two fresh independent read-only reviews ran in parallel on clean
@@ -6137,8 +6240,7 @@ do not cover every such input.
 
 ## Next action
 
-Take the [microphone audit](#microphone-audit-phase-b-2026-12-29)
-through independent phase c review and clean phase d acceptance.
+Run clean phase d acceptance on the committed [phase c checkpoint](#microphone-checks-phase-c-2026-12-29).
 Rebuild the scope and handoffs from the producer reports, compare
 against the proposed rows and repeat the four minimum checks. Review
 the installed consumers and archive bytes against the committed guide
