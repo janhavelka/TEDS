@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 32 |
 | Status | PARTIAL |
-| Revision | 22229b155462d0be648fd7086c7db460d41e93b5 |
+| Revision | 0b4917a0385d04ac14be27eba60d90965a8f67ee |
 | Outputs | `exact-record-sizing` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -16,8 +16,7 @@
 Focused checks cover the working changes over `22229b15` on main and
 origin/main. That revision expanded the budget requirements during
 verification of the previous checkpoint. The 62-test native receipt
-over `36ca1d5e` covers only that earlier working tree. A new wrapper
-run and committed-source acceptance remain open.
+over `36ca1d5e` covers only that earlier working tree.
 
 Consumed [audit-mixed-mode-core](prompt_14.md) at `f019370f`.
 No alternative prerequisite. Compared the selector and descriptor
@@ -170,7 +169,7 @@ Reread [prompt 32](../prompts/32_exact-record-sizing.md) against the
 working changes. Reviewed selector and body ownership, bit and page
 arithmetic, destination preservation, isolated linking and the evidence
 dependencies. The [local audit](prompt_67.md) reopened because its
-accepted scope excluded stage 32. Phase c independent review pending.
+accepted scope excluded stage 32.
 
 Two independent read-only reviews of the working changes over
 `22229b15` found no blocking issue. The budget review checked the
@@ -180,11 +179,63 @@ The writer review checked bounds, selector placement, failure paths,
 register and profile refusal, and reproduced the 12 image digests
 and 683-bit chain. Neither review supplies acceptance evidence.
 
+### Phase c independent review, 2026-12-29
+
+Reviewed all 33 paths in `22229b15..0b4917a0` against the full prompt.
+The commit matches request `20261229-203550`. Main and origin/main
+both pointed to `0b4917a0`. Native receipt `20261229-211719-native-41056`
+passed all eight checks, including 62 Release tests with
+`teds_record_sizing` and `teds_extensions`. It records working changes
+over `22229b15`. Clean acceptance remains open.
+
+Two independent read-only reviews ran in parallel on `0b4917a0`.
+Neither found a defect requiring a source change.
+
+- The source reviewer checked the base edition, all 16 budgets and
+  the 32 labelled row regressions. A separate mutation sweep rejected
+  incorrect counts, invented tutorial widths and a 350-bit maximum
+  for 28. String5 uses a five-bit length (7.4.5.2.8 pp. 35–36 and
+  A.5 p. 185). Its 31-character limit accounts for the extra five
+  bits under D026. Independent packing reproduced all 12 records,
+  2976 physical bytes and the three-sensor image.
+- The caller reviewer checked selector ownership, descriptor traversal,
+  storage bounds, CMake registration and both manifests. A temporary
+  GCC 15.1.0 caller compared status and diagnostic positions at all
+  17,260 shorter limits across the 12 records. Failed writes preserved
+  output. It also passed 3120 offset windows, 204 storage cases and
+  refusals for missing bodies, stale pins and mismatched owners or Basic.
+
+Repeated the following checks on the reviewed commit.
+
+- Reopened the cited IEEE base edition with PyMuPDF 1.27.2.2 and
+  rechecked the printed locators above. Corrections remain unverified.
+  Read the 16 comparison paths at the four source map pins.
+  Matched all eight selected handoff rows and fixture digests against
+  the producers. The extracted extension definitions match `31c21dce`.
+- Repeated the three producer worksheet commands, sizing reproduction
+  and stage 18 concatenation from [focused checks](#focused-checks).
+  The 683-bit chain again gave checksums `c4 89 61 00` and the same
+  image digest. The 32 labelled mutations and a separate 96 changes
+  across all 16 rows failed for their intended IDs. Removing the four
+  absent tutorial keys passed. All 411 register claims validated.
+  Only review digests changed on the 324 affected prior claims.
+- Regenerated the sizing include. Rebuilt and ran the Clang i686
+  sizing and boundary callers and x86-64 ASan/UBSan sizing caller
+  with the flags above. All passed.
+- Linked a disposable copy of the sizing caller with
+  [Region.cpp](../../adapters/onewire/src/Region.cpp) using the GCC
+  flags above. For each worksheet row, compared `planRecord` with
+  `onewire::capacity` using the measured bits and 1–17 pages. Used
+  whole memory and a separate selection with one guard page at each
+  end. All 408 comparisons agreed on fit, required physical bytes and
+  spare counts. Adding one character after each exact-fit plan at
+  496, 992 and 3968 bits returned `BufferTooSmall` with the image intact.
+  No driver or device participated.
+
 ## Next action
 
-Verify the wrapper commit, synchronized main and native receipt. Review
-the integrated revision independently in phase c. Require clean local
-acceptance on committed source in phase d. Stage 33 owns lossless editing.
+Verify synchronization and the clean local acceptance receipt on the
+committed phase c checkpoint in phase d. Stage 33 owns lossless editing.
 Repeat oversized calibration sizing when stages 19–21 publish the
 applicable paired handoffs and stage 22 verifies combinations. No claim
 for disputed Template 28 fields, production extensions, application-register
