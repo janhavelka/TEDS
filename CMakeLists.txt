@@ -181,6 +181,10 @@ if(TEDS_BUILD_TESTS)
             add_test(NAME teds_bench_route COMMAND "${Python3_EXECUTABLE}" -B
                 "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_route.py"
                 "$<TARGET_FILE:teds_bench_observation>" "$<TARGET_FILE_DIR:teds_bench_decode>")
+            add_test(NAME teds_bench_attended COMMAND "${Python3_EXECUTABLE}" -B
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_attended.py"
+                "$<TARGET_FILE_DIR:teds_bench_decode>")
+            set_tests_properties(teds_bench_attended PROPERTIES TIMEOUT 60)
         endif()
         if(TARGET teds_bench_observation AND CMAKE_INTERPROCEDURAL_OPTIMIZATION AND CMAKE_NM)
             add_test(NAME teds_bench_link COMMAND "${Python3_EXECUTABLE}" -B

@@ -72,10 +72,10 @@ at the commit above. Use an empty build directory B with GCC and Ninja.
 ```sh
 cmake -S . -B B -G Ninja -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_ONEWIRE_ADAPTER=ON -DTEDS_ONEWIRE_ROOT=P -DTEDS_ONEWIRE_REVISION=3085b322077fffb498471c98f0ff61a98af99f34 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
 cmake --build B --target teds_bench_observation teds_bench_decode
-ctest --test-dir B -R '^teds_(hil|bench_observation|bench_link|bench_replay|bench_route)$' --output-on-failure --no-tests=error
+ctest --test-dir B -R '^teds_(hil|bench_observation|bench_link|bench_replay|bench_route|bench_attended)$' --output-on-failure --no-tests=error
 ```
 
-Check that all five tests ran. Link inspection needs an unstripped
+Check that all six tests ran. Link inspection needs an unstripped
 executable and a compatible `nm`. Other configurations can retain unused
 write code. Never use a host test binary as a firmware image.
 
@@ -182,3 +182,58 @@ Exit 5 means the record was published but temporary cleanup failed.
 Preserve the receipt, inspect the private directory for a leftover
 `.replay-*` link and verify the record before cleanup. Never retry a
 physical action to resolve a file error.
+
+## Rehearse operator holds
+
+Only `attended --fake` runs observations. It uses the two host executables
+above in a trusted build directory B. Keep that build, the runner and the
+private working directory under your control throughout the rehearsal.
+The example below creates a synthetic request from the test worksheet.
+Use absolute paths for B and a fresh private directory D outside Git.
+Run from the checkout root with a terminal available for responses.
+
+~~~sh
+python -B -c "import sys,pathlib; sys.path.insert(0,'tests'); from test_bench_attended import encoded,example; pathlib.Path(sys.argv[2]).open('xb').write(encoded(example(sys.argv[1])))" B D/request.json
+python scripts/hil.py attended --fake B D/request.json D/run
+~~~
+
+Review the request privately before responding. It is a UTF-8 JSON object
+of at most 32768 bytes. Keep the original with the results.
+
+| Key | Contents |
+| --- | --- |
+| `schema` | `teds-fake-1` |
+| `observer_sha256`, `decoder_sha256` | Lowercase hex digests of `teds_bench_observation` and `teds_bench_decode` |
+| `62`, `64` | Each has `fixture` and `reference` as in [replay](#input-contract), plus `memory` with the full simulated chip bytes in lowercase hex. Use null to skip one case. |
+
+Use the fixed bindings from `tests/test_bench_observation.cpp` in the
+checkout. Port, epoch, connection and configuration are 1, route is 3,
+chip is 19 and content is 27. Use address 0 and either DS2431 A2+
+(`2d01020304050657`, 128 bytes) or original DS24B33
+(`2301020304050628`, 512 bytes). The two case selections are independent.
+No application register, multi-node or maintenance action is available.
+
+1. Check the request digest, case, profile, owner, association, instruments
+   and listed holds at each prompt on standard error. Each prompt covers
+   one simulated observation including entry, two full reads and cleanup.
+   There is no disconnect, replacement or change to a physical line.
+2. To proceed, type the exact `respond` line and press Enter. Each prompt
+   accepts one response. A blank line, EOF, wrong response or expired
+   challenge stops the run. The runner waits for input and checks the
+   120-second limit again before starting the fake reader. This exercise
+   accepts test input and cannot authenticate a person or grant live access.
+3. Keep the final JSON from standard output separately. Check `run_sha256`
+   against the exact bytes of `D/run/run.json` and verify each recorded
+   case using its receipt and the [replay command](#compare-a-replay).
+   Case files contain private data. No response is stored.
+
+The runner creates D/run once. A zero exit covers selected simulations
+only. Inspect all four rows for comparisons, skipped, blocked or unstarted
+cases. `observation_exit` records the result before saving the summary.
+Exit 3 indicates refusal or expiry, 4 a recorded mismatch and 5 a cleanup
+problem. Exit 2 covers invalid inputs, interruption or an I/O failure.
+An `unavailable` row retains the earlier receipt if rechecking fails.
+An `unconfirmed` row supplies only an expected digest for a publication
+the runner could not establish. On either condition, a missing summary
+or `summary_unconfirmed`, preserve available receipts and reconcile the
+directory manually. No action is retried.

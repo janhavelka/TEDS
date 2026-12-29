@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Offline campaign planning, single-fixture preflight and replay. No device backend."""
+"""Offline campaign planning, preflight, fake observations and replay. No device backend."""
 import base64
 import hashlib
 import json
@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import time
 
 
 DRIVER = "3085b322077fffb498471c98f0ff61a98af99f34"
@@ -15,6 +16,8 @@ PROFILES = {"Ds2431A2Plus": (0x2D, 128), "Ds24b33": (0x23, 512)}
 MAX_INPUT = 8192
 MAX_REPLAY = 32768
 MAX_EVIDENCE = 49152
+MAX_REQUEST = 32768
+HOLD_SECONDS = 120
 BRIDGE_FIELDS = (
     "basic", "letter", "warning", "body_bits", "required_bits", "measurand", "unit",
     "precision", "configuration", "initials", "physical_min", "physical_max",
@@ -193,6 +196,13 @@ def observations(case, packet):
     physical = reads[0]["physical"]
     require(physical == reads[1]["physical"], "unequal acquisitions")
 
+    validate_reference(case, fixture, reference)
+    return fixture, physical, reference
+
+
+def validate_reference(case, fixture, reference):
+    binding = fixture["binding"]
+    size = binding["bytes"]
     reader = fixture["instruments"]["independent_reader"]
     require(reader not in (fixture["board"], fixture["owner"]), "reader aliases owner")
     expected = dict(reader=reader, version=fixture["reader_version"], fixture=fixture["fixture"],
@@ -206,7 +216,6 @@ def observations(case, packet):
         fields(reference["bridge"], BRIDGE_FIELDS)
     else:
         require(reference["bridge"] is None, "wrong reference interpretation")
-    return fixture, physical, reference
 
 
 def matches_bridge(actual, expected):
@@ -284,13 +293,16 @@ def digest(path):
     return value.hexdigest()
 
 
-def publish(directory, case, evidence):
+class LinkedInterrupt(KeyboardInterrupt):
+    """Interrupted after the destination became a link to this publication."""
+
+
+def publish(target, evidence):
     import tempfile
 
     # The caller supplies an existing, private directory. Link the complete
     # file without replacement. Never fall back to truncation or rename.
-    target = directory / f"case-{case}.json"
-    output = tempfile.NamedTemporaryFile(dir=directory, prefix=".replay-", delete=False)
+    output = tempfile.NamedTemporaryFile(dir=target.parent, prefix=".replay-", delete=False)
     temporary = Path(output.name)
     try:
         with output:
@@ -298,6 +310,16 @@ def publish(directory, case, evidence):
             output.flush()
             os.fsync(output.fileno())
         os.link(temporary, target)
+    except KeyboardInterrupt:
+        # Identical bytes might belong to a prior run. Check file identity
+        # while we still hold the temporary name, before retiring it.
+        try:
+            linked = not target.is_symlink() and temporary.samefile(target)
+        except OSError:
+            linked = False
+        if linked:
+            raise LinkedInterrupt from None
+        raise
     finally:
         try:
             temporary.unlink()
@@ -308,6 +330,10 @@ def publish(directory, case, evidence):
         else:
             cleaned = True
     return cleaned
+
+
+def executable(build, name):
+    return Path(build).resolve() / (name + ".exe" if os.name == "nt" else name)
 
 
 def replay(case, action, build, destination, stream):
@@ -324,9 +350,20 @@ def replay(case, action, build, destination, stream):
         require(len(data) <= MAX_REPLAY, "input too large")
     else:
         data = bounded(stream, MAX_REPLAY)
+    evidence, summary = evaluate(case, data, executable(build, "teds_bench_decode"))
+    if saved is not None:
+        require(saved == evidence, "evidence or build changed")
+    elif not publish(Path(destination) / f"case-{case}.json", evidence):
+        return 5, dict(summary, cleanup_pending=True)
+    return (0 if summary["comparison"] == "match" else 4), summary
+
+
+def evaluate(case, data, decoder, expected_decoder=None):
+    require(len(data) <= MAX_REPLAY, "input too large")
     fixture, physical, reference = observations(case, parse(data))
-    decoder = Path(build).resolve() / ("teds_bench_decode.exe" if os.name == "nt" else "teds_bench_decode")
     binary = digest(decoder)
+    if expected_decoder is not None:
+        require(binary == expected_decoder, "decoder changed")
     result = compare(case, fixture, physical, reference, decoder)
     require(digest(decoder) == binary, "decoder changed")
     record = dict(schema="teds-offline-evidence-1", case=case, physical_evidence=False, admitted=False,
@@ -335,11 +372,201 @@ def replay(case, action, build, destination, stream):
     evidence = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
     require(len(evidence) <= MAX_EVIDENCE, "evidence too large")
     summary = dict(case=case, receipt_sha256=hashlib.sha256(evidence).hexdigest(), **result)
-    if saved is not None:
-        require(saved == evidence, "evidence or build changed")
-    elif not publish(Path(destination), case, evidence):
+    return evidence, summary
+
+
+def fake_request(data):
+    request = parse(data)
+    fields(request, ("schema", "observer_sha256", "decoder_sha256", "62", "64"))
+    require(request["schema"] == "teds-fake-1", "unknown fake request")
+    for key in ("observer_sha256", "decoder_sha256"):
+        image(request[key], 32)
+    for case in (62, 64):
+        item = request[str(case)]
+        if item is None:
+            continue
+        fields(item, ("fixture", "memory", "reference"))
+        fixture = item["fixture"]
+        size = validate_fixture(case, fixture)["physical_bytes"]
+        validate_reference(case, fixture, item["reference"])
+        image(item["memory"], size)
+        # Only the two synthetic targets in tests/test_bench_observation.cpp.
+        binding = fixture["binding"]
+        rom = "2d01020304050657" if size == 128 else "2301020304050628"
+        require(binding == dict(port=1, route=3, epoch=1, connection=1, configuration=1,
+                                content=27, chip=19, address=0, bytes=size, rom=rom,
+                                profile=binding["profile"]), "unavailable fake target")
+    require(request["62"] or request["64"], "no fixture selected")
+    return request
+
+
+def ask_fake(case, item, scope, stream):
+    # One prompt and one bounded answer. No grants in files or command arguments.
+    challenge = os.urandom(8).hex()
+    answer = f"approve {case} {challenge}"
+    spec = CASES[case]
+    question = dict(mode="offline", case=case, setup=spec["setup"],
+                    action="simulate one observation with two full reads and cleanup",
+                    profile=item["fixture"]["binding"]["profile"], request_sha256=scope,
+                    check=["fixture, association, owner and build", *spec["instruments"], *spec["holds"]],
+                    expires_seconds=HOLD_SECONDS, respond=answer)
+    deadline = time.monotonic() + HOLD_SECONDS
+    print(json.dumps(question), file=sys.stderr, flush=True)
+    response = stream.readline(64)
+    if response not in ((answer + "\n").encode(), (answer + "\r\n").encode()):
+        return None
+    return deadline
+
+
+def fake_packet(case, item, observer, expected):
+    import subprocess
+
+    fixture = item["fixture"]
+    binding = fixture["binding"]
+    args = [str(observer), str(case), binding["profile"]]
+    try:
+        proc = subprocess.run(args, input=bytes.fromhex(item["memory"]), stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, timeout=10)
+    except subprocess.SubprocessError:
+        raise ValueError("fake observation interrupted") from None
+    require(proc.returncode == 0 and len(proc.stdout) <= 4096, "fake observation failed")
+    frame = parse(proc.stdout)
+    flag = "analog_continuous" if case == 62 else "safe_return"
+    fields(frame, ("binding", flag, "reads", "logical"))
+    require(same(frame["binding"], binding) and frame[flag] is True, "unconfirmed fake observation")
+    require(frame["reads"] == [item["memory"]] * 2, "unexpected fake reads")
+    data = bytes.fromhex(item["memory"])
+    logical = b"".join(data[i+1:i+32] for i in range(0, len(data), 32))
+    require(frame["logical"] == logical.hex(), "unexpected fake mapping")
+    # This pinned test pipe emits a frame only after both targeted transfers,
+    # release, owner confirmation and the final binding check.
+    passes = [dict(binding=binding, physical=value, targeted=True, released=True,
+                   status="ok", **{"pass": i}) for i, value in enumerate(frame["reads"], 1)]
+    capture = dict(selection=fixture, image_sha256=expected, passes=passes,
+                   after=frame["binding"], **{flag: True})
+    packet = dict(schema="teds-replay-1", fixture=fixture, capture=capture, reference=item["reference"])
+    return json.dumps(packet, separators=(",", ":"), allow_nan=False).encode("ascii")
+
+
+def unconfirmed(row):
+    row["expected_sha256"] = row.pop("receipt_sha256")
+    row.pop("handoff", None)
+    row["status"] = "unconfirmed"
+
+
+def receipts_intact(directory, rows):
+    # Confirm the complete bytes even on refusal or interruption.
+    intact = True
+    for row in rows:
+        if row["status"] in ("unconfirmed", "unavailable"):
+            intact = False
+            continue
+        if "receipt_sha256" not in row:
+            continue
+        path = directory / f"case-{row['case']}.json"
+        try:
+            require(path.is_file() and not path.is_symlink(), "invalid case file")
+            with path.open("rb") as f:
+                saved = bounded(f, MAX_EVIDENCE)
+            matches = hashlib.sha256(saved).hexdigest() == row["receipt_sha256"]
+        except (OSError, ValueError, KeyboardInterrupt):
+            matches = False
+        if not matches:
+            row["status"] = "unavailable"
+            row.pop("handoff", None)
+            intact = False
+    return intact
+
+
+def attended_fake(build, source, directory, stream):
+    require(stream is not None and source.is_file(), "missing rehearsal input")
+    with source.open("rb") as f:
+        data = bounded(f, MAX_REQUEST)
+    request = fake_request(data)
+    scope = hashlib.sha256(data).hexdigest()
+    observer = executable(build, "teds_bench_observation")
+    decoder = executable(build, "teds_bench_decode")
+    runner = digest(Path(__file__))
+    rows = []
+    for case, spec in CASES.items():
+        if "blocked" in spec:
+            rows.append(dict(case=case, status="blocked", reason=spec["blocked"]))
+        else:
+            rows.append(dict(case=case, status="not_started" if request[str(case)] else "skipped"))
+
+    def unchanged():
+        with source.open("rb") as f:
+            require(bounded(f, MAX_REQUEST) == data, "request changed")
+        require(digest(observer) == request["observer_sha256"] and
+                digest(decoder) == request["decoder_sha256"] and digest(Path(__file__)) == runner,
+                "rehearsal build changed")
+        require(receipts_intact(directory, rows), "case record changed")
+
+    unchanged()
+    directory.mkdir(mode=0o700)
+    summary = dict(schema="teds-fake-run-1", mode="offline", admitted=False, physical_evidence=False,
+                   request_sha256=scope, runner_sha256=runner, observer_sha256=request["observer_sha256"],
+                   decoder_sha256=request["decoder_sha256"], cases=rows)
+    code = 0
+    row = None
+    try:
+        for row in rows:
+            if row["status"] != "not_started":
+                continue
+            case = row["case"]
+            item = request[str(case)]
+            row["status"] = "held"
+            unchanged()
+            deadline = ask_fake(case, item, scope, stream)
+            if deadline is None:
+                row["status"] = "declined"
+                code = 3
+                break
+            unchanged()
+            if time.monotonic() >= deadline:
+                row["status"] = "expired"
+                code = 3
+                break
+            row["status"] = "started"
+            packet = fake_packet(case, item, observer, request["observer_sha256"])
+            unchanged()
+            evidence, result = evaluate(case, packet, decoder, request["decoder_sha256"])
+            unchanged()
+            row.update(result, status="publishing")
+            cleaned = publish(directory / f"case-{case}.json", evidence)
+            row["status"] = "recorded"
+            if not cleaned:
+                row["cleanup_pending"] = True
+                code = 5
+            elif result["comparison"] != "match":
+                code = 4
+            unchanged()
+            if code:
+                break
+    except (OSError, ValueError, KeyboardInterrupt) as exc:
+        code = 2
+        summary["stopped"] = ("interrupted" if isinstance(exc, KeyboardInterrupt)
+                              else "input, observation or evidence failure")
+        if row and row["status"] in ("held", "started"):
+            row.update(status="stopped", during=row["status"])
+        elif row and row["status"] == "publishing":
+            if isinstance(exc, LinkedInterrupt):
+                row["status"] = "recorded"
+            else:
+                unconfirmed(row)
+    if not receipts_intact(directory, rows):
+        code = 2
+        summary["evidence_incomplete"] = True
+    summary["observation_exit"] = code
+    record = (json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
+    try:
+        cleaned = publish(directory / "run.json", record)
+    except (OSError, KeyboardInterrupt):
+        return 2, dict(summary, summary_unconfirmed=True)
+    summary["run_sha256"] = hashlib.sha256(record).hexdigest()
+    if not cleaned:
         return 5, dict(summary, cleanup_pending=True)
-    return (0 if result["comparison"] == "match" else 4), summary
+    return code, summary
 
 
 def run(args, stream):
@@ -347,6 +574,11 @@ def run(args, stream):
         return 0, plan()
     if args == ["attended"]:
         return 3, dict(blocked="no frozen build or attended backend")
+    if len(args) == 5 and args[:2] == ["attended", "--fake"]:
+        try:
+            return attended_fake(args[2], Path(args[3]), Path(args[4]), stream)
+        except (ValueError, OSError, KeyboardInterrupt):
+            return 2, dict(error="invalid rehearsal inputs, build or output")
     if ((len(args) == 2 and args[0] == "preflight" or
          len(args) == 4 and args[0] in ("compare", "verify")) and args[1] in map(str, CASES)):
         case = int(args[1])
@@ -361,7 +593,7 @@ def run(args, stream):
         except OSError:
             return 2, dict(case=case, error="offline I/O failed")
     return 2, dict(error="usage: hil.py plan | preflight CASE | compare CASE BUILD DIRECTORY | "
-                         "verify CASE BUILD SHA256 | attended")
+                         "verify CASE BUILD SHA256 | attended --fake BUILD REQUEST NEW_DIRECTORY")
 
 
 def main():

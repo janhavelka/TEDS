@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | c5cd7de9a50022ebd9e2575159bee8c0a9220036 |
+| Revision | 6fc618debd4546b79b579e7a16825550fa274644 |
 | Outputs | `bench-runner` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -12,11 +12,63 @@
 
 ## Evidence
 
+### Operator holds
+
+Phase b, 2026-12-29. These checks cover working changes over the
+synchronized revision above. The previous replay checkpoint reached main
+at 02:23:12. Wrapper receipt `20261229-022202-native-69608` passed eight
+checks including 52 native tests on the replay changes over `c5cd7de9`
+only. Current wrapper checks and synchronization are pending.
+
+[D099](../decisions.md) connects [the CLI](../../scripts/hil.py) to the
+test observer and replay under [attended --fake](../../examples/onewire-bench/README.md#rehearse-operator-holds).
+Each selected case gets one fresh challenge for one observation. The
+120-second limit is a rehearsal choice checked before dispatch. Standard
+input can be scripted. No response authenticates a person or authorizes
+device access. A single run creates individual private case files and
+a redacted `run.json`. Verify its digest separately and replay the
+case receipts. No retries or reuse of the output directory.
+
+Rechecked [39](prompt_39.md), the ordinary Reader binding, targeted
+transfer checks, observation owner and selected profiles in the pinned
+driver source. No adapter or core changes since replay. No local tag
+points at that pin. Reopened IEEE 1451.4-2004 internally with PyMuPDF
+1.27.2.2 for 5.1.2, 6.2.2, 6.3.1, 8.1.2.1–2, 8.3–8.5, Figures 10 and 14
+and Tables 17–20. Retain the distinct Class 1 switching and Class 2
+analog holds. Corrections remain unverified. No new board, measurement,
+independent reader, release tag or template evidence.
+
+Reused the provider-enabled Release build and flags from [replay](#offline-replay).
+
+~~~sh
+cmake --build B --parallel 5 --target teds_bench_decode teds_bench_observation teds_onewire_read teds_region_tests
+ctest --test-dir B --output-on-failure --no-tests=error -R '^teds_(hil|onewire_read|region|bench_observation|onewire_provider|bench_link|bench_replay|bench_route|bench_attended)$'
+python -B tests/test_bench_attended.py B -v
+python -B tests/test_bench_replay.py B/teds_bench_decode.exe
+python -B tests/check_bridge_vectors.py
+~~~
+
+- PASS 9/9 CTest including 6/6 in the updated example selection, replay
+  13/13 and the worksheet's 414 combinations, limits and negative cases.
+- PASS [attended tests](../../tests/test_bench_attended.py) 20/20.
+  Covered changed fixture, build mismatch, absent instruments, swapped
+  association, stale and expired approval, cancellation, corrupt data,
+  failed comparison, interrupted publication and missing or altered files.
+  The documented example produced two verified receipts and a matching
+  summary digest. It exercised 62 on simulated DS2431 A2+ and 64 on
+  simulated original DS24B33. Cases 65 and 63 remained blocked.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_bench_attended.py", "sha256": "e49a8f69955bcfa268406e2132d0e9038150fd8cfefb4cd0c88f48f5620df4a8"}
+}
+~~~
+
 ### Offline replay
 
-Phase b, 2026-12-29. Focused results cover working changes over the
-synchronized revision above. The previous checkpoint reached that
-revision on main at 02:07:54. Wrapper receipt
+Phase b, 2026-12-29. Focused results cover working changes over
+`c5cd7de9a50022ebd9e2575159bee8c0a9220036`, synchronized on main
+at 02:07:54. Wrapper receipt
 `20261229-020654-native-67900` passed eight checks including 51 native
 tests on the previous changes over `2f3709d2` only.
 
@@ -72,12 +124,6 @@ python -B tests/test_bench_replay.py B/teds_bench_decode.exe -v
   redaction, tampering, duplicate publication and interrupted writes.
 - PASS synthetic CLI compare and verify using byte streams. Both package
   manifests passed `validate_exports` with 122 proposed paths each.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "58c0f36eaa1f60a1beaa75139ec2977b85534a0264716c2520c6180587aba088"}
-}
-~~~
 
 ### Source checks
 
@@ -196,12 +242,24 @@ full and return the receipt with exit 5 on that cleanup failure. Added
 regressions. Two fresh parallel reviews checked the repairs and the
 fake-bus route with no outstanding findings in this slice.
 
+Two independent parallel reviews of operator holds and evidence over
+`6fc618de` found missing receipt checks on refusal and lost receipts on
+interrupted publication. Reproduced both and a changed request during
+decode. Recheck inputs before publication and earlier files on every
+orderly exit. Fresh parallel checks found interruption during that final
+inspection and a false receipt on identical conflicting bytes. Reproduced
+both. Check file identity before temporary cleanup on interrupted link,
+withhold unconfirmed handoffs and retain prior digests on a failed final
+check. Added regressions and reran all nine focused checks. Two further
+fresh parallel reviews confirmed the repairs and documented example.
+Full stage review and acceptance remain open.
+
 ## Next action
 
-Continue phase b with attended holds on fakes, one-use action approvals
-and run summaries. Only the test route joins driver and replay. Complete
-board configurations and capture protocols, multi-node association,
-missing or reordered regions and generation checks as inputs permit.
+Continue phase b with read-only board configurations, build recipes
+and capture protocols. Recheck the target driver and board inputs first.
+Complete multi-node association, missing or reordered regions and generation
+checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.
 
 Stage 40 still needs a compatible reviewed driver for ESP. Case 65
