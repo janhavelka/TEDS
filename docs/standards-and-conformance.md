@@ -11,11 +11,13 @@ acquisition gates. The [memory-budget note](teds-memory-budget.md) separates
 public field-count calculations from normative validity and physical mapping.
 
 The [local review](reports/prompt_67.md) covers the portable primitives
-and both directions of IEEE 1451.4-2004 sensor Templates 30–35 and 39.
+and both directions of IEEE 1451.4-2004 sensor Templates 30–39.
+The [temperature checks](reports/prompt_27.md) cover 18 thermocouple
+choices, 32 RTD combinations and one thermistor layout.
 Local checks also cover [tables](reports/prompt_19.md),
 [polynomials](reports/prompt_20.md) and [frequency response](reports/prompt_21.md).
 All three calibration templates still need published handoffs. The other
-nine sensor templates, physical chip I/O, independent interoperability and edition
+six sensor templates (25–29 and 43), physical chip I/O, independent interoperability and edition
 conformance remain open. No certification is claimed.
 
 ## Source register

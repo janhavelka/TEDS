@@ -46,7 +46,7 @@ The example uses a synthetic identity and three Steinhart–Hart
 coefficients. It requests 33094 Ω at 0 °C and 0.00174 W/°C for
 self-heating. The 332-bit record reads back as 33093.96 Ω and
 0.0017411 W/°C at the displayed precision. See the
-[Template 38 scales](../docs/templates.md#thermistor).
+[Template 38 scales](https://github.com/janhavelka/TEDS/blob/main/docs/templates.md#thermistor).
 
 ## RTD
 
@@ -59,7 +59,8 @@ cmake --build build --config Release --target teds_rtd_example
 
 The example writes a 100 Ω reference with the 0.003851 curve and reads
 the assigned A coefficient from the 204-bit record. It uses a synthetic
-identity. See [Template 37](../docs/templates.md#rtd) for stored choices.
+identity. See [Template 37](https://github.com/janhavelka/TEDS/blob/main/docs/templates.md#rtd)
+for stored choices.
 
 ## Thermocouple
 

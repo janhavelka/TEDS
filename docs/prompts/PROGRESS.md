@@ -340,6 +340,16 @@ board owners and the stage 37 and 68 multi-node path with an independent
 node-list image and driver-multi results. Resume b on changed inputs.
 Live access is disabled. Remote CI is deferred to promptset end.
 
+On 2026-12-29 the [stage 67 local audit](../reports/prompt_67.md#temperature-and-bench-audit-phase-b-2026-12-29)
+at `526a76bc` covered 40 subjects, 39 exclusions and 318 sensor handoffs.
+All four checks passed. The [parallel reviews](../reports/prompt_67.md#temperature-and-bench-review)
+confirmed the temperature fields and simulated bench limits. Corrected
+the public counts and two example links. All three local archives passed
+with 124 members each. The native matrices passed 20 clients without
+a driver and 23 with one. Stage 78 remains blocked. Phase c review and
+clean acceptance of 67 are pending. Remote CI remains deferred to
+promptset end. No release, hardware or downstream approval.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -524,6 +534,13 @@ rechecked internal access at `618e7815` to IEEE 1451.4-2004, 4.2.2,
 and 10–14, Tables 17–20 and A.10. Corrections remain unverified.
 The driver export and stage 15 worksheet still match. No new tag,
 rights, independent node-list fixture, reader or measurement evidence.
+
+On 2026-12-29 at `526a76bc` the [stage 67 replay](../reports/prompt_67.md#temperature-field-replay)
+reconfirmed internal access to all 14 available base publications.
+Rechecked IEEE 1451.4-2004 Tables A.13–16, A.5 pp. 227–233, B.6,
+B.3.3–4 and the [interface locators](../reports/prompt_78.md#source-checks).
+The 65 provider files matched `3085b322` and 33 provider tests passed.
+No new fixture, correction, tag, redistribution or hardware evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

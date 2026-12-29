@@ -138,8 +138,9 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 118 paths including ten sensor APIs, three calibration APIs
-and their examples.
+D055 selects 124 paths including ten sensor APIs, three calibration APIs
+and their examples. The six [bench files](../examples/onewire-bench/README.md)
+ship with the examples. The rehearsal runner and tests require the checkout.
 [`package_inventory`](../scripts/check_promptset.py)
 derives the set from Git's index and mandatory files. Keep every path
 explicit in both `export.include` and the component's `files.include`
@@ -151,7 +152,7 @@ after excluding `**/*`. The two manifests give the full path lists.
 | Shared list and both config templates under cmake/ | 3 |
 | Public headers under include/TEDS/ | 24 |
 | Portable sources (24) and internal headers (25) under src/ | 49 |
-| Consumer, host, ESP-IDF and port examples including their guide | 30 |
+| Consumer, host, ESP-IDF, port and bench examples including guides | 36 |
 | Under `adapters/onewire/` — `CMakeLists.txt`, `cmake/Provider.cmake`, `include/TEDS/onewire/Region.h`, `include/TEDS/onewire/Reader.h`, `src/Region.cpp` and `src/Reader.cpp` | 6 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,

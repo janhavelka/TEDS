@@ -4,16 +4,204 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 6d432839fbdad9b607a335623f2aa57aec14ea97 |
+| Revision | 526a76bc061576763e38f7172a69d8833a000597 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened 2026-12-28 for the [stage 27 evidence](prompt_27.md).
-The dated results below cover the earlier scope. The previous scope
-and handoff blocks remain in the history at `7b6da3eb`.
+### Temperature and bench audit, phase b, 2026-12-29
+
+**All four local checks passed.** The ten IEEE 1451.4-2004 sensor
+definitions (30–39) support both directions for the verified branches.
+The inspector keeps bodies opaque. [Stage 78](prompt_78.md) adds host
+rehearsal of ordinary reads for two simulated setups. It has no qualified
+target, board or physical result. The audit remains open for phase c
+and clean acceptance. Remote CI is deferred to promptset end.
+
+The wrapper verified main equal to origin/main at `526a76bc` at 04:35:29.
+The title and eleven paths match request `20261229-042213`.
+Receipt `20261229-043423-native-57816` passed 8/8 including 52 native
+tests on the preceding edits over `618e7815`. The checks below used
+`526a76bc` and the [documentation fixes](#temperature-and-bench-review)
+where indicated. No change to code, tests or public interfaces.
+
+#### Scope after stages 27 and 78
+
+Reconciled the 75 [offline prompts](../prompts/SEQUENCE.json), four
+[manual cases](../prompts/HIL.md), their audit, all 28
+[requirements](../prompts/FULL_COVERAGE.md), [handoffs](../prompts/HANDOFFS.md)
+and current reports. The four prerequisites are complete. No alternative
+or template gate applies to 67 itself.
+
+- **40 subjects.** Since the [previous scope](https://github.com/janhavelka/TEDS/blob/7b6da3eb0e342a847297ec1a8ad6cdfbfe9d88e0/docs/reports/prompt_67.md#accepted-seven-sensor-scope),
+  27 and 78 joined and only [4](prompt_4.md) changed. All subject
+  revisions are ancestors and their prompts match. Checked 22 nested
+  references and 51 passing results in 37 files. Of the eleven results
+  already using later tests, only the [register regression](../../tests/test_repository.py)
+  changed again. It now covers the three temperature definitions.
+  Stages 40 and 78 record bases. Checked the delivered tests at
+  `ea347de9` and `526a76bc` respectively.
+- **318 handoffs.** Matched every producer fixture at its recorded
+  revision and in the checkout. Retained all [216 earlier rows](#scope-after-stage-26).
+  [27](prompt_27.md#template-handoffs) adds 102 at `3418b346`.
+  [78](prompt_78.md#offline-replay) reuses the three precision-specific
+  Template 33 decode rows from 15 at `f019370f`. Counted each once.
+  All 13 definition digests matched. The [register](../../data/evidence.json)
+  has 405 claims across 318 members, 23 regressions, three builds,
+  57 gaps and four companion exclusions. The first four groups link
+  to 45 coverage entries.
+- **12 passing portions across seven blocked subjects.** Retain the
+  [eleven earlier portions](#scope-after-stage-26) for 19–21, 24,
+  35 and 40. Calibration pairing remains internal to the selected
+  Template 30 case. No published calibration handoffs. Add only the
+  local portion of 78 despite its overall FAIL.
+- **39 exclusions.** Stages 22, 28–34, 36–38, 41–42, 45–53,
+  58–59, 61–66, 68–73, 77 and 79–80 have no reported portions.
+  Only 74–76 and 78 contribute from 68–80. Sensor IDs 25–29 and 43,
+  general editing, named containers, other editions, independent
+  exchange and all [product gates](../consumer-integration.md#port-snapshot-readiness)
+  remain open.
+
+Rebuilt the proposed scope and handoffs outside the checkout.
+`check_promptset.check_audit` and `check_evidence` passed. Keep the
+[complete audit blocks](index.md#audit-scope) for phase d.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_temperature.cpp", "sha256": "e84cb1b54ec5c1fe4e3e8d459455d0d2b84ec2e8f75e6ceb97bc266a4d5ac8f0"}
+}
+~~~
+
+#### Temperature field replay
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 base publications
+and the IEEE 1451.4-2004 imprint. Rechecked 4.2.2, 5.1.1–2, 6.2.2,
+6.3.1, 6.4, 6.5.1, 7.2.2, 7.4.4, 7.4.5.4, 7.4.8, Tables A.1,
+A.7–20, A.5 pp. 227–233, B.6 and B.3.3–4. For the simulated cases
+also checked 8.1.2.1–2, 8.2.1, 8.3–8.5, Figures 10 and 14 and
+Tables 17–20. IEEE 21451-001-2017 and applicable corrections remain
+unverified. No new redistribution rights or independent captures.
+
+Read each [worksheet image](../../tests/fixtures/temperature-36-38-v1.json)
+as a little-endian integer in Python. Checked the five Basic slices,
+selector at 64, ID at 66, each stored field, metadata and three closure
+bits against the [independent derivation](inputs/temperature-36-38-v1.md).
+Rebuilt each chain by dropping the first closure and the second Basic.
+All 63 ordinary, nine retention-only and three chained images matched.
+
+| Both directions | Sample checks and branch limits | Bits through closure |
+| --- | --- | --- |
+| 36, nine types × two references | Codes 218 and 1183 give −55 and 910 °C. Codes 21 and 62 give −4 and 37 mV. Type at 110 and junction at 114. Preserve types 9–15 only on read or retained write. | 190 |
+| 37, four R0 choices × eight curves | At 120 code 3 adds 20 bits before the curve at 142. Otherwise the curve starts at 122. Six fixed curves add no bits, compact adds 30 and Single adds 96. | 204, 234, 300 fixed R0 or 224, 254, 320 stored |
+| 38, one layout | R0 code 643219 at 132 uses the 10 Ω start. Three Steinhart–Hart words at 152, 184 and 216. Self-heating code 14 at 270 in W/°C. | 332 |
+
+Under [D026 and D094–96](../decisions.md) the A.5 assignments give
+RTD mapping 6 and thermistor mapping 5. Neither consumes bits.
+No compensation, curve evaluation or calibration admission follows.
+All ten `python -B tests/check_*_vectors.py` scripts passed. The
+[caller](../../tests/test_temperature.cpp) passed with enabled and
+omitted definitions. Its generated input matched the stage 27 acceptance
+copy byte for byte. Repeated the separate [TDL](inputs/tdl-branches-v1.md)
+checks at 184 ID and 972 body cuts.
+
+#### Local consumer checks
+
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+MIT licenses. Local upstream refs AT21CS11 `2cdf531c` and TMP1x2
+`9cd8afe8` matched the comparison files. All four TMP11x paths differed
+at `892a93e6`, as did all three OneWireEEPROM documents at `5441421f`.
+Used committed blobs only. All 65 files of the separate
+[provider export](#driver-read-input) matched `3085b322`. Its 33 tests passed.
+
+Repeated the [seven sensor checks](#seven-sensor-consumer-checks) on
+Windows with the same tools and flags. Add `teds_temperature_tests`
+and the `temperature` filter. GCC Release passed 21/21, LLVM-MinGW i686
+Release and x86-64 ASan and UBSan each passed 12/12. Host runner
+regressions, version generation in check mode and Doxygen 1.13.2 with
+temporary output passed.
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. [Routes](../../tests/test_storage_routes.cpp) agreed at 64, 73 and 74 bits. Cancellation after both reads preserved the prior view. Repeated the [10,240 single-bit faults](#reader-inputs-and-independent-replay) on the unpacked core. Every fault identified the page, withheld the view and preserved the destination. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Projection and inspector passed. Added 75 temperature images to the previous 262. In 9,436 unpacked CLI calls, 674 logical and paged inspections stopped at 74, 674 cuts at 73 failed at 66 and ten other tags gave 6,740 refusals. All 674 exports matched. Changing bits 74–79 preserved 337 prefixes. Damaging the last page gave 337 checksum failures. The separate 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. Both [client matrices](../../tests/consumers.cmake), version and archive checks passed. The installed reader rejected a missing, mismatched or modified provider. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. Local and remote ports and the [snapshot test](../../tests/test_port.py) reproduced four prefix comparisons and four mapping diagnostics. Replacement invalidated late results. The 64-byte demonstration excludes full-chip integration. |
+
+#### Bench limits
+
+Repeated the [stage 78 selection](prompt_78.md#saved-frame-import)
+with the optimized host build. PASS 18/18 including five symbol checks.
+The [observer](../../examples/onewire-bench/Observation.cpp) calls
+the ordinary adapter, checks owner confirmation and maps pages before
+publishing. No named driver mutation function appeared in the five
+optimized host text sections. The shared [decoder](../../examples/onewire-bench/Decode.cpp)
+links Template 33. The [runner](../../scripts/hil.py) selects it only
+for matching physical bytes in case 62. Case 64 compares raw bytes.
+
+Separately zero-extended ordinary rows 6, 49 and 50 (zero-based) to
+124 and 496 bytes. Prepended each 31-byte block's inverse sum. Fed
+the four fixed host observers with and without `--sensor-b`. Both reads
+and payload matched in all 24 frames. Called the runner's `compare`
+directly with these same bytes as the reference. All twelve case 64
+comparisons matched raw data and all twelve case 62 comparisons
+reported unsupported content. No handoff. Flipping bit 0 of
+the last byte withheld all 24 frames and identified page 3 or 15 in
+diagnostic replay. Repeated the eight [observer failures](prompt_78.md#observer-failures-and-bridge-references)
+on sensor A for all three rows and four builds. All 96 returned the
+expected failure code without a frame. These checks use synthetic data.
+They establish no independent reader or physical association.
+
+Rechecked five [reader failure logs](prompt_40.md#target-builds)
+and eight [probe failures](prompt_78.md#fixed-observation-builds).
+The pinned driver still mixes types at `Transport.cpp:566`. No new
+target attempt. Keep 78 blocked. [79](../prompts/79_bench-maintenance.md)
+has no scratch path and [80](../prompts/80_audit-rehearsal.md) has no
+integrated rehearsal or freeze. No physical case is admitted.
+
+#### Package and link checks
+
+Repeated the [package trials](#reader-package-trials) with the guide
+and change log edits over `526a76bc`. Used the IDF Python environment
+for packing. Repeated the initial PlatformIO 6.2.0 run with managed
+6.1.19. Each archive passed the negative tests and matched all 124
+members, accounting for IDF manifest serialization. All 81 relative
+file references in packaged Markdown resolved per archive. The isolated
+PlatformIO native client and 14 unpacked host examples passed. The
+tests-off build had no Python rule.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `e14b1980b6d26529477c14e8e026308714ff6c60ec58d9581e8854d54c1d6e4f` |
+| PlatformIO Core 6.1.19 | `545c65366e8c745a516cf581e39a633cd102673caf73a687d7d24ee77cf5b6a3` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `261e779cd94411d4d621407f325e176b38379ffb8e31bf29791d2c3bfba24800` |
+
+The native matrices ran 20 clients without a provider (`9bdea7b7`)
+and 23 with one (`830d6ce1`). Rechecked [stage 1 substitutions](../architecture.md#what-changes-together)
+against calls, maps and symbols.
+
+- Logical input uses Prefix, BasicTEDS and BitStream. Captured pages
+  add ReadSource and StorageImage. A register changes the offline
+  mapper. Changing edition on retained bytes requires no I/O.
+  Disabled and remote clients omit both libraries.
+- The region client adds Region. Selecting the reader adds Reader,
+  Driver and Memory. DS2431 A2+ and original DS24B33 change the
+  profile and extent. The installed reader check is separate from
+  the optimized observer symbol checks.
+- Relinked each unpacked temperature example with
+  `g++ -std=c++17 -O2 -I include examples/host/NAME.cpp B/libteds.a -Wl,-Map,NAME.map -o NAME.exe`.
+  Checked each map and `nm -C --defined-only`. Only the chosen sensor
+  joined BasicIdentity, BasicTEDS, BitStream, Descriptor, Scalar,
+  ScalarBinding, Sections and SelectorBinding. All three use
+  [SingleRecord](../../src/SensorRecord.h) for measure, encode and
+  decode. No copied parser, duplicate production table, storage
+  reader or implicit driver dependency found in these paths.
+
+### Historical results through stage 26
+
+The audit reopened for [27](prompt_27.md) on 2026-12-28.
+The dated results below cover the earlier scope.
 
 ### Seven sensor acceptance, phase d, 2026-12-28
 
@@ -3516,6 +3704,34 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Temperature and bench review
+
+Two fresh independent read-only reviews ran in parallel on clean
+`526a76bc` before the documentation edits.
+
+- **Sources and requirements.** The reviewer reproduced 72 images
+  and three chains with 55-digit decimal calculations and bit placement,
+  checked 21 assigned RTD words and matched all 102 handoffs. The
+  [field replay](#temperature-field-replay) agreed. The 2006 correction
+  project in the [worksheet notes](inputs/temperature-36-38-v1.md#source-and-interpretation)
+  remains insufficient to establish an approved correction.
+  Removed the obsolete stage 27 fixture gap below.
+- **Implementation and callers.** The reviewer checked the fixed
+  observers, negative paths, link boundaries and temperature clients.
+  Eight simulated selections, eight corruptions, 16 alias rejections,
+  32 fault exits and four fixed symbol checks agreed with the
+  [host scope](#bench-limits). No implementation defect identified.
+  Confirmed stale counts in the [scope](../teds-scope.md),
+  [conformance notes](../standards-and-conformance.md) and
+  [archive inventory](../tooling-plan.md#archive-boundary). Compared
+  the two manifest lists and reproduced two broken links in the
+  [example guide](../../examples/README.md#thermistor). Corrected
+  both links to the repository headings, updated the counts and
+  [change log](../../CHANGELOG.md), then verified the repacked files.
+
+No prior stage 61 verdict exists to refresh. Historical build results
+remain tied to their tested inputs. No physical or product result changed.
+
 ### Seven sensor review, phase d, 2026-12-28
 
 Two fresh read-only reviewers worked in parallel on clean `6d432839`
@@ -5118,9 +5334,11 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local audit with the stage 27 evidence and current
-subject references. Rebuild the scope and selected handoffs after
-independent review. Keep 40 blocked
+In phase c review the full change from `526a76bc` with two fresh
+independent reviewers. Rebuild the [scope](#scope-after-stages-27-and-78)
+and all 318 handoffs, verify the [packages](#package-and-link-checks)
+against the committed files and repeat the four local checks. Require
+clean acceptance before publishing the audit blocks in d. Keep 40 blocked
 until a reviewed provider builds on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
 61 open for remote CI at promptset end.
@@ -5139,9 +5357,9 @@ Recheck affected consumers in producer order. Use
   Template 40 inputs and retested the expanded [stage 4](prompt_4.md)
   inventory regression on 2026-12-27. The current review includes both
   domains and the updated stage 4 digest. Stage 10 identity and the
-  selected 30–35 and 39 record paths now work. Stages 27–29
-  still need independent fixtures for 36–38, 25/26/43 and
-  27–29 respectively. Recheck 43, 54, 55,
+  selected 30–39 record paths now work. Stages 28 and 29
+  still need independent fixtures for 25/26/43 and 27–29 respectively.
+  Recheck 43, 54, 55,
   57 and 60 when binding semantic fields, including warnings, exact
   handoffs and raw-only builds. Recheck
   [corrections](../ieee1451-4.md#referenced-editions-and-corrections).
@@ -5162,6 +5380,16 @@ Recheck affected consumers in producer order. Use
   profiles at the reviewed revision. Repeat 56 and run 70 including
   the port cases. Register pairing, multi-node, maintenance, recovery
   and draft support still lack evidence.
+- **Offline rehearsal.** Resume [78](prompt_78.md#next-action) on a
+  compatible reviewed driver or new mapping inputs. Require board and
+  line owners, fixed target links and the corresponding package checks.
+  Case 65 needs an independent node list, 37, 68 and driver-multi.
+  Registers need 36, 72 and driver-register. Keep 63 disabled through
+  79. Require 80 to verify all four rehearsals and freeze the exact
+  builds, driver, runner and evidence procedure. Repeat 67 on that
+  freeze before any [manual campaign](../prompts/HIL.md). Reopen the
+  producer and require a new freeze on changed inputs. After 66 review
+  the resulting records without repeating hardware actions.
 - **Independent exchange and products.** No reports for 58–59 or 62–66.
   Repeat [57](prompt_57.md#next-action) on changed clients or new
   verified template and driver paths, including omitted builds and maps.
