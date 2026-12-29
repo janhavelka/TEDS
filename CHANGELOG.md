@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added offline campaign planning and fixture checks in the source checkout.
+The [read-only rehearsal](examples/onewire-bench/README.md) exercises the
+ordinary reader on a simulated bus. Live operations remain disabled.
+
 Added a [thermistor example](examples/README.md#thermistor) and
 measure, encode and decode calls for IEEE 1451.4-2004 Template 38.
 The application handles curve evaluation and compensation.

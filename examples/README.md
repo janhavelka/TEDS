@@ -7,6 +7,10 @@ bounded callback on native, Arduino and [ESP-IDF](esp-idf/main/main.cpp).
 All examples are offline. Run the CMake commands from the checkout or
 unpacked package root. The distribution checks need a Git checkout.
 
+The [bench rehearsal](onewire-bench/README.md) checks offline fixture
+declarations and exercises the optional reader on a simulated bus.
+Use the source checkout and the reviewed driver export for these tests.
+
 From a source checkout, run the [Python parser example](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md)
 to list Loom and Reed from the same user file. The
 [compiler example](https://github.com/janhavelka/TEDS/blob/main/docs/tdl.md#compiling-isolated-user-bodies)

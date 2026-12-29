@@ -80,7 +80,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
 | [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
-| [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | NOT_STARTED |
+| [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | PARTIAL [report](../reports/prompt_78.md) |
 | [79](79_bench-maintenance.md) | Implement scratch maintenance and rehearse interruption recovery | NOT_STARTED |
 | [80](80_audit-rehearsal.md) | Audit the integrated rehearsal and freeze the bench candidate | NOT_STARTED |
 | [62](62_hil-class-two.md) | Qualify Class 2 reading on a separate memory line | NOT_STARTED |
@@ -312,6 +312,11 @@ Stage 67 remains open for the expanded scope. Remote CI is deferred
 to promptset end. Target builds, editor exchange, hardware and release
 qualification remain open.
 
+On 2026-12-29 [stage 78](../reports/prompt_78.md) began with the offline
+plan, fixture checks and ordinary reads on the provider's fake bus over
+`2f3709d2`. Continue with capture import, comparisons and evidence.
+Attended access is disabled. Remote CI is deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -427,6 +432,10 @@ reviewed input. No change to fixture scope or redistribution rights.
 Corrections remain unverified.
 The [target error](../reports/prompt_40.md#target-builds) remains open.
 No other driver capability or hardware result follows.
+On 2026-12-29 [stage 78](../reports/prompt_78.md#source-checks) rechecked
+internal access to IEEE 1451.4-2004 clauses 5.1.2, 6.2.2, 6.3.1 and 8.1–8.5,
+Figures 10–14 and Tables 17–20. Reverified the 65-file driver export at
+`3085b322` and eight host checks. No change to rights or fixture scope.
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

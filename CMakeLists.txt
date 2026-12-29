@@ -151,7 +151,12 @@ if(TEDS_BUILD_TESTS)
             if(TEDS_ONEWIRE_ROOT)
                 teds_check_provider("${TEDS_ONEWIRE_ROOT}" "${TEDS_ONEWIRE_REVISION}" TESTS)
                 add_executable(teds_onewire_read tests/test_onewire_read.cpp)
-                foreach(client teds_onewire_read teds_storage_routes)
+                add_executable(teds_bench_observation tests/test_bench_observation.cpp
+                    examples/onewire-bench/Observation.cpp)
+                target_include_directories(teds_bench_observation PRIVATE examples/onewire-bench)
+                target_link_libraries(teds_bench_observation PRIVATE TEDS::onewire)
+                add_test(NAME teds_bench_observation COMMAND teds_bench_observation)
+                foreach(client teds_onewire_read teds_storage_routes teds_bench_observation)
                     target_sources(${client} PRIVATE "${TEDS_ONEWIRE_ROOT}/tests/support/FakeBus.cpp")
                     target_include_directories(${client} PRIVATE "${TEDS_ONEWIRE_ROOT}/tests/support")
                 endforeach()
@@ -166,6 +171,13 @@ if(TEDS_BUILD_TESTS)
             endif()
         endif()
         find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+        add_test(NAME teds_hil COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_hil.py")
+        if(TARGET teds_bench_observation AND CMAKE_INTERPROCEDURAL_OPTIMIZATION AND CMAKE_NM)
+            add_test(NAME teds_bench_link COMMAND "${Python3_EXECUTABLE}" -B
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_bench_link.py"
+                "${CMAKE_NM}" "$<TARGET_FILE:teds_bench_observation>")
+        endif()
         set(bridge_vectors "${CMAKE_CURRENT_BINARY_DIR}/bridge_vectors.inc")
         add_custom_command(OUTPUT "${bridge_vectors}"
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_bridge_vectors.py"
