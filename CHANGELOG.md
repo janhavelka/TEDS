@@ -12,6 +12,8 @@ ordinary reader on a simulated bus. Offline replay compares whole memory,
 logical bytes and selected Template 33 fields against a supplied reference.
 The attended rehearsal asks separately before each fake observation and
 saves a summary with individual receipts and skipped or blocked cases.
+The ESP-IDF observation component selects one case and chip profile and
+formats a bounded capture. Target linking still needs a compatible driver.
 Live operations remain disabled.
 
 Added a [thermistor example](examples/README.md#thermistor) and

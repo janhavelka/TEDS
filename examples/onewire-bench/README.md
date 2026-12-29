@@ -71,11 +71,11 @@ at the commit above. Use an empty build directory B with GCC and Ninja.
 
 ```sh
 cmake -S . -B B -G Ninja -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_ONEWIRE_ADAPTER=ON -DTEDS_ONEWIRE_ROOT=P -DTEDS_ONEWIRE_REVISION=3085b322077fffb498471c98f0ff61a98af99f34 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
-cmake --build B --target teds_bench_observation teds_bench_decode
-ctest --test-dir B -R '^teds_(hil|bench_observation|bench_link|bench_replay|bench_route|bench_attended)$' --output-on-failure --no-tests=error
+cmake --build B --target teds_bench_checks
+ctest --test-dir B -R '^teds_(hil|bench_.*)$' --output-on-failure --no-tests=error
 ```
 
-Check that all six tests ran. Link inspection needs an unstripped
+Check that all 15 tests ran. Link inspection needs an unstripped
 executable and a compatible `nm`. Other configurations can retain unused
 write code. Never use a host test binary as a firmware image.
 
@@ -103,6 +103,62 @@ owner have no live connection. A port implementation must do the following.
 No authentication, calibration or electrical verdict follows
 from the bytes. Application registers, partitions, ambiguous variants
 and memory mutation are excluded.
+
+## Select a read-only build
+
+The [ESP-IDF component](CMakeLists.txt) builds only `Observation.cpp`
+and depends on the `onewire` adapter. Each build accepts one case and
+one exact part. A mismatch stops before the first owner callback. The
+multi-profile host simulator is excluded from ESP builds.
+
+| TEDS_BENCH_CASE | TEDS_BENCH_PROFILE | Owner requirement |
+| --- | --- | --- |
+| 62 | `Ds2431A2Plus` or `Ds24b33` | Separate data line. Record analog coverage throughout both reads without changing excitation. |
+| 64 | `Ds2431A2Plus` or `Ds24b33` | Constant-current node. Switch under the lease and confirm restored and settled analog operation even after failure. |
+
+No default case or part is supplied. Case 65 needs ordered multi-node
+mapping, per-ROM reads and independent sensor checks. Case 63 requires
+separate maintenance firmware. Neither is selectable here.
+
+### Passive ESP-IDF probe
+
+Use the source checkout. Copy `tests/bench_idf` to an empty short
+directory A outside the checkout. Use absolute paths for A, the TEDS
+root R and the verified provider export P named `OneWireEEPROM`.
+Use an independent build directory B and sdkconfig file S per row.
+The following Windows command uses ESP-IDF 6.1.1 at
+`051e4c4eb20346e043cdd47bc388fde75ff8af63`.
+
+~~~powershell
+C:\esp\idf.cmd 6.1.1 -C A -B B --no-ccache -D SDKCONFIG=S -D IDF_TARGET=esp32s3 -D TEDS_ROOT=R -D TEDS_ONEWIRE_ROOT=P -D TEDS_ONEWIRE_REVISION=3085b322077fffb498471c98f0ff61a98af99f34 -D TEDS_BENCH_CASE=62 -D TEDS_BENCH_PROFILE=Ds2431A2Plus build
+~~~
+
+Repeat with case 64 and with `esp32p4` and `Ds24b33` for each case.
+The observer and passive caller compile. All four links are blocked by
+the provider compile error at `Transport.cpp:566`. A successful probe
+would exercise only the refusal of an unconfigured request. Do not
+flash this probe. A board application must supply its reviewed owner,
+transport, line limits, action approval and safe-state checks. Require
+the exact release tag, build digest and inspection of the final link
+for mutation code before considering any physical use.
+
+### Capture protocol
+
+Keep a separate [Frame](Observation.h) and Scratch in owner storage.
+Call `bench::observe(request, owner, driver, scratch, &frame)` once
+under the lease. Include formatting and final checks in the cleanup
+budget. Use only `frame.data[0..frame.size)` after success. A zero
+length invalidates all prior contents. Buffer tails may contain private
+bytes. A complete corrupt image remains available via the diagnostic
+raw view with its mapping failure and no successful frame.
+
+Each frame is one ASCII JSON object ending in LF, at most 4096 bytes.
+It contains the preflight `binding`, the case-specific confirmation
+(`analog_continuous` or `safe_return`), `reads` with both full images
+in order and the full `logical` payload. Bytes use lowercase hex. The
+caller must preserve selection, exact firmware digest, action scope,
+reader record and instrument traces separately. The frame cannot prove
+their origin. Only the fake transport currently feeds frames to the CLI.
 
 ## Compare a replay
 

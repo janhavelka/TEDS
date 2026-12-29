@@ -35,6 +35,14 @@ struct Scratch {
     std::array<std::uint8_t, 496> payload{};
 };
 
+// Private, bounded JSON frame, including a final LF. No NUL terminator.
+// Only [0, size) is valid. Zero size means no frame. Keep the whole
+// buffer separate from scratch, the driver, callbacks and previous views.
+struct Frame {
+    std::array<char, 4096> data{};
+    std::size_t size{};
+};
+
 struct Outcome {
     teds::ReadStatus status{teds::ReadStatus::InvalidArgument};
     std::optional<ow::Status> planning{}, authority{};
@@ -50,7 +58,11 @@ struct Outcome {
 // One synchronous attempt. Use fresh scratch disjoint from request, owner
 // and earlier views. Results borrow scratch. Recheck provenance before use.
 // The owner binds port and route keys to the driver's exact bus and line,
-// verifies maintenance clearance and forbids reentry throughout.
+// verifies maintenance clearance and forbids reentry throughout. The board
+// build rejects a different case or exact profile before consulting the owner.
+// A requested frame is invalidated on entry and published only after both
+// reads, mapping, cleanup and final checks succeed. Budget formatting within
+// restoreUs. A checksum error still returns diagnostic raw bytes in Outcome.
 [[nodiscard]] Outcome observe(Request request, Owner owner, ow::Driver& driver,
-                              Scratch& scratch) noexcept;
+                              Scratch& scratch, Frame* frame = nullptr) noexcept;
 } // namespace bench

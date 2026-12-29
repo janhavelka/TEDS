@@ -6,6 +6,76 @@ namespace bench {
 namespace {
 using teds::ReadStatus;
 
+#if defined(TEDS_BENCH_HOST_MATRIX)
+#if defined(ESP_PLATFORM) || defined(TEDS_BENCH_CASE) || defined(TEDS_BENCH_PROFILE)
+#error The host test matrix cannot override a board configuration
+#endif
+#else
+static_assert(TEDS_BENCH_CASE == 62 || TEDS_BENCH_CASE == 64);
+constexpr auto selectedSetup = TEDS_BENCH_CASE == 62 ? Setup::SeparateLineBridge : Setup::ConstantCurrent;
+constexpr auto selectedProfile = ow::ProfileId::TEDS_BENCH_PROFILE;
+static_assert(selectedProfile == ow::ProfileId::Ds2431A2Plus || selectedProfile == ow::ProfileId::Ds24b33);
+#endif
+
+// Use only fixed strings, unsigned decimal and lowercase hex. No dynamic
+// formatting, locale, heap or output callbacks inside the owner's lease.
+struct Writer {
+    Frame& frame;
+    std::size_t used{};
+
+    void put(char c) noexcept {
+        if (used < frame.data.size()) frame.data[used] = c;
+        ++used;
+    }
+
+    void text(const char* s) noexcept {
+        while (*s) put(*s++);
+    }
+
+    void number(std::uint64_t value) noexcept {
+        char reverse[20];
+        unsigned count{};
+        do {
+            reverse[count++] = static_cast<char>('0' + value % 10);
+            value /= 10;
+        } while (value);
+        while (count) put(reverse[--count]);
+    }
+
+    void hex(teds::Bytes bytes) noexcept {
+        constexpr char digits[] = "0123456789abcdef";
+        for (std::size_t i = 0; i < bytes.size; ++i) {
+            put(digits[bytes.data[i] >> 4]);
+            put(digits[bytes.data[i] & 15]);
+        }
+    }
+};
+
+std::size_t format(Frame& frame, const Request& r, const Scratch& scratch,
+                   teds::Bytes logical) noexcept {
+    const auto& t = r.target;
+    const auto size = t.pages.size;
+    Writer w{frame};
+    w.text(R"({"binding":{"port":)"); w.number(t.port);
+    w.text(R"(,"route":)"); w.number(t.route);
+    w.text(R"(,"epoch":)"); w.number(t.epoch);
+    w.text(R"(,"chip":)"); w.number(t.chip);
+    w.text(R"(,"connection":)"); w.number(t.connection);
+    w.text(R"(,"configuration":)"); w.number(t.configuration);
+    w.text(R"(,"content":)"); w.number(t.content);
+    w.text(R"(,"profile":")");
+    w.text(r.read.source.identity.profile == ow::ProfileId::Ds24b33 ? "Ds24b33" : "Ds2431A2Plus");
+    w.text(R"(","bytes":)"); w.number(size);
+    w.text(R"(,"address":0,"rom":")"); w.hex({t.rom.data(), t.rom.size()});
+    w.text(R"("},")");
+    w.text(r.setup == Setup::SeparateLineBridge ? "analog_continuous" : "safe_return");
+    w.text(R"(":true,"reads":[")"); w.hex({scratch.first.data(), size});
+    w.text(R"(",")"); w.hex({scratch.second.data(), size});
+    w.text(R"("],"logical":")"); w.hex(logical);
+    w.text("\"}\n");
+    return w.used;
+}
+
 ReadStatus translate(ow::Status status) noexcept {
     switch (status.code) {
     case ow::Err::Ok: return ReadStatus::Ok;
@@ -72,8 +142,15 @@ ReadStatus check(const wire::State& state, const wire::Binding& target,
 }
 } // namespace
 
-Outcome observe(Request r, Owner owner, ow::Driver& driver, Scratch& scratch) noexcept {
+Outcome observe(Request r, Owner owner, ow::Driver& driver, Scratch& scratch, Frame* frame) noexcept {
     Outcome out{};
+    if (frame) frame->size = 0;
+#if !defined(TEDS_BENCH_HOST_MATRIX)
+    if (r.setup != selectedSetup || r.read.source.identity.profile != selectedProfile) {
+        out.status = ReadStatus::UnsupportedProfile;
+        return out;
+    }
+#endif
     const auto& port = owner.port;
     if (!port.observe || !owner.consume || !owner.enter || !owner.finish) return out;
     auto* ctx = port.context;
@@ -123,8 +200,17 @@ Outcome observe(Request r, Owner owner, ow::Driver& driver, Scratch& scratch) no
     teds::Bytes logical{};
     const auto mapping = teds::ieee1451_4::decodePagedImage(
         r.edition, capture.bytes, {scratch.payload.data(), scratch.payload.size()}, logical);
+    std::size_t length{};
+    if (frame && mapping.status == teds::Status::Ok) {
+        length = format(*frame, r, scratch, logical);
+        if (length > frame->data.size()) {
+            out.status = ReadStatus::BufferTooSmall;
+            return out;
+        }
+    }
     out.status = check(port.observe(ctx), r.target, after.now, deadline);
     if (out.status == ReadStatus::Ok) {
+        if (frame) frame->size = length;
         out.raw = capture;
         out.mapping = mapping;
         if (mapping.status == teds::Status::Ok) out.logical = logical;

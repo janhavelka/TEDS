@@ -4,21 +4,91 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | 6fc618debd4546b79b579e7a16825550fa274644 |
+| Revision | c4ec789e2faac4011ce5282bb871154180fe444f |
 | Outputs | `bench-runner` |
-| Checks | PASS |
+| Checks | FAIL |
 | Classes | source-review, host-test |
 | Driver | 3085b322077fffb498471c98f0ff61a98af99f34 |
 
 ## Evidence
 
+### Fixed observation builds
+
+Phase b, 2026-12-29. **Host tests passed. ESP builds failed in the
+provider.** These results cover working changes over the revision above.
+The previous operator hold checkpoint synchronized at 02:35:34.
+Wrapper receipt `20261229-023441-native-53476` passed eight checks
+including 52 native tests on the previous changes over `6fc618de` only.
+New wrapper checks and synchronization are pending.
+
+Rechecked the [39](prompt_39.md) contract, unchanged adapter and core,
+the exact reader and owner interfaces, the provider export against the
+pin and its read capabilities. No local tag at the pin. The same
+failing expression is still present in local comparison `2ca18b4`.
+No pin change. Confirmed internal IEEE 1451.4-2004 access with PyMuPDF
+1.27.2.2 at 5.1.2, 6.2.2, 6.3.1, 8.1.2.1–2, 8.3–8.5, Figures 10
+and 14 and Tables 17–20. Corrections remain unverified. No board
+schematic, qualified switching or analog recorder binding was verified
+from available project inputs or the Drive metadata search.
+
+[D100](../decisions.md) fixes case 62 or 64 and the exact chip at
+build time. The [IDF component](../../examples/onewire-bench/CMakeLists.txt)
+selects the adapter and observer. No application register, maintenance
+or multi-node fallback. The [capture protocol](../../examples/onewire-bench/README.md#capture-protocol)
+uses a caller-owned 4096-byte frame. A stale length is cleared on entry.
+The owner confirms analog coverage or safe return before formatting.
+Mapping and the final binding, cancellation and time checks gate publication.
+The output can contain private bytes even if the published length is zero.
+
+Used the [read-only recipe](../../examples/onewire-bench/README.md#rehearse-an-ordinary-read)
+with the same Release provider build, tools and flags as [replay](#offline-replay).
+
+~~~sh
+cmake --build B --parallel 5 --target teds_bench_checks teds_onewire_read teds_region_tests
+ctest --test-dir B --output-on-failure --no-tests=error -R '^teds_(hil|onewire_read|region|onewire_provider|bench_.*)$'
+python -B tests/check_bridge_vectors.py
+doxygen tests/Doxyfile
+~~~
+
+- PASS 18/18 CTest including 15/15 in the example selection.
+  [Selection tests](../../tests/bench_selection.cmake) checked eight
+  invalid choices. Four fixed host builds and the simulator passed
+  [owner scenarios](../../tests/test_bench_observation.cpp) and optimized
+  symbol checks. [Route tests](../../tests/test_bench_route.py) compared
+  both reads, logical bytes and confirmation for all four configurations
+  and rejected the other 12 combinations. No template changes. The
+  worksheet passed 414 combinations, limits and negative cases.
+- PASS Doxygen. PASS [distribution tests](../../tests/test_distribution.py)
+  with proposed files included in the disposable snapshot inventory.
+  Reproduce with `--host H`, no arguments for managed PlatformIO and
+  `--component D` in IDF Python. All three archives passed path, byte and
+  rejection checks for 124 members. The isolated PlatformIO native
+  client passed. Component manager 3.1.3 packed the IDF component.
+- FAIL [passive probe](../../tests/bench_idf/main/probe.cpp) using the
+  [documented command](../../examples/onewire-bench/README.md#passive-esp-idf-probe)
+  with ESP-IDF 6.1.1, GCC 15.2.0 and the matching clangd runtime on PATH.
+  Tested cases 62 and 64 on ESP32-S3 with DS2431 A2+ and ESP32-P4 with
+  original DS24B33, from the checkout and again from the unpacked IDF
+  component. All eight builds compiled Observation.cpp and probe.cpp.
+  Checked objects and compile databases for exact selectors and absence
+  of the host decoder and fake bus. Each failed at
+  [Transport.cpp:566](https://github.com/janhavelka/OneWireEEPROM/blob/3085b322077fffb498471c98f0ff61a98af99f34/src/Transport.cpp#L566)
+  because `std::max` cannot deduce a single type for unsigned int and
+  uint32_t here. No target ELF, link inspection or board result.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "eed8e6ff42cfa65474afc795d8afa3e182c15a7821463143f606b6649acaa411"}
+}
+~~~
+
 ### Operator holds
 
-Phase b, 2026-12-29. These checks cover working changes over the
-synchronized revision above. The previous replay checkpoint reached main
+Phase b, 2026-12-29. These checks cover working changes over
+`6fc618debd4546b79b579e7a16825550fa274644`. The previous replay checkpoint reached main
 at 02:23:12. Wrapper receipt `20261229-022202-native-69608` passed eight
 checks including 52 native tests on the replay changes over `c5cd7de9`
-only. Current wrapper checks and synchronization are pending.
+only.
 
 [D099](../decisions.md) connects [the CLI](../../scripts/hil.py) to the
 test observer and replay under [attended --fake](../../examples/onewire-bench/README.md#rehearse-operator-holds).
@@ -57,12 +127,6 @@ python -B tests/check_bridge_vectors.py
   The documented example produced two verified receipts and a matching
   summary digest. It exercised 62 on simulated DS2431 A2+ and 64 on
   simulated original DS24B33. Cases 65 and 63 remained blocked.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_bench_attended.py", "sha256": "e49a8f69955bcfa268406e2132d0e9038150fd8cfefb4cd0c88f48f5620df4a8"}
-}
-~~~
 
 ### Offline replay
 
@@ -254,10 +318,18 @@ check. Added regressions and reran all nine focused checks. Two further
 fresh parallel reviews confirmed the repairs and documented example.
 Full stage review and acceptance remain open.
 
+Reread [78](../prompts/78_bench-runner.md) against the fixed builds over
+`c4ec789e`. Two independent parallel reviews checked frame publication
+and owner failures, and target selection, packaging and link boundaries.
+No blocking host findings. Confirmed that the failed provider build
+precludes target link evidence. No prior board evidence to invalidate.
+
 ## Next action
 
-Continue phase b with read-only board configurations, build recipes
-and capture protocols. Recheck the target driver and board inputs first.
+Continue phase b with bounded offline import of the exact frame bytes
+independently of the fake child process. Preserve their provenance and
+test malformed frames and selection changes against the existing replay.
+The frame alone cannot establish consent or independent association.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.

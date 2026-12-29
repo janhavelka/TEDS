@@ -318,7 +318,10 @@ plan, fixture checks and ordinary reads on the provider's fake bus over
 62 and 64, private case receipts and Template 33 decode comparison for
 62. All eight focused tests passed. Changes over `6fc618de` added fresh
 prompts per fake observation and a run summary. Nine focused checks passed.
-Continue with board configurations and remaining adapter coverage.
+Over `c4ec789e` four fixed observation builds passed host tests. The
+ESP-IDF component and probe compiled, but the reviewed driver still
+fails at Transport.cpp:566. Continue offline with independent frame
+import and preservation. Target links and board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -453,6 +456,14 @@ rechecked internal access to IEEE 1451.4-2004 at `6fc618de`, including
 17–20. Corrections remain unverified. The driver pin and supported
 profiles are unchanged. No matching local release tag or new physical
 or independent reader evidence.
+
+On 2026-12-29 [stage 78 target checks](../reports/prompt_78.md#fixed-observation-builds)
+reopened IEEE 1451.4-2004 internally at `c4ec789e` for the same locators.
+Confirmed access to ESP-IDF 6.1.1 at `051e4c4eb20346e043cdd47bc388fde75ff8af63`
+and the reviewed `3085b322` provider. Four configurations failed in
+that provider from source and again from the unpacked component. No
+release tag, board qualification, new permission or fixture evidence.
+
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
 

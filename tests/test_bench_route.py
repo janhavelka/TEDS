@@ -12,6 +12,30 @@ from test_bench_replay import SCRIPT, encoded, packet
 
 
 class Route(unittest.TestCase):
+    def test_selected_frames(self):
+        for case in (62, 64):
+            for big in (False, True):
+                sample = packet(case, big)
+                ref = sample["reference"]
+                binding = sample["fixture"]["binding"]
+                binding.update(route=3, epoch=1, connection=1, configuration=1, content=27)
+                flag = "analog_continuous" if case == 62 else "safe_return"
+                expected = {"binding": binding, flag: True,
+                            "reads": [ref["physical"]] * 2, "logical": ref["logical"]}
+                for selected, binary in FIXED.items():
+                    with self.subTest(case=case, big=big, selected=selected):
+                        result = subprocess.run([binary, str(case), binding["profile"]],
+                                                input=bytes.fromhex(ref["physical"]),
+                                                capture_output=True, timeout=10)
+                        if selected != (case, big):
+                            self.assertNotEqual(result.returncode, 0)
+                            self.assertFalse(result.stdout)
+                            continue
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertLessEqual(len(result.stdout), 4096)
+                        self.assertTrue(result.stdout.endswith(b"}\n"))
+                        self.assertEqual(json.loads(result.stdout), expected)
+
     def test_driver_to_receipt(self):
         for case in (62, 64):
             for big in (False, True):
@@ -54,4 +78,5 @@ class Route(unittest.TestCase):
 if __name__ == "__main__":
     READER = Path(sys.argv.pop(1)).resolve()
     BUILD = sys.argv.pop(1)
+    FIXED = {(case, big): sys.argv.pop(1) for case in (62, 64) for big in (False, True)}
     unittest.main()

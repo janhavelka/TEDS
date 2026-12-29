@@ -153,12 +153,32 @@ if(TEDS_BUILD_TESTS)
             if(TEDS_ONEWIRE_ROOT)
                 teds_check_provider("${TEDS_ONEWIRE_ROOT}" "${TEDS_ONEWIRE_REVISION}" TESTS)
                 add_executable(teds_onewire_read tests/test_onewire_read.cpp)
-                add_executable(teds_bench_observation tests/test_bench_observation.cpp
-                    examples/onewire-bench/Observation.cpp)
-                target_include_directories(teds_bench_observation PRIVATE examples/onewire-bench)
-                target_link_libraries(teds_bench_observation PRIVATE TEDS::onewire)
-                add_test(NAME teds_bench_observation COMMAND teds_bench_observation)
-                foreach(client teds_onewire_read teds_storage_routes teds_bench_observation)
+                include(examples/onewire-bench/Select.cmake)
+                add_test(NAME teds_bench_selection COMMAND "${CMAKE_COMMAND}" -P
+                    "${CMAKE_CURRENT_SOURCE_DIR}/tests/bench_selection.cmake")
+                add_library(teds_bench_bus STATIC "${TEDS_ONEWIRE_ROOT}/tests/support/FakeBus.cpp")
+                target_include_directories(teds_bench_bus PUBLIC "${TEDS_ONEWIRE_ROOT}/tests/support")
+                target_link_libraries(teds_bench_bus PUBLIC TEDS::onewire)
+                function(teds_add_bench_test client)
+                    add_executable(${client} tests/test_bench_observation.cpp
+                        examples/onewire-bench/Observation.cpp)
+                    target_include_directories(${client} PRIVATE examples/onewire-bench)
+                    target_link_libraries(${client} PRIVATE teds_bench_bus)
+                    add_test(NAME ${client} COMMAND ${client})
+                endfunction()
+                set(bench_clients teds_bench_observation)
+                teds_add_bench_test(teds_bench_observation)
+                target_compile_definitions(teds_bench_observation PRIVATE TEDS_BENCH_HOST_MATRIX)
+                foreach(case_id 62 64)
+                    foreach(profile Ds2431A2Plus Ds24b33)
+                        set(client teds_bench_${case_id}_${profile})
+                        teds_add_bench_test(${client})
+                        teds_select_observation(${client} "${case_id}" "${profile}")
+                        list(APPEND bench_clients ${client})
+                    endforeach()
+                endforeach()
+                add_custom_target(teds_bench_checks DEPENDS ${bench_clients} teds_bench_decode)
+                foreach(client teds_onewire_read teds_storage_routes)
                     target_sources(${client} PRIVATE "${TEDS_ONEWIRE_ROOT}/tests/support/FakeBus.cpp")
                     target_include_directories(${client} PRIVATE "${TEDS_ONEWIRE_ROOT}/tests/support")
                 endforeach()
@@ -180,16 +200,21 @@ if(TEDS_BUILD_TESTS)
         if(TARGET teds_bench_observation)
             add_test(NAME teds_bench_route COMMAND "${Python3_EXECUTABLE}" -B
                 "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_route.py"
-                "$<TARGET_FILE:teds_bench_observation>" "$<TARGET_FILE_DIR:teds_bench_decode>")
+                "$<TARGET_FILE:teds_bench_observation>" "$<TARGET_FILE_DIR:teds_bench_decode>"
+                "$<TARGET_FILE:teds_bench_62_Ds2431A2Plus>" "$<TARGET_FILE:teds_bench_62_Ds24b33>"
+                "$<TARGET_FILE:teds_bench_64_Ds2431A2Plus>" "$<TARGET_FILE:teds_bench_64_Ds24b33>")
             add_test(NAME teds_bench_attended COMMAND "${Python3_EXECUTABLE}" -B
                 "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_attended.py"
                 "$<TARGET_FILE_DIR:teds_bench_decode>")
             set_tests_properties(teds_bench_attended PROPERTIES TIMEOUT 60)
         endif()
         if(TARGET teds_bench_observation AND CMAKE_INTERPROCEDURAL_OPTIMIZATION AND CMAKE_NM)
-            add_test(NAME teds_bench_link COMMAND "${Python3_EXECUTABLE}" -B
-                "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_bench_link.py"
-                "${CMAKE_NM}" "$<TARGET_FILE:teds_bench_observation>")
+            foreach(client IN LISTS bench_clients)
+                string(REPLACE "teds_bench_observation" "teds_bench" prefix "${client}")
+                add_test(NAME ${prefix}_link COMMAND "${Python3_EXECUTABLE}" -B
+                    "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_bench_link.py"
+                    "${CMAKE_NM}" "$<TARGET_FILE:${client}>")
+            endforeach()
         endif()
         set(bridge_vectors "${CMAKE_CURRENT_BINARY_DIR}/bridge_vectors.inc")
         add_custom_command(OUTPUT "${bridge_vectors}"

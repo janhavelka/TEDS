@@ -33,6 +33,7 @@ struct Fixture {
     ow::Bus bus;
     ow::Driver driver;
     bench::Scratch scratch{};
+    bench::Frame frame{};
     bench::Request request{};
     teds::onewire::Binding live{};
     Fault fault;
@@ -153,7 +154,8 @@ struct Fixture {
     }
 
     bench::Outcome run() {
-        return bench::observe(request, {{this, state, record}, consume, enter, finish}, driver, scratch);
+        frame.size = 37; // A prior length must never survive a failed action.
+        return bench::observe(request, {{this, state, record}, consume, enter, finish}, driver, scratch, &frame);
     }
 };
 
@@ -171,7 +173,7 @@ void rehearse(Setup setup, bool big, Fault fault, ReadStatus expected) {
         CHECK(out.authority && out.authority->code == cause && !f.passes);
     }
     if (expected != ReadStatus::Ok) {
-        CHECK(!out.raw && !out.mapping && !out.logical.data && !out.logical.size);
+        CHECK(!f.frame.size && !out.raw && !out.mapping && !out.logical.data && !out.logical.size);
         if (!started || fault == Fault::Entry || fault == Fault::ShortEntry) CHECK(!f.fake.trace.total);
         return;
     }
@@ -179,15 +181,17 @@ void rehearse(Setup setup, bool big, Fault fault, ReadStatus expected) {
     CHECK(f.passes == 2 && out.raw && out.raw->bytes.size == size &&
           out.raw->source.matches(f.live) && out.raw->bytes.data[size-1] == f.data[size-1]);
     if (fault == Fault::Corrupt) {
-        CHECK(out.mapping && out.mapping->status == teds::Status::ChecksumMismatch &&
+        CHECK(!f.frame.size && out.mapping && out.mapping->status == teds::Status::ChecksumMismatch &&
               out.mapping->index == size / 32 - 1 && !out.logical.data && f.scratch.payload[0] == 0xcc);
     } else {
+        CHECK(f.frame.size && f.frame.size <= f.frame.data.size() && f.frame.data[f.frame.size-1] == '\n');
         CHECK(out.mapping && out.mapping->status == teds::Status::Ok &&
               out.logical.size == size / 32 * 31 && out.logical.data[0] == 1 &&
               out.logical.data[out.logical.size-1] == 0x91);
     }
     const auto total = f.fake.trace.total;
-    CHECK(f.run().status == ReadStatus::Cancelled && f.fake.trace.total == total && f.entries == 1);
+    CHECK(f.run().status == ReadStatus::Cancelled && !f.frame.size &&
+          f.fake.trace.total == total && f.entries == 1);
 }
 
 void invalid(Setup setup, bool big) {
@@ -218,18 +222,14 @@ void invalid(Setup setup, bool big) {
         f.live = r.target;
         const auto out = f.run();
         CHECK(out.status != ReadStatus::Ok && !out.raw && !out.confirmed && !out.logical.data);
-        CHECK(f.available && !f.entries && !f.fake.trace.total);
+        CHECK(!f.frame.size && f.available && !f.entries && !f.fake.trace.total);
     }
 }
 // Test-only pipe. Feed the independent worksheet image to fake silicon
 // and return only bytes observed by the real reader under this binding.
-void hex(teds::Bytes bytes) {
-    for (std::size_t i = 0; i < bytes.size; ++i) std::printf("%02x", unsigned(bytes.data[i]));
-}
-
 int stream(const char* number, const char* profile) {
 #ifdef _WIN32
-    if (_setmode(_fileno(stdin), _O_BINARY) < 0) return 2;
+    if (_setmode(_fileno(stdin), _O_BINARY) < 0 || _setmode(_fileno(stdout), _O_BINARY) < 0) return 2;
 #endif
     const auto setup = !std::strcmp(number, "62") ? Setup::SeparateLineBridge :
                        !std::strcmp(number, "64") ? Setup::ConstantCurrent : Setup::Unknown;
@@ -248,23 +248,8 @@ int stream(const char* number, const char* profile) {
             pass->source.rom != t.rom || pass->result.validPrefix != size ||
             !pass->result.transfer.cleanup || !pass->result.transfer.cleanup->ok()) return 1;
     }
-    // Both passes and the final check used the same target under the lease.
-    std::printf("{\"binding\":{\"port\":%llu,\"route\":%llu,\"epoch\":%llu,\"chip\":%llu,"
-                "\"connection\":%llu,\"configuration\":%llu,\"content\":%llu,"
-                "\"profile\":\"%s\",\"bytes\":%zu,\"address\":%zu,\"rom\":\"",
-                static_cast<unsigned long long>(t.port), static_cast<unsigned long long>(t.route),
-                static_cast<unsigned long long>(t.epoch), static_cast<unsigned long long>(t.chip),
-                static_cast<unsigned long long>(t.connection), static_cast<unsigned long long>(t.configuration),
-                static_cast<unsigned long long>(t.content), profile, size, t.pages.address);
-    hex({t.rom.data(), t.rom.size()});
-    std::printf("\"},\"%s\":true,\"reads\":[\"", f.request.setup == Setup::SeparateLineBridge ?
-                "analog_continuous" : "safe_return");
-    hex(out.raw->bytes);
-    std::printf("\",\"");
-    hex({f.scratch.second.data(), size});
-    std::printf("\"],\"logical\":\"");
-    hex(out.logical);
-    std::puts("\"}");
+    if (!f.frame.size || f.frame.size > f.frame.data.size() ||
+        std::fwrite(f.frame.data.data(), 1, f.frame.size, stdout) != f.frame.size) return 1;
     return std::fflush(stdout) == 0 && !std::ferror(stdout) ? 0 : 1;
 }
 } // namespace
@@ -274,6 +259,17 @@ int main(int argc, char** argv) {
     if (argc != 1) return 2;
     for (auto setup : {Setup::SeparateLineBridge, Setup::ConstantCurrent}) {
         for (bool big : {false, true}) {
+#if !defined(TEDS_BENCH_HOST_MATRIX)
+            const auto selected = TEDS_BENCH_CASE == 62 ? Setup::SeparateLineBridge : Setup::ConstantCurrent;
+            const bool large = ow::ProfileId::TEDS_BENCH_PROFILE == ow::ProfileId::Ds24b33;
+            if (setup != selected || big != large) {
+                Fixture f(setup, big, Fault::None);
+                const auto out = f.run();
+                CHECK(out.status == ReadStatus::UnsupportedProfile && !out.raw && !f.frame.size);
+                CHECK(f.available && !f.entries && !f.finishes && !f.fake.trace.total);
+                continue;
+            }
+#endif
             invalid(setup, big);
             rehearse(setup, big, Fault::None, ReadStatus::Ok);
             rehearse(setup, big, Fault::Denied, ReadStatus::Cancelled);
