@@ -8,9 +8,13 @@ for IEEE 1451.4-2004 Templates 30–39, including the
 [temperature sensors](reports/prompt_27.md). [Template 40](reports/prompt_19.md)
 and [Template 41](reports/prompt_20.md) passed local checks for table and
 polynomial metadata in both directions. [Template 42](reports/prompt_21.md#phase-d-acceptance)
-passed local read and write checks for frequency response. The remaining
-six sensor templates (25–29 and 43), ISO dispatch and physical
-bindings remain open.
+passed local read and write checks for frequency response.
+
+The [acceleration and force checks](reports/prompt_28.md#reviewed-arrangements)
+cover fixed IEPE sensitivity with or without transfer data (25) and
+fixed amplifier gain without an attached transducer (26 and 43).
+Programmable settings and attached transducers remain unresolved.
+Templates 27–29, ISO dispatch and physical bindings remain open.
 
 ## Separate reusable libraries
 

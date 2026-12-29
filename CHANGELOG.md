@@ -10,6 +10,9 @@ Added [typed calls and examples](examples/README.md#acceleration-and-force)
 for IEEE 1451.4-2004 sensors with fixed IEPE acceleration and
 force (25) and fixed charge amplifiers alone (26 and 43). Traversal
 stops before disputed properties in the other arrangements.
+The [example guide](examples/README.md#acceleration-and-force) now
+distinguishes the typed decoder diagnostics from the inspector's
+74-bit prefix limit.
 
 Fixed the RTD and thermistor reference links in the packaged
 [example guide](examples/README.md). Local checks cover IEEE 1451.4-2004

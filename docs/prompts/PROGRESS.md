@@ -379,6 +379,14 @@ fixtures. Attached identities on 26 and 43 also need a ruling under
 D067. No member handoff. Stage 67 remains open and remote CI is
 deferred to promptset end.
 
+On 2026-12-29 the [stage 67 audit](../reports/prompt_67.md#acceleration-and-force-audit-phase-b-2026-12-29)
+at `5ec269b4` included the verified portion of 28. All four local
+checks passed. Two parallel reviews confirmed the six fixed layouts
+and the stops at 78 and 89. The proposed scope has 41 subjects,
+38 exclusions and 318 unchanged handoffs. Repacked and retested the
+updated guide and change log. Phase c and clean acceptance remain
+open. Remote CI is deferred to promptset end. No release clearance.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -582,6 +590,14 @@ at `0887fec2` reconfirmed internal access to the 14 available base
 publications. Rechecked IEEE 1451.4-2004 Tables A.13–16, A.5 pp. 227–233,
 B.6, B.3.3–4 and the [interface locators](../reports/prompt_67.md#temperature-field-replay).
 No new fixture, redistribution right, driver tag or hardware evidence.
+
+On 2026-12-29 at `5ec269b4` the [stage 67 field replay](../reports/prompt_67.md#acceleration-and-force-field-replay)
+reconfirmed internal access to all 14 available base publications.
+Rechecked IEEE 1451.4-2004 Tables A.2, A.3 and A.21, A.5 pp. 173–181
+and 242–246, 7.4.5.2.2, 7.4.5.4, Tables 15–16 and the cited B clauses.
+Reproduced the [stage 28 worksheet](../reports/inputs/dynamic-force-v1.md)
+without extending its semantic scope. The 65 provider files still
+match `3085b322`. No new rights, driver pin or hardware result.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

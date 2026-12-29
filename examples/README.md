@@ -65,6 +65,13 @@ scales. Check the returned template ID before reusing a value. None
 of these examples supports programmable settings or performs unit
 conversion. Keep the input bytes alive while using the decoded original.
 
+For an ordinary Basic identity followed by one of these templates,
+the typed decoders return `UnsupportedContent` at bit 78 for a
+programmable sensor or amplifier alone, or at bit 89 for an amplifier
+with an attached transducer. These offsets identify the first unresolved
+field. Keep the original bytes and stop there. The offline inspector
+reads only through the template ID at bit 74.
+
 ## Thermistor
 
 With `TEDS_BUILD_EXAMPLES=ON`, run the [thermistor example](host/thermistor.cpp).

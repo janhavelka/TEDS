@@ -16,9 +16,15 @@ The [temperature checks](reports/prompt_27.md) cover 18 thermocouple
 choices, 32 RTD combinations and one thermistor layout.
 Local checks also cover [tables](reports/prompt_19.md),
 [polynomials](reports/prompt_20.md) and [frequency response](reports/prompt_21.md).
-All three calibration templates still need published handoffs. The other
-six sensor templates (25–29 and 43), physical chip I/O, independent interoperability and edition
-conformance remain open. No certification is claimed.
+All three calibration templates still need published handoffs.
+
+[Six fixed layouts](reports/prompt_28.md#reviewed-arrangements) passed
+local decode and encode checks across Templates 25, 26 and 43. The
+passive flag and attached identity fields still need authoritative
+interpretations and independent semantic fixtures. None of these IDs
+qualifies for handoff. Templates 27–29, physical chip I/O, independent
+interoperability and edition conformance remain open. No certification
+is claimed.
 
 ## Source register
 

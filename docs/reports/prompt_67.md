@@ -4,12 +4,193 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 0887fec29ea11381089080f8a05f99ba2d1de7e4 |
+| Revision | 5ec269b4280cdecede802c40be1d30ec3a2f8a9b |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
+
+### Acceleration and force audit, phase b, 2026-12-29
+
+**The four local checks passed.** [Stage 28](prompt_28.md#phase-d-acceptance)
+adds six fixed IEEE 1451.4-2004 layouts tested in both directions.
+Programmable settings and attached transducers still lack authoritative
+field rules. No new template handoffs. The [inspector](../../examples/README.md#offline-inspector)
+still stops at the first standard ID. Independent phase c review and
+clean acceptance of this update remain open. Remote CI is deferred to
+promptset end.
+
+The wrapper confirmed main equal to origin/main at `5ec269b4` at
+06:47:42. The title and four paths match request `20261229-063046`.
+Receipt `20261229-064618-native-66320` passed 8/8 with 56 tests on
+edits over `23b92265`. Clean acceptance `20261229-063046-acceptance-41904`
+passed 9/9 at `23b92265` only. The intervening commit changed evidence
+only. The following checks used `5ec269b4` with the [documentation
+edits](#acceleration-and-force-review) for the new package trials.
+
+#### Scope after stage 28
+
+Reconciled the 75 [offline prompts](../prompts/SEQUENCE.json), four
+[manual cases](../prompts/HIL.md), their audit, all 28
+[requirements](../prompts/FULL_COVERAGE.md), [handoffs](../prompts/HANDOFFS.md)
+and current reports. All four prerequisites are complete. No alternative
+or template gate applies to 67.
+
+- **41 subjects.** Compared with the [previous scope](https://github.com/janhavelka/TEDS/blob/a9b85f149c349e6ad68ff599a5513163e2da1e71/docs/reports/prompt_67.md#accepted-temperature-and-bench-scope),
+  28 joined and only [4](prompt_4.md) changed. All reported revisions
+  are ancestors and the original prompts match. Checked 22 nested
+  references and 52 passing results in 38 files. Used the delivered
+  tests at `ea347de9` and `526a76bc` for the bases in 40 and 78.
+  Of eleven results using later tests only the [inventory regression](../../tests/test_repository.py)
+  changed again, adding the three new examples.
+- **33 complete and eight blocked.** Retained the [12 verified portions](#scope-after-stages-27-and-78)
+  of 19–21, 24, 35, 40 and 78. Added only the `mixed-vectors` portion
+  of 28 at `23b92265`. No published calibration handoffs or general
+  sensor pairing. Stage 78 passed its simulation checks. Its overall
+  result remains FAIL because the provider did not build for ESP.
+- **318 handoffs.** Matched every fixture at its producer revision
+  and in the checkout. The 159 paired branches of 30–39 are unchanged.
+  Counted the three bridge decode selections in 78 once. All 16
+  definition digests matched. The [register](../../data/evidence.json)
+  retains 318 member claims, 23 regressions, three builds, 57 gaps and
+  four companion exclusions. Rebuilt the proposed scope and handoffs
+  outside the checkout. `check_audit` and `check_evidence` passed.
+- **38 exclusions.** No reported portion for 22, 29–34, 36–38, 41–42,
+  45–53, 58–59, 61–66, 68–73, 77 or 79–80. Only 74–76 and 78 contribute
+  from 68–80. The [edition exclusions](prompt_55.md#edition-and-profile-exclusions),
+  [product gates](../consumer-integration.md#port-snapshot-readiness)
+  and [remaining work](#next-action) apply. Historical target results
+  such as [57](prompt_57.md) do not cover the new definitions.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_dynamic_force.cpp", "sha256": "47934ca97eeda81b0779c8baf6f8b7d504cfebf432b30b930b1e9f6d78327331"}
+}
+~~~
+
+#### Acceleration and force field replay
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 base publications
+and the 14 December 2004 imprint of IEEE 1451.4-2004. Rechecked
+7.4.5.2.2, 7.4.5.4, Tables 15–16, A.2, A.3, A.21, A.5 pp. 173–181
+and 242–246, B.3.1.5–6, B.5.3.11, B.6.1.1–2 and B.6.2.1, plus the
+[earlier interface locators](#temperature-field-replay). IEEE 21451-001-2017
+and applicable corrections remain unverified. The [2006 project](inputs/dynamic-force-v1.md#source-and-limits)
+does not establish a published correction.
+
+Repeated the [independent placement calculation](inputs/dynamic-force-v1.md#reproduction-and-failure-expectations)
+on the [worksheet](../../tests/fixtures/dynamic-force-v1.json).
+All 48 records, three chains and 4,793 shorter limits across the first
+20 rows matched. Extracted the ID and controls independently by shifting
+the little-endian integer. Checked the following lengths through closure.
+
+| Fixed layout | Field check | Record bits |
+| --- | --- | ---: |
+| 25 acceleration | V/(m/s²), axis at 100 and transfer choice at 109 | 180 or 218 |
+| 25 force | V/N, stiffness and mass add 12 bits. Row 5 has slope code 74 at 147 and temperature coefficient 27 at 154. | 192 or 230 |
+| 26 amplifier alone | 13-bit gain, phase code 21 at 105 | 181 |
+| 43 amplifier alone | 12-bit gain, phase code 21 at 104 | 180 |
+
+Both phase samples give −1.1°. Retain the listed V/C and slope units
+without dimensional conversion under [D105–106](../decisions.md).
+Row 38 retains axis code 3 at 100. Fresh writes reject it. The
+[caller](../../tests/test_dynamic_force.cpp) passed with enabled and
+omitted definitions, short writes and unchanged destinations.
+Replayed all eleven `python -B tests/check_*_vectors.py` scripts.
+The first invocation of the dynamic script lacked its output argument.
+Repeated it with `B/dynamic_force.inc` and matched both the focused
+build and stage 28 acceptance copy byte for byte. The independent
+[user worksheet](inputs/tdl-branches-v1.md) replay matched 184 ID
+and 972 body cuts.
+
+With the unpacked host package, called the matching public decoder
+for every limit from zero through each record's exact bit count,
+passing only the covering bytes. Predicted the stop from the attachment
+bit at 74 on 26 and 43, otherwise the programmable bit at 75.
+Of 11,188 calls, 5,822 returned `Truncated`, 5,350 returned
+`UnsupportedContent` at the disputed field and 16 succeeded.
+All inputs and the sentinel output length on failure stayed unchanged.
+At full length, 18 rows stopped at passive (78), 14 at attached model
+(89), 15 allowed fresh writes and one was retention-only. No worksheet
+length authorizes skipping an unsupported body.
+
+#### Consumer checks after stage 28
+
+Repeated the [local consumer checks](#local-consumer-checks) with
+the additional target `teds_dynamic_force_tests` and the CTest
+filter extended to include `dynamic_force`.
+GCC Release passed 22/22. LLVM-MinGW i686 Release and x86-64 Debug
+with ASan and UBSan passed 13/13 each. The provider passed 33/33.
+Host runner regressions, version generation in check mode and Doxygen
+1.13.2 with redirected output passed.
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. [Storage routes](../../tests/test_storage_routes.cpp) agreed on RAM, file, owner and driver reads. On the unpacked library all [10,240 single-bit faults](#reader-inputs-and-independent-replay) identified the affected page, withheld the view and preserved the destination. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Added all 51 images to the previous 337. In 10,864 unpacked CLI calls, 776 logical and paged inspections stopped at 74, 776 cuts at 73 failed at 66, ten other tags gave 7,760 refusals and 776 exports matched. Changing bits 74–79 preserved 388 prefixes. Corrupting the last page gave 388 checksum failures. The separate 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. [Installed trials](../../tests/consumers.cmake) `cf5d07e2` and `4ebd7457` passed 23 clients without the provider and 26 with it. The reader rejected missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. Both ports and [snapshot test](../../tests/test_port.py) reproduced four prefix comparisons and four mapping diagnostics. Replacement invalidated late results. The 64-byte demonstration excludes full-chip integration. |
+
+All four minimum test files still match the prerequisite revisions.
+The [prefix reader](../../src/Prefix.cpp) now shares the Basic start
+check. The installed matrix now includes the three new clients.
+Rechecked [source and layout substitutions](../architecture.md#what-changes-together)
+against calls, maps and symbols. The minimal client uses Prefix,
+BasicTEDS and BitStream. Captured pages add ReadSource and StorageImage.
+A register needs its own offline mapper. Changing the edition of retained
+bytes needs no I/O. Disabled and remote clients omit both libraries.
+Region selection adds Region. Reader selection adds Reader, Driver and
+Memory. DS2431 A2+ and original DS24B33 change the profile and extent.
+
+#### Acceleration and force package trials
+
+Repeated [distribution checks](../../tests/test_distribution.py) with
+the example guide and change log edits. All 136 members per archive
+matched, accounting for five CRLF files and verified IDF manifest
+serialization. Archive rejection tests and 87 relative links per
+archive passed. The isolated PlatformIO native client and all 17
+unpacked host examples passed. The tests-off build had no Python rule.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `6c31212b064767ad07c34793d7719189b6fbf9d15b0810874ec88eaab412f9e0` |
+| PlatformIO Core 6.1.19 | `ea5ec7546f8bbb79a535cff183f554b35c166d5c0fce933aefa0a140b5a604d6` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `8445748b9e61ac175f54a83ade5e1484682d288d9d2739ea62e2ad8d6dc586bf` |
+
+Relinked `iepe25`, `amplifier26` and `amplifier43` with the
+[map command](#package-and-link-checks). Each pulled only its own
+definition alongside the same eight shared objects. The [typed
+projection](../../src/DynamicRecord.h) uses the common runtime.
+Both amplifiers share [one field layout](../../src/ChargeAmplifier.h).
+No copied parser, duplicate production table or implicit driver found.
+The force example gave 230 bits and the [acceleration substitution](../../examples/README.md#acceleration-and-force)
+gave 218. The two amplifier examples gave 181 and 180.
+
+#### Driver and rehearsal limits
+
+Verified the 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+MIT licenses using committed blobs. Local upstream refs AT21CS11
+`2cdf531c` and TMP1x2 `9cd8afe8` matched. TMP11x `892a93e6` differed on
+all four paths and OneWireEEPROM `7f6d12cc` on all three documents.
+All 65 files of the [provider export](#driver-read-input) matched
+`3085b322`. Its Transport.cpp still matches local origin/main.
+The sibling's unpublished work changes the type at line 566. No
+reviewed replacement or target result follows. Confirmed the error
+at that line in five [reader logs](prompt_40.md#target-builds) and
+eight [observer logs](prompt_78.md#fixed-observation-builds).
+
+Repeated the [offline selection](#bench-limits) with rebuilt optimized
+host observers. PASS 18/18 including five symbol checks. Substituted
+worksheet rows 0, 1, 4, 5, 8, 14, 2 and 10 using the same page
+construction and both simulated sensors. The 64 frames gave 32 raw
+matches in case 64 and 32 unsupported comparisons in case 62, with
+no semantic handoff. All 64 last-page corruptions and 256 simulated
+owner failures withheld frames. Stage 78 remains blocked. No 79
+scratch path, 80 freeze or manual campaign. No new SDK build, named
+editor exchange, physical observation, downstream approval or release.
+
+### Historical results through stages 27 and 78
 
 Reopened 2026-12-29 for the [stage 28 body checks](prompt_28.md).
 The previous scope and handoff blocks remain at `a9b85f14`. The dated
@@ -3830,6 +4011,29 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Acceleration and force review
+
+Two fresh independent read-only reviews ran in parallel on clean
+`5ec269b4` against the [worksheet](inputs/dynamic-force-v1.md) at
+`a9b85f14` and the subsequent delivery.
+
+- **Sources and requirements.** The reviewer independently reconstructed
+  11,140 bits across 48 records and checked all three chains. Reproduced
+  the slope, temperature coefficient, phase and unknown axis codes
+  from the literal octets and checked the [stop positions](#acceleration-and-force-field-replay).
+  Removed the obsolete statement below that all three IDs lack fixtures.
+- **Implementation and callers.** The reviewer checked the API,
+  failure paths, package selections, port regression and examples.
+  Reproduced both stop counts and confirmed the [scope](../teds-scope.md)
+  and [conformance notes](../standards-and-conformance.md) still grouped
+  25, 26 and 43 with unimplemented 27–29. Corrected both summaries,
+  documented the typed and raw boundaries in the [guide](../../examples/README.md#acceleration-and-force)
+  and [change log](../../CHANGELOG.md), then tested the repacked clients.
+
+Reread the prompt and checked the integrated diff. No implementation
+regression found. No previous stage 61 verdict exists to refresh.
+The [driver limitation](#driver-and-rehearsal-limits) remains open.
+
 ### Temperature and bench review, phase d
 
 Two fresh independent read-only reviews ran in parallel at `0887fec2`
@@ -5514,9 +5718,13 @@ do not cover every such input.
 
 ## Next action
 
-Include the stage 28 portion and its D067 stops in the next local review.
+Review the committed [phase b update](#acceleration-and-force-audit-phase-b-2026-12-29)
+in phase c. Repeat both independent reviews and the affected checks.
+Compare the archived bytes with the committed package inputs. Require
+clean wrapper acceptance before publishing the refreshed scope and
+handoffs in phase d.
 
-Repeat the [local audit](#temperature-and-bench-acceptance-phase-d-2026-12-29)
+Repeat the [local audit](#scope-after-stage-28)
 when a delivery, reviewed pin or evidence changes. Rebuild the scope
 and handoffs from the producer reports and repeat the affected consumer
 and package checks. Keep 40 blocked
@@ -5538,8 +5746,12 @@ Recheck affected consumers in producer order. Use
   Template 40 inputs and retested the expanded [stage 4](prompt_4.md)
   inventory regression on 2026-12-27. The current review includes both
   domains and the updated stage 4 digest. Stage 10 identity and the
-  selected 30–39 record paths now work. Stages 28 and 29
-  still need independent fixtures for 25/26/43 and 27–29 respectively.
+  selected 30–39 record paths now work. Retain the six fixed layouts
+  from [28](prompt_28.md#reviewed-arrangements). Resume its disputed
+  branches with authoritative rulings on passive (25, 26 and 43)
+  and attached model, numeric version and serial (26 and 43), then
+  independent semantic fixtures under [D067](prompt_28.md#next-action).
+  Stage 29 needs its own mixed vectors for 27–29.
   Recheck 43, 54, 55,
   57 and 60 when binding semantic fields, including warnings, exact
   handoffs and raw-only builds. Recheck
