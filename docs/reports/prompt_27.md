@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 27 |
 | Status | PARTIAL |
-| Revision | a026314d6ee92919b5aed229f055b9fca268d939 |
+| Revision | 7eb0cd920e1c5547111be334caf9a150c3aa4c4c |
 | Outputs | `temperature-36-38` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -363,6 +363,46 @@ its stored fields and paths, and the original opaque suffix.
   retained 216 earlier handoffs and selected stage 27. The wrapper
   still owns the native suite, commit and synchronization for this diff.
 
+### Phase c verification, 2026-12-29
+
+The wrapper verified main and origin/main at `7eb0cd92` at 00:37:29.
+The commit matches the title and 16 paths in request `20261229-002100`.
+Native receipt `20261229-003623-native-58256` passed 8/8 on working
+edits over `a026314d`, including 50/50 Release tests. The temperature
+caller, all three examples and installed consumers passed in that run.
+Clean acceptance of the reviewed checkpoint remains open.
+
+Rechecked the [schema](prompt_13.md) at `a289d809` and the
+[stage 14 verdict](prompt_14.md#schema-and-runtime-verdict) at
+`f019370f`. The bound record interface and runtime test still match
+the latter revision. The later array checks and user key support do
+not affect these bodies. Read all 16 pinned comparison paths. No
+alternative dependency or earlier template handoff was needed.
+
+The following checks ran on `7eb0cd92`.
+
+- PyMuPDF 1.27.2.2 verified authorized internal access to the IEEE
+  1451.4-2004 base edition and the locators above. Compared the
+  summary indices on pp. 160 and 163 with the A.5 enumeration order
+  and named assignments on pp. 228, 229 and 232. D026 and D094–96
+  still apply. Corrections remain unverified. Keep the text private.
+- CPython 3.12.10 reproduced the [worksheet](inputs/temperature-36-38-v1.md#reproduction)
+  independently. The digest, 63 ordinary records, nine retained
+  records, three chains and 2058 shorter limits matched. All three
+  descriptor digests and the caller digest below matched.
+- Repeated `python -B tests/check_temperature_vectors.py` with and
+  without the output path and the five [focused builds](#temperature-group-checks).
+  GCC 15.1.0 default and x87, LLVM-MinGW 23.1.8 x64 and i686, and
+  x64 ASan plus UBSan passed. The first i686 launch found the x64
+  runtime and failed before running tests. Prepending the i686 runtime
+  directory let the same executable pass. Doxygen 1.13.2 passed with
+  `tests/Doxyfile` and output under the build directory.
+- Repeated `cmake -P tests/consumers.cmake` with the CMake test
+  arguments above, CMake 4.0.1, Ninja 1.12.1 and GCC 15.1.0.
+  The host archives matched 118 paths and bytes. Client tests passed
+  20/20 without a driver and 23/23 with the same stage 40 provider.
+  Link maps and symbols confirmed isolated selections for all three.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
@@ -375,21 +415,54 @@ its stored fields and paths, and the original opaque suffix.
 
 ## Review
 
+### Phase b
+
 Reread the prompt and checked the working changes against the worksheet.
 Clang rejected the signed width literals in the truncation loop under
 `-Wsign-conversion`. Made the literals unsigned and repeated all five
 builds without changing the warning policy.
-Independent phase c review and phase d acceptance are pending. The
-[previous audit](prompt_67.md) covers the earlier subset only.
-Remote CI deferred to promptset end. No external reader, device,
-calibration, release or conformance claim.
+
+### Phase c independent review
+
+Two fresh read-only reviews ran in parallel on `7eb0cd92`. Reread
+the full prompt against the changes since `369039cf`, excluding
+the unrelated campaign commit `8616a7ee`.
+
+- The source reviewer checked the authorized edition, definitions,
+  permissions, units, roles, selectors and exclusions. Independent
+  calculations matched six signal and mapping assignments, 21 binary32
+  constants, 124 profile fields, 72 records and three chains. The
+  reviewer confirmed RTD mapping 6, thermistor mapping 5 and the
+  thermistor R0 start of 10 Ω. No source discrepancy remains open
+  within the selected base edition.
+- The caller reviewer checked public choices, error order, retention,
+  omitted bodies, transactional writes, examples, packaging and
+  evidence. The host build claim cited `a026314d`. Its consumer
+  script lacked all three temperature selections. Compared both
+  scripts and pinned the claim to the tested `7eb0cd92` matrix above.
+  The reviewer also found stale README and tooling counts. Recounted
+  both package lists, corrected the inventory and client counts and
+  linked the caller in the [tooling guide](../tooling-plan.md).
+  Corrected the sensor count in [architecture](../architecture.md)
+  and added the three sensor APIs to the [format guide](../format-baseline.md).
+
+No codec, test or fixture changes. On the documentation and evidence
+edits, `python -B tests/test_distribution.py --host BUILD/archive`
+passed all 118 members and archive regressions. Reviewed nine changed
+digests for five open edition claims, three sensor gaps and the host
+matrix. The register validator, disposable `check_inventories` regression
+and Git whitespace checks passed. `python scripts/check_promptset.py --next`
+retained 216 earlier handoffs and selected stage 27.
+
+The three temperature claims remain gaps until acceptance.
+The [previous audit](prompt_67.md)
+covers the earlier subset only. Remote CI is deferred to promptset end.
+No external reader, device, calibration, release or conformance claim.
 
 ## Next action
 
-Verify the wrapper receipt, commit and synchronization. In phase c
-review the complete stage against the authorized source and independent
-images, including consumer and register changes. Repeat the focused
-checks on the candidate. In phase d bind the paired directions to the
-accepted source revision and retest publication under D091. No member
-is published by this checkpoint. Recheck consumers in stages 22, 30,
-32, 33 and 59 as applicable. Release gates remain open.
+In phase d verify synchronization and the clean acceptance receipt on
+the committed checkpoint. Bind 18 thermocouple, 32 RTD and one thermistor
+branch to the accepted revision in both directions. Retest publication
+under D091. All three manifest entries remain partial. Recheck consumers
+in stages 22, 30, 32, 33 and 59 as applicable. Release gates remain open.

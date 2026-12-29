@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "8de0b35d7789dc510d127b7000c8201229c0bca614efbdce0755c9b8b4c81f6b"
+      "review_sha256": "45fe8c6acf281d6a52dab453299271aa8aa6b0b980b89e704c3cd474c22d3375"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3a68eea414cd490fe44796e030a75c1b1b05b8bfaf5b3ef6954c4849b14bd25a"
+      "review_sha256": "046b211520e28df626b1ed04ca83a44711899defcb179a40571525de29c2bd22"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b8bf5b479ea219dc78aed921b95f8dfa7962c931cbc1d16762a4e3bc571d1eb5"
+      "review_sha256": "5fd108afabd9a2ece154c472815be4476a358299d4d6b71720e31e3f42cd8cdd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "d56bc3ccf09885794b9ab90b5a88f06e2a98253e1c533f80b04c836666a8e2fb"
+      "review_sha256": "ce686a7e09ef0fa8015407546a1431765088a78607ecd70b2d7412cbd680e280"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "653ba80ce8d510714a4fc2cd9d84b44964abb6c147acdd0ea58514f53d51a045"
+      "review_sha256": "001d8d8cad58440801bab58400dc8aabcf015154949c7a3a9e40430f531afb72"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6288,13 +6288,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.13 and A.5 listings",
-      "interpretation": "Stage 27 checks nine thermocouple types with both junction references. Retain codes 9-15. Independent review and accepted member evidence pending.",
+      "interpretation": "Stage 27 checks nine thermocouple types with both junction references. Retain codes 9-15. Independent review passed. Member acceptance is pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "25cc5afd8cc67f51000be2a09014174ee9084cf95fa98e17e84adb0564d0ed07"
+      "review_sha256": "6fd39ff40bff48251f7a2503ee9e31b0917c2696fc5a7e7ca8ec3af9f1327ac0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6305,13 +6305,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.14, A.15 and A.5 listings",
-      "interpretation": "Stage 27 checks four R0 choices with eight RTD curves under D095. Independent review and accepted member evidence pending.",
+      "interpretation": "Stage 27 checks four R0 choices with eight RTD curves under D095. Independent review passed. Member acceptance is pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "2c40ec850b52844f8f4348c91eb1c12701c24bd3cfe07c1ab81ca41874ed3b59"
+      "review_sha256": "8f176379a623f2984051b745adc6c6f18e63cfe16504135b5b9f953dfb1fd58d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6322,13 +6322,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.16 and A.5 listings",
-      "interpretation": "Stage 27 checks the thermistor R0 scale, Steinhart-Hart words and self-heating under D096. Independent review and accepted member evidence pending.",
+      "interpretation": "Stage 27 checks the thermistor R0 scale, Steinhart-Hart words and self-heating under D096. Independent review passed. Member acceptance is pending.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "8c67d9f4e18315dcf2e1c6b26afa58ecd04ec8f1398e72a9eabf995ccbffb54e"
+      "review_sha256": "8fa1663032f7b929fc40410759c17a6281e628bf5d3831b3ee460e5fb1a01e7b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7947,12 +7947,12 @@
         "input": "Dirty checkout and host archive with four provider modes, logical projection, region, ten sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
         "expected": "Twenty independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
-        "revision": "a026314d6ee92919b5aed229f055b9fca268d939",
+        "revision": "7eb0cd920e1c5547111be334caf9a150c3aa4c4c",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "4cb4bd6eeeac770e978e5571f85aa1b971471e1482a198462676afce5b2af75d"
+      "review_sha256": "891e2d1ce86a514e4e36606d589a86444396a06ef2851f4633f62d0a9c345b28"
     },
     {
       "edition": "project",

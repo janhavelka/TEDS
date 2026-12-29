@@ -81,8 +81,9 @@ passed local read and write checks in both domains.
 passed local checks for frequency response in both directions. All three
 calibration templates await publication of their handoffs. [Templates 34 and 35](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_26.md)
 passed local read and write checks for all ten transformer and 51 gauge
-combinations. [Template 36](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_27.md)
-has focused local checks pending group review. Eight other entries are planned.
+combinations. [Templates 36, 37 and 38](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_27.md)
+passed local checks for 18 thermocouple choices, 32 RTD combinations
+and one thermistor layout. Acceptance is pending. Six other entries are planned.
 The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates
 implemented primitives from future codecs and qualification.
 Follow a coverage ID into the [evidence register](https://github.com/janhavelka/TEDS/blob/main/data/evidence.json)

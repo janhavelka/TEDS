@@ -16,7 +16,7 @@ mixed-mode tag works for format operations. The development API can change
 by [decision](decisions.md). [Host file operations](reader-api.md#host-files)
 live under `examples/host`. The [offline inspector](../examples/README.md#offline-inspector)
 uses the same file helper for inspection, comparison and unchanged export.
-The optional region adapter has a simulated owner. Five [sensor codecs](templates.md)
+The optional region adapter has a simulated owner. Ten [sensor codecs](templates.md)
 accept complete single-sensor records. Chip access and product bindings remain open.
 
 ## Read paths
