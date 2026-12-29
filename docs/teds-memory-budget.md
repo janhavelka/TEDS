@@ -57,6 +57,43 @@ pages needed after a successful non-fit, subtract the selected page count
 from `pagesRequired`. Converting the entire payload capacity to bits can
 overflow even when the byte counts fit.
 
+## Verified record sizes
+
+The [stage 32 worksheet](reports/inputs/record-sizing-v1.md) and
+[caller](../tests/test_sizing.cpp) check the 2004 cases below. Every
+size here ends before optional terminal text. Compare these counts
+with the catalogue estimates separately.
+
+- A single Template 33 has one electrical pair, with both endpoints
+  11, 19 or 32 bits. The corresponding ID-inclusive extents are 209,
+  225 and 251 bits. Add 64 Basic bits, two for the initial selector
+  and three for closure. The resulting 278, 294 and 320 bits require
+  35, 37 and 40 logical bytes. All three need at least two physical
+  pages. A four-page image always occupies 128 bytes.
+- The [three-sensor fixture](reports/prompt_18.md#retained-cross-checks)
+  joins 33 fine, 31 fixed with bipolar supply and 30 stepped with AC
+  supply. The sum is `64 + (2 + 225) + (2 + 174) + (2 + 211) + 3`,
+  exactly 683 bits, 86 bytes and three pages minimum. The fixed current
+  endpoints are assignments. Only one two-bit selector separates bodies.
+  These particular branch widths are fixed. The fixture tests framing
+  and implies no transducer configuration approval.
+- The [synthetic extensions](reports/inputs/extensions-user-data-v1.md)
+  add 15 bits for A, 33 for B and 57 through 69 in steps of four for U.
+  These sums include each transition, owner where needed and ID.
+  U carries one count and zero to three trims. The worksheet covers
+  a single bridge followed by no extension, A, U or B then A then U.
+  For those shapes the envelope before text is 278 through 437 bits
+  (320 + 117 at the upper bound). These are bounds from the individual
+  widths. Only the listed instances have frozen complete images.
+
+Each requested ASCII code adds seven bits, including NUL. No length
+or terminator follows. A writer can fit at most the remaining bit
+count divided by seven, rounded down, subject to its work and backing
+limits. Additional templates and text have no fixed aggregate limit
+in this subset. An unresolved branch supplies no size. The 424-bit
+Template 28 catalogue example remains separate from verified writes.
+No calibration pairing or segment maximum is inferred from this series.
+
 ## 1. Physical capacity and usable payload
 
 Use bytes, not kilobits, when comparing encoded images. The

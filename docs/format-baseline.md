@@ -266,8 +266,9 @@ data memory is split into checksummed 32-byte pages, and the first 14 logical
 bits are the selector (5.1.2, 6.2.2, 6.3.1). Selecting a subset of pages, a
 partition or a nonzero start page is a project profile, not 1451.4. The
 1451.4 storage profile covers the whole data memory from address 0. The
-record writer must provide zero payload for unused pages. Today the caller
-supplies every block to the offline page encoder. The other profile
+[internal record writer](architecture.md#exact-record-sizing) provides
+zero payload for unused pages. Raw callers supply every block to the
+offline page encoder. The other profile
 is separate and explicitly selected (TEDS-D036).
 
 When a node has a one-time-programmable application register, Basic TEDS

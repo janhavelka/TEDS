@@ -575,7 +575,7 @@ struct Bound {
         w.used = 0;
         w.destination = scratch;
         w.limit = limit;
-        w.publish = true; // only the selector's disposable staging area
+        w.publish = scratch.data != nullptr; // null during sizing
         const auto result = w.traverse(*w.definition, start);
         w.body = nullptr;
         if (result.status != Status::Ok) return {result};
@@ -815,11 +815,10 @@ CodecResult decode(Record record, descriptor::Workspace workspace, descriptor::S
     return descriptor::readBound(record, workspace, &slots, &framing, &out, false).result;
 }
 
-CodecResult encode(Edition edition, descriptor::Catalogue table, BasicRaw basic,
-                   descriptor::Span<const selectors::Request> requests,
-                   descriptor::Span<const Values> bodies, descriptor::Span<const std::uint32_t> text,
-                   sections::Limits limits, descriptor::Workspace workspace,
-                   Buffer scratch, Buffer output, std::size_t validBits, Extensions extensions) noexcept {
+namespace {
+CodecResult checkWrite(const Write& input, descriptor::Workspace workspace,
+                       Buffer scratch, Buffer output) noexcept {
+    const auto& [edition, table, basic, requests, bodies, text, limits, extensions] = input;
     if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     const descriptor::Range ranges[]{workspace.scratch, scratch, output};
     const descriptor::Writes writes{{ranges, 3}};
@@ -831,8 +830,39 @@ CodecResult encode(Edition edition, descriptor::Catalogue table, BasicRaw basic,
     // first actual failure, including a budget exhausted at the closing bit.
     for (std::size_t i = 0; i < bodies.size && i < limits.sections && i < limits.work; ++i)
         if (!writes.allows(bodies.data[i])) return {Status::InvalidArgument};
-    descriptor::Bound writer{table, {workspace}, bodies, extensions};
-    return selectors::encode(edition, basic, requests, text, limits, writer.rules(),
-                             scratch, output, validBits);
+    return {Status::Ok};
+}
+} // namespace
+
+selectors::Extent stage(Write input, descriptor::Workspace workspace, Buffer scratch,
+                        Buffer protectedOutput, std::size_t limit) noexcept {
+    const auto checked = checkWrite(input, workspace, scratch, protectedOutput);
+    if (checked.status != Status::Ok) return {checked};
+    descriptor::Bound writer{input.table, {workspace}, input.bodies, input.extensions};
+    return selectors::stage(input.edition, input.basic, input.requests, input.text,
+                            input.limits, writer.rules(), scratch, limit);
+}
+
+selectors::Extent measureWrite(Write input, descriptor::Workspace workspace,
+                               std::size_t limit) noexcept {
+    return stage(input, workspace, {}, {}, limit);
+}
+
+CodecResult encode(Write input, descriptor::Workspace workspace, Buffer scratch,
+                   Buffer output, std::size_t validBits, std::size_t offset) noexcept {
+    const auto checked = checkWrite(input, workspace, scratch, output);
+    if (checked.status != Status::Ok) return checked;
+    descriptor::Bound writer{input.table, {workspace}, input.bodies, input.extensions};
+    return selectors::encode(input.edition, input.basic, input.requests, input.text,
+                             input.limits, writer.rules(), scratch, output, validBits, offset);
+}
+
+CodecResult encode(Edition edition, descriptor::Catalogue table, BasicRaw basic,
+                   descriptor::Span<const selectors::Request> requests,
+                   descriptor::Span<const Values> bodies, descriptor::Span<const std::uint32_t> text,
+                   sections::Limits limits, descriptor::Workspace workspace,
+                   Buffer scratch, Buffer output, std::size_t validBits, Extensions extensions) noexcept {
+    return encode({edition, table, basic, requests, bodies, text, limits, extensions},
+                  workspace, scratch, output, validBits);
 }
 } // namespace teds::ieee1451_4::runtime

@@ -12,7 +12,50 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_promptset import tracked_paths
+from check_budgets import check_budgets
 from check_evidence import REGISTER, RECORDS, TEMPLATES, check_evidence, review_digests
+
+
+def check_sensor_budgets(base):
+    """Exercise all four Annex-only rows without any codec or evidence checks."""
+    entries = json.loads((base / TEMPLATES).read_text(encoding="utf-8"))["templates"]
+    path = base / "docs/teds-memory-budget.md"
+    original = path.read_bytes()
+    doc = original.decode("utf-8")
+    errors = []
+    check_budgets(base, entries, errors)
+    if errors:
+        raise RuntimeError(errors)
+
+    # Independent expected table cells, including the listing's 355 bits for 28.
+    cases = {
+        26: ("A.3", "112–240", "309 / 39", "85 / 457"),
+        28: ("A.5", "116–355", "**424 / 53**", "71 / 443"),
+        29: ("A.6", "122", "191 / 24", "100 / 472"),
+        43: ("A.21", "111–252", "321 / 41", "83 / 455"),
+    }
+    try:
+        for number, cells in cases.items():
+            row, = (line for line in doc.splitlines() if line.startswith(f"| {number}:"))
+            if not row.endswith(" | " + " | ".join(cells) + " |"):
+                raise RuntimeError(f"unexpected sensor budget: {number}")
+            # Change table, extent, bits, bytes and each device independently.
+            for value in (*cells[:2], *cells[2].strip("*").split(" / "), *cells[3].split(" / ")):
+                changed = row.replace(value, "0", 1)
+                path.write_bytes(doc.replace(row, changed).encode("utf-8"))
+                errors = []
+                check_budgets(base, entries, errors)
+                if f"sensor budget mismatch: {number}" not in errors:
+                    raise RuntimeError(f"missed change to {value} in {row}")
+            for changed, diagnostic in (("", "sensor budget mismatch"),
+                                        (row + "\n" + row, "duplicate template sizing row")):
+                path.write_bytes(doc.replace(row, changed).encode("utf-8"))
+                errors = []
+                check_budgets(base, entries, errors)
+                if f"{diagnostic}: {number}" not in errors:
+                    raise RuntimeError(f"expected {diagnostic}: {number}, got {errors}")
+    finally:
+        path.write_bytes(original)
 
 
 def check_inventories(base):
@@ -246,7 +289,10 @@ def check_inventories(base):
                 path = base / "tests" / name
                 saved = path.read_bytes()
                 path.write_bytes(saved + b"\n")
-                stale_only({f"template-{n}" for n in first & group})
+                affected = {f"template-{n}" for n in first & group}
+                if name == "fixtures/voltage-30-v1.json":
+                    affected.add("exact-record-sizing")
+                stale_only(affected)
                 path.write_bytes(saved)
 
         def change(obj, field, value, diagnostic, unrelated=None):
@@ -510,6 +556,15 @@ def check_inventories(base):
         extended = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == extensions)
         change(extended, "implementation", bound["implementation"], "wrong extension inputs")
         change(extended, "status", "implemented", "wrong extension inputs")
+        sizing = "exact-record-sizing"
+        high = fixtures(sizing, "precision-2")[0]
+        chain = fixtures(sizing, "three-sensors")[0]
+        change(high["vector"], "fixture", chain["vector"]["fixture"], "wrong sizing inputs")
+        change(chain["vector"], "kind", "self-roundtrip", "wrong sizing inputs")
+        change(chain, "direction", "decode", "wrong sizing inputs")
+        change(high, "branch", "precision-3", "wrong sizing inputs")
+        sized = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == sizing)
+        change(sized, "implementation", bound["implementation"], "wrong sizing inputs")
         check_evidence(base, docs, proofs)
         code = base / "src/BitStream.cpp"
         original_code = code.read_bytes()
@@ -521,17 +576,24 @@ def check_inventories(base):
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
                 ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4",
-                                           selector, runtime, extensions}),
-                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, runtime, extensions}),
-                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, runtime, extensions}),
-                ("src/SelectorBinding.cpp", {selector, runtime, extensions}),
-                ("src/Descriptor.cpp", {"descriptor-runtime", runtime, extensions}),
-                ("src/Descriptor.h", {"descriptor-runtime", selector, runtime, extensions}),
-                ("src/RuntimeBinding.h", {runtime, extensions}),
-                ("src/Voltage30.cpp", {extensions}),
-                ("tests/extension_vectors.py", {extensions}),
+                                           selector, runtime, extensions, sizing}),
+                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, runtime, extensions, sizing}),
+                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, runtime, extensions, sizing}),
+                ("src/SelectorBinding.cpp", {selector, runtime, extensions, sizing}),
+                ("src/Descriptor.cpp", {"descriptor-runtime", runtime, extensions, sizing}),
+                ("src/Descriptor.h", {"descriptor-runtime", selector, runtime, extensions, sizing}),
+                ("src/RuntimeBinding.h", {runtime, extensions, sizing}),
+                ("src/Voltage30.cpp", {extensions, sizing}),
+                ("tests/extension_vectors.py", {extensions, sizing}),
                 ("tests/test_extensions.cpp", {extensions}),
-                ("tests/fixtures/extensions-user-data-v1.json", {extensions}),
+                ("tests/fixtures/extensions-user-data-v1.json", {extensions, sizing}),
+                ("tests/ExtensionDefinitions.h", {extensions, sizing}),
+                ("tests/test_sizing.cpp", {sizing}),
+                ("tests/sizing_vectors.py", {sizing}),
+                ("tests/fixtures/record-sizing-v1.json", {sizing}),
+                ("tests/fixtures/first-sensors-v1.json", {sizing}),
+                ("docs/reports/inputs/record-sizing-v1.md", {sizing}),
+                ("src/RecordStorage.cpp", {sizing}),
                 ("docs/reports/inputs/extensions-user-data-v1.md", {extensions}),
                 ("tests/runtime_vectors.py", {runtime}),
                 ("tests/test_runtime_binding.cpp", {runtime}),
@@ -541,7 +603,7 @@ def check_inventories(base):
                 ("tests/fixtures/selector-binding-v1.json", {selector, runtime}),
                 ("tests/scalar_vectors.py", {"scalar-binding-1451-4"}),
                 ("tests/fixtures/scalar-binding-v1.json", {"scalar-binding-1451-4"}),
-                ("src/BasicLayout.h", {runtime, selector, extensions, "basic-identity-1451-4",
+                ("src/BasicLayout.h", {runtime, selector, extensions, sizing, "basic-identity-1451-4",
                                        "basic-raw-1451-4", "bit-limited-prefix",
                                        "1451-4-2004-prefix", "host-inspector", "raw-projection", "port-snapshot"}),
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),
@@ -744,6 +806,7 @@ def main():
         reject("data/standards.json", '"1451-0-2007"', '"1451-0-2024"', "different publication")
         reject("data/records-1451-0-2024.json", '"commands"', '"misc"', "incomplete or duplicate")
         reject("data/records-1451-0-2024.json", '"location-title"', '"other"', "incomplete or duplicate")
+        check_sensor_budgets(base)
         reject("docs/teds-memory-budget.md", "320 / 40 | 84 / 456", "320 / 40 | 85 / 456",
                "sensor budget mismatch")
         reject("docs/teds-memory-budget.md", "98 points**, 4 spare", "98 points**, 0 spare",

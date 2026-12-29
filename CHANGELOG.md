@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added [exact record sizing](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#exact-record-sizing)
+for selected IEEE 1451.4-2004 records. The internal writer checks logical
+bit windows and complete ordinary page images, including user text and
+zero fill. Existing single-record projections share its sizing pass.
+
 Added [internal extension handling](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#extension-definitions)
 for IEEE 1451.4-2004. Decoding manufacturer and user fields requires
 pinned definitions. A separate known length lets the reader skip an

@@ -166,6 +166,7 @@
       "src/Polynomial41.h",
       "src/Frequency42.h",
       "src/Descriptor.cpp",
+      "src/RecordStorage.cpp",
       "src/Descriptor.h",
       "src/RuntimeBinding.h",
       "src/Prefix.cpp",

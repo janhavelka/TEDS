@@ -119,9 +119,9 @@ Rounding the input up to bytes would hide a missing ID bit.
 ## Physical mapping
 
 For IEEE 1451.4-2004 use the whole data memory from address 0. Verify every
-32-byte page before extracting payload, including unused pages. A future
-record writer must supply zero payload for unused pages. Today callers
-provide all 31-byte blocks and the page encoder adds checksums. Page
+32-byte page before extracting payload, including unused pages. The
+[internal record writer](#exact-record-sizing) fills unused payload
+with zeros. Raw callers supply all 31-byte blocks themselves. Page
 subsets, partitions and nonzero origins require explicit selection of a
 non-1451.4 profile (5.1.2, 6.2.2, 6.3.1, TEDS-D036). Keep raw capture and unchanged
 export independent of writer policy.
@@ -369,6 +369,52 @@ On a static link without section elimination, selecting the generic
 traversal can also pull in the IEEE selector, identity and scalar rules.
 The public prefix path needs none of those operations. Check the actual
 map when budgeting a client.
+
+### Exact record sizing
+
+For fresh writes supply a `runtime::Write` in [RuntimeBinding.h](../src/RuntimeBinding.h).
+Use one immutable catalogue, ordinary Basic, matching request and value
+lists, optional ASCII codes and limits. Supply the extension inputs below
+when needed. See the [complete caller](../tests/test_sizing.cpp).
+Keep inputs stable and separate from workspace, scratch and destination.
+Do not reuse scratch contents after an error.
+
+1. Call `runtime::measureWrite(input, work, limit)` for the minimum logical
+   size. The default ceiling is `SIZE_MAX`. Check `result.status` before
+   using `bits`. The count includes closure and requested text. Neither
+   the ceiling nor any later fill adds work to this pass. An unknown
+   extent stops measurement. The typed `SingleRecord` projections use
+   this same pass.
+2. For logical output call `runtime::encode(input, work, scratch, output,
+   validBits, offset)`. Scratch starts at bit zero. The destination window
+   starts at `offset` (default zero) and spans `validBits`. Field alignment
+   and diagnostics stay relative to the record. The writer validates the
+   current values, fills to the window end and preserves both guards.
+   A short window fails with `BufferTooSmall`. A changed request cannot
+   reuse an earlier size as authorization.
+3. For an offline page image choose `runtime::Storage` with a
+   [PageSelection](../include/TEDS/StorageImage.h) and an explicit
+   `runtime::ApplicationRegister::Absent`. Supply full memory and the
+   selection in physical bytes. A missing or invalid range returns
+   `InvalidArgument`. Register nodes, unknown register presence and
+   standalone user slices are unsupported. An unrepresentable payload
+   bit capacity returns `OutOfRange`.
+4. Call `runtime::planRecord(input, work, storage)`. On success compare
+   `requiredBits` with the [capacity result](teds-memory-budget.md#reading-the-capacity-result).
+   Check `capacity.fits` even on success. For output supply initialized
+   scratch of at least `capacity.payloadBytes` and a physical buffer based
+   at device byte zero covering the selected interval. Call
+   `runtime::encodePaged(input, work, storage, scratch, memory)`.
+   It repeats sizing, stages every payload bit, then calls `encodePagedImage`.
+   Only the selected interval changes. Failure preserves all of memory.
+
+Budgets renew per pass. Include one framing work unit for each whole
+or partial seven-bit group through the selected capacity during output.
+An exact measurement can succeed while the fill exceeds the work limit.
+Initialize alignment gaps explicitly. Use zeroed scratch for a fresh image.
+The page writer has a separate archive member. The raw page helpers,
+logical traversal and public prefix reader retain their link boundaries.
+The optional adapter supplies available mapped bits on a device.
 
 ### Extension definitions
 

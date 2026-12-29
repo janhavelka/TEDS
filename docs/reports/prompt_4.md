@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "7bc32d984ee6b8394c8851b68309f359b7e89c1a10d30d6cb2de03e2764d99e5"
+      "sha256": "1a0348e479f7c64d72136850029e19b3996e42455036ca89da72190b3c09ea58"
     }
   },
   "exclusions": [],
@@ -193,6 +193,11 @@ On 2026-12-29 [stage 31](prompt_31.md) repeated `check_inventories`
 on a disposable copy. The extension claim tracks its synthetic
 fixture, generator, caller, shared runtime and voltage definition.
 The updated digest covers this retest. The original verdict stands.
+
+On 2026-12-29 [stage 32](prompt_32.md) reran `check_inventories`
+and `check_sensor_budgets` in a disposable copy. The digest includes
+the new sizing branches, checks on their shared inputs and 32 negative
+cases for the four labelled rows. The original verdict stands.
 
 ### Subjects
 

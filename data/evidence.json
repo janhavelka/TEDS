@@ -779,7 +779,7 @@
         "negative": "A limit of 104 truncates active capacitance at 96. Omitting the definition stops at 74 and preserves the original. Row 41 retains unknown polarization 3.",
         "permission": "MIT"
       },
-      "review_sha256": "9626a74d404878ee221c65156d0283f256111a65f5c9a42e78944bfbddd50cdb"
+      "review_sha256": "b0cbf9f2b2e7e8f0fb8fa4ade25b001435ed930767673b3f076cc8d6cc559b75"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -806,7 +806,7 @@
         "negative": "Reject fresh polarization 3 at 90 and crossed capacitance units at 96 or 105. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "22eca6109d896e900343158c750335f0451a5d675476cec5ac46f9170307f15a"
+      "review_sha256": "9b4ec78f7562178558ff37ce3dcd320e8f52cc3980719bf6332a22c784be9d56"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -833,7 +833,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "eb9cc7f37d98c6c30da9ffc8bfa9ec89bf4b697a5095b25d93e656b2e468a44f"
+      "review_sha256": "1dee88b7ba93f19d232ef81d42db945f43b24160c91ca6f02eb36a361ee64030"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -860,7 +860,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "5f7eabba4d568fcf20ef8584b84cda02b248295247629bbd82c971d83d409d1f"
+      "review_sha256": "0225d48e95674e8dbaef5ee8c9561d5990340d32dd7d3b24688d7011172f2e16"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -887,7 +887,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "2addef87d723ce7ee69b1f61e14f0a0f1fcc7ec5ad764a5546a4dfa38b6e6ff2"
+      "review_sha256": "17ccb1a8b64bd0b7935cb2f9147605a486e0ef047035a950b2efff8b52b03925"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -914,7 +914,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "e76e1533c74ba44913faf04d1b2dafa212b906c4207cb6521f8c58662c67d0c0"
+      "review_sha256": "f6d435971c8de8d32cc843055a54f39f9d43fa2f1fcb10b0b9c984eb88597d8d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -941,7 +941,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "2d0678c650930307c0985c783e565f886539bf7d68889ef761b102d4b74d2623"
+      "review_sha256": "024ab6452f246a74783f2a8aa83cdd8b51353c1399148df33c0266cbb29d4b14"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -968,7 +968,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "9d595897d58ce444e7418aa073ce130ffd46c2ad0333175abb9172077eddc108"
+      "review_sha256": "197805c5bb2e6b739dc7ea297703db9b2bda3e99437cba917a86edbcfb9fb4e9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -995,7 +995,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "a68a8aa736bf053880d719378c52399b33d25c6d1fe3bf669fc58267141b5dda"
+      "review_sha256": "831d1aab220ba235e1135e27341392c722bc2ea1ced792a2e7f65a4bf72dd798"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1022,7 +1022,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "69c5ffb26c39246d14d12fa55ebf7665c0ceacd15ad69eee4484ec3502374e53"
+      "review_sha256": "2aa79e85346c36bea966007b4794d4436d1086a3606fd3596adaeff82db6bcc9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1049,7 +1049,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "07513095e0b59553dd8b5c3c675715cfb0e343fefb1d034c97bc98492b081908"
+      "review_sha256": "96ba96d5797fcefc064b5cd37f7b4e9aa2c70884dd10b360729a179277ec8347"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1076,7 +1076,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c7ccf082651f62acf015b99d13b62e7135d13c847e32efb784ce64a0022fc007"
+      "review_sha256": "79759accf5ff58b2cb204cc0c9c9c9079cdce0e8821d898ed8920c9e1d5c9e2b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1103,7 +1103,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "ddcc1f77b25a501fd7e8dcff45309c5991d7220fed50b902b1faa2bca34ca42b"
+      "review_sha256": "f6a26d427c3dcdba9d34241872f7305244346d2a916a00321872be9960462843"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1130,7 +1130,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "ddb8d79c2ff3c0df1230146c26385faea24181e85388739b5b7c5893efa04fb3"
+      "review_sha256": "f18e5f7aba3fa68537d6700641e162ff4b0e9b1b582b73f4e44d34f1bfa40e06"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1157,7 +1157,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "eeff2818317e601f677f62a5ec6f182e00113b652f4c47abc2108e6efbe93c41"
+      "review_sha256": "46889b486cd75bc5860dd4cbe2332374bb5e645c2d7c3c166ff5fa4ee3aa2400"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1184,7 +1184,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c72520080bd6fdb68f4819c31f1956401650b9d35e03cae2aa7ed95e2cb48ed7"
+      "review_sha256": "9a785bb817b11092330826b299f04cb04f6819d4050bfd405ee1cfc02537aab5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1211,7 +1211,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "a39bea91df6198f35998e210e8a952f92269b318c92f272b719f27ddf92a0558"
+      "review_sha256": "d8c3619c6533955fbf013c01b6ea360b11c21ddcbb3a36b930e730ac5f64f69f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1238,7 +1238,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "97b16e5d9dd81ef5167a713e30aa03c59e4dffcf9d52448b57fee2359f4f9a5c"
+      "review_sha256": "47e37ac804757b8f5cd342a1947fef3458f9f2160e8a6def3cde5f6590d64c69"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1265,7 +1265,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "a48e361010c3f3924b16c3a7d2c9b6e61cfdf7470e47eeed48382eaa80075405"
+      "review_sha256": "e2b205afd1b4ded6e6b52fa5717539c4f4e76fc7383e7ae5ff99620284d63a21"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1292,7 +1292,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "a748079e86e67d76acba49a248cd07fb9ed96396f0733574975957e3f04b7c36"
+      "review_sha256": "8dfd4ce35b37389219d09bcacab9a6dc90634f4ce50777de9751ff335c217b4d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1319,7 +1319,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "8903c423e1b93529eaeb9e8c9c9a58866f634da9523ad28e6ce5659973817bbb"
+      "review_sha256": "92e6cb3d107ffb955c4185cc3a345872fd0f07dece71b322c74eefeba8871aba"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1346,7 +1346,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c87b240413b0ae9740e8d09a01d2afcb2b733d95bebcf11f3e099cc42a635f59"
+      "review_sha256": "999e8d3f65a8b2a8d4069ebe9d6fb6261bbf40b1e18333a75016cde2b57cfe2b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1373,7 +1373,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "ea0af95c13f93fb248288e2239c9304e778b81fedbd773088966b0195d69a5f5"
+      "review_sha256": "69db5ee564224494cec5d3421e5a6d690c3cfccdf97af117f1884603035822c2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1400,7 +1400,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "5f1fa600ab3a5a5a4683201a9253403038ad827341cf7d87e847c11162d3c17b"
+      "review_sha256": "9cac2abb95b091f7a363b453048aafb9815daa2b50327ff96ffa2b43aad1bd6f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1427,7 +1427,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "169ddc25fb9f03c2284bf94623f31662e1bdd5c4524367ff679c0713ca3273b8"
+      "review_sha256": "02385c5f196c67e7f123a679d16f8e4f62c447adfead53fd412ad3f1d66d277c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1454,7 +1454,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "5a38406029bcf999b844cf7d9117e574aad9d2aaeb3643b83b962e5ad6435112"
+      "review_sha256": "3027cc62c2ca96b650f7302c7c0ddcdbb6a67fcd190e5a59f79699f2996f7eda"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1481,7 +1481,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "8bca60bee3c993cf904455ef4b00d5c25e0eba529365c2c7b03c35a2b83452c3"
+      "review_sha256": "b305b44ff88f4cd69283cb68f1a978d85068d1e17c13743e7923e326721cf27c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1508,7 +1508,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "4748dc269d3f48ff6dfa281c14fea11ded2b030d348e6e7c94efd7f5ad17184e"
+      "review_sha256": "86adc93d9852a3c1d0c883625cd0d5db594a0ddfff7c4738c310dc727049ce91"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1535,7 +1535,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "b0207d1ec2fe3d70abdd8e4a129fd196213774874dcc016fa2513bc5a45588c2"
+      "review_sha256": "a9ac04d5fb6079d59f815b647ea2dc353849d0f04efa83d2e1b49f62352f1958"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1562,7 +1562,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "e4b0fda9f72fdda3ac7caf953130a627ebf79a148f06e817ab7d949bc22b5f74"
+      "review_sha256": "098b6469968307c68067166250694a4e8bea92046f133c560a624efc5ee33069"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1589,7 +1589,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "887f88203c00f562092ccefa93e675fea04c8244597db21be4fbc85cff6c587d"
+      "review_sha256": "7b829a90bb925f8689f45f56204d02d6d6de95c7eab63eb79a1193cb7b84664e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1616,7 +1616,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "8f1593b7515e0173ebea0d6ec4b14f78467cf404cda2b92b363fa0b5f069cdc8"
+      "review_sha256": "cd17addd627cc4862171a3e579542386a73421f035d254feafe61fe38efe3bd8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1643,7 +1643,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "d65b0f7083e3c809569aa6259259324c1bb04751b0b9538eb1cea6087e4d8f99"
+      "review_sha256": "40e8aea35731b41dc0a7927314e98c4ade99b305287126328107aed05b579c98"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1670,7 +1670,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing spans, mismatched fields, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "1fa9a92d9ec0a45d0b4c65ffa3fa528c0253aa6fe3d87010bd37c16b80321cf5"
+      "review_sha256": "afd2013fd660928187cbce63b8c1e998508d40477b5d5fbc9cdcad7a3889f137"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1697,7 +1697,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "54a4373024e2e357eb8512a7b9892b98a5c4f18d481016967cfa0b9333424324"
+      "review_sha256": "b49344abbba41c88e894609163d5ac69626f553926256d693c1627c10dd41f04"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1724,7 +1724,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "62afafdef381f8511ae48e454f5495558dfb8a765982ff740ecf17248afcfdbc"
+      "review_sha256": "f81b44a3f8b89dccc6447615c23b0f21781b89f814978c60b14e69bd3c4738c5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1751,7 +1751,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "b24f2d09d4af98fadd7a70dca404e7046abd96f7d099bc722cc75d1039799bd8"
+      "review_sha256": "5ed0cb1ef9b7f224a4aa001b48246320325909834a2f6ba6c244b9180daf021e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1778,7 +1778,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "667d9b9e379b52cdd9fe1caa1283e3abba76c91154baac4493706b3f9f3a25a2"
+      "review_sha256": "cb237f7b0408500ea004a56af5845e439a50df62914787ef8e8c174f38e5bbbf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1805,7 +1805,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "6a8945594c653ef89db459271fb0fa4a84a9e3f64c644571dac3111194c3ab86"
+      "review_sha256": "6226d8a39453067942716ef4f131229a6bfe579c55f7e0fa6d3b0875c6be6247"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1832,7 +1832,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "2ca947b91179c411befd208efb16850289880104b25db9e69bd1d615baa58b6a"
+      "review_sha256": "4a4e961383fd7bfdee886f6a81fc6a3a2b923b027dd3d75ddaaff39c33f8b413"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1859,7 +1859,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "ce2ca3387772b9a7c280983a197ef24a1546d64238bae3b3e3e6b6b48a7a8415"
+      "review_sha256": "d80bd73179b1088f42d1357093c62b33176740201c0de81e8d5b9888ec8ba0a2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1886,7 +1886,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "9d60142326a5cc98571a8207f8f94847f47543422e37305e8cfcb2274f2fa3f3"
+      "review_sha256": "6ce95e482c2123efd863370dba512772bb593377944f421871f4a11aad96da68"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1913,7 +1913,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "48f181fc970bad4aec9e764199faea6d0bdcd7a0bfe4f08a8c12fbb21f414064"
+      "review_sha256": "67be0f6ee8d457d1ad786e50ce1adfd2abc47e4f38640bc052faddb7bd7e3fdc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1940,7 +1940,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "54afd1418a28b1ffd2286d7e81b63525c02d703186d8e0b2c3a4ec1ec0f1a792"
+      "review_sha256": "f65aa00224ed6f40bd0f0f9a33c5206a6d6e9d2461a6a1f233d51fc75b1ab6ab"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1967,7 +1967,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Preserve output on every cut including the last location bit.",
         "permission": "MIT"
       },
-      "review_sha256": "3d7ca8e81f4cccdce7b57b79d476aaacacb6272ca5695351a2a9c8f6c8d35158"
+      "review_sha256": "7279d15e5067001d51fe076370b372cc76e9c2379f6b54fd4c22cc2d7ac30ccd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -1994,7 +1994,7 @@
         "negative": "Undefined physical choices are malformed. Omitting the definition stops at bit 74. Reject missing choices, bad ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "f09b1dd911a6443e02b12d8385c9acffffc63cf55fefb653f261ce468eeb0373"
+      "review_sha256": "9b1414178e5d1a1b21a3b51b346a5c8a1ad2ad9addbe063ebf7ff16225cac188"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2021,7 +2021,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "b3e96cd6a76520520d9cba522b77e5cbdfd2ff487ef46f239f4c5eba75001e8c"
+      "review_sha256": "442386ec244d130a74c5feb9e9f9909fb6cd1b33fcec5482317b65a7bf71d8c3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2048,7 +2048,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "35e71259a9b0ddd2b361b76d935dc6f99862bb2da75e37e64221cf3c7c2f8dc8"
+      "review_sha256": "88f1858c4928d2b882d76625b0ad063174fec276bc442e508fc8de397d6c5573"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2075,7 +2075,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "486144d05d70ae83d362a9ce470af1acec7a7b9dcd7f3c64a69593b5ed93eac1"
+      "review_sha256": "343ae0573539c6ae130355c1fb07d3f155191761148da5a6f668bb5eae4ab386"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2102,7 +2102,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "c2d73ee67241812f24369b7b04330962fcde4f95a613343a0b9d1bcf90058fb4"
+      "review_sha256": "1ac84d026222c1c32c0f1424f41782ce854fd5df1b250f378df4576308d5e934"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2129,7 +2129,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "46c6727bc155b335cbbf58d25e84b15eff56bd54a1559dd105d7eba5c5bb01b9"
+      "review_sha256": "97fe08e4f81b4ea500d22904b813b5a6a19f6302ad3ad60c470c25594b84201b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2156,7 +2156,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "fd108ddf45584e04cf4018f5d11e2fff20b36c7309662e3301aba6eb6145170a"
+      "review_sha256": "6881d125f33adf3ac9389543aad91c69261c1c3c79691113649f93c9c6abc3ac"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2183,7 +2183,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "932cac5e41f76631a96f3f1cdf149893bbbc572af80fa52b4c7b65b73a7a4971"
+      "review_sha256": "ea164b839b66845b77f65dd9fbfeb66eaa412bf4914607e5328d70cc26f69092"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2210,7 +2210,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "039ac93f56d0cb5c7af9d1c4ec8199bd62b0f0e183cc3a299efd30124c1e37d3"
+      "review_sha256": "cf24c8418c9c08d9d8202adcc34eda6163e411431c25bbc129e01841c4bd1f98"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2237,7 +2237,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "700fc81388de18395a0bb1df8d095d77766804a611c0bc84e860c5c99f84cbeb"
+      "review_sha256": "4a8e101adf31de05ca8b95acd7ae2e7d4219c2fad5131b4daf7f23d10e5b39ab"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2264,7 +2264,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "c63771fc02359aa1ebdee9693fdd1365f738375af0a634a5a34c93b2e33b4071"
+      "review_sha256": "c2d053903ce6f57e469b622aa0d8d266dd4f452960bbca7877410eee7f0638ec"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2291,7 +2291,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "80f1b86a27f2584ba644b5231ac7903eb6d927958581342add7b889e7a358fc3"
+      "review_sha256": "024b4b60d24213c3bf51ef986d8ca56fb75687ec669c6a8a73c2892b8e62232e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2318,7 +2318,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "34db17499de887857ebb8750dfa72b3822ed4d1e9918e7d3204bf7f09742074f"
+      "review_sha256": "e4854f012afb5252f7a566184443cca066fe8c0360c216757bd030dd22b7d306"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2345,7 +2345,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "0bd9ddbf436c57e0e381aac8eb09282dd4464209c4f307fa76e5b7276bde7776"
+      "review_sha256": "b0d6ddc4ab6d5b72a8e79e83c94281751af9e28aaa539fe155da25b5c86cf297"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2372,7 +2372,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "9c7cbabde75df4c0e4c587954a6f3235b53502b41fbc4e7e54c637f8208987cf"
+      "review_sha256": "f2a82da00343da6b14f5d73a1f75a7407d0c4d0e36abb0d96f7c0c5d25a71faf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2399,7 +2399,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "6b0381ec50da70cb2350e09c4c6ccb39bee91fd2cf18a555387c969f25fba7f2"
+      "review_sha256": "4d14f9bd9fa69275237eafcf14b30e28eb33d0a3aef1fcb7b5d6431bfdaaedae"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2426,7 +2426,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "5df38050a55c6b975c26cd9ed66ec6bceb56571b0a1baebfff9d904fdd041ee1"
+      "review_sha256": "2b73772602efc63b7cf41d65c78ff43e8aceb27596ec0671d21c780cd48e199a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2453,7 +2453,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "c28a69ef6fb3150010ea6d6910e7b2539895d551643eb8c353a5cef5dde29801"
+      "review_sha256": "6fc83613943689fb74aba48fe60e6f851e82caa30109c08eec3dfa116c64c76b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2480,7 +2480,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "2e9c1a720e9fc92f60c21b744c2d88545a510c68cd642f99dedb7365db2a48cb"
+      "review_sha256": "5e1f18f6992879d88632ef9de3464fe0bfecd78c12a922583f13ea02ee3f900e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2507,7 +2507,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "dddc476f05711131ca3d4d4e3dab791c1753d3077403fe300b5899e9ddd893fc"
+      "review_sha256": "72d092ebbfc081b8244caaf4759ba782a384aaf6bb7ddec7266792a57e0ca3d1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2534,7 +2534,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "438c58e0914d818593accbd94e12ba32575f5c28437c36c5adbd8d5499ddeb8b"
+      "review_sha256": "c4c74f421bcca4522d939eb72bb5e64c4cf97dc279152a931d1019f41683e309"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2561,7 +2561,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "105d614d87dd693deb5358edf01132b7194aa3f8cac83963a2dbfb41745cd39f"
+      "review_sha256": "661b1ee499d0511fb7b8b3a1b8d646d79f632e3e74aff1b520bfe4eb91ec40cb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2588,7 +2588,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "b6279987be3bb20a0f2d648c52af615831651f5948bc0384214fa5bbda11a881"
+      "review_sha256": "2de4bd16cc4dd90673acd730c8b7ba55410ee310fbc13045cf96218139f540eb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2615,7 +2615,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "77727b81e4802c4f2c38e9a089b7bdadd40fb589e504ac4de9ee820d1e1f4d8d"
+      "review_sha256": "b4912e2b1037275878b6341f53b8cf38d6b6ea8c8c0627edc68439bf170dc00e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2642,7 +2642,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "c1e80c3712fab8c62d63f08db8c2bbdb34172fbc3dfdaa219d2c696c6c2cee9c"
+      "review_sha256": "980381d5ea837e74d05d89e809d42bcc47b80445015c1d93a67007e160076392"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2669,7 +2669,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "dd86b74d96c5f7ff15f6780412b787c0aef92580297ac13d58b09cabac9741df"
+      "review_sha256": "6f98b29d5e23aeea40de2c3e60ec35d5f6dd15b79436a786ffa956bc40f9481c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2696,7 +2696,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "d3bbfbe5ec023f69c3a36c18e06d21c847071d2ef63817ddaa99bb29a215f2cf"
+      "review_sha256": "f635243149c609a72f71be248f498bb1d22670c43235a65d744017f2315e6863"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2723,7 +2723,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "386008637cb73569a5213fc25a5af95546824f8f6336fa1c5a576bc8167e0bce"
+      "review_sha256": "eb0a8eaa942782bc25fdc4135c9447d50203248fc0bd3325565225fe83f8f1bd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2750,7 +2750,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "5a7e326876e63ac3eb4779ed1c1df7e55bef90ab1f623fa5f3997744813cdccf"
+      "review_sha256": "cacbce400a64247305ce91006a4ad6988abf3677c8901bbbe8467991c36e4c26"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2777,7 +2777,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "01ac7128fce747d28e7d9e7a21eeb6be0388884eeec213f0c4c9a32dc84af143"
+      "review_sha256": "82164785a7dd134efd386290b98548c06ff41806f90cd92f8211eacb49697198"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2804,7 +2804,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "4bf260006b3e1c87fa3122fbe817139c24ff9cd609434c655012c8a0b6bb5cbd"
+      "review_sha256": "cafc16e3f466f330c48cea34957c0ffd7f5ec179e98b162fc79d154eb7bcc945"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2831,7 +2831,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "a8c448de502531035a5abcaa84e3a9e05482eb3685b9119d32370808b5fef914"
+      "review_sha256": "f4c0386c348da2a67926050b31da30ccfda6e3820a9888e9ac3cae4bfea6fed6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2858,7 +2858,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "52643e40bd23eab09b03b7f85392c2f981af7e1cd602ea24b7d462f29362c5c9"
+      "review_sha256": "07d63b50a67bc1cd804df5732226ee8e4903214263c3f556627459d5f69b6140"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2885,7 +2885,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "cd44e8ad6e2a530a6e50e43708ed824402e4d47a606d3e9d01e0dce0d1fe79aa"
+      "review_sha256": "44cae88e3ee292b1ca5c072c5cf936a3fb030e463aeebaeec865de15d51cdd8b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2912,7 +2912,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "9eda205e578663834ec246e0751679fc6eb905820f29e8bbd8c69e1ab1d00e74"
+      "review_sha256": "cc65b2e79e632c7992736951f8169db158dde79c8925471db160a03ef17453f1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2939,7 +2939,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "0dc46cc0fcd0d501ba73e76f36f369ee899a2df00d9e3d3c32ecb831e71740c1"
+      "review_sha256": "ef79c651caf3b05a8588635f64af7221ad0e4d32add8b4ca0b960c5596f0615d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2966,7 +2966,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c1fa2f2d07a74ba6012342abb70848504fc1cba9af960f95a78c191be826de0d"
+      "review_sha256": "ab5e511b3641d923070d26be643947fd8ee3ff9559cd405d6a6fdc6422c3bed6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -2993,7 +2993,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Preserve output on every cut and report unknown bridge code 3.",
         "permission": "MIT"
       },
-      "review_sha256": "73e024d9dd807e3db9c645c357989fe3fa636b2f1f7b18d9b4e8ba0564204e85"
+      "review_sha256": "9572dec4fa57c3a0d78bfb3b14dad4b48722d112978eb10cb509f03caa43743c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3020,7 +3020,7 @@
         "negative": "Undefined physical and precision cases are malformed. An omitted definition stops at bit 74. Reject bridge code 3, invalid ranges and shortages without publishing output.",
         "permission": "MIT"
       },
-      "review_sha256": "c377462d596a45f3abc016e3d91728b7066a474a36682eb56b07f358b4442762"
+      "review_sha256": "8fac07f59644c9b3bc01613daa1b7a22f973cffcbf5de06583f4f06b3fc9bd99"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3047,7 +3047,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "62914f8c510909bd6e13363bc34c9d86879ac7697ca63d2674c9a641b8adfd01"
+      "review_sha256": "c2785a60dac08430bd13bf4e93c2a2c0e23a70d6965e3f403c32de4900fb037b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3074,7 +3074,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "e3ac6aa2e2cdf9eabeb7b78c41cd7f6605b3530a01d6878bd8a5350960994750"
+      "review_sha256": "729154cfaa5f47d669447272d1a5d63e0422c534eb761d9fa2fd59cfb56a4f08"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3101,7 +3101,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "77a3405b734aae4c39b2404f7938bfc5d141bce0fc43786d9fd416f684210c10"
+      "review_sha256": "e8d53e866359da246f37a4a5f209748ee4df2ff57e131c139c03a2dc1a313a67"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3128,7 +3128,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "0d089a2ef045903676c502481d1aa50b7a7e81cc1f81c9d0b1a8064b462d6d99"
+      "review_sha256": "d7fc60ad45dc97487303298177749e9dca32a56818d216dcaa54d1921be4972a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3155,7 +3155,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "686852a6f75f2da81bbe80a0dd09954b79aec2f1c1bac80925edb47e3dd036ed"
+      "review_sha256": "f8f1f065b36967f1acb9feacfab204d0024e60cd8374a14c4dae64c2449884c0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3182,7 +3182,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "5d01dea61a1bdabfefea345e167a5c3fbf975e410085f2fbb99f4d237e8efeec"
+      "review_sha256": "8608e0038a999a439c5c587b29b78e38962331db6471d3732309049a1df94d6c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3209,7 +3209,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "7bee4e180392648f0a2e31ca6dea4366e159974313e4f9f48134e8bf22d697b7"
+      "review_sha256": "67094173b7f28baf18e4ccf592384abdba8ca6f9f63957b866660999457743b4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3236,7 +3236,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "46e618664ea55a422f79606c0d948ebab14037ace6f7a3e8bcf3d71685c91ae6"
+      "review_sha256": "046418faf513b884d37358b4ada249d8047e2c5d9e0b84a176eb85f24396dd9b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3263,7 +3263,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "6dff0428470bb70ebd9a5adfe5d8f209051433944b1e50da4588f8298703f024"
+      "review_sha256": "704548a69ce707ed309ac31b9c5a1134f1e87901b293b41a797f486c0de722ce"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3290,7 +3290,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "bad9dee4650c0c802cc51bac7adb6cc6d27cd4003da557d9428e52aeedd2b7b0"
+      "review_sha256": "c7b3c1f099cd020e9f3961a0902ccf6038dff5f4abd2468cfc00e86864fb5db2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3317,7 +3317,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "1a60fb9c8741931bf23fef35114bd8101b8bb176d2d8eb8bc4a7da3ce41bfdb3"
+      "review_sha256": "4d070d336c8edd62683a01f6bce8d3ec5d770e3febb1b61188977ca343a28235"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3344,7 +3344,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "9b1555ac52016027a2854d3d78ae88454879aedc4344f61ec4bebf20724e580e"
+      "review_sha256": "13486b00682ad02b5edd9a1802892dfc8ee11e4dbc5b34be7f93c0bbce9544cc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3371,7 +3371,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "fe13643924d8ce0ba379077d672bdbaf97ef3dc9f270b32cd06e150ac7195e88"
+      "review_sha256": "a303d163842859ae8d877b6ed4e7b2546f991eb7d769434d626d3b38dee9ff4f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3398,7 +3398,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d635686741fb4bfcd7529e01154a4765a4984e43b6e088d114491850699041e4"
+      "review_sha256": "685b3f7f598928fb658e8b8c9d075daca907e6a834a1d85a16efe6fcc9ee43cd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3425,7 +3425,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "de01fdbe90de79317d2ea4be99fb8df9192153059c6934bf1c0ff776c2f89a03"
+      "review_sha256": "ff630715d983c1ffd513e7b504e87ab168294a38f01971de2fdfe0e6c62500ba"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3452,7 +3452,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "ce7c4a00be18bac23b1e4c4a4855e9f55b89396ec5d0bf79ed2e653b80919e55"
+      "review_sha256": "5db6631db0572c3151c844cb5d46a69b224aee4e6a53569b32160352fafe9e61"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3479,7 +3479,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "6e0159b22deb304e6f7849b0052654340af3c5773ade5db4dfc93353ea0bf8dc"
+      "review_sha256": "7ea6efef503e6272a27131a6cd7b1543b315ccf4a155d91327f3020de853c662"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3506,7 +3506,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "29adc855a5a6d65ada1be82db24d02dee24ff7036fbc07787829d0b3562c567e"
+      "review_sha256": "89df89f70de6cfe242a1df2defdc85c895904569a9277b889e3be1a652a39ccc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3533,7 +3533,7 @@
         "negative": "Undefined travel stops at 74 and preserves the original. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "099d87ee67930905392b8602fc7bf4ac2120c0e1e8bbbd3b33393ec5b496f6db"
+      "review_sha256": "e69fb40e91fd3e19122717090c830898e5098479194f6a9f926eda34d12afcf0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3560,7 +3560,7 @@
         "negative": "Reject invalid travel. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "0a54fc577e13c3048c70585eb632902bbd7a6581d70d13469b2aa269351e1680"
+      "review_sha256": "4e52bd42c692235e4915761af10658e0d0f0816999e16ba46468ea154c59345e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3587,7 +3587,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "1b678db4b7563ec49d28f9685f8bf97c3590e6eaa1af4b42c27d6bcbc30d9953"
+      "review_sha256": "77610103713ef7cbd736aa3633569178d6c305c6ed3256821e58d8295df4e741"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3614,7 +3614,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "4ec5f66b81532792573d24ef17b4f51fbf8e64f257404c63d447d89f4ad78059"
+      "review_sha256": "e0ffc3766d01c0a50fca381747cfcaa196d33de0dba5b18a8f5ed8ce68e099fa"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3641,7 +3641,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "0bc7b01859a801b6c536bb98087d457e9e16b39d2ebce4ac0f2cf343af22e2a5"
+      "review_sha256": "16047d402300266ac7a7bd51218819a07431f57212e6b82fdf9b4faccd9b26cb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3668,7 +3668,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "a03f56ac5edfa97daea0163b29494901d0655234b34e4c645fe7f158d1b85eb1"
+      "review_sha256": "f89d6e78430e9afe7082f314f909cce3fcb70b587c4ab3309344334ce50dedd8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3695,7 +3695,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "edf0013ce8fe3090583c7b8711939dfa24812a41c35f2fa34ebe56adeb4bf684"
+      "review_sha256": "1af019fa75da3eff86a35f587167f6d3501a0abd4bf38b2615f3a381cc817865"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3722,7 +3722,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "72266a8b6be066a821d60ded8b3e6dcb8e19c84cffa398e1ac14bf7625b0f42b"
+      "review_sha256": "5381d3f9370d10cc325327c379c8a37675e1a5804bb51af4aa5ade969f56e191"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3749,7 +3749,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "163ec0af6e55bb2d6aaea41406ffe8f36b46fedfc77e6d1372fca9006f354fa4"
+      "review_sha256": "0ce89370afe59279f50cc3e41cb19ed8de237f9bddceec60bfc5549e0e55e497"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3776,7 +3776,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "4ad9393bf7f5d217a751fab2522a719e9d58ff411b92c825274ac71da6e6d87c"
+      "review_sha256": "956597f45466d3bde082b6719a7191024a93da25697d0cb10cd141e0facf740a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3803,7 +3803,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "aa0b47503a5db8a0911b5c428eddbe0356c91076cf23cc5799953629dfa8df15"
+      "review_sha256": "0e14b7b7d309f2dddfade43ea85254593b2c5efc9af0baaafaad957721862370"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3830,7 +3830,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "0b80f3e1114c8440878c414db96b9fd4125995967732d268ec5f841dd5cc1d61"
+      "review_sha256": "f74711eab092bc95118c9b9224acfa239b44d40c5b534d652d89bced2ba18bc6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3857,7 +3857,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "7ae6d4841c5f54b61e1a192c0ba20c5331102e8fd25042fb3ac4d803dbde71f2"
+      "review_sha256": "7bcb934af2c5069d35fd205846dca993eb993f54d3f45e70e5fbd3b741069e75"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3884,7 +3884,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "3a320702dd4df175f43940f8ec1ed87d9c0a08511456d7d97644f1897d3f586f"
+      "review_sha256": "95596f72da0757aee46152975760eb31aede391d5e73bc26b0963573d03fe23b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3911,7 +3911,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "3fd6e6a24d6271471e91e6bd0a5728f7b1a7018bcb85a77fdcdf056730a6f7d5"
+      "review_sha256": "38a3f60cd06308690ae5aa7563493eb91a0946d7f89e2b09aea28c7a28bb28bc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3938,7 +3938,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "06db91a11848d887e6bd84ea46a1ac14d30113b42209dd17df2f992c781cf621"
+      "review_sha256": "026d2338212001dd34606ae51fc97b28f18505b00993892c0939e87dabff1cea"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3965,7 +3965,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "8248e9e5dc49489960796d0cfa29d9d48a86ec2aa0a3e62a799beb35cc939402"
+      "review_sha256": "449b5a36e46b443175c62ddeb0f873c0f6677485d0b8b0e629b83c17f17cb5a1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -3992,7 +3992,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "4811a6b5009c5bd45c0dd79b42120959cadb0644c1505ac2a5e053a2decdbe0e"
+      "review_sha256": "1edda4d5c24775ff95db11db318b112f16bc336347ee8e0fa899a11aaca9964c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4019,7 +4019,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "7312ab2c65bdbc833a3c0d4516fe9594f8f64a05b1e33eea8fbcdf9984b8c1fc"
+      "review_sha256": "751bbf5c58a62f7ed1040d605edc3f959d2c73b6442171d3b96899e573069be1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4046,7 +4046,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "247c270f4e9e8264a3197bde045b5e1b76b70d85ced8246d90bcfedcd24cdcf5"
+      "review_sha256": "ca4641c6e5560f4c96697c304ef53d140f9569676c50d207afc066e8cb82ba2b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4073,7 +4073,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "567f9164a94db0f28f362816d86f41b74e685d1c1621233293b8a10f4be585e7"
+      "review_sha256": "a4797d7d4c70de1327c8932d77f7f28c26a37c3a220fd573be02f6fbce2cb63e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4100,7 +4100,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "57be420e610e7793cc4cdd243bd1e94e78494b6dfbc996def0fa57df6fcf9206"
+      "review_sha256": "5cd23b494b56fd3a3b0499a33c8528ac18d7348fdb80225491d51975ff8821e6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4127,7 +4127,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "fd577e6fddaaeeaa8a3f82e54b72dda218a7f1437f7e0804f500befba155e534"
+      "review_sha256": "2c14af49bef61fdb0e008aebddefb130f11ab15118c494d28e49bd2e2ddf591a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4154,7 +4154,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "376a753c60f6b693f3c679bea66afdc0acc8a2caa454f157c02d6aea1b0ba4a8"
+      "review_sha256": "0c9a65ce724890f868213f84263aca92ea57da18060fd7f3890f1a78edb662b2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4181,7 +4181,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "6435b799dd19fa40d805be2f9a30cb0d0bea655d7a9ae6a526540296138d831d"
+      "review_sha256": "d5d77f5d84dfe28665f953aa94ef6e40bbcf4fc01fcd2230eb0236b68468fd19"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4208,7 +4208,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "024639c1c6bd07dfbee23c26b2144babf20d45f9693e0d3adc8e64c6630f5083"
+      "review_sha256": "a1d064e2f0d23f31f1a914ece645ab85833bc386daf104f827b66bf806bd62a0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4235,7 +4235,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "f9085cf0eb0e310e03697c4bd91ae26d18e4818fdadede496fd5c79a41b5b3fe"
+      "review_sha256": "b9a177c7feab155d049fb07098ba96c2ee2f619c5f00602fe592ebe9df40fc3f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4262,7 +4262,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "dd0f7626ec0c66f2b7618c83d5ecacf7b68d0ebb985aadf7ae8045d1ea172b6b"
+      "review_sha256": "6d27154adeae71d41ebff03c3d51968d632c8a0edbf1ffe1687d4444bce554b0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4289,7 +4289,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "13094a1b40ae3a4087d903dc34c7055ec74cd39533d881607cb903f96973595c"
+      "review_sha256": "9a3459886f7b8e1b347d10c3ddb4a43a09f9b7c9b36719a375fa391b62dd9fa1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4316,7 +4316,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "ac96a5f91e47fdc7e170e29265e3432ce425329c4703c12b2bd2bba41198b9f0"
+      "review_sha256": "3aecabefdb9c402f90fd473ce75621de62e7d28cd33dd5f8f60de967a101ec0c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4343,7 +4343,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "081a6f846d0f2bfd4cafacd8353f04dca6fd5d4b272faec06655006029e01f8a"
+      "review_sha256": "0e792c000d91e8e5b441963e83bf88966de5ad3f76662d654b1e9abd642f0e77"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4370,7 +4370,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "83b7ac10c14a603be533364519a53f0152d7171e95efa7fa44d7873aa9d4d9c6"
+      "review_sha256": "5d039a7350d736fca7d276c7ee113a633d1e6a39652edb055b361168606bf572"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4397,7 +4397,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "d89d4fd22fe0776de62813b7ef4eedf24f4a0ba0fc840671a29896e1a889104a"
+      "review_sha256": "04aa0e44589a5eb4e32c3b14c2dafe5364d1c5a5aa52b94b45bd6ea2ac68cc3a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4424,7 +4424,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "481896ed332cfc9c5c450de6528e5a2ab2c3b1466ecb97e9c30df64b4bcc2aa3"
+      "review_sha256": "b8bd54d1d665910065e9ea51bec4288e0781101225312ae9b5162ddf8f803478"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4451,7 +4451,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "0fff77515dfcc41cdc436c3424f54818a54b7bc328f42dc330349e1db22294db"
+      "review_sha256": "5f5fec88b6ae85bebda44b40fac096c1951dd78d8e9873e036be19d18cda9ce4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4478,7 +4478,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "5d72ffe2d80aeccc6a6e6f14d1b07fcfcb7bd71de8f5ef4e977cea0d7f8dbf24"
+      "review_sha256": "7a8caeaa3c51ebef390be354ff7264b22d690aec60059a28a056b96a6e1f25ea"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4505,7 +4505,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "27c19f8647b3ad78d7b7d28271c0ff6b4f7723f1454bc40dd120d853cd031f8b"
+      "review_sha256": "4c6575de2c340ec42f97a6c422a26fe7763b21dddd38020a4c8ee9f3306069d0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4532,7 +4532,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "42d4ee36ed8dfcc4898f42e3e01ccaf8f66a6d2c1aa0922e8ddf5a5ce129c810"
+      "review_sha256": "ae637e575006a8e569b1c95919315344d0f0864966335bcc06b6c81ac14d2168"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4559,7 +4559,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "6a9e0090af37d6816418cdd9e13a68ec29c8d770adcad521372310b85718a83e"
+      "review_sha256": "e4c26bee22047cc1b72bf7be92d95e2a5b0f2e16bb351ce1aa645cb28bda3e1c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4586,7 +4586,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "dc730e6e1298ac75ed117eb0a55022b0e6309fa3588687c37ed94de038b09ce0"
+      "review_sha256": "de4681fc4a30ed1d8122ae3f0865256532c319af99463b434d9386b737c18f6d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4613,7 +4613,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "8bb4f8b7e99a7a7f4e584785ac6a9a118f620b990ba4d9e8349dabcca0cf64b3"
+      "review_sha256": "7df439464f2e21f649dd5a8f68d4ae816be5a67d7b0005ce0f56e99e368a1975"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4640,7 +4640,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d1ed17d7512a53fac2dd410ae308a221e7d3e6afaee3dc67186a2cd74bec535d"
+      "review_sha256": "74fb561bb5f73c9930b823189fc885f9082169001e526a5a3a447dd8c2d2dd2c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4667,7 +4667,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "d08bcbd6163be8c12cbb4506b25cfd8eb47c7b564f0a679d58e5fe7f6f19986d"
+      "review_sha256": "058121c58bd60a70d0ab7ff57bdbf608e5fcf275e12aa8d49cc7650a4c93a2d8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4694,7 +4694,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "27abeb44962b93b17ced7a7f4f6f9bf4591775b276608f38907ca0bd6c9f75bf"
+      "review_sha256": "b2c9c2e85ce536851c54e65e4fbecff999a2da3a0e9e5cd41a3721c071633f06"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4721,7 +4721,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "3a66107968661660d69a9aadf1c74e5a52f31051573c6c872006c759e4176b1b"
+      "review_sha256": "8210aa7ec7c7b16a60d4c44ec80939ea243be65ab398f12dd3f9f00860845556"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4748,7 +4748,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "fcd1fa0b8462732e1dc3115918bb674d730403b4a32ee0811c719763cac93357"
+      "review_sha256": "315c13bb3d237b7ef0dae90d67b7cf75e2edbd30157dfcab5598a29f5cc4bb5b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4775,7 +4775,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "ccbd8eb798490f6d5c590777219f6a4a67c986afff512be1b77156a45c0277bd"
+      "review_sha256": "f0d541d46528df14f467796b9ea3af7261d0f963cc84f0a7452c0f8e9e4e20fe"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4802,7 +4802,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "46232fafea24b4389105c33dda2a3c0ad7ac28c0c367a1c0b8466658d08045d6"
+      "review_sha256": "222f8fb5530e9a1475a13cbca2dcd51757299a4bd81d7459213c9f4e04922647"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4829,7 +4829,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "3aeb9f559e26184f9faa17e553e6f945ae3ae40f613bd656f41f597cfd714d34"
+      "review_sha256": "e5b6f3b5cdcf3e2631756ba54bf59825e8943b9cca03e8db5fe083fac712a5c6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4856,7 +4856,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "b5c1bd556167774a7edaa686ac322c29d825bb1fe520027119677f13e902438f"
+      "review_sha256": "888f1e23c02fc519e317469042f38aaae5d8f927e07fcea17055b1ce7c87c647"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4883,7 +4883,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "7ed493169927daf8b0b1ca0b9a183e3142e40c85cbd750c12f89291c52403f80"
+      "review_sha256": "51f1ca2e6d440a4b1826f326ed42ef1eaf565b5b0ba8bd4e721836305682725a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4910,7 +4910,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "4fd5886ae0a4bbdea5e32c6b2826fb65fe6e8dc99c6976b2acc962d07b2e001b"
+      "review_sha256": "9596737c85134629b390c10a1655f87ef31e29109b26a71a7ad10819d4c447fe"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4937,7 +4937,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "89c179e3f09dd05714860cc1af99decdc06b7987985c605ae61873673439c54f"
+      "review_sha256": "57f026ee790e948f9abbc8571b6dc1b85f51667f8e80410648a1c66a04f4e590"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4964,7 +4964,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "de18449524c695680a7e68324579700d7a1f4322e0b0000037e98ddf5d2464d1"
+      "review_sha256": "c10f635cbb959b4a00307c49d81f48be9fb845a722ab3536bd03c7e69191ba41"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -4991,7 +4991,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "cbb9508afb745228dcb44407c54881c1e0f6e5a7a1b0a310371cb318df4a41ae"
+      "review_sha256": "06436a58946492d130b74687001a14a866d09502d097e8223169bb265ba8bd65"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5018,7 +5018,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d50a1d63e84773c76ff4344a6c7715c2d98456ff7da987acb9b48fe96f1802c1"
+      "review_sha256": "3edaf305774c9aa0536ec70e5eff659523d76847dfb2c4b907c9b236299f6710"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5045,7 +5045,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "b9316c383982e42a10e2708383c73d223ed88cdaab3fd70782c9e1a1e066e026"
+      "review_sha256": "3a5b943f096ee6eabee905aaf3f1aa69c695fb5cd6ce8e631d53b293eb2eda4c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5072,7 +5072,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "1b5dc57ea823fee91c5f9c99893cfe941a985c4b96be087d887a74297c41561e"
+      "review_sha256": "896e9edeb1be370cb437be2462a0f2704bef60b751060a6e6bd601c005346a4a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5099,7 +5099,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "f67f9928e6fa9e60547dac18fc5008a1aae59df8f1883f84a361806486b57986"
+      "review_sha256": "bda800e7f2dd2dc055acf3619047a0f5e378fe5327cdec2a59f4dfe330e73ca5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5126,7 +5126,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "5dee028776befee825c245df65b67875b1aa48b36e554947281976fcf15a70d8"
+      "review_sha256": "2ffaeae5bb7bc55cc2c008696e615b61cbb5520a3ae3715788aab815831af9d2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5153,7 +5153,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "02105df716fe6289bf003fc7c08aa9314c54db2b9af6d06f289387bed2fc33d8"
+      "review_sha256": "5e264554d958389178288204f53db25863ed6003375538c771454effc640b9bb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5180,7 +5180,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "73ef7b8200e5cfd4926222ff4d0d1d588837a13817f5dd19183746aba6093fb8"
+      "review_sha256": "86a8811c505ced5bc21ba8e0a01ddea388d204a4f8de2bee15bae4e6b869746a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5207,7 +5207,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "1f8b0de418ac1edae462778d91cc5ba98523277b42805a46acbf2038cd580d46"
+      "review_sha256": "ef3822ea66c24a1bab4a56db3455bc83fd8abf0951e939f07b172f6342d6219a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5234,7 +5234,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "621e3e8152d9b7904efbc0a468012de077a059b9d1810b284fc15085a3aea13c"
+      "review_sha256": "93d745bb140638178b379b6a64bc92741dab7df1f38a4d181085bda69405501b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5261,7 +5261,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "a9f7bd06ef2abc27b64b53b8c76a700f86a53bc5d70a2105150d3c883c1a2999"
+      "review_sha256": "350de5d3d9c19eace351e0f44dd5c48ec2276f1fd40559d60eba3f4d7b64e7d1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5288,7 +5288,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "588805d809086effbdfc191e7ae4717ab496901af4ddfd4946ee5da82479ac1c"
+      "review_sha256": "f0a328d83e536bbbb131fcb306a1e3b793a0725d456f5bd7932f6f9018a305c8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5315,7 +5315,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "bdb7ef28c1cab5d0d08027eb8bb7b689bc5ed5195907e21c732e38f552091b48"
+      "review_sha256": "3a21a75b823ff6d8f61053857fe5fd8073f35507b5d439e4dd01279147338f50"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5342,7 +5342,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "fd6d46f14955a8332668106863dbefaeaf470906d54350edc575f824d8c4d69d"
+      "review_sha256": "e8a98d0e309c6a5bfd21382fc91f1377eba14867b5b21375c58fa943e2339b00"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5369,7 +5369,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "af41f06a3be1bcba9e54fa4063161c39c79c7f367aabf2a5baa0e742ca3153a8"
+      "review_sha256": "ab68df14bdecb733266153bbecf04e884c82cb278fc281d2d656102e401ede4a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5396,7 +5396,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "89268a78bdc7c9f9bcd43771a89d69bf01616c6491556a105d7df5060c3b006b"
+      "review_sha256": "1b834b0f06531c994a36a35ecb815857c34658bfad2970b709423c04320ce46a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5423,7 +5423,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "e3ea4d478805f048afd66f782fb1ddbdca2aa7cccd6050c82932920d9fc803e8"
+      "review_sha256": "12c74a6de65e4b866d3f3dc3e53ae205ba2d5bfb441b422a1dd67ad0a3598948"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5450,7 +5450,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "1aad0917dff323e9d99a499e564a61ef8f1d4936235386f93e63aabfafc62276"
+      "review_sha256": "a190b8417e4a489bf1528df8ccf002a8159a5a78f433f4061beb424b5c369b01"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5477,7 +5477,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "b5f261e5c5900909440feaa192575ff7cd1e9758c9f61a289da724361ce9476d"
+      "review_sha256": "db877ce6beaccc78aa4ab06962b4ec18000845ad462de4d5e29e0018b77653ab"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5504,7 +5504,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "37ac992c3418b424c0e909a3996371d3deadcc466d5a7edf8501739f76b6183b"
+      "review_sha256": "67dcbd55f37688a855f57188cda33082a1ab06e8a0746bf0efbbb13a5856d58d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5531,7 +5531,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "cfb5dbbbcee1807e2e99a4de10d2affbcd0d211a5df1cdff3790403d2bfe6e3f"
+      "review_sha256": "cf75056b52f96606ed71a40ccae4fb4c73560cba64139434e81ee9b08e582dc3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5558,7 +5558,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "e01aff1a4f9e26e1b5e7acf1f95556d278ceff9704791e8d41180f8049b886b0"
+      "review_sha256": "5da5512f8e763db9571ce22459463e13e32cf7f9278814f554c3f476d757733a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5585,7 +5585,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "ff0061d92a65a494882d9ded1fe9bed6de296b986f0b9e90bc2358f0da7fa49b"
+      "review_sha256": "8c6a014f0155398d81d1dd9dd54d538d86b1bad92b161b8ba60280f91f2e56b7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5612,7 +5612,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d38b20504061235b2611f1858557ee52228551a84ff4c1473520a4771ee16585"
+      "review_sha256": "ae85289fb7b3a718f4c5777c85975145f230f29e61e9b16f7a1d7f0323664bc6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5639,7 +5639,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "32534483417424a1ee35de1b21e2cb9ad364ac0c5db9c0aadd24ecb86859d05f"
+      "review_sha256": "eb9c69f6681df25f365a05b66f58373ec34fa757f6f0c41a2e478226f09ffe77"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5666,7 +5666,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "c093eff69f68d287af2b6cc09e490fd5457176ba478d7179f292d75f88d4f7c6"
+      "review_sha256": "5f8f9653ed8bd2c8c1288d111746d0d7fc311f36b5266d8abe9e9ee16e1fd64b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5693,7 +5693,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "fca67214f5437562ee3bbe000f9f58c8cc3a469765ac8204e844329081f6cb4a"
+      "review_sha256": "346feaee7086c8dbc8941d170bb89e93c11ab7f22f2d8ce9dffbf6504c8b571d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5720,7 +5720,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "2d73e7ef4eabebbde57a335e5c6c05594639999702b66dc290098ebc7632f56b"
+      "review_sha256": "3a9df0145c58745aeb62d49b753ad46e0694c8906043fdf54e04903a89d07379"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5747,7 +5747,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "c0ccfcf748f73b22bf9394c2d974e97af810ef40bcdb7f880d0d258cd98b526b"
+      "review_sha256": "c1ca833dcbcf33e758a0a087d5f686e82d7622f4f02336c25a7701d6738ce443"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5774,7 +5774,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "37b9a917008a672861d7841172f9b1d05980f946f9ca7568c526751033aca276"
+      "review_sha256": "b0e29b394bd4aa07040231a1b5d1e375ef7e82f61b39921c36c66d77dee3b714"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5801,7 +5801,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "946d751aede77590e539c0b4387ede73474a856b92b44d2e08c6f85dded68156"
+      "review_sha256": "521a4841d0f84593a26de422f6d2e5b6a318d1fa4514472650c0deefc08d558e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5828,7 +5828,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "21446a2d83b4cc481b143c8edfa7fd1acb64f5531cb15eac17d651237538eec1"
+      "review_sha256": "5e503d0495db242980de85d44171abfa06f7362ea2d074787aae90dfca2a8233"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5855,7 +5855,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "ef18aa1e2e30b5f291f5e861ce04915f4fa1cd555173ef15cea06f4e080195df"
+      "review_sha256": "92044185fe0e3204133cb2d10da8b133b5bc3f39031beaeb11997d274d04780f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5882,7 +5882,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "e1d7a86dd7ba37526d33839e4921c64302be4db3bf2edef5b87ed4a6393b07b2"
+      "review_sha256": "44ceef0966b25e29bc8d18b5332a976fa956764473305e897fb3e7621adf12d3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5909,7 +5909,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "ef3a0314dc8b32fa0141d5fba0aed7f4f83f48d50aee4372b1cb4c8cf32dca60"
+      "review_sha256": "da97ad5dd9b32934cb58e3f24c6a6af3820242b0befc0ab1d04790fecc674665"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5936,7 +5936,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "a18c6448326c9433ad33c4f2f9731aa8945f3aa747648086d2e6d45b9d01ebdb"
+      "review_sha256": "aca9459d82c7137c7ec3a543d774c05ae2585d5f7ee372304cb3b2e1a8f7377c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5963,7 +5963,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "bd0b6a9968cb84b54169304b5882ec7c0b8a72454fa207cdfee3bea08a08b811"
+      "review_sha256": "4cc60449ad3644078e2aefbca4de901021d76637be036e357f93026e872874c4"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -5990,7 +5990,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "7c09aa36e58bf1fda0f96ee4b4c7774d1abbd5e58f3b23339f385fd9439d40f6"
+      "review_sha256": "a7bc54e58d285b37df503aee91421a2de434feceacec35435c1fbe6515d400e7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6017,7 +6017,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "a6bca1ef7f11fb5f9d5f1e0154b87c15f3da404f4ddea39946e6aad194ff1358"
+      "review_sha256": "6ca8545730b9a5346cad2afa763edb5d4fc6b311079ac6dfec1d2ce0917cdda5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6044,7 +6044,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "7eed4b185fef3c851c9422e4889e4a22c91d2b188869113ac416db7393ed9991"
+      "review_sha256": "060fc0e489cfb5fba9658d781e5bb7365546a248b3c81d0d2500b3b033baecf7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6071,7 +6071,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "54a277a8195872bb57bcd3a2a511a8a756f566404a4485cbd6ec087a57059db9"
+      "review_sha256": "e9d1f241836780df87d74727b07ecb96711adc7f4346f472643d56fc1d285bf6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6098,7 +6098,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d21a60eefb4ed51597e38b9c1677da9f1b6341df3835cc7b2be6875c60738e7b"
+      "review_sha256": "2cbac88d8047c732a32a46e97bc4ef4ce5b44203fd7aabd5c55488a24501280d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6125,7 +6125,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "c579d918a093fb155f74b5200103a7a338bff2f8871c9d58facb17c82436331a"
+      "review_sha256": "af95971099cbc42eb56e0af879ad052c35ac725a3cd7b10bfbe34ea23f2a0484"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6152,7 +6152,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "9284b9d909b017f893db6dff73ad927b40d9dffc5a640704585557ef5ebe0f9b"
+      "review_sha256": "dc2f13924629134f2b90689118ce0c2e0c25f23d188894389ba50352e3dc180a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6179,7 +6179,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "227ae8e252e33724af11f6adac0c34b853a05030a4e0cd6391c37830075e929b"
+      "review_sha256": "9e655f77df48bb539b5f3d9d49e1d3def236d31fbb2bbf46e7c240ee41c5451e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6206,7 +6206,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "c820ff00d9a621d108a28be201228dbf148640f0e841c6fe311a05edecc45fe1"
+      "review_sha256": "ff648418e4f55da375b14d805eb6b271f8cb9ee4f98aadc36c38189812cd2bbb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6233,7 +6233,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "9b4bf7580ae15ceca7f7000a92d8b3587833a4f6d9800d791c644e87b5b06028"
+      "review_sha256": "03f5d7a9fca725bc97e8c8dc1e9b9680ed1525360c3611663c359a4a8af444e8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6260,7 +6260,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "645813bca40fee3418dad813d47d912f1690196de423b693d25a2e8609f413e3"
+      "review_sha256": "4e16cfaac0432a789d9394ef04f2a25adaad62f3e77a129bc4f560bb2c58d19b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6287,7 +6287,7 @@
         "negative": "Keep gauge 17-31 and bridge 3 unknown with the original codes. Omitting the definition stops at 74.",
         "permission": "MIT"
       },
-      "review_sha256": "6b018ad31731dc1065750ed670fd6b9e962745723baf3b1f217ef4d7034e5922"
+      "review_sha256": "0fc33ae201040ddd42d3f20a348d4058605bf4a38932b7f54fbed0d083f9adaf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6314,7 +6314,7 @@
         "negative": "Reject unknown gauge or bridge requests. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "3f191046aaccc16d4b52d0fd7118b6b782e1f07bdba3b884224bfcc3f6d3f8a5"
+      "review_sha256": "60812e3983efdad111bfba08586ed0b36b83a1a090b041434f4d512209312d59"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6341,7 +6341,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "1fff37d1f328af78998a3877b8905fbb1d26d35b848d5eb618a9fa6523eac4a6"
+      "review_sha256": "f23dcb46322ca322482d1ea8e1b5e62e230a1dc0c657b7af322fdebb23a4011a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6368,7 +6368,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d3d1f9242061a74e9d5aef02df07563d24f1432404e6314bb87b76519a5a6cc9"
+      "review_sha256": "479bb076d0bbcb79b57e0e9ee5c19a0e5e2742304b7cd5c4420375ba42217c07"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6395,7 +6395,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "7641152373507a3737dd0fcf41e85dc25fda564279b882a1b6aeaa1745305b5a"
+      "review_sha256": "e95f2814e7c9aacbb7e7a8e140dcac1d4104cd0e73579f12e6b0f640e4d42b7f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6422,7 +6422,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "c98a04163a73ebb159285a038742c767a82442903861a5d52c16c3233c61fc5b"
+      "review_sha256": "2302e2d16b2c1a1c43fb7d386d95795a3656789ae306da9279d500f1248767cc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6449,7 +6449,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "34ae184aaffd894b2fba4a92b25b7ad9e36de0ef971db383ec1538a62e016b77"
+      "review_sha256": "2f724917193d34401f6234140a06bcc1e8a2ca82a6141cd7dd8992822b79ddfb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6476,7 +6476,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "548f72eaa7d4036833133e5737d71c11294859fc0ac83fa7dc8e93f523dbb176"
+      "review_sha256": "d3ae8f575d8b804f605ce59a1a29cc683b51a4f5d2dde0a7d8dbd063890482d9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6503,7 +6503,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "93399b62c713a13829c5f0d17a6b3df3b013d8096360b42492006503c7cf3191"
+      "review_sha256": "519b9c7c738ac1b29857424be5f8d0233169eaf9756bf1e35abf49c33db403a1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6530,7 +6530,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "685561f6a3b789b4781b39827713bf26c24c53f32ac2987bbc335ce3a5300748"
+      "review_sha256": "46191bc499b70156e86c9b029093f37567f379cb9315da97eaf703d51f4eb3e3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6557,7 +6557,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "883fe93166715f64cf16edbc326af47ee4e5f9a3503598947981e29350ffda0d"
+      "review_sha256": "1b637d023987161b8d400f4fbf6a2bc4cb17dc42152e1acb0bbd5c452ba756f7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6584,7 +6584,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "4bb47f9248a445e026976fe56ee83ae0b8e4658816a769fa01b4ebd492391277"
+      "review_sha256": "f0e70254584f61895296d85039457320426d9c9d96a0358585366334bc3a3d5f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6611,7 +6611,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "81640da3e8a04e66e914490570de92adeedf089c036a0f4ab02905b33562f0da"
+      "review_sha256": "e5de77c1f47e5220a4a2f49c5c1864c902addd17df88c7408b9e7f84fd4b41dc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6638,7 +6638,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "dbc61497b2b5dbd9a02b3dd48a3e616414a27c59ba7f4fd030489cae04ae7e91"
+      "review_sha256": "c2de0c086fb9d5413c3de1d310a22fab02e45a1c55e99d29cee3dc48f666a488"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6665,7 +6665,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "b586ded99ae3388dfab31d972c7e37232139aa0dd8816d1a1f8a8c3795797e29"
+      "review_sha256": "bf1051632bb4606e5eda629545d56b63140a05c5198678e4a72cdf088638f562"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6692,7 +6692,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "e866c0aba7eb675340aacfcc1ec279eb8bce146c2f5e45d9b4e27c782dad9c0f"
+      "review_sha256": "aa9734758e7d5457f3a514892014c2774464c952e6b173ad4c942cc221b6ff7b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6719,7 +6719,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "29d5c801772bd78843ad158bdec29926a64d4c3c9e28bbc2cd0c64957e18a01e"
+      "review_sha256": "7ba310e19b4ed4678d2519b28c0f3f60fd4da732766180b5c0a738ed635438f0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6746,7 +6746,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "aa2ffba3ad65e4bed4178db20d4d1383b0a27f3b4db73ea2e9fc3a4831b533c6"
+      "review_sha256": "f7e45c1f3393cdcff6554425340b0b532bcafe666db62eebd454bcbdb4f5b3fd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6773,7 +6773,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "9d5bf7ebc500f5ecbe2946fae5fa387b951077b4ce672cea3b4c7e60a66286e0"
+      "review_sha256": "86cf07cafd718f53faf3c78d59380c0ab96e1ad51183789beb7e9ce7a78a608c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6800,7 +6800,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "9c232b1d246452a23575dd0b3aacd2f7f1e60911edecdfd604ff4b2067bd18cf"
+      "review_sha256": "1bb97ffc1cde3722ee52a2affedeaca4f926c1f0f92bda8a2ab33e7179d04bbc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6827,7 +6827,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "278bf55a6f2eaa00b28d4daf72e257d08db68bdf0a06f1fe8fca937a1ec1eb27"
+      "review_sha256": "5b80c9389c9081848a7bc9649309fcc3baf9f73252a0f07233288093384c4fd5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6854,7 +6854,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "25199dabdf93f1db6fc78c5d61b3f96f1d66f3fa8b3c22550f87582d759b0db9"
+      "review_sha256": "2123fc16353f844a58bde2e5aa1b1a697ba6eea6b25d1cfd2333b46159b8e5f5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6881,7 +6881,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "6528cae29bdad0fcf0e8475a0c23c7d9eb0e43b3fe7b390804a92a24c4c32e17"
+      "review_sha256": "4ee9097ad937f4f640f455ea2b83eff98d999362b3c4460eefbded740ce7b1fc"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6908,7 +6908,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "27b9af620d7f79563ed5c099381429cc77ac32b0d95b5705c037981ed00a34ff"
+      "review_sha256": "7dc4f9c9f821e8dad643b4c1471510b51412a90f8aa7777da7d57529d0d2a5b0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6935,7 +6935,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "cb072dbbe8924425a2326f050e089f713f3c22b55a9e82f4a6191db8976484a7"
+      "review_sha256": "25ac831e1a4f0e0683f264b8b801ce5925098a1cbbeec5c0c8afe24d8ae66918"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6962,7 +6962,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "12c54e6d4c530b435b6bf0c50f18f907997ddfc467ea216ae9797b8d7cc1aa13"
+      "review_sha256": "07d3e6d1a5774eb169cfe8b2f12886d4b3afdde0b8166f661726ffd98a081184"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -6989,7 +6989,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "d7834128c7908e623f78ff3ad8588c6628b1539c4acc4c3237935989a42855c1"
+      "review_sha256": "7bdeb183f3cfc9625e1aa66c1d48eb964352a606e50cb0f6a7a3a175a2d1e6d2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7016,7 +7016,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "dc6818f92e67d083f232f22c0b7aaa5a741f4f69e2585fecfef7564cabdd2598"
+      "review_sha256": "79aace1c07f8b351b306188e516f0a67d689443899fc6b4ad1a6fcb19629bc54"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7043,7 +7043,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "954f8ade416e0bc8bccd71437c90249f338471d8f3d35b119a292cc5d3dac139"
+      "review_sha256": "bb38631c0765a7e24f3ecc679227aa8bc217d24bb40fe84610c796ee663288d1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7070,7 +7070,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "a4bf9e1a55b7ae375bbae97652b2bcd7a8abd65c9fa15e231124c9d11d253f97"
+      "review_sha256": "f526854bb0c1c0d1f9f2f69c27a9bdd2779e5080273d848c9c0616581f6e854d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7097,7 +7097,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "bcf012ec3ccb5f332f46e7aa919a6afbec8cb4622008895dbc5f7fe805c8702f"
+      "review_sha256": "4ba268185c110f1297bb8dead945ce091602e5e5e2fa8008bb19392c3f6e7534"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7124,7 +7124,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "5ca09a9cb01b7e9689929c32c4ecc1b85da6ba4ff4f777a88074c34ae1097d31"
+      "review_sha256": "31414e6c1d730529b51cfbae4540ad321f6e85749e0f3eb421dd13d9631f210d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7151,7 +7151,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "712a0548de159226a2b4ff42c38b86416b7764fef54be8da346250712c43de21"
+      "review_sha256": "cccbffa87f03a255c4d38d27e999fe9d3eff27038cdc2e7fba8479e757f6e6bd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7178,7 +7178,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "4c6e98ca557ea84023ae889761303ef4aae9005be4612bc15104ba8ff3bdbd35"
+      "review_sha256": "d14fdd2d8780ae58487e2b6cb93fd2260c83786621a693555b9f1532eb50b811"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7205,7 +7205,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "8601147ec1be62d41f7d6f56c9355f02fdd7cdb82671426278b471058fe1c4b3"
+      "review_sha256": "a9bea68fd788d687067b37ddc5f2dde0544a96bc3a20318a6f5dde5bb70bdb58"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7232,7 +7232,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "b0a84888f9e38bb48920d2b117c31562e67e7078589d71f10d5176ff3fad3da1"
+      "review_sha256": "40dd424bacc7be82375cddd45a477c15385c9802bf00584452aab5bcdc4ee8ff"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7259,7 +7259,7 @@
         "negative": "A limit of 114 truncates the junction at 114. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "7f99537872f929cb76dd5cf499e1475a7c3e790b2c005d4a6b7324f88048f823"
+      "review_sha256": "41b5594ff3a960819f2688c7f9c7ea5fe0d18e9c87639a2a84f3f26fea310a09"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7286,7 +7286,7 @@
         "negative": "Reject type codes 9-15 at bit 110 and an unspecified junction at 114. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "542dad565476090a5dbeeb5970a71c622fd0e49a0e65a5c80c765e07e59e5a42"
+      "review_sha256": "b426934d381881a9e4cecabe1404645f472764caaba86635b0c25667a39cc500"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7313,7 +7313,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "6de57b895e4c29e1fa0ad16e88af705de5c2f5c8c2984a02a11398726b2753ab"
+      "review_sha256": "f026d38757793c544fd92eacbb2f455088644241fd3b0a1ec1ae61d1bf365e7f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7340,7 +7340,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "13288c6240069536724ad144fc3651b9d6bebbfcc6091d858426fb684d3dfe52"
+      "review_sha256": "11a90c94532d62cf0a58d0697a632e8caa4af9e9f267f44cdaea4b56cb484773"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7367,7 +7367,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "a5525d8965fbdf743c7616abf4cb821226c661c3e1edfd1b01e33d318b1f2e9c"
+      "review_sha256": "2917f3429bff6a759d1ef782ae5fc87c3669b86e1ac08410367bb8c84c21e37d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7394,7 +7394,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "b3c4fad6e947b11e5d27614d0ef80f4518108cecdd39bb6626fc79ac1cf0be58"
+      "review_sha256": "8f22a1c1f36a15969543cb0d92c09b0075c4e0711e3de8281979ae8beafae201"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7421,7 +7421,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "115209a531efb12f40d2969f8221aa926ac3572af7ce117412a83c8dc140a4bc"
+      "review_sha256": "14b608f3f007f317f64830ab9fc38badd067b5c53449fccf38acb5b3ca646807"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7448,7 +7448,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "354cb6ed6e62d651a2c769d06ad966fc0eadeafc6e6e7108d5ac73a4b6f97c5b"
+      "review_sha256": "1bda15f80536074191df5bc4674820625af8d8580782abee12d9d4a23d277f50"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7475,7 +7475,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "f6e04b111896adc0bde90d0a97a76e7c4167647f0e941dea26f335802327c759"
+      "review_sha256": "41f4ddf2b64ca6a2d86a94c6b0ff6dea55280b93b5ff72177eb8ac12263232a1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7502,7 +7502,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "29aa48b18879a4546d96e656cc30afd1b60beb2fa214bcc247d88fccdac96a69"
+      "review_sha256": "3481bf84f353e861c2d42765dd6e31cce3eecfdbfd02b1b6438d90989b8cacc8"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7529,7 +7529,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "af90733037196b2c4b281a0844cc8e9375215990e2ee01879e9562d35e171982"
+      "review_sha256": "7c166779dd09918286421bfbacfbdb6c847eb3598ab16e82f3c5bcced5b596c1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7556,7 +7556,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "0e6a1f501117b15210c3609b6123937714a1bc8a35b798f277f7233de6b0c7b9"
+      "review_sha256": "a7edbd72c7ff838a24727557de9f28258560c5d0b964c1b74c9accea5d20f32d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7583,7 +7583,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "fabf32f50e050b81d5a1b49ca137f71369aeb7b2dd3dc7d4b2992b772940975d"
+      "review_sha256": "54bedd2fb2501122a047c27a0deae01c32e7ce6276f0fd7b52b8a39e33be7d2b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7610,7 +7610,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "dd2206b99276e8799c7a2f3cf23934a36a85094560eca81128d2b3e78adf785f"
+      "review_sha256": "cfe8d1c4ed52e18dc43fdb6a93f5564997358ec1dde18f70145831782b0c8ba0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7637,7 +7637,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "a0c5d2d6352f2ddf92a5c3eccb779278cf372913366c38a6c42751aaecff5552"
+      "review_sha256": "0aa1970c8aef708c29afbac87fe7a4687db1af7b354d1d4322fdfcfe32d0cfd2"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7664,7 +7664,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "8f52c92b22ed28e6e795e7e0b9ca3bdcb31af6d1f283d5242cca0124f52557f5"
+      "review_sha256": "12f7466955914afca831044b245c4ff7178d5afb5d1a25d1d292cd470ac82f2c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7691,7 +7691,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "5cbd9f12be9840e940936a5878ce61df66bce2fa41fd571e113f371fb5324622"
+      "review_sha256": "65a5e770577ea89ca41b6db8c11158f3b7528138e5c128a60c166c584e2b477d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7718,7 +7718,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "0e24294479d2938b993bfa8ed7a8c61c249f9861720bd9a5f2722ac92aa22bff"
+      "review_sha256": "ef1f2aaae04dd8442c95dc96db813da4792d0c21e0ca19c7fe99f4bad165266b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7745,7 +7745,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "ec563a592f42419c88512603dd5288f74b50a9dd117dd600907b33f839421e32"
+      "review_sha256": "a61e2bac7301a694094ed8b7c5c83c9c9eef05d56e0e1f96d63452a0316eb786"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7772,7 +7772,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "f16bf77f7a0aa1928c8d4f3150ae5a70fe58439d0677cf666dcfd316c458fe69"
+      "review_sha256": "2b3437321dde034d69f24c747725369e28673922669ce5b3d60bc0127358c3ce"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7799,7 +7799,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "93ed6149648b3cb2ca86af6843978c1b434a4d75d30437166a41579bab18062d"
+      "review_sha256": "94f2b83ad5e1c3154698bdb8a39e121036d573a56bd32fe2871311a89e6c07e1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7826,7 +7826,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "efa8481ec09ecd099f4e050dccbb2f50702d6f1f07ab4be1c3fcf81f6bda07e2"
+      "review_sha256": "fdde95d20c3186b28df255d548dd6ec936667ebcb4e9293808ad1064d9799b6d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7853,7 +7853,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "8f1e34e63607c591f3d877e70606e4bdb18342aaf4dcd261d58425ddbbc947b6"
+      "review_sha256": "eac062161c61efe81ac3eec1a8fcf21cb245c7c6b8fb2a0dcfee92919780bdce"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7880,7 +7880,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "1cae37de2322bc423fa7d68280121268e72bdaf98a47b6ef7b4508ebc6078b3b"
+      "review_sha256": "6f527c980249aaeaa451c676772c9abd390c45b96b9f468a4df4bdda039f4131"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7907,7 +7907,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "167229c2179495cf16ef6f3a39903d7d843cdc806444b9fc7f05afaf5512ee81"
+      "review_sha256": "631708ff1a829ef21176c528d15ad7a9df6a9fb510d76d26ff53347864740bc9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7934,7 +7934,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "1707f20cda970ea9cb6610bc42ee3bed41de7297ba903c780b05016064708dac"
+      "review_sha256": "37d369ee66b9f54bdc9a37b70e81ffb9197f0015b3ccb5f785c80a931b912a40"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7961,7 +7961,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "a5f08b1ca99e5f7c0d53acc314328e28731fe4b19eeda276e3222a8e2aaf82e1"
+      "review_sha256": "99cb92e7d2c4fada569f7c3a3b6d4e92c109f1b304b9860fe1f1e167058dda55"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -7988,7 +7988,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "dcb4119d97b3dcb8b64f64d2c086ffada4c24f2d74efeff1dabd8cb85c63cad0"
+      "review_sha256": "58c1a6cde98d5b27d30cc8dd5f5027ad21761554396a37b4a201231f02899f8a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8015,7 +8015,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "385fe0e63283144d828c1974e7361f81b0df919fb1664d3c46f2479bb40b5235"
+      "review_sha256": "e849c9654f67b6f972a2fbd4da0fdddb59550af5d896d10a41fb0bf05df0b614"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8042,7 +8042,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "bbd11684524134e2f1a1ee4354cb5049b919408a2dbccbeff42dff3d34d3de6f"
+      "review_sha256": "242e8ac1bce58c10c2b8e63dfeb9e814bd81c681096c3ce57ee44a8aab3a43ae"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8069,7 +8069,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "24e89e797661b50347c965cb5f42a95ff4a3f271af5e3b7900c08f3b865bb4a8"
+      "review_sha256": "37fd4f651978fcb1ff4e17177a8c2f624fdaa96bb09149c9d4cf2f3167930190"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8096,7 +8096,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "3b15120a7e95c733cefb3a8216007ad3f8eac63d35a982bfb3c3fa5f014eb2ec"
+      "review_sha256": "09b61f73d01223ca9b665425733c94bb58a0975a2306013d2c3c08c4a09ae13e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8123,7 +8123,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "c3b4557a5a9d72eb3b9c84b7fe53981c2a50fa9f781016fa77913db05d7e8e3d"
+      "review_sha256": "9e79bb7f47791fa6f472306cb87f0c84f2c07eca66d1eb900cbd2f9edf06e425"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8150,7 +8150,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "362f10368e3a52265badaac8315824f738146815faab154a1e7cd323c349aa1b"
+      "review_sha256": "674b99db555ce1c9b8ab7345280d2dc839b10992ab44640c814ef1dd4583ffc3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8177,7 +8177,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "01d68ca701e876e0a2512855d027f9bd53517bc32b9adbf6c43358381752a615"
+      "review_sha256": "04b869af6cfd3c6f407d6ee9118e800c117315152926cceae30b7aa082f4c291"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8204,7 +8204,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "c5908a8df47abf1d287843f266979bd16d715cd08d8e2d9761ac3ae61ad7f195"
+      "review_sha256": "e6cd6afd05e2301a1196991e268a3e136825c689a7cebc69b064c61486ddc927"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8231,7 +8231,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "3d31d3de0e7cf7049b68e0d29682190021406dcaa7d1531d96b20c29f8b93001"
+      "review_sha256": "19a33290693e81f2ba9a0d70c90a6ad837f159c1c9ae0569afde988f98fe8ecb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8258,7 +8258,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "451721446eb7a19a7393c4a86cf090af9c52885d4812c755693263cafbf0ed54"
+      "review_sha256": "92f33c0a81dd417b0df9e3e3f741c7f71e3168e1d1dfe4cc9e83db2aecdfb944"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8285,7 +8285,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "81857ed1a300aa3ad23cf904bace417c6a9711601fc043eef764fee43e4b6392"
+      "review_sha256": "9e631d8384783b519a9e53df9a3476d7c1eb75fb31b16eaa209790033da9310a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8312,7 +8312,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "40464ba834d5182fd691c222ba05b6580f09c46bb91d87407e2af7854f5888d2"
+      "review_sha256": "15e9b7b951dddab4504bd7a3b81c7d0436316cfcbca821c769c60c4c907babba"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8339,7 +8339,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "350a87f30117921c3b0513895a6005912b7a33ccfb87192d9f04496ba02533c9"
+      "review_sha256": "6f3b27c53ee5308c02e571c41ed950ef201c02e37c4c6855c7dbae5ae65848cf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8366,7 +8366,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "e227402b642a9b9e83551a42b7d93c57c413aec1c98ee9e4a11ef0ce251911dd"
+      "review_sha256": "7e66face551f3f9b5b4c06b39e670c6019bf610849ddca7e9b4f00424b54ffe1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8393,7 +8393,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "2827011bc6b51760351f24001d4917d40d5e2367c862031c61cb9c6239ea7b48"
+      "review_sha256": "3b35d730e4b1c86da3ce7135c53c7024aee3149cccc3372a2cd1c51d18097ea6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8420,7 +8420,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "32e61a77747622d2d0a5903552efc0f76ce34b0f422e7cf1936f2fa85607084d"
+      "review_sha256": "1fedc6fdf02908149d87e4bcca0727d7acea8ef7d06d58e90c57772708e21da6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8447,7 +8447,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "084789a5dfa18144ff0dff43a961fa63041a25def5fe5573b565f04287cd6386"
+      "review_sha256": "8d732062a481f8d35d549562e01153d8829d09d1edda3548bc50b1a6f1ed15cb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8474,7 +8474,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "9477af99f7aa888d5eb369e4d84e8dfb211a15b6788b0234493c531b0089704d"
+      "review_sha256": "515a49def20e56c032ad37cfe706091fc01d57460582e181005c91f50b6e7088"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8501,7 +8501,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "3bff23a9b0415068a3fd98c04b0eed127aa6d6e9eccc95b27014aea4cd23202b"
+      "review_sha256": "0a9a53d6a14237c7ff3362cf230be6b7bca72124679e1cafd9be919c6cc5464c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8528,7 +8528,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "5391195bc37a7ee562f0d974f906bd507c1a097b2f887ad0da833a0b29ca45c6"
+      "review_sha256": "233df079528d18538f643064e8b90098d5d9aa189977aa8b8fd0e42fecf20871"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8555,7 +8555,7 @@
         "negative": "A limit of 124 truncates the curve selector at 122. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "60423333c0df00e43763f89de5947874502ce96df774b534200ead4e3ba51c20"
+      "review_sha256": "c2eb0001147538cacaa6e2b4385bdb62fec30171ef86bd47e5341dd710268194"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8582,7 +8582,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "d2a3bddf1f9465c9ab7294b748e7a3fd2eb7feee2fb399b16a9d6fef15247bec"
+      "review_sha256": "b02d560a05b34bf584e79821ccfb0c8658302c517070a8211078e4897fcb8390"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8609,7 +8609,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "a8212b6b9cb0ab8e6feb0cb8855388a57a140454cac3805826ab5824b1242a12"
+      "review_sha256": "c8ad09958991deac66c8e7a9fc21c61fb3f6ee78d501bb2d32853524a6b37fce"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8636,7 +8636,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "5e57599f0bde21e07be8c9438cb92be5d079d14b75624cfdfac1e0ac6b323728"
+      "review_sha256": "b380538514e50f220e294fe6350ef59f86f7fbe5cf837e7d2bdced40384e4ec7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8663,7 +8663,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "70d2eb8fdf36488b5f791c0b5ef21dc512adfc64a0adce353db2f918e348d58e"
+      "review_sha256": "a456c45aadc3471f9bb704c1f11af4619c94e1a08d64258ca4c028023016cc38"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8690,7 +8690,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "9a1f0c740452d2091ef7912d75002048b160984f4dac736ba90655ff51effcff"
+      "review_sha256": "f64817fa98bfa927ca3877f2f9ff320e15ea47de465652f6e55c4d0e2cae0193"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8717,7 +8717,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "4490238ce4a3b360279d834b7085ade38351ce82913db8be586c3979836b1d84"
+      "review_sha256": "f95520852746b507ceba47949864cf1ca87045d376d126fbd9a9c16f97515695"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8744,7 +8744,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "9f73f028c7586915597d72ff95f7bad18031ce69bfdf607c4b1a9a09b7b95bd4"
+      "review_sha256": "4400547ab26146f856591b2bfcd15ebcc03ca9fd0edd3745a8632a5e78545a04"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8771,7 +8771,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "ae7f518c9c87f91c53267b64ec52516fe3e9b55749766aac1cb35522fb77f1d6"
+      "review_sha256": "3db29b5f5214dc3071a18b071636c4ba1d29b1deeca94a2ff85764be00a2a9e7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8798,7 +8798,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "7e9950b6430ef9272757edbe208c0234634d14842490b57571290796da779e0f"
+      "review_sha256": "4d7fcfeb5f75a9c8ad3bcb40c3ba77ddf15a719d56933180366838a4bfdcc65c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8825,7 +8825,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "92b512de4d19210841c3ca5cbbcd529495a898432425a06eb3987fe8d9cf50a5"
+      "review_sha256": "98f7f75cd6df126f505e1263e9f0f1ff511c6e79389cde51a6bf60d0253a4a08"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8852,7 +8852,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "f505128e5e5cdca2427e307f388b52b9f7a81e4975f7ec670c87cb441b9dd759"
+      "review_sha256": "2f0bca70676a887bd9f04204a87da7a242b55ea8367117ba2b830ca62beffc20"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8879,7 +8879,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "14bbfee5a1f439b11dff853eb65f55804c831b59917aaa2474f6cc0a89dfdf62"
+      "review_sha256": "b5ed66538628708e30dbae1f5670e8ecf42759185d94d928dd8c8db5046c4a76"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8906,7 +8906,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "bea7b07f6d6c44c9fee23732a7444e2192e7b86498e87032bb2c61c9ce4ec1ef"
+      "review_sha256": "9a1a3c0b62bc546bbff6a97f0b901c3d3dd1e928a1c599ad9f9082104ae4c661"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8933,7 +8933,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "bdcc0dcf3d15091328a508dbe55a3dbf19b0a432c5943a8aae4454192055738c"
+      "review_sha256": "b3ad3aeb055be0f68ccf44c26d4042accf172a1c010f33df260eb4fb0e636602"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8960,7 +8960,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "85e712145d4d4e3599ba451fd822f05370211acefa1e9382eca69b225507baee"
+      "review_sha256": "5a27d16a736bb46c70f0d71514105725f3673c07d9ec272dcab660e9dab6bb91"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -8987,7 +8987,7 @@
         "negative": "A limit of 144 truncates the curve selector at 142. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "28b806004dae870716a771900a62d67a74be8bc3cf930f68c4c7d8617912ea12"
+      "review_sha256": "4c15af304b4339e314a33ac481714d1760598dac564cb16c7f81eda956cf21f9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9014,7 +9014,7 @@
         "negative": "Reject invalid R0 or curve choices before writing. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "6c0b32dcd799d10cf883de08dd1d35059cf16bc91a073f6b3c9e3dc0e7ee84c7"
+      "review_sha256": "c3ede2b5cc1330fd7de48520a67a101af575e19580e206c5dd4ddcb3164c4b3a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9041,7 +9041,7 @@
         "negative": "A limit of 274 truncates self-heating at 270. Omitting the definition stops at 74 and preserves the original.",
         "permission": "MIT"
       },
-      "review_sha256": "87392366f2e86d4c8413574a57e5141924bb443d3fd9f04a8ab269c078f7b8d2"
+      "review_sha256": "6929b1030cf08967895fb845cc44b12b20ef961552a0f11df09a01a7083e709b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9068,7 +9068,7 @@
         "negative": "Reject R0 of 1 ohm at bit 132 and zero self-heating at 270. One bit short leaves the destination unchanged.",
         "permission": "MIT"
       },
-      "review_sha256": "82ae2c29e237dcb6d723d21aec303d37db59c17a92c856907320afa70bb64a73"
+      "review_sha256": "d5af762bf9dd99214773f4cdcf6044601280426ddcbee28547122360b701770d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9095,7 +9095,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "5ed829cf611ac24c5f924467e31e3563049a414ed3fed23c2b805ad4c5be46ce"
+      "review_sha256": "e8fa0f85a99062a31b6cc84825d83d6d87dd02a40d3f9a060c121b12d58f7acd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9122,7 +9122,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "f40be42add1ae30b3f7ac14b4569c82a88260c4b09a46c111337878910ac9e6d"
+      "review_sha256": "335737da746ad242f1c095ae57d09c15d3c369b41e2e66c592c24aac21f3e07d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9149,7 +9149,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "f829f6ee52d90c56444a8e36a2044d8af56ea1da98f79cbe5bdcd6074f8d9b2f"
+      "review_sha256": "2ff80b613ab7780a727e782b387b263b1dab144c35a25805e84fe6dcf2a84814"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9176,7 +9176,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "71fc506fe18cf228216cdf06e4da97bd6487ba2889b45fb7a1c8c8624df14b43"
+      "review_sha256": "bf2ba2faead2cef2a0cb2e003ac8cb0d902a8766eb3d3dc7fd3f5aea8f7c164e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9203,7 +9203,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "f2e7e57fcc6b0cb4517a5e10fa68149c9c01e4c5b431c13ef844daf44674f01b"
+      "review_sha256": "b6b2ed0cbfa496539cbb6710bb19b02e870778b3a08c02cf6a1993cd7262af66"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9230,7 +9230,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "d4e993cece8610a6e6f1ec5db79909b705162c8f6a701af5506a8e3f4cc5c680"
+      "review_sha256": "cfb38a11c411e558278daebd2f2b7e19cd2edbe754097e1e1e7b28263bade05d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9257,7 +9257,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "77fb24f8ffb3932f11857a4a77576a057bf8092746f102097acbd1dc7b88ee66"
+      "review_sha256": "089ae1814bc8fc0ee5f9cd1fa2429ebbc0882c931b7384c94ba2f40e94e1c29e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9284,7 +9284,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "e1eed0d1440a464617f3729672a418bd2922b381fd12870db965a227b5c8ff82"
+      "review_sha256": "c11489e6630c57be11989ccaf4ae810c20a8f43e8d9d996d181d53cf06dee305"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9311,7 +9311,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "04805ca2ca05af17e9b3816c5f730192bb05a40681a935c3f48381ee86991241"
+      "review_sha256": "74484d430a9819c67bb4c338d1ee3db0abc84faf319531aac9417eda58fea52d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9338,7 +9338,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "676fe11ac86bb9567f0b31f887090edf38c1eec27aa26fd015ea16b7c9e1ebc0"
+      "review_sha256": "da8c5cb527c43b913d6b8fbd3f174f88881c6b54a966c13dbdd63cc69a47ed3c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9365,7 +9365,7 @@
         "negative": "An omitted body stops at 74 with the complete original. A missing closing bit truncates without publishing the record.",
         "permission": "MIT"
       },
-      "review_sha256": "20cc803579ba3b302feb28c2ece7a767833688939ab614175ff4f2f815d7d68e"
+      "review_sha256": "e9232d7eee25e870c31a5a187366fb4e1b1f32a2e19f6635718cc6038cb371c9"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9392,7 +9392,7 @@
         "negative": "Reject incompatible selections and one-bit shortages without changing the destination.",
         "permission": "MIT"
       },
-      "review_sha256": "36ef061f1bab9690cd5c4c06cf8e88ace52771cca6946616339f36328e283c77"
+      "review_sha256": "e5b7b6da6abc00d35c52dcbf7b1855e61df5d13d6243792ff42239fed75bc42b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10225,7 +10225,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "b3e63cc8a52fafbc9a1426eef5051f11904c3f664876e718e33a2090bd74712b"
+      "review_sha256": "b55c1e4b43c3ace546767e4687445ddf72cba75e2f462c2af1a174a40b487e1b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10335,7 +10335,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "506859ecd56790405443697ed7597e8d967d8eba8211a6b00dc30f92b072365e"
+      "review_sha256": "718e62d5055d99aaf106b3494d80df4d5b2d5aa50747573ce4c60edbaaed4b92"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10362,7 +10362,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "cffdd695e1a5a6423c0488ca8fe3b5d1988f95681cf77a135c756c0432099d70"
+      "review_sha256": "bfc86dad6f558e7df293860660e118c76fc1775c1fa06857b9c12147f8620c15"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10389,7 +10389,115 @@
         "test": "tests/test_extensions.cpp",
         "fixture": "tests/fixtures/extensions-user-data-v1.json"
       },
-      "review_sha256": "19c2e5520bf7dcc2bcd814be51c6f63dad1a7c50e8cbe1dc88fd38770744d459"
+      "review_sha256": "0665b4457e07d21e3f30a130629e3e9734dc83294874b288f78f25ea5d1e03c3"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "writer",
+      "direction": "encode",
+      "feature": "exact-record-sizing",
+      "branch": "precision-0",
+      "coverage": "exact-record-sizing",
+      "source": "IEEE1451-4",
+      "locator": "5.1.2, 6.2.2, 6.3.1, 6.5 Figure 7, 7.2, 7.4, A.2, A.5 and Table A.10",
+      "interpretation": "Count a single selector per transition and one closure. Include all selected pages and zero fill in physical output. Synthetic extensions only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record sizing and first sensor worksheets v1",
+        "input": "Full bridge in N with two 11-bit endpoints. Compare standalone and extended records, including terminal text.",
+        "expected": "278 bits and 35 bytes through closure alone. Two pages minimum. Check complete selected images against the worksheet.",
+        "negative": "Refuse a one-bit shortage, undeclared memory, a register or a subset under Whole1451_4. Preserve the destination.",
+        "revision": "36ca1d5e0f578bbf9e8e66a1ffc3446b1bd0f29c",
+        "permission": "MIT",
+        "test": "tests/test_sizing.cpp",
+        "fixture": "tests/fixtures/record-sizing-v1.json"
+      },
+      "review_sha256": "c25463907b8d706dc3683d2fa2dbca660e578239429c1745d77fae5bafa19ed0"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "writer",
+      "direction": "encode",
+      "feature": "exact-record-sizing",
+      "branch": "precision-1",
+      "coverage": "exact-record-sizing",
+      "source": "IEEE1451-4",
+      "locator": "5.1.2, 6.2.2, 6.3.1, 6.5 Figure 7, 7.2, 7.4, A.2, A.5 and Table A.10",
+      "interpretation": "Count a single selector per transition and one closure. Include all selected pages and zero fill in physical output. Synthetic extensions only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record sizing and first sensor worksheets v1",
+        "input": "Full bridge in N with two 19-bit endpoints. Compare standalone and extended records, including terminal text.",
+        "expected": "294 bits and 37 bytes through closure alone. Two pages minimum. Check complete selected images against the worksheet.",
+        "negative": "Refuse a one-bit shortage, undeclared memory, a register or a subset under Whole1451_4. Preserve the destination.",
+        "revision": "36ca1d5e0f578bbf9e8e66a1ffc3446b1bd0f29c",
+        "permission": "MIT",
+        "test": "tests/test_sizing.cpp",
+        "fixture": "tests/fixtures/record-sizing-v1.json"
+      },
+      "review_sha256": "fea2028c63b3a8a9767f9200a81172b6aa23d76bbbeb811164285a29cfb01682"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "writer",
+      "direction": "encode",
+      "feature": "exact-record-sizing",
+      "branch": "precision-2",
+      "coverage": "exact-record-sizing",
+      "source": "IEEE1451-4",
+      "locator": "5.1.2, 6.2.2, 6.3.1, 6.5 Figure 7, 7.2, 7.4, A.2, A.5 and Table A.10",
+      "interpretation": "Count a single selector per transition and one closure. Include all selected pages and zero fill in physical output. Synthetic extensions only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record sizing and first sensor worksheets v1",
+        "input": "Full bridge in N with two 32-bit endpoints. Compare standalone and extended records, including terminal text.",
+        "expected": "320 bits and 40 bytes through closure alone. Two pages minimum. Check complete selected images against the worksheet.",
+        "negative": "Refuse a one-bit shortage, undeclared memory, a register or a subset under Whole1451_4. Preserve the destination.",
+        "revision": "36ca1d5e0f578bbf9e8e66a1ffc3446b1bd0f29c",
+        "permission": "MIT",
+        "test": "tests/test_sizing.cpp",
+        "fixture": "tests/fixtures/record-sizing-v1.json"
+      },
+      "review_sha256": "8459f4c6e606260dc6b1cfe42fe4fda8baa212fd5651d27304a2b046edada14a"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "writer",
+      "direction": "encode",
+      "feature": "exact-record-sizing",
+      "branch": "three-sensors",
+      "coverage": "exact-record-sizing",
+      "source": "IEEE1451-4",
+      "locator": "5.1.2, 6.2.2, 6.3.1, 6.5 Figure 7, 7.2, 7.4, A.2, A.5 and Tables A.10, A.8 and A.7",
+      "interpretation": "Count a single selector per transition and one closure. Include all selected pages and zero fill in physical output. Synthetic extensions only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record sizing and first sensor worksheets v1",
+        "input": "33 precision-1, 31 fixed-bipolar and 30 stepped-ac, rows 5, 2 and 23 from the stage 18 worksheet.",
+        "expected": "Ends 291, 467 and 680. Closure at 683 bits, 86 logical bytes, three pages minimum. Four checksums c4 89 61 00.",
+        "negative": "Reject a 682-bit destination and stop at 301 if 31 is missing.",
+        "revision": "36ca1d5e0f578bbf9e8e66a1ffc3446b1bd0f29c",
+        "permission": "MIT",
+        "test": "tests/test_sizing.cpp",
+        "fixture": "tests/fixtures/first-sensors-v1.json"
+      },
+      "review_sha256": "c400f074f620dfcb8efd72494fc584bbdae1f13462b224ac4625eaea8ee71599"
     },
     {
       "edition": "Ieee1451_4_2004",

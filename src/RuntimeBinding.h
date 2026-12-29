@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "SelectorBinding.h"
+#include "TEDS/StorageImage.h"
 
 // Internal IEEE 1451.4-2004 record operations. Supply one immutable reviewed
 // catalogue. A property tag groups occurrences in field order within one
@@ -76,6 +77,55 @@ struct Record {
 // For a user slice request selector 2 and owner 16382 first. Only the owner
 // and ID are stored before its body. Supply the associated Basic separately.
 using Values = descriptor::Span<const descriptor::Value>;
+struct Write {
+    Edition edition;
+    descriptor::Catalogue table;
+    BasicRaw basic;
+    descriptor::Span<const selectors::Request> requests;
+    descriptor::Span<const Values> bodies;
+    descriptor::Span<const std::uint32_t> text;
+    sections::Limits limits;
+    Extensions extensions{};
+};
+
+// Minimum through closure and requested text. The bit ceiling is independent
+// of storage. No fill or output buffer. Only workspace can change.
+[[nodiscard]] selectors::Extent measureWrite(Write input, descriptor::Workspace workspace,
+                                             std::size_t limit = SIZE_MAX) noexcept;
+// Write validBits from offset, with record-relative diagnostics and alignment.
+// Preserve all bits outside this window. Revalidate on every call.
+[[nodiscard]] CodecResult encode(Write input, descriptor::Workspace workspace, Buffer scratch,
+                                 Buffer output, std::size_t validBits, std::size_t offset = 0) noexcept;
+
+// Offline, ordinary one-node storage only. Both selections require a
+// declared extent. Never infer absence of an application register.
+enum class ApplicationRegister { Unknown, Absent, Present };
+struct Storage {
+    PageSelection pages;
+    ApplicationRegister applicationRegister{};
+};
+struct Plan {
+    CodecResult result;
+    std::size_t requiredBits{}; // minimum logical extent including requested text
+    CapacityPlan capacity{}; // minimum physical size and residual bits
+};
+
+// Check result before using either size. Ok includes a non-fit. Work for
+// zero fill and buffers for the entire selection are needed only on write.
+[[nodiscard]] Plan planRecord(Write input, descriptor::Workspace workspace, Storage storage) noexcept;
+// Replan, fill scratch through the selected payload, then checksum every
+// selected page. Supply initialized payload scratch and a device-relative
+// image covering the selection. Only scratch and workspace can change on
+// failure. Keep all writable ranges disjoint from each other and inputs.
+[[nodiscard]] CodecResult encodePaged(Write input, descriptor::Workspace workspace, Storage storage,
+                                      Buffer scratch, Buffer memory) noexcept;
+
+// Page writer staging. Protect the entire destination against overlap even
+// during measurement (empty scratch). With scratch, include all fill bits.
+[[nodiscard]] selectors::Extent stage(Write input, descriptor::Workspace workspace,
+                                      Buffer scratch, Buffer protectedOutput,
+                                      std::size_t limit) noexcept;
+
 [[nodiscard]] CodecResult encode(Edition edition, descriptor::Catalogue table, BasicRaw basic,
                                  descriptor::Span<const selectors::Request> requests,
                                  descriptor::Span<const Values> bodies,

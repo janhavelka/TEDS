@@ -130,6 +130,14 @@ symbolic links where available.
 
 ## Bound runtime
 
+Run `ctest --test-dir build -C Release -R "^teds_record_sizing$" --output-on-failure --no-tests=error`
+for the [sizing caller](test_sizing.cpp). The [generator](sizing_vectors.py)
+checks the [worksheet](fixtures/record-sizing-v1.json), reconstructs
+each physical image from frozen checksums and payload, and checks its
+digest. See the [independent derivation](../docs/reports/inputs/record-sizing-v1.md)
+and [three-template chain](fixtures/first-sensors-v1.json).
+The sizing and extension callers share [test definitions](ExtensionDefinitions.h).
+
 Run `ctest --test-dir build -C Release -R "^teds_extensions$" --output-on-failure --no-tests=error`
 for the [extension caller](test_extensions.cpp). Its [generator](extension_vectors.py)
 checks the [worksheet](fixtures/extensions-user-data-v1.json), file sums
@@ -643,6 +651,10 @@ and rounding expectations.
 ## Repository checks
 
 [Repository tests](test_repository.py) alter a disposable copy to verify
-that malformed inventory and sizing data fail validation. The separate
+that malformed inventory and sizing data fail validation. Run
+`python tests/test_repository.py` for all 16 sensor budgets, including
+independent changes to the Annex A references, extents, logical bits,
+rounded bytes and both device remainders for IDs 26, 28, 29 and 43.
+These checks use the catalogue regardless of codec availability. The separate
 [distribution test](test_distribution.py) checks for unexpected files and
 builds the archived package. See [consumer commands](../examples/README.md).

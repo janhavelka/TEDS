@@ -74,8 +74,23 @@ struct Request {
     std::uint16_t owner; // must match IEEE or Basic for 0 or 1
     std::uint64_t id;
 };
+// A null staging buffer measures the minimum, charging only requested
+// characters. In that mode the body callback must measure without emission.
+// With scratch, stage the entire capacity, including zero fill. Return the
+// minimum through the last requested character in both modes on success.
+struct Extent {
+    CodecResult result;
+    std::size_t bits{};
+};
+[[nodiscard]] Extent stage(Edition edition, BasicRaw basic,
+                           descriptor::Span<const Request> requests,
+                           descriptor::Span<const std::uint32_t> text,
+                           sections::Limits limits, Rules rules, Buffer scratch,
+                           std::size_t validBits) noexcept;
+
 // Supply readable requests and ASCII codes. Initialized scratch and output
-// cover validBits and are disjoint from each other and all borrowed inputs
+// cover validBits in scratch and [offset, offset + validBits) in output.
+// Both are disjoint from each other and all borrowed inputs
 // and callback storage. Discard scratch after every call. Only a complete
 // staged record changes output. Preserve high backing bits. The same
 // section and work limits apply in both directions.
@@ -83,5 +98,6 @@ struct Request {
                                  descriptor::Span<const Request> requests,
                                  descriptor::Span<const std::uint32_t> text,
                                  sections::Limits limits, Rules rules, Buffer scratch,
-                                 Buffer output, std::size_t validBits) noexcept;
+                                 Buffer output, std::size_t validBits,
+                                 std::size_t offset = 0) noexcept;
 } // namespace teds::ieee1451_4::selectors

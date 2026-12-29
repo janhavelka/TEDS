@@ -127,9 +127,14 @@ transcriptions. No public API or package path changes. The test and
   map gaps, three shared regression digests and new extension claim
   with `review_digests`. All 407 claims validated.
 
+On 2026-12-29 [stage 32](prompt_32.md) shared the unchanged A, A2, B
+and U test definitions with the sizing caller. Regenerated the extension
+inputs and reran the extension caller successfully. The digest below
+tracks the new include. Stage 31 acceptance remains at `31c21dce`.
+
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_extensions.cpp", "sha256": "aeeff07a47767fb50d145115a1dcbc617bc5a3646ed694ff0e77cd724fd6dcaf"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_extensions.cpp", "sha256": "f4bb82eeb691b055117753e5c1d3853ae5804f529fb0d67ead96a5bba5527f28"}
 }
 ~~~
 

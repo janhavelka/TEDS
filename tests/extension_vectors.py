@@ -11,12 +11,15 @@ def array(items):
     return "{" + ", ".join(map(str, items)) + "}"
 
 
-def generate():
+def worksheet():
     source = Path(__file__).parent / "fixtures/extensions-user-data-v1.json"
     raw = source.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(raw).hexdigest() != "56a558b50c701d5fc94ff9d65656911d28a14b47621e5f1d196526c83d2efa41":
         raise ValueError("Check extension worksheet provenance")
-    data = json.loads(raw)
+    return json.loads(raw)
+
+
+def definitions(data):
     yield "constexpr BasicRaw basic" + array(data["basic"]) + ";"
     for label, row in data["definitions"].items():
         file = row["source"].encode("ascii")
@@ -25,6 +28,11 @@ def generate():
         if not (sum(body) % 2**32 == int(key) == row["checksum"] and digest.hex() == row["sha256"]):
             raise ValueError(label)
         yield f"constexpr std::uint8_t digest{label}[]" + array(digest) + ";"
+
+
+def generate():
+    data = worksheet()
+    yield from definitions(data)
     # Widths in docs/reports/inputs/extensions-user-data-v1.md, stored fields only.
     widths = dict(A=[3, 5], A2=[5, 3], B=[11], U=[32, 2, 4, 4, 4],
                   V=[6, 32, 32, 2, 1, 12, 6, 1, 16, 5, 5, 5, 12, 11], unknown=[3, 5])

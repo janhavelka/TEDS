@@ -3,7 +3,6 @@
 #include "BasicLayout.h"
 #include "ScalarBinding.h"
 #include <algorithm>
-#include <limits>
 
 namespace teds::ieee1451_4::selectors {
 namespace {
@@ -199,9 +198,15 @@ struct Writer {
     CodecResult put(unsigned width, std::uint64_t code) noexcept {
         if (!limits.work) return fail(Status::LimitExceeded);
         --limits.work;
-        const sections::Field field{position, width, code};
-        const auto result = sections::writeFraming(scratch, bits, &field, 1);
-        if (result.status != Status::Ok) return fail(result.status);
+        if (width > absent - position) return fail(Status::OutOfRange);
+        if (scratch.data) {
+            const sections::Field field{position, width, code};
+            const auto result = sections::writeFraming(scratch, bits, &field, 1);
+            if (result.status != Status::Ok) return fail(result.status);
+        } else {
+            if (width > bits - position) return fail(Status::BufferTooSmall);
+            if (width < 64 && (code >> width)) return fail(Status::OutOfRange);
+        }
         position += width;
         ++index;
         return {Status::Ok};
@@ -249,6 +254,7 @@ struct Writer {
         if (result.status != Status::Ok) return result;
         result = put(1, 1);
         if (result.status != Status::Ok) return result;
+        if (text.size > (absent - position) / asciiBits) return fail(Status::OutOfRange);
         const auto available = bits - position;
         const auto whole = available / asciiBits;
         // Validate only reachable characters, in wire order, before a later shortage.
@@ -257,17 +263,20 @@ struct Writer {
             if (text.data[i] > 127) return {Status::OutOfRange, position + i * asciiBits, index + i};
         if (text.size > whole && whole <= limits.work)
             return {Status::BufferTooSmall, position + whole * asciiBits, index + whole};
-        const auto groups = whole + (available % asciiBits != 0);
+        const auto groups = scratch.data ? whole + (available % asciiBits != 0) : text.size;
         if (groups > limits.work)
             return {Status::LimitExceeded, position + limits.work * asciiBits, index + limits.work};
-        const auto status = binding::writeText(supported, scratch, bits, position,
-            {binding::Alphabet::Ascii, 0, text.size}, text.data, text.size);
-        if (status != Status::Ok) return fail(status);
+        if (scratch.data) {
+            const auto status = binding::writeText(supported, scratch, bits, position,
+                {binding::Alphabet::Ascii, 0, text.size}, text.data, text.size);
+            if (status != Status::Ok) return fail(status);
+        }
         position += text.size * asciiBits;
-        while (position < bits) {
-            const auto width = static_cast<unsigned>(std::min<std::size_t>(64, bits - position));
-            (void)writeUnsigned(scratch, position, width, 0);
-            position += width;
+        if (!scratch.data) return {Status::Ok};
+        for (auto fill = position; fill < bits; ) {
+            const auto width = static_cast<unsigned>(std::min<std::size_t>(64, bits - fill));
+            (void)writeUnsigned(scratch, fill, width, 0);
+            fill += width;
         }
         return {Status::Ok};
     }
@@ -338,41 +347,66 @@ CodecResult decode(Edition edition, Bits input, sections::Limits limits,
     return staged.walk.result;
 }
 
-CodecResult encode(Edition edition, BasicRaw basic, descriptor::Span<const Request> requests,
-                   descriptor::Span<const std::uint32_t> text, sections::Limits limits,
-                   Rules rules, Buffer scratch, Buffer output, std::size_t validBits) noexcept {
-    if (edition != supported) return {Status::UnsupportedEdition};
-    if (!scratch.data || !output.data || (requests.size && !requests.data) ||
-        (text.size && !text.data)) return {Status::InvalidArgument};
-    constexpr auto maxSize = std::numeric_limits<std::size_t>::max();
-    if (requests.size > maxSize / sizeof(Request) || text.size > maxSize / sizeof(*text.data))
-        return {Status::OutOfRange};
+Extent stage(Edition edition, BasicRaw basic, descriptor::Span<const Request> requests,
+             descriptor::Span<const std::uint32_t> text, sections::Limits limits,
+             Rules rules, Buffer scratch, std::size_t validBits) noexcept {
+    if (edition != supported) return {{Status::UnsupportedEdition}};
+    if ((requests.size && !requests.data) || (text.size && !text.data))
+        return {{Status::InvalidArgument}};
+    if (requests.size > absent / sizeof(Request) || text.size > absent / sizeof(*text.data))
+        return {{Status::OutOfRange}};
     if (validBits < (rules.userStart ? detail::selectorBits : detail::basicBits) ||
-        (validBits - 1) / 8 >= scratch.size ||
-        (validBits - 1) / 8 >= output.size) return {Status::BufferTooSmall};
-    if (!disjoint(scratch, output.data, output.size) ||
-        !disjoint(scratch, requests.data, requests.size) || !disjoint(scratch, text.data, text.size) ||
-        !disjoint(output, requests.data, requests.size) || !disjoint(output, text.data, text.size))
-        return {Status::InvalidArgument};
+        (scratch.data && (validBits - 1) / 8 >= scratch.size)) return {{Status::BufferTooSmall}};
+    if (!disjoint(scratch, requests.data, requests.size) || !disjoint(scratch, text.data, text.size))
+        return {{Status::InvalidArgument}};
 
     if (!associated(rules, basic)) rules.userWidth = 0;
     Writer writer{scratch, validBits, limits};
     CodecResult result{};
     if (rules.userStart) {
-        if (!rules.userWidth) return {Status::UnsupportedContent, detail::selectorBits, 1};
+        if (!rules.userWidth) return {{Status::UnsupportedContent, detail::selectorBits, 1}};
         writer.position = writer.index = 0;
     } else {
-        result = encodeBasicIdentity(edition, basic, scratch, validBits);
-        if (result.status != Status::Ok) return result;
+        std::uint8_t identity[detail::basicBits / 8]{};
+        result = encodeBasicIdentity(edition, basic, scratch.data ? scratch : Buffer{identity, sizeof identity},
+                                     scratch.data ? validBits : detail::basicBits);
+        if (result.status != Status::Ok) return {result};
     }
-    if (!requests.size) return writer.fail(Status::Malformed);
+    if (!requests.size) return {writer.fail(Status::Malformed)};
     for (std::size_t i = 0; i <= requests.size; ++i) {
-        if (i == limits.sections || !writer.limits.work) return writer.fail(Status::LimitExceeded);
+        if (i == limits.sections || !writer.limits.work) return {writer.fail(Status::LimitExceeded)};
         --writer.limits.work;
         if (i == requests.size) result = writer.finish(text);
         else result = writer.section(requests.data[i], basic.manufacturerId, rules, i);
-        if (result.status != Status::Ok) return result;
+        if (result.status != Status::Ok) return {result};
     }
+    return {{Status::Ok}, writer.position};
+}
+
+CodecResult encode(Edition edition, BasicRaw basic, descriptor::Span<const Request> requests,
+                   descriptor::Span<const std::uint32_t> text, sections::Limits limits,
+                   Rules rules, Buffer scratch, Buffer output, std::size_t validBits,
+                   std::size_t offset) noexcept {
+    if (edition != supported) return {Status::UnsupportedEdition};
+    if (!scratch.data || !output.data) return {Status::InvalidArgument};
+    if (offset > absent - validBits || requests.size > absent / sizeof(Request) ||
+        text.size > absent / sizeof(*text.data)) return {Status::OutOfRange};
+    if (validBits && (offset + validBits - 1) / 8 >= output.size) return {Status::BufferTooSmall};
+    if (!disjoint(scratch, output.data, output.size) ||
+        !disjoint(output, requests.data, requests.size) || !disjoint(output, text.data, text.size))
+        return {Status::InvalidArgument};
+    const auto staged = stage(edition, basic, requests, text, limits, rules, scratch, validBits);
+    if (staged.result.status != Status::Ok) return staged.result;
+    if (offset % 8) {
+        for (std::size_t pos = 0; pos < validBits; ) {
+            const auto width = static_cast<unsigned>(std::min<std::size_t>(8, validBits - pos));
+            const auto code = scratch.data[pos / 8] & ((1u << width) - 1u);
+            (void)writeUnsigned(output, offset + pos, width, code);
+            pos += width;
+        }
+        return {Status::Ok};
+    }
+    output.data += offset / 8;
     // Commit once. Never modify the high bits outside the supplied extent.
     const auto full = validBits / 8;
     std::copy_n(scratch.data, full, output.data);

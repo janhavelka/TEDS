@@ -134,15 +134,12 @@ struct SingleRecord {
 
     CodecResult measure(Edition edition, BasicRaw basic, runtime::Values values,
                         std::size_t& bits) const noexcept {
-        std::uint8_t identity[8]{};
-        const auto check = encodeBasicIdentity(edition, basic, {identity, sizeof identity},
-                                               detail::basicBits);
-        if (check.status != Status::Ok) return check;
-        const auto& d = *table.data;
+        const selectors::Request request{0, 0, table.data->key.id};
         Code codes[Fields]{};
-        const Body body{table, d.key, detail::basicBits + 2 + d.idWidth, values};
-        const auto size = descriptor::measure(body, {{codes, Fields}, work});
-        if (size.result.status == Status::Ok) bits = size.next + closingBits;
+        const auto size = runtime::measureWrite(
+            {edition, table, basic, {&request, 1}, {&values, 1}, {}, limits(0)},
+            {{codes, Fields}, work});
+        if (size.result.status == Status::Ok) bits = size.bits;
         return size.result;
     }
 
