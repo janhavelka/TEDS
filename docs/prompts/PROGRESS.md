@@ -450,6 +450,13 @@ The [local audit](../reports/prompt_67.md) reopened for the expanded
 scope. Production extensions remain blocked. Remote CI is deferred
 to promptset end.
 
+On 2026-12-29 [stage 67 phase b](../reports/prompt_67.md#extension-audit-phase-b-2026-12-29)
+at `05837737` covered 43 subjects and 36 exclusions. All four local
+checks passed. The internal extension tests add no production
+definitions or template handoffs. The 320 rows remain unchanged.
+Independent review of the integrated update and clean acceptance
+are pending. Remote CI is deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -690,6 +697,12 @@ reopened all 14 available publications for internal use. Rechecked
 IEEE 1451.4-2004 Tables A.4–6, the A.5 listings, Clause 7, Annex B
 and interface locators. Verified the same 65 provider files at
 `3085b322`. No new fixture scope, redistribution right or driver pin.
+
+On 2026-12-29 at `05837737` the [extension audit](../reports/prompt_67.md#extension-field-replay)
+reconfirmed internal access to all 14 available base publications.
+Rechecked IEEE 1451.4-2004 Tables 2–4, Figures 5–7, clauses 6–7,
+Annexes A, B, H and J and the stage 31 worksheet. The provider
+export matched `3085b322`. No new rights, fixture scope or driver pin.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

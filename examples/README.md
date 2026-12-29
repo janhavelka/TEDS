@@ -18,8 +18,8 @@ checks that file against its pinned digest and emits only Loom. Its
 output is `True False`. To exercise the generated tables after building
 the native tests, run `ctest --test-dir build -R teds_tdl --output-on-failure --no-tests=error`.
 These tests supply the user ID framing. The packaged examples cannot
-load TDL files. Inspection of a record starting with user code 16382
-stops after the first 14 bits and leaves the rest opaque.
+load TDL files. The public prefix reader and offline inspector stop at
+[user code 16382](#user-slices) after 14 bits and leave the rest opaque.
 
 For each sensor example select `Ieee1451_4_2004` and measure before
 writing. Initialize two disjoint byte arrays for scratch and destination.
@@ -581,6 +581,28 @@ width and a definition for owner 1234 and ID 19. With that definition,
 section starting at 90. Inspection retains the first section. Complete
 decode leaves the caller's outputs unchanged. The inspector has no
 such catalogue and cannot distinguish those two body outcomes.
+
+### User slices
+
+The `start` and `wrong_start` samples in the
+[extension worksheet](https://github.com/janhavelka/TEDS/blob/main/docs/reports/inputs/extensions-user-data-v1.md)
+differ only in the stored validation code. Try both synthetic slices
+in the existing build directory.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/start.bin').open('xb').write(bytes.fromhex('FE BF 67 73 07 00 40 8E 87 00 00'))"
+python -c "from pathlib import Path; Path('build-tools/wrong.bin').open('xb').write(bytes.fromhex('FE BF 87 73 07 00 40 8E 87 00 00'))"
+./build-tools/teds_inspect inspect --source build-tools/start.bin --layout logical --edition Ieee1451_4_2004 --bits 82 --synthetic
+./build-tools/teds_inspect inspect --source build-tools/wrong.bin --layout logical --edition Ieee1451_4_2004 --bits 82 --synthetic
+```
+
+Both inspections exit 4 with `SpecialManufacturer`, raw manufacturer
+ID 16382 and 68 uninspected bits. Export preserves all 11 bytes.
+Only the internal test supplies the external Basic fields, a pinned
+user definition and the expected code. It reads a seven-bit ID at 14
+and checks the 32-bit code at 21. The first slice passes with 15259.
+The second returns `ChecksumMismatch` at 21 with 15260. Neither result
+establishes where the slice belongs on a device.
 
 ### Keeping the original
 

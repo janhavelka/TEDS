@@ -7,10 +7,12 @@ All notable changes are documented here. The format follows
 ## [Unreleased]
 
 Added [internal extension handling](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#extension-definitions)
-for IEEE 1451.4-2004. Manufacturer and user sections require pinned
-definitions. A user section also requires a matching Basic association
-and validation code. Tests use synthetic definitions. No production
-extension is registered.
+for IEEE 1451.4-2004. Decoding manufacturer and user fields requires
+pinned definitions. A separate known length lets the reader skip an
+opaque manufacturer body. A user section requires a matching Basic
+association and validation code. The [inspector example](examples/README.md#user-slices)
+shows where public inspection stops. Tests use synthetic definitions.
+No production extension is registered.
 
 Added [typed calls and examples](examples/README.md#microphones) for
 IEEE 1451.4-2004 microphones with built-in

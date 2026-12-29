@@ -4,17 +4,157 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | c727f5fceade38be7de548cf66856f1201c0341e |
+| Revision | 0583773722251df3906b37afef04e4de1c93d878 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-29 for [stage 31](prompt_31.md). The last local
-acceptance excludes this extension work. Repeat the local audit with
-the new subject and refreshed caller references. Remote CI remains
-deferred to promptset end.
+### Extension audit, phase b, 2026-12-29
+
+**All four local checks passed at `05837737`.** [Stage 31](prompt_31.md)
+adds synthetic manufacturer and user sections to the internal IEEE
+1451.4-2004 runtime. The public inspector still stops before these
+fields. No production registration, physical placement or new template
+handoff follows. The [example](../../examples/README.md#user-slices)
+and [change log](../../CHANGELOG.md) edits are included in the package
+trials below. Phase c and clean acceptance remain open.
+
+The wrapper confirmed main and origin/main at 15:17:42. The title,
+three paths and parent match request `20261229-150245`. Clean receipt
+`20261229-150245-acceptance-52408` passed 9/9 including 61 Release
+tests on `31c21dce` only. The intervening commit records that result.
+
+#### Scope after stage 31
+
+Compared the [sequence](../prompts/SEQUENCE.json), including the four
+manual cases and their audit, with all 80 prompts, [28 requirements](../requirements.md),
+[handoffs](../prompts/HANDOFFS.md), producer reports and the
+[previous scope](#accepted-microphone-scope) at `819d7610`. All four
+prerequisites passed at their recorded revisions. No alternative or
+template prerequisite applies to 67.
+
+- **43 subjects.** Stage 31 joined. Only [4](prompt_4.md),
+  [76](prompt_76.md) and [14](prompt_14.md) changed their reports.
+  The corresponding tests now check the extension inventory or supply
+  explicit pins. The runtime validation cases include successful
+  controls. Checked ancestry, original prompts, 22 nested references
+  and 53 passing results in 39 files. All four minimum check files
+  still match their producers.
+- **34 complete, eight blocked, one partial.** Retained the 13 verified
+  portions of 19–21, 24, 28, 35, 40 and 78. Stage 29 contributes
+  capacitive 29 only. Clean receipts matched 34 subject revisions.
+  For 76, 14–19, 40 and 78 retain the [retest limits](#scope-after-stage-29).
+  The two ESP failures remain open.
+- **320 handoffs.** Matched the fixtures at their producer revisions
+  and locally. The same 160 branches of Templates 29–39 qualify in
+  both directions. All 19 definition digests matched. Rebuilt the
+  proposed scope outside the checkout. `check_audit` and `check_evidence`
+  passed. The [407 claims](../../data/evidence.json) include 320 members,
+  24 regressions, three builds, 56 gaps and four exclusions.
+- **36 excluded stages.** No reported portion for 22, 30, 32–34,
+  36–38, 41–42, 45–53, 58–59, 61–66, 68–73, 77 or 79–80.
+  Retain the [edition exclusions](prompt_55.md#edition-and-profile-exclusions),
+  [disputed layouts](#scope-after-stage-29) and
+  [product limits](../consumer-integration.md#port-snapshot-readiness).
+  The simulated observer in 78 and bindings in 74–76 are the only
+  deliveries from 68–80.
+
+#### Extension field replay
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 of the
+[15 publications](../../data/standards.json). Rechecked the
+14 December 2004 imprint of IEEE 1451.4-2004, Tables 2–4, Figures 5–7,
+6.5, 7.2.2–5, 7.3.4, 7.4.4–5, 7.4.11–12, A.2, Table A.7,
+A.5 pp. 191–199, B.6.2.9 p. 285, H.1 p. 377, J.1 p. 380 and the
+[interface references](#temperature-field-replay). IEEE 21451-001-2017
+and applicable corrections remain unverified.
+
+Reproduced the [worksheet](inputs/extensions-user-data-v1.md#independent-reproduction)
+with Python 3.12.10. Four file sums and digests, twelve images,
+809 limits before closure and 96 tail limits agreed. The six paired
+images passed read and fresh write in [the caller](../../tests/test_extensions.cpp).
+The six probes test stops and preservation. D109 applies only with
+the specified definitions and association.
+
+| Input | Boundary checked |
+| --- | --- |
+| `local`, `revised` | Owner 1234, five-bit ID 30. A and A2 share sum 10290. Their digests and 3+5 versus 5+3 field widths differ. |
+| `return` | Owner 4321, six-bit ID. Without a width stop at 80. Without extent stop at 86. Only the separate 11-bit extent permits an opaque skip to 97. Selector 1 returns to 1234. Keep ASCII 65, 0, 90 before zero fill. |
+| `user`, `start` | Owner 16382, seven-bit ID and stored code 15259 at 87 or 21. A declared slice requires external Basic. Without association leave the ID unread. |
+| `four` | IEEE Template 30 through bit 219, then B, A and U through 336. Text starts at 340. Voltage30 source and header match `f019370f`. |
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_extensions.cpp", "sha256": "aeeff07a47767fb50d145115a1dcbc617bc5a3646ed694ff0e77cd724fd6dcaf"}
+}
+~~~
+
+#### Local checks after stage 31
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. RAM, file, fake owner and simulated driver routes agreed. The [single-bit replay](#reader-inputs-and-independent-replay) identified the affected page, withheld the view and preserved the destination on all 10,240 faults. |
+| [edition-verdict](prompt_55.md) | PASS. Repeated the [512-image inspector replay](#consumer-checks-after-stage-29) on the unpacked core. All 14,336 calls and 782 separate user calls agreed. The extension replay below adds 648 calls. |
+| [packaging](prompt_56.md) | PASS. [Installed trials](../../tests/consumers.cmake) passed 26 clients without the provider and 29 with it. Checked maps, version selection and refusals for missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports and [snapshot checks](../../tests/test_port.py) passed four prefix comparisons and four mapping diagnostics. Late results remained invalid after replacement. The 64-byte trial excludes full-chip qualification. |
+
+For each extension image, try one copy with all unused high bits
+clear and another with them set. Test both logical and paged input.
+For the latter, extend the payload to 124 bytes with `A5` and prepend
+the inverse sum to each group of 31 bytes.
+All 48 inspections stopped at 14 for the two special starts, 74 for
+`four` and 66 otherwise. Cutting one bit earlier gave 48 truncations.
+Ten other tags gave 480 refusals. Flipping the final page's last bit
+gave 24 checksum failures. All 48 intact exports matched exactly.
+
+Repeated the [adapter configuration](prompt_40.md) with GCC 15.1.0,
+Ninja and Release. Focused CTest passed 28/28 and 22/22. Reproduce
+with `ctest --test-dir B --no-tests=error --output-on-failure -E '^teds_(foundation|boundaries|embedded|raw_file)$'`.
+With LLVM-MinGW Clang 23.1.8, i686 Release and x86-64 Debug with
+ASan and UBSan each passed 7/7 using
+`-R '^teds_(boundaries|extensions|runtime_binding|mixed_audit|selector_binding|scalar_binding|descriptor)$'`.
+All twelve [vector scripts](#microphone-field-replay) passed.
+`python -B tests/extension_vectors.py B/extension_vectors.inc`
+matched all three builds. Host runner checks, version generation in
+check mode and Doxygen 1.13.2 passed.
+
+[Distribution trials](../../tests/test_distribution.py) passed all
+144 members, archive rejection cases, 94 relative file links and 16
+same-page links per archive. Ran all 20 host examples with tests off
+and the isolated PlatformIO native client. IDF activation failed to
+find `esp-clangd`. Used the pinned environment's Python directly for
+component packing only. These digests cover the working documentation
+edits and code at `05837737`.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `761f70e31f20a68f9dc117389be2a90cc892793900f99d3bdebebbdbb399119f` |
+| PlatformIO Core 6.1.19 | `8f51408477f7a06bc137f27ec3a638d9ebdd2f2eeeb19ff32e10b704f05b56ee` |
+| ESP-IDF 6.1.1, component manager 3.1.3 | `eff160f128594c563011efbf1891a6691fd7c6e1321a77cfc564f2cef699279d` |
+
+#### Observer replay after stage 31
+
+The 16 [comparison paths](../prompts/SOURCE_MAP.md) and four licenses
+matched the [prior comparison](#driver-and-rehearsal-limits).
+Verified 65 exported files at `3085b322`. The old provider build
+lacked executables. Rebuilt from that verified export in a new
+directory and passed 33/33. The five reader and eight observer logs
+still show the failure at `Transport.cpp:566`. Local origin/main
+`7f6d12cc` retains that expression. Sibling HEAD `4aace81c` differs.
+No replacement selected. Keep 40 and 78 blocked.
+
+With interprocedural optimization the [offline selection](#bench-limits)
+passed 18/18 including five link checks. Substituted all twelve
+extension images padded with zeros for both profiles and both simulated
+sensors. Case 64 gave 48 raw matches. Case 62 gave 48 unsupported
+comparisons. No semantic handoff. All 96 last-page corruptions and
+384 simulated owner failures withheld frames. No 79 maintenance path,
+80 freeze, target rerun, independent editor, physical result or product
+approval. Remote CI is deferred to promptset end.
+
+### Historical results through stage 29
 
 ### Microphone acceptance, phase d, 2026-12-29
 
@@ -4435,6 +4575,52 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Extension review, phase b
+
+Two fresh read-only reviews ran in parallel on `819d7610..05837737`.
+
+- **Sources and requirements.** Independent integer packing agreed
+  with all twelve images and cut counts. Rechecked the [source
+  locators](#extension-field-replay) and B's extent at 86. Joined
+  `start[0,63)` to `local[64,82)` and separately packed owner, ID,
+  validation property, count, two Trims, selector 1, ID, A and closure.
+  Both gave `febf67730700408e7ce701` at 81 bits. No change to fixture
+  rights or the production registry.
+- **Implementation and callers.** Recompiled the reviewer's expanded
+  [extension caller](../../tests/test_extensions.cpp) against the
+  unpacked library. Only 16382 of 16,384 first owners passed the
+  declared slice check. Flipping each code bit separately in `start`,
+  `user` and `four` gave 96 mismatches at 21, 87 and 291, retaining
+  zero, zero and three sections respectively. Each of 64 Basic bit
+  changes on `user` stopped at 80. Changing one bit in each of B's
+  32 digest bytes on `four` stopped reads and writes at 242.
+
+Rechecked [substitutions](../architecture.md#what-changes-together).
+Changing the profile changes capture capacity. Page mapping precedes
+inspection. Switching edition on the same bytes needs no new read.
+With `-Wl,-Map,client.map` the raw caller linked
+only Prefix, BasicTEDS and BitStream and passed all 83 limits of `start`.
+The internal caller pulled Voltage30 and the eight shared objects from
+the [sensor trials](#microphone-package-trials). Removing Voltage30
+from a copy of the archive failed the link on its definition. Neither
+map included storage. The new paths reuse SelectorBinding, Descriptor
+and Sections. Found no copied parser or duplicate production table.
+
+Confirmed two documentation ambiguities against [Prefix](../../src/Prefix.cpp)
+and the [framing checks](../../tests/test_extensions.cpp). Clarified
+the 14-bit public stop in the [guide](../../examples/README.md#user-slices)
+and the separate opaque extent in the [change log](../../CHANGELOG.md).
+Verified the two packaged examples at 82 bits. Both inspections exited
+4 with 68 uninspected bits despite different validation codes. No code
+repair or changed adapter pin. Stage 61 has no run to refresh.
+
+The initial prompt check caught the missing local result for the
+partial audit. Added the extension test digest above. Reread
+[prompt 67](../prompts/67_final-independent-audit.md) and reviewed
+the integrated diff. `git diff --check` and the repository checker
+passed. `python scripts/check_promptset.py --next` validated 80 stages
+and selected 67.
+
 ### Microphone review, phase d
 
 Two fresh independent read-only reviews ran in parallel on
@@ -6353,9 +6539,12 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local audit when a delivery, reviewed pin or evidence
-changes. Rebuild the [accepted scope](#accepted-microphone-scope)
-and handoffs from producer reports and repeat the four minimum checks.
+In phase c review the integrated changes since `819d7610` with two
+fresh concurrent reviewers. Rebuild the [scope](#scope-after-stage-31)
+and handoffs from producer reports. Repeat all four checks and the
+[extension replay](#local-checks-after-stage-31). Reserve publication
+of the scope and handoff blocks for phase d after clean acceptance.
+Repeat the local audit on changed deliveries, pins or evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
@@ -6395,7 +6584,12 @@ Recheck affected consumers in producer order. Use
   profiles. Keep user association separate. Stage 77 requires the
   [2024 framing and topology inputs](../prompts/77_common-2024-topology.md)
   and an accepted envelope from 45.
-  Repeat 18 on changed sensor inputs. Check 22, 30 and 31–34.
+  Repeat 18 on changed sensor inputs. Check 22, 30 and 32–34.
+  Stage 32 still needs independent record sizing expectations.
+  For [production extensions](prompt_31.md#next-action) require the
+  permitted definition, authority, assignment, revision, association
+  and independent branch images. Recheck user tails and opaque stops
+  before admitting edits.
   For 35 supply the named specification and independent sample.
   Repeat truncation, conflict and export tests. Linux and WSL were
   unavailable here. On a Linux host build Release with the adapter
