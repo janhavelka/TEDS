@@ -565,6 +565,10 @@ and three chains. Run `ctest --test-dir build -R teds_dynamic_force --output-on-
 for the [caller](test_dynamic_force.cpp). It checks fixed IEPE and
 amplifier-only cases, every shorter read, short writes, excluded values,
 unknown axis retention, disputed properties and omitted definitions.
+The public calls reject multi-section records without publishing the
+first section. Compare phase, slope, temperature coefficient and
+reference temperature against rational midpoint calculations and
+their adjacent binary64 inputs. Check both amplifier phase offsets.
 
 ## Temperature
 

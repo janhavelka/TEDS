@@ -701,7 +701,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "a243b44aa61b48d2f2384c64027ea4f2667853c113507a0fcf08f3dc31533fa9"
+      "review_sha256": "d9bba5c039e82bd521eca98f3a18b384b3ee65f378febb435c29a78930318f0c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -718,7 +718,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "ec1b68d914f52362312e27f83078230c43cb19de46f5863698d69777e542cdd1"
+      "review_sha256": "79a39076e4646d4a79bdd1dbc838e6ae6fe26d9e216935a1f55e7c062e47ca57"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9457,7 +9457,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "4377dde9ced05e0278cc81f9391de0089c7ead537325010e5eaf5566e786cd6d"
+      "review_sha256": "23511bd9747388f11f30b4af12bdb41acdb7a03686fe3ecdfe0e18b881e03190"
     },
     {
       "edition": "Ieee1451_0_2024",
@@ -10647,15 +10647,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, ten sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
-        "expected": "Twenty independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
+        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, thirteen sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
+        "expected": "Twenty-three independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
         "revision": "7eb0cd920e1c5547111be334caf9a150c3aa4c4c",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "04545ca6cdff0461d0125caf25f4c4ad70353baa5638fb87c26a2e9214d47607"
+      "review_sha256": "de00300027dc19eda59236f6957d1b280bc09938713e7188d3c95c26f20ec3c8"
     },
     {
       "edition": "project",

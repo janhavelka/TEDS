@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 28 |
 | Status | PARTIAL |
-| Revision | a9b85f149c349e6ad68ff599a5513163e2da1e71 |
+| Revision | 619f749e54049251296c4913912ce8547f8a4682 |
 | Outputs | `dynamic-force-25-26-43` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -13,8 +13,8 @@
 
 ### Phase b body checks, 2026-12-29
 
-The revision is the synchronized worksheet commit. Focused results
-cover working changes over that base. The wrapper's 52 native tests at
+The body checks used working changes over the synchronized worksheet
+commit `a9b85f14`. The wrapper's 52 native tests at
 `2e315a21` predate these changes. Group acceptance remains open.
 
 The only prerequisite is the [stage 14 binding](prompt_14.md#schema-and-runtime-verdict).
@@ -123,12 +123,61 @@ SelectorBinding and Descriptor from src. Default and -mfpmath=387 passed.
   examples. The repeat passed with 5,039 local links. The wrapper
   owns indexed checks and CTest.
 
+### Typed records
+
+On 2026-12-29 the wrapper confirmed main and origin/main at `619f749e`.
+Its 53-test receipt covers body changes over `a9b85f14`. The following
+focused checks cover working changes over `619f749e`. Rechecked the
+base edition, the same A and B locators, 7.4.5.4 and Tables 15–16.
+Reproduced the worksheet again with the separate placement calculation
+(48 records, three chains and 4,793 shorter limits for the first 20).
+The stage 14 binding and its test still match `f019370f`.
+
+[DynamicForce.h](../../include/TEDS/DynamicForce.h) exposes measure,
+encode and decode for the six fixed arrangements above. The
+[shared decoder](../../src/DynamicRecord.h) reads the runtime result
+directly because occurrence 2 holds a response without a physical
+range selector (D106). [25](../../src/Iepe25.cpp) binds the sensitivity
+unit to the sensor type. A present transfer group with excluded values
+still takes 38 bits. The [amplifier calls](../../src/AmplifierRecord.h)
+take the gain scale from the selected definition and publish its ID.
+Use only listed V/C and slope labels. No conversion or D067 exception.
+
+- Regenerated the caller inputs and repeated both GCC builds described
+  above. The typed calls checked all 48 literal images, including 32
+  unsupported bodies and one retained unknown axis. The other 15
+  matched fresh writes and all 2,954 shorter read and write limits.
+  Checked wrong edition, missing selections, aliases, high bits,
+  trailing user data, nonfinite values and crossed units and ranges.
+  A first phase test reused a gain above the maximum on 43. Kept that
+  rejection and selected 5 × 10⁷ V/C for the shared phase test.
+- Compared 840 inputs around the 280 adjacent-code midpoints for
+  phase, slope, temperature coefficient and reference temperature.
+  The [generator](../../tests/check_dynamic_force_vectors.py) compares
+  binary64 distances as fractions. Both phase positions give 1,026
+  code comparisons in total per build. Both builds passed.
+- Ran the [three examples](../../examples/README.md#acceleration-and-force)
+  against a focused static archive. Verified both 136-path inventories
+  including the additions. Packed the host list, ran the distribution
+  verifier and archive regressions, unpacked and installed a Release
+  archive with CMake and Ninja. Compiled separate clients with only
+  the installed headers and library. Force used 230 bits, 26 used 181
+  and 43 used 180. The map and symbol assertions from
+  [consumers.cmake](../../tests/consumers.cmake) passed for each.
+  Doxygen passed. The native build vector lists the expanded matrix.
+  Its prior revision covers the earlier matrix only. The wrapper still
+  owns the full consumer run and native checks for this change.
+- The [inventory regressions](../../tests/test_repository.py) passed
+  on a disposable copy including all new files. Each new example
+  invalidates the native consumer claim. Updated the
+  [stage 4 test digest](prompt_4.md) after the checker flagged it.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_dynamic_force.cpp",
-    "sha256": "d348fafc272d6356fc65c21946b578f3f3d04f76e917e4a03628b820d0e90c3b"
+    "sha256": "47934ca97eeda81b0779c8baf6f8b7d504cfebf432b30b930b1e9f6d78327331"
   }
 }
 ~~~
@@ -152,10 +201,21 @@ phase c review and phase d acceptance are pending. Remote CI deferred
 to promptset end. No editor, hardware, calibration, conformance or
 release result.
 
+Two further parallel read-only reviews covered the typed changes over
+`619f749e`. The source reviewer independently checked rows 0, 1, 4,
+5, 8 and 14, including row 5 slope and coefficient at 147 and 154,
+phase at 105 and 104 and both D067 stops. No discrepancy. The API
+reviewer traced publication, scaling, bounds and aliases and ran
+the two focused binaries and three examples. Added the suggested
+single-record rejection checks for all three chains. Both builds
+passed again. The prefilled outputs were unchanged at the omitted
+second body. Refreshed the test digest and report after review.
+
 ## Next action
 
-Continue phase b with typed single-record calls for the fixed cases,
-unit and rounding tests and isolated consumer builds. Keep the
+In phase c verify the wrapper receipt, review the complete change
+since `a9b85f14` independently and check the expanded consumer matrix
+against the revision that actually ran it. Keep the
 disputed fields opaque. To extend coverage obtain an authoritative
 exception or clarification for passive and the attached model,
 numeric version and serial. Verify permitted use and independently

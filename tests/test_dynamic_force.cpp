@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "ChargeAmplifier.h"
 #include "Iepe25.h"
+#include "TEDS/TEDS.h"
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -30,6 +31,11 @@ struct Vector {
 struct Chain {
     unsigned first, second, split, bits;
     Image image;
+};
+struct Boundary {
+    unsigned tag;
+    double value;
+    unsigned expected;
 };
 #include "dynamic_force.inc"
 
@@ -221,6 +227,18 @@ void chain(const Chain& v) {
     c.write(record.table, requests, bodies, 2, v.bits, Status::Ok, v.image);
     record.table = selected(a.id);
     c.unsupported(record, v.split, v.split, 1);
+    // The single-record API cannot publish a valid first member alone.
+    auto rejectChain = [&](auto decode, auto out) {
+        out.requiredBits = 999;
+        out.values.sign = DynamicSign::Unspecified;
+        const auto result = decode(edition, record.image, out);
+        CHECK(result.status == Status::UnsupportedContent && result.bitOffset == v.split);
+        CHECK(out.requiredBits == 999 && out.values.sign == DynamicSign::Unspecified);
+        CHECK(!out.original.bytes.data);
+    };
+    if (a.id == 25) rejectChain(decodeIepe25, Iepe25Record{});
+    else if (a.id == 26) rejectChain(decodeAmplifier26, ChargeAmplifierRecord{});
+    else rejectChain(decodeAmplifier43, ChargeAmplifierRecord{});
     CHECK(c.result.fields.size == a.count && c.sections[0].extent.next == v.split-10);
     CHECK(c.write(record.table, requests, bodies, 2, v.bits, Status::UnsupportedContent, v.image).bitOffset == v.split);
     record.table = selected(b.id);
@@ -307,10 +325,273 @@ void negatives() {
     fields.back() = {d::Op::Unresolved, 0};
     invalid();
 }
+
+const Expected& property(const Vector& v, unsigned tag) {
+    for (unsigned i = 0; i < v.count; ++i)
+        if (v.fields[i].tag == tag) return v.fields[i];
+    CHECK(false);
+    std::abort();
+}
+
+std::optional<double> quantity(const Vector& v, unsigned tag, double scale = 1) {
+    const auto& f = property(v, tag);
+    if (f.request == d::Request::NaN) return {};
+    return requested(f)/scale;
+}
+
+void compare(std::optional<double> got, std::optional<double> expected) {
+    CHECK(got.has_value() == expected.has_value());
+    if (expected) CHECK(std::abs(*got-*expected) <= 1e-10*std::abs(*expected));
+}
+
+DynamicReference reference(const Vector& v) {
+    auto integer = [](const Expected& f) -> std::optional<unsigned> {
+        if (f.request == d::Request::NotUsed) return {};
+        return f.raw;
+    };
+    DynamicReference ref{};
+    ref.frequencyHz = quantity(v, dynamic::ReferenceHz);
+    ref.temperatureCelsius = quantity(v, dynamic::ReferenceC);
+    const auto* tail = v.fields + v.count - 6;
+    ref.calibrationDay = integer(tail[0]);
+    for (unsigned i = 0; i < 3; ++i)
+        ref.initials[i] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ,./_@"[tail[i+1].raw];
+    ref.intervalDays = integer(tail[4]);
+    ref.location = integer(tail[5]);
+    return ref;
+}
+
+Iepe25Values iepe(const Vector& v) {
+    Iepe25Values values{};
+    const auto response = quantity(v, dynamic::Sensitivity);
+    if (v.fields[0].raw == 0) values.sensor = IepeAcceleration{response};
+    else values.sensor = IepeForce{response, quantity(v, dynamic::Stiffness), quantity(v, dynamic::MassBelow)};
+    values.highPassHz = quantity(v, dynamic::HighPass);
+    values.axis = static_cast<IepeAxis>(property(v, dynamic::Axis).raw);
+    values.weightGrams = quantity(v, dynamic::Weight);
+    values.sign = static_cast<DynamicSign>(property(v, dynamic::Sign).raw);
+    if (property(v, dynamic::Transfer).raw)
+        values.transfer = IepeTransfer{quantity(v, dynamic::LowPass), quantity(v, dynamic::Resonance),
+            quantity(v, dynamic::Quality), quantity(v, dynamic::Slope, 10),
+            quantity(v, dynamic::TemperatureCoefficient, 1000)};
+    values.reference = reference(v);
+    return values;
+}
+
+ChargeAmplifierValues amplifierValues(const Vector& v) {
+    return {quantity(v, dynamic::Gain), quantity(v, dynamic::HighPass), quantity(v, dynamic::LowPass),
+            static_cast<DynamicSign>(property(v, dynamic::Sign).raw), quantity(v, dynamic::Phase, 10),
+            reference(v)};
+}
+
+void compareValues(const Iepe25Values& got, const Iepe25Values& expected) {
+    CHECK(got.axis == expected.axis && got.sensor.index() == expected.sensor.index());
+    if (const auto* a = std::get_if<IepeAcceleration>(&got.sensor)) {
+        compare(a->voltsPerMetrePerSecondSquared,
+                std::get_if<IepeAcceleration>(&expected.sensor)->voltsPerMetrePerSecondSquared);
+    } else {
+        const auto* force = std::get_if<IepeForce>(&got.sensor);
+        const auto* ref = std::get_if<IepeForce>(&expected.sensor);
+        CHECK(force && ref);
+        compare(force->voltsPerNewton, ref->voltsPerNewton);
+        compare(force->stiffnessNewtonsPerMetre, ref->stiffnessNewtonsPerMetre);
+        compare(force->massBelowGaugeGrams, ref->massBelowGaugeGrams);
+    }
+    compare(got.weightGrams, expected.weightGrams);
+    CHECK(got.transfer.has_value() == expected.transfer.has_value());
+    if (got.transfer) {
+        compare(got.transfer->lowPassHz, expected.transfer->lowPassHz);
+        compare(got.transfer->resonanceHz, expected.transfer->resonanceHz);
+        compare(got.transfer->qualityFactor, expected.transfer->qualityFactor);
+        CHECK(got.transfer->slopePercentPerDecade == expected.transfer->slopePercentPerDecade);
+        CHECK(got.transfer->temperatureCoefficientPercentPerCelsius == expected.transfer->temperatureCoefficientPercentPerCelsius);
+    }
+}
+
+void compareValues(const ChargeAmplifierValues& got, const ChargeAmplifierValues& expected) {
+    compare(got.gainVoltsPerCoulomb, expected.gainVoltsPerCoulomb);
+    compare(got.lowPassHz, expected.lowPassHz);
+    CHECK(got.phaseDegrees == expected.phaseDegrees);
+}
+
+Buffer buffer(Image& bytes) { return {bytes.data(), bytes.size()}; }
+
+template<class Record, class Make, class Measure, class Encode, class Decode>
+void publicCalls(const Vector& v, Record& out, Make make, Measure measure, Encode encode, Decode decode) {
+    auto bytes = v.image;
+    if (v.bits%8) bytes[v.bits/8] |= static_cast<std::uint8_t>(0xffu << (v.bits%8));
+    const auto original = bytes;
+    const Bits input{{bytes.data(), bytes.size()}, v.bits};
+    out.requiredBits = 999;
+    const auto other = Edition::Iso21451_4_2010;
+    CHECK(decode(other, input, out).status == Status::UnsupportedEdition && out.requiredBits == 999);
+    const auto result = decode(edition, input, out);
+    if (v.stop) {
+        CHECK(result.status == Status::UnsupportedContent && result.bitOffset == v.stop);
+        CHECK(out.requiredBits == 999 && bytes == original);
+        return;
+    }
+    CHECK(result.status == Status::Ok && out.requiredBits == v.bits && out.bodyBits == v.bits-77);
+    CHECK(out.basic.raw.serialNumber == basic.serialNumber && out.basic.versionLetter == 'H');
+    CHECK(out.original.bytes.data == bytes.data() && out.original.validBits == v.bits);
+    const auto values = make(v);
+    const auto& got = out.values;
+    compareValues(got, values);
+    CHECK(got.sign == values.sign);
+    compare(got.highPassHz, values.highPassHz);
+    compare(got.reference.frequencyHz, values.reference.frequencyHz);
+    CHECK(got.reference.temperatureCelsius == values.reference.temperatureCelsius);
+    CHECK(got.reference.calibrationDay == values.reference.calibrationDay);
+    for (unsigned i = 0; i < 3; ++i) CHECK(got.reference.initials[i] == values.reference.initials[i]);
+    CHECK(got.reference.intervalDays == values.reference.intervalDays);
+    CHECK(got.reference.location == values.reference.location);
+    std::size_t bits = 999;
+    Image scratch{}, destination{};
+    CHECK(measure(other, basic, values, bits).status == Status::UnsupportedEdition && bits == 999);
+    CHECK(encode(other, basic, values, buffer(scratch), buffer(destination), v.bits).status ==
+          Status::UnsupportedEdition);
+    const auto measured = measure(edition, basic, values, bits);
+    if (v.retain) {
+        CHECK(measured.status == Status::OutOfRange && measured.bitOffset == 100 && bits == 999);
+        const auto denied = encode(edition, basic, values, buffer(scratch), buffer(destination), v.bits);
+        CHECK(denied.status == Status::OutOfRange && denied.bitOffset == 100 && destination == Image{});
+        return;
+    }
+    CHECK(measured.status == Status::Ok && bits == v.bits);
+    CHECK(encode(edition, basic, values, buffer(destination), buffer(destination), bits).status ==
+          Status::InvalidArgument);
+    auto alias = values;
+    Buffer inside{reinterpret_cast<std::uint8_t*>(&alias), sizeof alias};
+    CHECK(encode(edition, basic, alias, inside, buffer(destination), bits).status == Status::InvalidArgument);
+    CHECK(encode(edition, basic, alias, buffer(scratch), inside, bits).status == Status::InvalidArgument);
+    CHECK(decode(edition, {{reinterpret_cast<const std::uint8_t*>(&out), sizeof out}, bits}, out).status ==
+          Status::InvalidArgument);
+    for (cut = 0; cut < bits; ++cut) {
+        CHECK(decode(edition, {input.bytes, cut}, out).status == Status::Truncated);
+        CHECK(out.requiredBits == bits && out.original.validBits == bits);
+        CHECK(encode(edition, basic, values, buffer(scratch), buffer(destination), cut).status ==
+              Status::BufferTooSmall);
+        CHECK(destination == Image{});
+    }
+    const auto count = (bits+7)/8;
+    for (unsigned i = 0; i < count; ++i) destination[i] = 0xff;
+    CHECK(encode(edition, basic, values, {scratch.data(), count}, {destination.data(), count}, bits).status ==
+          Status::Ok);
+    CHECK(destination == original && bytes == original);
+    destination.fill(0xff);
+    CHECK(encode(edition, basic, values, buffer(scratch), buffer(destination), bits+9).status == Status::Ok);
+    std::uint64_t tail{};
+    CHECK(readUnsigned({destination.data(), destination.size()}, bits, 10, tail) == Status::Ok);
+    CHECK(tail == 512);
+    CHECK(decode(edition, {{destination.data(), destination.size()}, bits+9}, out).status == Status::Ok);
+    CHECK(out.requiredBits == bits && out.original.validBits == bits+9);
+}
+
+void typed(const Vector& v) {
+    if (v.id == 25) {
+        Iepe25Record out{};
+        publicCalls(v, out, iepe, measureIepe25, encodeIepe25, decodeIepe25);
+    } else {
+        ChargeAmplifierRecord out{};
+        if (v.id == 26)
+            publicCalls(v, out, amplifierValues, measureAmplifier26, encodeAmplifier26, decodeAmplifier26);
+        else
+            publicCalls(v, out, amplifierValues, measureAmplifier43, encodeAmplifier43, decodeAmplifier43);
+        if (!v.stop) CHECK(out.templateId == v.id);
+    }
+}
+
+template<class Values, class Measure, class Encode>
+void reject(const Values& values, Measure measure, Encode encode, unsigned bit,
+            Status expected = Status::OutOfRange) {
+    std::size_t bits = 999;
+    const auto result = measure(edition, basic, values, bits);
+    CHECK(result.status == expected && result.bitOffset == bit && bits == 999);
+    Image scratch{}, output{};
+    const auto write = encode(edition, basic, values, buffer(scratch), buffer(output), 230);
+    CHECK(write.status == expected && write.bitOffset == bit && output == Image{});
+}
+
+void typedFailures() {
+    auto v = iepe(vectors[5]);
+    v.sensor = std::monostate{};
+    reject(v, measureIepe25, encodeIepe25, 74);
+    v.sensor = IepeForce{1e7, {}, {}};
+    reject(v, measureIepe25, encodeIepe25, 76);
+    v = iepe(vectors[5]);
+    v.axis = IepeAxis::Unspecified;
+    reject(v, measureIepe25, encodeIepe25, 112);
+    v = iepe(vectors[5]);
+    v.sign = DynamicSign::Unspecified;
+    reject(v, measureIepe25, encodeIepe25, 120);
+    v = iepe(vectors[5]);
+    v.transfer->slopePercentPerDecade = std::nextafter(6.3, INFINITY);
+    reject(v, measureIepe25, encodeIepe25, 147);
+    v.transfer->slopePercentPerDecade = -6.3;
+    v.transfer->temperatureCoefficientPercentPerCelsius = std::nextafter(-0.8, -INFINITY);
+    reject(v, measureIepe25, encodeIepe25, 154);
+    v.transfer->temperatureCoefficientPercentPerCelsius = NAN;
+    reject(v, measureIepe25, encodeIepe25, 154, Status::NonFinite);
+
+    auto a = amplifierValues(vectors[8]);
+    reject(a, measureAmplifier43, encodeAmplifier43, 76); // above the 12-bit maximum
+    a.gainVoltsPerCoulomb = 1e7; // minimum on 26, below the minimum on 43
+    std::size_t bits{};
+    CHECK(measureAmplifier26(edition, basic, a, bits).status == Status::Ok && bits == 181);
+    reject(a, measureAmplifier43, encodeAmplifier43, 76);
+    a.gainVoltsPerCoulomb = 5e7;
+    a.phaseDegrees = std::nextafter(3., INFINITY);
+    reject(a, measureAmplifier26, encodeAmplifier26, 105);
+    reject(a, measureAmplifier43, encodeAmplifier43, 104);
+    a.phaseDegrees = INFINITY;
+    reject(a, measureAmplifier43, encodeAmplifier43, 104, Status::NonFinite);
+    a.phaseDegrees = 0;
+    a.sign = DynamicSign::Unspecified;
+    reject(a, measureAmplifier26, encodeAmplifier26, 104);
+    reject(a, measureAmplifier43, encodeAmplifier43, 103);
+    ChargeAmplifierRecord out{};
+    const auto& x = vectors[8];
+    const auto missing = decodeAmplifier43(edition, {{x.image.data(), x.image.size()}, x.bits}, out);
+    CHECK(missing.status == Status::UnsupportedContent && missing.bitOffset == 74 && !out.requiredBits);
+}
+
+void rounding() {
+    auto v = iepe(vectors[5]);
+    auto a = amplifierValues(vectors[8]);
+    a.gainVoltsPerCoulomb = 5e7; // in range on both amplifiers
+    Image scratch{}, output{};
+    auto check = [&](const Boundary& b, unsigned offset, unsigned width) {
+        std::uint64_t raw{};
+        CHECK(readUnsigned({output.data(), output.size()}, offset, width, raw) == Status::Ok);
+        CHECK(raw == b.expected);
+    };
+    for (const auto& b : boundaries) {
+        if (b.tag == dynamic::Phase) {
+            a.phaseDegrees = b.value;
+            CHECK(encodeAmplifier26(edition, basic, a, buffer(scratch), buffer(output), 181).status == Status::Ok);
+            check(b, 105, 6);
+            CHECK(encodeAmplifier43(edition, basic, a, buffer(scratch), buffer(output), 180).status == Status::Ok);
+            check(b, 104, 6);
+        } else {
+            if (b.tag == dynamic::Slope) v.transfer->slopePercentPerDecade = b.value;
+            if (b.tag == dynamic::TemperatureCoefficient) v.transfer->temperatureCoefficientPercentPerCelsius = b.value;
+            if (b.tag == dynamic::ReferenceC) v.reference.temperatureCelsius = b.value;
+            CHECK(encodeIepe25(edition, basic, v, buffer(scratch), buffer(output), 230).status == Status::Ok);
+            if (b.tag == dynamic::Slope) check(b, 147, 7);
+            if (b.tag == dynamic::TemperatureCoefficient) check(b, 154, 6);
+            if (b.tag == dynamic::ReferenceC) check(b, 168, 5);
+        }
+    }
+}
 } // namespace
 
 int main() {
-    for (row = 0; row < std::size(vectors); ++row) single(vectors[row]);
+    for (row = 0; row < std::size(vectors); ++row) {
+        single(vectors[row]);
+        typed(vectors[row]);
+    }
     for (const auto& pair : chains) chain(pair);
     negatives();
+    typedFailures();
+    rounding();
 }

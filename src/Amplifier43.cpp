@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "ChargeAmplifier.h"
+#include "AmplifierRecord.h"
 
 namespace teds::ieee1451_4::amplifier43 {
 // SHA-256 of SensorFields.h, DynamicFields.h, ChargeAmplifier.h (LF), then "amplifier43".
@@ -12,3 +12,20 @@ constexpr Descriptor definition{
     {fields.data(), fields.size()}, {types.data(), types.size()}, {units.data(), units.size()}, 8
 };
 } // namespace teds::ieee1451_4::amplifier43
+
+namespace teds::ieee1451_4 {
+CodecResult measureAmplifier43(Edition edition, BasicRaw basic,
+    const ChargeAmplifierValues& values, std::size_t& bits) noexcept {
+    return amplifier::measure({amplifier43::table}, edition, basic, values, bits);
+}
+
+CodecResult encodeAmplifier43(Edition edition, BasicRaw basic,
+    const ChargeAmplifierValues& values, Buffer scratch, Buffer destination,
+    std::size_t validBits) noexcept {
+    return amplifier::encode({amplifier43::table}, edition, basic, values, scratch, destination, validBits);
+}
+
+CodecResult decodeAmplifier43(Edition edition, Bits input, ChargeAmplifierRecord& output) noexcept {
+    return amplifier::read({amplifier43::table}, edition, input, output);
+}
+} // namespace teds::ieee1451_4

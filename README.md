@@ -26,6 +26,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Read or write a [voltage-output sensor](examples/README.md#voltage-output-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 30. Select fixed, 20 mV step or binary32 voltage limits independently of the physical range. |
 | Read or write a [current-loop sensor](examples/README.md#current-loop-sensor) | Measure, encode and decode IEEE 1451.4-2004 Template 31. Choose fixed 4–20 mA or binary32 ampere endpoints independently of the physical unit and power source. |
 | Read or write [displacement or strain](examples/README.md#displacement-and-strain) | Template 34 distinguishes linear and rotary travel. Template 35 separates strain, signal ratios and gauge properties. |
+| Read or write [IEPE sensors and charge amplifiers](examples/README.md#acceleration-and-force) | Template 25 supports fixed acceleration or force sensitivity. Templates 26 and 43 support fixed gain without an attached sensor. |
 | Read or write a [thermistor](examples/README.md#thermistor) | Template 38 stores resistance at 0 °C, Steinhart–Hart coefficients and self-heating in W/°C. Local checks only. |
 | Read or write an [RTD](examples/README.md#rtd) | Template 37 accepts separate choices for resistance at zero Celsius and the curve. Local checks only. |
 | Read or write a [thermocouple](examples/README.md#thermocouple) | Template 36 uses degrees Celsius and volts. Select the thermocouple type and cold-junction reference. Local checks only. |
@@ -84,7 +85,7 @@ passed local read and write checks for all ten transformer and 51 gauge
 combinations. [Templates 36, 37 and 38](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_27.md)
 passed local checks for 18 thermocouple choices, 32 RTD combinations
 and one thermistor layout. [Templates 25, 26 and 43](https://github.com/janhavelka/TEDS/blob/main/docs/reports/prompt_28.md)
-have internal definitions for fixed IEPE sensitivity and fixed amplifier-only
+have typed calls for fixed IEPE sensitivity and fixed amplifier-only
 gain. Programmable settings and attached transducers remain unresolved.
 Templates 27–29 are planned.
 The [coverage register](https://github.com/janhavelka/TEDS/blob/main/data/coverage.json) separates

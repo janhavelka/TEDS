@@ -33,6 +33,29 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Acceleration and force
+
+With `TEDS_BUILD_EXAMPLES=ON`, build each example separately.
+
+```sh
+cmake --build build --config Release --target teds_iepe25_example teds_amplifier26_example teds_amplifier43_example
+./build/teds_iepe25_example
+./build/teds_amplifier26_example
+./build/teds_amplifier43_example
+```
+
+The [IEPE example](host/iepe25.cpp) writes a force sensor with transfer
+data in 230 bits. For acceleration assign `IepeAcceleration{0.002}` to
+`sensor.sensor`. This changes the unit from V/N to V/(m/s²) and removes
+the two mechanical properties. Measure again before writing.
+
+The [26 example](host/amplifier26.cpp) and [43 example](host/amplifier43.cpp)
+write fixed gain and phase without an attached sensor in 181 and 180
+bits respectively. The printed V/C values reflect two different gain
+scales. Check the returned template ID before reusing a value. None
+of these examples supports programmable settings or performs unit
+conversion. Keep the input bytes alive while using the decoded original.
+
 ## Thermistor
 
 With `TEDS_BUILD_EXAMPLES=ON`, run the [thermistor example](host/thermistor.cpp).
@@ -335,7 +358,7 @@ using a result. If replacing those checks with exhaustive switches, include
 `UnsupportedFormat` and `NonFinite` for scalar conversions, plus
 `UnsupportedContent`, `Malformed` and `LimitExceeded` for section
 inspection. The firmware and port examples use raw prefixes. Only the
-ten host sensor examples above decode complete sensor records.
+thirteen host sensor examples above decode complete sensor records.
 
 ## Port snapshots
 

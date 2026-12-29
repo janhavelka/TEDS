@@ -2,8 +2,10 @@
 """Check the frozen worksheet up to each supported limit and emit caller inputs."""
 from datetime import date
 from decimal import Decimal
+from fractions import Fraction
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -108,6 +110,22 @@ def record(sheet, row):
             + "{\n        " + ",\n        ".join(fields) + "}},")
 
 
+def boundaries():
+    # Compare exact distances to the two decoded binary64 values in public
+    # units. Exercise both neighbours even if the midpoint is a double.
+    for tag, start, divisor, last in (("Slope", -63, 10, 126),
+                                      ("TemperatureCoefficient", -32, 40, 62),
+                                      ("Phase", -32, 10, 62),
+                                      ("ReferenceC", 30, 2, 30)):
+        for code in range(last):
+            low, high = (Fraction((start + k) / divisor) for k in (code, code+1))
+            mid = float((low + high) / 2)
+            for value in (math.nextafter(mid, -math.inf), mid, math.nextafter(mid, math.inf)):
+                left, right = Fraction(value) - low, high - Fraction(value)
+                expected = code + (left > right or (left == right and code % 2))
+                yield f"    {{dynamic::{tag},{value.hex()},{expected}}},"
+
+
 def main(output):
     path = Path(__file__).parent / "fixtures/dynamic-force-v1.json"
     data = path.read_bytes()
@@ -125,6 +143,7 @@ def main(output):
         check(word == int.from_bytes(bytes.fromhex(row["hex"]), "little"))
         check(row["second_body"] == split+10 and row["bits"] == split+second["bits"]-64)
         lines.append(f"    {{{a},{b},{split+10},{row['bits']},{octets(row)}}},")
+    lines.extend(["};", "constexpr Boundary boundaries[]{", *boundaries()])
     output.write_text("\n".join(lines + ["};", ""]), encoding="ascii")
 
 

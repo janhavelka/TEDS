@@ -247,6 +247,14 @@ and [Template 38](templates.md#thermistor)
 supply independent production bodies. Their public calls each project
 one complete record through [the same binding](../src/SensorRecord.h).
 They reuse [sensor field definitions](../src/SensorFields.h).
+
+[Templates 25, 26 and 43](templates.md#acceleration-and-force) use
+that binding for sizing and encoding the fixed cases. Their
+[decoder](../src/DynamicRecord.h) projects the same runtime occurrences
+without looking up a physical range unit. The selected sensor determines
+sensitivity units. Each amplifier selects its own gain scale. A disputed
+case stops at the first unresolved property before publication (D105).
+
 Templates 34 and 35 share [response, excitation and calibration fields](../src/MotionFields.h).
 The travel selector belongs to 34. Gauge and bridge choices belong to 35.
 For the 19-bit bridge and 20-bit divider ranges, the binding converts

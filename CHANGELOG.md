@@ -6,7 +6,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-Added internal IEEE 1451.4-2004 bodies for fixed IEPE acceleration and
+Added [typed calls and examples](examples/README.md#acceleration-and-force)
+for IEEE 1451.4-2004 sensors with fixed IEPE acceleration and
 force (25) and fixed charge amplifiers alone (26 and 43). Traversal
 stops before disputed properties in the other arrangements.
 

@@ -95,6 +95,15 @@ cover isolated user bodies. They add no registered template or handoff.
 
 ## Acceleration and force
 
+Use [DynamicForce.h](../include/TEDS/DynamicForce.h) with
+`Ieee1451_4_2004`. Measure, encode and decode one ordinary record with
+the `Iepe25`, `Amplifier26` or `Amplifier43` functions. Choose acceleration
+or force explicitly on 25. An empty transfer optional omits the group.
+An empty numeric optional inside a present group writes the excluded
+code and consumes the field width. Use degrees for phase and percent
+per decade for slope. Keep the original bytes for exact export after
+rounding or reading an unknown axis. See the [examples](../examples/README.md#acceleration-and-force).
+
 The [internal caller](../tests/test_dynamic_force.cpp) selects IEEE
 1451.4-2004 bodies individually. [Stage 28](reports/prompt_28.md)
 tracks the checks. The sizes below exclude the selector and ID.
@@ -121,7 +130,8 @@ Under [D067](reports/prompt_74.md#d067-field-review), a programmable
 case stops before the passive flag. An attachment stops earlier in
 its layout, before the model. In isolation those diagnostics are at
 bits 78 and 89 respectively. Preserve the rejected section from bit 64.
-No typed public calls or complete template handoffs yet.
+The typed calls return UnsupportedContent and preserve the output.
+All three template handoffs remain open.
 
 ## Frequency response
 

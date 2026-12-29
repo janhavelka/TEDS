@@ -32,6 +32,8 @@ file(COPY "${ROOT}/tests/selection.cpp" "${WORK}/client/src/InspectExample.h"
      "${source}/examples/host/transformer.cpp" "${source}/examples/host/strain.cpp"
      "${source}/examples/host/thermocouple.cpp" "${source}/examples/host/rtd.cpp"
      "${source}/examples/host/thermistor.cpp"
+     "${source}/examples/host/iepe25.cpp" "${source}/examples/host/amplifier26.cpp"
+     "${source}/examples/host/amplifier43.cpp"
      "${source}/examples/host/resistance.cpp" "${source}/examples/host/divider.cpp"
      "${source}/examples/host/voltage.cpp" "${source}/examples/host/calibration.cpp"
      "${source}/examples/host/polynomial.cpp" "${source}/examples/host/frequency.cpp"
@@ -153,12 +155,11 @@ function(check_client dir program mode)
            map MATCHES "libOneWireEEPROM[.]a|\\(Reader[.]cpp[.](o|obj)\\)")
         message(FATAL_ERROR "Unselected driver or reader in ${mode}")
     endif()
-    if(mode MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|thermocouple|rtd|thermistor|calibration|polynomial|frequency)$")
-        set(definitions Bridge33 CurrentLoop31 Voltage30 Resistance32 Divider39 Transformer34 Strain35 Thermocouple36 Rtd37 Thermistor38 Calibration40 Polynomial41 Frequency42)
-        set(modes bridge current_loop voltage resistance divider transformer strain thermocouple rtd thermistor calibration polynomial frequency)
+    if(mode MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|thermocouple|rtd|thermistor|iepe25|amplifier26|amplifier43|calibration|polynomial|frequency)$")
+        set(definitions Bridge33 CurrentLoop31 Voltage30 Resistance32 Divider39 Transformer34 Strain35 Thermocouple36 Rtd37 Thermistor38 Iepe25 Amplifier26 Amplifier43 Calibration40 Polynomial41 Frequency42)
+        set(modes bridge current_loop voltage resistance divider transformer strain thermocouple rtd thermistor iepe25 amplifier26 amplifier43 calibration polynomial frequency)
         list(FIND modes "${mode}" index)
         list(GET definitions ${index} sensor)
-        list(APPEND definitions Iepe25 Amplifier26 Amplifier43)
         list(REMOVE_ITEM definitions "${sensor}")
         list(JOIN definitions "|" excluded)
         set(excluded "(${excluded})")
@@ -281,7 +282,7 @@ if(EXPECTED)
         endif()
     endforeach()
     if(SELECTION)
-        if(SELECTION MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|thermocouple|rtd|thermistor|calibration|polynomial|frequency)$")
+        if(SELECTION MATCHES "^(bridge|current_loop|voltage|resistance|divider|transformer|strain|thermocouple|rtd|thermistor|iepe25|amplifier26|amplifier43|calibration|polynomial|frequency)$")
             add_executable(selection ${SELECTION}.cpp)
         else()
             add_executable(selection selection.cpp)
@@ -330,6 +331,9 @@ selection(strain "${prefix}")
 selection(thermocouple "${prefix}")
 selection(rtd "${prefix}")
 selection(thermistor "${prefix}")
+selection(iepe25 "${prefix}")
+selection(amplifier26 "${prefix}")
+selection(amplifier43 "${prefix}")
 selection(calibration "${prefix}")
 selection(polynomial "${prefix}")
 selection(frequency "${prefix}")

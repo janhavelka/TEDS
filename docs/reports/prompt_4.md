@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "63b6f19f3c13e94f1708017cf5a51c06bd4a5c59b188270b6a7e9b410057e366"
+      "sha256": "bf7334cc5a9225cd37bfd25726cbaebb040551a9266801de040cdfbb304073a8"
     }
   },
   "exclusions": [],
@@ -172,6 +172,11 @@ On 2026-12-29 [stage 27](prompt_27.md#temperature-group-checks) repeated
 `check_inventories` on a disposable copy. The regression verified
 invalidation of all three synthetic temperature members on a shared
 caller or generator change, and the host claim on each client change.
+The test digest includes these cases. The original verdict stands.
+
+On 2026-12-29 [stage 28](prompt_28.md#typed-records) repeated
+`check_inventories` on a disposable copy. Changes to each of the
+three new example clients invalidated the host claim as expected.
 The test digest includes these cases. The original verdict stands.
 
 ### Subjects
