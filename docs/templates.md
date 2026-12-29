@@ -23,7 +23,9 @@ have [verified read and write branches](reports/prompt_27.md#template-handoffs)
 for 18 type and junction pairs, 32 RTD combinations and one thermistor layout.
 [Acceleration and force](#acceleration-and-force) have six fixed layouts
 under test. The [microphone calls](#microphones) cover
-six fixed layouts across 27–29.
+six fixed layouts across 27–29. Only the capacitive microphone
+has [verified read and write handoffs](reports/prompt_29.md#template-handoffs)
+in this group.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the

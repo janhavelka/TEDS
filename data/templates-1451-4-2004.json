@@ -62,9 +62,17 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 122,
       "annex_a_max_bits": 122,
-      "review_focus": "Typed capacitive body with active capacitance in fF and stray in F. Preserve polarization 3 as unknown. Member verification pending.",
-      "status": "partial",
-      "evidence": "docs/reports/prompt_29.md"
+      "review_focus": "Fixed capacitive microphone with active capacitance in fF and stray in F. Preserve polarization 3 as unknown. Date precedes initials under D026.",
+      "status": "implemented",
+      "evidence": "docs/reports/prompt_29.md",
+      "implementation": [
+        "src/Capacitive29.cpp",
+        "src/AcousticFields.h",
+        "include/TEDS/Acoustic.h",
+        "src/DynamicRecord.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h"
+      ]
     },
     {
       "id": 30,

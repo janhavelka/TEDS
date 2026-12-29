@@ -735,7 +735,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "1e6d10ef70b0a6638bf70341c19a30e7295801114847c9c228aff8992cb11df6"
+      "review_sha256": "fe4313ed2e2c2128a9191d14e71c584ceadf40639775994ec8ca08a421fc0457"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -752,24 +752,61 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "1217b65b763231fb9a2f8c9c49e54c42436c8d5bc6ae4ca98251c3a1521f0921"
+      "review_sha256": "bc504ba25c99c84b470f7ded6680f2422327e646a866a07448e87bc3f3b56599"
     },
     {
       "edition": "Ieee1451_4_2004",
       "role": "sensor",
-      "direction": "review",
+      "direction": "decode",
       "feature": "template-29",
-      "branch": "unresolved",
+      "branch": "capacitive",
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
-      "locator": "Table A.6 and A.5 listings",
-      "interpretation": "The fixed body has independent vectors. Typed calls passed independent review for the fixed capacitive layout. Member handoff awaits clean acceptance of the generator dependency repair.",
-      "applicability": "unresolved",
-      "verification": "gap",
+      "locator": "Table A.6 and A.5 pp. 190-191, 7.4.5 and B.4.2",
+      "interpretation": "Use the listed date before initials under D026. Active capacitance is linear in fF and stray capacitance geometric in F. No signal assignments or measurement location.",
+      "applicability": "applicable",
+      "verification": "member",
       "supporting": [],
       "topics": [],
-      "vector": null,
-      "review_sha256": "c94abf034b01f997fe00fc86149d839c29592fc3971b67dbb00305b06c19d21c"
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_acoustic.cpp",
+        "fixture": "tests/fixtures/acoustic-27-29-v1.json",
+        "revision": "4bdfaeddd380bec883afd05dea690ae3ce03106a",
+        "producer": "Independent acoustic placement and inverse calculation in docs/reports/inputs/acoustic-27-29-v1.md",
+        "input": "Worksheet v1 records[30], literal capacitive image, plus rows 33, 36, 39, 41, 116 and 117.",
+        "expected": "114 body bits. Row 30 gives 52400 fF at 96, 101500 Pa at 131 and day 9555 at 145 before initials at 161. Closure starts at 188 and ends at 191.",
+        "negative": "A limit of 104 truncates active capacitance at 96. Omitting the definition stops at 74 and preserves the original. Row 41 retains unknown polarization 3.",
+        "permission": "MIT"
+      },
+      "review_sha256": "9626a74d404878ee221c65156d0283f256111a65f5c9a42e78944bfbddd50cdb"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "sensor",
+      "direction": "encode",
+      "feature": "template-29",
+      "branch": "capacitive",
+      "coverage": "tdl-and-all-templates",
+      "source": "IEEE1451-4",
+      "locator": "Table A.6 and A.5 pp. 190-191, 7.4.5 and B.4.2",
+      "interpretation": "Use the listed date before initials under D026. Active capacitance is linear in fF and stray capacitance geometric in F. No signal assignments or measurement location.",
+      "applicability": "applicable",
+      "verification": "member",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "test": "tests/test_acoustic.cpp",
+        "fixture": "tests/fixtures/acoustic-27-29-v1.json",
+        "revision": "4bdfaeddd380bec883afd05dea690ae3ce03106a",
+        "producer": "Independent acoustic placement and inverse calculation in docs/reports/inputs/acoustic-27-29-v1.md",
+        "input": "Worksheet v1 records[30], fresh capacitive values, plus rows 33, 36, 39, 116 and 117.",
+        "expected": "Measure 191 bits and match each literal image through closure at exact capacity. Preserve higher destination bits.",
+        "negative": "Reject fresh polarization 3 at 90 and crossed capacitance units at 96 or 105. One bit short leaves the destination unchanged.",
+        "permission": "MIT"
+      },
+      "review_sha256": "22eca6109d896e900343158c750335f0451a5d675476cec5ac46f9170307f15a"
     },
     {
       "edition": "Ieee1451_4_2004",
