@@ -208,7 +208,7 @@ class Attended(unittest.TestCase):
 
     def reject_build(self):
         with patch.object(hil, "ask_fake", side_effect=AssertionError("unexpected hold")), \
-                patch("subprocess.run", side_effect=AssertionError("unexpected process")):
+                patch("subprocess.Popen", side_effect=AssertionError("unexpected process")):
             self.simulate(self.allow, 2)
         self.assertFalse(self.output.exists())
 
@@ -258,7 +258,7 @@ class Attended(unittest.TestCase):
             observer.write_bytes(b"changed")
             return self.allow(prompt)
 
-        with patch("subprocess.run", side_effect=AssertionError("changed build")):
+        with patch("subprocess.Popen", side_effect=AssertionError("changed build")):
             result = self.simulate(change, 2)
         self.summary(result, ["stopped", "not_started"])
         self.assertEqual(result["cases"][0]["during"], "held")
@@ -291,7 +291,7 @@ class Attended(unittest.TestCase):
         for path, replacement in ((observer, other), (stamp, Path(str(other) + ".bench"))):
             original = path.read_bytes()
             path.write_bytes(replacement.read_bytes())
-            with patch("subprocess.run", side_effect=AssertionError("wrong build")):
+            with patch("subprocess.Popen", side_effect=AssertionError("wrong build")):
                 self.verify(result["run_sha256"])
             path.write_bytes(original)
 
@@ -450,7 +450,7 @@ class Attended(unittest.TestCase):
                        hil.executable(BUILD, "teds_bench_64_Ds24b33"),
                        hil.executable(BUILD, "teds_bench_decode"), SCRIPT):
             with patch.object(hil, "digest", side_effect=lambda p: "0"*64 if p == target else digest(p)), \
-                    patch("subprocess.run", side_effect=AssertionError("changed build")):
+                    patch("subprocess.Popen", side_effect=AssertionError("changed build")):
                 self.verify(result["run_sha256"])
         self.verify_result(result)
 
@@ -514,7 +514,7 @@ class Attended(unittest.TestCase):
         self.verify_result(result)
 
     def test_no_grant(self):
-        with patch("subprocess.run", side_effect=AssertionError("unexpected process")):
+        with patch("subprocess.Popen", side_effect=AssertionError("unexpected process")):
             for i, answer in enumerate((b"", b"yes\n", b"approve 62 old\n", b"X"*64)):
                 self.args[-1] = str(self.root / f"out{i}")
                 self.output = Path(self.args[-1])
@@ -540,7 +540,7 @@ class Attended(unittest.TestCase):
 
     def test_expired(self):
         with patch("time.monotonic", side_effect=[2, 122]), \
-                patch("subprocess.run", side_effect=AssertionError("expired grant")):
+                patch("subprocess.Popen", side_effect=AssertionError("expired grant")):
             result = self.simulate(self.allow, 3)
             self.summary(result, ["expired", "not_started"])
             self.verify_result(result)
@@ -555,7 +555,7 @@ class Attended(unittest.TestCase):
             self.source.write_bytes(encoded(self.request))
             return self.allow(prompt)
 
-        with patch("subprocess.run", side_effect=AssertionError("changed request")):
+        with patch("subprocess.Popen", side_effect=AssertionError("changed request")):
             self.summary(self.simulate(change, 2), ["stopped", "not_started"])
 
     def test_lost_record(self):
@@ -703,11 +703,43 @@ class Attended(unittest.TestCase):
                                      OSError("private"))):
             self.args[-1] = str(self.root / f"out{i}")
             self.output = Path(self.args[-1])
-            with patch("subprocess.run", side_effect=problem) as called:
+            with patch("subprocess.Popen", side_effect=problem) as called:
                 result = self.simulate(self.allow, 2)
                 self.summary(result, ["stopped", "not_started"])
                 self.assertEqual(result["cases"][0]["during"], "started")
                 called.assert_called_once()
+
+    def test_second_helper_failure_preserves_first_receipt(self):
+        create = subprocess.Popen
+        for index, fault in ((3, "overflow"), (4, "interrupt")):
+            self.output = self.root / fault
+            self.args[-1] = str(self.output)
+            children = []
+
+            def launch(command, **kwargs):
+                if len(children) + 1 == index:
+                    if fault == "interrupt":
+                        interrupt.start()
+                    script = ("import os, sys, time; sys.stdin.buffer.read(); "
+                              "os.write(1, b'x' * 4097); time.sleep(20)")
+                    command = [sys.executable, "-I", "-S", "-c", script]
+                child = create(command, **kwargs)
+                children.append(child)
+                return child
+
+            interrupt = patch("concurrent.futures.Future.result", side_effect=KeyboardInterrupt)
+            with self.subTest(fault=fault), patch("subprocess.Popen", side_effect=launch):
+                try:
+                    result = self.simulate(self.allow, 2)
+                finally:
+                    interrupt.stop()
+                self.assertEqual(len(children), index)
+                self.assertTrue(all(child.returncode is not None for child in children))
+                self.summary(result, ["recorded", "stopped"])
+                self.assertEqual(result["cases"][1]["during"], "started")
+                self.assertEqual(result["stopped"] == "interrupted", fault == "interrupt")
+                self.assertFalse((self.output / "case-64.json").exists())
+            self.verify_result(result)
 
     def test_invalid_inputs(self):
         with patch.object(hil, "ask_fake", side_effect=AssertionError("unexpected prompt")):

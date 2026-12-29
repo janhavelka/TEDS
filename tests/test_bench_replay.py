@@ -383,10 +383,10 @@ class Replay(unittest.TestCase):
         minimal = dict(precision=1)
         ref["bridge"] = minimal
         response = dict(logical=ref["logical"], bridge=minimal)
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, encoded(response))):
+        with patch.object(hil, "helper_output", return_value=encoded(response)):
             self.reject(sample)
         self.reject(sample)
-        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, encoded(response))):
+        with patch.object(hil, "helper_output", return_value=encoded(response)):
             self.reject(packet())
 
     def test_post_link_cleanup_failure(self):
@@ -445,12 +445,50 @@ class Replay(unittest.TestCase):
         for operation in ("os.fsync", "os.link"):
             with patch(operation, side_effect=OSError("private")):
                 self.reject(packet())
-        with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("private", 5)):
+        with patch("subprocess.Popen", side_effect=subprocess.TimeoutExpired("private", 5)):
             self.reject(packet())
         # Decoder then runner at entry and again after comparison.
         for final in (["b", "a"], ["a", "b"]):
             with patch.object(hil, "digest", side_effect=["a", "a", *final]):
                 self.reject(packet())
+
+    def test_decoder_output(self):
+        sample = packet(64, big=True)
+        response = encoded(dict(logical=sample["reference"]["logical"]))
+        create = subprocess.Popen
+        for size, status in ((4096, 0), (4097, 0), (4096, 1)):
+            script = ("import sys; sys.stdin.buffer.read(); print('private', file=sys.stderr); "
+                      f"sys.stdout.buffer.write({response!r}.ljust({size})); sys.exit({status})")
+
+            def launch(command, **kwargs):
+                self.assertEqual(command[0], str(DECODER))
+                self.assertEqual(kwargs["stderr"], subprocess.DEVNULL)
+                return create([sys.executable, "-I", "-S", "-c", script], **kwargs)
+
+            with self.subTest(size=size, status=status), patch("subprocess.Popen", side_effect=launch) as called:
+                if size == 4096 and status == 0:
+                    self.assertEqual(self.compare(sample), dict(comparison="match"))
+                else:
+                    self.reject(sample)
+                called.assert_called_once()
+
+    def test_incomplete_decoder_response_is_not_a_comparison(self):
+        raw = packet(64)
+        different = packet(62)
+        different["reference"]["physical"] = "ff" * 128
+        bridge = packet(62)
+        bridge["reference"]["logical"] = "ff" * 124
+        logical = raw["reference"]["logical"]
+        for sample, response in (
+                (raw, dict(logical="00")),
+                (raw, dict(logical="XX" * 124)),
+                (different, {}),
+                (different, dict(logical=logical, bridge={})),
+                (bridge, dict(logical=logical, bridge={})),
+                (bridge, dict(error="unsupported", page=0)),
+                (raw, dict(error="checksum", page=1, logical=logical))):
+            with patch.object(hil, "helper_output", return_value=encoded(response)):
+                self.reject(sample)
 
     def test_decoder_boundary(self):
         valid = packet()["reference"]["physical"].encode()

@@ -19,6 +19,8 @@ its request and summary receipt. A fresh run ID links the summary to
 its simulated captures. Version 2 requests and version 3 summaries bind
 each selected case to a fixed host observer and chip profile. Retain the
 original runner and builds for earlier evidence.
+The runner limits each helper response during collection and stops a
+stalled child. It rejects incomplete decoder results before saving a case.
 The host tests alternate independent sensors on one simulated line and
 check each frame against its own ROM and reader reference.
 The ESP-IDF observation component selects one case and chip profile and

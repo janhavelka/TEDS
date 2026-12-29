@@ -251,7 +251,6 @@ def validate_reference(case, fixture, reference):
 
 
 def matches_bridge(actual, expected):
-    fields(actual, BRIDGE_FIELDS)
     for name, value in actual.items():
         other = expected[name]
         if type(value) is not float:
@@ -275,43 +274,92 @@ def handoff(precision):
                 sha256="974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72")
 
 
-def compare(case, fixture, physical, reference, decoder):
+def helper_output(command, data, timeout, failure):
+    """Exchange one bounded request with a trusted, single-process helper."""
+    from concurrent import futures
     import subprocess
 
+    def exchange():
+        # Both helpers consume the entire request (at most 1024 bytes) before
+        # replying. Use unbuffered pipes so the extra byte is the last read.
+        with child.stdin:
+            require(child.stdin.write(data) == len(data), failure)
+        buffer = memoryview(bytearray(MAX_FRAME + 1))
+        used = 0
+        while used < len(buffer):
+            count = child.stdout.readinto(buffer[used:])
+            if not count:
+                return bytes(buffer[:used])
+            used += count
+        raise ValueError(failure)
+
+    def stop():
+        if child is not None and child.returncode is None:
+            child.kill()
+            child.wait()
+
+    # Keep blocking pipe I/O off the thread that enforces the deadline.
+    # Stop and reap the helper before joining the worker or closing its pipes.
+    child = None
+    try:
+        with futures.ThreadPoolExecutor(max_workers=1) as pool:
+            try:
+                child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                         stderr=subprocess.DEVNULL, bufsize=0)
+                deadline = time.monotonic() + timeout
+                response = pool.submit(exchange).result(timeout=deadline - time.monotonic())
+                status = child.wait(timeout=max(0, deadline - time.monotonic()))
+                require(status == 0 and time.monotonic() <= deadline, failure)
+                return response
+            except BaseException:
+                stop()
+                raise
+            finally:
+                # The first interrupt can arrive during stop() itself.
+                # Finish cleanup before the pool waits for EOF.
+                stop()
+    except (subprocess.SubprocessError, futures.TimeoutError, RuntimeError):
+        raise ValueError(failure) from None
+    finally:
+        if child is not None:
+            child.stdin.close()
+            child.stdout.close()
+
+
+def compare(case, fixture, physical, reference, decoder):
     # Only the trusted build directory comes from the operator. No path,
     # executable or switch is read from the capture.
     equal = physical == reference["physical"]
     bridge = case == 62 and equal
     profile = fixture["binding"]["profile"]
     command = [str(decoder), "Ieee1451_4_2004", "bridge33" if bridge else "raw", profile]
-    try:
-        proc = subprocess.run(command, input=physical.encode("ascii"), stdout=subprocess.PIPE,
-                              stderr=subprocess.DEVNULL, timeout=5)
-    except subprocess.SubprocessError:
-        raise ValueError("decoder failed") from None
-    require(proc.returncode == 0 and len(proc.stdout) <= 4096, "decoder failed")
-    decoded = parse(proc.stdout)
+    decoded = parse(helper_output(command, physical.encode("ascii"), 5, "decoder failed"))
     require(type(decoded) is dict, "invalid decoder response")
     if "error" in decoded:
         if decoded["error"] == "checksum":
-            page = decoded.get("page")
+            fields(decoded, ("error", "page"))
+            page = decoded["page"]
             require(type(page) is int and 0 <= page < len(physical) // 64, "invalid page index")
             return dict(comparison="checksum", page=page)
+        fields(decoded, ("error",))
         require(bridge and decoded["error"] in ("unsupported", "malformed", "truncated", "decode"),
                 "unexpected decoder error")
         return dict(comparison=decoded["error"])
+    fields(decoded, ("logical", "bridge") if bridge else ("logical",))
+    image(decoded["logical"], len(physical) // 64 * 31)
+    if bridge:
+        actual = decoded["bridge"]
+        fields(actual, BRIDGE_FIELDS)
+        require(type(actual["precision"]) is int and actual["precision"] in (0, 1, 2),
+                "invalid bridge result")
     if not equal:
         return dict(comparison="physical_mismatch")
-    fields(decoded, ("logical", "bridge") if bridge else ("logical",))
     if decoded["logical"] != reference["logical"]:
         return dict(comparison="logical_mismatch")
     result = dict(comparison="match")
     if bridge:
-        actual = decoded["bridge"]
         if not matches_bridge(actual, reference["bridge"]):
             return dict(comparison="fields_mismatch")
-        require(type(actual["precision"]) is int and actual["precision"] in (0, 1, 2),
-                "invalid bridge result")
         result["handoff"] = handoff(actual["precision"])
     return result
 
@@ -484,18 +532,10 @@ def ask_fake(case, item, scope, stream):
 
 
 def fake_frame(case, item, observer):
-    import subprocess
-
     fixture = item["fixture"]
     binding = fixture["binding"]
     args = [str(observer), str(case), binding["profile"]]
-    try:
-        proc = subprocess.run(args, input=bytes.fromhex(item["memory"]), stdout=subprocess.PIPE,
-                              stderr=subprocess.DEVNULL, timeout=10)
-    except subprocess.SubprocessError:
-        raise ValueError("fake observation interrupted") from None
-    require(proc.returncode == 0 and len(proc.stdout) <= MAX_FRAME, "fake observation failed")
-    return proc.stdout
+    return helper_output(args, bytes.fromhex(item["memory"]), 10, "fake observation failed")
 
 
 def fake_packet(item, summary, raw):

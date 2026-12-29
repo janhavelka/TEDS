@@ -326,8 +326,11 @@ checks passed. Over `ccd367f5`, whole-run verification passed 31 attended
 tests and the 18 focused checks. Over `8d7e2346`, all 18 passed with
 independent sensors on one simulated line. Over `d740438f`, the runner
 checks a fixed host build per selected case and chip profile. All 38
-attended tests and 18 focused checks passed. Continue with bounded
-subprocess output collection. Target links and board owners remain open.
+attended tests and 18 focused checks passed. Over `ca9869c`, bounded
+helper output, interrupted cleanup and decoder response validation
+passed 18 focused checks, 11 CLI and helper tests, 22 replay and 39
+attended tests. Continue with owner failures through the fixed observer
+and runner together. Target links and board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -494,6 +497,12 @@ rechecked internal IEEE 1451.4-2004 access at `d740438f` for 5.1.2,
 6.2.2, 6.3.1, 8.1.2.1–2, 8.2.1, 8.3–8.5, Figures 10 and 14,
 Tables 17–20 and A.10. Corrections remain unverified. Rechecked the
 provider pin and stage 15 worksheet. No new tag, fixture or board evidence.
+
+On 2026-12-29 [stage 78 helper checks](../reports/prompt_78.md#bounded-helper-output)
+rechecked internal access at `ca9869c` to the same IEEE 1451.4-2004
+clauses, figures and tables. Corrections remain unverified. The driver
+export and independent Template 33 worksheet still match their pins.
+No new fixture, board or redistribution evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

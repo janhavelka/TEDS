@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "hil.py"
@@ -131,6 +133,74 @@ class Runner(unittest.TestCase):
             record = fixture()
             record["binding"][key] = value
             self.reject(json.dumps(record).encode())
+
+
+class HelperOutput(unittest.TestCase):
+    def exchange(self, script, timeout=5):
+        create = subprocess.Popen
+        children = []
+
+        def launch(*args, **kwargs):
+            child = create(*args, **kwargs)
+            children.append(child)
+            return child
+
+        command = [sys.executable, "-I", "-S", "-c", "import os, sys, time\n" + script]
+        with patch("subprocess.Popen", side_effect=launch):
+            try:
+                return hil.helper_output(command, bytes(range(256)) * 4, timeout, "failed")
+            finally:
+                child, = children
+                self.assertIsNotNone(child.returncode)
+                self.assertTrue(child.stdin.closed and child.stdout.closed)
+
+    def test_exact_limit_and_short_reads(self):
+        result = self.exchange("""
+data = sys.stdin.buffer.read()
+os.write(1, data[:1])
+time.sleep(0.05)
+os.write(1, data[1:] + data * 3)
+""")
+        self.assertEqual(result, bytes(range(256)) * 16)
+
+    def test_overflow_without_eof(self):
+        for size in (4097, 1048576):
+            with self.subTest(size=size):
+                start = time.monotonic()
+                with self.assertRaisesRegex(ValueError, "^failed$"):
+                    self.exchange(f"sys.stdin.buffer.read(); os.write(1, b'x' * {size}); time.sleep(20)",
+                                  timeout=10)
+                self.assertLess(time.monotonic() - start, 5)
+
+    def test_timeout_during_read_and_after_eof(self):
+        for action in ("os.write(1, b'x' * 4096)", "os.close(1)"):
+            with self.subTest(action=action):
+                start = time.monotonic()
+                with self.assertRaisesRegex(ValueError, "^failed$"):
+                    self.exchange(f"sys.stdin.buffer.read(); {action}; time.sleep(20)", timeout=0.5)
+                self.assertLess(time.monotonic() - start, 5)
+
+    def test_interrupt_with_running_child(self):
+        with patch("concurrent.futures.Future.result", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.exchange("time.sleep(20)")
+
+    def test_interrupt_during_timeout_cleanup(self):
+        kill = subprocess.Popen.kill
+        interrupted = False
+
+        def interrupt_once(child):
+            nonlocal interrupted
+            if not interrupted:
+                interrupted = True
+                raise KeyboardInterrupt
+            kill(child)
+
+        start = time.monotonic()
+        with patch.object(subprocess.Popen, "kill", interrupt_once):
+            with self.assertRaises(KeyboardInterrupt):
+                self.exchange("time.sleep(20)", timeout=0.5)
+        self.assertLess(time.monotonic() - start, 5)
 
 
 if __name__ == "__main__":

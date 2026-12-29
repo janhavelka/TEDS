@@ -234,6 +234,22 @@ Use byte-preserving redirection, including on Windows. The digest covers
 the final newline. Verification checks the receipt and repeats the
 comparison with the same runner and native binary. It never writes.
 
+### Helper limits
+
+Use the trusted, single-process decoder and fake observers from this
+build. Each consumes one request through EOF. The runner reads at most
+4096 response bytes plus one byte to detect overflow. Standard error
+from the helper is discarded. After launch, the decoder has five seconds
+and each observer has ten seconds for input, output and process exit
+combined. The runner requires EOF and a zero exit status.
+
+On overflow, timeout or interruption the runner stops and waits for
+the child. It never repeats the action. An incomplete logical image or
+unexpected decoder response keys also stop processing. These failures
+exit with code 2 before saving the affected case. An attended run keeps
+earlier receipts. Keep the original runner for verification because its
+digest is part of the evidence.
+
 ### Input contract
 
 Supply one UTF-8 JSON object up to 32768 bytes. Its keys are `schema`

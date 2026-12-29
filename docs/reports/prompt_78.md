@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | d740438f8b49c390d583cc45081bac0da7a4bdb9 |
+| Revision | ca9869c813ff170056ab98ad00b3bc20c4279cf1 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,13 +12,66 @@
 
 ## Evidence
 
+### Bounded helper output
+
+Phase b, 2026-12-29. Focused checks cover the working changes over
+the revision above, synchronized at 03:39:09. Request
+`20261229-032802` matches its title and ten paths. Wrapper receipt
+`20261229-033740-native-15824` passed eight checks including 52 native
+tests on the preceding fixed-build edits over `d740438f` only. Wrapper
+checks and synchronization for this change are pending. The [ESP provider
+failure](#fixed-observation-builds) still keeps overall checks at FAIL.
+
+[D104](../decisions.md) applies one deadline per trusted helper in
+[hil.py](../../scripts/hil.py). The pipe worker reads into 4097 bytes.
+The last byte detects overflow even if the child never closes output.
+The caller enforces the deadline through exit and reaps a failed child
+before joining the worker. See [helper limits](../../examples/onewire-bench/README.md#helper-limits).
+The decoder must return the expected keys and a full logical image on
+success, even for a physical mismatch. No changes to the builds, inputs,
+receipt schemas or authorization. Retain the original runner per receipt.
+
+Rechecked the [source comparisons](#source-checks), sole prerequisite
+[39](prompt_39.md), [40](prompt_40.md), [15](prompt_15.md) and its three
+[decode handoffs](#offline-replay). The same 16 comparison paths, four
+MIT notices, 65 provider files and worksheet digest checked out. No
+local release tag at the pin. Reopened IEEE 1451.4-2004 internally
+with PyMuPDF 1.27.2.2 at the [frame import locators](#saved-frame-import)
+and 8.2.1. Corrections remain unverified. No new board, measurement,
+reader, template or independent fixture evidence.
+
+Windows, same Release provider build B and [tools](#focused-checks).
+Ran the [frame import build and CTest commands](#saved-frame-import)
+and the following tests.
+
+~~~sh
+python -B -W error::ResourceWarning tests/test_hil.py
+python -B -W error::ResourceWarning tests/test_bench_replay.py B/teds_bench_decode.exe
+python -B -W error::ResourceWarning tests/test_bench_attended.py B
+python -B -W error::ResourceWarning tests/check_bridge_vectors.py
+~~~
+
+- PASS 18/18 CTest including the fixed observers, region and reader
+  checks, route and optimized link tests. PASS 414 worksheet combinations,
+  limits and invalid cases.
+- PASS [CLI and helper tests](../../tests/test_hil.py) 11/11. Checked
+  passive dispatch, split output, exact limit, overflow without EOF,
+  timeout before and after EOF, interruption and child cleanup.
+- PASS [replay](../../tests/test_bench_replay.py) 22/22 and
+  [attended](../../tests/test_bench_attended.py) 39/39. Checked excess,
+  short and malformed decoder results, nonzero exit, stopped second
+  observation or decode, no retries, earlier receipt and summary verification.
+  No resource warnings. No target or distribution retest for this
+  checkout-only runner change. Remote CI deferred to promptset end.
+
 ### Fixed builds for attended simulations
 
 Phase b, 2026-12-29. Focused checks passed on working changes over
-the revision above, synchronized at 03:27:59. Wrapper receipt
+`d740438f8b49c390d583cc45081bac0da7a4bdb9`, synchronized at 03:27:59. Wrapper receipt
 `20261229-032647-native-44992` passed eight checks including 52 native
-tests on the previous sensor edits over `8d7e2346` only. Wrapper checks
-and synchronization for this change are pending. The [ESP provider
+tests on the previous sensor edits over `8d7e2346` only. See
+[bounded helper output](#bounded-helper-output) for the subsequent receipt.
+The [ESP provider
 failure](#fixed-observation-builds) keeps overall checks at FAIL.
 
 [D103](../decisions.md) applies the fixed host selections to
@@ -583,13 +636,26 @@ Documented recovery and repeated all three package checks. No outstanding
 review findings for this change. Windows execution only. No earlier
 physical evidence affected. Full c review and d acceptance remain open.
 
+Two independent parallel reviews over `ca9869c` checked process control
+and evidence. Reproduced an interrupt during timeout cleanup that left
+the worker waiting for the child, and a short logical image published
+as a mismatch. Finish interrupted termination before joining the worker.
+Validate response shape and extent before a negative verdict. Added
+regressions and reran the [focused checks](#bounded-helper-output).
+Two fresh parallel reviewers confirmed the repairs. Also interrupted
+the first kill or cleanup wait during a 1 MiB write, a stall at 4096
+bytes and a stall after EOF. In all six Windows probes one child was
+reaped, both pipes closed and the worker retired. Overflow consumed
+4097 bytes. POSIX reviewed by inspection only. No physical results
+affected. Full phase c review and d acceptance remain open.
+
 ## Next action
 
-Continue phase b offline. The fixed observer and decoder emit bounded
-responses, but [hil.py](../../scripts/hil.py) buffers subprocess output
-before checking the length. Enforce the limit during collection and
-rehearse excess output, stalled helpers and interruption. Preserve
-timeouts, no retries, prior receipts and passive planning.
+Continue phase b offline. The [fixed observer stream](../../tests/test_bench_observation.cpp)
+always constructs the fault-free owner. Exercise the existing disconnect,
+replacement and failed return scenarios through the fixed observer and
+attended runner together. Keep injection test-only. Check release, no
+frame, no retry and prior receipts through the CLI.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.
