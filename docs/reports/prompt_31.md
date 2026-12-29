@@ -3,18 +3,45 @@
 | Field | Value |
 | --- | --- |
 | Stage | 31 |
-| Status | PARTIAL |
-| Revision | 6324f2b63b31b4c5d98cee977bbeb07fbe2a37ab |
+| Status | COMPLETE |
+| Revision | 31c21dce0fc914ccab31f5a1d8979f220d4c2fc0 |
 | Outputs | `extensions-user-data` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase d acceptance
+
+On 2026-12-29 the wrapper verified main and origin/main at `31c21dce`.
+Clean local acceptance receipt `20261229-150245-acceptance-52408`
+passed all nine checks on that revision. The earlier native receipt
+`20261229-150121-native-61596` covered working changes over `6324f2b6`.
+The accepted scope is the internal `extensions-user-data` mechanism
+with the test definitions below.
+
+- Release configure and build passed with Ninja, MinGW g++ 15.1.0,
+  C++17 and the workflow warning flags. CTest passed 61 of 61 tests,
+  including `teds_extensions`, `teds_runtime_binding`, `teds_mixed_audit`
+  and `teds_consumers`. The offline example, Git whitespace, prompt
+  eligibility, repository checker, 822 prompt regression checks and
+  repository regressions passed.
+- Rechecked the authorized base edition, imprint and locators below
+  with PyMuPDF 1.27.2.2. Reproduced the four sums and digests, twelve
+  worksheet images, 809 cuts and 96 tail limits with Python 3.12.10.
+  The Template 30 source and fixture still match `f019370f`.
+- Compared the joined 81-bit image with separate field packing and
+  the two worksheet slices. Both gave `febf67730700408e7ce701`.
+  The committed caller passed all shorter limits, all ten work stops,
+  the ordinary-owner refusals and the return to owner 1234 at bit 63.
+  Linked the phase c export caller and `RawFile.cpp` against the
+  accepted Release library. All 20 exports matched the original bytes
+  and SHA-256 digests, including the guard bits.
+
 ### Phase b, 2026-12-29
 
 The wrapper confirmed main and origin/main at `b55c4ab5` after input
-preparation. PASS covers the focused checks below on the working changes
+preparation. Phase b covered the focused checks below on the working changes
 over that revision. The earlier 60-test receipt at `819d7610` excludes them.
 
 Consumed [audit-mixed-mode-core](prompt_14.md#schema-and-runtime-verdict)
@@ -121,8 +148,8 @@ selected 31 with 29 still awaiting D067 evidence.
 On 2026-12-29 main and origin/main both resolved to `6324f2b6`.
 Native receipt `20261229-120951-native-55516` passed 61 tests,
 including `teds_extensions`, on the working changes over `b55c4ab5`.
-It predates these repairs. PASS here covers focused checks on the
-working diff over `6324f2b6`. Clean acceptance remains open.
+It predates these repairs. The phase c checks covered the working
+diff over `6324f2b6`.
 
 Two concurrent read-only reviews covered `b55c4ab5..6324f2b6`.
 
@@ -168,16 +195,26 @@ references in [76](prompt_76.md) and [14](prompt_14.md). All 407
 claims validated. The [stage 4](prompt_4.md) test digest still
 matches. Its `check_inventories` passed on a disposable copy.
 `python scripts/check_repository.py`, `git diff --check` and
-`python scripts/check_promptset.py --next` passed. Stage 31 remains
-the next candidate.
+`python scripts/check_promptset.py --next` passed. The checker kept
+stage 31 eligible for acceptance.
+
+### Acceptance review
+
+Two fresh concurrent read-only reviews checked `31c21dce`. One verified
+the source boundaries, joined image and stop positions. The other
+traced the selector and descriptor paths, failure publication and
+validation controls against the receipt and CTest log. Neither found
+a discrepancy. Reread [prompt 31](../prompts/31_extensions-user-data.md)
+against the integrated changes and rechecked the pinned comparisons.
+The [local audit](prompt_67.md) remains open for the expanded scope.
 
 ## Next action
 
-Phase d must verify the wrapper commit and sync and obtain a passing
-local acceptance receipt on the committed repairs before closure.
+Stage 33 owns lossless editing and must retest unknown sections
+and user tails. Stage 34 reviews the integrated codec.
 Production definitions are blocked pending a specific permitted
 `tdl-files` source, applicable authority and assignment, reviewed
 association and revision, and independent images for each branch.
-Recheck the registry before enabling one. Stage 33 owns lossless edits.
+Recheck the registry before enabling one.
 Remote CI is deferred to promptset end. No target, hardware, editor
 exchange or release evidence.
