@@ -413,6 +413,15 @@ if(TEDS_BUILD_TESTS)
         target_include_directories(teds_sizing_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(teds_sizing_tests PRIVATE TEDS::teds)
         add_test(NAME teds_record_sizing COMMAND teds_sizing_tests)
+        set(edit_vectors "${CMAKE_CURRENT_BINARY_DIR}/edit_vectors.inc")
+        add_custom_command(OUTPUT "${edit_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/edit_vectors.py"
+                    "${edit_vectors}"
+            DEPENDS tests/edit_vectors.py tests/fixtures/record-edit-v1.json VERBATIM)
+        add_executable(teds_edit_tests tests/test_edit.cpp "${edit_vectors}")
+        target_include_directories(teds_edit_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_edit_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_record_editor COMMAND teds_edit_tests)
         add_test(NAME teds_basic_vectors COMMAND "${Python3_EXECUTABLE}" -B
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_basic_vectors.py")
         add_test(NAME teds_tdl COMMAND "${Python3_EXECUTABLE}" -B

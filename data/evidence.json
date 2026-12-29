@@ -10225,7 +10225,7 @@
         "test": "tests/test_descriptor.cpp",
         "fixture": "tests/test_descriptor.cpp"
       },
-      "review_sha256": "b55c1e4b43c3ace546767e4687445ddf72cba75e2f462c2af1a174a40b487e1b"
+      "review_sha256": "ca059f4981525e24825e412030a1fbce6a233ef5459e00eccf1b4ee969799d0e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10335,7 +10335,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "718e62d5055d99aaf106b3494d80df4d5b2d5aa50747573ce4c60edbaaed4b92"
+      "review_sha256": "dad9868bc17d767d31fa019928433e7c9d1880a5c0032765c59cd1989fdddc01"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10362,7 +10362,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "bfc86dad6f558e7df293860660e118c76fc1775c1fa06857b9c12147f8620c15"
+      "review_sha256": "0210ffe764e48618f1eec57813b5a4b943ff80c79608eb7ed9e5ccabf02d24bf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10389,7 +10389,7 @@
         "test": "tests/test_extensions.cpp",
         "fixture": "tests/fixtures/extensions-user-data-v1.json"
       },
-      "review_sha256": "0665b4457e07d21e3f30a130629e3e9734dc83294874b288f78f25ea5d1e03c3"
+      "review_sha256": "a4db47eaba11c2c56f35aa122d03ac8be8f5840795ec0b120f09645570236f8a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10416,7 +10416,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "7bb034339d47c352b85acc7f109dd1f5cbb2776e102d0c5d7f0d2d13282b12bf"
+      "review_sha256": "d118f36f7681027d2d7e247767ea83c9e0d4133bacaad4a25cdbf8758c11960f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10443,7 +10443,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "09abf65f6eb2fe0368bbacc1e3c4941fc48c965b7ff76ba78f262b23f1139a55"
+      "review_sha256": "def58a171b4311a74eceb73824235976b9c9f54063595414dc36fb76146da783"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10470,7 +10470,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "8bd41cc2395d3d5820a957aa8a3737b65ec9ead638649dc599c9c3f4a5357c3f"
+      "review_sha256": "db3a5dd59529c9cfdd765033bf4d9528a90732b642b41d9cc0b3e81276cbc873"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10497,7 +10497,88 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/first-sensors-v1.json"
       },
-      "review_sha256": "6c84e86fb6dc28f40fd2877ffe892bf80c0f81c75d3313d9326553576bc61f2a"
+      "review_sha256": "7d7390af4f0ddb27193fcc8f9d32705e760b0eedbfa5f25d5e71f2d8e0e936f9"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "editor",
+      "direction": "decode-encode",
+      "feature": "lossless-record-editor",
+      "branch": "precision-0",
+      "coverage": "lossless-record-editor",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1, 6.5 Figure 7, 7.2-7.4, Tables 6, 9, A.10 and A.22, A.5 pp. 215-223",
+      "interpretation": "Require an explicit grant for one stored occurrence. Retain all other codes and positions and validate the complete record again. Offline only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record edit worksheet v1",
+        "input": "278-bit full bridge in N. Change location to 613. Repeat in the second bridge and beside an empty retained table.",
+        "expected": "Only bits in [264,275) or [475,486) may change. Preserve Basic space, unused interval, empty count, short tail and backing padding.",
+        "negative": "Refuse read-only fields, unknown sections, moved fields, a broken synthetic dependency and valid but unchanged substitutes.",
+        "revision": "c75848ce5fb9303948db70ad78fbdd8a2442e1b2",
+        "permission": "MIT",
+        "test": "tests/test_edit.cpp",
+        "fixture": "tests/fixtures/record-edit-v1.json"
+      },
+      "review_sha256": "15465c6f509015bf169a9ce6f64126a46cd81e090911cf6a3a95ccc2d015bba4"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "editor",
+      "direction": "decode-encode",
+      "feature": "lossless-record-editor",
+      "branch": "precision-1",
+      "coverage": "lossless-record-editor",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1, 6.5 Figure 7, 7.2-7.4, Tables 6, 9, A.10 and A.22, A.5 pp. 215-223",
+      "interpretation": "Require an explicit grant for one stored occurrence. Retain all other codes and positions and validate the complete record again. Offline only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record edit worksheet v1",
+        "input": "318-bit full bridge in N. Request upper output 2000040 in units of 1e-9 V/V.",
+        "expected": "Code 342002 at [165,184), signed error +10 in descriptor units. Preserve the user text, fragment and backing padding.",
+        "negative": "Reject absent or mismatched rounding approval, a Usr grant and a changed fragment.",
+        "revision": "c75848ce5fb9303948db70ad78fbdd8a2442e1b2",
+        "permission": "MIT",
+        "test": "tests/test_edit.cpp",
+        "fixture": "tests/fixtures/record-edit-v1.json"
+      },
+      "review_sha256": "6c6f8b0e471e7bf3ddf59262e957d70f3db1c501d0788b668651312fd68208ee"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "editor",
+      "direction": "decode-encode",
+      "feature": "lossless-record-editor",
+      "branch": "precision-2",
+      "coverage": "lossless-record-editor",
+      "source": "IEEE1451-4",
+      "locator": "5.1.1, 6.5 Figure 7, 7.2-7.4, Tables 6, 9, A.10 and A.22, A.5 pp. 215-223",
+      "interpretation": "Require an explicit grant for one stored occurrence. Retain all other codes and positions and validate the complete record again. Offline only.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent record edit worksheet v1",
+        "input": "320-bit full bridge in N. Change the middle calibration initial from B to Z.",
+        "expected": "Only [284,289) may change. Keep the two neighboring initials and the signed zero endpoint.",
+        "negative": "Reject a one-bit shortage even when all backing bytes fit.",
+        "revision": "c75848ce5fb9303948db70ad78fbdd8a2442e1b2",
+        "permission": "MIT",
+        "test": "tests/test_edit.cpp",
+        "fixture": "tests/fixtures/record-edit-v1.json"
+      },
+      "review_sha256": "5a040e083628a5d975f9744ab2c0ea543eb2e4c6e64fb5ad42f3b0334eb8693d"
     },
     {
       "edition": "Ieee1451_4_2004",

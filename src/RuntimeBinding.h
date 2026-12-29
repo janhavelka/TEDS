@@ -120,11 +120,13 @@ struct Plan {
 [[nodiscard]] CodecResult encodePaged(Write input, descriptor::Workspace workspace, Storage storage,
                                       Buffer scratch, Buffer memory) noexcept;
 
-// Page writer staging. Protect the entire destination against overlap even
-// during measurement (empty scratch). With scratch, include all fill bits.
+// Page and edit staging. Only the editor supplies retainedBasic, the
+// validated original whose ordinary Basic must exactly match input.basic.
+// Protect the destination even during measurement (empty scratch).
+// With scratch, include all fill bits.
 [[nodiscard]] selectors::Extent stage(Write input, descriptor::Workspace workspace,
                                       Buffer scratch, Buffer protectedOutput,
-                                      std::size_t limit) noexcept;
+                                      std::size_t limit, Bits retainedBasic = {}) noexcept;
 
 [[nodiscard]] CodecResult encode(Edition edition, descriptor::Catalogue table, BasicRaw basic,
                                  descriptor::Span<const selectors::Request> requests,

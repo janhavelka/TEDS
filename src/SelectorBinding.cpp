@@ -10,11 +10,14 @@ constexpr auto supported = Edition::Ieee1451_4_2004;
 constexpr auto absent = CodecResult::absent;
 constexpr unsigned asciiBits = 7;
 
-bool associated(Rules rules, BasicRaw basic) noexcept {
-    const auto* a = rules.userBasic;
+bool matches(const BasicRaw* a, BasicRaw basic) noexcept {
     return a && a->manufacturerId == basic.manufacturerId && a->modelNumber == basic.modelNumber &&
            a->versionLetterCode == basic.versionLetterCode && a->versionNumber == basic.versionNumber &&
            a->serialNumber == basic.serialNumber;
+}
+
+bool associated(Rules rules, BasicRaw basic) noexcept {
+    return matches(rules.userBasic, basic);
 }
 
 unsigned idWidth(Rules rules, unsigned selector, std::uint16_t owner) noexcept {
@@ -349,7 +352,7 @@ CodecResult decode(Edition edition, Bits input, sections::Limits limits,
 
 Extent stage(Edition edition, BasicRaw basic, descriptor::Span<const Request> requests,
              descriptor::Span<const std::uint32_t> text, sections::Limits limits,
-             Rules rules, Buffer scratch, std::size_t validBits) noexcept {
+             Rules rules, Buffer scratch, std::size_t validBits, Bits retainedBasic) noexcept {
     if (edition != supported) return {{Status::UnsupportedEdition}};
     if ((requests.size && !requests.data) || (text.size && !text.data))
         return {{Status::InvalidArgument}};
@@ -363,7 +366,17 @@ Extent stage(Edition edition, BasicRaw basic, descriptor::Span<const Request> re
     if (!associated(rules, basic)) rules.userWidth = 0;
     Writer writer{scratch, validBits, limits};
     CodecResult result{};
-    if (rules.userStart) {
+    if (retainedBasic.bytes.data || retainedBasic.bytes.size || retainedBasic.validBits) {
+        if (rules.userStart || !scratch.data ||
+            !disjoint(scratch, retainedBasic.bytes.data, retainedBasic.bytes.size))
+            return {{Status::InvalidArgument}};
+        BasicIdentity original{};
+        result = decodeBasicIdentity(edition, retainedBasic, original);
+        if (result.status != Status::Ok) return {result};
+        if (!matches(&original.raw, basic)) return {{Status::InvalidArgument}};
+        result = encodeBasicRaw(edition, original.raw, scratch);
+        if (result.status != Status::Ok) return {result};
+    } else if (rules.userStart) {
         if (!rules.userWidth) return {{Status::UnsupportedContent, detail::selectorBits, 1}};
         writer.position = writer.index = 0;
     } else {

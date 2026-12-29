@@ -78,6 +78,8 @@ struct Request {
 // characters. In that mode the body callback must measure without emission.
 // With scratch, stage the entire capacity, including zero fill. Return the
 // minimum through the last requested character in both modes on success.
+// For an edit only, retain all ordinary Basic codes from the matching image.
+// Supply initialized disjoint scratch. Fresh writes still require A-Z.
 struct Extent {
     CodecResult result;
     std::size_t bits{};
@@ -86,7 +88,7 @@ struct Extent {
                            descriptor::Span<const Request> requests,
                            descriptor::Span<const std::uint32_t> text,
                            sections::Limits limits, Rules rules, Buffer scratch,
-                           std::size_t validBits) noexcept;
+                           std::size_t validBits, Bits retainedBasic = {}) noexcept;
 
 // Supply readable requests and ASCII codes. Initialized scratch and output
 // cover validBits in scratch and [offset, offset + validBits) in output.

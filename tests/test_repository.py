@@ -565,6 +565,14 @@ def check_inventories(base):
         change(high, "branch", "precision-3", "wrong sizing inputs")
         sized = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == sizing)
         change(sized, "implementation", bound["implementation"], "wrong sizing inputs")
+        editor = "lossless-record-editor"
+        edit = fixtures(editor, "precision-1")[0]
+        change(edit["vector"], "fixture", high["vector"]["fixture"], "wrong editor inputs")
+        change(edit["vector"], "kind", "self-roundtrip", "wrong editor inputs")
+        change(edit, "direction", "decode", "wrong editor inputs")
+        change(edit, "branch", "precision-3", "wrong editor inputs")
+        edited = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == editor)
+        change(edited, "implementation", sized["implementation"], "wrong editor inputs")
         check_evidence(base, docs, proofs)
         code = base / "src/BitStream.cpp"
         original_code = code.read_bytes()
@@ -576,13 +584,13 @@ def check_inventories(base):
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
                 ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4",
-                                           selector, runtime, extensions, sizing}),
-                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, runtime, extensions, sizing}),
-                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, runtime, extensions, sizing}),
-                ("src/SelectorBinding.cpp", {selector, runtime, extensions, sizing}),
-                ("src/Descriptor.cpp", {"descriptor-runtime", runtime, extensions, sizing}),
-                ("src/Descriptor.h", {"descriptor-runtime", selector, runtime, extensions, sizing}),
-                ("src/RuntimeBinding.h", {runtime, extensions, sizing}),
+                                           selector, runtime, extensions, sizing, editor}),
+                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, runtime, extensions, sizing, editor}),
+                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, runtime, extensions, sizing, editor}),
+                ("src/SelectorBinding.cpp", {selector, runtime, extensions, sizing, editor}),
+                ("src/Descriptor.cpp", {"descriptor-runtime", runtime, extensions, sizing, editor}),
+                ("src/Descriptor.h", {"descriptor-runtime", selector, runtime, extensions, sizing, editor}),
+                ("src/RuntimeBinding.h", {runtime, extensions, sizing, editor}),
                 ("src/Voltage30.cpp", {extensions, sizing}),
                 ("tests/extension_vectors.py", {extensions, sizing}),
                 ("tests/test_extensions.cpp", {extensions}),
@@ -594,6 +602,13 @@ def check_inventories(base):
                 ("tests/fixtures/first-sensors-v1.json", {sizing}),
                 ("docs/reports/inputs/record-sizing-v1.md", {sizing}),
                 ("src/RecordStorage.cpp", {sizing}),
+                ("src/DescriptorChecks.h", {"descriptor-runtime", runtime, extensions, sizing, editor}),
+                ("src/RecordEditor.cpp", {editor}),
+                ("src/RecordEditor.h", {editor}),
+                ("tests/test_edit.cpp", {editor}),
+                ("tests/edit_vectors.py", {editor}),
+                ("tests/fixtures/record-edit-v1.json", {editor}),
+                ("docs/reports/inputs/record-edit-v1.md", {editor}),
                 ("docs/reports/inputs/extensions-user-data-v1.md", {extensions}),
                 ("tests/runtime_vectors.py", {runtime}),
                 ("tests/test_runtime_binding.cpp", {runtime}),
@@ -603,7 +618,7 @@ def check_inventories(base):
                 ("tests/fixtures/selector-binding-v1.json", {selector, runtime}),
                 ("tests/scalar_vectors.py", {"scalar-binding-1451-4"}),
                 ("tests/fixtures/scalar-binding-v1.json", {"scalar-binding-1451-4"}),
-                ("src/BasicLayout.h", {runtime, selector, extensions, sizing, "basic-identity-1451-4",
+                ("src/BasicLayout.h", {runtime, selector, extensions, sizing, editor, "basic-identity-1451-4",
                                        "basic-raw-1451-4", "bit-limited-prefix",
                                        "1451-4-2004-prefix", "host-inspector", "raw-projection", "port-snapshot"}),
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),

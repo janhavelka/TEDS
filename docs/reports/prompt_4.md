@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "1a0348e479f7c64d72136850029e19b3996e42455036ca89da72190b3c09ea58"
+      "sha256": "8731c92c319b5acc26c39f10122e0fd217e294fc611f13f6dd237b3e170583e8"
     }
   },
   "exclusions": [],
@@ -198,6 +198,10 @@ On 2026-12-29 [stage 32](prompt_32.md) reran `check_inventories`
 and `check_sensor_budgets` in a disposable copy. The digest includes
 the new sizing branches, checks on their shared inputs and 32 negative
 cases for the four labelled rows. The original verdict stands.
+
+On 2026-12-30 [stage 33](prompt_33.md) reran `check_inventories` on a disposable
+copy. The updated regression digest includes the three editor branches
+and checks on shared inputs. The original verdict stands.
 
 ### Subjects
 

@@ -524,6 +524,7 @@ def review_digests(root, docs, handoffs):
                         and item.get("evidence") == "docs/reports/inputs/runtime-binding-v1.md"
                         and item["status"] == "implemented_primitive"
                         and item["implementation"] == ["src/RuntimeBinding.h", "src/Descriptor.cpp",
+                            "src/DescriptorChecks.h",
                             "src/Descriptor.h", "src/SelectorBinding.cpp", "src/SelectorBinding.h",
                             "src/Sections.cpp", "src/Sections.h", "src/ScalarBinding.cpp",
                             "src/ScalarBinding.h", "src/Scalar.cpp", "src/Scalar.h", "src/BitStream.cpp",
@@ -570,6 +571,22 @@ def review_digests(root, docs, handoffs):
                              "fixtures/first-sensors-v1.json", "fixtures/bridge-33-v1.json",
                              "fixtures/current-loop-31-v1.json", "fixtures/voltage-30-v1.json"):
                     pin("tests/" + name, ("tests/",))
+            elif cid == "lossless-record-editor":
+                require(status == "regression" and role == "editor" and direction == "decode-encode"
+                        and feature == cid and vector["kind"] == "synthetic"
+                        and {row[-1] for row in groups[cid]} == {"precision-0", "precision-1", "precision-2"}
+                        and vector["test"] == item["test"] == "tests/test_edit.cpp"
+                        and vector["fixture"] == "tests/fixtures/record-edit-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/record-edit-v1.md"
+                        and item["status"] == "implemented_primitive"
+                        and item["implementation"] == coverage["runtime-binding-1451-4"]["implementation"]
+                        + ["src/RecordEditor.cpp", "src/RecordEditor.h", "src/SensorFields.h",
+                           "src/SensorRecord.h", "src/Bridge33.cpp", "src/Bridge33.h",
+                           "include/TEDS/Bridge33.h", "src/Calibration40.cpp", "src/Calibration40.h",
+                           "src/CalibrationStorage.h", "include/TEDS/Calibration40.h"],
+                        f"wrong editor inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+                pin("tests/edit_vectors.py", ("tests/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

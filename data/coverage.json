@@ -75,6 +75,7 @@
       "test": "tests/test_descriptor.cpp",
       "implementation": [
         "src/Descriptor.cpp",
+        "src/DescriptorChecks.h",
         "src/Descriptor.h",
         "src/Sections.cpp",
         "src/Sections.h",
@@ -93,6 +94,7 @@
       "implementation": [
         "src/RuntimeBinding.h",
         "src/Descriptor.cpp",
+        "src/DescriptorChecks.h",
         "src/Descriptor.h",
         "src/SelectorBinding.cpp",
         "src/SelectorBinding.h",
@@ -119,6 +121,7 @@
       "implementation": [
         "src/RuntimeBinding.h",
         "src/Descriptor.cpp",
+        "src/DescriptorChecks.h",
         "src/Descriptor.h",
         "src/SelectorBinding.cpp",
         "src/SelectorBinding.h",
@@ -150,6 +153,7 @@
       "implementation": [
         "src/RuntimeBinding.h",
         "src/Descriptor.cpp",
+        "src/DescriptorChecks.h",
         "src/Descriptor.h",
         "src/SelectorBinding.cpp",
         "src/SelectorBinding.h",
@@ -180,6 +184,44 @@
         "src/Voltage30.cpp",
         "src/Voltage30.h",
         "include/TEDS/Voltage30.h"
+      ]
+    },
+    {
+      "id": "lossless-record-editor",
+      "status": "implemented_primitive",
+      "test": "tests/test_edit.cpp",
+      "evidence": "docs/reports/inputs/record-edit-v1.md",
+      "implementation": [
+        "src/RuntimeBinding.h",
+        "src/Descriptor.cpp",
+        "src/DescriptorChecks.h",
+        "src/Descriptor.h",
+        "src/SelectorBinding.cpp",
+        "src/SelectorBinding.h",
+        "src/Sections.cpp",
+        "src/Sections.h",
+        "src/ScalarBinding.cpp",
+        "src/ScalarBinding.h",
+        "src/Scalar.cpp",
+        "src/Scalar.h",
+        "src/BitStream.cpp",
+        "src/BasicIdentity.cpp",
+        "src/BasicTEDS.cpp",
+        "include/TEDS/BasicTEDS.h",
+        "include/TEDS/BitStream.h",
+        "include/TEDS/Image.h",
+        "include/TEDS/Status.h",
+        "src/RecordEditor.cpp",
+        "src/RecordEditor.h",
+        "src/SensorFields.h",
+        "src/SensorRecord.h",
+        "src/Bridge33.cpp",
+        "src/Bridge33.h",
+        "include/TEDS/Bridge33.h",
+        "src/Calibration40.cpp",
+        "src/Calibration40.h",
+        "src/CalibrationStorage.h",
+        "include/TEDS/Calibration40.h"
       ]
     },
     {

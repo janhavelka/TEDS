@@ -130,6 +130,13 @@ symbolic links where available.
 
 ## Bound runtime
 
+Run `ctest --test-dir build -C Release -R "^teds_record_editor$" --output-on-failure --no-tests=error`
+for the [editor caller](test_edit.cpp). The [generator](edit_vectors.py)
+checks the digest and emits literal bytes and masks from the
+[worksheet](fixtures/record-edit-v1.json). Its [derivation](../docs/reports/inputs/record-edit-v1.md)
+separates the three bridge precisions, retained empty table and synthetic
+array, dependency and relocation cases. No external editor was used.
+
 Run `ctest --test-dir build -C Release -R "^teds_record_sizing$" --output-on-failure --no-tests=error`
 for the [sizing caller](test_sizing.cpp). The [generator](sizing_vectors.py)
 checks the [worksheet](fixtures/record-sizing-v1.json), reconstructs

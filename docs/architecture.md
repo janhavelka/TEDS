@@ -416,6 +416,62 @@ The page writer has a separate archive member. The raw page helpers,
 logical traversal and public prefix reader retain their link boundaries.
 The optional adapter supplies available mapped bits on a device.
 
+### Lossless record editing
+
+Use the internal [RecordEditor](../src/RecordEditor.h) with immutable
+logical bytes. For a direct copy call `editor::exportOriginal` with
+edition, `Bits`, destination and result. This copies every backing byte,
+even for an unknown format or truncated section. The bit count must
+fit the backing. Pass the exact captured range, excluding unrelated
+buffer capacity. The returned width is zero.
+
+For a change use `editor::edit` with an ordinary 2004 `runtime::Record`.
+Select one stored occurrence from a complete decode. For example, with
+the [bridge definition](../src/Bridge33.h) in the first catalogue slot,
+the first template's location is field 115 in revision 3. After the
+owner grants this specific change the call looks like this.
+
+~~~cpp
+const editor::Change change{record.table.data, 0,
+    {115, descriptor::Request::Unsigned, 613}, descriptor::Role::Usr};
+editor::Result result{};
+const auto outcome = editor::edit(record, change, scratch, destination, result);
+~~~
+
+The [tested caller](../tests/test_edit.cpp) supplies the buffers and
+other cases. Select by catalogue entry, template occurrence, local field
+ID and every path step from root to leaf. Each step names the directive
+and selected raw code or zero-based iteration. Tags can repeat even
+within a section. Only writable Cal and Usr fields with a matching
+explicit grant qualify. Table 6 in 7.4.4 describes access roles.
+The owner supplies authority and any bounded cross-section rule through
+`Checks::validate`. Omit that rule only for independent sections.
+Keep callbacks synchronous and inputs immutable. No physical permission,
+identity assurance or calibration decision follows.
+
+Use descriptor units. At bridge precision 1 the request 0.002000040 V/V
+is 2000040 nano V/V. Approve rounding explicitly with code 342002.
+The result reports +10 in those units. An unapproved loss fails with
+`Reason::Precision`. Use the same scalar preparation for a preview.
+The editor refuses raw replacement, branch or count changes, opaque
+sections and user slices. Basic and user text are retained only.
+
+Size both sets of slots with `runtime::measure`. Reserve one header and
+body per template, one value per stored occurrence (the measured field
+count suffices), descriptor workspace and staging for every backing byte.
+Supply separate destination bytes and a logical capacity in bits.
+Keep all writable storage disjoint from inputs and each other. On failure
+read the returned reason and `CodecResult`, discard scratch and ignore
+any prior result. Cancellation is polled before decode and before commit.
+
+The editor stages at the original bit limit, checks the closure position,
+restores the original tail and decodes the complete candidate again.
+It compares sections, paths, offsets, widths, raw codes and every bit
+outside the grant through the final backing byte. Success borrows the
+original and destination separately and reports the authorized half-open
+range `[offset, offset + width)` in logical bits for maintenance planning.
+Retain both images unchanged through review. No page mapping is required.
+
 ### Extension definitions
 
 For manufacturer, user or later registered definitions supply

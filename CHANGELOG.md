@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added an [internal offline editor](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#lossless-record-editing)
+for a single stored occurrence in a complete IEEE 1451.4-2004 record.
+Local tests cover all three bridge precisions, retained raw codes, user
+tails and padding. Physical updates and editor exchange remain separate.
+
 Added [exact record sizing](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#exact-record-sizing)
 for selected IEEE 1451.4-2004 records. The internal writer checks logical
 bit windows and complete ordinary page images, including user text and

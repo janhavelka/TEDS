@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "RuntimeBinding.h"
+#include "DescriptorChecks.h"
 #include "BasicLayout.h"
 #include <cstring>
 
@@ -15,40 +15,6 @@ constexpr CodecResult ok{Status::Ok};
 bool same(Key a, Key b) noexcept {
     return a.edition == b.edition && a.owner == b.owner && a.id == b.id;
 }
-
-// Reject impossible spans before computing endpoints. As with Bytes, the
-// caller supplies actual objects of the stated size on a flat address space.
-struct Range {
-    std::uintptr_t start{}, end{};
-    template<class T> Range(T* p, std::size_t n) noexcept
-        : start(reinterpret_cast<std::uintptr_t>(p)) {
-        if (n && (!p || n > (UINTPTR_MAX - start) / sizeof(T))) {
-            start = 1; // invalid
-        } else end = start + n * sizeof(T);
-    }
-    template<class S> Range(S span) noexcept : Range(span.data, span.size) {}
-    bool overlaps(Range other) const noexcept {
-        return start != end && other.start != other.end && start < other.end && other.start < end;
-    }
-};
-struct Writes {
-    Span<const Range> ranges;
-    bool valid() const noexcept {
-        for (std::size_t i = 0; i < ranges.size; ++i) {
-            const auto r = ranges.data[i];
-            if (r.start > r.end) return false;
-            for (std::size_t j = 0; j < i; ++j)
-                if (r.overlaps(ranges.data[j])) return false;
-        }
-        return true;
-    }
-    bool allows(Range input) const noexcept {
-        if (input.start > input.end) return false;
-        for (std::size_t i = 0; i < ranges.size; ++i)
-            if (input.overlaps(ranges.data[i])) return false;
-        return true;
-    }
-};
 
 std::uint64_t mask(unsigned width) noexcept {
     return UINT64_MAX >> (64u - width);
@@ -209,6 +175,8 @@ bool validationField(const Descriptor& d, std::size_t id) noexcept {
     return false;
 }
 
+} // namespace
+
 CodecResult validateBound(Catalogue table, Writes writes, runtime::Extensions ext) noexcept {
     const auto checked = validate(table, writes, true);
     if (checked.status != Status::Ok) return checked;
@@ -267,6 +235,7 @@ Status prepareBound(binding::Field type, const Value& value, std::size_t entries
     return binding::prepare(Edition::Ieee1451_4_2004, type, {op, value.raw, value.real}, result, entries);
 }
 
+namespace {
 Status prepare(scalar::Field type, const Value& value, scalar::Scalar& result) noexcept {
     auto raw = value.raw;
     switch (value.request) {
@@ -817,13 +786,13 @@ CodecResult decode(Record record, descriptor::Workspace workspace, descriptor::S
 
 namespace {
 CodecResult checkWrite(const Write& input, descriptor::Workspace workspace,
-                       Buffer scratch, Buffer output) noexcept {
+                       Buffer scratch, Buffer output, Bytes retained = {}) noexcept {
     const auto& [edition, table, basic, requests, bodies, text, limits, extensions] = input;
     if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     const descriptor::Range ranges[]{workspace.scratch, scratch, output};
     const descriptor::Writes writes{{ranges, 3}};
     if (bodies.size != requests.size || !writes.allows(requests) || !writes.allows(bodies) ||
-        !writes.allows(text)) return {Status::InvalidArgument};
+        !writes.allows(text) || !writes.allows(retained)) return {Status::InvalidArgument};
     const auto checked = descriptor::validateBound(table, writes, extensions);
     if (checked.status != Status::Ok) return checked;
     // At most one list per dispatch can be visited. Let framing report the
@@ -835,12 +804,12 @@ CodecResult checkWrite(const Write& input, descriptor::Workspace workspace,
 } // namespace
 
 selectors::Extent stage(Write input, descriptor::Workspace workspace, Buffer scratch,
-                        Buffer protectedOutput, std::size_t limit) noexcept {
-    const auto checked = checkWrite(input, workspace, scratch, protectedOutput);
+                        Buffer protectedOutput, std::size_t limit, Bits retainedBasic) noexcept {
+    const auto checked = checkWrite(input, workspace, scratch, protectedOutput, retainedBasic.bytes);
     if (checked.status != Status::Ok) return {checked};
     descriptor::Bound writer{input.table, {workspace}, input.bodies, input.extensions};
     return selectors::stage(input.edition, input.basic, input.requests, input.text,
-                            input.limits, writer.rules(), scratch, limit);
+                            input.limits, writer.rules(), scratch, limit, retainedBasic);
 }
 
 selectors::Extent measureWrite(Write input, descriptor::Workspace workspace,
