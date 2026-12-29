@@ -735,7 +735,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b49c77c3555462ee42a4eb46079e3799b11df2d9dbf893e8636deb1e2062d972"
+      "review_sha256": "63dfc2e07b2876b280878c402cd5604b703a615d69e459f39bd259e933ed22f7"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -752,7 +752,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "2e6e2f01097bc0a3e7c7b4796aec06c9aa3f6a56af69a16407ae1f9092ccaa13"
+      "review_sha256": "a66ff1a6f2d29de5f40f75524c4de674bb40f469c4974390eb202ddfde4b5193"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -763,13 +763,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.6 and A.5 listings",
-      "interpretation": "The fixed body has independent vectors. Complete caller integration and independent review before publishing the capacitive microphone handoff.",
+      "interpretation": "The fixed body has independent vectors. Typed calls cover the fixed capacitive layout. Review and acceptance remain pending before member handoff.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "3cc2b790b992d0630771ba1f80e87d7e8a7d4ab405ee02546b2085f34a57764d"
+      "review_sha256": "b95edd8204c97ea7f34d6a9387f88068461d3f340b68a2178dc2a959ab4ac047"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10647,15 +10647,15 @@
       "vector": {
         "kind": "build",
         "producer": "TEDS checkout build contract",
-        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, thirteen sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
-        "expected": "Twenty-three independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
+        "input": "Dirty checkout and host archive with four provider modes, logical projection, region, sixteen sensor and three calibration selections and a standalone receiver. With the reviewed driver, add installed reader, core from the same prefix and driver alone.",
+        "expected": "Twenty-six independent clients plus three when the driver is supplied. Only the reader combines both libraries. The receiver needs neither.",
         "negative": "Reject unexpected headers, changed bytes, incompatible versions, unselected code and missing, mismatched or modified reader providers.",
         "revision": "9a9e21c2dde4b3ccdb90ecc16e503e0cb584acca",
         "permission": "MIT",
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "3a3a5de937cc113d6f4f7b18f211fe1e47ba4d858058bd54ff64fed0273419c1"
+      "review_sha256": "4d9b1f48cf6b8c0e5dab79c4f550a456c0d80a89cd635a1b560cf7b1d2e60eca"
     },
     {
       "edition": "project",

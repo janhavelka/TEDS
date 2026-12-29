@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 29 |
 | Status | PARTIAL |
-| Revision | 6e17c1e8ef836f286fe7b3ff027608de96330d76 |
+| Revision | 39ee23294dbafc291229f7131c86226c5ae8d292 |
 | Outputs | `acoustic-27-29` |
 | Checks | NOT RUN |
 | Classes | source-review, host-test |
@@ -106,12 +106,69 @@ is malformed at 74. No calculated extent permits skipping a dispute.
   All 405 evidence claims validated. In a disposable source copy
   with additions, `python -B scripts/check_repository.py` passed.
 
+### Typed records
+
+The wrapper verified main equal to origin/main at `39ee2329` on
+2026-12-29. The title and 24 paths match request `20261229-080705`.
+Native receipt `20261229-082350-native-67780` passed 8/8 with 57 Release
+tests on the body edits over `6e17c1e8`. The following focused checks
+cover working changes over `39ee2329`. The stage 14 binding and test
+still match `f019370f`. Rechecked the base edition and source locators
+above. Corrections remain unverified.
+
+[Acoustic.h](../../include/TEDS/Acoustic.h) exposes measure, encode
+and decode calls for the six fixed arrangements. Each uses the
+existing descriptor, [single-record writer](../../src/SensorRecord.h)
+and [decoder](../../src/DynamicRecord.h). Decode publishes only after
+the full record passes. The borrowed original includes user bits.
+D108 keeps test presence distinct from excluded loss and separates
+the two capacitance units in the names. The preamplifier has no
+initials. The capacitive microphone has no measurement location.
+
+Two further D026 conflicts apply. For 28, A.5 pp. 185 and 188 gives
+the gate role ID despite CAL in Table A.5 pp. 139 and 142. For 29,
+A.5 p. 191 places the date before initials despite the opposite order
+in Table A.6 p. 146. The body and typed tests follow the listings.
+
+- Repeated both worksheet calculations with CPython 3.12.10. All 118
+  records, five chains, the undefined case and 35,259 shorter limits
+  matched. Ran the expanded caller with both GCC builds described
+  above. Typed decoding covered 20 admitted or retained cases and
+  98 disputed cases. All 18 fresh requests matched the literal bytes.
+  Tested all 3,632 shorter limits in both directions for these requests.
+  Rejected crossed units, invalid choices, nonfinite values, invalid
+  initials, wrong editions, aliases and multiple bodies. Checked
+  unchanged destinations, high bits and trailing user data.
+- The [generator](../../tests/check_acoustic_vectors.py) compares
+  binary64 distances as fractions. For all 6,034 adjacent linear
+  code pairs it checks the rounded midpoint and its two neighbours.
+  The two volume, pressure and temperature positions bring the total
+  to 19,140 code comparisons per build. Default and x87 passed.
+- Checked both 144-path package lists with the four additions. Packed
+  the host list from a disposable source copy with the distribution
+  sentinels. Ran the [archive verifier and regressions](../../tests/test_distribution.py),
+  unpacked and installed a Release build with Ninja. Ran the three
+  [installed selections](../../tests/consumers.cmake) and checked their
+  maps and symbols. The first map probe omitted the executable suffix.
+  Quoted the CMake argument and repeated all probes successfully.
+  [27](../../examples/host/microphone27.cpp) used 243 bits,
+  [28](../../examples/host/preamplifier28.cpp) used 185 and
+  [29](../../examples/host/capacitive29.cpp) used 191. Each linked
+  only its selected definition. Doxygen passed using tests/Doxyfile
+  with output under the build directory.
+- Ran `check_inventories` from [the repository regressions](../../tests/test_repository.py)
+  on a disposable copy. The three added example mutations invalidated
+  the host claim. Refreshed the [stage 4 test digest](prompt_4.md).
+  The expanded native vector expects 26 clients plus three with the
+  provider. Its prior revision covers only the earlier matrix. The
+  wrapper owns the full native suite on these changes.
+
 ~~~verified-portions
 {
   "mixed-vectors": {
     "result": "PASS",
     "path": "tests/test_acoustic.cpp",
-    "sha256": "adf58ea5f93468c568147de5949983c7b8ca2d816cc486a62fad2188db512bfd"
+    "sha256": "1458c33416dee5c9e32d110d7eba3a68fcf441befeaf3aa963fb965cdcf96112"
   }
 }
 ~~~
@@ -145,6 +202,15 @@ A fresh independent check confirmed °C, Pa and Hz at 1, 12 and 26,
 the literal label regression, all three revised digests and stops
 at 288 and 201 with opaque tails starting at 240 and 188.
 
+Two fresh read-only reviews ran in parallel on the typed changes
+over `39ee2329`. The source review matched the 20 supported or
+retained examples and all 98 disputed offsets. Confirmed both D026
+differences above against the tables and listings. Row 8 has 620 fF
+at 82 and −1.25 dB at 110. Row 30 has 52400 fF at 96, date at 145
+and initials at 161. The consumer review checked bounds, failure
+publication, package selection and all 15,348 gain and test loss
+boundary cases. It found no implementation defect.
+
 Reread the prompt against the integrated changes. Reopened
 [67](prompt_67.md) for this portion. Phase c review remains pending. No
 verified member, hardware, editor, target or conformance claim.
@@ -155,8 +221,8 @@ Release gates remain open.
 
 ## Next action
 
-Continue phase b with typed records, examples and isolated installed
-clients. Check the wrapper receipt, commit and sync first. Keep 29's
+Check the wrapper receipt, commit and sync, then review the whole
+stage from `6e17c1e8` independently in phase c. Keep 29's
 member handoff pending until integration, review and acceptance. For
 27 and 28 obtain authoritative passive and embedded model, version
 and serial rules as applicable, then independent semantic fixtures

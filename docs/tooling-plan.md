@@ -89,7 +89,7 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and lists the 27 portable compilation units
+to the library's `include` and lists the 30 portable compilation units
 in `TEDS_SOURCES`. Include `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
@@ -148,7 +148,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 136 paths including thirteen sensor APIs, three calibration APIs
+D055 selects 144 paths including sixteen sensor APIs, three calibration APIs
 and their examples. The six [bench files](../examples/onewire-bench/README.md)
 ship with the examples. The rehearsal runner and tests require the checkout.
 [`package_inventory`](../scripts/check_promptset.py)
@@ -160,9 +160,9 @@ after excluding `**/*`. The two manifests give the full path lists.
 | --- | ---: |
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
-| Public headers under include/TEDS/ | 25 |
-| Portable sources (27) and internal headers (30) under src/ | 57 |
-| Consumer, host, ESP-IDF, port and bench examples including guides | 39 |
+| Public headers under include/TEDS/ | 26 |
+| Portable sources (30) and internal headers (31) under src/ | 61 |
+| Consumer, host, ESP-IDF, port and bench examples including guides | 42 |
 | Under `adapters/onewire/` — `CMakeLists.txt`, `cmake/Provider.cmake`, `include/TEDS/onewire/Region.h`, `include/TEDS/onewire/Reader.h`, `src/Region.cpp` and `src/Reader.cpp` | 6 |
 
 Keep agent files, plans, research, reports, fixtures, tests, scripts,
@@ -174,8 +174,8 @@ manager's serialized bytes. Run clients outside the extracted library.
 
 CTest runs the host archive check through `teds_consumers`. The client
 comes from the unpacked example. On Linux and MinGW the test checks
-link maps and defined symbols for 23 clients without a driver. These include four
-providers, two [installed clients](../tests/selection.cpp), the thirteen
+link maps and defined symbols for 26 clients without a driver. These include four
+providers, two [installed clients](../tests/selection.cpp), the sixteen
 installed sensor examples, three installed calibration examples
 ([table](../examples/host/calibration.cpp), [polynomial](../examples/host/polynomial.cpp)
 and [frequency response](../examples/host/frequency.cpp))
@@ -188,7 +188,7 @@ This matrix covers neither SDK packer.
 D054 places the region contract in `adapters/onewire`, target `TEDS::onewire`
 under the default-off `TEDS_BUILD_ONEWIRE_ADAPTER`. The native inspector
 links only the core. With the [reviewed provider](consumer-integration.md#build-selection)
-the matrix adds three clients for a total of 26. A relocated reader installation supplies
+the matrix adds three clients for a total of 29. A relocated reader installation supplies
 the logical client without a driver and the reader client with one
 owner-supplied driver. A separate driver owner builds without TEDS.
 The storage replay, [reader tests](../tests/test_onewire_read.cpp)

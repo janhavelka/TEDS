@@ -7,6 +7,7 @@
 #include "TEDS/BitStream.h"
 #include "TEDS/BasicTEDS.h"
 #include "TEDS/DynamicForce.h"
+#include "TEDS/Acoustic.h"
 #include "TEDS/Bridge33.h"
 #include "TEDS/Calibration40.h"
 #include "TEDS/Polynomial41.h"

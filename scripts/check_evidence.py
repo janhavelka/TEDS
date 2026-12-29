@@ -55,6 +55,8 @@ BUILD_INPUTS = {
                                "examples/host/thermocouple.cpp", "examples/host/rtd.cpp",
                                "examples/host/thermistor.cpp", "examples/host/iepe25.cpp",
                                "examples/host/amplifier26.cpp", "examples/host/amplifier43.cpp",
+                               "examples/host/microphone27.cpp", "examples/host/preamplifier28.cpp",
+                               "examples/host/capacitive29.cpp",
                                "examples/host/voltage.cpp", "examples/host/calibration.cpp",
                                "examples/host/polynomial.cpp", "examples/host/frequency.cpp",
                                "examples/port/remote.cpp", "examples/port/Remote.h"),

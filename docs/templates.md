@@ -22,7 +22,7 @@ The [thermocouple](#thermocouple), [RTD](#rtd) and [thermistor](#thermistor)
 have [verified read and write branches](reports/prompt_27.md#template-handoffs)
 for 18 type and junction pairs, 32 RTD combinations and one thermistor layout.
 [Acceleration and force](#acceleration-and-force) have six fixed layouts
-under test. The internal [microphone definitions](#microphones) cover
+under test. The [microphone calls](#microphones) cover
 six fixed layouts across 27–29.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
@@ -95,6 +95,20 @@ schema 2 trees to Descriptor v1. The [branch checks](reports/prompt_24.md)
 cover isolated user bodies. They add no registered template or handoff.
 
 ## Microphones
+
+Use [Acoustic.h](../include/TEDS/Acoustic.h) with `Ieee1451_4_2004`.
+Select the arrangement by function name. Measure and encode an ordinary
+Basic identity and one body, or decode a complete record. On failure
+the destination or decoded output stays unchanged. Keep the borrowed
+original for exact export, including user bits. The [examples](../examples/README.md#microphones)
+use synthetic identities.
+
+Empty real optionals request excluded NaN. Empty integer optionals
+request unused values. On 27 the outer test and transfer optionals
+control presence independently. Choose a response convention when
+transfer is present. Use dB for gain and loss, mm³ for volume, fF for
+input and active capacitance and F for stray capacitance. The signed
+gain and positive test loss round in dB before storage in mdB.
 
 The [stage 29 caller](../tests/test_acoustic.cpp) supplies the chosen
 [body](../src/AcousticFields.h) to the [record runtime](architecture.md#bound-records)

@@ -80,3 +80,74 @@ constexpr Descriptor definition{
     {std::data(fields), FieldCount}, {types, std::size(types)}, {units.data(), units.size()}, 8
 };
 } // namespace teds::ieee1451_4::preamplifier28
+
+#include "TEDS/Acoustic.h"
+#include "DynamicRecord.h"
+
+namespace teds::ieee1451_4 {
+namespace {
+using namespace preamplifier28;
+using dynamic::real;
+constexpr unsigned properties = 20;
+constexpr SingleRecord<FieldCount, properties, 3> record{table};
+using Requests = std::array<Value, properties-3>; // omit assignments
+
+runtime::Values requested(const Preamplifier28Values& v, Requests& out) noexcept {
+    unsigned n = 0;
+    out[n++] = integer(Case, 0);
+    out[n++] = real(Resistance, v.inputOhms);
+    out[n++] = real(Capacitance, v.inputFemtofarads);
+    out[n++] = real(HighPassHz, v.highPassHz);
+    out[n++] = real(LiftHz, v.lowLiftHz);
+    out[n++] = real(Impedance, v.outputOhms);
+    out[n++] = integer(GateField, static_cast<unsigned>(v.gate));
+    out[n++] = integer(Mode, 0);
+    out[n++] = dynamic::scaled(Fixed, types[GainDb].ieee, 1000, v.gainDb);
+    out[n++] = integer(Presence, 0);
+    out[n++] = integer(SignField, static_cast<unsigned>(v.sign));
+    out[n++] = real(RefC, v.reference.temperatureCelsius);
+    out[n++] = real(RefPa, v.reference.pressurePascals);
+    out[n++] = real(RefHz, v.reference.frequencyHz);
+    out[n++] = integer(DateField, v.calibrationDay);
+    out[n++] = integer(Interval, v.intervalDays);
+    out[n++] = integer(Place, v.location);
+    return {out.data(), n};
+}
+} // namespace
+
+CodecResult measurePreamplifier28(Edition edition, BasicRaw basic, const Preamplifier28Values& values,
+                          std::size_t& bits) noexcept {
+    if (edition != key.edition) return {Status::UnsupportedEdition};
+    Requests inputs{};
+    return record.measure(edition, basic, requested(values, inputs), bits);
+}
+
+CodecResult encodePreamplifier28(Edition edition, BasicRaw basic, const Preamplifier28Values& values,
+                         Buffer scratch, Buffer destination, std::size_t validBits) noexcept {
+    if (edition != key.edition) return {Status::UnsupportedEdition};
+    if (overlaps(values, scratch) || overlaps(values, destination)) return {Status::InvalidArgument};
+    Requests inputs{};
+    return record.encode(edition, basic, requested(values, inputs), scratch, destination, validBits);
+}
+
+CodecResult decodePreamplifier28(Edition edition, Bits input, Preamplifier28Record& output) noexcept {
+    Occurrence f[properties]{};
+    const auto check = dynamic::decode(record, edition, input, f, output);
+    if (check.status != Status::Ok) return check;
+    auto& v = output.values;
+    v.inputOhms = number(f[1]);
+    v.inputFemtofarads = number(f[2]);
+    v.highPassHz = number(f[3]);
+    v.lowLiftHz = number(f[4]);
+    v.outputOhms = number(f[5]);
+    v.gate = static_cast<PreamplifierGate>(code(f[6]));
+    v.gainDb = number(f[8], 1000);
+    v.sign = static_cast<AcousticSign>(code(f[10]));
+    // Assigned signal, mapping and coupling occupy occurrences 11..13.
+    v.reference = {number(f[14]), number(f[15]), number(f[16])};
+    v.calibrationDay = count(f[17]);
+    v.intervalDays = count(f[18]);
+    v.location = count(f[19]);
+    return {Status::Ok};
+}
+} // namespace teds::ieee1451_4

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "AcousticFields.h"
+#include "TEDS/TEDS.h"
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -36,6 +37,11 @@ struct Chain {
     unsigned first, second, split, bits;
     Image image;
 };
+struct Boundary {
+    unsigned tag;
+    double value;
+    unsigned expected;
+};
 #include "acoustic.inc"
 
 std::size_t row, cut;
@@ -50,6 +56,14 @@ d::Catalogue selected(unsigned id) {
     return capacitive29::table;
 }
 
+double requested(const Expected& f) {
+    // Decimal expectations and the binary64 upper endpoint can differ.
+    if (f.ratio == 0 || f.raw != (1u << f.width)-2) return f.value;
+    const volatile double exponent = f.raw;
+    const volatile double upper = f.start * std::pow(f.ratio, double(exponent));
+    return upper;
+}
+
 struct Inputs {
     d::Value values[30]{};
     unsigned count{};
@@ -60,15 +74,7 @@ struct Inputs {
             if (!f.width) continue;
             auto& out = values[count++];
             out = {f.index, retain ? d::Request::Retained : f.request, f.raw};
-            if (out.request == d::Request::Real) {
-                out.real = f.value;
-                // The exact maximum uses the binary64 ratio, unlike the decimal worksheet.
-                if (f.ratio != 0 && f.raw == (1u << f.width)-2) {
-                    const volatile double exponent = f.raw;
-                    const volatile double upper = f.start * std::pow(f.ratio, double(exponent));
-                    out.real = upper;
-                }
-            }
+            if (out.request == d::Request::Real) out.real = requested(f);
         }
     }
     runtime::Values body() const { return {values, count}; }
@@ -337,13 +343,332 @@ void negatives() {
         CHECK(c.write(record, Status::Malformed, v.id, bad).bitOffset == v.bits-3);
     }
 }
+
+// Project worksheet values independently of the descriptor's occurrence order.
+const Expected& property(const Vector& v, unsigned tag, unsigned occurrence = 0) {
+    for (unsigned i = 0; i < v.count; ++i)
+        if (v.fields[i].tag == tag && occurrence-- == 0) return v.fields[i];
+    std::abort();
+}
+
+std::optional<double> quantity(const Vector& v, unsigned tag) {
+    const auto& f = property(v, tag);
+    if (f.request == d::Request::NaN) return {};
+    return requested(f)/(f.unit == a::MilliDb ? 1000 : 1);
+}
+
+std::optional<unsigned> metadata(const Vector& v, unsigned tag) {
+    const auto& f = property(v, tag);
+    if (f.request == d::Request::NotUsed) return {};
+    return f.raw;
+}
+
+template<class Values>
+void capsule(const Vector& v, Values& x) {
+    x.microphone = {quantity(v, a::Sensitivity),
+        static_cast<MicrophonePolarization>(property(v, a::Polarization).raw),
+        static_cast<MicrophoneField>(property(v, a::MicrophoneType).raw),
+        static_cast<MicrophoneSize>(property(v, a::SizeCode).raw), quantity(v, a::Volume)};
+    for (unsigned i = 0; i < 3; ++i)
+        x.initials[i] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ,./_@"[property(v, a::Initials, i).raw];
+}
+
+AcousticReference reference(const Vector& v) {
+    return {quantity(v, a::Temperature), quantity(v, a::Pressure), quantity(v, a::Reference)};
+}
+
+Microphone27Values microphone(const Vector& v) {
+    Microphone27Values x{};
+    capsule(v, x);
+    x.referenceHz = quantity(v, a::Reference);
+    if (property(v, a::Test).raw) x.test = MicrophoneTest{quantity(v, a::TestLoss)};
+    if (property(v, a::Transfer).raw) {
+        x.transfer = MicrophoneTransfer{
+            static_cast<MicrophoneResponse>(property(v, a::Response).raw),
+            quantity(v, a::Lowest), quantity(v, a::MicrophoneHighPass), quantity(v, a::Lift),
+            quantity(v, a::LiftRatio), quantity(v, a::Resonance), quantity(v, a::Quality),
+            quantity(v, a::SecondResonance), quantity(v, a::SecondQuality)};
+    }
+    x.sign = static_cast<AcousticSign>(property(v, a::Sign).raw);
+    x.calibrationDay = metadata(v, a::Day);
+    x.intervalDays = metadata(v, a::Period);
+    x.location = metadata(v, a::Location);
+    return x;
+}
+
+Preamplifier28Values preamplifier(const Vector& v) {
+    return {quantity(v, a::InputResistance), quantity(v, a::InputCapacitance),
+        quantity(v, a::AmplifierHighPass), quantity(v, a::Lift), quantity(v, a::OutputImpedance),
+        static_cast<PreamplifierGate>(property(v, a::Gate).raw), quantity(v, a::Gain),
+        static_cast<AcousticSign>(property(v, a::Sign).raw), reference(v),
+        metadata(v, a::Day), metadata(v, a::Period), metadata(v, a::Location)};
+}
+
+Capacitive29Values capacitive(const Vector& v) {
+    Capacitive29Values x{};
+    capsule(v, x);
+    x.activeFemtofarads = quantity(v, a::ActiveCapacitance);
+    x.strayFarads = quantity(v, a::StrayCapacitance);
+    x.highPassHz = quantity(v, a::MicrophoneHighPass);
+    x.reference = reference(v);
+    x.calibrationDay = metadata(v, a::Day);
+    x.intervalDays = metadata(v, a::Period);
+    return x;
+}
+
+void closeTo(std::optional<double> got, std::optional<double> expected) {
+    CHECK(got.has_value() == expected.has_value());
+    if (expected) CHECK(std::abs(*got-*expected) <= 1e-10*std::abs(*expected));
+}
+
+template<class Values>
+void checkCapsule(const Values& x, const Values& y) {
+    closeTo(x.microphone.voltsPerPascal, y.microphone.voltsPerPascal);
+    CHECK(x.microphone.type == y.microphone.type && x.microphone.size == y.microphone.size);
+    CHECK(x.microphone.polarization == y.microphone.polarization);
+    CHECK(x.microphone.volumeCubicMillimetres == y.microphone.volumeCubicMillimetres);
+    CHECK(std::memcmp(x.initials, y.initials, 3) == 0);
+}
+
+void compare(const AcousticReference& x, const AcousticReference& y) {
+    CHECK(x.temperatureCelsius == y.temperatureCelsius && x.pressurePascals == y.pressurePascals);
+    closeTo(x.frequencyHz, y.frequencyHz);
+}
+
+void compare(const Microphone27Values& x, const Microphone27Values& y) {
+    checkCapsule(x, y);
+    closeTo(x.referenceHz, y.referenceHz);
+    CHECK(x.sign == y.sign && x.location == y.location);
+    CHECK(x.test.has_value() == y.test.has_value());
+    if (y.test) CHECK(x.test->lossDb == y.test->lossDb);
+    CHECK(x.transfer.has_value() == y.transfer.has_value());
+    if (y.transfer) {
+        const auto& l = *x.transfer;
+        const auto& r = *y.transfer;
+        CHECK(l.response == r.response);
+        closeTo(l.lowestHighPassHz, r.lowestHighPassHz);
+        closeTo(l.microphoneHighPassHz, r.microphoneHighPassHz);
+        closeTo(l.lowLiftHz, r.lowLiftHz);
+        closeTo(l.liftRatio, r.liftRatio);
+        closeTo(l.firstResonanceHz, r.firstResonanceHz);
+        closeTo(l.firstQualityFactor, r.firstQualityFactor);
+        closeTo(l.secondResonanceHz, r.secondResonanceHz);
+        closeTo(l.secondQualityFactor, r.secondQualityFactor);
+    }
+}
+
+void compare(const Preamplifier28Values& x, const Preamplifier28Values& y) {
+    closeTo(x.inputOhms, y.inputOhms);
+    CHECK(x.inputFemtofarads == y.inputFemtofarads);
+    closeTo(x.highPassHz, y.highPassHz);
+    closeTo(x.lowLiftHz, y.lowLiftHz);
+    closeTo(x.outputOhms, y.outputOhms);
+    CHECK(x.gate == y.gate && x.gainDb == y.gainDb && x.sign == y.sign && x.location == y.location);
+    compare(x.reference, y.reference);
+}
+
+void compare(const Capacitive29Values& x, const Capacitive29Values& y) {
+    checkCapsule(x, y);
+    CHECK(x.activeFemtofarads == y.activeFemtofarads);
+    closeTo(x.strayFarads, y.strayFarads);
+    closeTo(x.highPassHz, y.highPassHz);
+    compare(x.reference, y.reference);
+}
+
+Buffer buffer(Image& bytes) { return {bytes.data(), bytes.size()}; }
+
+template<class Record, class Make, class Measure, class Encode, class Decode>
+void typed(const Vector& v, Make make, Measure measure, Encode encode, Decode decode) {
+    Record out{};
+    auto bytes = v.image;
+    if (v.bits%8) bytes[v.bits/8] |= static_cast<std::uint8_t>(0xffu << (v.bits%8));
+    const auto original = bytes;
+    const Bits input{{bytes.data(), bytes.size()}, v.bits};
+    out.requiredBits = 999;
+    const auto other = Edition::Iso21451_4_2010;
+    CHECK(decode(other, input, out).status == Status::UnsupportedEdition && out.requiredBits == 999);
+    const auto result = decode(edition, input, out);
+    if (v.stop) {
+        CHECK(result.status == Status::UnsupportedContent && result.bitOffset == v.stop);
+        CHECK(out.requiredBits == 999 && !out.original.bytes.data && bytes == original);
+        return;
+    }
+    CHECK(result.status == Status::Ok && out.requiredBits == v.bits && out.bodyBits == v.bits-77);
+    CHECK(out.basic.raw.serialNumber == basic.serialNumber && out.basic.versionLetter == 'K');
+    CHECK(out.original.bytes.data == bytes.data() && out.original.validBits == v.bits);
+    const auto x = make(v);
+    compare(out.values, x);
+    CHECK(out.values.calibrationDay == x.calibrationDay && out.values.intervalDays == x.intervalDays);
+    std::size_t bits = 999;
+    Image scratch{}, dest{};
+    CHECK(measure(other, basic, x, bits).status == Status::UnsupportedEdition && bits == 999);
+    CHECK(encode(other, basic, x, buffer(scratch), buffer(dest), v.bits).status == Status::UnsupportedEdition);
+    const auto measured = measure(edition, basic, x, bits);
+    if (v.retain) {
+        const unsigned offset = v.id == 27 ? 99 : 90;
+        CHECK(measured.status == Status::OutOfRange && measured.bitOffset == offset && bits == 999);
+        const auto denied = encode(edition, basic, x, buffer(scratch), buffer(dest), v.bits);
+        CHECK(denied.status == Status::OutOfRange && denied.bitOffset == offset && dest == Image{});
+        return;
+    }
+    CHECK(measured.status == Status::Ok && bits == v.bits);
+    CHECK(encode(edition, basic, x, buffer(dest), buffer(dest), bits).status == Status::InvalidArgument);
+    auto alias = x;
+    Buffer inside{reinterpret_cast<std::uint8_t*>(&alias), sizeof alias};
+    CHECK(encode(edition, basic, alias, inside, buffer(dest), bits).status == Status::InvalidArgument);
+    CHECK(encode(edition, basic, alias, buffer(scratch), inside, bits).status == Status::InvalidArgument);
+    CHECK(decode(edition, {{reinterpret_cast<const std::uint8_t*>(&out), sizeof out}, bits}, out).status ==
+          Status::InvalidArgument);
+    for (cut = 0; cut < bits; ++cut) {
+        CHECK(decode(edition, {input.bytes, cut}, out).status == Status::Truncated);
+        CHECK(out.requiredBits == bits && out.original.validBits == bits);
+        CHECK(encode(edition, basic, x, buffer(scratch), buffer(dest), cut).status == Status::BufferTooSmall);
+        CHECK(dest == Image{});
+    }
+    const auto count = (bits+7)/8;
+    for (unsigned i = 0; i < count; ++i) dest[i] = 0xff;
+    CHECK(encode(edition, basic, x, {scratch.data(), count}, {dest.data(), count}, bits).status == Status::Ok);
+    CHECK(dest == original && bytes == original);
+    dest.fill(0xff);
+    CHECK(encode(edition, basic, x, buffer(scratch), buffer(dest), bits+9).status == Status::Ok);
+    std::uint64_t tail{};
+    CHECK(readUnsigned({dest.data(), dest.size()}, bits, 10, tail) == Status::Ok && tail == 512);
+    CHECK(decode(edition, {{dest.data(), dest.size()}, bits+9}, out).status == Status::Ok);
+    CHECK(out.requiredBits == bits && out.original.validBits == bits+9);
+}
+
+template<class Values, class Measure, class Encode>
+void reject(const Values& x, Measure measure, Encode encode, unsigned bit,
+            Status expected = Status::OutOfRange) {
+    std::size_t bits = 999;
+    const auto result = measure(edition, basic, x, bits);
+    CHECK(result.status == expected && result.bitOffset == bit && bits == 999);
+    Image scratch{}, output{};
+    const auto write = encode(edition, basic, x, buffer(scratch), buffer(output), 243);
+    CHECK(write.status == expected && write.bitOffset == bit && output == Image{});
+}
+
+void typedFailures() {
+    auto m = microphone(vectors[3]);
+    m.microphone.polarization = MicrophonePolarization::Unspecified;
+    reject(m, measureMicrophone27, encodeMicrophone27, 99);
+    m = microphone(vectors[3]);
+    for (double loss : {-1.25, std::nextafter(102.2, INFINITY)}) {
+        m.test->lossDb = loss;
+        reject(m, measureMicrophone27, encodeMicrophone27, 102);
+    }
+    m.test->lossDb.reset();
+    m.transfer->response = MicrophoneResponse::Unspecified;
+    reject(m, measureMicrophone27, encodeMicrophone27, 125);
+    m = microphone(vectors[3]);
+    m.transfer->secondQualityFactor = INFINITY;
+    reject(m, measureMicrophone27, encodeMicrophone27, 178, Status::NonFinite);
+    m.transfer.reset();
+    m.initials[1] = '!';
+    reject(m, measureMicrophone27, encodeMicrophone27, 147);
+
+    auto p = preamplifier(vectors[8]);
+    p.gate = PreamplifierGate::Unspecified;
+    reject(p, measurePreamplifier28, encodePreamplifier28, 108);
+    p = preamplifier(vectors[8]);
+    for (double gain : {std::nextafter(-40., -INFINITY), std::nextafter(62.35, INFINITY)}) {
+        p.gainDb = gain;
+        reject(p, measurePreamplifier28, encodePreamplifier28, 110);
+    }
+    p.gainDb = NAN;
+    reject(p, measurePreamplifier28, encodePreamplifier28, 110, Status::NonFinite);
+    p.gainDb.reset();
+    p.reference.pressurePascals = 14.7; // PSI supplied as Pa
+    reject(p, measurePreamplifier28, encodePreamplifier28, 129);
+
+    auto c = capacitive(vectors[30]);
+    c.activeFemtofarads = c.strayFarads;
+    reject(c, measureCapacitive29, encodeCapacitive29, 96);
+    c = capacitive(vectors[30]);
+    c.strayFarads = c.activeFemtofarads;
+    reject(c, measureCapacitive29, encodeCapacitive29, 105);
+    c = capacitive(vectors[30]);
+    c.reference.pressurePascals = 111001;
+    reject(c, measureCapacitive29, encodeCapacitive29, 131);
+
+    Preamplifier28Record out{};
+    const auto bad = decodePreamplifier28(edition, {{undefinedCase.data(), undefinedCase.size()}, 185}, out);
+    CHECK(bad.status == Status::Malformed && bad.bitOffset == 74 && !out.requiredBits);
+    for (const auto& pair : chains) {
+        const auto& first = vectors[pair.first];
+        const Bits input{{pair.image.data(), pair.image.size()}, pair.bits};
+        auto denied = [&](auto decode, auto record, unsigned offset) {
+            record.requiredBits = 999;
+            const auto r = decode(edition, input, record);
+            CHECK(r.status == Status::UnsupportedContent && r.bitOffset == offset);
+            CHECK(record.requiredBits == 999 && !record.original.bytes.data);
+        };
+        const auto stop = first.stop ? first.stop : pair.split;
+        denied(decodeMicrophone27, Microphone27Record{}, first.id == 27 ? stop : 74);
+        denied(decodePreamplifier28, Preamplifier28Record{}, first.id == 28 ? stop : 74);
+        denied(decodeCapacitive29, Capacitive29Record{}, first.id == 29 ? stop : 74);
+    }
+}
+
+void rounding() {
+    auto m = microphone(vectors[3]);
+    auto p = preamplifier(vectors[8]);
+    auto c = capacitive(vectors[30]);
+    Image scratch{}, output{};
+    auto check = [&](auto encode, const auto& x, unsigned offset, unsigned width, unsigned expected) {
+        CHECK(encode(edition, basic, x, buffer(scratch), buffer(output), 243).status == Status::Ok);
+        std::uint64_t raw{};
+        CHECK(readUnsigned({output.data(), output.size()}, offset, width, raw) == Status::Ok);
+        CHECK(raw == expected);
+    };
+    for (const auto& b : boundaries) {
+        row = b.tag;
+        cut = b.expected;
+        if (b.tag == a::Gain) {
+            p.gainDb = b.value;
+            check(encodePreamplifier28, p, 110, 12, b.expected);
+        } else if (b.tag == a::TestLoss) {
+            m.test->lossDb = b.value;
+            check(encodeMicrophone27, m, 102, 10, b.expected);
+        } else if (b.tag == a::InputCapacitance) {
+            p.inputFemtofarads = b.value;
+            check(encodePreamplifier28, p, 82, 6, b.expected);
+        } else if (b.tag == a::ActiveCapacitance) {
+            c.activeFemtofarads = b.value;
+            check(encodeCapacitive29, c, 96, 9, b.expected);
+        } else if (b.tag == a::Volume) {
+            m.microphone.volumeCubicMillimetres = c.microphone.volumeCubicMillimetres = b.value;
+            check(encodeMicrophone27, m, 116, 8, b.expected);
+            check(encodeCapacitive29, c, 110, 8, b.expected);
+        } else if (b.tag == a::Pressure) {
+            p.reference.pressurePascals = c.reference.pressurePascals = b.value;
+            check(encodePreamplifier28, p, 129, 6, b.expected);
+            check(encodeCapacitive29, c, 131, 6, b.expected);
+        } else {
+            CHECK(b.tag == a::Temperature);
+            p.reference.temperatureCelsius = c.reference.temperatureCelsius = b.value;
+            check(encodePreamplifier28, p, 124, 5, b.expected);
+            check(encodeCapacitive29, c, 126, 5, b.expected);
+        }
+    }
+}
 } // namespace
 
 int main() {
     static_assert(std::size(vectors) == 118 && std::size(chains) == 5 && std::size(strings) == 64);
     // 30 and 31 Chr5 characters on the longest branch, including the 8-bit ID.
     static_assert(vectors[114].bits == 66+350+3 && vectors[11].bits == 66+355+3);
-    for (row = 0; row < std::size(vectors); ++row) single(vectors[row]);
+    for (row = 0; row < std::size(vectors); ++row) {
+        const auto& v = vectors[row];
+        single(v);
+        if (v.id == 27)
+            typed<Microphone27Record>(v, microphone, measureMicrophone27, encodeMicrophone27, decodeMicrophone27);
+        else if (v.id == 28)
+            typed<Preamplifier28Record>(v, preamplifier, measurePreamplifier28,
+                                        encodePreamplifier28, decodePreamplifier28);
+        else
+            typed<Capacitive29Record>(v, capacitive, measureCapacitive29, encodeCapacitive29, decodeCapacitive29);
+    }
     for (const auto& pair : chains) {
         row = pair.first;
         chain(pair);
@@ -353,4 +678,6 @@ int main() {
         location(s);
     }
     negatives();
+    typedFailures();
+    rounding();
 }

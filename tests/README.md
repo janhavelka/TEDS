@@ -566,6 +566,11 @@ The [caller](test_acoustic.cpp) checks six fixed layouts in both
 directions, retained polarization, every shorter input, exact and
 short destinations, and disputed stops. It also tests each String5
 length in isolation, including the last character at 30 and 31.
+The typed calls check all admitted fields and reject crossed units,
+unknown choices and multiple bodies. The generator compares exact
+distances to the binary64 endpoints for every adjacent pair of
+linear codes in public units. Check each rounded midpoint and its
+two neighbours, including both volume and reference positions.
 
 ## Acceleration and force
 

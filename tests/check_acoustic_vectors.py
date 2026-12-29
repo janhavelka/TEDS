@@ -2,7 +2,9 @@
 """Rebuild the acoustic worksheet and emit only admitted fields for the caller."""
 from datetime import date
 from decimal import Decimal, localcontext
+from fractions import Fraction
 from hashlib import sha256
+import math
 import json
 from pathlib import Path
 import sys
@@ -189,6 +191,22 @@ def record(sheet, row):
     return bits, f"{{{t},{len(bits)},{stop},{retain},{image(row)},{len(fields)},{{" + ",".join(fields) + "}},"
 
 
+def boundaries():
+    # Compare distances to decoded binary64 values in caller units exactly.
+    for tag, start, step, divisor, last in (
+            ("Gain", -1600, 1, 40, 4094), ("TestLoss", 0, 1, 10, 1022),
+            ("InputCapacitance", 0, 20, 1, 62), ("ActiveCapacitance", 5000, 300, 1, 510),
+            ("Volume", 0, 1, 1, 254), ("Pressure", 80000, 500, 1, 62),
+            ("Temperature", 30, 1, 2, 30)):
+        for k in range(last):
+            lo, hi = (Fraction((start + j*step) / divisor) for j in (k, k+1))
+            mid = float((lo + hi) / 2)
+            for x in (math.nextafter(mid, -math.inf), mid, math.nextafter(mid, math.inf)):
+                left, right = Fraction(x) - lo, hi - Fraction(x)
+                code = k + (left > right or (left == right and k % 2))
+                yield f"    {{a::{tag},{x.hex()},{code}}},"
+
+
 def main(output):
     data = Path(__file__).with_name("fixtures").joinpath("acoustic-27-29-v1.json").read_bytes()
     check(sha256(data.replace(b"\r\n", b"\n")).hexdigest() ==
@@ -215,6 +233,7 @@ def main(output):
     bad = sheet["undefined"]
     check(pack(bits[8][:74]+"11"+bits[8][76:]) == bad["hex"])
     lines.extend(["};", f"constexpr Image undefinedCase{image(bad)};"])
+    lines.extend(["constexpr Boundary boundaries[]{", *boundaries(), "};"])
     Path(output).write_bytes(("\n".join(lines)+"\n").encode("ascii"))
 
 

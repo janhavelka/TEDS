@@ -33,6 +33,35 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Microphones
+
+Enable `TEDS_BUILD_EXAMPLES` and run each sensor example separately.
+
+```sh
+cmake --build build --config Release --target teds_microphone27_example teds_preamplifier28_example teds_capacitive29_example
+./build/teds_microphone27_example
+./build/teds_preamplifier28_example
+./build/teds_capacitive29_example
+```
+
+- The [built-in preamplifier](host/microphone27.cpp) stores sensitivity
+  in V/Pa and a separate negative sign. Its 243 bits include both test
+  loss and corrected response data. A present `MicrophoneTest{}` keeps
+  the ten-bit field with an excluded loss. Omitting the test removes
+  ten bits. Omitting transfer removes another 60.
+- The [standalone preamplifier](host/preamplifier28.cpp) stores a signed
+  gain of −1.25 dB and a reference pressure of 101500 Pa in 185 bits.
+  Supply input capacitance in femtofarads.
+- The [capacitive microphone](host/capacitive29.cpp) takes 191 bits.
+  Supply active capacitance in femtofarads and stray capacitance in
+  farads. The example displays both in picofarads.
+
+These calls take ordinary Basic identity and one IEEE 1451.4-2004 body.
+Keep input bytes alive and unchanged while borrowing `original`.
+For an unknown polarization retain the input for exact export. Decoding
+stops before disputed programmable settings and embedded model numbers.
+The prefix inspector still stops before the first body.
+
 ## Acceleration and force
 
 With `TEDS_BUILD_EXAMPLES=ON`, build each example separately.

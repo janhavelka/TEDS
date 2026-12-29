@@ -38,7 +38,7 @@
       "public_summary_max_bits": 193,
       "annex_a_min_bits": 104,
       "annex_a_max_bits": 193,
-      "review_focus": "Fixed sensitivity with independent test and response options. Stop before passive (D067).",
+      "review_focus": "Typed fixed sensitivity in V/Pa with independent test loss in dB and response options. Stop before passive (D067).",
       "status": "partial",
       "evidence": "docs/reports/prompt_29.md"
     },
@@ -50,7 +50,7 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 116,
       "annex_a_max_bits": 355,
-      "review_focus": "Three selections. Fixed gain alone without appended data. Stop before passive or embedded model (D067). String5 allows 355 template bits despite the printed 350 (D026).",
+      "review_focus": "Three selections. Typed fixed gain in dB alone without appended data. Stop before passive or embedded model (D067). String5 allows 355 template bits despite the printed 350 (D026).",
       "status": "partial",
       "evidence": "docs/reports/prompt_29.md"
     },
@@ -62,7 +62,7 @@
       "public_summary_max_bits": null,
       "annex_a_min_bits": 122,
       "annex_a_max_bits": 122,
-      "review_focus": "Fixed capacitive body with active and stray capacitance. Preserve polarization 3 as unknown. Member verification pending.",
+      "review_focus": "Typed capacitive body with active capacitance in fF and stray in F. Preserve polarization 3 as unknown. Member verification pending.",
       "status": "partial",
       "evidence": "docs/reports/prompt_29.md"
     },

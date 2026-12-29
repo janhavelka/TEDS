@@ -52,3 +52,87 @@ constexpr Descriptor definition{
     {std::data(fields), FieldCount}, {types, std::size(types)}, {units.data(), units.size()}, 8
 };
 } // namespace teds::ieee1451_4::microphone27
+
+#include "TEDS/Acoustic.h"
+#include "DynamicRecord.h"
+
+namespace teds::ieee1451_4 {
+namespace {
+using namespace microphone27;
+using dynamic::real;
+constexpr unsigned properties = 29;
+constexpr SingleRecord<FieldCount, properties, 3> record{table};
+using Requests = std::array<Value, properties-3>; // omit assignments
+
+runtime::Values requested(const Microphone27Values& v, Requests& out) noexcept {
+    unsigned n = 0;
+    const auto& m = v.microphone;
+    out[n++] = integer(Mode, 0);
+    out[n++] = real(Fixed, m.voltsPerPascal);
+    out[n++] = real(RefHz, v.referenceHz);
+    out[n++] = integer(PolarizationField, static_cast<unsigned>(m.polarization));
+    out[n++] = integer(TestMode, v.test ? 1u : 0u);
+    if (v.test) out[n++] = dynamic::scaled(Loss, types[LossDb].ieee, 1000, v.test->lossDb);
+    out[n++] = integer(TypeField, static_cast<unsigned>(m.type));
+    out[n++] = integer(SizeField, static_cast<unsigned>(m.size));
+    out[n++] = real(VolumeField, m.volumeCubicMillimetres);
+    out[n++] = integer(TransferMode, v.transfer ? 1u : 0u);
+    if (v.transfer) {
+        const auto& t = *v.transfer;
+        out[n++] = integer(ResponseField, static_cast<unsigned>(t.response));
+        out[n++] = real(LowestHz, t.lowestHighPassHz);
+        out[n++] = real(HighPassHz, t.microphoneHighPassHz);
+        out[n++] = real(LiftHz, t.lowLiftHz);
+        out[n++] = real(Ratio, t.liftRatio);
+        out[n++] = real(FirstHz, t.firstResonanceHz);
+        out[n++] = real(FirstQ, t.firstQualityFactor);
+        out[n++] = real(SecondHz, t.secondResonanceHz);
+        out[n++] = real(SecondQ, t.secondQualityFactor);
+    }
+    out[n++] = integer(SignField, static_cast<unsigned>(v.sign));
+    requestCalibration(v, DateField, out, n);
+    return {out.data(), n};
+}
+} // namespace
+
+CodecResult measureMicrophone27(Edition edition, BasicRaw basic, const Microphone27Values& values,
+                          std::size_t& bits) noexcept {
+    if (edition != key.edition) return {Status::UnsupportedEdition};
+    Requests inputs{};
+    return record.measure(edition, basic, requested(values, inputs), bits);
+}
+
+CodecResult encodeMicrophone27(Edition edition, BasicRaw basic, const Microphone27Values& values,
+                         Buffer scratch, Buffer destination, std::size_t validBits) noexcept {
+    if (edition != key.edition) return {Status::UnsupportedEdition};
+    if (overlaps(values, scratch) || overlaps(values, destination)) return {Status::InvalidArgument};
+    Requests inputs{};
+    return record.encode(edition, basic, requested(values, inputs), scratch, destination, validBits);
+}
+
+CodecResult decodeMicrophone27(Edition edition, Bits input, Microphone27Record& output) noexcept {
+    Occurrence f[properties]{};
+    const auto check = dynamic::decode(record, edition, input, f, output);
+    if (check.status != Status::Ok) return check;
+    auto& v = output.values;
+    auto& m = v.microphone;
+    m.voltsPerPascal = number(f[1]);
+    v.referenceHz = number(f[2]);
+    m.polarization = static_cast<MicrophonePolarization>(code(f[3]));
+    unsigned i = 5;
+    if (code(f[4])) v.test = MicrophoneTest{number(f[i++], 1000)};
+    m.type = static_cast<MicrophoneField>(code(f[i++]));
+    m.size = static_cast<MicrophoneSize>(code(f[i++]));
+    m.volumeCubicMillimetres = number(f[i++]);
+    if (code(f[i++])) {
+        v.transfer = MicrophoneTransfer{
+            static_cast<MicrophoneResponse>(code(f[i])), number(f[i+1]), number(f[i+2]),
+            number(f[i+3]), number(f[i+4]), number(f[i+5]), number(f[i+6]),
+            number(f[i+7]), number(f[i+8])};
+        i += 9;
+    }
+    v.sign = static_cast<AcousticSign>(code(f[i]));
+    readCalibration(edition, f+i+4, v); // skip sign and three assignments
+    return {Status::Ok};
+}
+} // namespace teds::ieee1451_4

@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "bf7334cc5a9225cd37bfd25726cbaebb040551a9266801de040cdfbb304073a8"
+      "sha256": "2546785e0e6f29f4b350b98410b7c4063f0436b5247c019aec0aa0d47ed94bc6"
     }
   },
   "exclusions": [],
@@ -178,6 +178,11 @@ On 2026-12-29 [stage 28](prompt_28.md#typed-records) repeated
 `check_inventories` on a disposable copy. Changes to each of the
 three new example clients invalidated the host claim as expected.
 The test digest includes these cases. The original verdict stands.
+
+On 2026-12-29 [stage 29](prompt_29.md#typed-records) repeated
+`check_inventories` on a disposable copy. Changing any of the three
+acoustic clients invalidated the host claim. The test digest includes
+this extension. The foundation verdict and revision are unchanged.
 
 ### Subjects
 

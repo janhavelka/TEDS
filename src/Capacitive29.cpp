@@ -35,3 +35,70 @@ constexpr Descriptor definition{
     {std::data(fields), FieldCount}, {types, std::size(types)}, {units.data(), units.size()}, 8
 };
 } // namespace teds::ieee1451_4::capacitive29
+
+#include "TEDS/Acoustic.h"
+#include "DynamicRecord.h"
+
+namespace teds::ieee1451_4 {
+namespace {
+using namespace capacitive29;
+using dynamic::real;
+constexpr unsigned properties = FieldCount;
+constexpr SingleRecord<FieldCount, properties, 1> record{table};
+using Requests = std::array<Value, properties>;
+
+runtime::Values requested(const Capacitive29Values& v, Requests& out) noexcept {
+    unsigned n = 0;
+    const auto& m = v.microphone;
+    out[n++] = real(Fixed, m.voltsPerPascal);
+    out[n++] = integer(PolarizationField, static_cast<unsigned>(m.polarization));
+    out[n++] = integer(TypeField, static_cast<unsigned>(m.type));
+    out[n++] = integer(SizeField, static_cast<unsigned>(m.size));
+    out[n++] = real(Active, v.activeFemtofarads);
+    out[n++] = real(Stray, v.strayFarads);
+    out[n++] = real(VolumeField, m.volumeCubicMillimetres);
+    out[n++] = real(HighPassHz, v.highPassHz);
+    out[n++] = real(RefC, v.reference.temperatureCelsius);
+    out[n++] = real(RefPa, v.reference.pressurePascals);
+    out[n++] = real(RefHz, v.reference.frequencyHz);
+    out[n++] = integer(DateField, v.calibrationDay);
+    for (unsigned i = 0; i < 3; ++i) out[n++] = initial(Initial0+i, v.initials[i]);
+    out[n++] = integer(Interval, v.intervalDays);
+    return {out.data(), n};
+}
+} // namespace
+
+CodecResult measureCapacitive29(Edition edition, BasicRaw basic, const Capacitive29Values& values,
+                          std::size_t& bits) noexcept {
+    if (edition != key.edition) return {Status::UnsupportedEdition};
+    Requests inputs{};
+    return record.measure(edition, basic, requested(values, inputs), bits);
+}
+
+CodecResult encodeCapacitive29(Edition edition, BasicRaw basic, const Capacitive29Values& values,
+                         Buffer scratch, Buffer destination, std::size_t validBits) noexcept {
+    if (edition != key.edition) return {Status::UnsupportedEdition};
+    if (overlaps(values, scratch) || overlaps(values, destination)) return {Status::InvalidArgument};
+    Requests inputs{};
+    return record.encode(edition, basic, requested(values, inputs), scratch, destination, validBits);
+}
+
+CodecResult decodeCapacitive29(Edition edition, Bits input, Capacitive29Record& output) noexcept {
+    Occurrence f[properties]{};
+    const auto check = dynamic::decode(record, edition, input, f, output);
+    if (check.status != Status::Ok) return check;
+    auto& v = output.values;
+    v.microphone = {number(f[Fixed]), static_cast<MicrophonePolarization>(code(f[PolarizationField])),
+                    static_cast<MicrophoneField>(code(f[TypeField])),
+                    static_cast<MicrophoneSize>(code(f[SizeField])), number(f[VolumeField])};
+    v.activeFemtofarads = number(f[Active]);
+    v.strayFarads = number(f[Stray]);
+    v.highPassHz = number(f[HighPassHz]);
+    v.reference = {number(f[RefC]), number(f[RefPa]), number(f[RefHz])};
+    v.calibrationDay = count(f[DateField]);
+    for (unsigned i = 0; i < 3; ++i)
+        (void)decodeChr5(edition, static_cast<std::uint8_t>(code(f[Initial0+i])), v.initials[i]);
+    v.intervalDays = count(f[Interval]);
+    return {Status::Ok};
+}
+} // namespace teds::ieee1451_4
