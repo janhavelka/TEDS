@@ -4,12 +4,70 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 5ec269b4280cdecede802c40be1d30ec3a2f8a9b |
+| Revision | e4f54801b3f6bf2ac2802814501b540fe95cf31f |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Acceleration and force checks, phase c, 2026-12-29
+
+**All four local checks passed at `e4f54801`.** The [independent
+reviews](#acceleration-and-force-review-phase-c) found no regression.
+The [six fixed layouts](prompt_28.md#reviewed-arrangements) support
+both directions. The disputed branches still prevent handoffs for
+25, 26 and 43. Clean acceptance of the reviewed update remains pending.
+
+The wrapper confirmed main equal to origin/main at 07:04:48. The title
+and seven paths matched request `20261229-065204`. Native receipt
+`20261229-070338-native-56608` passed 8/8 including 56 tests on the
+edits over `5ec269b4`. The last clean acceptance covered `23b92265` only.
+
+Rebuilt the [proposed scope](#scope-after-stage-28) from the producer
+reports outside the checkout. The 41 subjects, four checks, 38 exclusions,
+gaps and 318 handoffs matched phase b byte for byte. Verified all 13
+portions of the eight blocked reports, 22 nested references, 52 results
+in 38 files and 16 definition digests. Both `check_audit` and
+`check_evidence` passed. All eleven vector scripts passed. Regenerated
+`dynamic_force.inc` byte for byte and reproduced the 184 ID and 972
+body cuts for user TDL.
+
+Repeated the [focused checks](#consumer-checks-after-stage-28) with
+the same binaries and matching runtimes. GCC Release passed 22/22,
+LLVM-MinGW i686 Release and x86-64 ASan and UBSan each passed 13/13,
+and the provider passed 33/33. Host runner regressions, version generation
+in check mode and Doxygen 1.13.2 with temporary output passed.
+
+| Required check | Reproduction at `e4f54801` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Storage routes and reader checks agreed. All 10,240 single-bit faults identified the affected page and withheld the view without changing the destination. |
+| [edition-verdict](prompt_55.md) | PASS. Repeated 10,864 unpacked inspector calls, including 7,760 edition refusals, 776 exact exports and 388 last-page failures. The 782 user calls preserved the 14-bit stop. |
+| [packaging](prompt_56.md) | PASS. Fresh installed trials `202f9fa1` and `e3c4fec4` passed 23 clients without the provider and 26 with it. Checked the maps, version selection and three provider refusals. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports and the snapshot test reproduced four prefix comparisons and four mapping diagnostics. The 64-byte demonstration excludes full-chip integration. |
+
+Verified the three [saved archives](#acceleration-and-force-package-trials)
+by digest. Compared all 136 members of each with the committed files,
+including the change log and example guide. Accounted for
+[CRLF in five files](#temperature-and-bench-checks-phase-c-2026-12-29)
+and verified the IDF manifest serialization.
+Repeated the archive rejection tests. All 87 links to other files and
+15 same-page links per archive resolved. All 17 unpacked examples passed.
+The three maps each showed one selected definition and eight shared
+objects. The force, acceleration, 26 and 43 examples gave 230, 218,
+181 and 180 bits respectively.
+
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md), four
+licenses and 65 provider files. The [driver comparison](#driver-and-rehearsal-limits)
+is unchanged. The local OneWireEEPROM commit `10701de3` changes the
+expression at line 566. Its local origin/main `7f6d12cc` still matches
+the pinned source there. No replacement selected. Repeated the 18
+offline checks including five symbol checks. Case 64 gave 32 raw
+matches and case 62 gave 32 unsupported results. All 64 corruptions
+and 256 simulated failures withheld frames. Stages 40 and 78 remain
+blocked. No 79 maintenance path, 80 freeze, new target result, editor
+exchange, hardware evidence or downstream approval. Remote CI is
+deferred to promptset end. Release gates remain open.
 
 ### Acceleration and force audit, phase b, 2026-12-29
 
@@ -18,7 +76,7 @@ adds six fixed IEEE 1451.4-2004 layouts tested in both directions.
 Programmable settings and attached transducers still lack authoritative
 field rules. No new template handoffs. The [inspector](../../examples/README.md#offline-inspector)
 still stops at the first standard ID. Independent phase c review and
-clean acceptance of this update remain open. Remote CI is deferred to
+clean acceptance were pending at this checkpoint. Remote CI is deferred to
 promptset end.
 
 The wrapper confirmed main equal to origin/main at `5ec269b4` at
@@ -4011,6 +4069,40 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Acceleration and force review, phase c
+
+Two fresh independent read-only reviews ran in parallel at `e4f54801`.
+Both covered the stage 28 delivery since `2e315a21` and the seven-file
+audit update since `5ec269b4`.
+
+- **Sources and requirements.** The reviewer inverted the scales with
+  60-digit decimal arithmetic, independently packed the 48 records
+  (11,140 bits) and rebuilt three chains. The fields, units, roles,
+  selectors and reserved codes agreed. Rechecked the [edition and
+  locators](#acceleration-and-force-field-replay) with PyMuPDF 1.27.2.2
+  and repeated the [worksheet calculation](inputs/dynamic-force-v1.md#reproduction-and-failure-expectations)
+  including 4,793 shorter limits. The [2006 project notice](https://share.ansi.org/shared%20documents/Standards%20Action/2006%20PDFs/SAV3718.pdf#page=15)
+  leaves publication of a correction unverified. Keep axis 3 for
+  retention only, the listed units and the D067 stops at 78 and 89.
+- **Implementation and callers.** The reviewer checked the API,
+  descriptor, typed outputs, omissions, maps and packages. Recompiled
+  the independent client with GCC 15.1.0 against the unpacked host
+  library. All 99,165 negative calls preserved the input and full
+  output. For each decoder try the 255 other IDs at 74 bits. For each
+  amplifier try every 14-bit attached manufacturer at 88, 89 and 400
+  bits. For programmable records set bit 75 in each four-bit control
+  pattern at 74, excluding attachments, and test 77, 78 and 400 bits.
+  The reviewer's 1,224 inspector calls on the 51 new images agreed
+  with the full replay above.
+
+Reproduced the independent stop predictions over all 11,188 limits.
+Repeated with a 48-byte input, first clearing every bit beyond the
+limit and then setting each one. Each fill gave 5,822 truncations,
+5,350 unsupported results and 16 successes. Every failure left the
+entire output unchanged. Reread [67](../prompts/67_final-independent-audit.md)
+and checked the integrated diff. No code change or invalidated consumer
+result. Stage 61 has no verdict to refresh.
+
 ### Acceleration and force review
 
 Two fresh independent read-only reviews ran in parallel on clean
@@ -5718,11 +5810,11 @@ do not cover every such input.
 
 ## Next action
 
-Review the committed [phase b update](#acceleration-and-force-audit-phase-b-2026-12-29)
-in phase c. Repeat both independent reviews and the affected checks.
-Compare the archived bytes with the committed package inputs. Require
-clean wrapper acceptance before publishing the refreshed scope and
-handoffs in phase d.
+In phase d verify the synchronized review commit and its clean wrapper
+acceptance. Repeat the [local checks](#acceleration-and-force-checks-phase-c-2026-12-29)
+and reconcile the scope with the current producer reports. Replace
+the local portion with the [audit scope and handoffs](index.md#audit-scope)
+only after acceptance.
 
 Repeat the [local audit](#scope-after-stage-28)
 when a delivery, reviewed pin or evidence changes. Rebuild the scope

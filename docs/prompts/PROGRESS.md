@@ -384,8 +384,14 @@ at `5ec269b4` included the verified portion of 28. All four local
 checks passed. Two parallel reviews confirmed the six fixed layouts
 and the stops at 78 and 89. The proposed scope has 41 subjects,
 38 exclusions and 318 unchanged handoffs. Repacked and retested the
-updated guide and change log. Phase c and clean acceptance remain
-open. Remote CI is deferred to promptset end. No release clearance.
+updated guide and change log.
+
+The [phase c review](../reports/prompt_67.md#acceleration-and-force-review-phase-c)
+at `e4f54801` reproduced the scope, decoder stops and all four local
+checks. Both independent reviews found no regression. The three
+archives matched the committed package inputs. Stage 67 remains
+PARTIAL pending clean phase d acceptance. Remote CI is deferred to
+promptset end. No release clearance.
 
 ## External inputs
 
@@ -598,6 +604,12 @@ and 242–246, 7.4.5.2.2, 7.4.5.4, Tables 15–16 and the cited B clauses.
 Reproduced the [stage 28 worksheet](../reports/inputs/dynamic-force-v1.md)
 without extending its semantic scope. The 65 provider files still
 match `3085b322`. No new rights, driver pin or hardware result.
+
+On 2026-12-29 at `e4f54801` the [phase c review](../reports/prompt_67.md#acceleration-and-force-review-phase-c)
+rechecked internal access to the same 14 base editions and the
+IEEE 1451.4-2004 locators above. All 48 worksheet records, three
+chains and 4,793 shorter limits matched. No change to fixture scope,
+template handoffs or redistribution rights.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
