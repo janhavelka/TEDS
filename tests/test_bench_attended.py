@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,7 +26,7 @@ def canonical(record):
     return (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
 
-def example(build):
+def example(build, bridge_big=False, raw_big=True):
     def item(case, big):
         sample = packet(case, big)
         fixture = sample["fixture"]
@@ -33,10 +34,11 @@ def example(build):
         ref = sample["reference"]
         fixture["fixture"] = ref["fixture"] = f"private-{case}"
         fixture["association"] = ref["association"] = f"pair-{case}"
-        return dict(fixture=fixture, memory=ref["physical"], reference=ref)
+        observer = hil.executable(build, f"teds_bench_{case}_{fixture['binding']['profile']}")
+        return dict(fixture=fixture, memory=ref["physical"], reference=ref,
+                    observer_sha256=sha(observer.read_bytes()))
 
-    return {"schema": "teds-fake-1", "62": item(62, False), "64": item(64, True),
-            "observer_sha256": sha(hil.executable(build, "teds_bench_observation").read_bytes()),
+    return {"schema": "teds-fake-2", "62": item(62, bridge_big), "64": item(64, raw_big),
             "decoder_sha256": sha(hil.executable(build, "teds_bench_decode").read_bytes())}
 
 
@@ -57,7 +59,16 @@ class Attended(unittest.TestCase):
         return messages
 
     def summary(self, result, statuses):
-        self.assertEqual(result["schema"], "teds-fake-run-2")
+        self.assertEqual(result["schema"], "teds-fake-run-3")
+        self.assertNotIn("observer_sha256", result)
+        for row in result["cases"]:
+            item = self.request.get(str(row["case"]))
+            if item:
+                self.assertEqual(row["observer_sha256"], item["observer_sha256"])
+                self.assertEqual(row["profile"], item["fixture"]["binding"]["profile"])
+            else:
+                self.assertNotIn("observer_sha256", row)
+                self.assertNotIn("profile", row)
         self.assertRegex(result["run_id"], "^[a-f0-9]{32}$")
         self.assertEqual([x["case"] for x in result["cases"]], [62, 64, 65, 63])
         self.assertEqual([x["status"] for x in result["cases"]], statuses + ["blocked", "blocked"])
@@ -82,6 +93,7 @@ class Attended(unittest.TestCase):
                     question, = self.prompts(child.stderr.readline().decode())
                     prompts.append(question)
                     self.assertEqual(question["case"], case)
+                    self.assertEqual(question["observer_sha256"], self.request[str(case)]["observer_sha256"])
                     self.assertEqual(question["request_sha256"], sha(self.source.read_bytes()))
                     self.assertIn("independent_reader", question["check"])
                     self.assertRegex(question["respond"], f"^approve {case} [0-9a-f]{{16}}$")
@@ -104,7 +116,7 @@ class Attended(unittest.TestCase):
             context, raw = base64.b64decode(json.loads(data)["original"]).split(b"\n", 1)
             capture = json.loads(context)["capture"]
             self.assertEqual(capture["frame_sha256"], sha(raw))
-            self.assertEqual(capture["image_sha256"], self.request["observer_sha256"])
+            self.assertEqual(capture["image_sha256"], self.request[str(case)]["observer_sha256"])
             self.assertEqual(capture["action"], result["request_sha256"])
             self.assertEqual(capture["trace"], "simulated-" + result["run_id"])
             self.assertEqual(json.loads(raw)["reads"], [self.request[str(case)]["memory"]] * 2)
@@ -112,7 +124,8 @@ class Attended(unittest.TestCase):
             self.assertEqual("handoff" in row, case == 62)
             status, details = hil.run(["verify", str(case), str(BUILD), sha(data)], io.BytesIO(data))
             self.assertEqual(status, 0)
-            self.assertEqual(dict(details, status="recorded"), row)
+            self.assertEqual(dict(details, status="recorded", profile=row["profile"],
+                                  observer_sha256=capture["image_sha256"]), row)
         self.assertEqual(hil.run(self.args, None)[0], 2)
         with patch.object(hil, "ask_fake", side_effect=AssertionError("reused directory")):
             self.assertEqual(hil.run(self.args, io.BytesIO())[0], 2)
@@ -139,7 +152,7 @@ class Attended(unittest.TestCase):
         return (prompt["respond"] + "\r\n").encode()
 
     def verify(self, receipt, code=2, verified=False):
-        args = ["verify-run", str(BUILD), str(self.source), str(self.output), receipt]
+        args = ["verify-run", self.args[2], str(self.source), str(self.output), receipt]
         with patch.object(hil, "ask_fake", side_effect=AssertionError("unexpected hold")), \
                 patch.object(hil, "fake_frame", side_effect=AssertionError("repeated observation")), \
                 patch.object(hil, "publish", side_effect=AssertionError("unexpected publication")):
@@ -153,6 +166,145 @@ class Attended(unittest.TestCase):
     def verify_result(self, result):
         details = self.verify(result["run_sha256"], result["observation_exit"], True)
         self.assertEqual(details, dict(result, run_verified=True))
+
+    def selected_build(self):
+        # Copy only what was selected. No matrix executable or fallback profile.
+        build = self.root / "build"
+        build.mkdir()
+        self.args[2] = str(build)
+        decoder = hil.executable(BUILD, "teds_bench_decode")
+        shutil.copy2(decoder, build)
+        shutil.copy2(str(decoder) + ".bench", build)
+        for case in ("62", "64"):
+            item = self.request[case]
+            if item:
+                profile = item["fixture"]["binding"]["profile"]
+                observer = hil.executable(BUILD, f"teds_bench_{case}_{profile}")
+                shutil.copy2(observer, build)
+                shutil.copy2(str(observer) + ".bench", build)
+        return build
+
+    def test_fixed_selections(self):
+        for bridge_big in (False, True):
+            for raw_big in (False, True):
+                self.request = example(BUILD, bridge_big, raw_big)
+                self.output = self.root / f"result-{bridge_big}-{raw_big}"
+                self.args[-1] = str(self.output)
+                with patch.object(hil, "fake_frame", wraps=hil.fake_frame) as observe:
+                    result = self.simulate(self.allow, 0)
+                self.summary(result, ["recorded", "recorded"])
+                profiles = ("Ds2431A2Plus", "Ds24b33")
+                self.assertEqual([call.args[2] for call in observe.call_args_list], [
+                    hil.executable(BUILD, "teds_bench_62_" + profiles[bridge_big]),
+                    hil.executable(BUILD, "teds_bench_64_" + profiles[raw_big])])
+                self.verify_result(result)
+
+    def test_only_selected_build_required(self):
+        self.request["62"] = None
+        self.selected_build()
+        result = self.simulate(self.allow, 0)
+        self.summary(result, ["skipped", "recorded"])
+        self.verify_result(result)
+
+    def reject_build(self):
+        with patch.object(hil, "ask_fake", side_effect=AssertionError("unexpected hold")), \
+                patch("subprocess.run", side_effect=AssertionError("unexpected process")):
+            self.simulate(self.allow, 2)
+        self.assertFalse(self.output.exists())
+
+    def test_crossed_builds_before_hold(self):
+        build = self.selected_build()
+        observer = hil.executable(build, "teds_bench_64_Ds24b33")
+        stamp = Path(str(observer) + ".bench")
+        original = stamp.read_bytes()
+        self.assertEqual(original, ("teds-fake-image-1 64 Ds24b33 " + hil.DRIVER + " " +
+                                    self.request["64"]["observer_sha256"]).encode())
+        stamp.unlink()
+        self.reject_build()
+        for bad in (original[:-1], original+b"x", original.replace(hil.DRIVER.encode(), b"a"*40)):
+            stamp.write_bytes(bad)
+            self.reject_build()
+        stamp.write_bytes(original)
+        observer.unlink()
+        self.reject_build()
+        for name in ("teds_bench_62_Ds24b33", "teds_bench_64_Ds2431A2Plus", "teds_bench_observation"):
+            wrong = hil.executable(BUILD, name)
+            shutil.copy2(wrong, observer)
+            stamp.write_bytes(original)
+            self.request["64"]["observer_sha256"] = example(BUILD)["64"]["observer_sha256"]
+            self.reject_build()
+            # Recreating a request from renamed files must not bless the wrong build.
+            self.request = example(build)
+            self.reject_build()
+            if name != "teds_bench_observation":
+                shutil.copy2(str(wrong) + ".bench", stamp)
+                self.reject_build()
+
+    def test_crossed_decoder(self):
+        build = self.selected_build()
+        decoder = hil.executable(build, "teds_bench_decode")
+        wrong = hil.executable(build, "teds_bench_62_Ds2431A2Plus")
+        shutil.copy2(wrong, decoder)
+        shutil.copy2(str(wrong) + ".bench", str(decoder) + ".bench")
+        self.request = example(build)
+        self.reject_build()
+
+    def test_build_changed_at_hold(self):
+        build = self.selected_build()
+        observer = hil.executable(build, "teds_bench_64_Ds24b33")
+
+        def change(prompt):
+            self.assertEqual(prompt["case"], 62)
+            observer.write_bytes(b"changed")
+            return self.allow(prompt)
+
+        with patch("subprocess.run", side_effect=AssertionError("changed build")):
+            result = self.simulate(change, 2)
+        self.summary(result, ["stopped", "not_started"])
+        self.assertEqual(result["cases"][0]["during"], "held")
+        self.verify(result["run_sha256"])
+
+    def test_build_changed_after_read(self):
+        build = self.selected_build()
+        stamp = Path(str(hil.executable(build, "teds_bench_62_Ds2431A2Plus")) + ".bench")
+        observe = hil.fake_frame
+
+        def change(*args):
+            frame = observe(*args)
+            stamp.unlink()
+            return frame
+
+        with patch.object(hil, "fake_frame", side_effect=change), \
+                patch.object(hil, "compare", side_effect=AssertionError("stale frame")):
+            result = self.simulate(self.allow, 2)
+        self.summary(result, ["stopped", "not_started"])
+        self.assertEqual(result["cases"][0]["during"], "started")
+        self.assertEqual(list(self.output.iterdir()), [self.output / "run.json"])
+
+    def test_verify_fixed_builds(self):
+        build = self.selected_build()
+        result = self.simulate(self.allow, 0)
+        observer = hil.executable(build, "teds_bench_62_Ds2431A2Plus")
+        stamp = Path(str(observer) + ".bench")
+        other = hil.executable(build, "teds_bench_64_Ds24b33")
+        compare = hil.compare
+        for path, replacement in ((observer, other), (stamp, Path(str(other) + ".bench"))):
+            original = path.read_bytes()
+            path.write_bytes(replacement.read_bytes())
+            with patch("subprocess.run", side_effect=AssertionError("wrong build")):
+                self.verify(result["run_sha256"])
+            path.write_bytes(original)
+
+            def change(case, *args):
+                verdict = compare(case, *args)
+                if case == 64:
+                    path.unlink()
+                return verdict
+
+            with patch.object(hil, "compare", side_effect=change):
+                self.verify(result["run_sha256"])
+            shutil.copy2(BUILD / path.name, path)
+        self.verify_result(result)
 
     def test_verify_cli(self):
         result = self.simulate(self.allow, 0)
@@ -181,7 +333,7 @@ class Attended(unittest.TestCase):
         path = self.output / "run.json"
         original = json.loads(path.read_bytes())
         rows = original["cases"]
-        for key, wrong in (("schema", "teds-fake-run-1"), ("mode", "live"), ("admitted", True),
+        for key, wrong in (("schema", "teds-fake-run-2"), ("mode", "live"), ("admitted", True),
                            ("physical_evidence", 0), ("runner_sha256", "0"*64), ("run_id", "a"*32),
                            ("observer_sha256", ""), ("decoder_sha256", ""), ("request_sha256", ""),
                            ("cases", rows[:-1]), ("cases", rows[::-1]), ("cases", rows+[rows[-1]]),
@@ -191,6 +343,9 @@ class Attended(unittest.TestCase):
             path.write_bytes(data)
             self.verify(sha(data))
         for index, key, wrong in ((0, "receipt_sha256", rows[1]["receipt_sha256"]),
+                                  (0, "observer_sha256", rows[1]["observer_sha256"]),
+                                  (1, "profile", rows[0]["profile"]),
+                                  (2, "observer_sha256", rows[0]["observer_sha256"]),
                                   (0, "comparison", "fields_mismatch"), (0, "handoff", None),
                                   (1, "handoff", rows[0]["handoff"]), (1, "status", "skipped"),
                                   (2, "status", "recorded"), (3, "reason", "private")):
@@ -291,8 +446,9 @@ class Attended(unittest.TestCase):
         with patch.object(hil, "compare", side_effect=KeyboardInterrupt):
             self.verify(result["run_sha256"])
         digest = hil.digest
-        observer = hil.executable(BUILD, "teds_bench_observation")
-        for target in (observer, hil.executable(BUILD, "teds_bench_decode"), SCRIPT):
+        for target in (hil.executable(BUILD, "teds_bench_62_Ds2431A2Plus"),
+                       hil.executable(BUILD, "teds_bench_64_Ds24b33"),
+                       hil.executable(BUILD, "teds_bench_decode"), SCRIPT):
             with patch.object(hil, "digest", side_effect=lambda p: "0"*64 if p == target else digest(p)), \
                     patch("subprocess.run", side_effect=AssertionError("changed build")):
                 self.verify(result["run_sha256"])
@@ -320,9 +476,10 @@ class Attended(unittest.TestCase):
         self.simulate(lambda p: b"\n", 3)
         path = self.output / "run.json"
         summary = json.loads(path.read_bytes())
+        second = summary["cases"][1]
         for change in (dict(status="declined"), dict(status="expired"),
                        dict(status="stopped", during="held"), dict(status="skipped")):
-            summary["cases"][1] = dict(case=64, **change)
+            summary["cases"][1] = dict(second, **change)
             path.write_bytes(canonical(summary))
             self.verify(sha(path.read_bytes()))
 
@@ -554,12 +711,20 @@ class Attended(unittest.TestCase):
 
     def test_invalid_inputs(self):
         with patch.object(hil, "ask_fake", side_effect=AssertionError("unexpected prompt")):
+            previous = example(BUILD)
+            previous["schema"] = "teds-fake-1"
+            previous["observer_sha256"] = sha(hil.executable(BUILD, "teds_bench_observation").read_bytes())
+            for case in ("62", "64"):
+                del previous[case]["observer_sha256"]
+            self.request = previous
+            self.reject_build()
             for key, wrong in (("grant", True), ("63", None), ("65", {}), ("schema", "live"),
                                ("observer_sha256", "0"*64), ("decoder_sha256", "0"*64),
                                ("driver_tag", "bogus")):
                 self.request = dict(example(BUILD), **{key: wrong})
                 self.simulate(self.allow, 2)
             for path, value in ((("fixture", "driver"), "1"*40), (("fixture", "instruments"), {}),
+                                (("observer_sha256",), "0"*64), (("observer_sha256",), None),
                                 (("fixture", "binding", "epoch"), 2), (("memory",), "ff"),
                                 (("fixture", "binding", "profile"), "Ds2430a"),
                                 (("reference", "association"), "swapped")):

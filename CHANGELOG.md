@@ -15,8 +15,10 @@ and caller context for receipt verification.
 The attended rehearsal asks separately before each fake observation and
 saves a summary with individual receipts and skipped or blocked cases.
 The new `verify-run` command checks a complete offline rehearsal against
-its request and summary receipt. A fresh run ID links the version 2
-summary to its simulated captures.
+its request and summary receipt. A fresh run ID links the summary to
+its simulated captures. Version 2 requests and version 3 summaries bind
+each selected case to a fixed host observer and chip profile. Retain the
+original runner and builds for earlier evidence.
 The host tests alternate independent sensors on one simulated line and
 check each frame against its own ROM and reader reference.
 The ESP-IDF observation component selects one case and chip profile and

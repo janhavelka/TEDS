@@ -441,15 +441,15 @@ def evaluate(case, data, decoder, *, framed=False, expected_decoder=None, expect
 
 def fake_request(data):
     request = parse(data)
-    fields(request, ("schema", "observer_sha256", "decoder_sha256", "62", "64"))
-    require(request["schema"] == "teds-fake-1", "unknown fake request")
-    for key in ("observer_sha256", "decoder_sha256"):
-        image(request[key], 32)
+    fields(request, ("schema", "decoder_sha256", "62", "64"))
+    require(request["schema"] == "teds-fake-2", "unknown fake request")
+    image(request["decoder_sha256"], 32)
     for case in (62, 64):
         item = request[str(case)]
         if item is None:
             continue
-        fields(item, ("fixture", "memory", "reference"))
+        fields(item, ("fixture", "memory", "reference", "observer_sha256"))
+        image(item["observer_sha256"], 32)
         fixture = item["fixture"]
         size = validate_fixture(case, fixture)["physical_bytes"]
         validate_reference(case, fixture, item["reference"])
@@ -472,6 +472,7 @@ def ask_fake(case, item, scope, stream):
     question = dict(mode="offline", case=case, setup=spec["setup"],
                     action="simulate one observation with two full reads and cleanup",
                     profile=item["fixture"]["binding"]["profile"], request_sha256=scope,
+                    observer_sha256=item["observer_sha256"],
                     check=["fixture, association, owner and build", *spec["instruments"], *spec["holds"]],
                     expires_seconds=HOLD_SECONDS, respond=answer)
     deadline = time.monotonic() + HOLD_SECONDS
@@ -499,7 +500,7 @@ def fake_frame(case, item, observer):
 
 def fake_packet(item, summary, raw):
     fixture = item["fixture"]
-    capture = dict(selection=fixture, image_sha256=summary["observer_sha256"],
+    capture = dict(selection=fixture, image_sha256=item["observer_sha256"],
                    action=summary["request_sha256"], trace="simulated-" + summary["run_id"],
                    frame_sha256=hashlib.sha256(raw).hexdigest())
     context = dict(schema="teds-frame-1", fixture=fixture, capture=capture, reference=item["reference"])
@@ -546,18 +547,40 @@ def fake_summary(request, data, run_id):
     for case, spec in CASES.items():
         if "blocked" in spec:
             rows.append(dict(case=case, status="blocked", reason=spec["blocked"]))
+        elif request[str(case)] is None:
+            rows.append(dict(case=case, status="skipped"))
         else:
-            rows.append(dict(case=case, status="not_started" if request[str(case)] else "skipped"))
+            item = request[str(case)]
+            rows.append(dict(case=case, status="not_started", profile=item["fixture"]["binding"]["profile"],
+                             observer_sha256=item["observer_sha256"]))
 
-    return dict(schema="teds-fake-run-2", run_id=run_id, mode="offline", admitted=False, physical_evidence=False,
+    return dict(schema="teds-fake-run-3", run_id=run_id, mode="offline", admitted=False, physical_evidence=False,
                 request_sha256=hashlib.sha256(data).hexdigest(), runner_sha256=digest(Path(__file__)),
-                observer_sha256=request["observer_sha256"], decoder_sha256=request["decoder_sha256"], cases=rows)
+                decoder_sha256=request["decoder_sha256"], cases=rows)
 
 
-def check_inputs(source, data, observer, decoder, summary):
+def check_image(binary, selection, expected):
+    stamp = f"teds-fake-image-1 {selection} {expected}".encode("ascii")
+    require(saved_file(Path(str(binary) + ".bench"), len(stamp)) == stamp and
+            not binary.is_symlink() and os.access(binary, os.X_OK) and digest(binary) == expected,
+            "wrong or changed rehearsal build")
+
+
+def check_inputs(source, data, build, decoder, summary):
     require(saved_file(source, MAX_REQUEST) == data, "request changed")
-    require(digest(observer) == summary["observer_sha256"] and digest(decoder) == summary["decoder_sha256"]
-            and digest(Path(__file__)) == summary["runner_sha256"], "rehearsal build changed")
+    require(digest(Path(__file__)) == summary["runner_sha256"], "runner changed")
+    check_image(decoder, "decoder", summary["decoder_sha256"])
+    # Use only selections derived from the validated request. Check every
+    # selected image before the first hold, even if a later case never runs.
+    observers = {}
+    for row in summary["cases"]:
+        if "observer_sha256" not in row:
+            continue
+        case, profile, expected = row["case"], row["profile"], row["observer_sha256"]
+        observer = executable(build, f"teds_bench_{case}_{profile}")
+        check_image(observer, f"{case} {profile} {DRIVER}", expected)
+        observers[case] = observer
+    return observers
 
 
 def run_record(summary):
@@ -568,14 +591,14 @@ def attended_fake(build, source, directory, stream):
     require(stream is not None, "missing rehearsal input")
     data = saved_file(source, MAX_REQUEST)
     request = fake_request(data)
-    observer = executable(build, "teds_bench_observation")
     decoder = executable(build, "teds_bench_decode")
     summary = fake_summary(request, data, os.urandom(16).hex())
     rows = summary["cases"]
 
     def unchanged():
-        check_inputs(source, data, observer, decoder, summary)
+        observers = check_inputs(source, data, build, decoder, summary)
         require(receipts_intact(directory, rows), "case record changed")
+        return observers
 
     unchanged()
     directory.mkdir(mode=0o700)
@@ -594,13 +617,13 @@ def attended_fake(build, source, directory, stream):
                 row["status"] = "declined"
                 code = 3
                 break
-            unchanged()
+            observers = unchanged()
             if time.monotonic() >= deadline:
                 row["status"] = "expired"
                 code = 3
                 break
             row["status"] = "started"
-            packet = fake_packet(item, summary, fake_frame(case, item, observer))
+            packet = fake_packet(item, summary, fake_frame(case, item, observers[case]))
             unchanged()
             evidence, result = evaluate(case, packet, decoder, framed=True,
                                         expected_decoder=request["decoder_sha256"], expected_memory=item["memory"])
@@ -676,9 +699,8 @@ def verify_fake_run(build, source, directory, receipt):
     data = saved_file(source, MAX_REQUEST)
     request = fake_request(data)
     expected = fake_summary(request, data, reported.get("run_id"))
-    observer = executable(build, "teds_bench_observation")
     decoder = executable(build, "teds_bench_decode")
-    check_inputs(source, data, observer, decoder, expected)
+    check_inputs(source, data, build, decoder, expected)
     rows = reported.get("cases")
     require(type(rows) is list and len(rows) == len(CASES), "missing cases")
     require(all(reported.get(k) == v for k, v in expected.items() if k != "cases"), "wrong run inputs")
@@ -689,6 +711,8 @@ def verify_fake_run(build, source, directory, receipt):
     names = {"run.json"}
     for row, actual in zip(expected["cases"], rows):
         require(type(actual) is dict and actual.get("case") == row["case"], "wrong case order")
+        for key in ("profile", "observer_sha256"):
+            require(actual.get(key) == row.get(key), "wrong case build")
         if code or row["status"] != "not_started":
             continue
         case = row["case"]
@@ -730,7 +754,7 @@ def verify_fake_run(build, source, directory, receipt):
             require(entry.name in names, "unexpected run file")
             names.remove(entry.name)
     require(not names and receipts_intact(directory, expected["cases"]), "case record changed")
-    check_inputs(source, data, observer, decoder, expected)
+    check_inputs(source, data, build, decoder, expected)
     require(saved_file(path, MAX_RUN) == record, "run summary changed")
     return code, dict(expected, run_sha256=receipt, run_verified=True)
 

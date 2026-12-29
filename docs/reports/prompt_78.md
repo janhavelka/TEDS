@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | 8d7e23467d5b85a01e96643620fb0fbde36c4e40 |
+| Revision | d740438f8b49c390d583cc45081bac0da7a4bdb9 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,13 +12,61 @@
 
 ## Evidence
 
+### Fixed builds for attended simulations
+
+Phase b, 2026-12-29. Focused checks passed on working changes over
+the revision above, synchronized at 03:27:59. Wrapper receipt
+`20261229-032647-native-44992` passed eight checks including 52 native
+tests on the previous sensor edits over `8d7e2346` only. Wrapper checks
+and synchronization for this change are pending. The [ESP provider
+failure](#fixed-observation-builds) keeps overall checks at FAIL.
+
+[D103](../decisions.md) applies the fixed host selections to
+[attended simulations](../../examples/onewire-bench/README.md#rehearse-operator-holds).
+[CMake](../../CMakeLists.txt) writes a [build record](../../tests/bench_image.cmake)
+beside each fixed observer and the decoder in the provider test build.
+[hil.py](../../scripts/hil.py) checks the selected cases, profiles, driver
+revision, roles and digests before prompting. Request version 2 pins
+each selected observer. Summary version 3 retains those pins even when
+the run stops early. Each capture names its own observer. Verification
+checks the same selections and runs only the decoder. Keep earlier
+evidence with its original runner and binaries. This assumes a trusted,
+stable build directory and conveys no physical authorization.
+
+Rechecked [39](prompt_39.md), [40](prompt_40.md), [15](prompt_15.md)
+and the existing decode handoffs. Matched 65 provider files to the pin
+and reopened the 16 comparison paths and four MIT notices from the
+[source checks](#source-checks). No release tag at the pin locally.
+Rechecked internal IEEE 1451.4-2004 access with PyMuPDF 1.27.2.2 at the
+[frame import locators](#saved-frame-import) and 8.2.1. Corrections
+remain unverified. No new board, reader or independent fixture evidence.
+
+- PASS the [frame import commands](#saved-frame-import) on the existing
+  Release provider build B, including 18/18 CTest, host link checks,
+  20/20 replay and 414 worksheet combinations plus limits and negative
+  cases. PASS `python -B tests/test_hil.py` 6/6 and
+  [attended tests](../../tests/test_bench_attended.py) 38/38.
+- PASS the [example recipe](../../examples/onewire-bench/README.md#rehearse-an-ordinary-read)
+  in a fresh directory, 15/15. Ran its request generation, simulated
+  holds and `verify-run` with verification input redirected to the null
+  device. Both selected comparisons matched. Cases 65 and 63 remained
+  blocked. All three evidence files stayed byte-identical.
+- Exercised all four profile pairings, a skipped case with its observer
+  absent, missing and crossed records, changed builds during a hold,
+  observation and verification, and tampered summary rows. Rejected
+  an earlier request with one observer digest before any hold.
+- PASS `doxygen tests/Doxyfile` and the three [distribution commands](#saved-frame-import).
+  Verified all 124 members and rejection checks per archive. The
+  isolated PlatformIO native client ran. No target retry on the unchanged pin.
+
 ### Independent sensors
 
 Phase b, 2026-12-29. Focused checks passed on working changes over
-the revision above, synchronized at 03:15:23. Receipt
+`8d7e23467d5b85a01e96643620fb0fbde36c4e40`, synchronized at 03:15:23. Receipt
 `20261229-031357-native-6688` passed eight wrapper checks including
 52 native tests on the previous verification edits over `ccd367f5` only.
-New wrapper checks and synchronization are pending. The [ESP provider
+See [fixed builds for attended simulations](#fixed-builds-for-attended-simulations)
+for the subsequent receipt. The [ESP provider
 failure](#fixed-observation-builds) keeps the overall checks at FAIL.
 
 Rechecked [39](prompt_39.md), [40](prompt_40.md), the [15](prompt_15.md)
@@ -525,13 +573,23 @@ the repairs and tested removal of each flag. POSIX pipe behavior was
 reviewed only. No previous physical or reader results affected.
 Full c review and d acceptance remain open.
 
+Two independent parallel reviews over `d740438f` covered CMake selection,
+build records, package boundaries, holds and receipt verification.
+Both ran the 38 attended tests. Reproduced all 20 substitutions among
+the five fixed build outputs with matching records and recalculated
+request digests. Each failed before any hold, process or output. Confirmed
+that removing a build record alone does not force a Ninja relink.
+Documented recovery and repeated all three package checks. No outstanding
+review findings for this change. Windows execution only. No earlier
+physical evidence affected. Full c review and d acceptance remain open.
+
 ## Next action
 
-Continue phase b offline. The attended simulation still runs the host
-matrix executable. Bind each requested case and exact profile to its
-fixed host executable and digest. Check changed or crossed builds before
-asking for approval and when verifying the saved run. Preserve prior
-receipt scopes and keep the independent sensors separate from case 65.
+Continue phase b offline. The fixed observer and decoder emit bounded
+responses, but [hil.py](../../scripts/hil.py) buffers subprocess output
+before checking the length. Enforce the limit during collection and
+rehearse excess output, stalled helpers and interruption. Preserve
+timeouts, no retries, prior receipts and passive planning.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.

@@ -300,9 +300,16 @@ a physical action to resolve a file error.
 
 ## Rehearse operator holds
 
-Only `attended --fake` runs observations. It uses the two host executables
-above in a trusted build directory B. Keep that build, the runner and the
-private working directory under your control throughout the rehearsal.
+Only `attended --fake` runs observations. Use the [provider build](#rehearse-an-ordinary-read)
+in a trusted directory B. Keep that build, the runner and the private
+working directory under your control throughout the rehearsal.
+After linking, CMake writes a `.bench` file beside the decoder and each
+fixed host observer, appending the suffix to the complete executable
+name. Preserve these files with the binaries for verification. If a
+record is missing, an incremental build can leave it missing. Restore
+the original files for verification. For a new rehearsal, rebuild in a
+fresh directory and generate a new request.
+
 The example below creates a synthetic request from the test worksheet.
 Use absolute paths for B and a fresh private directory D outside Git.
 Run from the checkout root with a terminal available for responses.
@@ -317,9 +324,19 @@ of at most 32768 bytes. Keep the original with the results.
 
 | Key | Contents |
 | --- | --- |
-| `schema` | `teds-fake-1` |
-| `observer_sha256`, `decoder_sha256` | Lowercase hex digests of `teds_bench_observation` and `teds_bench_decode` |
-| `62`, `64` | Each has `fixture` and `reference` as in [replay](#input-contract), plus `memory` with the full simulated chip bytes in lowercase hex. Use null to skip one case. |
+| `schema` | `teds-fake-2` |
+| `decoder_sha256` | Lowercase hex SHA-256 of `teds_bench_decode` |
+| `62`, `64` | Each has `fixture` and `reference` as in [replay](#input-contract), `memory` with the full simulated chip bytes in lowercase hex and `observer_sha256` with the lowercase hex SHA-256 of `teds_bench_CASE_PROFILE`. Use null to skip one case. |
+
+For example, case 62 with profile `Ds2431A2Plus` uses
+`teds_bench_62_Ds2431A2Plus`. Before the first prompt the runner checks
+the decoder and all selected observers against the original request and
+the build records. Each observer record identifies the case, profile,
+driver revision and executable digest. The decoder record identifies
+its role and digest. The runner repeats the checks before starting each
+observation and before saving its result. A skipped case needs no observer.
+There is no fallback to the matrix executable. The records detect mix-ups
+within a trusted build. They do not authenticate the binaries.
 
 Use the fixed bindings from `tests/test_bench_observation.cpp` in the
 checkout. Port, epoch, connection and configuration are 1, route is 3,
@@ -328,8 +345,8 @@ chip is 19 and content is 27. Use address 0 and either DS2431 A2+
 (`2301020304050628`, 512 bytes). The two case selections are independent.
 No application register, multi-node or maintenance action is available.
 
-1. Check the request digest, case, profile, owner, association, instruments
-   and listed holds at each prompt on standard error. Each prompt covers
+1. Check the request and observer digests, case, profile, owner, association,
+   instruments and listed holds at each prompt on standard error. Each prompt covers
    one simulated observation including entry, two full reads and cleanup.
    There is no disconnect, replacement or change to a physical line.
 2. To proceed, type the exact `respond` line and press Enter. Each prompt
@@ -340,7 +357,8 @@ No application register, multi-node or maintenance action is available.
 3. Keep the final JSON from standard output separately. Use its
    `run_sha256` to [verify the run](#verify-a-rehearsal). Case files
    contain the [original frame](#import-a-saved-frame) and a generated
-   context. The request digest is the `action`. The `trace` is
+   context. The selected observer digest is the `image_sha256`.
+   The request digest is the `action`. The `trace` is
    `simulated-` followed by the fresh 32-digit hexadecimal `run_id`.
    Keep the request separately. No response is stored.
 
@@ -368,21 +386,25 @@ same runner. Replace RUN_SHA256 with the separately retained receipt.
 python scripts/hil.py verify-run B D/request.json D/run RUN_SHA256
 ~~~
 
-This command reads the observer binary for its digest and invokes only
-the native decoder. It never prompts for approval, repeats observations
-or writes evidence. Keep the files stable during verification. Use
+This command checks the build records and binary digests for every
+selected case and invokes only the native decoder. It never prompts for
+approval, repeats observations or writes evidence. Keep the files stable
+during verification. Use
 regular files and a dedicated run directory without symbolic links.
 The directory must contain only `run.json` (up to 8192 bytes) and one
 `case-N.json` (up to 49152 bytes) per recorded case. Reconcile any
 leftover private files before checking the whole run.
 
-The verifier checks the `teds-fake-run-2` summary against the request,
-builds, case order and stop conditions. It checks each original frame
+The verifier checks the `teds-fake-run-3` summary against the request,
+builds, case order and stop conditions. Each selected row retains its
+profile and observer digest even if the run stopped before that case.
+The verifier checks each original frame
 against its run ID, selection, simulated memory and reader reference,
 then recomputes the verdict and any decode handoff. The run ID separates
-repeated rehearsals of identical requests. Earlier summaries lack this
-binding. For those, use the original runner and [individual case
-receipts](#compare-a-replay).
+repeated rehearsals of identical requests. Keep earlier requests and
+summaries with their original runner, builds and receipts. Version 2
+summaries identify one matrix executable for the whole run. Version 1
+has no run ID and needs [individual case receipts](#compare-a-replay).
 
 On consistent evidence, `run_verified=true` and the command returns the
 saved `observation_exit`. This includes stopped runs, refusals, comparison

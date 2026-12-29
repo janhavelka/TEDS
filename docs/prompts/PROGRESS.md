@@ -324,9 +324,10 @@ fails at Transport.cpp:566. Changes over `42c0275d` added standalone
 frame import and exact preservation in private receipts. All 18 focused
 checks passed. Over `ccd367f5`, whole-run verification passed 31 attended
 tests and the 18 focused checks. Over `8d7e2346`, all 18 passed with
-independent sensors on one simulated line. Continue by binding each
-fake observation to its fixed case and chip build. Target links and
-board owners remain open.
+independent sensors on one simulated line. Over `d740438f`, the runner
+checks a fixed host build per selected case and chip profile. All 38
+attended tests and 18 focused checks passed. Continue with bounded
+subprocess output collection. Target links and board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -487,6 +488,12 @@ rechecked internal access at `8d7e2346` to the same IEEE 1451.4-2004
 locators plus 4.2.2, 5.1.1, 6.4 and Figures 5–6. Corrections remain
 unverified. Rechecked the pinned driver export and stage 15 worksheet.
 The synthetic sensor pair adds no independent reader or hardware evidence.
+
+On 2026-12-29 [stage 78 fixed simulations](../reports/prompt_78.md#fixed-builds-for-attended-simulations)
+rechecked internal IEEE 1451.4-2004 access at `d740438f` for 5.1.2,
+6.2.2, 6.3.1, 8.1.2.1–2, 8.2.1, 8.3–8.5, Figures 10 and 14,
+Tables 17–20 and A.10. Corrections remain unverified. Rechecked the
+provider pin and stage 15 worksheet. No new tag, fixture or board evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
