@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -464,6 +464,14 @@ The 43 subjects, 36 exclusions and 320 handoffs matched phase b.
 Clean phase d acceptance remains pending. Remote CI is deferred
 to promptset end. Hardware and release gates remain open.
 
+On 2026-12-29 [stage 67 acceptance](../reports/prompt_67.md#extension-acceptance-phase-d-2026-12-29)
+passed 9/9 at `b08a8c43`, including 61 Release tests. Both independent
+reviews and all four local checks passed. The audit covers 43 subjects
+and excludes 36. The 320 handoffs cover 160 paired branches of
+Templates 29–39. Stage 31 adds synthetic extensions only. Stages 40
+and 78 remain blocked. Remote CI is deferred to promptset end.
+Release, hardware and product gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -717,6 +725,13 @@ the IEEE 1451.4-2004 locators above. The four file sums and digests,
 twelve extension images and all 905 limits matched the worksheet.
 All 65 provider files matched `3085b322`. No change to redistribution
 rights, supported definitions or fixture scope.
+
+On 2026-12-29 at `b08a8c43` the [acceptance review](../reports/prompt_67.md#extension-review-phase-d)
+reopened the same 14 base publications for internal use. Rechecked
+IEEE 1451.4-2004 Tables 2–4, Figures 5–7, clauses 6–7, Annexes A,
+B, H and J and the extension worksheet. All 65 files of the reviewed
+driver export matched `3085b322`. No new rights, driver pin or fixture
+scope.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
