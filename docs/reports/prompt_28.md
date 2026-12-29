@@ -3,13 +3,49 @@
 | Field | Value |
 | --- | --- |
 | Stage | 28 |
-| Status | PARTIAL |
-| Revision | 9a9e21c2dde4b3ccdb90ecc16e503e0cb584acca |
+| Status | BLOCKED |
+| Revision | 23b92265a92a70c1f5ed01c9f23c28fc36971a91 |
 | Outputs | `dynamic-force-25-26-43` |
-| Checks | NOT RUN |
+| Checks | BLOCKED |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance
+
+**Local acceptance passed at `23b92265` on 2026-12-29.** All six
+[fixed arrangements](#reviewed-arrangements) passed decode and encode.
+The [D067 disputes](prompt_74.md#d067-field-review) affect every ID,
+so no complete template qualifies for [handoff](index.md#template-handoffs).
+The verified portion below covers the fixed cases and safe stops.
+
+The wrapper verified main equal to origin/main at 06:30:42. The title
+and five paths match request `20261229-062209`. Native receipt
+`20261229-062949-native-46620` passed 8/8 on edits over `9a9e21c2`.
+Clean acceptance `20261229-063046-acceptance-41904` passed 9/9 on the
+full revision above with `clean_source=true`.
+
+- The [Release build](../prompts/VERIFICATION.md#native-code-and-consumers)
+  passed 56/56 tests, including the dynamic caller, three examples,
+  descriptor, selector and runtime checks. The offline example reported
+  40 logical bytes and 84 free. Git whitespace, prompt eligibility,
+  5,071 local links, 822 prompt checks and repository regressions passed.
+- [Consumer trial](../../tests/consumers.cmake) `b504f6b6` verified
+  136 archive members and 23 clients without a driver, including
+  the isolated 25, 26 and 43 selections. Recompiled the updated
+  [acceleration instructions](../../examples/README.md#acceleration-and-force)
+  against the accepted Release library with MinGW GCC 15.1.0 and
+  the focused flags below. The example passed at 218 bits. The
+  26-client provider result remains scoped to `9a9e21c2`.
+- Rechecked all 16 comparison paths at their pins. The stage 14
+  binding and test still match `f019370f`. PyMuPDF 1.27.2.2 verified
+  internal access to the 2004 base edition and the Clause 7, Annex A
+  and Annex B locators below. No applicable published correction verified.
+- CPython 3.12.10 repeated the [independent calculation](inputs/dynamic-force-v1.md#reproduction-and-failure-expectations)
+  for 48 records, three chains and 4,793 shorter limits. All 20 layouts
+  matched the per-ID extent ranges. Regenerating `dynamic_force.inc`
+  with the [worksheet checker](../../tests/check_dynamic_force_vectors.py)
+  gave the same bytes as the acceptance build and phase c.
 
 ### Phase b body checks, 2026-12-29
 
@@ -279,12 +315,28 @@ the whole section opaque. No codec change needed.
 Stage 67 remains open. Remote CI is deferred to promptset end.
 No target, editor, hardware, conformance or release result.
 
+### Phase d review
+
+Two fresh parallel read-only reviews covered `a9b85f14..23b92265`.
+The source reviewer reconstructed all 11,140 record bits and three
+chains independently. The consumer reviewer checked the stopping
+rules, typed units, bounds, failed writes, guide substitution and
+installed selections against the receipt. Both confirmed the limits
+on all three IDs. No implementation defect found.
+
+Reread the prompt and compared the integrated changes with phase c.
+Only the guide and evidence changed. Confirmed 18 stops at bit 78 and
+14 at bit 89. These are raw placement checks for the disputed paths.
+Kept the three manifest entries partial and the register gaps open.
+Stage 67 remains open for the expanded local review. Remote CI is
+deferred to promptset end. No editor, hardware or release evidence.
+
 ## Next action
 
-In phase d verify synchronization and clean wrapper acceptance of the
-reviewed checkpoint. Record the tested portion and keep the group open
-while no complete member qualifies. To extend coverage obtain an authoritative
-exception or clarification for passive and the attached model,
-numeric version and serial. Verify permitted use and independently
-derive semantic vectors for those cases before enabling either
-direction. Retest the chains and consumers before publishing any ID.
+Resume 28 when an authoritative interpretation resolves a disputed
+UnInt range under 7.4.5.2.2. Programmable cases on 25, 26 and 43 need
+the passive flag ruling under B.6.2.1. Attached cases on 26 and 43
+also need the model, numeric version and serial rulings under B.6.1.1–2
+and Table 2. Verify permitted use and independently derive semantic
+fixtures before enabling each affected branch. Retest both directions,
+omissions, chains and isolated consumers before publishing any ID.
