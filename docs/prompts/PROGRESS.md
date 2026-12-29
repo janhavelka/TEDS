@@ -323,8 +323,10 @@ ESP-IDF component and probe compiled, but the reviewed driver still
 fails at Transport.cpp:566. Changes over `42c0275d` added standalone
 frame import and exact preservation in private receipts. All 18 focused
 checks passed. Over `ccd367f5`, whole-run verification passed 31 attended
-tests and the 18 focused checks. Continue with independent sensors on
-one simulated line. Target links and board owners remain open.
+tests and the 18 focused checks. Over `8d7e2346`, all 18 passed with
+independent sensors on one simulated line. Continue by binding each
+fake observation to its fixed case and chip build. Target links and
+board owners remain open.
 Live access is disabled. Remote CI is deferred to promptset end.
 
 ## External inputs
@@ -479,6 +481,12 @@ rechecked internal access at `ccd367f5` to the same IEEE 1451.4-2004
 locators, driver export and stage 15 worksheet. Corrections remain
 unverified. No new permission, fixture, tag, independent reader or
 hardware evidence.
+
+On 2026-12-29 [stage 78 independent sensors](../reports/prompt_78.md#independent-sensors)
+rechecked internal access at `8d7e2346` to the same IEEE 1451.4-2004
+locators plus 4.2.2, 5.1.1, 6.4 and Figures 5–6. Corrections remain
+unverified. Rechecked the pinned driver export and stage 15 worksheet.
+The synthetic sensor pair adds no independent reader or hardware evidence.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

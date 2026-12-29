@@ -79,6 +79,15 @@ Check that all 15 tests ran. Link inspection needs an unstripped
 executable and a compatible `nm`. Other configurations can retain unused
 write code. Never use a host test binary as a firmware image.
 
+`teds_bench_route` alternates two independent synthetic sensors on one
+simulated route. Each fixed host build reads A, B and A again with
+separate grants, two targeted acquisitions per grant and separate frame
+imports. Both sensors repeat the same Basic bytes. The test checks both
+distinct and identical images. A known duplicate ROM or a withdrawn
+owner assurance stops publication. The owner must establish uniqueness
+or isolation independently. This test neither detects duplicate ROMs
+on a real line nor assembles a multi-node TEDS.
+
 The test supplies a serialized owner and synthetic time limits. It calls
 `bench::observe` directly through `TEDS::onewire`. The CLI and the board
 owner have no live connection. A port implementation must do the following.

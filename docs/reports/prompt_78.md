@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 78 |
 | Status | PARTIAL |
-| Revision | ccd367f531daf981ba9bff4fc6caa8d6832845c4 |
+| Revision | 8d7e23467d5b85a01e96643620fb0fbde36c4e40 |
 | Outputs | `bench-runner` |
 | Checks | FAIL |
 | Classes | source-review, host-test |
@@ -12,13 +12,65 @@
 
 ## Evidence
 
+### Independent sensors
+
+Phase b, 2026-12-29. Focused checks passed on working changes over
+the revision above, synchronized at 03:15:23. Receipt
+`20261229-031357-native-6688` passed eight wrapper checks including
+52 native tests on the previous verification edits over `ccd367f5` only.
+New wrapper checks and synchronization are pending. The [ESP provider
+failure](#fixed-observation-builds) keeps the overall checks at FAIL.
+
+Rechecked [39](prompt_39.md), [40](prompt_40.md), the [15](prompt_15.md)
+worksheet and decode handoffs and all 65 provider files against the
+[pin](#source-checks). No local release tag at the pin. Reopened IEEE
+1451.4-2004 internally with PyMuPDF 1.27.2.2 at the [frame import
+locators](#saved-frame-import), 4.2.2, 5.1.1, 6.4 and Figures 5–6.
+Corrections remain unverified. A repeated Basic identity cannot select
+a sensor. The owner supplies a unique or isolated ROM and its binding.
+No new fixture, board or independent reader evidence.
+
+The [owner fixture](../../tests/test_bench_observation.cpp) alternates
+A, B and A on one simulated route under three separate grants. Each
+successful pass checks the exact Match ROM bytes, ordinary read header,
+complete transfer and release. Separate fake memory counters confirm
+four reads of A and two of B. The synthetic ROMs share 55 leading wire
+bits per profile. Independent polynomial division gave CRC bytes
+`57` and `db` for DS2431 A2+, `28` and `a4` for DS24B33.
+Withheld permission on a known duplicate, changed selection and lost
+uniqueness between passes all prevented frame publication. There is
+no duplicate discovery or multi-node assembly claim.
+
+Reused the Release provider build B, [flags](#focused-checks) and
+[frame import commands](#saved-frame-import). Also ran
+`python -B tests/test_hil.py` and the [route tests](../../tests/test_bench_route.py)
+directly on Windows.
+
+~~~sh
+python -B tests/test_bench_route.py B/teds_bench_observation.exe B B/teds_bench_62_Ds2431A2Plus.exe B/teds_bench_62_Ds24b33.exe B/teds_bench_64_Ds2431A2Plus.exe B/teds_bench_64_Ds24b33.exe -v
+~~~
+
+- PASS 18/18 CTest including four fixed configurations and host link
+  checks, 3/3 route, 6/6 CLI, 31/31 attended, 20/20 replay and 414
+  worksheet combinations plus limits and negative cases.
+- Verified separate offline receipts for identical images and different
+  images with the same Basic bytes. Case 62 followed precision 0 or 2.
+  Case 64 stayed raw. Crossed frames, selections, ROMs, chip and content
+  revisions and reader associations produced no receipt. A valid but
+  different image under the expected binding recorded a physical mismatch
+  without a handoff. A bad checksum on B's last page left only A's first frame.
+- PASS the three frame import distribution commands. All 124 members
+  passed in each host, PlatformIO and ESP-IDF component archive, including
+  rejection checks. The isolated PlatformIO native client ran. No target
+  retry on the unchanged driver.
+
 ### Rehearsal verification
 
 Phase b, 2026-12-29. Focused checks passed on the working changes over
-the revision above, synchronized at 03:05:05. Wrapper receipt
+`ccd367f531daf981ba9bff4fc6caa8d6832845c4`, synchronized at 03:05:05. Wrapper receipt
 `20261229-030328-native-50544` passed eight checks including 52 native
-tests on the previous frame import edits over `42c0275d` only. New
-wrapper checks and synchronization are pending. The [ESP provider
+tests on the previous frame import edits over `42c0275d` only. See
+[independent sensors](#independent-sensors) for the next receipt. The [ESP provider
 failure](#fixed-observation-builds) remains open.
 
 [D102](../decisions.md) binds a version 2 simulation summary and its
@@ -190,7 +242,7 @@ doxygen tests/Doxyfile
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "eed8e6ff42cfa65474afc795d8afa3e182c15a7821463143f606b6649acaa411"}
+  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "1590a7ce9d76d4d866dec7cc3be1e8a8a9ee8738c6ae039004843cf660e5d6fd"}
 }
 ~~~
 
@@ -461,14 +513,25 @@ history. Isolated the changed request tests to one case. A fresh reviewer
 confirmed the repairs with either case selected first. No earlier physical
 or interoperability evidence affected. Full c review and d acceptance remain open.
 
+Two independent parallel reviews of the changes over `8d7e2346` checked
+ROM selection, grants, release, frame import and saved records. Confirmed
+the missing stream error check in the refactored writer and assertions
+that passed on absent summary keys. Restored the check after flushing.
+Require both flags to be exactly false in each saved record. Added closed
+pipe and individual identifier swaps to the regressions. All four Windows
+builds failed as expected on a closed output pipe. The distinct buffered
+stream error was identified by inspection. A fresh reviewer confirmed
+the repairs and tested removal of each flag. POSIX pipe behavior was
+reviewed only. No previous physical or reader results affected.
+Full c review and d acceptance remain open.
+
 ## Next action
 
-Continue phase b with independent sensors on one simulated line.
-The [owner fixture](../../tests/test_bench_observation.cpp) currently
-uses the second responder only for presence on disconnect. Exercise
-alternating targeted observations with distinct images, repeated Basic
-identity and separate owner grants. Check exact ROM selection in traces
-and reject crossed evidence. Keep these records separate from case 65.
+Continue phase b offline. The attended simulation still runs the host
+matrix executable. Bind each requested case and exact profile to its
+fixed host executable and digest. Check changed or crossed builds before
+asking for approval and when verifying the saved run. Preserve prior
+receipt scopes and keep the independent sensors separate from case 65.
 Complete multi-node association, missing or reordered regions and generation
 checks as inputs permit. Only the fake observer joins driver and replay.
 No production authorization mechanism, qualified firmware or live access.

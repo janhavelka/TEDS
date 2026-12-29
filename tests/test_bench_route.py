@@ -2,17 +2,122 @@
 """Exercise the pinned provider's fake bus, then import both actual passes."""
 import base64
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
 import unittest
 
-from test_bench_replay import SCRIPT, encoded, frame_input, frame_parts, packet
+from test_bench_replay import SCRIPT, encoded, frame_input, frame_parts, hil, packet, replace_image
+
+
+def sensor(case, big, second, identical, digest):
+    sample = packet(case, big, precision=2 if second and not identical else 0)
+    selected, ref = sample["fixture"], sample["reference"]
+    binding = selected["binding"]
+    binding.update(route=3, epoch=1, connection=1, configuration=1, content=27)
+    if second:
+        binding.update(chip=20, content=28, rom="23010203040586a4" if big else "2d010203040586db")
+        ref["rom"] = binding["rom"]
+        selected["association"] = ref["association"] = "pair8"
+        selected["fixture"] = ref["fixture"] = "second-fixture"
+        if not identical:
+            logical = bytearray.fromhex(ref["logical"])
+            logical[-1] = 0x27
+            replace_image(sample, logical)
+    context, frame = frame_parts(sample)
+    frame["binding"] = binding
+    context["capture"].update(selection=selected, image_sha256=digest)
+    return context, frame
 
 
 class Route(unittest.TestCase):
+    def imported(self, context, frame, expected=0):
+        case = str(context["fixture"]["case"])
+        data = frame_input(context, frame)
+        with tempfile.TemporaryDirectory() as output:
+            code, result = hil.run(["import-frame", case, BUILD, output], io.BytesIO(data))
+            self.assertEqual(code, expected, result)
+            if expected == 2:
+                self.assertFalse(list(Path(output).iterdir()))
+                self.assertNotIn("receipt_sha256", result)
+            else:
+                saved = (Path(output) / f"case-{case}.json").read_bytes()
+                record = json.loads(saved)
+                self.assertIs(record["physical_evidence"], False)
+                self.assertIs(record["admitted"], False)
+                self.assertEqual(base64.b64decode(record["original"]), data)
+                receipt = hashlib.sha256(saved).hexdigest()
+                self.assertEqual(receipt, result["receipt_sha256"])
+                self.assertEqual(hil.run(["verify", case, BUILD, receipt], io.BytesIO(saved)), (code, result))
+            if expected or case == "64":
+                self.assertNotIn("handoff", result)
+            return result
+
+    def test_independent_sensors(self):
+        for (case, big), binary in FIXED.items():
+            digest = hashlib.sha256(Path(binary).read_bytes()).hexdigest()
+            for identical in (False, True):
+                with self.subTest(case=case, big=big, identical=identical):
+                    a, first = sensor(case, big, False, identical, digest)
+                    b, second = sensor(case, big, True, identical, digest)
+                    self.assertEqual(first["logical"][:16], second["logical"][:16])
+                    self.assertEqual(first["logical"] == second["logical"], identical)
+                    args = [binary, str(case), first["binding"]["profile"], "--independent"]
+                    pair = bytes.fromhex(first["reads"][0] + second["reads"][0])
+                    proc = subprocess.run(args, input=pair, capture_output=True, timeout=10)
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    self.assertFalse(proc.stderr)
+                    frames = proc.stdout.splitlines(keepends=True)
+                    self.assertEqual([json.loads(raw) for raw in frames], [first, second, first])
+                    receipts = set()
+                    for i, context in enumerate((a, b, a)):
+                        context["capture"].update(action=f"action-{i}", trace=f"trace-{i}")
+                        result = self.imported(context, frames[i])
+                        self.assertEqual(result["comparison"], "match")
+                        if case == 62:
+                            branch = "precision-2" if i == 1 and not identical else "precision-0"
+                            self.assertEqual(result["handoff"]["branch"], branch)
+                        receipts.add(result["receipt_sha256"])
+                    self.assertEqual(len(receipts), 3)
+
+                    # Recompute the digest even for crossed inputs. Each association matters.
+                    self.imported(a, frames[1], 2)
+                    self.imported(b, frames[0], 2)
+                    self.imported(a, proc.stdout, 2)
+                    for key in ("rom", "chip", "content"):
+                        crossed = dict(first["binding"], **{key: second["binding"][key]})
+                        self.imported(a, dict(first, binding=crossed), 2)
+                    selection = dict(a["capture"], selection=b["fixture"])
+                    self.imported(dict(a, capture=selection), frames[0], 2)
+                    for key in ("rom", "fixture", "association"):
+                        ref = dict(a["reference"], **{key: b["reference"][key]})
+                        self.imported(dict(a, reference=ref), frames[0], 2)
+                    if identical:
+                        continue
+                    result = self.imported(a, dict(second, binding=first["binding"]), 4)
+                    self.assertEqual(result["comparison"], "physical_mismatch")
+                    # Corruption of the second image leaves just the prior complete frame.
+                    for bad, code, published in (
+                        (pair[:-1], 2, b""), (pair + b"x", 2, b""),
+                        (bytes([pair[0] ^ 1]) + pair[1:], 1, b""),
+                        (pair[:-1] + bytes([pair[-1] ^ 1]), 1, frames[0]),
+                    ):
+                        proc = subprocess.run(args, input=bad, capture_output=True, timeout=10)
+                        self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (code, published, b""))
+
+                    # A lost output reader must stop the sequence with a failure.
+                    reader, writer = os.pipe()
+                    os.close(reader)
+                    with os.fdopen(writer, "wb") as stream:
+                        proc = subprocess.run(args, input=pair, stdout=stream, stderr=subprocess.PIPE, timeout=10)
+                    self.assertIn(proc.returncode, (1,) if os.name == "nt" else (1, -signal.SIGPIPE))
+                    self.assertFalse(proc.stderr)
+
     def test_selected_frames(self):
         for case in (62, 64):
             for big in (False, True):

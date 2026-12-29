@@ -17,6 +17,8 @@ saves a summary with individual receipts and skipped or blocked cases.
 The new `verify-run` command checks a complete offline rehearsal against
 its request and summary receipt. A fresh run ID links the version 2
 summary to its simulated captures.
+The host tests alternate independent sensors on one simulated line and
+check each frame against its own ROM and reader reference.
 The ESP-IDF observation component selects one case and chip profile and
 formats a bounded capture. Target linking still needs a compatible driver.
 Live operations remain disabled.
