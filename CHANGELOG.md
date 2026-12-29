@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added internal IEEE 1451.4-2004 bodies for microphones with built-in
+preamplifiers (27), standalone preamplifiers (28) and capacitive
+microphones (29). Programmable and embedded paths stop at the first
+disputed property and retain the rejected section on inspection.
+
 Added [typed calls and examples](examples/README.md#acceleration-and-force)
 for IEEE 1451.4-2004 sensors with fixed IEPE acceleration and
 force (25) and fixed charge amplifiers alone (26 and 43). Traversal

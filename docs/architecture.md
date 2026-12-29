@@ -255,6 +255,13 @@ without looking up a physical range unit. The selected sensor determines
 sensitivity units. Each amplifier selects its own gain scale. A disputed
 case stops at the first unresolved property before publication (D105).
 
+The [microphone bodies](templates.md#microphones) share the same
+case stop. Select one definition from [AcousticFields](../src/AcousticFields.h)
+or copy distinct entries into an immutable catalogue. The optional
+test and transfer groups of 27 are independent. The identity selection
+of 28 only occurs inside the combined arrangement. Template 29 has no
+selection or signal assignments.
+
 Templates 34 and 35 share [response, excitation and calibration fields](../src/MotionFields.h).
 The travel selector belongs to 34. Gauge and bridge choices belong to 35.
 For the 19-bit bridge and 20-bit divider ranges, the binding converts

@@ -555,6 +555,18 @@ to check unit choices, both precisions, gauge and bridge combinations,
 retained codes, truncation and the next section with either definition
 omitted. See the [limits and calculations](../docs/reports/inputs/displacement-strain-v1.md).
 
+## Microphones
+
+Run `python -B tests/check_acoustic_vectors.py build/acoustic.inc`
+with an existing build directory. The [worksheet](fixtures/acoustic-27-29-v1.json)
+and [derivation](../docs/reports/inputs/acoustic-27-29-v1.md) cover
+118 records, five chains and one undefined case. Build the registered
+test and run `ctest --test-dir build -R teds_acoustic --output-on-failure`.
+The [caller](test_acoustic.cpp) checks six fixed layouts in both
+directions, retained polarization, every shorter input, exact and
+short destinations, and disputed stops. It also tests each String5
+length in isolation, including the last character at 30 and 31.
+
 ## Acceleration and force
 
 Run `python -B tests/check_dynamic_force_vectors.py build/dynamic_force.inc`

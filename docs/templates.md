@@ -22,7 +22,8 @@ The [thermocouple](#thermocouple), [RTD](#rtd) and [thermistor](#thermistor)
 have [verified read and write branches](reports/prompt_27.md#template-handoffs)
 for 18 type and junction pairs, 32 RTD combinations and one thermistor layout.
 [Acceleration and force](#acceleration-and-force) have six fixed layouts
-under test. Templates 27–29 await implementation.
+under test. The internal [microphone definitions](#microphones) cover
+six fixed layouts across 27–29.
 [IEEE registration](https://standards.ieee.org/products-programs/regauth/tdl/)
 (Annex H) and manufacturer-specific definitions need separate identity,
 version and rights checks. Preserve unresolved data. See the
@@ -92,6 +93,39 @@ The [host parser](tdl.md) validates the original user TDL worksheets.
 The [compiler](tdl.md#compiling-isolated-user-bodies) lowers selected
 schema 2 trees to Descriptor v1. The [branch checks](reports/prompt_24.md)
 cover isolated user bodies. They add no registered template or handoff.
+
+## Microphones
+
+The [stage 29 caller](../tests/test_acoustic.cpp) supplies the chosen
+[body](../src/AcousticFields.h) to the [record runtime](architecture.md#bound-records)
+for IEEE 1451.4-2004. The table gives body lengths without the selector
+or ID. With one ordinary Basic identity the body starts at bit 74.
+Add three closing bits for the shortest complete record.
+
+| Definition | Arrangement | Body bits |
+| --- | --- | --- |
+| [27](../src/Microphone27.cpp) | Built-in preamplifier, fixed sensitivity | 96 plus 10 for system test and 60 for transfer |
+| [28](../src/Preamplifier28.cpp) | Preamplifier alone, fixed gain, no appended identity | 108 |
+| [29](../src/Capacitive29.cpp) | Capacitive microphone | 114 |
+
+Keep sensitivity in V/Pa. On 27 the optional test value gives dB below
+the applied voltage. The transfer group distinguishes actuator and
+corrected response and keeps both resonance and quality pairs in order.
+On 28 gain is signed and the gate is an ID property. Both arrangements
+assign voltage, linear mapping and AC without consuming bits. Only 27
+and 29 carry calibration initials. Only 28 and 29 carry reference pressure
+and temperature. A polarization code of 3 on 27 or 29 remains unknown.
+Use retained values for exact re-encoding. Fresh requests reject that code.
+See [D107](decisions.md) for units and the [worksheet](reports/inputs/acoustic-27-29-v1.md)
+for scales, exclusions, reference conditions and enumeration order.
+
+On 28 the two-bit selection distinguishes preamplifier data (0),
+combined data (1) and separate data (2). Selection 3 is malformed.
+All programmable paths stop before the passive field. Embedded microphone
+and system identities stop before model even with fixed gain or sensitivity.
+Inspection preserves the rejected section from its selector. The isolated
+String5 tests cover all 32 lengths. They give no authority to advance a
+record past an unresolved identity. See the [limits](reports/prompt_29.md).
 
 ## Acceleration and force
 

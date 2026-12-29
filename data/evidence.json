@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "e18f74fbff26a1605cd533d518b120f03ddbe83125f86c7622e577e28830e663"
+      "review_sha256": "628cba246552827afb48fb3bd7c38bfadb2dc618b26a8cf99a9df85b187580ed"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "5dc7c00fb77d9ea9e75f07980dbd6c8f4791a10d6d48313c16a4761b2efb5169"
+      "review_sha256": "5e2a78cf8996ed26dcea60629812eb958d9f02eaafe491f1e912b25082c09c9a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "740906bf7430e321645d6c6ef081ed9c7883376bda0af77a4c22ec6b7fe865d0"
+      "review_sha256": "c9b32c3a5f26f3f9a3069efea512470e0d83a2d71013df122a78019c9723900b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "7286cfa9ddae0b4de841e18baa36c35becb5eec1b255b1725df2b2e442d910fe"
+      "review_sha256": "546a8163f67619f4ee64637a6a18705538893e5e407c72080d3552b04a6c9af3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0f4d661d4d999df5a40662147e40210f01cb557f63d347b93e7de35e5563912e"
+      "review_sha256": "6d86f092db83041baa5d5f70782b9e50e25ef1721a9145d707ed30284899550f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -729,13 +729,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.4 and A.5 listings",
-      "interpretation": "Verify Microphone with built-in preamplifier against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Four fixed layouts have internal vectors. Programmable sensitivity needs a ruling on passive and independent semantic vectors.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "6972e2f536454249725159e13b6451315ba3d26fe0f16d01c7d9c50bd1fea8bd"
+      "review_sha256": "b49c77c3555462ee42a4eb46079e3799b11df2d9dbf893e8636deb1e2062d972"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -746,13 +746,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.5 and A.5 listings",
-      "interpretation": "Verify Microphone preamplifier with attached microphone or system against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "Fixed gain alone has internal vectors. Resolve passive and embedded identity exclusions before semantic tests of programmable, appended, combined or separate data.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "7c35223253523cb28cd913df163b0fcc964eb88d0c59d31057440ae673b8bb74"
+      "review_sha256": "2e6e2f01097bc0a3e7c7b4796aec06c9aa3f6a56af69a16407ae1f9092ccaa13"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -763,13 +763,13 @@
       "coverage": "tdl-and-all-templates",
       "source": "IEEE1451-4",
       "locator": "Table A.6 and A.5 listings",
-      "interpretation": "Verify Capacitive microphone against the listing. Need branch-specific decode and encode vectors.",
+      "interpretation": "The fixed body has independent vectors. Complete caller integration and independent review before publishing the capacitive microphone handoff.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "8d794cb32daab17b134546b40fd670c6503e7abe756644e7f8d6533375edaf81"
+      "review_sha256": "3cc2b790b992d0630771ba1f80e87d7e8a7d4ab405ee02546b2085f34a57764d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10655,7 +10655,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "5f17e486e13082bc1c7e3e6dc3a11175232f192f5ef442880341409c424f8aa9"
+      "review_sha256": "3a3a5de937cc113d6f4f7b18f211fe1e47ba4d858058bd54ff64fed0273419c1"
     },
     {
       "edition": "project",

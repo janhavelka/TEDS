@@ -285,6 +285,17 @@ if(TEDS_BUILD_TESTS)
         target_link_libraries(teds_dynamic_force_tests PRIVATE TEDS::teds)
         add_test(NAME teds_dynamic_force COMMAND teds_dynamic_force_tests)
 
+        set(acoustic_vectors "${CMAKE_CURRENT_BINARY_DIR}/acoustic.inc")
+        add_custom_command(OUTPUT "${acoustic_vectors}"
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_acoustic_vectors.py"
+                    "${acoustic_vectors}"
+            DEPENDS tests/check_acoustic_vectors.py tests/fixtures/acoustic-27-29-v1.json
+            VERBATIM)
+        add_executable(teds_acoustic_tests tests/test_acoustic.cpp "${acoustic_vectors}")
+        target_include_directories(teds_acoustic_tests PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
+        target_link_libraries(teds_acoustic_tests PRIVATE TEDS::teds)
+        add_test(NAME teds_acoustic COMMAND teds_acoustic_tests)
+
         set(passive_vectors "${CMAKE_CURRENT_BINARY_DIR}/passive_vectors.inc")
         add_custom_command(OUTPUT "${passive_vectors}"
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_resistance_divider_vectors.py"
