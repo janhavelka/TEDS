@@ -10335,7 +10335,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "74d476f5f540e16594a08a7934db9f5bd20fc5dc6b4fd02e7afdafb814e72e23"
+      "review_sha256": "506859ecd56790405443697ed7597e8d967d8eba8211a6b00dc30f92b072365e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10362,7 +10362,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "90e354708b1a4244d3f22898243486c4a240cb30314d315d98f161db8331f866"
+      "review_sha256": "cffdd695e1a5a6423c0488ca8fe3b5d1988f95681cf77a135c756c0432099d70"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10389,7 +10389,7 @@
         "test": "tests/test_extensions.cpp",
         "fixture": "tests/fixtures/extensions-user-data-v1.json"
       },
-      "review_sha256": "2c9a0faf741a113997a87724cdbd1ec0dcb9dbb86cba1f002e64d9aee12f1c02"
+      "review_sha256": "19c2e5520bf7dcc2bcd814be51c6f63dad1a7c50e8cbe1dc88fd38770744d459"
     },
     {
       "edition": "Ieee1451_4_2004",

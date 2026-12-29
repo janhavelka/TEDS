@@ -41,7 +41,7 @@ enum class Reason {
     UnknownBody, Order, Body, Closing, Extension, ExtendedZero, Empty, Text, End
 };
 struct Inspection {
-    BasicSelector first{}; // valid for Special or a complete ordinary Basic
+    BasicSelector first{}; // Special, admitted user slice or complete ordinary Basic
     BasicIdentity basic{}; // available after a complete ordinary Basic only
     // A complete ordinary Basic or explicit user slice starts the walk.
     // Count includes a successful End.
@@ -55,10 +55,12 @@ struct Inspection {
     std::size_t fragment{}; // after all whole groups, including padding
     unsigned fragmentBits{}; // nonzero short group only
 };
-// Basic indices 0..4, then one per framing field and one per body block.
+// Ordinary Basic indices 0..4, then one per framing field and body block.
+// An explicit user slice starts with the owner at bit and index 0.
 // Body errors may instead identify a field within the selected definition.
-// Limits start after Basic. Charge one extra field per whole or partial
-// seven-bit group, including fill. No definition or registration is implied.
+// Limits start after Basic or at the slice owner. Charge one extra field
+// per whole or partial seven-bit group, including fill. No definition or
+// registration is implied.
 [[nodiscard]] Inspection inspect(Edition edition, Bits input, sections::Limits limits,
                                  Rules rules) noexcept;
 // Validate the full framing without acceptance callbacks. Reject input/output

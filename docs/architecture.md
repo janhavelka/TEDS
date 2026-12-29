@@ -198,9 +198,11 @@ mechanism independently of the [2004 binding](../src/SelectorBinding.h).
 
 ### IEEE 1451.4-2004 framing
 
-`selectors::inspect` starts with [ordinary identity](reader-api.md#ordinary-basic-identity)
-and hands bit 64 to the loop. Each header retains the selector and
-`descriptor::Key` with edition, owner and ID. Supply bounded rules for
+For [ordinary identity](reader-api.md#ordinary-basic-identity),
+`selectors::inspect` uses indices 0–4 for Basic and starts the loop
+at bit 64. An [explicit user slice](#extension-definitions) starts the
+loop at bit 0 with the 14-bit owner at index 0. Each header retains the
+selector and `descriptor::Key` with edition, owner and ID. Supply bounded rules for
 manufacturer widths, per-occurrence order, definition lookup and body
 handling. The body starts at the first bit after the ID. The public
 prefix reader uses no callbacks and cannot authorize that handoff.
@@ -208,8 +210,9 @@ prefix reader uses no callbacks and cannot authorize that handoff.
 `walk.result` reports status even before the loop starts. For a truncated
 ordinary Basic within the backing bytes, `tail` points to the first
 incomplete field. For example, at 63 bits the serial number is incomplete
-and `tail` is 40. An unresolved special start publishes `first` and sets `tail` to 14.
-Otherwise `first` becomes available with the complete ordinary Basic.
+and `tail` is 40. A complete ordinary Basic, an unresolved special
+start and an admitted user slice all publish `first`. An unresolved
+special start sets `tail` to 14.
 
 On each call use fresh callback state. The order check must work without
 an acceptance callback. Inspection publishes completed body or opaque
@@ -218,8 +221,8 @@ selector but establishes no property validity. Without a proven extent
 or ID width the loop stops before the unknown bits. On a forbidden repeat
 or a body failure, `tail` points back to the rejected descriptor. The
 diagnostic still identifies the failing field. Keep the whole original
-image. After a complete ordinary Basic or explicit user slice start, `walk.last.next`
-identify the first bit the loop did not consume.
+image. After a complete ordinary Basic or explicit user slice start,
+`walk.last.next` identifies the first bit the loop did not consume.
 
 `selectors::decode` publishes a framing summary only on a complete pass.
 The closing selector and extended bit occupy the final section together
@@ -230,8 +233,9 @@ fragment starts at `fragment` and occupies `fragmentBits` bits.
 `selectors::encode` stages Basic, each header, its checked body, closure,
 ASCII and fill in a disjoint caller buffer before copying meaningful bits
 to the destination (D079). A fresh write refuses an opaque definition.
-Both directions charge the D070 budget after Basic, with one additional
-work unit per whole or partial seven-bit group, including fill. Body
+Both directions charge the D070 budget after Basic or from the first
+dispatch of a user slice, including one field for its owner. Charge one
+additional work unit per whole or partial seven-bit group, including fill. Body
 handlers bound their own work. The [tests](../tests/test_selector_binding.cpp)
 use mock definitions. Stage 76 connects the descriptor runtime.
 
@@ -389,8 +393,10 @@ for retained writes. On inspection the entire section remains raw.
 
 Normally request selector 2 with owner 16382. Set `atStart` only for
 an explicitly identified slice with external Basic and an ID beginning
-at bit 14. Use the same first request on write and supply the matching
-Basic separately. Only the owner precedes this ID. On read the root
+at bit 14. A different first owner returns `Malformed` at bit 0 as
+soon as 14 bits are available. Inspection preserves the entire slice
+and publishes no Basic or sections. Use the same first request on write
+and supply the matching Basic separately. Only the owner precedes this ID. On read the root
 stays null. A later selector 1 uses the external manufacturer. This
 slice says nothing about physical node order or Basic placement.
 

@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 31 |
 | Status | PARTIAL |
-| Revision | b55c4ab5509cdc6cc3a5435599224ae3ae14557d |
+| Revision | 6324f2b63b31b4c5d98cee977bbeb07fbe2a37ab |
 | Outputs | `extensions-user-data` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -102,7 +102,7 @@ transcriptions. No public API or package path changes. The test and
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_extensions.cpp", "sha256": "57e6712a964deadf6ae3b8b9bd6140c1536dd41f04bec0b13e3f7d85950f605f"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_extensions.cpp", "sha256": "aeeff07a47767fb50d145115a1dcbc617bc5a3646ed694ff0e77cd724fd6dcaf"}
 }
 ~~~
 
@@ -115,13 +115,66 @@ and [4](prompt_4.md) references. Their historical results retain their
 original scope. [67](prompt_67.md) reopened for the new subject.
 The repository and whitespace checks passed. The prompt checker
 selected 31 with 29 still awaiting D067 evidence.
-Independent review and clean acceptance remain pending.
+
+### Phase c independent review
+
+On 2026-12-29 main and origin/main both resolved to `6324f2b6`.
+Native receipt `20261229-120951-native-55516` passed 61 tests,
+including `teds_extensions`, on the working changes over `b55c4ab5`.
+It predates these repairs. PASS here covers focused checks on the
+working diff over `6324f2b6`. Clean acceptance remains open.
+
+Two concurrent read-only reviews covered `b55c4ab5..6324f2b6`.
+
+- **Source and requirements.** Rechecked the 2004 imprint and printed
+  locators above with PyMuPDF 1.27.2.2, including Figures 5–7 and
+  Annexes A, B, H and J. The independent reconstruction and a separate
+  rerun of the worksheet calculation agreed on four sums and digests,
+  twelve images, 809 cuts and 96 tail limits. No change to the inputs.
+  Corrected [framing documentation](../architecture.md#ieee-14514-2004-framing)
+  and [header](../../src/SelectorBinding.h) for publication of `first`,
+  index 0 and the owner work charge on an admitted slice.
+- **Implementation and callers.** Reproduced an ordinary `local` image
+  accepted in `atStart` mode with a Basic root and two sections at 82
+  bits. Cuts at 14 and 63 entered the ordinary layout too.
+  [SelectorBinding](../../src/SelectorBinding.cpp) now checks the
+  declared slice owner first. All three inputs return `Malformed` at
+  bit 0 without publishing a root or sections. Inspection retains all
+  bits. Complete reads and writes leave output unchanged.
+  A valid unpinned manufacturer row also returned `Malformed`, masking
+  the intended rejection in several [runtime tests](../../tests/test_runtime_binding.cpp).
+  Matched pins to the modified rows and added successful controls around
+  the width, inactive property and assignment checks.
+
+A fresh read-only review of the integrated fixes traced publication,
+replay and budgets and independently reproduced the joined image.
+No further defect found. Reread the prompt and full diff, checked the
+stage 14 binding and all 16 pinned comparison paths again. No change
+to the public API, package inventory or production registrations.
+
+Repeated the seven phase b callers with the same MinGW flags and fresh
+objects. All passed. In `userSlice`, budgets 0–9 stopped at bits
+0, 0, 14, 21, 63, 63, 65, 66, 73 and 80 with matching read and write
+indices. Budget 10 passed. Independently joined `start[0,63)` to
+`local[64,82)` and compared the result with a separate field packing.
+All 81 shorter limits and both directions passed. Selector 1 at 63
+uses the external Basic manufacturer. Repeated the RawFile check
+above with the rejected ordinary image added in both guard states.
+All 20 original and exported SHA-256 pairs matched.
+
+The repository checker identified stale selector, runtime and extension
+digests. Reviewed and refreshed those three claims and the caller
+references in [76](prompt_76.md) and [14](prompt_14.md). All 407
+claims validated. The [stage 4](prompt_4.md) test digest still
+matches. Its `check_inventories` passed on a disposable copy.
+`python scripts/check_repository.py`, `git diff --check` and
+`python scripts/check_promptset.py --next` passed. Stage 31 remains
+the next candidate.
 
 ## Next action
 
-Verify the wrapper commit, sync and native receipt. Independently
-recheck the source interpretations and caller behavior in phase c.
-Repeat the focused checks after any repair. Leave acceptance to phase d.
+Phase d must verify the wrapper commit and sync and obtain a passing
+local acceptance receipt on the committed repairs before closure.
 Production definitions are blocked pending a specific permitted
 `tdl-files` source, applicable authority and assignment, reviewed
 association and revision, and independent images for each branch.

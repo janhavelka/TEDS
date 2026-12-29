@@ -171,7 +171,10 @@ The original revisions remain attached to the original results.
 On 2026-12-29 [stage 31](prompt_31.md) added matching pins to the
 mixed and runtime callers over `b55c4ab5`. The identity, scalar,
 selector, runtime and mixed checks passed with the original assertions.
-Refreshed the [76](prompt_76.md) reference and traversal test digest.
+The [independent review](prompt_31.md#phase-c-independent-review)
+found missing pins in the runtime admission tests. Repeated all five
+checks over `6324f2b6` with matching pins, positive controls and the
+explicit slice fix. Refreshed the [76](prompt_76.md) reference.
 The earlier audit covers only its original scope and revision.
 
 ~~~audit-scope
@@ -184,7 +187,7 @@ The earlier audit covers only its original scope and revision.
     "13": {"revision": "a289d809552f5a7c82b806ece52d6a90da6d841c", "sha256": "bc4a1774dab259880122bbf149de48c6d17876e43f4406fad45929b0c15231dc"},
     "74": {"revision": "9b074204ed1e24fc60088da524b2f748ba1b40eb", "sha256": "aeb4b1be6595f12e1e658331da93717c8530b83a1affbb422167523c78e0d7f2"},
     "75": {"revision": "9d315e81e566c4d3b5b49ff430c3426c6cf22c66", "sha256": "b913cfbe9027aa262a84f6ee2a9d8f8b7e50ec1b9e61f35c3215e7833db98da0"},
-    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "030432640b467042811a95d6b80ef99a0fcffca051642c4d48bd2b63771c6990"}
+    "76": {"revision": "b1a8532819a5831a1fc42e6d16a776550671e484", "sha256": "68909b0f3865fa0c0c1b3c7d97f9635b726c527e01026a6613697969967f1269"}
   },
   "checks": {
     "identity": {"result": "PASS", "path": "tests/test_identity.cpp", "sha256": "d50f2cd17f58b3bd5dd7f4575f72e8876451e8141e4324bac3b2981042367f34"},

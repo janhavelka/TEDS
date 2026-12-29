@@ -469,23 +469,30 @@ void validation() {
     Workspace work{{codes, 11}, 5};
     Results r;
     Descriptor rows[]{definitions[0], definitions[0]};
-    runtime::Record record{edition, {rows, 2}, {{test.image.data(), test.image.size()}, limit}, limits};
+    runtime::Pin review[]{pins[0], pins[0]};
+    runtime::Record record{edition, {rows, 2}, {{test.image.data(), test.image.size()}, limit},
+                           limits, {{review, 2}}};
     CHECK(r.run(record, work, r.slots(), false).status == Status::Malformed);
-    rows[1].key.id = 18;
-    rows[1].idWidth = 6;
+    rows[1].key.id = review[1].key.id = 18;
+    rows[1].idWidth = review[1].idWidth = 6;
     CHECK(runtime::measure(record, work).result.status == Status::Malformed);
-    rows[1].idWidth = 5;
-    rows[1].key.owner = 16382;
+    rows[1].idWidth = review[1].idWidth = 5;
+    CHECK(runtime::measure(record, work).result.status == Status::Ok);
+    rows[1].key.owner = review[1].key.owner = 16382; // lacks a validation property
+    review[1].codeField = 0;
+    review[1].fileCode = 1;
     CHECK(runtime::measure(record, work).result.status == Status::Malformed);
     rows[1] = definitions[2];
-    rows[1].idWidth = 7;
+    review[1] = pins[2];
+    rows[1].idWidth = review[1].idWidth = 7;
     CHECK(runtime::measure(record, work).result.status == Status::Malformed);
-    record.table.size = 1;
+    record.table.size = record.extensions.pins.size = 1;
     rows[0].idWidth = 0;
     CHECK(runtime::measure(record, work).result.status == Status::UnsupportedFormat);
     rows[0] = definitions[0];
     Type invalid[]{types[0], types[1], types[2], types[3]};
     rows[0].types = {invalid, 4};
+    CHECK(r.run(record, work, r.slots(), false).status == Status::Ok);
     invalid[1].ieee.unit = 2; // inactive in the zero-count case
     CHECK(runtime::measure(record, work).result.status == Status::Malformed);
     invalid[1] = types[1];
@@ -504,6 +511,7 @@ void validation() {
     changed[10].constant = 32; // cannot fit the nominal assignment width
     CHECK(runtime::measure(record, work).result.status == Status::Malformed);
     changed[10] = fields[10];
+    CHECK(runtime::measure(record, work).result.status == Status::Ok);
     changed[3].maximum = 2;
     const runtime::Record capped{edition, record.table, {{cases[2].image.data(), 18}, 121},
                                  limits, {{pins, 1}}};
@@ -511,6 +519,7 @@ void validation() {
     CHECK(count.status == Status::Malformed && count.index == 2 && count.bitOffset == 73);
 
     record.table = table;
+    record.extensions.pins = {pins, 3};
     record.edition = Edition::Iso21451_4_2010;
     CHECK(r.run(record, work, r.slots(), false).status == Status::UnsupportedEdition);
     record.edition = edition;

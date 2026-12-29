@@ -317,6 +317,46 @@ void stops() {
     c.stop(returning, Status::Truncated, 86, 64, 0);
 }
 
+void userSlice() {
+    Caller c;
+    Inputs ordinary{sample_local};
+    ordinary.association.atStart = true;
+    for (unsigned bits : {14u, 63u, sample_local.bits}) {
+        ordinary.record.image.validBits = bits;
+        c.stop(ordinary, Status::Malformed, 0, 0, 0);
+        CHECK(!c.result.out.root && runtime::measure(ordinary.record, c.work).next == 0);
+    }
+    CHECK(c.write(ordinary, Status::Malformed, sample_local.bits, {}).bitOffset == 0);
+
+    Inputs slice{sample_start};
+    slice.association.atStart = false;
+    c.stop(slice, Status::UnsupportedContent, 0, 14, 0);
+    slice.association.atStart = true;
+    // Dispatch, owner, ID, body, dispatch, closure, extension, three tail groups.
+    constexpr unsigned stops[]{0, 0, 14, 21, 63, 63, 65, 66, 73, 80};
+    const Span<const std::uint32_t> text{sample_start.text, sample_start.length};
+    for (unsigned work = 0; work < std::size(stops); ++work) {
+        slice.record.limits.work = work;
+        const auto read = c.read(slice.record, Status::LimitExceeded, stops[work]);
+        const auto write = c.write(slice, Status::LimitExceeded, sample_start.bits, text);
+        CHECK(write.bitOffset == stops[work] && write.index == read.index);
+        CHECK(c.result.framing.first.value == 16382 && !c.result.out.root);
+        CHECK(c.result.out.sections.size == (work >= 4 ? 1u : 0u));
+    }
+    slice.record.limits.work = std::size(stops);
+    c.read(slice.record, Status::Ok);
+    c.write(slice, Status::Ok, sample_start.bits, text);
+
+    // Concatenate start[0,63) and local[64,82). Selector 1 at bit 63
+    // returns to the external Basic manufacturer after the user body.
+    constexpr Sample joined{
+        "slice then local", 81,
+        {0xfe, 0xbf, 0x67, 0x73, 0x07, 0x00, 0x40, 0x8e, 0x7c, 0xe7, 0x01},
+        {sample_start.layers[0], {KeyId::A, 63, 70, 78, {5, 19}, 2, {70, 73}}},
+        2, 78, {}, 0, 0, {0, 14, 21, 53, 55, 59, 63, 65, 70, 73, 78, 80}, 12};
+    paired(joined);
+}
+
 void associations() {
     Caller c;
     for (const auto* s : {&sample_user, &sample_start}) {
@@ -455,6 +495,7 @@ void admission() {
 int main() {
     for (auto sample : pairs) paired(*sample);
     stops();
+    userSlice();
     associations();
     admission();
 }

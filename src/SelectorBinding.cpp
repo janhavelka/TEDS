@@ -277,25 +277,41 @@ struct Writer {
 Inspection inspect(Edition edition, Bits input, sections::Limits limits, Rules rules) noexcept {
     Inspection out{};
     auto& result = out.walk.result;
-    result = decodeBasicIdentity(edition, input, out.basic);
     std::size_t start = detail::basicBits;
-    if (result.status != Status::Ok) {
-        if (result.status == Status::Malformed || result.status == Status::UnsupportedContent) {
-            (void)inspectBasicSelector(edition, input, out.first);
+    if (rules.userStart) {
+        // A declared slice has no ordinary Basic. Reject a different owner
+        // as soon as the first 14 bits are available.
+        BasicSelector first{};
+        result = inspectBasicSelector(edition, input, first);
+        if (result.status != Status::Ok) return out;
+        if (first.layout != BasicLayout::UserDefined) {
+            result = {Status::Malformed, 0, 0};
+            return out;
+        }
+        out.first = first;
+        if (!rules.userBasic || !rules.userWidth) {
+            result = {Status::UnsupportedContent, 0, 0};
             out.reason = Reason::Special;
             out.tail = detail::selectorBits;
-        } else if (result.bitOffset != absent) {
-            out.tail = result.bitOffset;
+            return out;
         }
-        if (out.first.layout != BasicLayout::UserDefined || !rules.userStart ||
-            !rules.userBasic || !rules.userWidth) return out;
         start = 0;
         out.reason = Reason::Owner;
     } else {
+        result = decodeBasicIdentity(edition, input, out.basic);
+        if (result.status != Status::Ok) {
+            if (result.status == Status::Malformed || result.status == Status::UnsupportedContent) {
+                (void)inspectBasicSelector(edition, input, out.first);
+                out.reason = Reason::Special;
+                out.tail = detail::selectorBits;
+            } else if (result.bitOffset != absent) {
+                out.tail = result.bitOffset;
+            }
+            return out;
+        }
         out.first = {out.basic.raw.manufacturerId, BasicLayout::Ordinary};
         out.reason = input.validBits == detail::basicBits ? Reason::BasicOnly : Reason::Descriptor;
-        if (rules.userStart || !associated(rules, out.basic.raw)) rules.userWidth = 0;
-        rules.userStart = false;
+        if (!associated(rules, out.basic.raw)) rules.userWidth = 0;
     }
     Reader reader{input, rules, out};
     if (rules.userStart) reader.index = 0;
