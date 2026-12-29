@@ -3,13 +3,38 @@
 | Field | Value |
 | --- | --- |
 | Stage | 32 |
-| Status | PARTIAL |
-| Revision | 0b4917a0385d04ac14be27eba60d90965a8f67ee |
+| Status | COMPLETE |
+| Revision | 2ff01216f0e6b8c37deb23c19376425130e29b64 |
 | Outputs | `exact-record-sizing` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance
+
+On 2026-12-29 clean local acceptance passed at `2ff01216`. The wrapper
+verified main and origin/main at that commit. The title and three
+documentation paths matched request `20261229-213715`. The implementation,
+tests, fixtures and package manifests match the [independently reviewed
+revision](#phase-c-independent-review-2026-12-29).
+
+- Receipt `20261229-215718-acceptance-55452` passed all nine checks.
+  The Ninja Release build used g++ and C++17 with the warning flags
+  in [focused checks](#focused-checks). CTest passed 62/62, including
+  `teds_record_sizing`, `teds_boundaries`, `teds_extensions`,
+  `teds_first_sensor_audit` and `teds_consumers`. Git whitespace,
+  the offline example, eligibility and reports, repository checks,
+  822 prompt regressions and the repository regression suite passed.
+  The latter includes all 16 budgets and the 32 labelled row mutations.
+- Rechecked the authorized base edition, imprint, clauses, seven tables
+  and listings below with PyMuPDF 1.27.2.2. Corrections remain unverified.
+  Matched the eight [handoffs](#template-handoffs) and fixture hashes
+  to their producers. With Python 3.12.10, repeated the three producer
+  checks and [independent sizing calculation](inputs/record-sizing-v1.md#independent-reproduction).
+  All 12 records and 2976 physical bytes matched. The stage 18 worksheet
+  reproduced 47 individual rows and the 683-bit chain. Its four-page
+  image matched the checksums and digest below.
 
 ### Phase b, 2026-12-29
 
@@ -186,7 +211,7 @@ The commit matches request `20261229-203550`. Main and origin/main
 both pointed to `0b4917a0`. Native receipt `20261229-211719-native-41056`
 passed all eight checks, including 62 Release tests with
 `teds_record_sizing` and `teds_extensions`. It records working changes
-over `22229b15`. Clean acceptance remains open.
+over `22229b15`.
 
 Two independent read-only reviews ran in parallel on `0b4917a0`.
 Neither found a defect requiring a source change.
@@ -234,8 +259,8 @@ Repeated the following checks on the reviewed commit.
 
 ## Next action
 
-Verify synchronization and the clean local acceptance receipt on the
-committed phase c checkpoint in phase d. Stage 33 owns lossless editing.
+Stage 33 owns lossless editing. Include the accepted sizing subset
+in the next [local audit](prompt_67.md).
 Repeat oversized calibration sizing when stages 19–21 publish the
 applicable paired handoffs and stage 22 verifies combinations. No claim
 for disputed Template 28 fields, production extensions, application-register
