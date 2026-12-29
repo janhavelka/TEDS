@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -430,6 +430,15 @@ to distinguish paired handoffs from fixed layouts. Stage 67 awaits
 clean phase d acceptance. Stages 40 and 78 remain blocked. Remote CI
 is deferred to promptset end. Release and hardware gates remain open.
 
+On 2026-12-29 [stage 67 acceptance](../reports/prompt_67.md#microphone-acceptance-phase-d-2026-12-29)
+passed 9/9 at `c727f5fc`, including 60 Release tests. The local audit
+covers 42 subjects and excludes 37. Two independent reviews and all
+four required checks passed. The 320 handoffs cover 160 paired branches
+on Templates 29–39. Only capacitive 29 joins from partial stage 29.
+The 25 disputed layouts on 27 and 28 remain open. Stages 40 and 78
+remain blocked. Remote CI is deferred to promptset end. No release,
+physical qualification or product approval follows.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -664,6 +673,12 @@ On 2026-12-29 at `8372fd17` the [independent review](../reports/prompt_67.md#mic
 rechecked internal access to all 14 available editions, the 2004 imprint,
 acoustic and interface locators and the unchanged driver export. The
 existing fixture permissions and branch limits still apply.
+
+On 2026-12-29 at `c727f5fc` the [acceptance review](../reports/prompt_67.md#microphone-review-phase-d)
+reopened all 14 available publications for internal use. Rechecked
+IEEE 1451.4-2004 Tables A.4–6, the A.5 listings, Clause 7, Annex B
+and interface locators. Verified the same 65 provider files at
+`3085b322`. No new fixture scope, redistribution right or driver pin.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
