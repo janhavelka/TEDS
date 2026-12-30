@@ -4,12 +4,69 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 450e5f367242fb8efb24aafc646392f12cb3356a |
+| Revision | b697a43ec3cc9ee609a3ed2ebdbecca90ba52165 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Record edit audit, phase c, 2026-12-30
+
+**All four local checks passed at `b697a43e`.** The [independent
+reviews](#record-edit-review-phase-c) confirmed the offline edit limits.
+The [edit limits](#edit-inputs-and-limits) and [other claims](#current-claim-limits)
+stand. Clean acceptance of the committed changes remains pending.
+
+The wrapper verified main equal to origin/main at 02:21:17. The parent,
+title and seven paths matched request `20261230-015237`. Native receipt
+`20261230-021405-native-40764` passed 8/8 including 63 Release tests on
+the working changes over `450e5f36`. The [stage 33 acceptance](prompt_33.md#phase-d-acceptance)
+covers `46ab25cb` only.
+
+Rebuilt the [proposed scope](#scope-after-stage-33) from all 80 prompts
+and producer reports at `b697a43e`. It matched phase b byte for byte. Verified
+45 subjects, 34 exclusions, 22 nested references, 55 passing results
+in 41 files and 387 references to 320 handoffs. The four prerequisites
+have clean receipts at their reported revisions. Rechecked the stage
+4, 33 and 78 test digests. Both `check_audit` and `check_evidence`
+passed. No new template, target or independent exchange qualifies.
+
+The separate documentation checkpoint `20261230-023219-docs-68264`
+failed after 2,100 seconds in `python -B tests/test_repository.py`.
+The 822 prompt regressions passed before the timeout. A traced retry
+passed in 460 seconds and sampled repeated file checks in
+`check_inventories`. The original log shows no failed assertion.
+The [checker repair](#record-edit-review-phase-c) over `b697a43e`
+changes only the [stage 4](prompt_4.md) report digest in the rebuilt
+scope. All handoffs, exclusions and minimum checks are unchanged.
+Require acceptance of the repair on committed source.
+
+| Required check | Reproduction on the committed changes |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Repeated the [route checks](#local-checks-after-stage-33), 10,240 single-bit faults and 408 adapter comparisons. |
+| [edition-verdict](prompt_55.md) | PASS. The unpacked inspector passed 16,968 calls including [554 edit checks](#local-checks-after-stage-33). The [example](../../examples/README.md#check-a-bridge-location-change) returned exit 1, first difference 264 and five changes. |
+| [packaging](prompt_56.md) | PASS. Installed CMake trials `84539687` without and `0ed7e4ed` with the reviewed provider passed, including version selection and negative probes. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports, inspector comparisons and [70 snapshot cases](#record-sizing-review-phase-b) passed. The snapshot exercise still covers two pages only. |
+
+With the [phase b configurations](#local-checks-after-stage-33), GCC
+15.1.0 Release passed 21/21 with the adapter. Use
+`ctest --test-dir B --no-tests=error --output-on-failure -R '^teds_(consumers|storage_routes|inspector|local_port|remote_port|port_snapshot|record_editor|record_sizing|bench_.*|onewire_.*|region|hil)$'`.
+Repeated `^teds_consumers$` alone without the adapter. Clang 23.1.8 i686
+Release and x86-64 Debug with ASan and UBSan each passed 9/9. Repeated
+all twelve vector checks. Regenerated edit, sizing and extension inputs
+matched the three builds.
+
+Rechecked the three [phase b archives](#local-checks-after-stage-33)
+with [test_distribution.py](../../tests/test_distribution.py). Their
+digests matched. Each passed 148 member checks, rejection cases, 97
+relative links and 17 same-page links. Compared with Git blobs, only
+`LICENSE`, the consumer's `platformio.ini` and the CMake lists in
+`examples/consumer`, `examples/esp-idf` and its `main` directory used
+CRLF in place of LF. The IDF manifest also matched the packer's saved
+serialization and preserved every YAML field. Rebuilt the unpacked
+host archive with tests off and ran all 20 examples. No new SDK build
+or remote run. Remote CI is deferred to promptset end.
 
 ### Record edit audit, phase b, 2026-12-30
 
@@ -5134,6 +5191,77 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Record edit review, phase c
+
+Two independent read-only reviews ran in parallel on
+`450e5f36..b697a43e` and the integrated changes since `c953ab3b`.
+Reread the [full prompt](../prompts/67_final-independent-audit.md)
+against the diff. After the checkpoint timeout, a fresh pair reviewed
+the same changes and pending reports. No consumer evidence changed.
+
+- **Sources and requirements.** Independent placement with exact
+  fractions, calendar arithmetic and binary32 reproduced all seven
+  [edit pairs](inputs/record-edit-v1.md), both masks, section ends,
+  padding and six probes. Repeated the [source checks](#edit-inputs-and-limits)
+  with PyMuPDF 1.27.2.2 and both producer scripts. Verified 414 bridge
+  combinations, 20 table images and 536 pairs. All six stage 33 rows
+  match 15 via 32. The extra 30 and 31 rows in 32 do not extend edit
+  coverage. Empty Template 40 remains a retention check only.
+- **Implementation and callers.** Rebuilt the reviewer's extension of
+  [test_edit.cpp](../../tests/test_edit.cpp) against the unpacked core.
+  For each pair use 64 backing bytes, set bytes 62 and 63 to `A1 78`
+  and select the second bridge for `twins`. Writing codes 0–31 into
+  each of the three initials preserved every other bit in 672 trials.
+  Code 32 failed all 21 times. For precision 1 request the upper output
+  `25*i - 50000 + 12.5` nano V/V for i from 0 through 4095. Each trial
+  refused approval of the adjacent wrong code and accepted the nearest
+  even code with signed error −12.5 for even i and +12.5 for odd i.
+- **Repeat review.** Reproduced the seven pairs, six probes and
+  producer checks. Rebuilt the independent caller with GCC against
+  the unpacked core. Swept 16-bit calibration days on `location`
+  and 12-bit intervals on `location`, `rounded`, `initial` and both
+  `twins` sections. All 86,016 edits preserved the other bits across
+  64 bytes. Each of six all-ones numeric requests failed unchanged.
+  An explicit `NotUsed` request succeeded in each case.
+
+The [evidence checker](../../scripts/check_evidence.py) now reuses
+a file digest only for the same path and allowed prefixes in one
+`review_digests` call. Independent review and local replay compared
+all 414 claim digests with `b697a43e`. They matched. Calls to
+`file_digest` fell from 3,462 to 202 with the same 202 distinct inputs.
+Changing `RecordEditor.cpp` in a disposable copy invalidated exactly
+the three editor claims on the next pass. Restoring it cleared them.
+The new [regression](../../tests/test_repository.py) requires rejection
+of a test path reused as implementation evidence. It caught a deliberate
+path-only cache key in a disposable copy. The full repository regression
+passed in 195 seconds with Python 3.12.10, including all 12 inventory
+scenarios. `python -B tests/test_host_runner.py` and
+`python -B scripts/generate_version.py --check` passed. No timeout
+or check was relaxed.
+
+Repeated the [link and substitution checks](#record-edit-review-phase-b)
+with GCC. The editor and direct export both pulled descriptor code.
+Neither required the physical mapper or driver. The sizing, bridge,
+snapshot and raw callers omitted RecordEditor. The same missing-object
+links failed. No duplicated parser or production table found.
+
+Reproduced both DS24B33 diagnostics at `450e5f36` with Clang
+`-fsyntax-only`. All four fixed profiles passed at `b697a43e`.
+The [observer selection](#observer-retest-after-stage-33) passed 18/18
+with interprocedural optimization under each compiler. The edit replay
+matched the phase b counts on both builds and on ordinary GCC Release.
+Of 32 multi-section refusals per build, 24 were unsupported and eight
+failed decode. None supplied a handoff. Repeated the sizing and extension
+replay on ordinary GCC Release with the [previous counts](#record-sizing-audit-phase-c-2026-12-29).
+
+Rechecked all 16 [peer paths](../prompts/SOURCE_MAP.md) and four
+licenses. OneWireEEPROM's local origin/main advanced from `e7cdbd79`
+to `b7162e94` during review. Both specify the type at `Transport.cpp:566`.
+Neither qualifies for this binding. All 65 files of the reviewed export
+matched `3085b322`. Its five reader and eight observer ESP logs retain
+the failure at that line. Keep 40 and 78 blocked. No 79 rehearsal,
+80 freeze, physical campaign, downstream approval or release verdict.
+
 ### Record edit review, phase b
 
 Two independent read-only reviews ran in parallel on `450e5f36` and
@@ -7386,13 +7514,11 @@ do not cover every such input.
 
 ## Next action
 
-After wrapper checks and synchronization, review the integrated diff
-in phase c, including the observer test repair and the revised stage 78
-digest. Rebuild the [proposed scope](#scope-after-stage-33) and handoffs
-from the producers. Repeat the [four local checks](#local-checks-after-stage-33)
-and [observer retest](#observer-retest-after-stage-33). Require clean
-acceptance on committed changes in phase d. Repeat the local review on
-any new delivery, reviewed pin or changed evidence.
+In phase d verify synchronization and the clean acceptance receipt on
+the committed changes. Rebuild the [proposed scope](#scope-after-stage-33)
+and handoffs from the producers. Repeat the [four local checks](#record-edit-audit-phase-c-2026-12-30)
+and [observer retest](#observer-retest-after-stage-33). Repeat the local
+review on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and

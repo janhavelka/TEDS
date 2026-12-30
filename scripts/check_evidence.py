@@ -340,6 +340,9 @@ def review_digests(root, docs, handoffs):
     for row in register["claims"]:
         groups.setdefault(row["feature"], []).append(tuple(row[k] for k in KEY))
     pending = {n for n, t in templates.items() if t["status"] != "implemented"}
+    # Branches share files. Reuse a digest only within this review and
+    # under the same allowed prefixes. The next review reads fresh bytes.
+    digests = {}
     for claim in register["claims"]:
         key = tuple(claim[k] for k in KEY)
         edition, role, direction, feature, branch = key
@@ -368,7 +371,11 @@ def review_digests(root, docs, handoffs):
         files = {}
 
         def pin(name, prefixes):
-            files[name] = file_digest(root, name, prefixes)
+            require(isinstance(name, str), f"invalid evidence path {name}")
+            cache_key = (name, prefixes)
+            if cache_key not in digests:
+                digests[cache_key] = file_digest(root, name, prefixes)
+            files[name] = digests[cache_key]
 
         item = coverage.get(cid)
         if pub and not pub["edition_tag"]:

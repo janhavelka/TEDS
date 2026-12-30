@@ -491,6 +491,10 @@ def check_inventories(base):
         stale_reference("IEEE1451-0")
         source["edition"] = edition
         regression = next(r for r in rows if r["feature"] == "bit-io")
+        # The same claim pins its test before checking implementation paths.
+        # A digest from the first role must not authorize the second.
+        bit_io = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "bit-io")
+        change(bit_io, "implementation", [bit_io["test"]], "invalid evidence path")
         change(regression, "applicability", "excluded", "unsupported verification")
         regression["verification"] = "build"
         change(regression["vector"], "kind", "build", "unsupported verification")

@@ -527,6 +527,15 @@ and refreshed its local digest. Keep 40 and 78 blocked on the ESP
 provider failure. Integrated review and clean acceptance remain pending.
 Remote CI is deferred to promptset end. Release gates remain open.
 
+On 2026-12-30 [stage 67 phase c](../reports/prompt_67.md#record-edit-audit-phase-c-2026-12-30)
+at `b697a43e` passed all four local checks. Two independent reviews
+confirmed the edit limits and fixed observer profiles. The 45 subjects,
+34 exclusions and 320 handoffs are unchanged. After a repository test
+timeout, a fresh pair repeated the review. The [checker repair](../reports/prompt_67.md#record-edit-review-phase-c)
+and stage 4 path regression passed locally. Stage 67 awaits clean
+acceptance on the committed repair. Keep 40 and 78 blocked and release
+gates open. Remote CI is deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -813,6 +822,12 @@ verified internal access to all 14 available base publications.
 Rechecked IEEE 1451.4-2004 clauses 5.1.1, 6.5, 7.2–7.4 and Annex A.
 Reproduced the seven edit pairs and six probes. All 65 files of the
 driver export matched `3085b322`. Rights and fixture scope are unchanged.
+
+On 2026-12-30 at `b697a43e` the [phase c review](../reports/prompt_67.md#record-edit-review-phase-c)
+reconfirmed internal access to the 14 base publications and rechecked
+the IEEE 1451.4-2004 edit locators, both producer worksheets, seven
+edit pairs and six probes. All 65 reviewed driver files matched
+`3085b322`. No change to rights, fixture scope or driver selection.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

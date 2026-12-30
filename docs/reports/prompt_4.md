@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "8731c92c319b5acc26c39f10122e0fd217e294fc611f13f6dd237b3e170583e8"
+      "sha256": "bec53a65106893b93edb264d690900ec6cf56c85b18beeae56e5134ad19ba2bb"
     }
   },
   "exclusions": [],
@@ -202,6 +202,11 @@ cases for the four labelled rows. The original verdict stands.
 On 2026-12-30 [stage 33](prompt_33.md) reran `check_inventories` on a disposable
 copy. The updated regression digest includes the three editor branches
 and checks on shared inputs. The original verdict stands.
+
+On 2026-12-30 [stage 67](prompt_67.md#record-edit-review-phase-c) added
+a regression for reusing a test path as implementation evidence in the
+same claim. The updated digest includes this check in all 12 inventory
+scenarios. The original verdict stands.
 
 ### Subjects
 
