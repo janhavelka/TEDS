@@ -105,6 +105,17 @@ pages separate it from the final page with checksum FF and last byte 01.
 Changing only that byte to 02 must block both mappings at bit 768 or 3840.
 The raw capture and exact file export must still include the damaged byte.
 
+Replay the same first 39 logical bytes through the offline application
+register mapper. Save eight register bytes and one 32-byte page separately.
+The register sums to 250. Page bytes 1, 2 and 23 hold 64, FC and A5
+in hex, for a payload sum of 517. The combined check byte is 01.
+The synthetic owner supplies a common key and raw locked status FC.
+Compare the same three prefix limits in RAM, the assembled image and
+a saved logical file. The file fits 312 bits and rejects 313. Changing
+page byte 31 from zero to one must prevent assembly before inspection.
+Export both opaque regions exactly in either case. See the separate
+[independent reader comparisons](../docs/reports/inputs/ds2430a-v1.md).
+
 Selecting the [ordinary reader](#ordinary-driver-reads) also runs these
 same four dumps through the pinned driver in `teds_storage_routes`.
 Cancel after the second full stream and check both targeted read results.
@@ -113,7 +124,8 @@ blank state and bytes must survive. Both driver profiles keep unknown
 erased values.
 Clear both scratch buffers and issue a new request. Compare both
 acquisitions, the mapped payload, source capacity and failure offsets
-with the saved dump. Only the two driver tests link the test transport.
+with the saved dump. The two driver tests compile the fake transport
+directly. The host bench tests share it through `teds_bench_bus`.
 
 ## Host files
 

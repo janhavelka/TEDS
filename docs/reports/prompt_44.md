@@ -4,17 +4,129 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | d5ddf249806199cf0504b93a8e5850af199c887a |
+| Revision | ceca4386cebfd2bf3b0e6a98c3452de02833d742 |
 | Outputs | `audit-storage` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-30 for [offline register mapping](prompt_36.md).
-Repeat the storage comparisons, failure tests and isolation checks with
-the new register mapper. The revision and results below cover the
-earlier scope only. Remote CI remains deferred.
+### Register replay, phase b, 2026-12-30
+
+**The same prefix gave the same result on all three layouts.** The
+[replay](../../tests/test_storage_routes.cpp) and [fixture notes](../../tests/README.md#optional-region-contract)
+extend `audit-storage` over synchronized `ceca4386`. These results cover
+the working tests. The wrapper's title and paths match stage 36 closure
+request `20261230-050438`. Clean receipt `20261230-050438-acceptance-24912`
+passed 9/9 with 64 CTests on `08f7e5ba`, before this audit change.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "fa340b45f9c0c806a1e6f398f0372adedacdb400aaaa0a41d895125cf1f131b9"}
+}
+~~~
+
+#### Scope and inputs
+
+Rechecked all 13 subject prompts, five reports, six verified portions
+and clean local receipts for 35, 36, 39 and 43. The draft scope passed
+`check_audit` for both minimum checks. No alternative or template gate
+applies and the subjects publish no template rows. Excluded 73, 37, 38,
+68, 72, 41, 42 and 69, which have no reports. See the [open cases](#remaining-evidence).
+
+| Subject and report revision | Compared with the current tree |
+| --- | --- |
+| [35](prompt_35.md) `1ba5b793` | RawFile and test_raw_file.cpp match for logical images and raw dumps. Named containers remain blocked. |
+| [36](prompt_36.md) `08f7e5ba` | StorageImage.h, StorageImage.cpp, the register suite and worksheet match. Offline assembly and page plans only. |
+| [39](prompt_39.md) `d2dc4c1d` | Required storage contract. Region.cpp, ReadSource.cpp, owner fixtures and tests match. Region.h adds a namespace comment. Stage 36 extended the core storage API. |
+| [40](prompt_40.md) `daa0b49a` plus reported changes | Reader, provider selection and test_onewire_read.cpp match `ea347de9`. Retained the verified host portion and the ESP failure separately. |
+| [43](prompt_43.md) `7603b20d` | Required raw inspector. test_inspector.py matches. The projection consumer in inspect.cpp matches `b39628a6`. |
+
+Reopened IEEE 1451.4-2004 internally with PyMuPDF 1.27.2.2. Confirmed
+the 14 December imprint, 5.1.1–2 and Tables 2–3 (pp. 10–11), 6.2.2
+(p. 16), 6.3.1 and Table 4 (pp. 18–19), 6.5 Figure 7 (p. 21),
+7.2.2 (p. 24) and Table A.1 (p. 126). Apply D036, D037 and D112.
+The bank order in 9.2.7 (p. 77) and informative Annex E (p. 328)
+does not change register-first assembly. Corrections remain unverified.
+
+Rechecked the [independent inputs](inputs/ds2430a-v1.md) for internal
+comparison only. Both publisher digests and all four image digests
+matched. Python reproduced the fields, checksum inverses, crossed
+residues D8 and 28 and synthetic X/Y collision. The two private callers
+for images and status pairs passed against the isolated core. Observation
+A retained raw status FC and B retained reader flag 1. Both yielded the
+expected 39 bytes and rebuilt pages. The mapper rejected both crossed
+pairs and all 640 single-bit changes.
+Of 263,169 observation pairs, only eight confirmed a lock and published
+outputs. The guide and register suite passed, including opaque draft
+refusal, conflicting keys and both checksum-valid swaps. The MMF example
+still supports only the first 74 bits.
+
+Checked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and four MIT
+notices at the immutable pins. Against local origin/main, three AT21CS11
+paths changed at `beb82c64`, none in TMP1x2 at `04c73cdd`, all four in
+TMP11x at `49b8fb55` and all three OneWireEEPROM documents at `b7162e94`.
+Matched all 65 files of the separate MIT provider export to
+[3085b322077fffb498471c98f0ff61a98af99f34](https://github.com/janhavelka/OneWireEEPROM/tree/3085b322077fffb498471c98f0ff61a98af99f34).
+No provider files shipped or pin changes made.
+
+#### Focused results
+
+**storage-contract PASS** for the available portions of R004, R005,
+R011, R012, R016 and R022. At 64 bits the result was Basic only.
+At 73 the ID truncated at bit 66, field 6. At 74 the selector was
+zero and the raw ID was 25.
+
+- The two opaque files supply separate register and page spans. The
+  synthetic owner supplies the key and lock observation. Assembly checks
+  both before calling the offline decoder. Register sum 250 and payload
+  sum 517 require check byte 01. All 39 bytes matched direct RAM and
+  the saved logical file, including A5 at logical byte 30. The file
+  accepted 312 bits and refused 313. Damage at page byte 31 left the
+  destination unchanged with checksum failure at page zero, bit zero.
+  Both original regions exported exactly on success and failure.
+- The two ordinary geometries retained 992 and 3968 bits, distinct
+  bindings and full dumps. The fake owner and simulated driver passed
+  the [ordinary replay](#results-on-the-working-changes), including
+  late cancellation, both cleanup checks, replacement, exact fits,
+  excess and damaged final pages at bits 768 and 3840. Recomputed all
+  640 ordinary byte fault locations. The reader calls Driver::read
+  through the region owner. Only matching complete snapshots after
+  cleanup and the final check reach the caller. Files and callers share
+  decodePagedImage. No template dispatch or programming command was
+  reachable. DS24B33 reads can invalidate prior staging. R012 covers
+  passive preflight, offline planning and simulated uncertainty only.
+
+**raw-inspector PASS** for R007 and R025. Verified 148 host archive
+members and built the inspector from the 142 outside adapters. Its
+command suite, 71 file cases and 27 draft refusals passed, including
+44 checksum failures and seven exact exports. The CLI has no live
+register path.
+
+**Native isolation PASS** for R011 and the local part of R024. All
+five [external clients](#results-on-the-working-changes) passed,
+including 220 owner failures. Matched 26 core and 28 headers in each
+optional installation. Ninja showed one core per checked executable
+and no SDK or driver dependencies in core or inspector objects.
+The provider-enabled region test lists the driver archive transitively.
+`nm -C --defined-only` found neither Reader::capture nor Driver::read
+there or in the inspector and core-only clients. Each reader client
+and both driver tests had one of each. Only those two tests and the
+host bench support library compile FakeBus.cpp. Wrong pins and duplicate
+providers failed configuration as expected.
+
+Used fresh builds under `44b-052204` with the [reproduction commands](#reproduction)
+and the same tool versions. Add target `teds_register_tests` and CTest
+`teds_application_register` to each TEDS filter. For the reader also
+build `teds_bench_checks` and include `bench_selection`, `bench_observation`
+and `bench_(62|64)_Ds(2431A2Plus|24b33)` under the same `teds_` prefix.
+These are host simulations. Provider 8/8, reader 17/17, region 4/4,
+i686 Release 6/6 and x86-64 ASan/UBSan 6/6 passed. The [stage 15](prompt_15.md)
+precision-1 full-bridge decode inputs still match `f019370f`. Recomputed
+C4/39/6F and passed 414 worksheet combinations plus limits and invalid
+cases. Doxygen 1.13.2, host runner and generated version checks passed.
+Whitespace checks passed and `python scripts/check_promptset.py --next`
+validated 80 stages and selected 44.
 
 ### Ordinary reads, phase d acceptance, 2026-12-28
 
@@ -443,6 +555,26 @@ describe the independent page construction.
 
 ## Review
 
+### Register replay reviews, phase b, 2026-12-30
+
+Two concurrent independent reviewers checked the source evidence and
+integrated callers at `ceca4386`. Both found that the existing register
+suite stopped before prefix inspection. Confirmed the missing comparison
+and added the shared replay. Also corrected the fake transport notes
+after checking the host bench targets.
+
+A fresh pair reviewed the working changes. The caller reviewer found
+that an empty prior view hid output changes on rejection. In disposable
+RawFile.cpp copies, clear the view on opaque input or zero just its byte
+count or bit limit on oversized logical input. All three passed the
+initial replay. Each now exits 1 after seeding a valid 74-bit view and
+checking all three fields. Repeated the five earlier ordinary fault
+probes and the strengthened driver suite with 1,800 error/count cases.
+All injected faults were detected. A final concurrent pair independently
+verified the revised tests and source expectations without further
+findings. Reread [44](../prompts/44_audit-storage.md) against the diff.
+No production changes or invalidated producer evidence.
+
 ### Ordinary reader reviews, phase d, 2026-12-28
 
 Two fresh read-only reviewers worked in parallel on `ea347de9..d5ddf249`.
@@ -565,9 +697,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Repeat the storage comparisons, failure tests and isolation checks with
-the new register mapper. Recheck the [two reader captures](inputs/ds2430a-v1.md)
-and distinguish offline status evidence from adapter acquisition.
+The wrapper owns the checked commit and sync. Review the committed
+replay and all five subjects independently in phase c. Repeat the
+focused checks before clean acceptance. Remote CI remains deferred.
 
 ### Earlier handoff
 
@@ -585,17 +717,17 @@ failure cases and the common replay.
 | Open work | Evidence needed and retest |
 | --- | --- |
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
-| 36, 72 | [Offline comparison](prompt_36.md) added. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
+| 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
 | 73 | Exact historical draft revisions and independent draft records. Replay ambiguous layouts under explicit selection. |
 | 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
-| 40 | Checked the five [stage 40 build logs](prompt_40.md#target-builds). Transport.cpp:566 mixes unsigned int and uint32_t in std::max. The expression remains at local upstream `b3db81e3`. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
-| 41, 42, 69 | Stage 33 edited branch and independent mixed vectors for planning. Require 40 and same-pin `driver-write` for execution, plus 31 for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
+| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `b7162e94`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
+| 41, 42, 69 | [33](prompt_33.md) supplies bridge edits. Independent mixed vectors for 41 remain missing. Require 40 and same-pin `driver-write` for execution and use [31](prompt_31.md) for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
 
 Repeat file and CLI suites on POSIX for symlinks and file-size limits.
 Stage 70 needs a complete adapter and must compare [60's snapshots](prompt_60.md).
-Package and subset reviews 56 and 67 remain open. Candidate distribution
-and target checks remain with 71 and 61.
+Repeat [56](prompt_56.md) on any adapter change. The [subset review](prompt_67.md)
+remains open. Candidate distribution and target checks remain with 71 and 61.
 Remote CI, including Linux sanitizer, 32-bit and Clang jobs, is deferred
 by the owner until promptset end. Hardware, editor interoperability,
 conformance, calibration and release gates remain open.

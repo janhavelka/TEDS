@@ -173,6 +173,86 @@ bool compare(const fs::path& path, RawFile& file, const Capture& capture,
     return std::equal(pages.begin(), pages.begin() + size, capture.bytes.data);
 }
 
+bool save(const fs::path& path, Bytes bytes) {
+    std::ofstream output(path, std::ios::binary);
+    output.write(reinterpret_cast<const char*>(bytes.data), static_cast<std::streamsize>(bytes.size));
+    output.close();
+    return output.good();
+}
+
+bool exactExport(const RawFile& file, Bytes expected) {
+    auto copy = file.origin();
+    copy += ".copy";
+    REQUIRE(file.exportOriginal(copy) == FileStatus::Ok);
+    std::ifstream input(copy, std::ios::binary);
+    for (std::size_t i = 0; i < expected.size; ++i) REQUIRE(input.get() == expected.data[i]);
+    return input.get() == EOF && input.eof() && !input.bad();
+}
+
+bool rejectsView(const RawFile& file, Status expected) {
+    Bits view{{worked.data(), worked.size()}, 74};
+    REQUIRE(file.logical({}, view).status == expected);
+    return view.bytes.data == worked.data() && view.bytes.size == worked.size() && view.validBits == 74;
+}
+
+bool replayRegister(const fs::path& dir, bool damaged) {
+    // Same first 39 logical bytes as the ordinary dumps. Keep both regions
+    // opaque on disk. Only the owner supplies the pairing and lock evidence.
+    const Application8 app{0x3D, 0x80, 0x11, 0x20, 0x08, 0x02, 0x02, 0x00};
+    Page32 page{0x01, 0x64, 0xFC};
+    page[23] = 0xA5;
+    if (damaged) page[31] = 1;
+    const Bytes reg{app.data(), app.size()}, data{page.data(), page.size()};
+    REQUIRE(fs::create_directory(dir));
+    REQUIRE(save(dir / "register", reg) && save(dir / "page", data));
+    RawFile a, p;
+    REQUIRE(a.read(dir / "register", 8, {}) == FileStatus::Ok);
+    REQUIRE(p.read(dir / "page", 32, {}) == FileStatus::Ok);
+    REQUIRE(a.origin() == dir / "register" && p.origin() == dir / "page");
+    REQUIRE(rejectsView(a, Status::UnsupportedFormat) && rejectsView(p, Status::UnsupportedFormat));
+    const CaptureKey key{17, 3};
+    ApplicationRegisterCapture capture{};
+    capture.edition = edition;
+    capture.application = {key, a.original()};
+    capture.page = {key, p.original()};
+    capture.observations[0] = {key, RegisterStatusEncoding::Ds2430a, 0xFC};
+    Logical39 mapped{};
+    mapped.fill(0xCC);
+    const auto prior = mapped;
+    const auto result = assembleApplicationRegisterImage(capture, mapped);
+    REQUIRE(result.state == RegisterState::Locked);
+    if (damaged) {
+        REQUIRE(result.result.status == Status::ChecksumMismatch && result.result.index == 0 &&
+                result.result.bitOffset == 0 && mapped == prior);
+    } else {
+        Logical39 expected{};
+        std::copy(worked.begin(), worked.end(), expected.begin());
+        expected[30] = 0xA5;
+        REQUIRE(result.result.status == Status::Ok && mapped == expected);
+        const Bytes direct{expected.data(), expected.size()};
+        const Bytes assembled{mapped.data(), mapped.size()};
+        REQUIRE(save(dir / "logical", direct));
+        RawFile file;
+        for (const auto limit : {64u, 73u, 74u, 312u, 313u}) {
+            REQUIRE(file.read(dir / "logical", 39, {Layout::Logical, edition, limit}) == FileStatus::Ok);
+            REQUIRE(file.origin() == dir / "logical" && file.selection().layout == Layout::Logical &&
+                    file.selection().edition == edition && file.selection().validBits == limit);
+            if (limit > 312) {
+                REQUIRE(rejectsView(file, Status::Truncated));
+                continue;
+            }
+            Bits view{};
+            REQUIRE(file.logical({}, view).status == Status::Ok &&
+                    view.validBits == limit && view.bytes.size == 39 &&
+                    view.bytes.data == file.original().data &&
+                    std::equal(mapped.begin(), mapped.end(), view.bytes.data));
+            if (limit <= 74) REQUIRE(prefix({direct, limit}) && prefix(view) && prefix({assembled, limit}));
+        }
+        REQUIRE(exactExport(file, direct));
+    }
+    return exactExport(a, reg) && exactExport(p, data);
+}
+
 bool replay(const fs::path& path, bool large, bool damaged) {
     const std::size_t size = large ? 512 : 128;
     // Independent first and last pages. No encoder or device supplies the oracle.
@@ -182,10 +262,7 @@ bool replay(const fs::path& path, bool large, bool damaged) {
     pages[31] = 0xA5;
     pages[size - 32] = 0xFF;
     pages[size - 1] = damaged ? 2 : 1;
-    std::ofstream output(path, std::ios::binary);
-    output.write(reinterpret_cast<const char*>(pages.data()), static_cast<std::streamsize>(size));
-    output.close();
-    REQUIRE(output.good());
+    REQUIRE(save(path, {pages.data(), size}));
 
     Fake fake;
     auto target = device(large);
@@ -217,12 +294,7 @@ bool replay(const fs::path& path, bool large, bool damaged) {
     REQUIRE(readDriver(large, {pages.data(), size}, {first.data(), size}, {second.data(), size}, capture));
     REQUIRE(compare(path, file, capture, pages, large, damaged));
 #endif
-    auto copy = path;
-    copy += ".copy";
-    REQUIRE(file.exportOriginal(copy) == FileStatus::Ok);
-    std::ifstream input(copy, std::ios::binary);
-    for (std::size_t i = 0; i < size; ++i) REQUIRE(input.get() == pages[i]);
-    REQUIRE(input.get() == EOF && input.eof() && !input.bad());
+    REQUIRE(exactExport(file, {pages.data(), size}));
     REQUIRE(std::equal(pages.begin(), pages.begin() + size, a.begin()) &&
             std::equal(pages.begin(), pages.end(), fake.data.bytes.begin()));
     return true;
@@ -234,7 +306,8 @@ int main() {
     std::error_code error;
     if (!fs::create_directory(dir, error)) return 2;
     const bool ok = replay(dir / "small", false, false) && replay(dir / "large", true, false) &&
-                    replay(dir / "small-bad", false, true) && replay(dir / "large-bad", true, true);
+                    replay(dir / "small-bad", false, true) && replay(dir / "large-bad", true, true) &&
+                    replayRegister(dir / "locked", false) && replayRegister(dir / "locked-bad", true);
     fs::remove_all(dir, error);
     return ok && !error ? 0 : 1;
 }
