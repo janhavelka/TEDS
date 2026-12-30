@@ -24,9 +24,9 @@ std::uint8_t negate(std::uint8_t sum) noexcept {
 // pointer order even for separate arrays. This relies on distinct objects
 // occupying disjoint ranges in that order, as on the flat address spaces of
 // all supported targets. Touching endpoints are permitted.
-bool overlaps(Bytes source, Buffer destination, std::size_t written) noexcept {
+bool overlaps(Bytes source, Bytes destination) noexcept {
     const std::less<const std::uint8_t*> before{};
-    return before(source.data, destination.data + written) &&
+    return before(source.data, destination.data + destination.size) &&
            before(destination.data, source.data + source.size);
 }
 CodecResult blockError(Status status, std::size_t index, std::size_t blockBytes) noexcept {
@@ -71,7 +71,7 @@ CodecResult decodePagedImage(Edition edition, Bytes physical, Buffer destination
         return blockError(Status::Truncated, physical.size / pageBytes, pageBytes);
     const auto count = physical.size / pageBytes;
     if (count * payloadBytes > destination.size) return {Status::BufferTooSmall};
-    if (overlaps(physical, destination, count * payloadBytes)) return {Status::InvalidArgument};
+    if (overlaps(physical, {destination.data, count * payloadBytes})) return {Status::InvalidArgument};
     for (std::size_t p = 0; p < count; ++p) {
         if (addBytes(physical.data + p * pageBytes, pageBytes) != 0u)
             return blockError(Status::ChecksumMismatch, p, pageBytes);
@@ -93,7 +93,7 @@ CodecResult encodePagedImage(Edition edition, Bytes logical, Buffer destination,
     if (count > std::numeric_limits<std::size_t>::max() / pageBytes)
         return {Status::OutOfRange};
     if (count * pageBytes > destination.size) return {Status::BufferTooSmall};
-    if (overlaps(logical, destination, count * pageBytes)) return {Status::InvalidArgument};
+    if (overlaps(logical, {destination.data, count * pageBytes})) return {Status::InvalidArgument};
     for (std::size_t p = 0; p < count; ++p) {
         const auto* payload = logical.data + p * payloadBytes;
         auto* page = destination.data + p * pageBytes;
@@ -121,6 +121,85 @@ CodecResult decodeApplicationRegisterImage(Edition edition, const Application8& 
     std::copy(app.begin(), app.end(), logical.begin());
     std::copy(page.begin() + 1, page.end(), logical.begin() + 8);
     return {Status::Ok};
+}
+
+namespace {
+bool sameCapture(CaptureKey a, CaptureKey b) noexcept {
+    return a.source == b.source && a.generation == b.generation;
+}
+
+RegisterState classify(const RegisterObservation& sample, CaptureKey key) noexcept {
+    if (sample.encoding == RegisterStatusEncoding::Absent)
+        return sameCapture(sample.key, {}) && !sample.value
+             ? RegisterState::Absent : RegisterState::Unchecked;
+    if (!sameCapture(sample.key, key)) return RegisterState::Unchecked;
+    if (sample.encoding == RegisterStatusEncoding::Ds2430a) {
+        if (sample.value == 0xfc) return RegisterState::Locked;
+        if (sample.value == 0xff) return RegisterState::Unlocked;
+    } else if (sample.encoding == RegisterStatusEncoding::LockFlag) {
+        if (sample.value == 1) return RegisterState::Locked;
+        if (sample.value == 0) return RegisterState::Unlocked;
+    } else {
+        return RegisterState::Unchecked;
+    }
+    return RegisterState::Unknown;
+}
+
+RegisterState registerState(const ApplicationRegisterCapture& capture) noexcept {
+    const auto key = capture.application.key;
+    const auto first = classify(capture.observations[0], key);
+    const auto last = classify(capture.observations[1], key);
+    if (first == RegisterState::Unchecked || last == RegisterState::Unchecked)
+        return RegisterState::Unchecked;
+    if (first == RegisterState::Unknown || last == RegisterState::Unknown)
+        return RegisterState::Unknown;
+    if (first == RegisterState::Absent) return last;
+    if (last == RegisterState::Absent || first == last) return first;
+    return RegisterState::Contradictory;
+}
+
+bool overlapsCapture(const ApplicationRegisterCapture& capture, Bytes output) noexcept {
+    return overlaps(capture.application.bytes, output) || overlaps(capture.page.bytes, output);
+}
+} // namespace
+
+ApplicationRegisterResult assembleApplicationRegisterImage(
+    const ApplicationRegisterCapture& capture, Logical39& logical) noexcept {
+    if (capture.edition != Edition::Ieee1451_4_2004 || capture.draft != DraftRevision::None)
+        return {{Status::UnsupportedEdition}};
+    const auto key = capture.application.key;
+    const auto app = capture.application.bytes;
+    const auto data = capture.page.bytes;
+    Application8 original{};
+    Page32 page{};
+    if (!key.source || !key.generation || !sameCapture(key, capture.page.key) ||
+        (!app.data && app.size) || (!data.data && data.size))
+        return {{Status::InvalidArgument}};
+    if (app.size < original.size() || data.size < page.size()) return {{Status::Truncated}};
+    if (app.size != original.size() || data.size != page.size() || overlaps(app, data) ||
+        overlapsCapture(capture, {logical.data(), logical.size()}))
+        return {{Status::InvalidArgument}};
+    const auto state = registerState(capture);
+    if (state == RegisterState::Unchecked) return {{Status::InvalidArgument}};
+    if (state != RegisterState::Locked) return {{Status::UnsupportedFormat}, state};
+    std::copy_n(app.data, original.size(), original.begin());
+    std::copy_n(data.data, page.size(), page.begin());
+    return {decodeApplicationRegisterImage(capture.edition, original, page, logical), state};
+}
+
+ApplicationRegisterResult planApplicationRegisterPage(
+    const ApplicationRegisterCapture& capture, const Logical39& proposed, Page32& page) noexcept {
+    Logical39 current{};
+    const auto mapped = assembleApplicationRegisterImage(capture, current);
+    if (mapped.result.status != Status::Ok) return mapped;
+    Application8 app{};
+    if (overlapsCapture(capture, {page.data(), page.size()}) ||
+        !std::equal(current.begin(), current.begin() + app.size(), proposed.begin()))
+        return {{Status::InvalidArgument}, mapped.state};
+    std::copy_n(current.begin(), app.size(), app.begin());
+    Payload31 payload{};
+    std::copy(proposed.begin() + app.size(), proposed.end(), payload.begin());
+    return {encodeApplicationRegisterPage(capture.edition, app, payload, page), mapped.state};
 }
 
 Status planPagedStorage(Edition edition, std::size_t logicalBits, std::size_t pageCount,

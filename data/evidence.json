@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "fae19a3f465e07d34bdf30a6e9a02694d4a57ee51ce9d056888591aa66fb9e77"
+      "review_sha256": "77742592e3dcb6e81f0c8085955a402121aa9dd929375bab09b22a009780b21a"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "864dc630a380135c323fd8bf0482a751ccdff19cffafe1d26e75e03ca3d0aceb"
+      "review_sha256": "c69ce79173d8a347b629ff87d8b48cf856f046e52c8c41f24b16569f787dc6a6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b400678dfc751ae8445acc0991a77db48593c65b7552930da2e96b21f9cde5db"
+      "review_sha256": "383c316c838ed7892a5620f99a27176bfebf3c73163c23532cfe975f38e43c55"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "23265f44beda875086c838db98ccb2ed67e1655770635c90851e846494757635"
+      "review_sha256": "6bd35afe9416ed6d7430536ef2f033869bc78cee414c34569a27fcbb04dd8199"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "389f64beddd579c20b053d3ddd284cb0360cd84678982bdbc30ed051989fbfba"
+      "review_sha256": "02f081202579722966909a42f60e6cbb1a30748d0fb7e5ba7ec213cce921d0ae"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9954,7 +9954,7 @@
         "test": "tests/test_raw_file.cpp",
         "fixture": "tests/test_raw_file.cpp"
       },
-      "review_sha256": "1130be3d006e9779845ab0164d4df65f967eb331a6ba44b89ee5c60e75593cf3"
+      "review_sha256": "4b45efc7279774324abbe2049d97db1047e3ac2e15ec1e1653a7bbbf0dfec714"
     },
     {
       "edition": "project",
@@ -9984,7 +9984,7 @@
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "b0f4f4b887c4240b72772306e295030e635db45f2ea5b0d2121dc49fada76d73"
+      "review_sha256": "70c0fbb19eb3bf85a80efba5ae15be293d0201352532d00b0981362d5d19c805"
     },
     {
       "edition": "project",
@@ -10013,7 +10013,7 @@
         "test": "tests/test_projection.cpp",
         "fixture": "tests/test_projection.cpp"
       },
-      "review_sha256": "9273683137b404a3fef8aa905727668fe2760fc037752cb2cd8f6b252a134378"
+      "review_sha256": "8d64e5bd395621bf5535097882888e39d72879c4f7347aa609c8c47af6bad916"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10416,7 +10416,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "d118f36f7681027d2d7e247767ea83c9e0d4133bacaad4a25cdbf8758c11960f"
+      "review_sha256": "ad8cb2a4fa5fc4b77f85abce82c19f91796c8c52ca8bead26ada138835dc1204"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10443,7 +10443,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "def58a171b4311a74eceb73824235976b9c9f54063595414dc36fb76146da783"
+      "review_sha256": "d14bbaedbe1e7ecabc03d6a02ac0116a759e803946af2ab0d23c02c077dd33cf"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10470,7 +10470,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "db3a5dd59529c9cfdd765033bf4d9528a90732b642b41d9cc0b3e81276cbc873"
+      "review_sha256": "626901f4fd75c54229491712e5f98e1f630b2748268e9997a2c6d60d476b4f1b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10497,7 +10497,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/first-sensors-v1.json"
       },
-      "review_sha256": "7d7390af4f0ddb27193fcc8f9d32705e760b0eedbfa5f25d5e71f2d8e0e936f9"
+      "review_sha256": "f67e3928306642d4b2197ef2e24ec670907270ab18e34fe5c9aaaf639fa7696d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10605,7 +10605,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "9160f3dded134e8ea376e1feedca5bb5a65ec281c1a75e74aebff55a0616652c"
+      "review_sha256": "e61d576fcb6720bbbfbb31bb243fedfe1ef6c9ea4e503f33452ab7767eb2f8f1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10632,7 +10632,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "d1a26fa52bfdb00811934b513bae89aac3d2916d3100a029266db60b06bdff68"
+      "review_sha256": "7394d8a575c700458fac1248cd6a457a52ee39879f158378e57a4c50bd1eaa44"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10661,7 +10661,36 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "446fd5cefedb49009d774b1d396c5b42b5c8f8e0e6f2197adad90ca7c2788bbc"
+      "review_sha256": "a736f8f79cd49259c92320fa268835d12bb726f0fa39cacfb41ccbc1003bcfd9"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
+      "role": "mapper",
+      "direction": "decode-encode",
+      "feature": "application-register-capture",
+      "branch": "offline",
+      "coverage": "application-register-capture",
+      "source": "IEEE1451-4",
+      "locator": "5.1.2 and 6.2.2, DS2430A Rev 3/26 pp. 5-8",
+      "interpretation": "Assemble one locked register and page from a single capture. Plan only a replacement data page. No device action.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "DS2430A"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS offline worksheet v1",
+        "input": "X and Y, each register sum 373, five status cases per image",
+        "expected": "Locked only. All 39 bytes register first. Reconstruct pages with checksums 77 and BF hex.",
+        "negative": "Refuse mixed captures despite zero residue, every single-bit flip, register changes, ambiguous status and drafts.",
+        "revision": "0fffabeee3eeafabc7b3ca18170eb164553901bd",
+        "permission": "MIT",
+        "test": "tests/test_application_register.cpp",
+        "fixture": "tests/fixtures/ds2430a-v1.json"
+      },
+      "review_sha256": "4a6c9dcde790937c5dbf1b76d0fe45df1f6123a15c37d06a8fe55656b32540b0"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10688,7 +10717,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "9bc3d99265455290a1716993667baec4235549ee54efbe34a24180ab6475820d"
+      "review_sha256": "8a279849ce459ad34fc5d549e9af721acb24edbb90e4cb2fad6ad28ed309d4bf"
     },
     {
       "edition": "project",
@@ -10769,7 +10798,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "f66c924dd8dc8b165b94b39b2cfe70bd798dd3e15f14cf386a6aa39c1715fd4f"
+      "review_sha256": "fa7c71607c233585917db71ba984031089365f7390280a4fbe6cf84c51848d63"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10823,7 +10852,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "e3d39e2c01fa06d143ffda028cd23a0a4dd56cc3ee7e68290f572c5b8247ccb7"
+      "review_sha256": "bbe6f0d585c4797f4c69594fbe59a4760abd8a178ea69fc96f6f9a8d2d2491e1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10852,7 +10881,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "8f50fa6609b81b1f31f52cd3628c029f936951e450d7f4c95ac5cdb8919be335"
+      "review_sha256": "500d1b043d718dc1234e34ae6b61632dcf64f253499fd48f40b481fdd31e4c87"
     },
     {
       "edition": "project",
@@ -10881,7 +10910,7 @@
         "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
         "permission": "MIT"
       },
-      "review_sha256": "b51bee3e1e396f867c434ffec2e9dbef13b2c65059f0b352bf38481a44c13902"
+      "review_sha256": "4bd018d2e9f0f206a6820d2e21bac4e44b54f0111fbee3b91dc2cca138e1605e"
     },
     {
       "edition": "project",
@@ -10935,7 +10964,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "330ee7feb2cd660edf8e0fdc9c2eacfbb21bd77637ecc2cb3b95fd5c09cd25ae"
+      "review_sha256": "905cbfe868a1fcce91eac3686aa78f9dc32d2aa50d39d590e6b42eec7ee21fdf"
     },
     {
       "edition": "project",

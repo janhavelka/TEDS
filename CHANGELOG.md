@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added [offline DS2430A mapping](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#application-register-captures).
+The caller supplies two regions and the original lock evidence. Only a
+confirmed lock and a valid combined checksum on one capture permit
+assembly. Offline plans preserve the eight application bytes. Draft 0.9
+remains opaque. There is no device command.
+
 Added an [internal offline editor](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#lossless-record-editing)
 for a single stored occurrence in a complete IEEE 1451.4-2004 record.
 Local tests cover all three bridge precisions, retained raw codes, user

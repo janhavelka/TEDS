@@ -35,6 +35,7 @@ tests. Bit I/O and transfers are independent of edition.
 | encodeApplicationRegisterPage / decodeApplicationRegisterImage | Application-register arrangement of 5.1.2 and 6.2.2, as on the DS2430A: separate 8-byte register plus one 32-byte data page. Checksum covers both regions; decode produces 39 logical bytes. Image operations only, never programs or locks the OTP register. |
 | measure / encode / decode Resistance32 and Divider39 | [Single-sensor records](templates.md#resistance-and-divider) under D090. Explicit resistance precision or assigned versus stored divider ratios. |
 | measure / encode / decode Thermocouple36, Rtd37 and Thermistor38 | One [thermocouple](templates.md#thermocouple), [RTD](templates.md#rtd) or [thermistor](templates.md#thermistor) record through closure. Preserve reference choices and raw bits. The application evaluates curves and applies compensation. |
+| assembleApplicationRegisterImage / planApplicationRegisterPage | [Offline DS2430A captures](reader-api.md#application-register-captures) require one source, generation and confirmed lock. Plans preserve all register bytes. |
 | planPagedStorage | Calculate logical rounded bytes, available payload, required physical bytes and pages, fit and exact spare capacity under the simple 32/31 mapping. Does not determine record grammar, node-list overhead or partitions. |
 
 Basic, prefix and page operations return [`CodecResult`](reader-api.md#reading-diagnostics)
@@ -278,9 +279,11 @@ first page (5.1.2, 6.2.2, pp. 11 and 16). The DS2430A is the example device
 informative Annex E list main memory before the register; follow 5.1.2. A
 locked register means 1451.4 Basic TEDS and an unlocked one means data that
 is not 1451.4 (5.1.2), so a conforming image needs the irreversible lock.
-The register image helpers check bytes only. The optional region contract
-carries lock state supplied by the owner. Device status acquisition and
-lock-based classification remain open. Any irreversible lock operation
+The fixed-array helpers check bytes only. Offline assembly uses supplied
+status evidence and keys before calling them. The DS2430A status byte
+distinguishes FC (locked) from FF (unlocked, volatile scratchpad).
+See [Rev 3/26, Fig. 5 and pp. 5-8](https://www.analog.com/media/en/technical-documentation/data-sheets/ds2430a.pdf#page=5).
+Live acquisition remains open. Any irreversible lock operation
 belongs to the owner through OneWireEEPROM after image verification.
 Tests never lock (TEDS-D037). These checksums are distinct from the CRC of the node's 64-bit
 URN (5.4). A valid checksum is not a valid or authenticated TEDS record.

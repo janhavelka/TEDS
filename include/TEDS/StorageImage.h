@@ -63,6 +63,81 @@ using Logical39 = std::array<std::uint8_t, 39>;
 [[nodiscard]] CodecResult decodeApplicationRegisterImage(Edition edition, const Application8& app,
                                                          const Page32& page, Logical39& logical) noexcept;
 
+/// Owner-assigned, nonzero identifiers. The owner guarantees uniqueness and freshness.
+struct CaptureKey {
+    std::uint64_t source{}; ///< One device in its bound context, or one offline observation.
+    std::uint64_t generation{}; ///< One coherent capture from that source.
+};
+
+/// One complete address space, from its own byte zero.
+struct CapturedRegion {
+    CaptureKey key{}; ///< Origin of this read.
+    Bytes bytes{}; ///< Borrowed immutable original.
+};
+
+/// Preserve the reader's representation. Never synthesize a status byte from a flag.
+enum class RegisterStatusEncoding {
+    Absent,  ///< Empty observation. Key and value must be zero.
+    Ds2430a, ///< Raw status byte (FC locked, FF unlocked).
+    LockFlag ///< Decoded reader flag (1 locked, 0 unlocked).
+};
+
+/// One status observation before or after a register read.
+struct RegisterObservation {
+    CaptureKey key{}; ///< Origin of this observation.
+    RegisterStatusEncoding encoding{}; ///< How to interpret value.
+    std::uint8_t value{}; ///< Original octet or flag, including unknown values.
+};
+
+/// Historical provenance only. No draft codec is selected by this tag.
+enum class DraftRevision {
+    None,    ///< No draft asserted.
+    Draft0_9 ///< Explicit draft 0.9, retained opaquely.
+};
+
+/// Retain this view and its stable backing for unchanged export on any outcome.
+/// The two regions must be disjoint. The owner retains any enclosing file.
+struct ApplicationRegisterCapture {
+    Edition edition{}; ///< Explicit publication, unspecified for drafts.
+    DraftRevision draft{}; ///< Any draft label prevents published decoding.
+    std::uint64_t container{}; ///< Owner reference to container provenance, zero if absent.
+    CapturedRegion application{}; ///< Eight register or volatile scratchpad bytes.
+    CapturedRegion page{}; ///< All 32 data bytes, including the checksum.
+    std::array<RegisterObservation, 2> observations{}; ///< Zero, one or two observations.
+};
+
+/// Evidence for the register read, independent of checksum or record validity.
+enum class RegisterState {
+    Unchecked,     ///< Edition, provenance or arguments prevented classification.
+    Absent,        ///< No observation.
+    Unknown,       ///< At least one unrecognized value.
+    Contradictory, ///< Locked and unlocked observations.
+    Unlocked,      ///< Volatile scratchpad, outside 1451.4.
+    Locked         ///< Persistent register reported by the supplied evidence.
+};
+
+/// Only Ok publishes an image. State alone never establishes a valid identity.
+struct ApplicationRegisterResult {
+    CodecResult result{}; ///< Mapping or plan outcome, including page checksum location.
+    RegisterState state{}; ///< Remains available on checksum failure.
+};
+
+/// Require explicit 2004 selection, matching nonzero keys, confirmed lock and
+/// the combined checksum. A draft returns UnsupportedEdition. A short region
+/// returns Truncated, invalid shape or keys InvalidArgument. Without a confirmed
+/// lock return UnsupportedFormat before checksum conversion. On success copy
+/// exactly 39 bytes, register first. Output must be disjoint from both regions.
+/// Failure preserves logical. No record parse.
+[[nodiscard]] ApplicationRegisterResult assembleApplicationRegisterImage(
+    const ApplicationRegisterCapture& capture, Logical39& logical) noexcept;
+
+/// Recheck the original capture as for assembly. Reject any change to the first
+/// eight logical bytes with InvalidArgument. Build only the complete data page
+/// offline, with all 31 proposed payload bytes. No programming or authorization.
+/// Both operations reject output overlapping either original and preserve it on failure.
+[[nodiscard]] ApplicationRegisterResult planApplicationRegisterPage(
+    const ApplicationRegisterCapture& capture, const Logical39& proposed, Page32& page) noexcept;
+
 /// Physical allocation, independent of the edition used for byte transforms.
 enum class StorageProfile {
     Unspecified, ///< No selection.

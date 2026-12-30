@@ -271,6 +271,16 @@
       ]
     },
     {
+      "id": "application-register-capture",
+      "status": "implemented_image_primitive",
+      "test": "tests/test_application_register.cpp",
+      "evidence": "docs/reports/inputs/ds2430a-v1.md",
+      "implementation": [
+        "include/TEDS/StorageImage.h",
+        "src/StorageImage.cpp"
+      ]
+    },
+    {
       "id": "paged-capacity",
       "status": "implemented_primitive",
       "test": "tests/test_boundaries.cpp",

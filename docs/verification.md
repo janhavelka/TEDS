@@ -17,7 +17,8 @@ See [test provenance](../tests/README.md) for the current fixtures and
 
 Tests use fixed synthetic patterns, arithmetic from public bit diagrams and
 a [worked vendor prefix](../tests/test_boundaries.cpp). The vendor example
-covers 74 bits only. Full independent reader images are still required.
+covers 74 bits only. Two [independent DS2430A images](reports/inputs/ds2430a-v1.md)
+cover offline register mapping. Other layouts need their own evidence.
 Test output preservation on failure, truncated buffers, invalid widths,
 capacity limits, arithmetic overflow and checksum failures. Codec tests
 must include independent inputs, every selector branch, variable array limits,

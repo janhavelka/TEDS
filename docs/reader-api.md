@@ -12,7 +12,7 @@ operates a bus, programs a chip, approves calibration or changes excitation.
 | Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 layout | Complete logical input, edition and origin |
 | Logical input ending inside a byte | `inspectPrefixBits(edition, {bytes, validBits}, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
-| Single DS2430A application register and page | `decodeApplicationRegisterImage` for the 39 logical bytes, register first | Both original regions, source and observed lock state |
+| Single DS2430A application register and page | [Assemble a capture](#application-register-captures) for 39 logical bytes, register first | Both original regions, provenance and each status observation |
 | Saved host file | [RawFile](#host-files) with explicit layout and byte ceiling | Original bytes and path, edition, bit limit and mapping outcome |
 | Local device or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
 | Unknown edition, virtual file with unresolved container, or multi-node arrangement | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
@@ -81,6 +81,64 @@ change a selector and a spare byte by opposite amounts. The same page
 checksum still passes even though inspection stops at a different bit.
 The checksum alone establishes neither record structure, semantic validity
 nor authenticated identity.
+
+## Application register captures
+
+Use the [storage API](../include/TEDS/StorageImage.h) for a saved DS2430A
+read. Keep two immutable buffers, eight bytes from the register read and
+32 from data address zero. Assign each its own observed `CaptureKey`.
+The nonzero source identifies one device in its complete binding or one
+offline observation. Its nonzero generation identifies one capture.
+The owner guarantees uniqueness, coherence and stable lifetimes. Matching
+numbers cannot detect a mislabelled dump or authenticate a device.
+
+For example, the following caller has one raw status byte. Pass the
+original keys through independently. Never restamp a region to make it fit.
+
+```cpp
+#include <TEDS/TEDS.h>
+using namespace teds::ieee1451_4;
+
+ApplicationRegisterResult mapSaved(teds::Edition edition, DraftRevision draft,
+                                   std::uint64_t container,
+                                   CapturedRegion app, CapturedRegion page,
+                                   CaptureKey statusKey, std::uint8_t status,
+                                   Logical39& logical) {
+    ApplicationRegisterCapture c{};
+    c.edition = edition;
+    c.draft = draft;
+    c.container = container;
+    c.application = app;
+    c.page = page;
+    c.observations[0] = {statusKey, RegisterStatusEncoding::Ds2430a, status};
+    return assembleApplicationRegisterImage(c, logical);
+}
+```
+
+Keep both observations when a reader brackets the capture. Leave unused
+slots empty. A reader that reports a decoded flag needs `LockFlag` and
+its original value. See the [two reader formats](reports/inputs/ds2430a-v1.md).
+
+| Supplied evidence | State and outcome |
+| --- | --- |
+| Raw FC or flag 1, all present observations agree | `Locked`. Verify the combined checksum. A mismatch identifies page zero and leaves the destination unchanged. |
+| Raw FF or flag 0, all present observations agree | `Unlocked`. The register read returned volatile scratchpad data outside 1451.4. |
+| No observation, an unrecognized value, or opposing lock reports | `Absent`, `Unknown` or `Contradictory`, respectively. |
+
+Only `result.status == teds::Status::Ok` publishes bytes. The last two
+rows return `UnsupportedFormat` before conversion. The 312 available bits
+include any padding. Record length, field validity and calibration remain
+separate. Keep the original capture on every outcome. To export opaquely,
+copy each span unchanged, retaining its key, observations, edition,
+`draft` and owner `container` reference alongside the enclosing original.
+An explicit `DraftRevision::Draft0_9` blocks decoding even alongside a
+2004 tag. A failed parse never selects another format.
+
+For a page plan copy the mapped bytes, change only authorized payload
+bytes and call `planApplicationRegisterPage(capture, proposed, page)`
+with separate output storage. It rechecks the original, compares all eight
+register bytes and checksums the complete proposed payload. It cannot
+authorize edits or program memory. Stage 72 owns device capture.
 
 ## Host files
 

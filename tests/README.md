@@ -1,5 +1,17 @@
 # Native test provenance
 
+## Offline application register
+
+Run `ctest --test-dir <build> -R teds_application_register --output-on-failure`.
+The [caller](test_application_register.cpp) uses literal X and Y from the
+[worksheet](fixtures/ds2430a-v1.json). Both register sums are 373. Either
+register passes the combined checksum with either page. The source keys
+must still match. Check all 39 bytes and both page plans, the five status
+cases on unchanged bytes, independent key changes, all 640 single-bit
+faults, exact sizes, alias refusal and opaque draft export.
+The [private comparison procedure](../docs/reports/inputs/ds2430a-v1.md)
+uses two published responses separately. Neither reader image ships here.
+
 ## First three sensors
 
 With host tests enabled, build `teds_bridge_only` and `teds_first_sensors`,

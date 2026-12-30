@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "bec53a65106893b93edb264d690900ec6cf56c85b18beeae56e5134ad19ba2bb"
+      "sha256": "becb09b621f468fb091304e9ff63193eb71cb9f32e4e03524f987c7b9f62bac3"
     }
   },
   "exclusions": [],
@@ -207,6 +207,11 @@ On 2026-12-30 [stage 67](prompt_67.md#record-edit-review-phase-c) added
 a regression for reusing a test path as implementation evidence in the
 same claim. The updated digest includes this check in all 12 inventory
 scenarios. The original verdict stands.
+
+On 2026-12-30 [stage 36](prompt_36.md) repeated `check_inventories`
+on a disposable copy. The refreshed digest covers the new register
+worksheet, the required datasheet reference and rejection of a
+self-roundtrip in place of the worksheet. The earlier verdict stands.
 
 ### Subjects
 

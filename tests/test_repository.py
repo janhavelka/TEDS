@@ -449,6 +449,10 @@ def check_inventories(base):
         basic = fixtures("basic-raw-1451-4", "raw")
         worked = fixtures("bit-limited-prefix", "worked-example")
         register = fixtures("application-register-ds2430a-single-node", "register")
+        register_capture = fixtures("application-register-capture", "offline")[0]
+        change(register_capture["vector"], "fixture", "tests/test_foundation.cpp", "wrong register capture inputs")
+        change(register_capture["vector"], "kind", "self-roundtrip", "wrong fixture source")
+        change(register_capture, "supporting", ["MMF-STORAGE"], "wrong fixture source")
         other_branch = "unrelated"
         while any(r["branch"] == other_branch for r in rows):
             other_branch += "-other"
@@ -585,6 +589,7 @@ def check_inventories(base):
         code.write_bytes(original_code)
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
         for path, affected in (
+                ("tests/fixtures/ds2430a-v1.json", {"application-register-capture"}),
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
                 ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4",

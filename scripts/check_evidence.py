@@ -106,6 +106,7 @@ GAP_SOURCES = {
 FIXTURE_SOURCES = {
     ("basic-raw-1451-4", "raw"): ("synthetic", "IEEE-MMI-TUTORIAL"),
     ("application-register-ds2430a-single-node", "register"): ("synthetic", "DS2430A"),
+    ("application-register-capture", "offline"): ("synthetic", "DS2430A"),
     ("bit-limited-prefix", "worked-example"): ("worked-prefix", "MMF-STORAGE"),
     ("host-inspector", "raw-prefix"): ("worked-prefix", "MMF-STORAGE"),
     ("raw-projection", "borrowed-original"): ("synthetic", "IEEE1451-4"),
@@ -594,6 +595,16 @@ def review_digests(root, docs, handoffs):
                         f"wrong editor inputs {key}")
                 pin(vector["fixture"], ("tests/fixtures/",))
                 pin("tests/edit_vectors.py", ("tests/",))
+            elif cid == "application-register-capture":
+                require(status == "regression" and role == "mapper" and direction == "decode-encode"
+                        and feature == cid and branch == "offline"
+                        and vector["test"] == item["test"] == "tests/test_application_register.cpp"
+                        and vector["fixture"] == "tests/fixtures/ds2430a-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/ds2430a-v1.md"
+                        and item["status"] == "implemented_image_primitive"
+                        and item["implementation"] == ["include/TEDS/StorageImage.h", "src/StorageImage.cpp"],
+                        f"wrong register capture inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
             elif status == "regression":
                 require(vector["test"] == item["test"] == vector["fixture"],
                         f"wrong test identity {key}")

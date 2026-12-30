@@ -287,7 +287,8 @@ ordering and interruptions under [stage 69](prompts/69_extension-recovery.md).
 Where present, the OTP application register precedes main memory in the
 logical image (5.1.2). Only a confirmed lock supports a 1451.4 claim.
 Report unlocked data as outside 1451.4 and preserve unknown status.
-The offline mapper checks the combined bytes. The simulated owner supplies
+The [offline mapper](reader-api.md#application-register-captures) checks the
+keys, supplied status and combined bytes. The simulated owner supplies
 lock state. Obtaining that state and pairing the captures on hardware
 require a driver binding. Neither adapter nor core exposes a lock
 operation. Only the owner may issue the explicit irreversible OneWireEEPROM

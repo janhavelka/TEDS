@@ -130,8 +130,10 @@ If a node has a one-time-programmable application register, Basic TEDS
 occupies it and precedes main memory in the logical image. The first page checksum
 covers both (5.1.2, 6.2.2). Require confirmed lock for 1451.4 and report
 unlocked data as outside 1451.4. The codec handles register images offline.
+The [capture mapper](reader-api.md#application-register-captures) checks
+the keys of both regions and each observation before conversion (D112).
 The optional adapter carries caller-supplied lock state. Reading device
-status and associating the two regions remain open. Neither target exposes
+status and binding the live regions remain open. Neither target exposes
 a lock operation. Only the owner issues the irreversible OneWireEEPROM
 command after image verification. Tests never lock (TEDS-D037).
 

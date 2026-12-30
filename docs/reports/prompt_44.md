@@ -3,13 +3,18 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | d5ddf249806199cf0504b93a8e5850af199c887a |
 | Outputs | `audit-storage` |
-| Checks | PASS |
-| Classes | source-review, host-test |
+| Checks | NOT RUN |
+| Classes | None |
 
 ## Evidence
+
+Reopened on 2026-12-30 for [offline register mapping](prompt_36.md).
+Repeat the storage comparisons, failure tests and isolation checks with
+the new register mapper. The revision and results below cover the
+earlier scope only. Remote CI remains deferred.
 
 ### Ordinary reads, phase d acceptance, 2026-12-28
 
@@ -56,26 +61,8 @@ four licenses and all 65 provider files at `3085b322`. The phase c
 upstream comparisons still apply. The five stage 40 logs confirm the
 same provider compile error. No ESP build was repeated here.
 
-~~~audit-scope
-{
-  "subjects": {
-    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
-    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
-    "40": {"revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34", "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"},
-    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
-  },
-  "checks": {
-    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "997c74f9a4d1a746f5ba4af4c209877f0c5773a909afb7cb96e78d0a4164a5fd"},
-    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
-  },
-  "exclusions": [36, 73, 37, 38, 68, 72, 41, 42, 69],
-  "gaps": [
-    "Named containers, independent register and multi-node captures, driver support for those paths, historical drafts and ISO pairs remain open.",
-    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
-    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
-  ]
-}
-~~~
+The 4 subjects and 9 exclusions remain in the
+[previous scope](https://github.com/janhavelka/TEDS/blob/0fffabeee3eeafabc7b3ca18170eb164553901bd/docs/reports/prompt_44.md).
 
 ### Ordinary reads, phase c, 2026-12-28
 
@@ -578,6 +565,12 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
+Repeat the storage comparisons, failure tests and isolation checks with
+the new register mapper. Recheck the [two reader captures](inputs/ds2430a-v1.md)
+and distinguish offline status evidence from adapter acquisition.
+
+### Earlier handoff
+
 The wrapper owns the documentation commit and sync. Whitespace checks
 passed. `python scripts/check_promptset.py --next` validated 77 stages
 and selected [56](../prompts/56_consumer-packaging.md). Refresh the
@@ -592,7 +585,7 @@ failure cases and the common replay.
 | Open work | Evidence needed and retest |
 | --- | --- |
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
-| 36, 72 | Independent DS2430A register, page and status captures. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
+| 36, 72 | [Offline comparison](prompt_36.md) added. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
 | 73 | Exact historical draft revisions and independent draft records. Replay ambiguous layouts under explicit selection. |
 | 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
