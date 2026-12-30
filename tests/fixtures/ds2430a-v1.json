@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "producer": "TEDS project, synthetic offline calculations",
+  "license": "MIT",
+  "edition": "Ieee1451_4_2004",
+  "logical_bits": 312,
+  "images": [
+    {
+      "source": "X",
+      "generation": 7,
+      "basic_raw": [123, 321, 1, 17, 66051],
+      "register": "7b 40 50 20 44 03 02 01",
+      "page": "77 03 0a 11 18 1f 26 2d 34 3b 42 49 50 57 5e 65 6c 73 7a 81 88 8f 96 9d a4 ab b2 b9 c0 c7 ce d5",
+      "logical_sha256": "b1aad990d5cd2725a4c2449e1955ff599c73c78bf8a2ecfc54873ecee1309b2f"
+    },
+    {
+      "source": "Y",
+      "generation": 7,
+      "basic_raw": [124, 321, 1, 17, 66050],
+      "register": "7c 40 50 20 44 02 02 01",
+      "page": "bf ff fa f5 f0 eb e6 e1 dc d7 d2 cd c8 c3 be b9 b4 af aa a5 a0 9b 96 91 8c 87 82 7d 78 73 6e 69",
+      "logical_sha256": "1f2a4508684c97412fe37f9268f6e3d5240d50e0b22422313bb9715741660d2b"
+    }
+  ],
+  "status_cases_per_image": [
+    {"observations": ["fc"], "expected": "locked"},
+    {"observations": ["ff"], "expected": "unlocked scratchpad, outside 1451.4"},
+    {"observations": [], "expected": "absent"},
+    {"observations": ["fd"], "expected": "unknown"},
+    {"observations": ["fc", "ff"], "expected": "contradictory"}
+  ]
+}
