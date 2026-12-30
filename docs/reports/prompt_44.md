@@ -4,12 +4,54 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | 121f0397b7b1b29da796d2e7a47c54d7e79a5ae1 |
+| Revision | edeead005ecd838de324672b072c0bac92c4edbd |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Integrated storage review, phase c, 2026-12-30
+
+**Both checks passed at `edeead00`.** The wrapper synchronized the
+three requested paths from `20261230-091345`. Documentation receipt
+`20261230-092111-docs-59096` passed 7/7 over `121f0397`. Clean acceptance
+of this review remains pending.
+
+Rechecked the [six subject reports](#current-subjects-and-inputs),
+seven portion digests and five clean producer receipts. The proposed
+scope passed `check_audit` with the same seven exclusions. Stages 39
+and 43 supply the required paths. No alternative or template rows apply.
+Rechecked the 16 comparison paths and four licenses. All 65 files in the
+separate driver export matched `3085b322`. The five existing target logs
+still show the [stage 40 failure](#remaining-evidence).
+
+With PyMuPDF 1.27.2.2, verified the IEEE 1451.4-2004 imprint and
+[storage locators](#scope-and-inputs), 7.2.6 Table 5 and informative
+Annex I p. 378. Corrections remain unverified. Reproduced the
+[draft worksheet](inputs/draft-records-v1.md#independent-reproduction)
+and checked both manuals and all four [image digests](inputs/ds2430a-v1.md).
+
+Repeated the [phase b builds and checks](#results-on-the-committed-cli)
+in fresh directories with the same tools and options.
+
+- **storage-contract PASS.** Provider 8/8, reader 19/19, region 4/4,
+  i686 6/6 and ASan/UBSan 6/6. Direct, saved and captured prefixes
+  agreed at 64, 73 and 74 bits. The two simulated profiles retained
+  the prior capture on late cancellation. Both saved register images
+  rebuilt exactly. The mapper rejected both crossed pairs and all 640
+  bit flips. Only eight of 263,169 observation pairs allowed assembly
+  and planning.
+  The register guide and independent bridge worksheet passed.
+- **raw-inspector PASS.** Both CLI suites passed with and without the
+  provider. The provider build also passed `teds_port_snapshot`.
+  In each inspector the asymmetric sample passed both full framings.
+  Omitting the layout gave exit 2. All 192 shorter limits gave exit 3
+  at the expected field or preamble, without raw fields. The isolated
+  build passed 71 file, 27 published selection and 40 cross-layout cases.
+- **Isolation PASS.** Checked 150 archive members, the 144-file build
+  without adapters, all three header sets and five clients including
+  220 fake-owner failures. Doxygen, host runner and version checks passed.
 
 ### Integrated storage replay, phase b, 2026-12-30
 
@@ -881,6 +923,28 @@ describe the independent page construction.
 
 ## Review
 
+### Independent review of the draft integration, phase c, 2026-12-30
+
+Two fresh read-only reviewers worked in parallel on `86eb037b..edeead00`.
+The source reviewer independently derived the two Basic layouts, suffix
+stops, register collisions, capacity and integrity offsets. The consumer
+reviewer traced capture publication, file preservation and linking and
+ran 165 probes on each phase b inspector. Neither found a material defect.
+
+Rechecked the [prompt](../prompts/44_audit-storage.md) against the full
+diff. Confirmed the source calculations, including the 25th serial bit
+and the 312, 992 and 3968-bit capacities. The owner checks both reads
+and cleanup before publication. The offline mapper verifies every page
+before copying. Ninja showed one core per checked executable. Neither
+inspector pulled in the driver. The adapter reader object references
+only provider planning, ROM validation, profile selection and read.
+
+All eight [disposable faults](#register-replay-reviews-phase-b-2026-12-30)
+failed at the expected assertions. The wider driver suite with extra
+binding and length checks passed and caught both injected assignments.
+Those extra checks remain temporary. No source repair or producer
+invalidation was needed.
+
 ### Integrated storage reviews, phase b, 2026-12-30
 
 Two fresh read-only reviewers worked in parallel on `66bdcce5..121f0397`.
@@ -1102,10 +1166,10 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Continue at phase c. Independently review the full storage change
-since `86eb037b`, repeat both minimum checks and verify the six
-subject references against the committed tree. Keep the [local subset
-audit](prompt_67.md) open. Remote CI is deferred until promptset end.
+Continue at phase d. Verify clean acceptance on the synchronized
+commit and recheck the subject references before recording the audit
+scope. Keep the [local subset audit](prompt_67.md) open. Remote CI
+is deferred until promptset end.
 
 ### Earlier handoff
 
