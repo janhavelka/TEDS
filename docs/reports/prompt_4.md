@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "becb09b621f468fb091304e9ff63193eb71cb9f32e4e03524f987c7b9f62bac3"
+      "sha256": "551c87639493f4a7d34ff0f3a69c855df4e8035d61d5931a8c39265102eaedb8"
     }
   },
   "exclusions": [],
@@ -212,6 +212,11 @@ On 2026-12-30 [stage 36](prompt_36.md) repeated `check_inventories`
 on a disposable copy. The refreshed digest covers the new register
 worksheet, the required datasheet reference and rejection of a
 self-roundtrip in place of the worksheet. The earlier verdict stands.
+
+On 2026-12-30 [stage 73](prompt_73.md) reran `check_inventories` on
+a disposable copy. The new digest includes checks against substituting
+beta, read-only coverage, a 2004 worksheet or self-roundtrip for the
+draft 0.9 raw Basic pairs. The earlier audit scope is unchanged.
 
 ### Subjects
 

@@ -10,6 +10,7 @@ operates a bus, programs a chip, approves calibration or changes excitation.
 | Available data | Start here | Preserve |
 | --- | --- | --- |
 | Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 layout | Complete logical input, edition and origin |
+| Independently identified draft 0.9 logical bytes | [Inspect draft Basic](#draft-09-basic) | Original bytes, exact bit count, revision evidence and framing |
 | Logical input ending inside a byte | `inspectPrefixBits(edition, {bytes, validBits}, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
 | Single DS2430A application register and page | [Assemble a capture](#application-register-captures) for 39 logical bytes, register first | Both original regions, provenance and each status observation |
@@ -262,6 +263,43 @@ missing. After a successful raw inspection, semantic identity is
 multiple interpretations (`Ambiguous`), lost information (`Lossy`) and
 an exact value (`Exact`). No semantic producer is bound yet. There is
 no writeback from a projection.
+
+## Draft 0.9 Basic
+
+Use [DraftBasic.h](../include/TEDS/DraftBasic.h) only when the producer
+or another independent source establishes both the revision and the
+logical starting point. For an image with eight FF bytes, select
+`WithPreamble` to check all 64 ones and start Basic at bit 64.
+Select `BasicSlice` only if you already located Basic at bit zero.
+Neither choice performs any storage mapping. Keep the original file,
+bit limit and provenance together on success and failure.
+
+```cpp
+using namespace teds::ieee1451_4;
+
+// The owner has identified this logical input as draft 0.9 with preamble.
+teds::CodecResult read09(teds::Bits input, DraftBasicInspection& basic) {
+    return inspectDraftBasic(DraftRevision::Draft0_9, DraftFraming::WithPreamble,
+                             input, basic);
+}
+```
+
+On success use `basic.raw` for the unsigned codes. The serial spans
+bits 103 through 127 with the preamble. A 127-bit view truncates field
+4 at bit 103. Any bits after `basic.consumedBits` give
+`basic.remainder == teds::Status::UnsupportedContent`. They stay opaque,
+including any apparent template ID. To re-encode, copy the complete
+original and pass the same revision, framing, raw fields, copy buffer
+and meaningful bit count to `encodeDraftBasicRaw`. The tail and padding
+survive. Failed operations leave their outputs unchanged.
+
+Neither 64 ones nor a low ID establishes provenance. The 2004 prefix
+reader still sees 16383 at bit zero and stops at 14. On the same
+[eight-byte asymmetric slice](reports/inputs/draft-records-v1.md),
+2004 gives manufacturer 15111 and draft 0.9 gives 2823. Missing,
+beta and unknown revision tags return `UnsupportedFormat` on the draft
+path. Letter semantics, registration, register mapping and draft
+template definitions remain unverified.
 
 ## Ordinary Basic identity
 

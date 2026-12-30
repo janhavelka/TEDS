@@ -450,6 +450,13 @@ def check_inventories(base):
         worked = fixtures("bit-limited-prefix", "worked-example")
         register = fixtures("application-register-ds2430a-single-node", "register")
         register_capture = fixtures("application-register-capture", "offline")[0]
+        draft_basic = fixtures("draft-basic-0-9", "raw")[0]
+        change(draft_basic, "branch", "beta", "wrong draft Basic inputs")
+        change(draft_basic, "direction", "decode", "wrong draft Basic inputs")
+        change(draft_basic["vector"], "fixture", "tests/fixtures/basic-identity-v1.json",
+               "wrong draft Basic inputs")
+        change(draft_basic["vector"], "kind", "self-roundtrip", "wrong fixture source")
+        change(draft_basic, "supporting", [], "wrong fixture source")
         change(register_capture["vector"], "fixture", "tests/test_foundation.cpp", "wrong register capture inputs")
         change(register_capture["vector"], "kind", "self-roundtrip", "wrong fixture source")
         change(register_capture, "supporting", ["MMF-STORAGE"], "wrong fixture source")
@@ -590,6 +597,8 @@ def check_inventories(base):
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
         for path, affected in (
                 ("tests/fixtures/ds2430a-v1.json", {"application-register-capture"}),
+                ("tests/fixtures/draft-records-v1.json", {"draft-basic-0-9"}),
+                ("src/DraftBasic.cpp", {"draft-basic-0-9"}),
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
                 ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4",

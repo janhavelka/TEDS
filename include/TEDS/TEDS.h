@@ -6,6 +6,7 @@
 #include "TEDS/Status.h"
 #include "TEDS/BitStream.h"
 #include "TEDS/BasicTEDS.h"
+#include "TEDS/DraftBasic.h"
 #include "TEDS/DynamicForce.h"
 #include "TEDS/Acoustic.h"
 #include "TEDS/Bridge33.h"

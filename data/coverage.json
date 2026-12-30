@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -303,6 +303,17 @@
       "id": "tdl-and-all-templates",
       "status": "partial",
       "inventory": "data/templates-1451-4-2004.json"
+    },
+    {
+      "id": "draft-basic-0-9",
+      "status": "implemented_raw_only",
+      "test": "tests/test_draft_basic.cpp",
+      "evidence": "docs/reports/inputs/draft-records-v1.md",
+      "implementation": [
+        "include/TEDS/DraftBasic.h",
+        "src/DraftBasic.cpp",
+        "src/BitStream.cpp"
+      ]
     },
     {
       "id": "legacy-draft-and-multi-node",

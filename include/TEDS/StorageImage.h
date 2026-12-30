@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include "TEDS/DraftBasic.h"
 #include "TEDS/Status.h"
 #include "TEDS/Image.h"
 #include <array>
@@ -87,12 +88,6 @@ struct RegisterObservation {
     CaptureKey key{}; ///< Origin of this observation.
     RegisterStatusEncoding encoding{}; ///< How to interpret value.
     std::uint8_t value{}; ///< Original octet or flag, including unknown values.
-};
-
-/// Historical provenance only. No draft codec is selected by this tag.
-enum class DraftRevision {
-    None,    ///< No draft asserted.
-    Draft0_9 ///< Explicit draft 0.9, retained opaquely.
 };
 
 /// Retain this view and its stable backing for unchanged export on any outcome.

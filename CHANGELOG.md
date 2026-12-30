@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added [draft 0.9 raw Basic](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#draft-09-basic)
+inspection and encoding for a known slice or a logical image starting
+with 64 ones. The caller supplies the revision and framing. Published
+prefix inspection still stops at the first 14 ones.
+
 Added [offline DS2430A mapping](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#application-register-captures).
 The caller supplies two regions and the original lock evidence. Only a
 confirmed lock and a valid combined checksum on one capture permit

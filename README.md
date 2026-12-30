@@ -23,6 +23,7 @@ lists tested operations, unsupported editions and outstanding qualification work
 | Map ordinary pages | Verify selected pages and calculate exact spare bits and full pages required. |
 | [Assemble a saved DS2430A capture](examples/README.md#assemble-a-saved-ds2430a-capture) | Check source, generation, lock evidence and the combined checksum. The register and page yield 312 logical bits. Offline page plans preserve the register. |
 | Inspect IEEE 1451.4-2004 logical bytes | Inspect raw identity, first selector and first standard template number with a byte or bit limit. The body remains opaque. |
+| Read or write [draft 0.9 Basic](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#draft-09-basic) | Select the historical revision and framing explicitly. Preserve all 25 serial bits. Beta, draft templates and register mapping remain unsupported on this path. |
 | Read or write a [Basic identity](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#ordinary-basic-identity) | Classify the 2004 node start, decode ordinary fields with a Chr5 warning, or write a checked 64-bit identity. Assignment and authenticity require external evidence. |
 | Edit buffers | Bit operations, raw Basic encoding and offline page construction from complete payload blocks |
 | Edit a logical bridge record | The [internal offline editor](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#lossless-record-editing) replaces one granted field and checks the complete image. Unchanged export preserves opaque bytes. |

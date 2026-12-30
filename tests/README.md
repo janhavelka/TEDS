@@ -1,5 +1,15 @@
 # Native test provenance
 
+## Historical Basic
+
+Run `ctest --test-dir <build> -R teds_draft_basic --output-on-failure`.
+The [caller](test_draft_basic.cpp) uses the six literal draft 0.9
+pairs and 29 suffix controls from the [worksheet](fixtures/draft-records-v1.json).
+The [independent calculation](../docs/reports/inputs/draft-records-v1.md)
+also derives each 2004 interpretation. Exercise every shorter bit limit,
+individual preamble faults, raw overflow and all 1–24 bit opaque tails.
+The suffixes test prefix boundaries only. No draft ID definition follows.
+
 ## Offline application register
 
 Run `ctest --test-dir <build> -R teds_application_register --output-on-failure`.

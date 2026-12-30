@@ -105,6 +105,7 @@ GAP_SOURCES = {
 # Independent of the stored digests. See tests/README.md and docs/format-baseline.md.
 FIXTURE_SOURCES = {
     ("basic-raw-1451-4", "raw"): ("synthetic", "IEEE-MMI-TUTORIAL"),
+    ("draft-basic-0-9", "raw"): ("synthetic", "IEEE-TEMPLATES"),
     ("application-register-ds2430a-single-node", "register"): ("synthetic", "DS2430A"),
     ("application-register-capture", "offline"): ("synthetic", "DS2430A"),
     ("bit-limited-prefix", "worked-example"): ("worked-prefix", "MMF-STORAGE"),
@@ -595,6 +596,17 @@ def review_digests(root, docs, handoffs):
                         f"wrong editor inputs {key}")
                 pin(vector["fixture"], ("tests/fixtures/",))
                 pin("tests/edit_vectors.py", ("tests/",))
+            elif cid == "draft-basic-0-9":
+                require(status == "regression" and role == "codec" and direction == "decode-encode"
+                        and feature == cid and branch == "raw" and claim["applicability"] == "conditional"
+                        and vector["test"] == item["test"] == "tests/test_draft_basic.cpp"
+                        and vector["fixture"] == "tests/fixtures/draft-records-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/draft-records-v1.md"
+                        and item["status"] == "implemented_raw_only"
+                        and item["implementation"] == ["include/TEDS/DraftBasic.h", "src/DraftBasic.cpp",
+                                                       "src/BitStream.cpp"],
+                        f"wrong draft Basic inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
             elif cid == "application-register-capture":
                 require(status == "regression" and role == "mapper" and direction == "decode-encode"
                         and feature == cid and branch == "offline"

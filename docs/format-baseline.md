@@ -13,10 +13,11 @@ needs independent images.
 ## Implemented primitives
 
 The core entry header is `TEDS/TEDS.h`. The current development API is not
-a frozen release contract. Every format-specific operation requires
+a frozen release contract. Published mixed-mode operations require
 `Edition::Ieee1451_4_2004` directly or in a `LogicalImage`. Other tags
 return `UnsupportedEdition`, including the ISO reprint pending parity
-tests. Bit I/O and transfers are independent of edition.
+tests. Bit I/O and transfers are independent of edition. Historical
+Basic uses a separate draft revision and explicit framing (D113).
 
 | API | Behavior |
 | --- | --- |
@@ -26,6 +27,7 @@ tests. Bit I/O and transfers are independent of edition.
 | inspectPrefix / inspectPrefixBits | Explicit byte or bit limit and 2004-layout selection, raw identity and the first selector or standard ID when available. See [stop reasons](reader-api.md). |
 | readUnsigned / writeUnsigned | 1–64 bits, LSB-first within bytes and field. Borrowed `Bytes` or `Buffer` and zero-based bit offset. Reject invalid width, overflowing offset, short buffer and unrepresentable writes before changing output. |
 | decodeBasicRaw / encodeBasicRaw | Pack/unpack the fixed eight logical bytes; keep raw five-bit version-letter code and reserved manufacturer patterns. No implicit character table or normative validity claim. |
+| inspectDraftBasic / encodeDraftBasicRaw | [Draft 0.9 raw Basic](reader-api.md#draft-09-basic) only. Informative Annex I places the five fields at 0, 12, 28, 33 and 39 in a Basic slice. Add 64 for the preambled form. |
 | isOrdinaryManufacturerId | Numeric range helper (17 through 16381, Table 2 and 6.3.1); not proof of registration or identity. |
 | inspectBasicSelector | Classify the first 14 bits without interpreting any alternate layout. |
 | decodeBasicIdentity / encodeBasicIdentity | [Ordinary fields](reader-api.md#ordinary-basic-identity) at an exact bit limit. Leave the tail untouched. |
