@@ -4,18 +4,108 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | 3c34fdf5c0617911edd89828dac17b10d641ab44 |
+| Revision | 86eb037b038de4125e7057809b6f95413e5a64b7 |
 | Outputs | `audit-storage` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | FAIL |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-30 for [draft 0.9 Basic](prompt_73.md).
-Repeat the storage comparisons and check isolation of the draft codec
-from published prefix inspection and register mapping.
-The earlier results below apply only to their recorded revisions.
-Remote CI remains deferred.
+### Draft file replay, phase b, 2026-12-30
+
+**Draft 0.9 Basic passed through the library. The CLI lacks draft
+selection.** At `86eb037b` all 70 saved inputs matched direct inspection
+and exported unchanged. The [inspector](../../examples/host/inspect.cpp)
+still requires an edition. The [review finding](#draft-file-review-phase-b-2026-12-30)
+keeps the audit open. Earlier acceptance covers only the revisions below.
+
+The wrapper synchronized the three stage 73 documents from request
+`20261230-083641` at this commit. Its parent `fc2e570c` has the
+[stage 73 acceptance](prompt_73.md#phase-d-acceptance-2026-12-30)
+receipt. No new acceptance or remote CI result is claimed.
+
+The local portion covers the draft Basic test only.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_draft_basic.cpp", "sha256": "0982df998d778337fecf49d59e004c15f84d700f16f040068f49cc646fd182b4"}
+}
+~~~
+
+#### Scope of this replay
+
+Checked all seven portion digests across [35](prompt_35.md),
+[36](prompt_36.md), [73](prompt_73.md), [39](prompt_39.md),
+[40](prompt_40.md) and [43](prompt_43.md). The [earlier comparison](#scope-and-inputs)
+still applies to RawFile, Region.cpp, Reader and the projection caller.
+StorageImage.h now imports DraftRevision from DraftBasic.h, which
+adds Beta. StorageImage.cpp and the register suite match `08f7e5ba`.
+The draft codec, tests and fixture match `fc2e570c`. Stages 39 and 43
+supply the raw prerequisites. No alternative or template gate applies.
+The seven other subjects have no reports. See [remaining evidence](#remaining-evidence).
+
+Rechecked the 16 [comparison paths](../prompts/SOURCE_MAP.md) and
+four MIT notices. The same paths differ from local origin/main as in
+the earlier comparison. OneWireEEPROM origin/main is now `72704bd9`.
+The selected provider remains `3085b322`. No provider ran in this slice.
+
+Reopened IEEE 1451.4-2004 internally with PyMuPDF 1.27.2.2. Checked
+the imprint and [storage locators](#scope-and-inputs), plus 7.2.6
+Table 5 p. 25 and the informative Annex I grid on p. 378. Corrections
+remain unverified. Draft 0.9 starts at 0/12/28/33/39 relative to Basic
+and ends at 64. Add 64 for the preambled form. The last serial bit is
+therefore bit 127. D041, D050, D112 and D113 keep revision, framing,
+published edition and register provenance separate. Python 3.12.10
+reproduced the [worksheet](inputs/draft-records-v1.md#independent-reproduction)
+digest, six field pairs, short limits, overflow values and 29 suffixes.
+
+#### Focused host checks
+
+Used CMake 4.0.1, Ninja 1.12.1 and MinGW GCC 15.1.0 in a fresh build.
+The following commands passed with `$out` set to the build directory.
+
+~~~powershell
+$flags = '-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti'
+cmake -G Ninja -S . -B $out -DTEDS_BUILD_EXAMPLES=ON -DTEDS_BUILD_TESTS=OFF -DTEDS_BUILD_ONEWIRE_ADAPTER=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=$flags"
+cmake --build $out --target teds_inspect --parallel 4
+python -B tests/test_inspector.py "$out/teds_inspect.exe"
+$opts = $flags.Split(' ')
+foreach ($test in 'draft_basic','application_register') {
+    g++ -std=c++17 -O2 -DNDEBUG @opts -Iinclude "tests/test_$test.cpp" "$out/libteds.a" -o "$out/$test.exe"
+    & "$out/$test.exe"
+}
+~~~
+
+Ninja showed one core archive on the inspector link. `nm -C` showed
+the published prefix reader and no draft codec, adapter or driver
+symbols there. The register test linked assembly without the draft codec.
+
+Two temporary callers used the same compiler flags, the RawFile object
+and that archive. To repeat the checks (R004, R007, R011, R024, R025) use
+the following inputs and assertions.
+
+- Save each worksheet Basic pair as both 16 bytes and its last eight
+  bytes. Also append each of the 29 suffixes to each framing of
+  `asymmetric`. Read all 70 files as opaque. RawFile::logical refused
+  them without changing the prior view. Supply RawFile::original() and
+  direct bytes separately to inspectDraftBasic with explicit revision
+  and framing. At 63 or 127 bits serial truncated at 39 or 103, field 4.
+  Exact Basic matched all five fields. At full length every added tail
+  remained unsupported from bit 64 or 128. None, Beta and revision 99
+  failed without changing the seeded result. All 70 exports matched.
+- Using X and Y in [the register test](../../tests/test_application_register.cpp),
+  retain the 2004 edition and vary only the draft tag (0.9, Beta, 99)
+  and the raw observation (FC, FF). All 12 cases returned
+  UnsupportedEdition and Unchecked from assembly and planning, preserving
+  both destinations. These synthetic controls establish no draft mapping.
+- Run `inspect --source FILE --layout logical --edition Ieee1451_4_2004`
+  and `export --source FILE --output COPY` on all 70 files. All 35
+  preambled cases stopped at 14 with manufacturer 16383. Six bare slices
+  gave the 2004 fields at 64. All 29 extended slices stopped at 74 with
+  selector zero, exact ID and range flag and 14 uninspected bits.
+  Adding `--bits 73` to those 29 gave exit 3 at 66, field 6, without
+  raw fields. All exports and source files matched. These 169 commands
+  cover published inspection and opaque export only.
 
 ### Register replay acceptance, phase d, 2026-12-30
 
@@ -661,6 +751,24 @@ describe the independent page construction.
 
 ## Review
 
+### Draft file review, phase b, 2026-12-30
+
+Two fresh read-only reviewers worked in parallel at `86eb037b`.
+One independently derived the field boundaries, stops and suffixes
+from the source and checked the worksheet. The other traced caller
+errors, register rejection, linkage and file handling. Both found the
+[conditional CLI selector](../prompts/43_host-inspector.md) missing
+after stage 73. Neither found a draft codec defect.
+
+Confirmed in the argument parser and on the 16-byte `asymmetric` file.
+With `inspect --source FILE --layout logical`, adding the probe options
+`--draft 0.9 --framing preamble` returned InvalidArgument, exit 2.
+The parser requires an edition and has no historical option.
+`--edition Draft0_9` also failed, as required by D050. Retain the
+[raw inspector result](prompt_43.md#next-action) for its tested scope.
+The [CLI contract](../prompts/CLI_CONTRACT.md) requires a separate
+selector. No source changes in this checkpoint.
+
 ### Register replay reviews, phase d, 2026-12-30
 
 Two fresh read-only reviewers worked in parallel on `ceca4386..3c34fdf5`.
@@ -825,10 +933,13 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Replay both draft framings and compare the same bytes under 2004.
-Check unsupported revisions and opaque suffixes. Then refresh the
-[local subset audit](prompt_67.md) with this report and the offline
-register mapper. Reopen this review when a mapping or adapter changes.
+Continue phase b with the [CLI finding](#draft-file-review-phase-b-2026-12-30).
+Exercise explicit draft revision and framing on logical files, malformed
+and short inputs, conflicting selections and exact export. Repeat the
+published controls and verify link isolation for ordinary clients.
+Rerun the fake owner, both driver simulations, register fixtures and
+failure campaigns before refreshing the audit scope. Keep the
+[local subset audit](prompt_67.md) open. Remote CI is deferred.
 
 ### Earlier handoff
 
@@ -847,7 +958,7 @@ failure cases and the common replay.
 | --- | --- |
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
-| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Review the two framings and keep beta, register mapping and draft bodies excluded. |
+| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The CLI selector remains open. Keep beta, unlocked-register mapping and draft bodies excluded. |
 | 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
 | 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `b7162e94`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
