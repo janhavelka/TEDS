@@ -4,17 +4,160 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | f823d4f4aeb2bcac80e2314fe7581149bd5938ec |
+| Revision | 85591bd96364ed26de7a4aa3cc19a065d9886c70 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-30 for [offline register mapping](prompt_36.md).
-Repeat the local audit after stage 44 with the updated stage 4 regression
-reference, the register mapper and the refreshed handoffs. The revision
-and results below cover the earlier scope only. Remote CI remains deferred.
+### Saved register audit, phase b, 2026-12-30
+
+**Local verdict.** [Stage 36](prompt_36.md) adds offline assembly and
+page planning for a saved DS2430A capture under IEEE 1451.4-2004. The
+caller supplies two regions, their source and generation, and evidence
+of lock. This extends R004 and R007 in the [earlier matrix](#current-claim-limits).
+The 312 bits include the eight immutable register bytes. Only the data
+page can be rebuilt. Ordinary page sizing and the complete record writer
+still require their own layout. Live acquisition, locking, programming,
+semantic acceptance of the body and authentication remain outside this
+result. The [example](../../examples/README.md#assemble-a-saved-ds2430a-capture),
+[README](../../README.md) and [change log](../../CHANGELOG.md) now
+distinguish the two layouts.
+
+The wrapper verified main equal to origin/main at `85591bd9` at 06:17:32.
+The parent, title and three paths match request `20261230-060253`.
+Documentation receipt `20261230-061302-docs-71160` passed 7/7 over
+`3c34fdf5`. Clean acceptance `20261230-060253-acceptance-68604` passed
+9/9 including 64 Release tests on that parent only. The package checks
+below include the three working guide changes. Review of the committed
+changes and clean acceptance remain pending.
+
+#### Scope after stage 44
+
+Rebuilt the proposed scope and template rows outside the checkout.
+Compared all 80 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md),
+28 [requirements](../requirements.md) and the reports. The four required
+producers have clean acceptance receipts at their listed revisions.
+No alternative or template prerequisite applies to 67.
+
+- **46 subjects.** Compared with the [last accepted scope](#accepted-record-edit-scope),
+  36 joined and only [4](prompt_4.md) and [44](prompt_44.md) changed.
+  Verified ancestry, unchanged producer prompts, 23 nested references
+  and 56 passing results in 42 files. Of 14 references to later tests,
+  only [the inventory regression](../../tests/test_repository.py) changed
+  since that audit. It checks the capture fixture, independent origin,
+  source substitution and digest changes. Of the four required checks,
+  only the storage test changed. It adds the register route and verifies
+  that rejected mappings leave prior file views unchanged.
+- **37 complete, eight blocked, one partial.** Retained the 13 verified
+  portions of 19–21, 24, 28, 35, 40 and 78. Stage 29 contributes the
+  capacitive pair only. Matched clean receipts for 37 revisions and
+  kept the [nine retest limits](#scope-after-stage-29).
+- **320 handoffs.** Matched 387 references to 160 decode and encode
+  pairs across seven fixtures at the producers and locally. No new
+  template row. Verified 19 definition digests and catalogue ranges,
+  16 sensor budgets and [branch counts](#current-claim-limits).
+  `check_audit` and `check_evidence` passed with 49 coverage entries and
+  415 claims including 32 regressions, three builds, 56 gaps and four
+  exclusions. The new offline regression uses [synthetic inputs](../../tests/fixtures/ds2430a-v1.json).
+  The two [published observations](inputs/ds2430a-v1.md) are separate.
+- **33 exclusions.** No report for 22, 30, 34, 37–38, 41–42, 45–53,
+  58–59, 61–66, 68–73, 77 or 79–80. Matched all 15 publication source
+  IDs, 11 edition tags and 20 common topics to the [edition review](prompt_55.md#edition-and-profile-exclusions)
+  and current inventory. All full codecs remain planned. Use the
+  [current ledger](../prompts/PROGRESS.md#external-inputs) for access
+  and the [edit results](#edit-inputs-and-limits) for 33.
+
+The raw declarations in [BasicTEDS.h](../../include/TEDS/BasicTEDS.h)
+remain as in 8. Stage 10 added selector and identity APIs. The later
+wire-order diagnostic comment matches `eb87217`. RegionOwner.h,
+ReaderDevice.h and Region.cpp match 39. The mapper, fixture and register
+test match 36. Reader.cpp and its test match `ea347de9`. The port owner
+and test_port.py match 60.
+
+#### Register sources and replay
+
+PyMuPDF 1.27.2.2 verified access to 14 base publications and the
+14 December imprint of IEEE Std 1451.4-2004. Rechecked 5.1.1–2 and
+Tables 2–3, 6.2.2, 6.3.1 and Table 4, 6.5 Figure 7, 7.2.2, the
+[field locators](#sizing-source-checks) and Tables A.1–21. Under D037
+and D112 the register comes first despite the bank order in 9.2.7
+and informative Annex E. See [printed pages and source limits](inputs/ds2430a-v1.md#sources-and-rights).
+IEEE 21451-001-2017 and applicable corrections remain unverified.
+
+Rechecked the [DS2430A datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds2430a.pdf#page=5)
+Rev 3/26, Fig. 5 and pp. 7–8. Verified both manual hashes and four
+image hashes for internal comparison. Python 3.12.10 reproduced the
+Basic fields, selector zero, ID 25 and inverse sums 5F and 12 in hex.
+Observation A retained raw FC and B retained flag 1. The unpacked core
+reproduced both 39-byte images and original pages. Both crossed pairs
+failed key checks and gave checksum residues D8 and 28 when deliberately
+mislabelled. All 640 single-bit changes failed without altering output.
+The synthetic swaps pass the sum but fail provenance. Of 513 choices
+per observation (absent or either encoding of each byte), only eight
+of 263,169 pairs allowed assembly and planning.
+
+#### Local checks after stage 44
+
+| Required check and producer | Observed result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `3c34fdf5` | PASS. Direct, file, fake owner and simulated driver routes agreed at 64, 73 and 74 bits. The saved register route retained both regions on failure. Repeated [10,240 ordinary faults](#reader-inputs-and-independent-replay) and 408 adapter comparisons. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Repeated [16,968 inspector calls](#record-edit-audit-phase-c-2026-12-30), including all ten unsupported tags. Added 40 commands on A and B across logical and synthetic page layouts and 46 on X and Y covering opaque originals, wrong layouts, limits and exact exports. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. Installed CMake trials `87f9d28f` without and `748306cd` with the reviewed provider passed 26 and 29 clients, version checks, map checks and refusals of missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. Both ports, four prefix comparisons, four mapping diagnostics and [70 snapshot cases](#record-sizing-review-phase-b) passed on the two-page example. Replayed 49 source replacements with 11 controls. No register-aware port or product integration. |
+
+Repeated the [phase c commands](#record-edit-audit-phase-c-2026-12-30)
+with `application_register` added to both CTest filters and
+`teds_register_tests` to the Clang targets. GCC 15.1.0 Release passed
+22/22 with the reader and the separate consumer test without it.
+Clang 23.1.8 i686 Release and x86-64 Debug with ASan and UBSan passed
+10/10 each. All twelve vector checks passed. Regenerated edit, sizing
+and extension inputs matched all three builds. Reproduced 184 TDL ID
+cuts and 972 body cuts. Host runner checks, version verification and
+Doxygen 1.13.2 passed.
+
+Repeated [distribution checks](../../tests/test_distribution.py).
+Each archive passed 148 member comparisons, rejection cases, 99 relative
+file links and 18 same-page links. All 20 unpacked host examples ran.
+The shared PlatformIO directory denied creation of the platform lock
+file. Retried with build-local core, platforms and packages directories
+and the CI pin on PATH. The isolated native client installed the verified
+archive and ran. Full IDF activation failed on missing `esp-clangd`.
+Ran `python -B tests/test_distribution.py --component DIR` directly
+with the IDF 6.1.1 environment's Python for packing only.
+
+| Local archive with guide changes | SHA-256 |
+| --- | --- |
+| Host | `7c7f0c1c8b91104bd75831d5b6ef6b404de135ae627d0142498ace7fb1d3b617` |
+| PlatformIO Core 6.1.19 | `0e2851e8ad12c203690474c420018c43d301b3192a0297755b48548da3c1850b` |
+| ESP-IDF component manager 3.1.3 | `d48f4eaa83d57fd75f1cd3ac4234b72248d7d4a761f460929535e98c307c8470` |
+
+Of stages 68–80, only 74–76 and the host portion of 78 contribute.
+Repeated the [observer checks](#observer-retest-after-stage-33) with
+GCC and Clang Release and interprocedural optimization, 18/18 each.
+Each build and ordinary GCC gave 56 raw and 24 bridge matches, 32
+multi-section refusals without handoffs, 112 checksum failures and
+448 simulated owner failures. Four matching profiles passed. Twelve
+profile mismatches and 32 length errors withheld output.
+
+The 16 pinned [comparison paths](../prompts/SOURCE_MAP.md), four MIT
+notices and differences from local upstream match [stage 44](prompt_44.md#scope-and-inputs).
+All 65 provider files match `3085b322077fffb498471c98f0ff61a98af99f34`.
+The five retained ESP logs fail in Transport.cpp:566. The changed
+expression at local upstream `b7162e94` has no qualification here.
+Keep 40 and 78 blocked. No new target result, independent exchange,
+physical action or approval. Remote CI is deferred to promptset end.
+Stage 61 has no run to refresh. The [remaining gates](#next-action)
+apply before rehearsal, adoption or release.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "fa340b45f9c0c806a1e6f398f0372adedacdb400aaaa0a41d895125cf1f131b9"}
+}
+~~~
+
+### Historical results through stage 33
 
 ### Record edit acceptance, phase d, 2026-12-30
 
@@ -5258,6 +5401,50 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Saved register review, phase b
+
+Two independent read-only reviews ran in parallel at `85591bd9`
+against the original instructions, evidence and changes since
+`f823d4f4`. Both identified outdated register exclusions. The consumer
+review also found an ambiguous sizing claim and a missing public
+walkthrough. Confirmed these against [StorageImage.h](../../include/TEDS/StorageImage.h),
+the [stage 36 report](prompt_36.md) and the [storage replay](../../tests/test_storage_routes.cpp).
+Updated the current verdict, resumption steps and package guides.
+No implementation defect or invalidated consumer result was found.
+
+- **Source review.** Reproduced the [independent calculations](#register-sources-and-replay)
+  and scope counts. Rebuilt the review probe against the unpacked core
+  with `g++ -std=c++17 -O2 -fno-exceptions -fno-rtti` and assertions
+  enabled. Swept all 16,384 starts with ID 25 and all four selectors
+  and 256 IDs at start 17 with the other Basic fields at maximum. All 17,408
+  assemblies and plans and 191,488 inspections at 64–74 bits passed.
+  Special starts stopped at 14. Neither reader supplies a Template 25
+  semantic handoff.
+- **Consumer review.** Repeated the [guide caller](../reader-api.md#application-register-captures)
+  with both region orders in memory. All four selectors and 256 IDs
+  across limits 0–313 gave 321,536 expected results. Flipping the high
+  bit of each proposed byte gave 8,192 rejected register changes and
+  31,744 payload plans with the predicted checksum. Failed calls
+  preserved output. Compiled the new packaged snippet. Raw FC and
+  decoded flag 1 returned exit 0. A stale page generation and raw 01
+  each returned exit 1.
+
+Rechecked [consumer substitutions](../architecture.md#what-changes-together).
+The new example pulled only StorageImage. Adding prefix inspection
+pulled Prefix, BasicTEDS and BitStream. The capture mapper calls the
+existing register decoder. [RawFile](../../examples/host/RawFile.cpp)
+and the [port owner](../../examples/port/Owner.cpp) use `decodePagedImage`
+for ordinary pages. The [inspector](../../examples/host/inspect.cpp)
+and port owner both use RecordProjection for prefix inspection.
+ReadSource handles replacement.
+DS2431 A2+ and original DS24B33 select 992 or 3968 logical bits under
+the same reader. Its map adds Reader, Region, Driver and Memory.
+Disabled and remote clients linked neither library. Changing edition
+on retained bytes requires no bus access. The bridge and voltage
+clients selected their own definitions and common traversal. Removing
+Bridge33 or Voltage30 broke the respective link. No copied parser,
+duplicate definition table or hidden SDK dependency found.
+
 ### Record edit review, phase d
 
 Two fresh independent read-only reviews ran in parallel at `f823d4f4`.
@@ -7622,10 +7809,13 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local audit on any new delivery, reviewed pin or changed
-evidence. Rebuild the [accepted scope](#accepted-record-edit-scope)
-and handoffs from the producers. Repeat the [four local checks](#record-edit-acceptance-phase-d-2026-12-30)
-and [observer retest](#observer-retest-after-stage-33).
+Verify the phase b documentation commit and sync. Independently review
+the integrated changes against [67](../prompts/67_final-independent-audit.md).
+Rebuild the [scope after 44](#scope-after-stage-44) and handoffs from
+the producers. Repeat the [four checks](#local-checks-after-stage-44)
+and [register replay](#register-sources-and-replay). Require clean
+acceptance on committed source before closure. Repeat the local audit
+on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
@@ -7679,17 +7869,19 @@ Recheck affected consumers in producer order. Use
   unavailable here. On a Linux host build Release with the adapter
   and run `ctest --test-dir build -R teds_inspector --output-on-failure --no-tests=error`
   for POSIX aliases and interrupted output.
-- **Storage and interfaces.** Use the [storage prerequisites](prompt_44.md#next-action)
-  for 36–38, 40–42, 68–69 and 72–73. Test the TEDS binding with both
-  profiles at the reviewed revision. Repeat 56 and run 70 including
-  the port cases. Register pairing, multi-node, maintenance, recovery
-  and draft support still lack evidence.
+- **Storage and interfaces.** Retain [36](prompt_36.md) for saved
+  captures. Use the [storage prerequisites](prompt_44.md#remaining-evidence)
+  for 37–38, 40–42, 68–69 and 72–73. Restore the missing IDF tool
+  before full activation. Test both profiles at a reviewed driver
+  revision. Repeat 56 and run 70 including the port cases. Live register
+  acquisition, multi-node, maintenance, recovery and draft decoding remain open.
 - **Offline rehearsal.** Resume [78](prompt_78.md#next-action) on a
   compatible reviewed driver or new mapping inputs. Require board and
   line owners, fixed target links and the corresponding package checks.
   Case 65 needs an independent node list, 37, 68 and driver-multi.
-  Registers need 36, 72 and driver-register. Keep 63 disabled through
-  79. Require 80 to verify all four rehearsals and freeze the exact
+  For registers test 72 against 36 with driver-register at the same pin.
+  Keep 63 disabled through 79. Require 80 to verify all four rehearsals
+  and freeze the exact
   builds, driver, runner and evidence procedure. Repeat 67 on that
   freeze before any [manual campaign](../prompts/HIL.md). Reopen the
   producer and require a new freeze on changed inputs. After 66 review

@@ -525,6 +525,44 @@ shows the separate read, mapping and prefix results. Export needs a new
 destination on a filesystem with hard links. The portable source list
 excludes this host helper.
 
+### Assemble a saved DS2430A capture
+
+This C++17 example links only `TEDS::teds`. It uses the same synthetic
+prefix as the [inspector example](#offline-inspector). The first eight
+bytes came from a separate register. Page byte zero checks both regions.
+The raw status is a third input, independent of the bytes in the page.
+
+```cpp
+#include <TEDS/TEDS.h>
+
+int main() {
+    using namespace teds::ieee1451_4;
+    const Application8 app{0x3D, 0x80, 0x11, 0x20, 0x08, 0x02, 0x02, 0x00};
+    Page32 page{0x01, 0x64, 0xFC};
+    page[23] = 0xA5;
+    ApplicationRegisterCapture c{};
+    c.edition = teds::Edition::Ieee1451_4_2004;
+    c.application = {{17, 3}, {app.data(), app.size()}};
+    c.page = {{17, 3}, {page.data(), page.size()}};
+    c.observations[0] = {{17, 3}, RegisterStatusEncoding::Ds2430a, 0xFC};
+
+    Logical39 logical{};
+    const auto mapped = assembleApplicationRegisterImage(c, logical);
+    if (mapped.result.status != teds::Status::Ok) return 1;
+    return logical[8] == 0x64 && logical[30] == 0xA5 ? 0 : 2;
+}
+```
+
+Expect exit 0. Changing just the page generation from 3 to 4 gives
+`InvalidArgument` and exit 1 even though the checksum still matches.
+Keep the original source and generation of each input. A reader that
+supplies a decoded lock flag uses `RegisterStatusEncoding::LockFlag` and
+value 1 for locked. Raw status 1 is unknown.
+
+Keep the two original regions and [observations](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#application-register-captures).
+Only the assembled bytes suit `--layout logical`. Use the known 74-bit
+limit for this prefix. The 312 available bits include the opaque tail.
+
 ## Offline inspector
 
 Build [teds_inspect](host/inspect.cpp) on a native C++17 host. These

@@ -564,6 +564,14 @@ reviews and both local audit checks confirmed five subjects and six
 verified portions. Eight exclusions remain. Stage 40 is still blocked
 on ESP builds. Keep 67 open and remote CI deferred until promptset end.
 
+On 2026-12-30 [stage 67 phase b](../reports/prompt_67.md#saved-register-audit-phase-b-2026-12-30)
+at `85591bd9` added the saved register mapper to the local verdict.
+Two parallel reviews and all four local checks covered 46 subjects,
+33 exclusions and 320 template handoffs. Three archive checks included
+the working guide changes. Review the committed changes before clean
+acceptance. Keep 40 and 78 blocked on ESP builds. Remote CI is deferred
+to promptset end. Physical, editor and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -862,6 +870,13 @@ at `f823d4f4` reverified internal access to 14 base publications and
 the IEEE 1451.4-2004 edit locators. Reproduced both producer worksheets,
 seven edit pairs and six probes. All 65 provider files matched
 `3085b322`. Rights, fixture scope and target limits are unchanged.
+
+On 2026-12-30 at `85591bd9` the [register audit](../reports/prompt_67.md#register-sources-and-replay)
+reverified internal access to 14 base publications, IEEE 1451.4-2004
+5.1.2, 6.2.2, 9.2.7 and Annex E, and the DS2430A Rev 3/26 status rules.
+Both publisher and all four image digests in the [stage 36 worksheet](../reports/inputs/ds2430a-v1.md)
+matched. All 65 files of the reviewed driver export matched `3085b322`.
+Rights, fixture scope and driver selection are unchanged.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
