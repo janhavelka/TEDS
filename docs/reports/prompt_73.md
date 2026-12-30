@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 73 |
 | Status | PARTIAL |
-| Revision | 69696536d452f8c1ad7766bda43498317eaa0bd1 |
+| Revision | 8d7a129bf2b3a1624177d1be12ebd7fe8bddc01c |
 | Outputs | `legacy-draft` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -119,6 +119,44 @@ passed and the checker selected 73.
 
 ## Review
 
+### Phase c independent review, 2026-12-30
+
+Reviewed both commits in `5e4b926e..8d7a129b` against the full
+[prompt](../prompts/73_legacy-draft.md). The 28 paths in the codec
+commit matched request `20261230-075204`. The wrapper verified
+`main` and `origin/main` at `8d7a129b`. Native receipt
+`20261230-080512-native-72588` passed inventory, whitespace, Release
+build, 65/65 tests including `teds_draft_basic` and `teds_consumers`,
+prompt and repository checks on the working changes over `69696536`.
+Clean acceptance remains pending.
+
+Two fresh reviewers worked concurrently and read-only at `8d7a129b`.
+The source reviewer checked the base edition, diagram, worksheet and
+Q014 limits. The consumer reviewer compared the test literals and
+suffixes with the fixture, traced failed operations and opaque export,
+and checked the public headers, package lists and link exclusions.
+Neither found a defect. No implementation or test changes were needed.
+
+Rechecked the phase b locators with PyMuPDF 1.27.2.2. The Annex I
+grid gives 12/16/5/6/25 for draft 0.9 and 14/15/5/6/24 for 2004.
+Replayed the [worksheet](inputs/draft-records-v1.md#independent-reproduction)
+with Python 3.12.10. The digest, six paired layouts and all 29 suffixes
+matched. Checked all 16 pinned comparison paths and compared the
+stage 8 boundary replay at `25cdde35` with the current prefix tests.
+The published reader still stops at the raw ID.
+
+An additional host probe passed on `8d7a129b`. In a temporary copy
+of `test_draft_basic.cpp`, removed the ID filter in `opaqueSuffixes`
+and tested each of the 64 Basic bits set alone in both framings.
+For each position n, compared the literal byte mask with the encoding
+and decoded fields with the five masked slices of a 64-bit 1 shifted
+by n. Used the phase b draft command with MinGW GCC 15.1.0 and the
+probe as the test source. All 128 read/write cases and all 256 IDs
+passed, including 1 to 24 trailing bits and the 2004 range flag.
+These extra probes establish no draft body semantics.
+
+### Phase b review
+
 Two concurrent read-only reviewers inspected the phase b working diff
 over `69696536`. The source reviewer rederived the field boundaries,
 all six paired interpretations and 29 suffixes. The consumer reviewer
@@ -133,9 +171,10 @@ remain linked in the reports.
 
 ## Next action
 
-Verify the wrapper commit, push and native receipt. Review the committed
-diff independently in phase c. Require clean acceptance on the reviewed
-revision before closure. [Storage](prompt_44.md) and the [local subset
+Verify the phase c documentation commit and sync. In phase d require a
+passing wrapper acceptance receipt on clean committed source before
+closure. Repeat the worksheet checks on that revision.
+[Storage](prompt_44.md) and the [local subset
 audit](prompt_67.md) need fresh reviews with this evidence. Remote CI
 is deferred by the owner until promptset end. Package qualification,
 target builds and release gates remain open. After CI restoration use
