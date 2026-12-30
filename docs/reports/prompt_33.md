@@ -3,13 +3,41 @@
 | Field | Value |
 | --- | --- |
 | Stage | 33 |
-| Status | PARTIAL |
-| Revision | 5d084c26c9ddec5ef6560b046c5aa1d4d58a53ce |
+| Status | COMPLETE |
+| Revision | 46ab25cb6c4ea51321dac6ae4eab45ba54d54af8 |
 | Outputs | `lossless-record-editor` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance
+
+Clean local acceptance passed on 2026-12-30 at `46ab25cb`. Main and
+origin/main agreed. The commit matched the title and eight paths of
+request `20261230-010706`. Native receipt `20261230-011455-native-47992`
+covered the working repair over `5d084c26`. The committed editor source,
+header and caller match the three hashes checked during [independent
+review](#phase-c-independent-review-2026-12-30).
+
+- Receipt `20261230-011816-acceptance-23344` passed all nine checks
+  on the clean commit. Ninja Release used g++ and C++17 with the flags
+  in [focused checks](#focused-checks). CTest passed 63/63 including
+  `teds_record_editor`, `teds_record_sizing` and `teds_consumers`.
+  Git whitespace, the offline example, eligibility and reports, the
+  repository checker, 822 prompt regressions and the repository
+  regression suite passed.
+- Reopened the IEEE Std 1451.4-2004 base edition with PyMuPDF 1.27.2.2
+  and confirmed the imprint and printed locators below. Corrections
+  remain unverified. Matched all six [handoffs](#template-handoffs)
+  and the bridge fixture digest to 15 and 32. The pinned bridge,
+  sizing and retained table inputs were unchanged.
+- Python 3.12.10 repeated both producer commands and the independent
+  [worksheet calculation](inputs/record-edit-v1.md#independent-reproduction).
+  All 414 bridge combinations, 20 table images and 536 table pairs
+  passed. The seven edits matched both masks, placement, padding and
+  rounding expectations. All six probes matched. Template 40 supplies
+  only the retained empty case and fresh count refusal.
 
 ### Phase b, 2026-12-30
 
@@ -186,11 +214,19 @@ Repeated the following checks for this checkpoint.
   `review_digests` and `check_evidence` checked 414 claims.
   `python scripts/check_promptset.py --next` passed and selected 33.
 
+### Phase d verification
+
+Reread the complete prompt and checked the committed repair against
+the reviewed changes, reader and consumer contracts, image views and
+architecture. The resolved unit regression runs in the accepted caller.
+No further source change was needed.
+
 ## Next action
 
-Verify the wrapper commit, synchronization and native receipt for the
-repair. Require clean local acceptance on that commit in phase d.
+After closure `python scripts/check_promptset.py --next` selected
+[67](prompt_67.md) for a local audit including the editor. Stage 34
+reviews the editor with the other 2004 paths once its inputs qualify.
 Stage 41 must recheck the returned logical range against owner policy
-and the physical diff. Refresh these
-pairs before any edited exchange in 58 or 59. No external editor,
-device, product or release claim. Remote CI deferred to promptset end.
+and the physical diff. Refresh the pairs before any edited exchange
+in 58 or 59. No external editor, device, product or release claim.
+Remote CI deferred to promptset end.
