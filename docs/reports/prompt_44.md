@@ -3,13 +3,119 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | PARTIAL |
-| Revision | 7c4f9b5d0a0659c5678020a8a485153d2cddd99e |
+| Status | COMPLETE |
+| Revision | 3c34fdf5c0617911edd89828dac17b10d641ab44 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Register replay acceptance, phase d, 2026-12-30
+
+**The available host storage paths passed at `3c34fdf5`.** Direct RAM,
+saved files and captured images agreed at 64, 73 and 74 bits. The
+offline register mapper required matching provenance and lock evidence.
+Both ordinary devices ran on the simulated bus. Live register acquisition
+and [other open cases](#remaining-evidence) remain outside this verdict.
+
+The wrapper verified main equal to origin/main. The title and three
+paths match request `20261230-055204`. Documentation receipt
+`20261230-055815-docs-56960` passed 7/7 over `7c4f9b5d`. Clean acceptance
+`20261230-060253-acceptance-68604` passed 9/9 on `3c34fdf5`, including
+64/64 Release tests, 822 prompt checks and repository regressions.
+The offline example reported model 9029, serial 11259375, Chr5 code 18
+and 84 free bytes.
+
+Repeated the [phase c checks](#register-replay-phase-c-2026-12-30)
+in fresh builds with the same commands, versions and filters.
+
+- **storage-contract PASS.** Provider 8/8, reader 17/17, region 4/4,
+  i686 6/6 and ASan/UBSan 6/6. Late cancellation preserved the prior
+  capture on both geometries. The replay caught all eight injected
+  faults. Both [independent observations](inputs/ds2430a-v1.md) produced
+  the expected 39 bytes and original pages. Both crossed pairs and
+  640 single-bit changes failed. Of 263,169 status pairs only the eight
+  confirming lock allowed assembly and page planning. The register
+  guide and 414 bridge combinations, limits and invalid cases passed.
+- **raw-inspector PASS.** The driver-free build passed the command
+  suite, 71 file cases, 27 draft refusals and 40 cross-layout commands.
+  Capacities stayed at 312, 992 and 3968 bits. A damaged final page
+  stopped even a 64-bit inspection. Exact exports preserved the source.
+- **Isolation PASS.** Checked all 148 archive members, the 142-file
+  build without adapters, all three header installations and five
+  clients including 220 owner failures. Ninja and `nm` confirmed one
+  core per checked executable and no reader or driver definitions in
+  the inspector or core-only clients. Doxygen 1.13.2, host runner and
+  generated version checks passed.
+
+Rechecked the [IEEE 1451.4-2004 locators](#scope-and-inputs) internally
+with PyMuPDF 1.27.2.2, both manual digests and four image digests.
+Corrections remain unverified. Rechecked 16 comparison paths, four
+licenses, local upstream differences and all 65 provider files. The
+five existing ESP logs still show the failure at `3085b322`. No new
+target or remote run was made.
+
+#### Accepted storage scope
+
+Reviewed all 13 subject prompts, five reports, six verified portions
+and four clean producer receipts. Stages 39 and 43 supply the required
+handoffs. Only raw files from 35 and host reads from 40 qualify.
+No alternative or template selection applies.
+
+~~~audit-scope
+{
+  "subjects": {
+    "35": {
+      "revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d",
+      "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"
+    },
+    "36": {
+      "revision": "08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8",
+      "sha256": "25cc7c2e59b1d29a4175d61bc3a64fde1051a6819bf0eeab7a8e286fb7270d62"
+    },
+    "39": {
+      "revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972",
+      "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"
+    },
+    "40": {
+      "revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34",
+      "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"
+    },
+    "43": {
+      "revision": "7603b20da165f0a40ee17f3271726a1514db81c6",
+      "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"
+    }
+  },
+  "checks": {
+    "storage-contract": {
+      "result": "PASS",
+      "path": "tests/test_storage_routes.cpp",
+      "sha256": "fa340b45f9c0c806a1e6f398f0372adedacdb400aaaa0a41d895125cf1f131b9"
+    },
+    "raw-inspector": {
+      "result": "PASS",
+      "path": "tests/test_inspector.py",
+      "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"
+    }
+  },
+  "exclusions": [
+    73,
+    37,
+    38,
+    68,
+    72,
+    41,
+    42,
+    69
+  ],
+  "gaps": [
+    "Named containers, multi-node images, live register and multi-node acquisition, historical drafts and ISO pairs remain open.",
+    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
+    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
+  ]
+}
+~~~
 
 ### Register replay, phase c, 2026-12-30
 
@@ -71,12 +177,6 @@ extend `audit-storage` over synchronized `ceca4386`. These results cover
 the working tests. The wrapper's title and paths match stage 36 closure
 request `20261230-050438`. Clean receipt `20261230-050438-acceptance-24912`
 passed 9/9 with 64 CTests on `08f7e5ba`, before this audit change.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "fa340b45f9c0c806a1e6f398f0372adedacdb400aaaa0a41d895125cf1f131b9"}
-}
-~~~
 
 #### Scope and inputs
 
@@ -607,6 +707,17 @@ describe the independent page construction.
 
 ## Review
 
+### Register replay reviews, phase d, 2026-12-30
+
+Two fresh read-only reviewers worked in parallel on `ceca4386..3c34fdf5`.
+The source reviewer independently checked the register order, status
+evidence, checksum collisions, bit limits and damage offsets. The caller
+reviewer traced failed reads through cleanup and publication, checked
+raw export and verified the package and link boundaries. Both confirmed
+the six producer portions. Neither found a defect. Rechecked the
+integrated diff against [44](../prompts/44_audit-storage.md) and repeated
+the focused tests above. No source repair or producer reopening was needed.
+
 ### Register replay reviews, phase c, 2026-12-30
 
 Two fresh read-only reviewers worked in parallel on `ceca4386..7c4f9b5d`.
@@ -760,10 +871,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-After the wrapper commits and syncs this review, verify clean acceptance
-on that exact revision in phase d. Refresh the five report references
-and both check digests before recording the accepted scope. Keep 67 open
-and remote CI deferred until promptset end.
+Verify the wrapper's documentation commit and sync. Refresh the
+[local subset audit](prompt_67.md) with this report and the offline
+register mapper. Reopen this review when a mapping or adapter changes.
 
 ### Earlier handoff
 
