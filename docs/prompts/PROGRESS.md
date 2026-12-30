@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -536,6 +536,14 @@ and stage 4 path regression passed locally. Stage 67 awaits clean
 acceptance on the committed repair. Keep 40 and 78 blocked and release
 gates open. Remote CI is deferred to promptset end.
 
+On 2026-12-30 [stage 67 acceptance](../reports/prompt_67.md#record-edit-acceptance-phase-d-2026-12-30)
+passed at `f823d4f4`. Two independent reviews and all four local checks
+confirmed the [tested subset](../reports/prompt_67.md#accepted-record-edit-scope)
+of 45 subjects, 34 exclusions and 320 handoffs. This includes offline
+single-field edits for three full-bridge precisions. Repeat the audit
+on changed evidence. Keep 40 and 78 blocked and 61 and 71 open for
+deferred remote CI. Exchange, physical and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -828,6 +836,12 @@ reconfirmed internal access to the 14 base publications and rechecked
 the IEEE 1451.4-2004 edit locators, both producer worksheets, seven
 edit pairs and six probes. All 65 reviewed driver files matched
 `3085b322`. No change to rights, fixture scope or driver selection.
+
+On 2026-12-30 the [acceptance review](../reports/prompt_67.md#record-edit-review-phase-d)
+at `f823d4f4` reverified internal access to 14 base publications and
+the IEEE 1451.4-2004 edit locators. Reproduced both producer worksheets,
+seven edit pairs and six probes. All 65 provider files matched
+`3085b322`. Rights, fixture scope and target limits are unchanged.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
