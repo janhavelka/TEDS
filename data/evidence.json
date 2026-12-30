@@ -10690,7 +10690,7 @@
         "test": "tests/test_application_register.cpp",
         "fixture": "tests/fixtures/ds2430a-v1.json"
       },
-      "review_sha256": "4a6c9dcde790937c5dbf1b76d0fe45df1f6123a15c37d06a8fe55656b32540b0"
+      "review_sha256": "96dc963a342bd52712f7a3e34c18cc0baeaa8f5cf2f77abd919260d1edfd2634"
     },
     {
       "edition": "Ieee1451_4_2004",

@@ -4,12 +4,57 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 85591bd96364ed26de7a4aa3cc19a065d9886c70 |
+| Revision | 3002ef2212f32088d80a73ec2b6de7ba2ae538e1 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Saved register audit, phase c, 2026-12-30
+
+**All four local checks passed at `3002ef22`.** The [independent
+reviews](#saved-register-review-phase-c) confirmed the offline limits
+and found one source citation issue. The corrected references and
+evidence digest still need clean acceptance on committed source.
+
+The wrapper verified main equal to origin/main at 06:34:30. The parent,
+title and six paths matched request `20261230-062205`. Native receipt
+`20261230-063321-native-42068` passed 8/8 including 64 Release tests
+on the working changes over `85591bd9`. The [stage 44 acceptance](prompt_44.md#register-replay-acceptance-phase-d-2026-12-30)
+covers `3c34fdf5` only.
+
+Rebuilt the [scope after 44](#scope-after-stage-44) from all 80 prompts
+and their available reports. The proposed scope and handoffs matched
+phase b byte for byte before and after the citation fix. Verified 46
+subjects, 33 exclusions, 23 nested references, 56 passing results in
+42 files and 387 references to 320 handoffs. The four prerequisites
+have clean receipts at their reported revisions. No new template,
+driver or independent exchange qualifies.
+
+| Required check | Reproduction at `3002ef22` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Repeated the ordinary and saved [storage routes](../../tests/test_storage_routes.cpp), 10,240 ordinary faults, 408 adapter comparisons and both [register observations](#register-sources-and-replay). |
+| [edition-verdict](prompt_55.md) | PASS. The unpacked inspector passed [16,968 calls](#local-checks-after-stage-33) and the [86 register commands](#local-checks-after-stage-44). All ten unsupported edition tags refused interpretation. |
+| [packaging](prompt_56.md) | PASS. Installed CMake trials `6c3605fc` without and `8c3594ea` with the provider passed 26 and 29 clients, version and map checks and refusals of missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports, four prefix comparisons, four mapping diagnostics and 70 two-page snapshot cases passed. Repeated 49 source replacements and 11 controls. No live register port. |
+
+Repeated the [phase b builds and filters](#local-checks-after-stage-44).
+GCC 15.1.0 Release passed 22/22 with the reader and the installed
+consumer suite without it. Clang 23.1.8 i686 Release and x86-64 Debug
+with ASan and UBSan passed 10/10 each. All twelve vector checks passed.
+Regenerated edit, sizing and extension inputs matched all three builds.
+Reproduced 184 TDL ID cuts and 972 body cuts. Host runner checks,
+version verification and Doxygen 1.13.2 passed.
+
+Verified the three [phase b archives](#local-checks-after-stage-44)
+against the recorded hashes and committed files. Each passed 148
+member checks, rejection cases, 99 relative links and 18 same-page
+links. The [five CRLF differences](#record-edit-audit-phase-c-2026-12-30)
+and IDF manifest serialization matched the earlier comparison.
+Rebuilt the unpacked host package with tests off and ran all 20
+examples. No new SDK build, hardware or remote run. Remote CI is
+deferred to promptset end. Stage 61 has no run to refresh.
 
 ### Saved register audit, phase b, 2026-12-30
 
@@ -5401,6 +5446,70 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Saved register review, phase c
+
+Two fresh independent read-only reviews ran concurrently on the
+26 files in `0fffabee..3002ef22`. Reread [67](../prompts/67_final-independent-audit.md)
+against the integrated diff. Rebuilt both reviewers' callers against
+the unpacked core with `g++ -std=c++17 -O2 -fno-exceptions -fno-rtti`
+and assertions enabled. Neither review found a mapper defect.
+
+- **Sources and requirements.** Rechecked the [edition, locators and
+  digests](#register-sources-and-replay). Both observations reproduced
+  the Basic fields, selector zero, ID 25 and inverse sums 5F and 12 in
+  hex. Raw FC and reader flag 1 remained distinct. Both crossed pairs
+  and 640 bit faults failed. For each observation only eight of 263,169
+  status pairs allowed output. Repeated [17,408 assemblies and plans
+  and 191,488 prefix checks](#saved-register-review-phase-b).
+- **Implementation and callers.** The installed-core review passed
+  10/10 focused Release tests. The independent caller used maximum
+  source and generation keys. Flipping each bit of either key on the
+  register, page or status gave 384 refusals. All 65 overlapping
+  outputs, oversized spans, a draft and 320 bit faults failed without
+  changing output. XOR each proposed byte with 1 through 255. Of 9,945
+  edits, all 2,040 register changes failed and all 7,905 payload plans
+  matched an independent sum. The packaged example again linked only
+  StorageImage and returned the [four expected results](#saved-register-review-phase-b).
+
+**Provenance limit.** Crossed the [synthetic X and Y](inputs/ds2430a-v1.md#original-collision-and-status-cases)
+regions in both directions. Assembly and planning rejected both swaps
+with their original keys. Deliberately relabelling the page to match
+the register let both through because the register sums coincide.
+Both payloads also worked as proposed replacements on intact captures.
+The [owner](../reader-api.md#application-register-captures) must supply
+coherent keys and authorize the proposed payload independently.
+
+**Source references.** Confirmed the source reviewer's finding against
+PCB Piezotronics' Website Terms of Use, including “Linking to the
+Websites”, and Copyright Notice. Removed four deep links from the
+[worksheet](inputs/ds2430a-v1.md#sources-and-rights). The separate
+`PCB-TEDS-TRANSFER` entry in the [register](../references/sources.json)
+now points to the publisher home page and retains its document number.
+Use authorized local copies. The manuals, observations, page numbers
+and fixtures are unchanged. Refreshed only the capture review digest in
+[evidence.json](../../data/evidence.json). All 415 claims and the
+rebuilt audit passed. Repeated both storage tests and the register
+replay. Reusing the export directory first gave the expected `Exists`
+refusal. All 86 commands passed with fresh destinations.
+
+Rechecked the [consumer substitutions](#saved-register-review-phase-b).
+Removing Bridge33, Voltage30, RecordStorage or Descriptor broke the
+corresponding links. Disabled and remote maps contained neither library.
+No copied parser, duplicate table, hidden SDK dependency or invalidated
+consumer result found. The 16 peer paths, four licenses, local upstream
+differences and 65 provider files match phase b. All five retained ESP
+failures still point to `Transport.cpp:566` at `3085b322`.
+
+The GCC and Clang optimized [observer builds](#local-checks-after-stage-44)
+each passed 18/18. Both and ordinary GCC reproduced 56 raw and 24
+bridge matches, 32 refusals without handoffs, 112 checksum failures
+and 448 simulated owner failures per build. Four profile matches,
+twelve mismatches and 32 length errors behaved as in phase b.
+Keep 40 and 78 blocked. No 79 maintenance path or 80 freeze.
+The [remaining gates](#next-action) apply. `git diff --check 0fffabee`
+passed. `python scripts/check_promptset.py --next` validated all 80
+stages and selected 67.
+
 ### Saved register review, phase b
 
 Two independent read-only reviews ran in parallel at `85591bd9`
@@ -7809,8 +7918,9 @@ do not cover every such input.
 
 ## Next action
 
-Verify the phase b documentation commit and sync. Independently review
-the integrated changes against [67](../prompts/67_final-independent-audit.md).
+Verify the phase c commit, sync and clean acceptance on that revision.
+Check the revised [source references](#saved-register-review-phase-c)
+and offline capture digest against the unchanged observations.
 Rebuild the [scope after 44](#scope-after-stage-44) and handoffs from
 the producers. Repeat the [four checks](#local-checks-after-stage-44)
 and [register replay](#register-sources-and-replay). Require clean

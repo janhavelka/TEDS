@@ -572,6 +572,13 @@ the working guide changes. Review the committed changes before clean
 acceptance. Keep 40 and 78 blocked on ESP builds. Remote CI is deferred
 to promptset end. Physical, editor and release gates remain open.
 
+On 2026-12-30 [stage 67 phase c](../reports/prompt_67.md#saved-register-audit-phase-c-2026-12-30)
+at `3002ef22` repeated all four local checks and both independent
+reviews. The source citation fix changed one evidence digest. Scope
+remains 46 subjects, 33 exclusions and 320 handoffs. Keep 67 partial
+pending clean acceptance of the committed changes. Remote CI remains
+deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -877,6 +884,13 @@ reverified internal access to 14 base publications, IEEE 1451.4-2004
 Both publisher and all four image digests in the [stage 36 worksheet](../reports/inputs/ds2430a-v1.md)
 matched. All 65 files of the reviewed driver export matched `3085b322`.
 Rights, fixture scope and driver selection are unchanged.
+
+On 2026-12-30 at `3002ef22` the [phase c review](../reports/prompt_67.md#saved-register-review-phase-c)
+reverified the same 14 base publications, register clauses, DS2430A
+status rules, two manual hashes, four image hashes and driver export.
+Use authorized local copies of the [two manuals](../reports/inputs/ds2430a-v1.md#sources-and-rights)
+for internal comparison only. No permission for automated collection
+from the publisher site or redistribution is recorded.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
