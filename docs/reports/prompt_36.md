@@ -3,13 +3,42 @@
 | Field | Value |
 | --- | --- |
 | Stage | 36 |
-| Status | PARTIAL |
-| Revision | 36b67cbe8a0b029178013292fe3b0c587f231bf5 |
+| Status | COMPLETE |
+| Revision | 08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8 |
 | Outputs | `legacy-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance
+
+On 2026-12-30 clean local acceptance passed at `08f7e5ba`, synchronized
+with origin/main. The commit matched the title and three documentation
+paths of request `20261230-045204`. Receipt `20261230-045902-docs-67972`
+passed 7/7 over `36b67cbe`. The implementation, callers and fixtures
+were unchanged from phase c.
+
+Receipt `20261230-050438-acceptance-24912` passed 9/9 on the committed
+source. Ninja Release passed 64/64 CTests including
+`teds_application_register` and `teds_consumers`. The offline example,
+Git whitespace, prompt eligibility and reports, repository validation,
+822 prompt checks and repository regressions passed.
+
+Reopened IEEE 1451.4-2004 with PyMuPDF 1.27.2.2. Verified the imprint,
+5.1.2, 6.2.2, 9.2.7 and Annex E at the [recorded locations](inputs/ds2430a-v1.md#sources-and-rights).
+Rechecked the DS2430A Rev 3/26 status and register rules. Corrections
+remain unverified. Python 3.12.10 reproduced the manual and image
+digests, fields, page checksums and crossed residues. The rendered
+AN11E discrepancies still limit that example to the 74-bit prefix.
+
+Rebuilt the focused callers with the phase b GCC 15.1.0 flags. The two
+[reader observations](inputs/ds2430a-v1.md) retained raw FC and decoded
+flag 1 respectively. Both mapped all 39 bytes and rebuilt their exact
+pages. Both crossed pairs and all 640 single-bit changes were rejected.
+The guide, both synthetic collision and length suites, opaque draft
+export and the phase c check of 263,169 observation pairs passed.
+Only the eight pairs confirming lock published outputs.
 
 ### Phase c, independent review, 2026-12-30
 
@@ -153,6 +182,16 @@ The wrapper owns the new native build, CTest run and Git checks.
 
 ## Review
 
+### Phase d
+
+Two independent read-only reviews ran concurrently on
+`1678ed7a..08f7e5ba`. The source review reproduced both reader
+observations and the worksheet, checked the bank order under D037
+and confirmed the tutorial limits. The caller review checked key and
+status validation, output preservation, register edit refusal, lock
+isolation, packaging, test registration and the acceptance receipt.
+Both agreed with the focused checks. No repairs were required.
+
 ### Phase c
 
 Two fresh read-only reviews ran concurrently on `1678ed7a..36b67cbe`.
@@ -188,9 +227,8 @@ template support added. The new scope reopens [44](prompt_44.md) and
 
 ## Next action
 
-In phase d verify the synchronized review commit and its clean local
-acceptance receipt. Repeat the two private comparisons on that revision
-before closing the offline scope. Stage 72 owns coherent
-live acquisition and stage 73 owns draft interpretation. Remote CI is
-deferred until the end of the promptset. No hardware, editor exchange,
-conformance or release evidence.
+Include the offline mapper in the reopened [storage](prompt_44.md) and
+[final](prompt_67.md) audits. Stage 72 owns coherent live acquisition
+and stage 73 owns draft interpretation. Remote CI is deferred until
+the end of the promptset. No hardware, editor exchange, conformance
+or release evidence.
