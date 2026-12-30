@@ -45,7 +45,9 @@ Outcome prepare(const Occurrence& field, Change change, scalar::Scalar& value) n
     if (change.value.request == Request::Retained)
         return fail(Status::InvalidArgument, Reason::Value);
     const auto& type = d.types.data[f.index];
-    const auto status = prepareBound(type.ieee, change.value, type.meanings.size, value);
+    auto bound = type.ieee;
+    bound.unit = field.value.unit; // already resolved through this descriptor's unit table
+    const auto status = prepareBound(bound, change.value, type.meanings.size, value);
     if (status != Status::Ok) return fail(status, Reason::Value);
     if (value.error != 0 && (!change.approveRounding || value.raw != change.roundedCode))
         return fail(Status::OutOfRange, Reason::Precision);

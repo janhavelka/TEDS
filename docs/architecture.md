@@ -442,14 +442,15 @@ The [tested caller](../tests/test_edit.cpp) supplies the buffers and
 other cases. Select by catalogue entry, template occurrence, local field
 ID and every path step from root to leaf. Each step names the directive
 and selected raw code or zero-based iteration. Tags can repeat even
-within a section. Only writable Cal and Usr fields with a matching
-explicit grant qualify. Table 6 in 7.4.4 describes access roles.
-The owner supplies authority and any bounded cross-section rule through
-`Checks::validate`. Omit that rule only for independent sections.
+within a section. For a writable field the owner must explicitly grant
+the matching role for this occurrence, Cal for calibration work or Usr
+for a user edit (7.4.4 Table 6). Supply any bounded cross-section rule
+through `Checks::validate`. Omit that rule only for independent sections.
 Keep callbacks synchronous and inputs immutable. No physical permission,
 identity assurance or calibration decision follows.
 
-Use descriptor units. At bridge precision 1 the request 0.002000040 V/V
+Use descriptor units. The result gives the same resolved unit ID as
+the decoded occurrence. At bridge precision 1 the request 0.002000040 V/V
 is 2000040 nano V/V. Approve rounding explicitly with code 342002.
 The result reports +10 in those units. An unapproved loss fails with
 `Reason::Precision`. Use the same scalar preparation for a preview.

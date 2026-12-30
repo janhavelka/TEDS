@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 33 |
 | Status | PARTIAL |
-| Revision | c75848ce5fb9303948db70ad78fbdd8a2442e1b2 |
+| Revision | 5d084c26c9ddec5ef6560b046c5aa1d4d58a53ce |
 | Outputs | `lossless-record-editor` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -109,11 +109,13 @@ changes the middle initial at [284,289) and preserves signed zero.
 
 ~~~verified-portions
 {
-  "mixed-vectors": {"result": "PASS", "path": "tests/test_edit.cpp", "sha256": "2232c3c5308c0c9f15e56c54974dec53c7772f60305401d4d2cc4aa825c245e5"}
+  "mixed-vectors": {"result": "PASS", "path": "tests/test_edit.cpp", "sha256": "66bd2d55b87df23547d9bd1cd8220006fb15cb648daf1c62579292a4a4fb47c5"}
 }
 ~~~
 
 ## Review
+
+### Phase b integration
 
 Reread [33](../prompts/33_lossless-record-editor.md) and checked the
 integrated changes against the [reader contract](../reader-api.md),
@@ -126,13 +128,69 @@ successfully. An extra GCC `-Wshadow -Werror` trial stopped on existing
 set above passed. The extra shadow check passed on the changed C++
 units and editor caller. The integrated repository checker passed on
 a disposable copy including the new files. Git whitespace and prompt
-eligibility passed. Independent review remains open for phase c.
+eligibility passed.
+
+### Phase c independent review, 2026-12-30
+
+Reviewed `c953ab3b..5d084c26` and the repair below against the full
+[prompt](../prompts/33_lossless-record-editor.md). Main and origin/main
+agreed at `5d084c26`. Request `20261230-003706` matched the title and
+27 paths. Native receipt `20261230-005427-native-2636` passed eight
+checks including 63/63 tests and `teds_record_editor` on working changes
+over `c75848ce`. It predates the repair.
+
+Two independent read-only reviews ran in parallel on `5d084c26`.
+
+- The source reviewer checked the base edition and locators above,
+  permissions, roles, units and reserved codes. Independent Python
+  placement with exact fractions, calendar arithmetic and binary32
+  matched all seven pairs, section ends, both masks and six probes.
+  Clarified the owner grants for Cal and Usr in the header and guide.
+  Corrections remain unverified.
+- The consumer reviewer checked the API, failure paths, aliasing,
+  retained Basic, opaque stops, dependency and layout checks, caller,
+  CMake and package inventories. The editor passed a unit table index
+  to scalar preparation. Bridge indices equal their IDs, hiding the
+  error. Mapping index 0 to ID 37 in the synthetic array reproduced
+  a result of 0 while the decoded trim carried 37. The new comparison
+  failed on GCC before the fix. Preparation now uses the original
+  occurrence's resolved unit. Every accepted case checks the candidate
+  unit and the array also checks 37 directly. The bytes are unchanged.
+
+A fresh independent review of the working repair over `5d084c26`
+confirmed the mapping against descriptor and scalar traversal, checked
+the new assertions and access wording and reproduced code 342002 and
+error +10 nano V/V. No further finding.
+
+Repeated the following checks for this checkpoint.
+
+- Reopened the authorized base with PyMuPDF 1.27.2.2, verified the
+  edition, imprint and printed locators and read all 16 peer paths at
+  their four pins. Matched all six handoffs to 15 and 32. The bridge
+  inputs still match `f019370f`. The sizing caller and vectors match
+  `2ff01216`. The shared staging changes above preserve the default
+  fresh write path. Template 40 remains limited to retention and refusal.
+- Repeated both producer commands and the independent worksheet
+  calculation from [focused checks](#focused-checks) on `5d084c26`.
+  All counts and bit expectations matched. Regenerated the literal
+  include and ran the repaired caller with the same GCC 15.1.0 flags,
+  i686 Clang 23.1.8 at `-O2` and x86_64 Clang 23.1.8 at `-O1 -g`
+  with ASan and UBSan. All three passed.
+- A temporary GCC caller tried every smaller destination bit limit
+  for the seven edits. All 2293 refusals kept the destination and
+  result intact. Both orders of adjacent buffers passed all 14 cases.
+  Flipping each backing bit separately in each expected image gave
+  2320 substitutions. Full decode rejected 180 and the final comparison
+  rejected all 2140 remaining candidates.
+- Updated the verified caller hash and only the three editor digests.
+  `review_digests` and `check_evidence` checked 414 claims.
+  `python scripts/check_promptset.py --next` passed and selected 33.
 
 ## Next action
 
-Verify the synchronized implementation and native receipt. Independently
-review the sources and integrated caller, then obtain clean acceptance
-on committed source in phase d. Stage 41 must recheck the returned
-logical range against owner policy and the physical diff. Refresh these
+Verify the wrapper commit, synchronization and native receipt for the
+repair. Require clean local acceptance on that commit in phase d.
+Stage 41 must recheck the returned logical range against owner policy
+and the physical diff. Refresh these
 pairs before any edited exchange in 58 or 59. No external editor,
 device, product or release claim. Remote CI deferred to promptset end.

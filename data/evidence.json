@@ -10524,7 +10524,7 @@
         "test": "tests/test_edit.cpp",
         "fixture": "tests/fixtures/record-edit-v1.json"
       },
-      "review_sha256": "15465c6f509015bf169a9ce6f64126a46cd81e090911cf6a3a95ccc2d015bba4"
+      "review_sha256": "53868d32be405f59eae6dd2424375241c0f2235915272cd99c1aa19c2581c29f"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10551,7 +10551,7 @@
         "test": "tests/test_edit.cpp",
         "fixture": "tests/fixtures/record-edit-v1.json"
       },
-      "review_sha256": "6c6f8b0e471e7bf3ddf59262e957d70f3db1c501d0788b668651312fd68208ee"
+      "review_sha256": "7a167512795c133a31328267a5ac2c02c28285c0d63884263e23416a5ffa7dc6"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10578,7 +10578,7 @@
         "test": "tests/test_edit.cpp",
         "fixture": "tests/fixtures/record-edit-v1.json"
       },
-      "review_sha256": "5a040e083628a5d975f9744ab2c0ea543eb2e4c6e64fb5ad42f3b0334eb8693d"
+      "review_sha256": "817f394d9fee9049d8270d738e3f86be2b5123464613c4de4bb01c9191172827"
     },
     {
       "edition": "Ieee1451_4_2004",

@@ -27,7 +27,7 @@ struct Probe { unsigned bits; Image data; };
     std::abort(); } } while (false)
 
 // Isolated worksheet IDs 18 and 19. No production registration.
-constexpr std::uint32_t units[]{0}, choices[]{0, 1};
+constexpr std::uint32_t units[]{37}, choices[]{0, 1}; // unit ID differs from its index
 constexpr std::uint8_t digest18[32]{18}, digest19[32]{19};
 constexpr Type types[]{
     runtime::type({Kind::Control, 2}), runtime::type({Kind::UnInt, 4}),
@@ -142,6 +142,8 @@ void accepted(const Pair& row, Change change) {
         if (c.a.fields[i].offset != row.offset) continue;
         CHECK(c.a.fields[i].section == row.section && c.a.fields[i].value.raw == row.oldCode);
         CHECK(c.b.fields[i].section == row.section && c.b.fields[i].value.raw == row.newCode);
+        CHECK(out.prepared.unit == c.b.fields[i].value.unit);
+        if (&row == &array) CHECK(out.prepared.unit == 37);
         found = true;
     }
     CHECK(found);

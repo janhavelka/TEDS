@@ -13,7 +13,7 @@ struct Change {
     const descriptor::Descriptor* definition; // exact selected catalogue entry
     std::size_t section;
     descriptor::Value value; // local field ID and semantic request in descriptor units
-    descriptor::Role grant{}; // explicit Cal or Usr grant for this occurrence
+    descriptor::Role grant{}; // owner grants Cal for calibration or Usr for a user edit
     descriptor::Span<const Step> path{}; // outermost first, empty only at root
     bool approveRounding{}; // loss requires the exact nearest code below
     std::uint64_t roundedCode{};
@@ -41,7 +41,7 @@ struct Result {
     Bits original, image; // borrowed, exact extent including final byte padding
     std::size_t offset{CodecResult::absent}; // original authorized range, in bits
     unsigned width{}; // zero for direct export
-    scalar::Scalar prepared{}; // exact new code and signed error in descriptor units
+    scalar::Scalar prepared{}; // exact new code, resolved unit ID and signed error in that unit
 };
 enum class Reason { None, Storage, Decode, Target, Permission, Value, Precision,
                     Layout, Dependency, Encode, Mismatch, Cancelled };
