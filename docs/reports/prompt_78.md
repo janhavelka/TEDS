@@ -12,6 +12,22 @@
 
 ## Evidence
 
+### Fixed profiles under Clang
+
+On 2026-12-30 [stage 67](prompt_67.md#record-edit-review-phase-b)
+retested the local portion with a test change over `450e5f36`.
+Clang 23.1.8 rejected the fixed DS24B33 builds for both 62 and 64.
+The profile macro expanded to a comparison of the same enumerator
+with itself. The test now compares the simulated and configured profiles
+directly. It still checks rejection and zero activity on every mismatch.
+
+Repeated all four fixed builds with warnings as errors. The [offline
+selection](prompt_67.md#observer-retest-after-stage-33) passed 18/18 with GCC 15.1.0 Release and
+Clang 23.1.8 Release with interprocedural optimization. Refreshed only
+the local test digest below. The original delivery revision, driver,
+firmware, host protocol and failed ESP results are unchanged. Require
+a fresh rehearsal and freeze before any physical use.
+
 ### Attended selection of independent sensors
 
 Phase b, 2026-12-29. Focused checks cover the working changes over
@@ -71,7 +87,7 @@ Ran the [build and CTest commands](#saved-frame-import), the four
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "87c5bf31f058669754cc520b6546fd52b9a40e08f0a19487fe922ceebb7e1b84"}
+  "local": {"result": "PASS", "path": "tests/test_bench_observation.cpp", "sha256": "22e8c72461191becb328d24ffe67152e7d89b5091b6e48f6f2cfefb2d83e363a"}
 }
 ~~~
 
@@ -793,9 +809,9 @@ No earlier physical evidence affected. Full c review and d acceptance remain ope
 
 ## Next action
 
-Resume b offline when the missing inputs change. The same failing
-`Transport.cpp:566` expression remains at the reviewed pin and local
-OneWireEEPROM refs `5441421f` and `2ca18b41`. No new provider selected.
+Resume b offline when the missing inputs change. The failing
+`Transport.cpp:566` expression remains at the reviewed pin. OneWireEEPROM
+`e7cdbd79` specifies the type explicitly but remains unqualified.
 After [40](prompt_40.md) verifies a compatible revision, rebuild the
 fixed configurations from source and packages, check target links for
 mutation paths and integrate the reviewed board and line owners. No

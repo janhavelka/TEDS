@@ -4,16 +4,137 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 902b31000f4992bba699991d369f0331e352f593 |
+| Revision | 450e5f367242fb8efb24aafc646392f12cb3356a |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-30 for [stage 33](prompt_33.md) and the updated stage 4 regression
-reference. Repeat the local audit with the editor and rebuild the
-handoffs. Remote CI remains deferred to promptset end.
+### Record edit audit, phase b, 2026-12-30
+
+**All four local checks passed.** [Stage 33](prompt_33.md) adds an
+internal offline edit of one granted field in a complete logical
+record. The tested IEEE 1451.4-2004 bridges use all three output
+precisions. Opaque bytes can be exported unchanged. The public inspector
+stops at the prefix. No external editor, physical write, calibration
+admission, product adoption or release qualifies.
+
+The wrapper verified main equal to origin/main at `450e5f36` at
+01:43:07. Its parent, title and three documentation paths matched
+request `20261230-011815`. Clean receipt `20261230-011816-acceptance-23344`
+passed 9/9 including 63 Release tests and 822 prompt regressions on
+`46ab25cb` only. The editor, shared runtime and stage 33 fixtures and
+tests match that commit. The archive trials include the working example
+and change log. The [observer retest](prompt_78.md#fixed-profiles-under-clang)
+covers a test repair over `450e5f36`. Integrated review and clean
+acceptance on committed changes remain pending.
+
+#### Scope after stage 33
+
+Rebuilt the proposed scope and handoffs outside the checkout from the
+80 [prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and current reports. No alternative or template gate applies to 67.
+All four prerequisites have matching clean acceptance receipts and
+unchanged minimum check files. Retain the [28 requirement boundaries
+and branch counts](#current-claim-limits) with the edit limits below.
+
+- **45 subjects.** Compared with the [last accepted scope](#accepted-record-sizing-scope),
+  33 joined, [4](prompt_4.md) changed its inventory test reference and
+  78 changed its host test reference here. Verified ancestry, unchanged
+  producer prompts, 22 nested references and 55 passing results in 41
+  files. Of 14 references to later tests, only those two changed since
+  the last audit. The [inventory negatives](../../tests/test_repository.py)
+  cover substitution of the sizing inputs, self-roundtrip, wrong direction,
+  precision and implementation, and changed shared dependencies.
+- **36 complete, eight blocked, one partial.** Retained 13 verified
+  portions in 19–21, 24, 28, 35, 40 and 78 and the capacitive pair in
+  29. Found clean receipts at 36 subject revisions. Preserve the [nine
+  retest limits](#scope-after-stage-29). Overall checks still fail for
+  40 and 78. No new target evidence for any producer.
+- **320 handoffs.** Matched 387 references to 160 pairs in seven
+  fixture files at the producers and locally. Checked 19 definition
+  digests. `check_audit` and `check_evidence` passed with 48 coverage
+  entries and [414 claims](../../data/evidence.json) covering 320 members,
+  31 regressions, three builds, 56 gaps and four exclusions.
+- **34 exclusions.** No reported portion for 22, 30, 34, 36–38, 41–42,
+  45–53, 58–59, 61–66, 68–73, 77 or 79–80. Only 74–76 and 78 contribute
+  from 68–80. Keep the [edition exclusions](prompt_55.md#edition-and-profile-exclusions),
+  [product requirements](../consumer-integration.md#port-snapshot-readiness)
+  and [release gates](#next-action). Remote CI deferred to promptset end.
+
+#### Edit inputs and limits
+
+PyMuPDF 1.27.2.2 reconfirmed internal access to 14 base publications
+and the 14 December imprint of IEEE Std 1451.4-2004. Rechecked 5.1.1,
+6.5 Figure 7, 7.2–7.4 including Tables 6 and 9, A.2 p. 127, Tables
+A.10, A.18 and A.22, A.5 pp. 215–223 and 241 and B.5.2.1.
+IEEE 21451-001-2017 and applicable corrections remain unverified.
+
+The six [stage 33 rows](prompt_33.md#template-handoffs) match
+[15](prompt_15.md) at `f019370f` through [32](prompt_32.md) at
+`2ff01216`. Both directions use the same full bridge in N. Repeated
+`python -B tests/check_bridge_vectors.py` and
+`python -B tests/check_calibration_table_vectors.py` with Python
+3.12.10. All 414 bridge combinations, 20 table images and 536 pairs
+passed. The [independent calculation](inputs/record-edit-v1.md#independent-reproduction)
+reproduced all seven edit pairs, their authorized and changed bits,
+padding and six probes.
+
+| Selection | Checked result under D057, D064, D068 and D111 |
+| --- | --- |
+| Precision 0, Usr | Location 0 to 613 at [264,275) changed five bits. In the repeated bridge only [475,486) changed. Retained Basic space, unknown configuration, unused period, empty count and short tail in the empty cases. Template 40 supplies retention and a fresh zero refusal only. No handoff. |
+| Precision 1, Cal | Upper limit at [165,184) changed from 342001 to 342002 with explicit rounding approval. Signed error +10 nano V/V. Preserved text, fragment and backing padding. |
+| Precision 2, Cal | Changed the middle initial at [284,289) from B to Z and retained negative zero. |
+| Synthetic sections | Changed only the second trim at [288,292). Matched resolved unit ID 37. Rejected a broken dependency and a one-bit control change moving a marker from 286 to 287. No production registration. |
+
+#### Local checks after stage 33
+
+| Required check | Reproduction |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `d5ddf249` | PASS. RAM, file, fake owner and simulated driver routes agreed. The unpacked mapper located all [10,240 single-bit faults](#reader-inputs-and-independent-replay) without changing the destination or publishing a view. All 408 adapter comparisons passed. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Repeated the [unpacked inspector tests](#local-checks-after-stage-32) with 14,336 sensor and calibration, 782 user, 648 extension and 648 sizing calls. Added 554 calls below. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. Installed trials `aa263acb` and `0dd0ccbe` passed 26 clients without and 29 with the provider. Checked maps, version selection and refusals for missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) `f95408aa` | PASS. Both ports, four prefix comparisons and four mapping diagnostics passed. Repeated the [70 snapshot cases](#record-sizing-review-phase-b) including replacement and timeout on the two-page demonstration. |
+
+For each before and after image and each probe use the literal bytes
+and bit count. Also pad to 124 bytes with A5 and prefix each 31 bytes
+with its inverse sum. Both layouts gave 40 stops at bit 74 with ID 33,
+40 truncations at 66 for a 73-bit limit, 400 refusals for the ten other
+edition tags and 40 exact exports. Corrupting the last bit gave 20
+checksum failures on page three. In all 14 pair comparisons the first
+difference and count matched the XOR of the files including checksums
+where present. Ran the [new example](../../examples/README.md#check-a-bridge-location-change)
+with the unpacked inspector. Exit 1, first bit 264, five changes.
+
+Repeated the [stage 32 commands](#local-checks-after-stage-32). GCC
+15.1.0 Release with the adapter passed 52/52 before the test repair.
+Rebuilt and repeated 51/51 excluding the unaffected consumer install.
+Clang 23.1.8 i686 Release and x86-64 Debug with ASan and UBSan passed
+9/9 each with `record_editor` added to the filter. All twelve vector
+scripts passed. Regenerated edit, sizing and extension includes matched
+those three builds. Rechecked 184 TDL ID cuts and 972 body cuts.
+Host runner regressions, version check and Doxygen 1.13.2 passed.
+
+The [distribution trials](../../tests/test_distribution.py) passed
+148 members per archive, rejection cases, 97 relative and 17 same-page
+links. All 20 unpacked host examples and the isolated PlatformIO native
+client ran. Used `pio` 6.1.19 on PATH and IDF 6.1.1 Python for packing
+only. The test repair and reports are outside the package inventories.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `dc02a45cab38ab1fef5220eb777b26e6514a44dafc97145b28f56908596b1892` |
+| PlatformIO Core 6.1.19 | `87414be3a8eb6a2181277a56e46495f9012b822a477daf51d3f64fbb5b957e24` |
+| ESP-IDF component manager 3.1.3 | `335fd9a0d103c4f0c7f3490ad91aa8023f782bdada0a1507e58dfae56ca43482` |
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_edit.cpp", "sha256": "66bd2d55b87df23547d9bd1cd8220006fb15cb648daf1c62579292a4a4fb47c5"}
+}
+~~~
+
+### Historical results through stage 32
 
 ### Record sizing acceptance, phase d, 2026-12-30
 
@@ -5013,6 +5134,78 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Record edit review, phase b
+
+Two independent read-only reviews ran in parallel on `450e5f36` and
+the integrated changes since `c953ab3b`. Neither found an editor
+regression. Reread the [full prompt](../prompts/67_final-independent-audit.md)
+against the changes. The observer repair below followed these reviews.
+
+- **Sources and requirements.** Independent bit placement with binary32,
+  dates and exact fractions reproduced the [edit inputs](#edit-inputs-and-limits),
+  including the second location, rounding error and shifted marker.
+  Rechecked the locators, both producer worksheets, all six rows,
+  the stage 4 digest and the [editor tests](../../tests/test_edit.cpp).
+  Grants apply to one occurrence. Rejection preserves the previous
+  result and destination, including on cancellation and short output.
+- **Implementation and callers.** Recompiled both independent clients
+  against the unpacked core. Starting with `location`, append bytes
+  `5a b3 09 ca ef`. For codes 0–2047 use 278 plus the code modulo 43
+  meaningful bits. Check all 40 bytes and the public bridge decode.
+  Numeric 2047 failed. Explicit `NotUsed` succeeded. All 278 shorter
+  inputs, 11 other edition values including unspecified and two scratch
+  aliases failed. Direct export preserved the edition and every byte.
+- **Link boundary.** Confirmed the reviewer's size limitation with GCC
+  `-Wl,-Map,client.map`. A standalone `exportOriginal` call selects
+  RecordEditor and therefore Descriptor, selector and scalar code from
+  this static archive. It needs no definition or semantic validation.
+  Omitting RecordEditor or Descriptor broke both links. The edit client
+  also selected Bridge33. Neither pulled a physical mapper or driver.
+  The ordinary bridge, snapshot and raw clients omitted RecordEditor.
+  Repeated the [sizing and substitution sweeps](#record-sizing-review-phase-b),
+  including 10,624 prefix calls, 49 source replacements, 49,152 offset
+  windows and 102,336 refusals. Removing Bridge33 or RecordStorage broke
+  the sizing link. Removing Voltage30 broke the extension link. No
+  copied parser or duplicate production table found on these paths.
+
+#### Observer retest after stage 33
+
+Clang 23.1.8 failed both fixed DS24B33 builds at
+[test_bench_observation.cpp](../../tests/test_bench_observation.cpp).
+Reproduced with `-fsyntax-only` and the [strict flags](prompt_78.md#focused-checks)
+on both cases and profiles. Only DS24B33 compared an enumerator with
+itself after macro expansion. The test now compares the simulated and
+configured profiles directly. All four passed with unchanged flags and the
+same checks for no activity on mismatches. Refreshed [78's local
+reference](prompt_78.md#fixed-profiles-under-clang) and rebuilt the scope.
+No firmware, accepted physical evidence or frozen build changed.
+
+With the reviewed adapter and `-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON`,
+GCC and Clang Release each passed 18/18 including five link checks.
+Use `ctest --test-dir B --no-tests=error --output-on-failure -R '^teds_(region|bench_.*|onewire_.*|hil)$'`.
+Repeated the [offline sizing and extension replay](#offline-observer-after-stage-32)
+on GCC without and Clang with optimization. The counts matched the
+[previous run](#record-sizing-acceptance-phase-d-2026-12-30).
+
+For each of the 14 edit images, retain all bytes, zero extend to 124
+or 496 bytes and rebuild page sums. Test both simulated sensors. For
+single bridges update the stage 15 reference after editing to 613,
+0.002000050 V/V or AZC respectively. Each of the three builds gave
+56 raw matches in case 64 and 24 single-bridge matches in case 62.
+All 32 multi-section cases withheld a handoff. All 112 last-page
+corruptions and 448 simulated owner failures withheld frames.
+
+Rechecked all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+licenses. Relative to the pins, AT21CS11 `beb82c64` differs in AT21CS.h,
+Bus.h and BringupCli.h. TMP1x2 `04c73cdd` matches. TMP11x `49b8fb55`
+and OneWireEEPROM `e7cdbd79` differ on every listed path. The latter
+specifies the type at line 566 but remains unqualified. All 65 files
+of the reviewed export matched `3085b322`. Its host tests passed 33/33.
+The five [reader](prompt_40.md#target-builds) and eight [observer](prompt_78.md#fixed-observation-builds)
+ESP logs still show the deduction failure at `Transport.cpp:566`.
+Keep 40 and 78 blocked. No 79 maintenance path, 80 freeze or manual
+campaign. Repeat 67 on the freeze and revisit after 66.
+
 ### Record sizing review, phase d
 
 Two fresh independent read-only reviews ran in parallel on
@@ -7193,10 +7386,13 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local review on any new delivery, reviewed pin or changed
-evidence. Rebuild the [accepted scope](#accepted-record-sizing-scope)
-and handoffs from the producers. Repeat the [four local checks](#record-sizing-acceptance-phase-d-2026-12-30)
-and [offline observer replay](#offline-observer-after-stage-32).
+After wrapper checks and synchronization, review the integrated diff
+in phase c, including the observer test repair and the revised stage 78
+digest. Rebuild the [proposed scope](#scope-after-stage-33) and handoffs
+from the producers. Repeat the [four local checks](#local-checks-after-stage-33)
+and [observer retest](#observer-retest-after-stage-33). Require clean
+acceptance on committed changes in phase d. Repeat the local review on
+any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
@@ -7237,11 +7433,10 @@ Recheck affected consumers in producer order. Use
   [2024 framing and topology inputs](../prompts/77_common-2024-topology.md)
   and an accepted envelope from 45.
   Repeat 18 and 32 on changed sensor inputs. Recheck oversized calibration
-  sizing after 22 verifies pairings. For [33](../prompts/33_lossless-record-editor.md)
-  freeze independent before and after images and authorized bit masks
-  for a paired bridge branch from 32. Include retained raw fields,
-  repeated tags, nonzero padding and refusals for shifts or dependent
-  field failures. Revisit 30 and 34 with their required inputs.
+  sizing after 22 verifies pairings. Retain the [stage 33 edit pairs](inputs/record-edit-v1.md)
+  and authorized ranges. For 41 verify the logical grant against owner
+  policy and the physical diff separately. Revisit 30 and 34 with
+  their required inputs.
   For [production extensions](prompt_31.md#next-action) require the
   permitted definition, authority, assignment, revision, association
   and independent branch images. Recheck user tails and opaque stops

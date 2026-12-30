@@ -462,8 +462,8 @@ int main(int argc, char** argv) {
         for (bool big : {false, true}) {
 #if !defined(TEDS_BENCH_HOST_MATRIX)
             const auto selected = TEDS_BENCH_CASE == 62 ? Setup::SeparateLineBridge : Setup::ConstantCurrent;
-            const bool large = ow::ProfileId::TEDS_BENCH_PROFILE == ow::ProfileId::Ds24b33;
-            if (setup != selected || big != large) {
+            const auto profile = big ? ow::ProfileId::Ds24b33 : ow::ProfileId::Ds2431A2Plus;
+            if (setup != selected || profile != ow::ProfileId::TEDS_BENCH_PROFILE) {
                 Fixture f(setup, big, Fault::None);
                 const auto out = f.run();
                 CHECK(out.status == ReadStatus::UnsupportedProfile && !out.raw && !f.frame.size);

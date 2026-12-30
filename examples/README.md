@@ -399,6 +399,40 @@ from address zero. The first two checksum bytes are `C4` and `39`.
 The other 14 pages are all zero. On read the tail belongs to user data.
 Preserve it when exporting a capture.
 
+### Check a bridge location change
+
+The [offline edit worksheet](https://github.com/janhavelka/TEDS/blob/main/docs/reports/inputs/record-edit-v1.md)
+uses a shorter, 278-bit full bridge for `location`. The owner grants
+the [internal editor](https://github.com/janhavelka/TEDS/blob/main/docs/architecture.md#lossless-record-editing)
+permission to change the 11-bit location from 0 to 613. Only bits
+264 through 274 may change. The last two bytes go from `00 b8` to
+`65 ba`. The closure and the two high padding bits stay intact.
+
+After building the [offline inspector](#offline-inspector), run this
+Python example from the root of a source checkout.
+
+~~~python
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+fixture = json.loads(Path("tests/fixtures/record-edit-v1.json").read_bytes())
+row = next(r for r in fixture["edits"] if r["name"] == "location")
+with TemporaryDirectory(dir="build-tools") as folder:
+    before, after = Path(folder) / "before.bin", Path(folder) / "after.bin"
+    before.write_bytes(bytes.fromhex(row["before"]))
+    after.write_bytes(bytes.fromhex(row["after"]))
+    result = subprocess.run(["build-tools/teds_inspect", "diff",
+                             "--source", before, "--other", after])
+    print("Exit", result.returncode)
+~~~
+
+Expect exit 1, `firstDifferenceBit` 264, `changedBits` 5 and
+`unpairedBytes` 0. A raw diff cannot verify a grant or detect a field
+moving across identical bits. The editor decodes the complete candidate
+and checks each field position before returning it.
+
 ## Bounded firmware inspection
 
 The direct input borrows ten logical bytes. The simulated source also

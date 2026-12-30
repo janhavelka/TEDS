@@ -519,6 +519,14 @@ passed all nine clean checks at `46ab25cb`, including 63 Release tests.
 All six bridge handoffs, seven edit pairs and six probes matched.
 Stage 67 remains open. Remote CI is deferred to promptset end.
 
+On 2026-12-30 [stage 67 phase b](../reports/prompt_67.md#record-edit-audit-phase-b-2026-12-30)
+at `450e5f36` added stage 33 to the local review. All four checks
+passed. The 45 subjects reuse 320 handoffs and exclude 34 stages.
+Fixed a Clang diagnostic in the [stage 78 host test](../reports/prompt_78.md#fixed-profiles-under-clang)
+and refreshed its local digest. Keep 40 and 78 blocked on the ESP
+provider failure. Integrated review and clean acceptance remain pending.
+Remote CI is deferred to promptset end. Release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -799,6 +807,12 @@ IEEE 1451.4-2004 sizing locators, including 6.2.2 p. 16 and 6.3.1
 p. 18. Reproduced all 12 sizing records and the three-sensor chain.
 All 65 driver files matched `3085b322`. No change to permissions,
 fixture scope or driver pin.
+
+On 2026-12-30 at `450e5f36` the [edit audit](../reports/prompt_67.md#edit-inputs-and-limits)
+verified internal access to all 14 available base publications.
+Rechecked IEEE 1451.4-2004 clauses 5.1.1, 6.5, 7.2–7.4 and Annex A.
+Reproduced the seven edit pairs and six probes. All 65 files of the
+driver export matched `3085b322`. Rights and fixture scope are unchanged.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
