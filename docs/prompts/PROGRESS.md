@@ -935,7 +935,7 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 | bench-multi | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Documented multi-node topology |
 | bench-records | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Original campaign logs and captures |
 | bridge-editors | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Two independent bridge editors |
-| draft-records | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Exact draft revision and known answers |
+| draft-records | YES | YES | YES | YES | Exact draft revision and known answers for draft 0.9 raw Basic only. [Original worksheet v1](../../tests/fixtures/draft-records-v1.json) and [Annex I locators, rights and independent reproduction](../reports/inputs/draft-records-v1.md) at `5e4b926e` on 2026-12-30. Six pairs in both directions with 64-one preamble and 2004 controls. Redistribution covers original inputs only. Beta, register mapping and [all draft template IDs](../reports/inputs/draft-records-v1.md#teds-q014) remain open. |
 | driver-multi | UNKNOWN | UNKNOWN | UNKNOWN | — | Multi-region support |
 | driver-register | UNKNOWN | UNKNOWN | UNKNOWN | — | DS2430A register and lock status |
 | driver-write | UNKNOWN | UNKNOWN | UNKNOWN | — | Powered verified writes |
