@@ -4,12 +4,64 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | ceca4386cebfd2bf3b0e6a98c3452de02833d742 |
+| Revision | 7c4f9b5d0a0659c5678020a8a485153d2cddd99e |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Register replay, phase c, 2026-12-30
+
+**Both minimum checks passed at `7c4f9b5d`.** The wrapper verified main
+equal to origin/main. The title and five paths match request
+`20261230-052204`. Native receipt `20261230-053514-native-54748` passed
+8/8 checks including 64 Release tests on the edits over `ceca4386`.
+Clean acceptance of the reviewed changes remains pending.
+
+Rechecked all 13 subject prompts, the [five producer reports](#scope-and-inputs),
+six portion digests and four clean producer receipts. The refreshed
+scope passed `check_audit` with the same eight exclusions and no template
+rows. Rechecked the 16 comparison paths, four licenses, local upstream
+differences and 65 provider files at `3085b322`. All five ESP logs still
+show the [stage 40 failure](#remaining-evidence). No target build here.
+
+Reopened IEEE 1451.4-2004 with PyMuPDF 1.27.2.2 at the [phase b
+locators](#scope-and-inputs). Table 4 is on p. 19. Informative Annex E
+starts on p. 324. Corrections remain unverified. Checked both publisher
+digests and four image digests against the [input worksheet](inputs/ds2430a-v1.md).
+Kept A's raw FC and B's reader flag 1 distinct. Both 39-byte images and
+rebuilt pages matched. Both crossed pairs and 640 single-bit changes
+failed as expected. Only eight of 263,169 status pairs published outputs.
+
+Repeated the [phase b checks](#focused-results) in fresh builds with
+the same versions and filters.
+
+- **storage-contract PASS.** Provider 8/8, reader 17/17, region 4/4,
+  i686 6/6 and ASan/UBSan 6/6. Both simulated devices preserved the
+  prior capture on late cancellation. All eight [fault injections](#register-replay-reviews-phase-b-2026-12-30)
+  failed at the expected assertions. The register guide and 414 bridge
+  worksheet combinations, limits and invalid cases passed.
+- **raw-inspector PASS.** The isolated command suite, 71 file cases
+  and 27 draft refusals passed. Another 40 commands checked both
+  independent observations using the procedure below.
+- **Isolation PASS.** Verified 148 host members and built the inspector
+  without the six adapter files. Checked 26 headers in the core install
+  and 28 in each adapter install. Five clients passed, including 220
+  owner failures.
+  Ninja dependencies and linked symbols confirmed the phase b provider
+  boundaries. Doxygen 1.13.2, host runner and version checks passed.
+
+For each observation, use the worksheet's logical image and two
+synthetic dumps. Pad the image with zeros to four or sixteen 31-byte
+blocks and prefix each block with its additive inverse modulo 256.
+Run the [inspector](../../examples/README.md#offline-inspector) with
+`--synthetic`, explicit layout and 2004 edition. At 64, 73 and 74 bits
+all three files agreed on Basic only, truncation at bit 66 and ID 25
+respectively. At 312 bits each left 238 bits uninspected. Each refused
+one bit beyond its own capacity and exported the complete original.
+Changing only the last byte of each dump to 01 blocked even the 64-bit
+view at physical bit 768 or 3840. These files supply no device evidence.
 
 ### Register replay, phase b, 2026-12-30
 
@@ -555,6 +607,17 @@ describe the independent page construction.
 
 ## Review
 
+### Register replay reviews, phase c, 2026-12-30
+
+Two fresh read-only reviewers worked in parallel on `ceca4386..7c4f9b5d`.
+The source reviewer independently derived the combined checksum,
+capacities, prefix stops and damage offsets. The caller reviewer traced
+the register mapper, file views, owner cleanup and publication, checked
+the negative tests and inspected link lines and symbols. Neither found
+a defect. Rechecked the diff against [44](../prompts/44_audit-storage.md)
+and reproduced both sets of results. No code change or producer
+invalidation was needed.
+
 ### Register replay reviews, phase b, 2026-12-30
 
 Two concurrent independent reviewers checked the source evidence and
@@ -697,9 +760,10 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-The wrapper owns the checked commit and sync. Review the committed
-replay and all five subjects independently in phase c. Repeat the
-focused checks before clean acceptance. Remote CI remains deferred.
+After the wrapper commits and syncs this review, verify clean acceptance
+on that exact revision in phase d. Refresh the five report references
+and both check digests before recording the accepted scope. Keep 67 open
+and remote CI deferred until promptset end.
 
 ### Earlier handoff
 
