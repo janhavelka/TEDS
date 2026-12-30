@@ -692,6 +692,30 @@ and checks the 32-bit code at 21. The first slice passes with 15259.
 The second returns `ChecksumMismatch` at 21 with 15260. Neither result
 establishes where the slice belongs on a device.
 
+### Draft 0.9 Basic from a logical file
+
+Use the historical reader only when the producer identifies both the
+revision and the framing. This synthetic file starts with eight FF bytes.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/draft.bin').open('xb').write(bytes.fromhex('FFFFFFFFFFFFFFFF 073BB7DAACB3A291'))"
+./build-tools/teds_inspect inspect --source build-tools/draft.bin --layout logical --draft 0.9 --framing preamble --synthetic
+```
+
+Expect exit 0, `stop` equal to `DraftBasic`, 128 consumed bits, raw
+manufacturer 2823 and serial 19088743. Selecting `--edition Ieee1451_4_2004`
+in place of both historical options stops at bit 14 with code 16383
+and exits 4. Neither selection retries the other.
+
+Use `--framing slice` when Basic starts at bit zero. This consumes
+64 bits even when the file begins with ones. With either framing,
+JSON includes `draft` and `framing` and omits `edition`. Integrity stays
+`Unchecked`. Selected bits beyond Basic remain opaque and give
+`unsupportedContent` true with exit 4. No draft template or register
+layout is interpreted. A bad preamble gives `Malformed` at bit zero.
+The `beta` label returns `UnsupportedFormat` with exit 4. Unknown labels,
+missing framing and conflicting selections give exit 2.
+
 ### Keeping the original
 
 With your own complete simple-page dump, choose a fresh backup name.
@@ -708,13 +732,15 @@ processing. Windows arguments must contain well-formed UTF-16. Use ordinary
 drive paths on MinGW. Extended drive paths and stream names are rejected.
 The source name and size select no format.
 
-- `inspect` requires an explicit layout and an exact
-  [Edition](../include/TEDS/Image.h) name. Only `Ieee1451_4_2004` enables
-  inspection. Other publication tags return `UnsupportedEdition`.
+- `inspect` requires an explicit layout and either an exact
+  [Edition](../include/TEDS/Image.h) name or the two
+  [historical options](#draft-09-basic-from-a-logical-file) for logical
+  files. Only `Ieee1451_4_2004` enables published prefix inspection.
+  Other publication tags return `UnsupportedEdition`.
   `logical` uses the file directly. `paged` declares the complete simple
   page dump from address zero and checks every page before inspection.
   `opaque` refuses interpretation, including for unknown wrappers.
-  No named container, draft or common-function reader is enabled.
+  No named container or common-function reader is enabled.
 - Optional `--bits N` selects the first N logical bits in decimal, including
   zero. Omit it for all payload bits. It cannot exceed capacity or apply
   to `opaque`. Use `--synthetic` for a constructed example. Its absence
@@ -740,10 +766,10 @@ fields are unavailable. All offsets and indices start at zero.
 
 | Exit | Meaning |
 | ---: | --- |
-| 0 | Supported raw prefix with no remaining selected bits, equal files, successful export or help |
+| 0 | Supported raw prefix or draft Basic with no remaining selected bits, equal files, successful export or help |
 | 1 | Different files |
 | 2 | Invalid argument, path, size or bit limit, or existing destination |
-| 3 | Truncated field or physical page |
+| 3 | Truncated field or physical page, or malformed draft preamble |
 | 4 | Unsupported edition, format, edit or content |
 | 5 | Page checksum mismatch |
 | 6 | Transfer, staging, resource or internal failure |
@@ -753,7 +779,7 @@ use physical bits and page indices at `mapping`. A limit beyond the
 selected capacity returns `Truncated` without coordinates and exit 2.
 The parser rejects counts above 8,388,608 before opening the file.
 
-The inspector uses [RecordProjection](../include/TEDS/Projection.h)
+Published inspection uses [RecordProjection](../include/TEDS/Projection.h)
 for the mapped extent, inspected range and availability of raw Basic
 bytes. The same prefix call supplies the individual codes and stop.
 On prefix success `status` is `Ok` and `partial` is true. Read `raw`,

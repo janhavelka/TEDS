@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+The [offline inspector](examples/README.md#draft-09-basic-from-a-logical-file)
+now accepts `--draft 0.9` with explicit `--framing preamble` or
+`--framing slice` for logical files. It leaves all bits after Basic opaque.
+
 Added [draft 0.9 raw Basic](https://github.com/janhavelka/TEDS/blob/main/docs/reader-api.md#draft-09-basic)
 inspection and encoding for a known slice or a logical image starting
 with 64 ones. The caller supplies the revision and framing. Published

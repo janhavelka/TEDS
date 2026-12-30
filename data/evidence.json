@@ -9984,7 +9984,7 @@
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "70c0fbb19eb3bf85a80efba5ae15be293d0201352532d00b0981362d5d19c805"
+      "review_sha256": "42422e449cd5ccba8cd860bc4f6ce4841e1fae1edae96c840b8c206e377ee1b4"
     },
     {
       "edition": "project",

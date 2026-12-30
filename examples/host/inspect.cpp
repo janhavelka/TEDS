@@ -26,9 +26,11 @@ enum Exit { success = 0, different = 1, invalid = 2, incomplete = 3,
 constexpr char usage[] =
     "teds_inspect inspect --source FILE --layout logical|paged|opaque --edition TAG"
     " [--bits N] [--synthetic]\n"
+    "teds_inspect inspect --source FILE --layout logical --draft 0.9 --framing preamble|slice"
+    " [--bits N] [--synthetic]\n"
     "teds_inspect diff --source FILE --other FILE\n"
     "teds_inspect export --source FILE --output NEW_FILE\n"
-    "Only Ieee1451_4_2004 enables raw prefix inspection. No record validation.\n"
+    "Ieee1451_4_2004 reads a raw prefix. Draft 0.9 reads raw Basic only. No record validation.\n"
     "Diff and export use all original bytes. Maximum 1048576 bytes per file.\n";
 
 struct Tag {
@@ -53,6 +55,8 @@ struct Options {
     std::string command, source, other, output, layout;
     Selection selection{};
     const Tag* tag{};
+    DraftRevision draft{DraftRevision::None};
+    DraftFraming framing{DraftFraming::Unspecified};
     bool synthetic{};
 };
 
@@ -99,6 +103,14 @@ bool parse(int argc, Arg const* argv, Options& o) {
                 if (value == tag.label) o.tag = &tag;
             if (!o.tag) return false;
             o.selection.edition = o.tag->edition;
+        } else if (inspect && key == "--draft" && o.draft == DraftRevision::None) {
+            if (value == "0.9") o.draft = DraftRevision::Draft0_9;
+            else if (value == "beta") o.draft = DraftRevision::Beta;
+            else return false;
+        } else if (inspect && key == "--framing" && o.framing == DraftFraming::Unspecified) {
+            if (value == "preamble") o.framing = DraftFraming::WithPreamble;
+            else if (value == "slice") o.framing = DraftFraming::BasicSlice;
+            else return false;
         } else if (inspect && key == "--bits" && !o.selection.validBits) {
             std::size_t bits{};
             const auto end = value.data() + value.size();
@@ -109,6 +121,9 @@ bool parse(int argc, Arg const* argv, Options& o) {
         } else return false;
     }
     if (o.source.empty()) return false;
+    if (o.draft != DraftRevision::None || o.framing != DraftFraming::Unspecified)
+        return !o.tag && o.selection.layout == Layout::Logical &&
+               o.draft != DraftRevision::None && o.framing != DraftFraming::Unspecified;
     if (inspect) return o.tag && !o.layout.empty() &&
                         !(o.selection.layout == Layout::Opaque && o.selection.validBits);
     return !o.other.empty() || !o.output.empty();
@@ -173,6 +188,7 @@ Exit diagnostic(CodecResult result, const char* stage) {
     case Status::UnsupportedEdition: return finish("UnsupportedEdition", unsupported);
     case Status::UnsupportedFormat: return finish("UnsupportedFormat", unsupported);
     case Status::ChecksumMismatch: return finish("ChecksumMismatch", integrityError);
+    case Status::Malformed: return finish("Malformed", incomplete);
     case Status::Truncated:
         // Mapping rejects excessive caller limits without a field/page location.
         return finish("Truncated", result.bitOffset == CodecResult::absent ? invalid : incomplete);
@@ -188,6 +204,35 @@ const char* stopName(PrefixStop stop) {
     case PrefixStop::StandardTemplate: return "StandardTemplate";
     default: return "Uninspected";
     }
+}
+
+template<class Raw>
+void identityFields(const Raw& basic) {
+    std::cout << ",\"modelNumber\":" << basic.modelNumber
+              << ",\"versionLetterCode\":" << unsigned(basic.versionLetterCode)
+              << ",\"versionNumber\":" << unsigned(basic.versionNumber)
+              << ",\"serialNumber\":" << basic.serialNumber;
+}
+
+Exit inspectDraft(const RawFile& file, DraftRevision revision, DraftFraming framing) {
+    // The caller supplies logical bytes directly. No published mapping applies.
+    const auto bytes = file.original();
+    const auto capacity = bytes.size * 8u;
+    const auto bits = file.selection().validBits.value_or(capacity);
+    std::cout << ",\"integrity\":\"Unchecked\",\"capacityBits\":" << capacity;
+    if (bits > capacity) return diagnostic({Status::Truncated}, "mapping");
+    std::cout << ",\"validBits\":" << bits;
+    DraftBasicInspection basic{};
+    const auto result = inspectDraftBasic(revision, framing, {bytes, bits}, basic);
+    if (result.status != Status::Ok) return diagnostic(result, "draft-basic");
+
+    const bool unknown = basic.remainder == Status::UnsupportedContent;
+    std::cout << ",\"partial\":true,\"stop\":\"DraftBasic\",\"consumedBits\":" << basic.consumedBits
+              << ",\"uninspectedBits\":" << bits - basic.consumedBits
+              << ",\"raw\":{\"manufacturerId\":" << basic.raw.manufacturerId;
+    identityFields(basic.raw);
+    std::cout << "},\"unsupportedContent\":" << unknown;
+    return finish("Ok", unknown ? unsupported : success);
 }
 
 Exit inspect(const RawFile& file) {
@@ -235,11 +280,7 @@ Exit inspect(const RawFile& file) {
               << "\",\"consumedBits\":" << view->inspectedBits
               << ",\"uninspectedBits\":" << remaining
               << ",\"raw\":{\"manufacturerId\":" << basic.manufacturerId;
-    if (view->rawIdentity.size)
-        std::cout << ",\"modelNumber\":" << basic.modelNumber
-                  << ",\"versionLetterCode\":" << unsigned(basic.versionLetterCode)
-                  << ",\"versionNumber\":" << unsigned(basic.versionNumber)
-                  << ",\"serialNumber\":" << basic.serialNumber;
+    if (view->rawIdentity.size) identityFields(basic);
     if (prefix.stop == PrefixStop::OtherSelector || prefix.stop == PrefixStop::StandardTemplate)
         std::cout << ",\"selector\":" << unsigned(prefix.selector);
     if (prefix.stop == PrefixStop::StandardTemplate)
@@ -267,9 +308,15 @@ Exit run(int argc, Arg const* argv) {
     }
     std::cout << ",\"command\":\"" << options.command << '"';
     pathField("source", options.source);
-    if (options.tag) {
-        std::cout << ",\"edition\":\"" << options.tag->label << "\",\"layout\":\""
-                  << options.layout << "\",\"synthetic\":" << options.synthetic;
+    if (options.command == "inspect") {
+        if (options.tag) {
+            std::cout << ",\"edition\":\"" << options.tag->label << '"';
+        } else {
+            const auto draft = options.draft == DraftRevision::Draft0_9 ? "0.9" : "beta";
+            const auto framing = options.framing == DraftFraming::WithPreamble ? "preamble" : "slice";
+            std::cout << ",\"draft\":\"" << draft << "\",\"framing\":\"" << framing << '"';
+        }
+        std::cout << ",\"layout\":\"" << options.layout << "\",\"synthetic\":" << options.synthetic;
         if (options.selection.validBits)
             std::cout << ",\"requestedBits\":" << *options.selection.validBits;
     }
@@ -277,6 +324,8 @@ Exit run(int argc, Arg const* argv) {
     const auto read = source.read(fs::u8path(options.source), maxBytes, options.selection);
     if (read != FileStatus::Ok) return fileError(read);
     std::cout << ",\"sourceBytes\":" << source.original().size;
+    if (options.draft != DraftRevision::None)
+        return inspectDraft(source, options.draft, options.framing);
     if (options.command == "inspect") return inspect(source);
     if (options.command == "diff") {
         pathField("other", options.other);

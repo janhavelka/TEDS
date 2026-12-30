@@ -139,6 +139,12 @@ directly. The host bench tests share it through `teds_bench_bus`.
 
 ## Host files
 
+[teds_draft_inspector](test_draft_inspector.py) reads the independent
+[draft worksheet](fixtures/draft-records-v1.json). Both framings use
+the same six field sets. Compare each file under explicit 2004 selection
+and check the 29 suffixes, one-bit tails, exact export and rejection of
+conflicting labels. The historical branch reads only logical files.
+
 [teds_inspector](test_inspector.py) runs the executable with a temporary
 directory under the build tree. It reuses the literals below for direct
 comparison with `workedRoutes` and `teds_raw_file`. The ID 255 case

@@ -4,12 +4,77 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | 86eb037b038de4125e7057809b6f95413e5a64b7 |
+| Revision | 66bdcce5a73b4ae2acc4ddee19f9265bddd0a327 |
 | Outputs | `audit-storage` |
-| Checks | FAIL |
+| Checks | NOT RUN |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Draft CLI, phase b, 2026-12-30
+
+**The inspector now accepts explicit draft 0.9 selection.** The
+[retest](#draft-cli-review-phase-b-2026-12-30) covers the working
+changes over `66bdcce5`. The full storage audit has yet to run on
+these changes. The wrapper synchronized the previous
+three paths from request `20261230-085204`. Receipt
+`20261230-085802-docs-64152` passed 7/7 over `86eb037b` and predates
+this fix. No new acceptance, hardware or remote CI result.
+
+The [inspector](../../examples/host/inspect.cpp) takes `--draft 0.9`
+and `--framing preamble` or `--framing slice` on logical files only
+(D050, D074, D113). It passes the original bytes and selected bit
+limit to inspectDraftBasic once. It uses no register mapper or
+published edition on that path. The [example and exits](../../examples/README.md#draft-09-basic-from-a-logical-file)
+document the JSON fields and rejection of conflicting selections.
+
+The local proof covers the new command suite. The refreshed
+[host-inspector digest](../../data/evidence.json) covers the existing
+2004 prefix regression only. Validated 416 register entries and rechecked
+the seven producer portion digests from the [file replay](#scope-of-this-replay).
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_draft_inspector.py", "sha256": "0b428b44d6ab0899ef6a7d0b821b18ebf5bc1fdab80ba72acd406932246748fc"}
+}
+~~~
+
+Reopened the IEEE 1451.4-2004 base edition with PyMuPDF 1.27.2.2
+and checked the [storage locators](#scope-and-inputs), 7.2.6 Table 5
+and informative Annex I p. 378. Corrections remain unverified.
+Python 3.12.10 reproduced the [independent worksheet](inputs/draft-records-v1.md#independent-reproduction)
+before the change. Both framings matched all six raw tuples and
+left all 29 suffixes opaque. The published reader retained the
+14-bit preamble stop and 74-bit ID stop. Both one-bit tails gave
+exit 4. Exact export retained the full suffix after limited inspection.
+Beta remained unsupported. A damaged preamble returned Malformed
+at bit zero without fields.
+
+Using the [earlier flags and tools](#focused-host-checks) with tests
+enabled and the adapter disabled, ran the following in a fresh build.
+
+~~~powershell
+cmake --build $out --target teds_inspect teds_draft_tests teds_register_tests teds_port_tests --parallel 4
+ctest --test-dir $out -R '^teds_(draft_inspector|inspector|draft_basic|application_register|port_snapshot)$' --output-on-failure --no-tests=error
+~~~
+
+All five passed after the [JSON fix](#draft-cli-review-phase-b-2026-12-30).
+Copied the 144 files outside adapters from the library.json export
+list. Built teds_inspect alone from that copy with tests off. Both
+Python command suites and the documented example passed. On the
+asymmetric pair, ran every shorter limit (0–63 for slice, 0–127 for
+preamble). All 192 returned exit 3 without raw fields. The preamble
+truncated at zero without an index. Other offsets matched field starts
+0/12/28/33/39 plus the selected origin, with indices 0–4.
+
+Ninja and `nm -C --defined-only` showed one core archive and one
+definition of each reader in the inspector. The draft encoder shares
+the reader's archive member. The CLI exposes no encode operation.
+Linked tests/selection.cpp and examples/consumer/src/main.cpp
+separately against the isolated archive with the same warning flags,
+C++17, `-O2 -DNDEBUG`, EXPECTED_VERSION from library.json and
+`-Wl,-Map=client.map`. Both ran and their maps and symbols excluded
+DraftBasic. All three executables excluded driver and adapter symbols.
 
 ### Draft file replay, phase b, 2026-12-30
 
@@ -23,14 +88,6 @@ The wrapper synchronized the three stage 73 documents from request
 `20261230-083641` at this commit. Its parent `fc2e570c` has the
 [stage 73 acceptance](prompt_73.md#phase-d-acceptance-2026-12-30)
 receipt. No new acceptance or remote CI result is claimed.
-
-The local portion covers the draft Basic test only.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_draft_basic.cpp", "sha256": "0982df998d778337fecf49d59e004c15f84d700f16f040068f49cc646fd182b4"}
-}
-~~~
 
 #### Scope of this replay
 
@@ -751,6 +808,22 @@ describe the independent page construction.
 
 ## Review
 
+### Draft CLI review, phase b, 2026-12-30
+
+The initial focused run failed both CLI tests and the port comparison.
+The shared JSON writer streamed the byte-sized version number as a
+character. Reproduced on the asymmetric input, restored the unsigned
+conversion and reran all five tests successfully.
+
+Two fresh reviewers worked concurrently and read-only on the corrected
+diff over `66bdcce5`. The source reviewer checked the edition, both
+grids, six pairs, 29 suffixes and 24 boundary probes. The caller
+reviewer checked the parser, JSON, packaging and link boundaries and
+ran 204 probes. Neither found a material defect. Repeated the 192
+short limits and inspected the link evidence. The [stage 43 raw
+suite](prompt_43.md) remains unchanged. This checkpoint adds separate
+draft coverage and leaves the adapter and core unchanged.
+
 ### Draft file review, phase b, 2026-12-30
 
 Two fresh read-only reviewers worked in parallel at `86eb037b`.
@@ -933,10 +1006,8 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Continue phase b with the [CLI finding](#draft-file-review-phase-b-2026-12-30).
-Exercise explicit draft revision and framing on logical files, malformed
-and short inputs, conflicting selections and exact export. Repeat the
-published controls and verify link isolation for ordinary clients.
+Continue phase b after checking the wrapper receipt for the draft CLI.
+Repeat both inspector suites on the committed changes.
 Rerun the fake owner, both driver simulations, register fixtures and
 failure campaigns before refreshing the audit scope. Keep the
 [local subset audit](prompt_67.md) open. Remote CI is deferred.
@@ -958,7 +1029,7 @@ failure cases and the common replay.
 | --- | --- |
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
-| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The CLI selector remains open. Keep beta, unlocked-register mapping and draft bodies excluded. |
+| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The logical CLI passed on the working changes. Keep beta, unlocked-register mapping and draft bodies excluded. |
 | 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
 | 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `b7162e94`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
