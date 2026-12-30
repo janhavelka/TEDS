@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -579,6 +579,13 @@ remains 46 subjects, 33 exclusions and 320 handoffs. Keep 67 partial
 pending clean acceptance of the committed changes. Remote CI remains
 deferred to promptset end.
 
+On 2026-12-30 [stage 67 acceptance](../reports/prompt_67.md#saved-register-acceptance-phase-d-2026-12-30)
+at `9c333043` passed all nine clean checks, 64 Release tests and four
+local audit checks. The audit covered 46 subjects, 33 exclusions and
+320 handoffs. The saved register result is offline only.
+Keep 40 and 78 blocked on ESP builds. Remote CI remains deferred to
+promptset end. Physical, editor and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -891,6 +898,13 @@ status rules, two manual hashes, four image hashes and driver export.
 Use authorized local copies of the [two manuals](../reports/inputs/ds2430a-v1.md#sources-and-rights)
 for internal comparison only. No permission for automated collection
 from the publisher site or redistribution is recorded.
+
+On 2026-12-30 at `9c333043` the [acceptance review](../reports/prompt_67.md#saved-register-review-phase-d)
+reverified internal access to 14 base publications with PyMuPDF
+1.27.2.2, including IEEE 1451.4-2004, 5.1.2, 6.2.2, 9.2.7 and Annex E.
+Rechecked the DS2430A Rev 3/26 status rules. Both manual and all four
+image digests matched. Raw FC and reader flag 1 remain distinct.
+All 65 provider files matched `3085b322`. Rights and scope are unchanged.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
