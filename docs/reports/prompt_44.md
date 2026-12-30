@@ -4,12 +4,91 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | 66bdcce5a73b4ae2acc4ddee19f9265bddd0a327 |
+| Revision | 121f0397b7b1b29da796d2e7a47c54d7e79a5ae1 |
 | Outputs | `audit-storage` |
-| Checks | NOT RUN |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Integrated storage replay, phase b, 2026-12-30
+
+**Both local audit checks passed at `121f0397`.** The committed draft CLI
+and the published reader kept their separate interpretations. The fake
+owner and the simulated DS2431 A2+ and original DS24B33 preserved the
+prior capture on late cancellation. Independent review of the full
+change and clean acceptance remain pending.
+
+The wrapper synchronized the title and 11 paths from request
+`20261230-090342`. Native receipt `20261230-091135-native-28744` passed
+8/8 checks including 66 tests on the edits over `66bdcce5`. The results
+below come from fresh focused builds on the committed revision.
+
+The local reference retains the new draft command suite.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_draft_inspector.py", "sha256": "0b428b44d6ab0899ef6a7d0b821b18ebf5bc1fdab80ba72acd406932246748fc"}
+}
+~~~
+
+#### Current subjects and inputs
+
+The proposed audit scope passed `check_audit` for six reports, seven
+verified portions and both minimum checks. Checked the five clean
+producer receipts for [35](prompt_35.md), [36](prompt_36.md),
+[73](prompt_73.md), [39](prompt_39.md) and [43](prompt_43.md).
+Only raw files qualify for 35. [40](prompt_40.md) contributes host
+reads only. Its reader, provider selection and tests match `ea347de9`.
+The [earlier comparison](#scope-of-this-replay) still applies except
+that inspect.cpp now selects draft Basic explicitly. The published CLI
+test matches `7603b20d`. The required handoffs are 39 and 43. There
+are no alternatives or template rows. Excluded 37, 38, 68, 72, 41, 42
+and 69 for the [remaining gaps](#remaining-evidence).
+
+Rechecked the 16 comparison paths, four licenses and the same local
+upstream differences as in the [file replay](#scope-of-this-replay).
+All 65 files in the separate OneWireEEPROM export matched
+`3085b322077fffb498471c98f0ff61a98af99f34`. The five existing ESP logs
+still show the failure at Transport.cpp:566. No new target build.
+
+Reopened IEEE 1451.4-2004 with PyMuPDF 1.27.2.2 at the [storage
+locators](#scope-and-inputs), 7.2.6 Table 5 and informative Annex I
+p. 378. Corrections remain unverified. Reproduced the [draft worksheet](inputs/draft-records-v1.md)
+and verified both manual and four image digests for the [two saved
+observations](inputs/ds2430a-v1.md). Retained raw FC and reader flag 1
+separately. No hardware observation or editor exchange.
+
+#### Results on the committed CLI
+
+Used the [reproduction commands](#reproduction), [register additions](#focused-results)
+and tool versions recorded there. For the reader also build
+`teds_draft_tests` and include `draft_basic|draft_inspector` in the
+`teds_` test filter. Run `python -B tests/test_draft_inspector.py EXE`
+alongside the published command suite on the isolated inspector.
+
+- **storage-contract PASS.** Provider 8/8, reader 19/19, region 4/4,
+  i686 Release 6/6 and x86-64 ASan/UBSan 6/6. The [common replay](../../tests/test_storage_routes.cpp)
+  agreed at 64 bits, truncated at bit 66 for a 73-bit limit and
+  returned raw ID 25 at 74. Capacities stayed at 312, 992 and 3968
+  bits. Damage stopped mapping at physical bits 0, 768 and 3840.
+  The two saved observations yielded exact 39-byte results and original
+  pages. Both crossed pairs and 640 single-bit changes failed. Of
+  263,169 status pairs only eight permitted assembly and planning.
+  The register guide and 414 bridge worksheet combinations plus limits
+  and invalid cases passed.
+- **raw-inspector PASS.** Both command suites passed with and without
+  the provider. Repeated the 71 file cases, 27 published no-fallback
+  cases and 40 cross-layout commands. The six draft pairs and 29
+  suffixes retained their selected meaning and opaque tails. All 192
+  shorter limits in the [draft CLI replay](#draft-cli-phase-b-2026-12-30)
+  returned exit 3 with the expected coordinates and no raw fields.
+- **Native isolation PASS.** Verified 150 host archive members. Built
+  the inspector from the 144 files outside adapters. Compared 27 core
+  headers and 29 headers in each optional install. Five clients passed,
+  including 220 injected owner failures. Ninja showed one core per
+  checked executable. Doxygen 1.13.2, `python -B tests/test_host_runner.py`
+  and `python -B scripts/generate_version.py --check` passed.
 
 ### Draft CLI, phase b, 2026-12-30
 
@@ -32,12 +111,6 @@ The local proof covers the new command suite. The refreshed
 [host-inspector digest](../../data/evidence.json) covers the existing
 2004 prefix regression only. Validated 416 register entries and rechecked
 the seven producer portion digests from the [file replay](#scope-of-this-replay).
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_draft_inspector.py", "sha256": "0b428b44d6ab0899ef6a7d0b821b18ebf5bc1fdab80ba72acd406932246748fc"}
-}
-~~~
 
 Reopened the IEEE 1451.4-2004 base edition with PyMuPDF 1.27.2.2
 and checked the [storage locators](#scope-and-inputs), 7.2.6 Table 5
@@ -808,6 +881,29 @@ describe the independent page construction.
 
 ## Review
 
+### Integrated storage reviews, phase b, 2026-12-30
+
+Two fresh read-only reviewers worked in parallel on `66bdcce5..121f0397`.
+The source reviewer independently checked the worksheets, register
+order, checksum collisions, capacities and stops. The caller reviewer
+traced both acquisitions, cleanup, final owner checks and link boundaries.
+Neither found a material defect.
+
+Reproduced both sets of results. Both driver tests contain Driver::write
+in the linked provider. Checked the adapter's Reader object with
+`nm -C -u`. Its provider references are planMemory, romCrcValid,
+resolveProfile and Driver::read. The read traces showed no staging or
+copy commands. The inspector, region and register tests had no driver
+read or write definitions.
+
+Repeated the [eight disposable fault probes](#register-replay-reviews-phase-b-2026-12-30).
+Each failed at the expected assertion. The permanent replay checks the
+prior binding and length on late cancellation. For the wider driver
+suite the [additional assertions](#ordinary-reader-reviews-phase-c-2026-12-28)
+remain in a temporary copy. It passed all 1,800 count and error cases
+and rejected both failure-only assignments. No source edits or
+invalidated producer evidence in this replay.
+
 ### Draft CLI review, phase b, 2026-12-30
 
 The initial focused run failed both CLI tests and the port comparison.
@@ -1006,11 +1102,10 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Continue phase b after checking the wrapper receipt for the draft CLI.
-Repeat both inspector suites on the committed changes.
-Rerun the fake owner, both driver simulations, register fixtures and
-failure campaigns before refreshing the audit scope. Keep the
-[local subset audit](prompt_67.md) open. Remote CI is deferred.
+Continue at phase c. Independently review the full storage change
+since `86eb037b`, repeat both minimum checks and verify the six
+subject references against the committed tree. Keep the [local subset
+audit](prompt_67.md) open. Remote CI is deferred until promptset end.
 
 ### Earlier handoff
 
@@ -1029,10 +1124,10 @@ failure cases and the common replay.
 | --- | --- |
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
-| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The logical CLI passed on the working changes. Keep beta, unlocked-register mapping and draft bodies excluded. |
+| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The logical CLI passed at `121f0397`. Keep beta, unlocked-register mapping and draft bodies excluded. |
 | 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
-| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `b7162e94`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
+| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `72704bd9`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
 | 41, 42, 69 | [33](prompt_33.md) supplies bridge edits. Independent mixed vectors for 41 remain missing. Require 40 and same-pin `driver-write` for execution and use [31](prompt_31.md) for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
 
 Repeat file and CLI suites on POSIX for symlinks and file-size limits.
