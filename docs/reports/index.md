@@ -43,7 +43,7 @@ The [completed preparation review](../prompts/AUDIT.md) is separate.
 | 33 | [report](prompt_33.md) | 46ab25cb6c4ea51321dac6ae4eab45ba54d54af8 | COMPLETE |
 | 35 | [report](prompt_35.md) | 1ba5b793d2022ba90760295c84c6a55369ca2f2d | BLOCKED |
 | 36 | [report](prompt_36.md) | 08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8 | COMPLETE |
-| 73 | [report](prompt_73.md) | 8d7a129bf2b3a1624177d1be12ebd7fe8bddc01c | PARTIAL |
+| 73 | [report](prompt_73.md) | fc2e570c678d0318569830d03ed5b1ff09880adc | COMPLETE |
 | 39 | [report](prompt_39.md) | d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972 | COMPLETE |
 | 40 | [report](prompt_40.md) | daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34 | BLOCKED |
 | 43 | [report](prompt_43.md) | 7603b20da165f0a40ee17f3271726a1514db81c6 | COMPLETE |

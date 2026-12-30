@@ -3,13 +3,40 @@
 | Field | Value |
 | --- | --- |
 | Stage | 73 |
-| Status | PARTIAL |
-| Revision | 8d7a129bf2b3a1624177d1be12ebd7fe8bddc01c |
+| Status | COMPLETE |
+| Revision | fc2e570c678d0318569830d03ed5b1ff09880adc |
 | Outputs | `legacy-draft` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance, 2026-12-30
+
+Accepted explicitly selected draft 0.9 raw Basic in both framings at
+`fc2e570c`. The wrapper verified that `main` matched `origin/main`.
+The three paths in request `20261230-082207` matched the documentation
+commit. Reread [prompt 73](../prompts/73_legacy-draft.md) and checked
+the diff from the two independent reviews at `8d7a129b`. The codec,
+fixtures, tests and packaging were unchanged.
+
+Clean receipt `20261230-083641-acceptance-32644` passed all nine checks.
+CMake 4.0.1 and Ninja 1.12.1 reused the Release build with MinGW
+GCC 15.1.0. CTest passed 65/65 including `teds_draft_basic`,
+`teds_application_register`, `teds_boundaries` and `teds_consumers`.
+The offline example reported model 9029, serial 11259375, Chr5 code 18
+and 84 free bytes. Git whitespace, prompt eligibility, the repository
+check (5901 local links), 822 prompt checks and repository regressions
+passed. Separately, `python -B tests/test_host_runner.py` and Doxygen
+1.13.2 with `tests/Doxyfile` and output in the build directory passed.
+
+Reopened IEEE Std 1451.4-2004 with PyMuPDF 1.27.2.2 and checked the
+[locators below](#sources-and-limits), including the Table 5 rows and
+both Basic grids in informative Annex I. Corrections remain unverified.
+Replayed the [worksheet](inputs/draft-records-v1.md#independent-reproduction)
+with Python 3.12.10. Verified the fixture and test digests and matched
+all six pairs of C++ literals and 29 suffix constructions to the worksheet.
+Beta, unlocked-register mapping and every Q014 body remain unsupported.
 
 ### Phase b, 2026-12-30
 
@@ -128,7 +155,7 @@ commit matched request `20261230-075204`. The wrapper verified
 `20261230-080512-native-72588` passed inventory, whitespace, Release
 build, 65/65 tests including `teds_draft_basic` and `teds_consumers`,
 prompt and repository checks on the working changes over `69696536`.
-Clean acceptance remains pending.
+That receipt covers the working diff only.
 
 Two fresh reviewers worked concurrently and read-only at `8d7a129b`.
 The source reviewer checked the base edition, diagram, worksheet and
@@ -171,9 +198,7 @@ remain linked in the reports.
 
 ## Next action
 
-Verify the phase c documentation commit and sync. In phase d require a
-passing wrapper acceptance receipt on clean committed source before
-closure. Repeat the worksheet checks on that revision.
+Verify the wrapper closure commit and sync.
 [Storage](prompt_44.md) and the [local subset
 audit](prompt_67.md) need fresh reviews with this evidence. Remote CI
 is deferred by the owner until promptset end. Package qualification,
