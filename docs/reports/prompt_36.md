@@ -4,17 +4,58 @@
 | --- | --- |
 | Stage | 36 |
 | Status | PARTIAL |
-| Revision | 0fffabeee3eeafabc7b3ca18170eb164553901bd |
+| Revision | 36b67cbe8a0b029178013292fe3b0c587f231bf5 |
 | Outputs | `legacy-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
+### Phase c, independent review, 2026-12-30
+
+Reviewed all 26 paths from `1678ed7a` through `36b67cbe`. The latter
+commit matches the title and 24 paths of request `20261230-042204`.
+The wrapper verified main and origin/main at that commit. Native
+receipt `20261230-043533-native-63812` passed eight checks on the working
+changes over `0fffabee`. All 64 CTests passed, including
+`teds_application_register`. Clean acceptance remains pending.
+
+Rechecked the [stage 8](prompt_8.md) register transforms at `25cdde35`,
+the literal cases, replay and current boundary and reader test digests.
+The fixed-array operations are unchanged. The shared overlap check still
+uses the written extent. The 16 pinned comparison paths and local
+upstream differences match phase b. No alternative or template applies.
+The evidence checker verified 415 claims. The only new one covers offline
+assembly and page planning. Only digests changed on the 21 older rows.
+
+Using Python 3.12.10 and PyMuPDF 1.27.2.2, reopened the authorized
+IEEE 1451.4-2004 base edition and checked 5.1.2, 6.2.2, 9.2.7 and
+informative Annex E at the pages below. Rechecked the [datasheet and
+reader sources](inputs/ds2430a-v1.md#sources-and-rights). Corrections
+remain unverified. Both manual hashes, the four binary hashes, all
+Basic fields, selector and ID, page inverses and crossed residues agreed
+with the [independent calculations](inputs/ds2430a-v1.md#independent-reproduction).
+The rendered AN11E rows and both sums confirm the 74-bit limit.
+
+Repeated the phase b GCC 15.1.0 checks at `36b67cbe`. Independently
+repacked X and Y and matched the test literals. The register suite
+rejected wrong lengths on each image and both zero-residue swaps.
+The compiled guide matched the published snippet and refused the
+labelled draft. The private replay
+passed with A (raw FC) then B (flag 1), including all 39 bytes, both
+rebuilt pages, 640 bit flips and both cross-pairs.
+
+A separate host caller paired every empty, raw-byte and flag observation
+in both slots on one checksummed capture with matching keys. Of 513 × 513
+ordered pairs, eight confirmed a lock and produced both expected outputs.
+The other cases returned `UnsupportedFormat` with both destinations
+unchanged. Counts were 1 absent, 8 unlocked, 8 contradictory and 263,144
+unknown. Both original regions stayed unchanged throughout.
+
 ### Phase b, 2026-12-30
 
-Reviewed the synchronized input commit above. The results here concern
-the working changes over that base. No later acceptance or remote CI
+Reviewed synchronized input `0fffabeee3eeafabc7b3ca18170eb164553901bd`.
+These results cover the working changes over that base. No later acceptance or remote CI
 result is implied. [Stage 8](prompt_8.md) at `25cdde35` supplies
 `audit-raw-foundation`. Its register transforms, literal foundation
 cases and [replay](raw-reader-replay.md) still matched at the base.
@@ -112,6 +153,19 @@ The wrapper owns the new native build, CTest run and Git checks.
 
 ## Review
 
+### Phase c
+
+Two fresh read-only reviews ran concurrently on `1678ed7a..36b67cbe`.
+The source reviewer independently checked the register-first interpretation,
+the reader observations, corruption cases, tutorial limits and worksheet
+collisions. The consumer reviewer checked both operations, provenance,
+failure outputs, lock isolation, guide, test registration and package
+manifests. Both confirmed the phase b fixes. Reread the prompt against
+the integrated changes and reproduced the results above. No further
+code or test fixes were needed. The storage and final audits remain open.
+
+### Phase b
+
 Two concurrent read-only reviews covered the working changes over
 `0fffabee`. The source reviewer reproduced both reader comparisons,
 all 640 single-bit failures and the synthetic collision. Confirmed
@@ -134,9 +188,9 @@ template support added. The new scope reopens [44](prompt_44.md) and
 
 ## Next action
 
-Verify the wrapper's native receipt and synchronized commit. Review
-the complete diff and repeat the two private comparisons in phase c.
-Phase d needs acceptance on committed source. Stage 72 owns coherent
+In phase d verify the synchronized review commit and its clean local
+acceptance receipt. Repeat the two private comparisons on that revision
+before closing the offline scope. Stage 72 owns coherent
 live acquisition and stage 73 owns draft interpretation. Remote CI is
 deferred until the end of the promptset. No hardware, editor exchange,
 conformance or release evidence.
