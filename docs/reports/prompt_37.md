@@ -3,13 +3,50 @@
 | Field | Value |
 | --- | --- |
 | Stage | 37 |
-| Status | PARTIAL |
-| Revision | 039c7a66fabc73879ff6caa35c1580598d04b319 |
+| Status | COMPLETE |
+| Revision | 93ae5cf0ac11bce7e865bfc6c2697accb409e518 |
 | Outputs | `multi-node-mapping` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance, 2026-12-31
+
+Accepted offline assembly of ordinary IEEE 1451.4-2004 nodes and the
+separate `Non1451_4` page selection at the revision above, synchronized
+with origin/main. The five paths from request `20261231-070704` matched
+the commit. Native receipt `20261231-071209-native-3296` covers the edits
+over `039c7a66`. **Clean acceptance** receipt
+`20261231-071341-acceptance-74616` covers `93ae5cf0`, including the
+two generation regressions. It predates this documentation checkpoint.
+
+All nine wrapper checks passed. CMake 4.0.1, Ninja 1.12.1 and MinGW
+GCC 15.1.0 built Release in B. All 67 tests passed, including
+`teds_node_image` and `teds_consumers`. The offline example reported
+84 free bytes for 40 logical bytes. Python 3.12.10 passed eligibility,
+repository validation, 822 prompt checks and repository regressions.
+
+~~~sh
+git diff --check HEAD
+cmake -S . -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti"
+cmake --build B --config Release --parallel 4
+ctest --test-dir B -C Release -j 4 --output-on-failure --no-tests=error
+B/teds_basic_example.exe
+python -B scripts/check_promptset.py --next
+python -B scripts/check_repository.py
+python -B scripts/test_check_promptset.py
+python -B tests/test_repository.py
+~~~
+
+Separately, `python -B tests/test_host_runner.py` and Doxygen 1.13.2
+with `doxygen tests/Doxyfile` passed. Rechecked the base edition,
+imprint and [source locators](inputs/node-list-v1.md#source-and-interpretation)
+with PyMuPDF 1.27.2.2. Corrections remain unverified. Checked both
+digests and independently recomputed the eight URN remainders, page
+sums and exact spans from the original worksheet in Python. Both lists
+with original and zeroed tails yielded the same 1198 bits ending in
+`0xb67d`. Separate pages 0 and 2 yielded 496 bits.
 
 ### Offline mapping, phase b, 2026-12-31
 
@@ -177,11 +214,14 @@ digest and the verified test digest. All 417 claims passed
 Reread [prompt 37](../prompts/37_multi-node-mapping.md)
 against the integrated diff. Confirmed 44, 60 and 67 remain reopened.
 
+For acceptance, reread the full prompt and compared the committed
+changes with the reviewed implementation and page primitive. The only
+executable change since independent review was the added regression
+coverage for S and L. The mapper, API, fixtures and packaging were unchanged.
+
 ## Next action
 
-Verify the phase c wrapper commit, native receipt and main sync. Phase d
-needs a passing clean acceptance receipt on that revision, including
-the offline example and regression suites. The new path requires
+Verify the wrapper closure commit and sync. The new path requires
 [storage review](prompt_44.md), [port snapshot integration](prompt_60.md)
 and a [local subset review](prompt_67.md). Prior results remain historical.
 Stage 68 needs a qualified stage 40 driver and same-pin multi-node

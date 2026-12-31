@@ -49,7 +49,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | BLOCKED [report](../reports/prompt_35.md) |
 | [36](36_legacy-storage.md) | Verify DS2430A application-register mapping and lock evidence | COMPLETE [report](../reports/prompt_36.md) |
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | COMPLETE [report](../reports/prompt_73.md) |
-| [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | PARTIAL [report](../reports/prompt_37.md) |
+| [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | COMPLETE [report](../reports/prompt_37.md) |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
 | [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | COMPLETE [report](../reports/prompt_39.md) |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | BLOCKED [report](../reports/prompt_40.md) |
@@ -642,8 +642,10 @@ GCC, i686 and sanitizer tests. Reopened 44, 60 and 67 for storage review,
 port snapshot integration and local subset review. At `039c7a66` both
 [independent reviews](../reports/prompt_37.md#phase-c-independent-review-2026-12-31)
 identified missing generation tests for the list and skipped nodes.
-The added regressions passed the same focused builds. Stage 37 awaits
-clean committed acceptance. Remote CI remains deferred.
+The added regressions passed the same focused builds. Stage 37 passed
+[clean local acceptance](../reports/prompt_37.md#phase-d-acceptance-2026-12-31)
+at `93ae5cf0` with 67 native tests. Stages 44, 60 and 67 remain open.
+Remote CI remains deferred.
 
 ## External inputs
 
@@ -999,8 +1001,9 @@ On 2026-12-31 [stage 37](../reports/prompt_37.md) rechecked internal access
 to IEEE 1451.4-2004 at `7f1cc97a` for 4.1, 4.2.2, 5.1–5.2, 5.4 and 6.2–6.4,
 Table 4 and Figures 2, 5 and 6. Rechecked those locators at `039c7a66`,
 including the raster labels for list alignment and field widths.
-Corrections remain unverified. Reproduced the
-[node worksheet](../reports/inputs/node-list-v1.md) independently.
+Reverified access, edition and locators at `93ae5cf0` for acceptance
+and independently reproduced the [node worksheet](../reports/inputs/node-list-v1.md).
+Corrections remain unverified.
 No new publication rights, driver or hardware evidence.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
