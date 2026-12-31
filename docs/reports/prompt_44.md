@@ -3,13 +3,85 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | PARTIAL |
-| Revision | 2a8bedb9e155033fe3a4c320def81f122421ccc6 |
+| Status | COMPLETE |
+| Revision | a6a94ce2a91a0d3af07e7b3825d4c6fc3c821401 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Node acceptance, phase d, 2026-12-31
+
+**The storage audit passed for the available offline and simulated paths.**
+Clean receipt `20261231-080112-acceptance-63312` passed 9/9 checks on
+synchronized `a6a94ce2`, including 67 native tests, the offline example,
+repository checks and both Python regression suites. The title and five
+paths matched request `20261231-075204`. The earlier native receipt
+`20261231-080007-native-31456` passed 8/8 on the edits over `2a8bedb9`.
+
+~~~audit-scope
+{
+  "subjects": {
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "36": {"revision": "08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8", "sha256": "25cc7c2e59b1d29a4175d61bc3a64fde1051a6819bf0eeab7a8e286fb7270d62"},
+    "73": {"revision": "fc2e570c678d0318569830d03ed5b1ff09880adc", "sha256": "0b0a639015dd2e6b944b650156204198b714b0e15595ca12878f0868c22f1b83"},
+    "37": {"revision": "93ae5cf0ac11bce7e865bfc6c2697accb409e518", "sha256": "800858d1b7fae958a7d916aebb2b717a190d2bff14c5e7001a818198879d2e02"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "40": {"revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34", "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
+  },
+  "checks": {
+    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "567c90311d95e6e082490f3e8f19291cb7a229f4e250fd5edd7d301b35d23f5c"},
+    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
+  },
+  "exclusions": [38, 68, 72, 41, 42, 69],
+  "gaps": [
+    "Named containers, live register and multi-node acquisition, beta, unlocked-register mapping, draft bodies and ISO pairs remain open.",
+    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
+    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
+  ]
+}
+~~~
+
+Rechecked the 13 prompts, seven reports, eight verified portions and
+six clean producer receipts. The [six exclusions](#remaining-evidence)
+have no delivered portions. Stages 39 and 43 supply the required
+handoffs. No alternative or template rows apply. The 16 comparison
+paths, four licenses and local upstream differences matched the
+[phase b comparison](#focused-verification). All 65 files of the separate
+OneWireEEPROM export matched `3085b322077fffb498471c98f0ff61a98af99f34`.
+The five saved target logs still show the stage 40 compile failure.
+
+PyMuPDF 1.27.2.2 confirmed the IEEE 1451.4-2004 base edition, imprint
+and [node, register and draft locators](#node-replay-phase-b-2026-12-31)
+for internal review. Corrections remain unverified. Reproduced the
+[node worksheet](inputs/node-list-v1.md), both 730-bit cases and the
+[six draft pairs and 29 suffixes](inputs/draft-records-v1.md#independent-reproduction).
+Both [register manuals and four image digests](inputs/ds2430a-v1.md) matched.
+
+Repeated the [phase c checks](#node-review-phase-c-2026-12-31) in fresh
+directories with the same commands and tools.
+
+- **storage-contract PASS.** Provider 8/8, reader 20/20, region 5/5,
+  i686 7/7 and x86-64 ASan/UBSan 7/7. Both 1198-bit assemblies and the
+  496-bit subset matched in RAM and files. All 22 physical exports
+  matched. The 96 byte faults failed at the expected page and node.
+  The worked prefix agreed at 64, 73 and 74 bits across layouts.
+  The simulated DS2431 A2+ and original DS24B33 preserved the previous
+  capture on late cancellation. Both register images rebuilt exactly.
+  The two crossed pairs and 640 bit flips failed. Only eight of 263,169
+  observation pairs allowed assembly and planning. The register guide,
+  414 bridge combinations, limits and invalid cases passed.
+- **raw-inspector PASS.** Both command suites and 192 shorter draft
+  limits passed per build. The isolated inspector passed 71 file,
+  27 published selection and 40 cross-layout cases. The existing
+  port example passed. Stage 60 still owns node snapshot integration.
+- **Isolation PASS.** Verified 152 host archive members. Built the
+  inspector from the 146 files outside adapters. All three header sets
+  matched. Five clients passed, including 220 owner failures. Ninja
+  and `nm` confirmed [the earlier linkage results](#focused-results).
+  Doxygen 1.13.2, host runner and generated version checks passed.
 
 ### Node review, phase c, 2026-12-31
 
@@ -19,12 +91,6 @@ The wrapper synchronized the title and five paths in request
 `20261231-073704`. Native receipt `20261231-074650-native-53012` passed
 8/8 checks including 67 tests on the phase b edits over `d0bcf967`.
 Clean acceptance of the repaired test remains pending.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "567c90311d95e6e082490f3e8f19291cb7a229f4e250fd5edd7d301b35d23f5c"}
-}
-~~~
 
 Rechecked all 13 prompts, seven subject reports, eight portion digests
 and six clean producer receipts. The proposed scope passed `check_audit`
@@ -1110,6 +1176,28 @@ describe the independent page construction.
 
 ## Review
 
+### Final node reviews, phase d, 2026-12-31
+
+Two fresh independent reviewers examined `d0bcf967..a6a94ce2` in
+parallel. The source reviewer checked the base edition, corrected table
+references and independent expectations. The consumer reviewer checked
+the committed test, publication order, provider and linkage. Neither
+found a defect requiring a source change.
+
+The consumer reviewer distinguished the [twelve worked truncations](../../tests/test_storage_routes.cpp)
+from the temporary caller, which previously checked only span and mapped
+bit counts. I extended that caller to check all five counts on truncation
+of D or X and stale generations of L or S. Every failure left all five
+zero and the output unchanged. The committed test caught all eight
+[injected faults](#independent-node-reviews-phase-c-2026-12-31).
+The original mapper passed the rerun.
+
+I reread the prompt and integrated diff and traced binding checks,
+both read acquisitions, cleanup and the final owner check. The caller
+uses the offline mapper. No template dispatch, program or lock command
+was reachable through the reader. The [DS24B33 staging limitation](prompt_40.md)
+remains. No producer evidence changed.
+
 ### Independent node reviews, phase c, 2026-12-31
 
 Two independent read-only reviewers examined `d0bcf967..2a8bedb9`
@@ -1425,10 +1513,10 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Verify the wrapper commit, native receipt and sync. Require fresh clean
-acceptance on the committed test repair. Recheck the [phase c scope](#node-review-phase-c-2026-12-31)
-and repeat the independent reviews and focused tests before recording
-the audit scope. Keep 60, 67 and the [remaining gates](#remaining-evidence) open.
+Verify the wrapper's documentation commit and sync. Include the node
+path in [60](prompt_60.md) and the [local subset review](prompt_67.md).
+Repeat this audit and its failure cases for each new mapper or adapter.
+Remote CI remains deferred until promptset end.
 
 ### Previous handoff
 
@@ -1454,7 +1542,7 @@ failure cases and the common replay.
 | --- | --- |
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
-| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The logical CLI passed at `0c123669`. Keep beta, unlocked-register mapping and draft bodies excluded. |
+| 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings and the logical CLI passed at `a6a94ce2`. Keep beta, unlocked-register mapping and draft bodies excluded. |
 | 68 | [Offline mapping](prompt_37.md) passed. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage during acquisition. Register-bearing members also need 72. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
 | 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `a3028803`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |

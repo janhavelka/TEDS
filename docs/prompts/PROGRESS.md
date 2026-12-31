@@ -59,7 +59,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
 | [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | COMPLETE [report](../reports/prompt_43.md) |
-| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | PARTIAL [report](../reports/prompt_44.md) |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | COMPLETE [report](../reports/prompt_44.md) |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
 | [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
@@ -655,7 +655,13 @@ planning. The [phase c review](../reports/prompt_44.md#node-review-phase-c-2026-
 at `2a8bedb9` found that a previous plan could mask missing spans.
 Each limit now needs fresh spans. All twelve truncations left every
 count zero and the output unchanged. Both focused checks passed and
-fresh reviewers verified the repairs. Clean acceptance remains open.
+fresh reviewers verified the repairs.
+
+On 2026-12-31 [stage 44 acceptance](../reports/prompt_44.md#node-acceptance-phase-d-2026-12-31)
+passed 9/9 clean checks including 67 native tests at `a6a94ce2`.
+Both audit checks and two independent reviews passed for seven
+subjects and eight verified portions. Six subjects remain excluded.
+Stage 40 still lacks ESP qualification. Stages 60 and 67 remain open.
 Remote CI is deferred until promptset end.
 
 ## External inputs
@@ -1023,6 +1029,9 @@ the node, register and draft locators. Reproduced the node and draft
 worksheets and verified both register sources and four image digests.
 Repeated these checks at `2a8bedb9` for the [independent review](../reports/prompt_44.md#independent-node-reviews-phase-c-2026-12-31).
 Confirmed Tables 2 and 3 on printed pages 11 and 12 respectively.
+At `a6a94ce2` [stage 44 acceptance](../reports/prompt_44.md#node-acceptance-phase-d-2026-12-31)
+reverified the edition and locators, both worksheets, both register
+sources and all four image digests.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
