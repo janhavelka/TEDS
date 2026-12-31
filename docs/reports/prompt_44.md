@@ -4,16 +4,106 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | 0c123669b77aa821e16764aea0bc52fbd5eabd40 |
+| Revision | d0bcf96718485dc24f2281c06986640c6cc3ddaa |
 | Outputs | `audit-storage` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-31 for [offline node assembly](prompt_37.md).
-Repeat the storage comparisons with both list layouts and the separate page subset.
-Earlier results cover only the recorded revisions. Remote CI is deferred.
+### Node replay, phase b, 2026-12-31
+
+**Both focused checks passed** on the working changes over synchronized
+`d0bcf967`. The only executable change is the [storage route test](../../tests/test_storage_routes.cpp).
+The stage 37 closure commit matched the three documentation paths in
+request `20261231-071341`. Its clean acceptance receipt covers
+`93ae5cf0`. Review of the new test and clean acceptance remain pending.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "071ecc720a8e8aa93d924667ab27617fdaf0af133db439d2b4c2902102577984"}
+}
+~~~
+
+Checked the 13 subject prompts, seven reports and eight portion digests.
+The [six earlier subjects](#current-subjects-and-inputs) retain their
+scope. [37](prompt_37.md) adds ordinary offline nodes. Its header,
+implementation, caller and fixture match `93ae5cf0`. Rechecked the
+six clean producer receipts and the [stage 40 host changes](prompt_40.md)
+at `ea347de9`. The proposed scope passed `check_audit` for both checks,
+with 38, 68, 72, 41, 42 and 69 [excluded](#remaining-evidence).
+39 and 43 supply the required handoffs. No alternative or template rows apply.
+
+PyMuPDF 1.27.2.2 verified the IEEE 1451.4-2004 base edition and
+14 December imprint for internal review. Checked 4.1, 4.2.2, 5.1–5.2,
+5.4, 6.2–6.4, Table 4 and Figures 2, 5 and 6 (pp. 7–20), the
+[register and prefix references](#scope-and-inputs), 7.2.6 Table 5
+and informative Annex I p. 378. Corrections remain unverified.
+Python 3.12.10 reproduced the [node worksheet](inputs/node-list-v1.md)
+by polynomial division, page sums, ROM lookup and low-first slicing.
+It also reproduced the [draft pairs and suffixes](inputs/draft-records-v1.md#independent-reproduction)
+and verified both [register sources](inputs/ds2430a-v1.md) and four image digests.
+
+#### Node comparisons
+
+Applied D035, D036 and D114. Compared the [registered cases](../../tests/test_node_image.cpp)
+in RAM and through a temporary caller linked to the isolated installed
+core and RawFile. Save each observation separately, read it as opaque
+and repeat assembly with the original bindings. Compare with the
+worksheet bytes and a separately saved logical file at 64, 73, 74 and
+the full mapped bit count. All 22 physical exports matched, including
+unrelated devices. After planning, remove one byte or one page from
+the final selected capture. Assembly from both sources returned
+`Truncated` at observation 1 (D) or 3 (X) with zero counts and unchanged
+output. Replacing the list or skipped generation alone also failed.
+
+| Input | Checked bytes | Mapped bits | Result |
+| --- | ---: | ---: | --- |
+| A B C D | 224 | 1198 | 280 list bits, five spans ending in `0xb67d` |
+| S A B C D | 256 | 1198 | 344 list bits, same output, no S or list tail |
+| X pages 0 and 2 | 64 of 96 | 496 | Physical starts 8 and 520 under Non1451_4 only |
+
+At 64 bits each stopped after Basic. Longer views stopped at bit 66
+with selector 1 for both lists and 3 for X. All 96 byte corruptions
+of D's last page, the second list page and S failed with physical
+coordinates. The [additional worked cases](../../tests/README.md)
+use shorter lists with and without S to carry the ordinary replay's
+prefix. Their three spans give 730 bits from 128 or 160 physical
+bytes. The last set bit is at 729. Both retained the 64-bit Basic
+stop, truncation at bit 66 for 73 bits and raw ID 25 at 74 bits.
+
+#### Focused verification
+
+Repeated the [host commands](#results-on-the-committed-cli) in fresh
+builds with the same tools and options. Add target `teds_node_tests`
+and CTest `teds_node_image` to each TEDS filter. Compared all 16
+[pinned files](../prompts/SOURCE_MAP.md) and four MIT notices.
+Against local origin/main the differing path counts were AT21CS11
+3 at `4f5e20ce`, TMP1x2 0 at `04c73cdd`, TMP11x 4 at `49b8fb55`
+and OneWireEEPROM 3 at `a3028803`. All 65 files of the separate
+provider export matched `3085b322077fffb498471c98f0ff61a98af99f34`.
+The five saved target logs still show the [compile failure](#remaining-evidence).
+
+- **storage-contract PASS.** Provider 8/8, reader 20/20, region 5/5,
+  i686 7/7 and x86-64 ASan/UBSan 7/7. Ordinary captures retained 992
+  and 3968 bits. Last-page damage stopped at bit 768 or 3840. Both
+  simulated profiles preserved the prior capture on late cancellation.
+  Register images gave 312 bits each. Crossed pairs and 640 bit flips
+  failed. Only eight of 263,169 observation pairs permitted assembly
+  and planning. The register guide and 414 bridge combinations plus
+  limits and invalid cases passed.
+- **raw-inspector PASS.** Both command suites and all 192 shorter
+  draft limits passed in each build. The isolated inspector passed
+  71 file, 27 published selection and 40 cross-layout cases. The
+  first separate snapshot run lacked the owner executable. Built
+  `teds_port_tests` in the reader tree and reran `teds_port_snapshot`
+  successfully. This covers the existing port example only.
+- **Isolation PASS.** Verified 152 host archive members. Built the
+  inspector from the 146 files outside adapters. Compared 28 core
+  headers and 30 per optional install. Five clients passed including
+  220 owner failures. Ninja dependencies and link lines plus `nm`
+  confirmed the [same isolation](#focused-results). Doxygen 1.13.2,
+  host runner and generated version checks passed. Remote CI is deferred.
 
 ### Storage acceptance, phase d, 2026-12-30
 
@@ -970,6 +1060,28 @@ describe the independent page construction.
 
 ## Review
 
+### Node reviews, phase b, 2026-12-31
+
+Two independent read-only reviews ran in parallel at `d0bcf967`.
+The source reviewer checked the base edition, diagram fields, URN
+remainders, list extents and independent expectations. The consumer
+reviewer compared the literal captures and checked bounds, publication,
+read-only grants and dependency isolation. I repeated the worksheet
+calculations and traced `verify` and `walk` through the page mapper.
+The ordinary reader uses only the read grant and passes both acquisitions
+through the owner checks before publication. No template dispatch,
+program or lock route was found. The [DS24B33 staging caveat](prompt_40.md)
+still applies.
+
+Both reviewers found the same coverage gap. The original missing-page
+test rejected a short capture before planning and used sentinel spans
+for assembly. I confirmed this in `Case::reject`. The expanded route
+test now retains a valid plan, then shortens D to 32 or 63 bytes at
+each prefix limit. All twelve cases identified D and preserved the
+guarded output. A disposable mapper that cleared output byte zero on
+truncation failed the new assertion. The unmodified mapper passed
+the rerun. No producer changes were needed.
+
 ### Final storage reviews, phase d, 2026-12-30
 
 Two fresh read-only reviewers worked in parallel on `86eb037b..0c123669`.
@@ -1235,9 +1347,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Repeat the storage comparisons with both list layouts and the separate page subset.
-Use the [independent worksheet](inputs/node-list-v1.md) and check that
-a missing final page prevents publication.
+Verify the wrapper commit and sync. Review the [node replay](#node-replay-phase-b-2026-12-31)
+and full audit scope independently on the committed changes. Repeat the
+focused checks before clean acceptance. Keep 60 and 67 open.
 
 ### Previous handoff
 
@@ -1264,9 +1376,9 @@ failure cases and the common replay.
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
 | 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The logical CLI passed at `0c123669`. Keep beta, unlocked-register mapping and draft bodies excluded. |
-| 37, 68 | [Independent node list](inputs/node-list-v1.md) available for offline replay. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
+| 68 | [Offline mapping](prompt_37.md) passed. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage during acquisition. Register-bearing members also need 72. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
-| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `72704bd9`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
+| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `a3028803`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
 | 41, 42, 69 | [33](prompt_33.md) supplies bridge edits. Independent mixed vectors for 41 remain missing. Require 40 and same-pin `driver-write` for execution and use [31](prompt_31.md) for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
 
 Repeat file and CLI suites on POSIX for symlinks and file-size limits.

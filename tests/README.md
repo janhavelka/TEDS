@@ -136,6 +136,19 @@ page byte 31 from zero to one must prevent assembly before inspection.
 Export both opaque regions exactly in either case. See the separate
 [independent reader comparisons](../docs/reports/inputs/ds2430a-v1.md).
 
+For the offline node replay use the L, D, A and S URNs from the
+[node worksheet](fixtures/node-list-v1.json) with shorter synthetic
+images. List A and D, optionally preceded by S. Follow the URNs with
+3D 80 and zero fill. The list checksums are E1 and 28 respectively.
+S has FF FF and zero fill with checksum 02. Give A the worked first
+page above. D has selector 4 and zeros on its first page, then only
+the last payload bit set on its second. Its checksums are FC and 80.
+After removing 14 bits, D contributes 234 + 248 bits. Expect 730 bits
+in all, ending at bit 1 of byte 91. Check the three prefix limits
+against a saved logical file. With the plan retained, shorten D to
+32 or 63 bytes. Neither case may publish even the intact prefix.
+Export each opaque source unchanged. No live node capture is involved.
+
 Selecting the [ordinary reader](#ordinary-driver-reads) also runs these
 same four dumps through the pinned driver in `teds_storage_routes`.
 Cancel after the second full stream and check both targeted read results.

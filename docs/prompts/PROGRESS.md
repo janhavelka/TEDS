@@ -647,6 +647,12 @@ The added regressions passed the same focused builds. Stage 37 passed
 at `93ae5cf0` with 67 native tests. Stages 44, 60 and 67 remain open.
 Remote CI remains deferred.
 
+On 2026-12-31 the [stage 44 node replay](../reports/prompt_44.md#node-replay-phase-b-2026-12-31)
+passed both focused checks over `d0bcf967`. Both lists yielded the expected
+1198 bits. The 496-bit subset also matched. The expanded storage test compares
+the worked prefix across sources and checks loss of the last page after
+planning. Review of the committed changes and clean acceptance remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1005,6 +1011,12 @@ Reverified access, edition and locators at `93ae5cf0` for acceptance
 and independently reproduced the [node worksheet](../reports/inputs/node-list-v1.md).
 Corrections remain unverified.
 No new publication rights, driver or hardware evidence.
+
+On 2026-12-31 [stage 44](../reports/prompt_44.md#node-replay-phase-b-2026-12-31)
+reverified internal access to IEEE 1451.4-2004 at `d0bcf967`, including
+the node, register and draft locators. Reproduced the node and draft
+worksheets and verified both register sources and four image digests.
+The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

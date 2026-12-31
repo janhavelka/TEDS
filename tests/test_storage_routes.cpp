@@ -11,6 +11,7 @@
 #include <array>
 #include <cstdio>
 #include <fstream>
+#include <string>
 
 namespace {
 using namespace region_test;
@@ -253,6 +254,86 @@ bool replayRegister(const fs::path& dir, bool damaged) {
     return exactExport(a, reg) && exactExport(p, data);
 }
 
+bool replayNodes(const fs::path& dir, bool skip) {
+    // Reuse the L, D, A and S identities from node-list-v1. These shorter
+    // lists put the worked prefix on A and a continuation on D.
+    const NodeBinding bindings[]{
+        {7, 2, 15, {0xe7,0x10,0xa2,0x33,0x44,0x55,0x66,0xb8}, {31, 91}, 32, true},
+        {7, 2, 15, {0xe7,0x24,0x48,0xa1,0xf8,0x01,0x04,0x9a}, {35, 103}, 64, true},
+        {7, 2, 15, {0xe7,0x95,0x4a,0xc3,0xd0,0x18,0x7b,0xe8}, {32, 94}, 32, true},
+        {7, 2, 15, {0xe7,0xbd,0x16,0xee,0xe7,0x23,0xab,0x5b}, {36, 106}, 32, true}
+    };
+    Page32 list{}, first{}, skipped{2, 0xff, 0xff};
+    list[0] = skip ? 0x28 : 0xe1;
+    list[1] = 1;
+    list[3] = skip ? 3 : 2;
+    auto next = list.begin() + 4;
+    for (unsigned i = skip ? 3u : 2u; i > 0; --i)
+        next = std::copy(bindings[i].urn.begin(), bindings[i].urn.end(), next);
+    std::copy_n(worked.begin(), 2, next); // Excluded post-list bytes.
+    first[0] = 1;
+    std::copy(worked.begin(), worked.end(), first.begin() + 1);
+    first.back() = 0xa5;
+    std::array<std::uint8_t, 64> last{0xfc, 4};
+    last[32] = last.back() = 0x80;
+    const Bytes images[]{{list.data(), 32}, {last.data(), 64}, {first.data(), 32}, {skipped.data(), 32}};
+    const std::size_t count = skip ? 4 : 3;
+    RawFile files[4];
+    NodeCapture seen[4]{};
+    REQUIRE(fs::create_directory(dir));
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto path = dir / std::to_string(i);
+        REQUIRE(save(path, images[i]) && files[i].read(path, images[i].size, {}) == FileStatus::Ok);
+        REQUIRE(files[i].origin() == path && rejectsView(files[i], Status::UnsupportedFormat));
+        seen[i] = {bindings[i], files[i].original()};
+    }
+
+    // 248 + (248 - 14) + 248. D's last bit lands at bit 1 of byte 91.
+    std::array<std::uint8_t, 92> expected{};
+    std::copy(worked.begin(), worked.end(), expected.begin());
+    expected[30] = 0xa5;
+    expected.back() = 2;
+    const Bytes direct{expected.data(), expected.size()};
+    REQUIRE(save(dir / "logical", direct));
+    RawFile file;
+    NodeRequest r{edition, StorageProfile::Whole1451_4, bindings, count, seen, count,
+                  nullptr, 0, count, count - 1, count + 1, 0};
+    NodeSpan plan[3]{};
+    for (const auto limit : {64u, 73u, 74u}) {
+        r.requiredBits = limit;
+        const auto p = planNodeImage(r, plan, 3);
+        REQUIRE(p.result.status == Status::Ok && p.spanCount == 3 && p.mappedBits == 730 &&
+                p.spareBits == 730 - limit && p.physicalBytes == (skip ? 160u : 128u) &&
+                p.listBits == (skip ? 216u : 152u));
+        REQUIRE(plan[0].observedIndex == 2 && plan[1].observedIndex == 1 &&
+                plan[1].physicalBit == 22 && plan[2].observedIndex == 1 && plan[2].logicalBit == 482);
+        std::array<std::uint8_t, 92> out{};
+        out.fill(0x55);
+        out.back() = 1;
+        const auto mapped = assembleNodeImage(r, plan, 3, {out.data(), out.size()}, 730);
+        REQUIRE(mapped.result.status == Status::Ok && mapped.mappedBits == 730 && out == expected);
+        REQUIRE(file.read(dir / "logical", direct.size, {Layout::Logical, edition, limit}) == FileStatus::Ok);
+        Bits view{};
+        REQUIRE(file.logical({}, view).status == Status::Ok && view.validBits == limit &&
+                view.bytes.size == direct.size && std::equal(out.begin(), out.end(), view.bytes.data));
+        REQUIRE(prefix({direct, limit}) && prefix(view) && prefix({{out.data(), out.size()}, limit}));
+
+        // The entire prefix still fits on A. Losing any part of D after
+        // planning must leave the output untouched.
+        for (auto length : {32u, 63u}) {
+            seen[1].memory.size = length;
+            out.fill(0x9b);
+            const auto prior = out;
+            const auto bad = assembleNodeImage(r, plan, 3, {out.data(), out.size()}, 730);
+            REQUIRE(bad.result.status == Status::Truncated && bad.observedIndex == 1 &&
+                    !bad.mappedBits && !bad.spanCount && out == prior);
+            seen[1].memory = files[1].original();
+        }
+    }
+    for (std::size_t i = 0; i < count; ++i) REQUIRE(exactExport(files[i], images[i]));
+    return exactExport(file, direct);
+}
+
 bool replay(const fs::path& path, bool large, bool damaged) {
     const std::size_t size = large ? 512 : 128;
     // Independent first and last pages. No encoder or device supplies the oracle.
@@ -307,7 +388,8 @@ int main() {
     if (!fs::create_directory(dir, error)) return 2;
     const bool ok = replay(dir / "small", false, false) && replay(dir / "large", true, false) &&
                     replay(dir / "small-bad", false, true) && replay(dir / "large-bad", true, true) &&
-                    replayRegister(dir / "locked", false) && replayRegister(dir / "locked-bad", true);
+                    replayRegister(dir / "locked", false) && replayRegister(dir / "locked-bad", true) &&
+                    replayNodes(dir / "list", false) && replayNodes(dir / "skip", true);
     fs::remove_all(dir, error);
     return ok && !error ? 0 : 1;
 }
