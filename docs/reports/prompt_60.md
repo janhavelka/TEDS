@@ -4,12 +4,49 @@
 | --- | --- |
 | Stage | 60 |
 | Status | PARTIAL |
-| Revision | c3521c47ac19211a2ce3abb97392ce1c7a2c8115 |
+| Revision | 81ace93095c92143727bc0848f6449e45cef4642 |
 | Outputs | `port-snapshot` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Offline snapshot verification, phase c, 2026-12-31
+
+**PASS for review and focused host checks at `81ace930`.** The wrapper
+verified main equal to origin/main. The title and 17 paths match request
+`20261231-083706`. Receipt `20261231-085505-native-65512` passed 8/8,
+including 67/67 Release tests, on the phase b edits over `c3521c47`.
+Clean acceptance of the reopened stage is still pending.
+
+- Rechecked the [producer revisions and comparison pins](#inputs-and-selected-scope).
+  Changes since those reviews match the phase b comparison. The stage 10
+  identity test also changed. The stage 37 mapper, stage 44 replay, bridge
+  definition revision 3 and all three selected decode rows match their
+  producers. Stages 19–21 still supply no calibration handoff.
+- PyMuPDF 1.27.2.2 confirmed the IEEE 1451.4-2004 base edition and
+  14 December imprint internally. Rechecked the phase b locators,
+  including Tables 2–4 (pp. 11, 12, 19), 9 (p. 35), A.1 (p. 126),
+  A.10 (pp. 153–154), A.22 (p. 170) and A.5 pp. 215–223. Corrections
+  remain unverified. No change to permissions or product readiness.
+- In Python, divided all eight URNs by the worksheet polynomial, checked
+  page sums and Basic fields and followed both lists with original and
+  fresh tails. All four reconstructions matched the 1198-bit image through
+  `0xb67d`. The local example's three page sums passed. Joining 248 bits
+  to the continuation after its 14-bit selector gave the exact 294-bit
+  worksheet record and 188 zero bits.
+- Repeated the [focused commands](#delivery-and-focused-checks) in
+  `port60-c-090714` with the same tools and flags. Both worksheets
+  passed. GCC Release, i686 Release and x86-64 ASan/UBSan each passed
+  8/8. The first i686 configure split the size option into characters.
+  Passing `-DTEDS_TEST_REQUIRE_32_BIT=ON` as one argument fixed the invocation.
+- Repeated the [archive and register checks](#archive-and-register-checks)
+  for 152 members, both packaged programs, defined symbols and the
+  separate caller without a template implementation. The disposable
+  `check_inventories` regressions, version check and Doxygen passed.
+  Verified the stage 4 regression digest, original `84fb5285` vector,
+  current owner test and both worksheet pins. The wrapper owns the
+  full acceptance suites. Remote CI is deferred until promptset end.
 
 ### Offline nodes and bridge import, phase b, 2026-12-31
 
@@ -326,6 +363,30 @@ g++ @flags -Iinclude examples/port/local.cpp examples/port/Owner.cpp @raw -o "$w
 
 ## Review
 
+### Independent snapshot reviews, phase c, 2026-12-31
+
+Two fresh read-only reviewers checked `c3521c47..81ace930` in parallel.
+The lead repeated their standalone probes with assertions enabled against
+the fresh GCC library and [Owner.cpp](../../examples/port/Owner.cpp).
+
+- The owner review passed 840 discovery permutations and rejected 840
+  duplicate sets. It also checked null captures, excessive bounds, Basic
+  mismatch at 73 bits and all three quarantine states. Changing the live
+  generations, epoch, route or journal during decode blocked publication
+  and invalidated old tickets in all ten cases.
+- The field and application review passed 52,335 cases across three
+  precisions. It swept 0–512 meaningful bits with and without the decoder,
+  all 14-bit starts and Chr5 codes at 73 bits, and checked unknown bridge
+  configuration, units, excitation and maintenance fields. Appended IDs
+  40–42 stopped before their bodies without exposing bridge settings.
+  The standalone receiver rejected replay, a previous session and an
+  expired higher sequence. Its link contained neither TEDS nor a driver.
+
+The lead reread [60](../prompts/60_port-snapshot.md) against the full
+diff, including the readiness matrix, lost final page, scratch reuse,
+timeout and interrupted-write cases. No outstanding defect or source
+repair. The example grants no control or maintenance authority.
+
 ### Phase b independent reviews, 2026-12-31
 
 Two fresh read-only reviewers ran in parallel on the implementation
@@ -397,11 +458,10 @@ returned voltage. Both host programs were rerun.
 
 ## Next action
 
-Verify the wrapper's native receipt, commit and sync for this diff.
-Review the complete stage 60 change independently in phase c. Repeat
-the focused tests above and check the archive, link boundaries and
-evidence pins. Stage 67 remains open. Remote CI is deferred by the
-owner until promptset end.
+In phase d verify the synchronized review checkpoint and the wrapper's
+clean acceptance receipt for the exact committed source. Recheck the
+integrated diff and focused evidence before closure. Stage 67 remains
+open. Remote CI is deferred by the owner until promptset end.
 
 - This example selects only a single Template 33. Add other definitions
   only with the corresponding reviewed decode rows and consumer retests.

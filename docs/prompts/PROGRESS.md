@@ -667,8 +667,13 @@ Remote CI is deferred until promptset end.
 On 2026-12-31 [stage 60 phase b](../reports/prompt_60.md#offline-nodes-and-bridge-import-phase-b-2026-12-31)
 passed eight focused tests in each of three host builds on edits over
 `c3521c47`. Both 1198-bit node sets, ordinary Basic and three Template 33
-decode rows passed. Two read-only reviews passed. Verify the wrapper
-receipt and synchronized change before phase c. Stage 67 remains open.
+decode rows passed. Two read-only reviews passed.
+
+On 2026-12-31 [stage 60 phase c](../reports/prompt_60.md#offline-snapshot-verification-phase-c-2026-12-31)
+verified the synchronized change at `81ace930` and the phase b native
+receipt (67/67 tests). Two fresh independent reviews and all eight
+focused tests in each of three host builds passed without source repairs.
+Stage 60 awaits clean phase d acceptance. Stage 67 remains open.
 Remote CI is deferred until promptset end.
 
 ## External inputs
@@ -1043,6 +1048,10 @@ At `c3521c47` on 2026-12-31 [stage 60](../reports/prompt_60.md#inputs-and-select
 rechecked internal IEEE 1451.4-2004 access, the node locators above,
 6.5, 7.4.5.2.5, Tables 9, A.10 and A.22 and A.5 pp. 215–223. Reproduced
 the node, Basic and bridge worksheets for this host consumer.
+At `81ace930` the [phase c review](../reports/prompt_60.md#independent-snapshot-reviews-phase-c-2026-12-31)
+reverified the base edition, imprint, same locators and Table A.1.
+Both lists with original and fresh tails and the local bridge matched
+the independent worksheets.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
