@@ -4,12 +4,60 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 10b30099e878b5884b42a7d3625e8aa30f7b5037 |
+| Revision | 9e5730039021c77b4cce43fe3cf1f38992f5d2f4 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Offline node audit, phase c, 2026-12-31
+
+**All four local checks passed at `9e573003`.** The [independent reviews](#node-and-port-review-phase-c)
+confirmed the [claim limits](#current-claim-limits). The port can retain
+a complete saved node set even when the requested length cuts through
+the template ID or bridge. An incomplete page prevents publication.
+Case 65 remains disabled. No source repair was needed. Clean acceptance
+and the final scope remain pending in phase d.
+
+Verified the nine paths and title in request `20261231-105213` and
+main equal to origin/main. Native receipt `20261231-110954-native-32044`
+passed 8/8 checks including 67 tests on the working changes over
+`10b30099`. The focused results below cover the committed change.
+
+Rebuilt the [proposed scope](#scope-after-stage-60) from all 80 prompts
+and producer reports, including the revised [78 handoff](prompt_78.md#next-action).
+It matched phase b byte for byte. Verified 48 subjects, 25 nested
+references, 58 passing results in 44 files and 31 exclusions.
+All 390 template references matched 320 directional rows across seven
+fixtures. Checked all 28 requirements, 19 definition digests and ranges,
+16 sensor budgets, 15 publication entries and 20 common topics.
+The four prerequisites have clean receipts at their recorded revisions.
+Retain the [nine retest limits](#scope-after-stage-29).
+
+| Required check | Reproduction at `9e573003` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Direct, file, fake owner and simulated driver routes agreed. Repeated 10,240 ordinary faults, 408 adapter comparisons and the [register replay](#register-sources-and-replay) with 640 faults, both crossed pairs and 263,169 observation pairs. |
+| [edition-verdict](prompt_55.md) | PASS. Repeated [16,968 inspector calls](#local-checks-after-stage-33), [86 register commands](#local-checks-after-stage-44) and both inspector suites. Ten unsupported tags refused interpretation. Both draft framings passed 192 short limits and 1,024 suffix checks. |
+| [packaging](prompt_56.md) | PASS. Installed CMake trials `d3c51801` without and `a7b4a55e` with the provider passed 26 and 29 clients, version and link checks. The reader refused missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports, four paged prefixes, four diagnostics, both 1,198-bit images and 70 two-page snapshot cases passed. Repeated 49 source replacements and 11 controls. See the [295 length checks](#node-and-port-review-phase-c). |
+
+Repeated the [focused builds](#local-checks-after-stage-60). GCC
+Release passed 28/28 with the reader and 3/3 without it, building
+`teds_bench_decode` for replay. Clang i686 Release and x86-64 Debug
+with ASan and UBSan passed 18/18 each. All twelve vector checks passed.
+Regenerated edit, sizing and extension inputs matched all three builds.
+Repeated 184 TDL ID cuts and 972 body cuts.
+
+Ran `python tests/test_distribution.py --host <fresh-directory>`,
+built the unpacked core and ran all 20 host examples and both ports.
+Compared the 152 members of the fresh host archive and each of the
+[three retained archives](#local-checks-after-stage-60) with the
+committed inventory, using the checked serialization of the component
+manifest. The retained digests and 106 relative and 19 same-page links
+per archive matched. No new PlatformIO or ESP-IDF build claimed.
+The 16 peer comparisons, four licences and 65 provider files matched
+phase b. Remote CI including 71 and 61 remains deferred to promptset end.
 
 ### Offline node audit, phase b, 2026-12-31
 
@@ -5891,6 +5939,45 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Node and port review, phase c
+
+Two fresh read-only reviewers independently examined the full nine-file
+diff from `10b30099` to `9e573003` in parallel against the [original
+prompt](../prompts/67_final-independent-audit.md) and producer evidence.
+Neither found a discrepancy requiring a change.
+
+- **Source and requirements.** The reviewer reproduced the eight URNs,
+  both lists with both tails, separate selection, bridge units and
+  values, and the 73- and 293-bit limits. The lead reopened the 14
+  available base editions with PyMuPDF and verified the 2004 imprint and
+  [node, bridge, register and draft locators](#node-sources-and-boundaries).
+  The independent calculations agreed on the 1,198-bit result ending in `0xb67d`,
+  the 496-bit selection and the 294-bit bridge plus 188 zero bits.
+  Corrections and IEEE 21451-001-2017 remain unverified.
+- **Implementation and callers.** The reviewer checked the owner,
+  prefix reader, package members, links, maps and offline refusals.
+  Compared the [owner test](../../tests/test_port.cpp) with the
+  corrected two-page probe. At 73 bits the selector is complete and
+  only seven ID bits remain. The owner retains all eight Basic bytes
+  and decoded identity. Prefix inspection stops with `Truncated` at
+  bit 66, index 6, leaving the prefix uninspected.
+- **Reproduction.** A separate build of [local.cpp](../../examples/port/local.cpp)
+  varied the meaningful length from 0 through 294 bits. All 295 imports
+  retained the 96 original bytes in observation order, mapped 482 bits
+  and invalidated the previous ticket. Basic appeared from 64 bits and
+  the bridge only at 294. At a 64-bit limit all 32 short tails and
+  96 byte faults prevented publication. The six-node
+  probe passed 720 orders and 2,048 bit faults. The [link boundaries](#node-and-port-review-phase-b)
+  and expected failures without Voltage30, RecordStorage or Bridge33 held.
+- **Case 65.** Repeated `python -B scripts/hil.py plan` and
+  `python -B scripts/hil.py preflight 65`. Both identify the stage 68
+  adapter, driver-multi evidence and bench integration. Preflight
+  exited 3 with admission and physical evidence both false.
+  `python -B -W error::ResourceWarning tests/test_hil.py` passed 12/12.
+  Four simulated profiles matched. Twelve mismatches and 32 length
+  errors withheld output. Keep 40 and 78 blocked. No 79 rehearsal,
+  80 freeze, independent editor, physical or product result was added.
+
 ### Node and port review, phase b
 
 Two fresh read-only reviewers worked in parallel at `10b30099` before
@@ -8618,13 +8705,14 @@ do not cover every such input.
 
 ## Next action
 
-In phase c verify the wrapper receipt, commit and synchronization.
-Review the full diff over `10b30099` with two fresh independent reviewers.
+In phase d verify the wrapper receipt, commit and synchronization.
+Require clean acceptance at that commit and two fresh independent reviews.
 Rebuild the [scope and handoffs](#scope-after-stage-60) including the
 updated 78 report. Repeat the [four checks](#local-checks-after-stage-60),
-[port and case 65 probes](#node-and-port-review-phase-b),
+[port and case 65 probes](#node-and-port-review-phase-c),
 [draft cases](#draft-boundaries-and-replay) and [register replay](#register-sources-and-replay).
-Require clean acceptance in phase d before recording the final scope.
+Record the final scope only after acceptance. A source repair requires
+a checked commit and fresh acceptance.
 Repeat the audit on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow

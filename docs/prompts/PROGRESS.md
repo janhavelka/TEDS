@@ -691,6 +691,13 @@ adapter, driver evidence and bench integration. Case 65 stays disabled.
 Review the committed changes in phase c before clean acceptance.
 Remote CI remains deferred until promptset end.
 
+On 2026-12-31 [stage 67 phase c](../reports/prompt_67.md#offline-node-audit-phase-c-2026-12-31)
+verified the nine-file change at `9e573003`. Both independent reviews
+confirmed the offline limits. All four local checks and 295 port
+lengths passed. The proposed scope matched phase b. Case 65 stays
+disabled. Phase d needs clean acceptance on the synchronized commit.
+Remote CI remains deferred until promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1076,6 +1083,10 @@ reopened all 14 available base publications internally with PyMuPDF
 and draft locators. Reproduced the node and bridge inputs, and
 matched the two manual and four register image digests. IEEE
 21451-001-2017 remains unavailable.
+At `9e573003` the [stage 67 review](../reports/prompt_67.md#node-and-port-review-phase-c)
+reverified internal access to the 14 base editions with PyMuPDF,
+the IEEE 1451.4-2004 imprint and the same locators. Reproduced the
+node and bridge worksheets and checked both saved register captures.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
