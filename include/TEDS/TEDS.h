@@ -23,6 +23,7 @@
 #include "TEDS/Rtd37.h"
 #include "TEDS/Thermistor38.h"
 #include "TEDS/StorageImage.h"
+#include "TEDS/NodeImage.h"
 #include "TEDS/Image.h"
 #include "TEDS/ReadSource.h"
 #include "TEDS/Prefix.h"

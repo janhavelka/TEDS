@@ -108,6 +108,7 @@ FIXTURE_SOURCES = {
     ("draft-basic-0-9", "raw"): ("synthetic", "IEEE-TEMPLATES"),
     ("application-register-ds2430a-single-node", "register"): ("synthetic", "DS2430A"),
     ("application-register-capture", "offline"): ("synthetic", "DS2430A"),
+    ("multi-node-mapping", "offline"): ("synthetic", "IEEE1451-4"),
     ("bit-limited-prefix", "worked-example"): ("worked-prefix", "MMF-STORAGE"),
     ("host-inspector", "raw-prefix"): ("worked-prefix", "MMF-STORAGE"),
     ("raw-projection", "borrowed-original"): ("synthetic", "IEEE1451-4"),
@@ -606,6 +607,19 @@ def review_digests(root, docs, handoffs):
                         and item["implementation"] == ["include/TEDS/DraftBasic.h", "src/DraftBasic.cpp",
                                                        "src/BitStream.cpp"],
                         f"wrong draft Basic inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
+            elif cid == "multi-node-mapping":
+                require(status == "regression" and role == "mapper" and direction == "decode"
+                        and feature == cid and branch == "offline"
+                        and vector["test"] == item["test"] == "tests/test_node_image.cpp"
+                        and vector["fixture"] == "tests/fixtures/node-list-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/node-list-v1.md"
+                        and item["status"] == "implemented_image_primitive"
+                        and item["implementation"] == ["include/TEDS/NodeImage.h", "src/NodeImage.cpp",
+                                                       "include/TEDS/StorageImage.h", "src/StorageImage.cpp",
+                                                       "src/BasicIdentity.cpp", "src/BasicTEDS.cpp",
+                                                       "src/BitStream.cpp"],
+                        f"wrong node mapping inputs {key}")
                 pin(vector["fixture"], ("tests/fixtures/",))
             elif cid == "application-register-capture":
                 require(status == "regression" and role == "mapper" and direction == "decode-encode"

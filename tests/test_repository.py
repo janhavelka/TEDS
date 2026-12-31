@@ -450,6 +450,12 @@ def check_inventories(base):
         worked = fixtures("bit-limited-prefix", "worked-example")
         register = fixtures("application-register-ds2430a-single-node", "register")
         register_capture = fixtures("application-register-capture", "offline")[0]
+        mapping = "multi-node-mapping"
+        nodes = fixtures(mapping, "offline")[0]
+        change(nodes, "direction", "decode-encode", "wrong node mapping inputs")
+        change(nodes["vector"], "fixture", "tests/fixtures/ds2430a-v1.json", "wrong node mapping inputs")
+        change(nodes["vector"], "kind", "self-roundtrip", "wrong fixture source")
+        change(nodes, "supporting", [], "wrong fixture source")
         draft_basic = fixtures("draft-basic-0-9", "raw")[0]
         change(draft_basic, "branch", "beta", "wrong draft Basic inputs")
         change(draft_basic, "direction", "decode", "wrong draft Basic inputs")
@@ -597,12 +603,15 @@ def check_inventories(base):
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
         for path, affected in (
                 ("tests/fixtures/ds2430a-v1.json", {"application-register-capture"}),
+                ("tests/fixtures/node-list-v1.json", {mapping}),
+                ("src/NodeImage.cpp", {mapping}),
+                ("tests/test_node_image.cpp", {mapping}),
                 ("tests/fixtures/draft-records-v1.json", {"draft-basic-0-9"}),
                 ("src/DraftBasic.cpp", {"draft-basic-0-9"}),
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
                 ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4",
-                                           selector, runtime, extensions, sizing, editor}),
+                                           selector, runtime, extensions, sizing, editor, mapping}),
                 ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, runtime, extensions, sizing, editor}),
                 ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, runtime, extensions, sizing, editor}),
                 ("src/SelectorBinding.cpp", {selector, runtime, extensions, sizing, editor}),
@@ -636,7 +645,7 @@ def check_inventories(base):
                 ("tests/fixtures/selector-binding-v1.json", {selector, runtime}),
                 ("tests/scalar_vectors.py", {"scalar-binding-1451-4"}),
                 ("tests/fixtures/scalar-binding-v1.json", {"scalar-binding-1451-4"}),
-                ("src/BasicLayout.h", {runtime, selector, extensions, sizing, editor, "basic-identity-1451-4",
+                ("src/BasicLayout.h", {runtime, selector, extensions, sizing, editor, mapping, "basic-identity-1451-4",
                                        "basic-raw-1451-4", "bit-limited-prefix",
                                        "1451-4-2004-prefix", "host-inspector", "raw-projection", "port-snapshot"}),
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),

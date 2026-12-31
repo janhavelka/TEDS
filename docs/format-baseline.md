@@ -303,6 +303,10 @@ Node-List count field and the position of the list node's own TEDS data are
 ambiguous in the text. The count is the number of listed URNs, excluding the
 list node (4.2.2), and a mismatch fails. Data after the list in the list
 node is preserved and not assembled; writers put no TEDS data there
-(TEDS-D035). Multi-node assembly is not implemented. The
+(TEDS-D035). [Offline assembly](reader-api.md#offline-node-assembly)
+checks each URN and every page of the selected ordinary nodes, including
+skipped data. It preserves bits above the assembled limit in the output.
+The [worksheet](reports/inputs/node-list-v1.md) exercises both list
+lengths and a URN crossing a page boundary. The
 [capacity note](teds-memory-budget.md) records the planning budget and the
 difference between logical and physical images.

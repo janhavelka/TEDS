@@ -16,8 +16,58 @@ operates a bus, programs a chip, approves calibration or changes excitation.
 | Single DS2430A application register and page | [Assemble a capture](#application-register-captures) for 39 logical bytes, register first | Both original regions, provenance and each status observation |
 | Saved host file | [RawFile](#host-files) with explicit layout and byte ceiling | Original bytes and path, edition, bit limit and mapping outcome |
 | Local device or other bounded source | Bind a region reader to `ReadSource`, then call `readSnapshot` | Read outcome, raw bytes, profile, source and generation |
-| Unknown edition, virtual file with unresolved container, or multi-node arrangement | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
+| Independent bindings and ordinary node captures | [Offline node assembly](#offline-node-assembly) | All originals, including list and skipped pages, plus the exact bit limit |
+| Unknown edition, unresolved container or unbound nodes | Keep the dump opaque until identified | Every region, provenance and unsupported reason |
 | Remote validated port snapshot | Consume the owner's port snapshot and health directly | Remote source, channel, generation, freshness and validity |
+
+## Offline node assembly
+
+Use [NodeImage.h](../include/TEDS/NodeImage.h) for one logical transducer.
+Supply separate expected bindings and observed captures on one route.
+The owner assigns each region a unique nonzero source and each stable
+capture a nonzero generation. Change the epoch on rebinding. Keep those
+values, arrays and all bytes immutable until finished with the plan.
+A matching URN and CRC cannot authenticate a device or detect an owner
+that reuses a generation. Recheck live sources outside this offline API.
+
+1. Select `Ieee1451_4_2004` and `Whole1451_4`. Supply the entire ordinary
+   data memory from address zero per device. Confirm absence of an
+   application register. Put the list binding first, then the expected
+   members in any order. Keep captures in discovery order. Independent
+   sensors on the route use their own single-binding requests.
+2. Set limits for observed and selected nodes, links and total checked
+   pages. Include list and skipped pages. The eight-bit count permits at
+   most 255 other nodes. Set `requiredBits` to the exact capacity needed
+   or zero to map all available bits without a minimum.
+3. Call `planNodeImage(request, spans, capacity)` with caller storage for
+   at most one span per checked page. On success retain the original
+   request and the first `spanCount` spans together. Each names its
+   source, physical bit interval, checksum page and logical start.
+   The plan reports physical bytes, list bits, mapped bits and spare bits.
+4. Call `assembleNodeImage(request, spans, plan.spanCount, output, writableBits)`.
+   Keep both output ranges disjoint from all inputs and each other.
+   On success pair the edition with `Bits{{output.data, n}, result.mappedBits}`
+   where `n` is the mapped size rounded up to bytes. High guard bits are
+   unchanged. The mapped extent says nothing about template closure.
+
+For IEEE 1451.4-2004, 4.2.2, 6.2–6.4, Table 4 and Figures 5–6,
+apply D035 and D036. Verify every page before publication. Read the
+count after the 14-bit selector and two alignment bits. Require exactly
+the other bound URNs. Preserve the list tail only in the original.
+Retain an ordinary start, remove just 14 bits for continuation and
+omit skipped nodes. Stop at the last listed node. An orphan continuation,
+nested list, cycle, repeated link or empty assembly fails. Unsupported
+starts stay raw. The [example test](../tests/test_node_image.cpp)
+checks a 1,198-bit result, including bit 1,197 in the final page.
+
+For a separate `Non1451_4` selection, supply one complete region and
+strictly increasing page indices. Check and concatenate only those
+pages, without interpreting selectors. No page subset is a whole-memory
+1451.4 image. Both profiles use fixed working space. With N selected
+nodes, M observations and P checked pages, work is O(N² + NM + P).
+No partial plan or buffer is published on failure. Diagnose a bad
+page by observation index, physical page index and bit offset. Retain
+the originals for unchanged export on every outcome.
 
 ## Selected paged example
 

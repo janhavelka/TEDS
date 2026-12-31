@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added [offline node assembly](include/TEDS/NodeImage.h) for ordinary
+IEEE 1451.4-2004 captures. Callers can check the plan before copying
+an unaligned logical image. A separate profile selects discontiguous pages.
+
 The [offline inspector](examples/README.md#draft-09-basic-from-a-logical-file)
 now accepts `--draft 0.9` with explicit `--framing preamble` or
 `--framing slice` for logical files. It leaves all bits after Basic opaque.

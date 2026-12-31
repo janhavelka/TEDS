@@ -49,7 +49,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [35](35_virtual-containers.md) | Implement host files and explicit virtual TEDS formats | BLOCKED [report](../reports/prompt_35.md) |
 | [36](36_legacy-storage.md) | Verify DS2430A application-register mapping and lock evidence | COMPLETE [report](../reports/prompt_36.md) |
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | COMPLETE [report](../reports/prompt_73.md) |
-| [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | NOT_STARTED |
+| [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | PARTIAL [report](../reports/prompt_37.md) |
 | [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
 | [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | COMPLETE [report](../reports/prompt_39.md) |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | BLOCKED [report](../reports/prompt_40.md) |
@@ -59,7 +59,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
 | [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | COMPLETE [report](../reports/prompt_43.md) |
-| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | COMPLETE [report](../reports/prompt_44.md) |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | PARTIAL [report](../reports/prompt_44.md) |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
 | [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
@@ -78,7 +78,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | COMPLETE [report](../reports/prompt_57.md) |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
-| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
+| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | PARTIAL [report](../reports/prompt_60.md) |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
 | [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | BLOCKED [report](../reports/prompt_78.md) |
 | [79](79_bench-maintenance.md) | Implement scratch maintenance and rehearse interruption recovery | NOT_STARTED |
@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -636,6 +636,12 @@ Two independent reviews confirmed 47 subjects, 320 template rows and
 still lacks ESP qualification. Remote CI remains deferred to promptset
 end. Hardware and release gates remain open.
 
+On 2026-12-31 [stage 37](../reports/prompt_37.md) checked offline assembly
+over `7f1cc97a`. Both list layouts and the separate profile passed focused
+GCC, i686 and sanitizer tests. Reopened 44, 60 and 67 for storage review,
+port snapshot integration and local subset review. Stage 37 still needs
+independent review and committed acceptance. Remote CI remains deferred.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -985,6 +991,12 @@ Corrections remain unverified. See [COMMON](COMMON.md).
 Use the [source map](SOURCE_MAP.md) pins for peer API, tooling and profile
 comparisons. Record the paths inspected and any upstream differences in the
 report. A public comparison snapshot cannot supply `onewire-driver`.
+
+On 2026-12-31 [stage 37](../reports/prompt_37.md) rechecked internal access
+to IEEE 1451.4-2004 at `7f1cc97a` for 4.1, 4.2.2, 5.1–5.2, 5.4 and 6.2–6.4,
+Table 4 and Figures 2, 5 and 6. Corrections remain unverified. Reproduced
+the [node worksheet](../reports/inputs/node-list-v1.md) independently.
+No new publication rights, driver or hardware evidence.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

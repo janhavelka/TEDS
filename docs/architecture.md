@@ -130,6 +130,16 @@ subsets, partitions and nonzero origins require explicit selection of a
 non-1451.4 profile (5.1.2, 6.2.2, 6.3.1, TEDS-D036). Keep raw capture and unchanged
 export independent of writer policy.
 
+[NodeImage](../include/TEDS/NodeImage.h) takes immutable captures and an
+independently selected set. It verifies pages with `decodePagedImage` and
+classifies physical node starts with `inspectBasicSelector`. The list
+provides a permutation of the other bindings. A second walk publishes
+the checked spans into caller storage. Assembly repeats validation and
+compares every supplied span before the first write. Keep the
+[request and originals](reader-api.md#offline-node-assembly) for provenance,
+including devices with no logical contribution. Live generation checks
+and transfer diagnostics belong to the adapter and owner.
+
 If a node has a one-time-programmable application register, Basic TEDS
 occupies it and precedes main memory in the logical image. The first page checksum
 covers both (5.1.2, 6.2.2). Require confirmed lock for 1451.4 and report

@@ -3,13 +3,17 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | 0c123669b77aa821e16764aea0bc52fbd5eabd40 |
 | Outputs | `audit-storage` |
-| Checks | PASS |
-| Classes | source-review, host-test |
+| Checks | NOT RUN |
+| Classes | None |
 
 ## Evidence
+
+Reopened on 2026-12-31 for [offline node assembly](prompt_37.md).
+Repeat the storage comparisons with both list layouts and the separate page subset.
+Earlier results cover only the recorded revisions. Remote CI is deferred.
 
 ### Storage acceptance, phase d, 2026-12-30
 
@@ -57,62 +61,7 @@ in fresh builds with the [same options](#results-on-the-committed-cli).
   matched. Five clients passed, including 220 injected owner failures.
   Doxygen, host runner and version checks passed.
 
-~~~audit-scope
-{
-  "subjects": {
-    "35": {
-      "revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d",
-      "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"
-    },
-    "36": {
-      "revision": "08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8",
-      "sha256": "25cc7c2e59b1d29a4175d61bc3a64fde1051a6819bf0eeab7a8e286fb7270d62"
-    },
-    "73": {
-      "revision": "fc2e570c678d0318569830d03ed5b1ff09880adc",
-      "sha256": "0b0a639015dd2e6b944b650156204198b714b0e15595ca12878f0868c22f1b83"
-    },
-    "39": {
-      "revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972",
-      "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"
-    },
-    "40": {
-      "revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34",
-      "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"
-    },
-    "43": {
-      "revision": "7603b20da165f0a40ee17f3271726a1514db81c6",
-      "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"
-    }
-  },
-  "checks": {
-    "storage-contract": {
-      "result": "PASS",
-      "path": "tests/test_storage_routes.cpp",
-      "sha256": "fa340b45f9c0c806a1e6f398f0372adedacdb400aaaa0a41d895125cf1f131b9"
-    },
-    "raw-inspector": {
-      "result": "PASS",
-      "path": "tests/test_inspector.py",
-      "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"
-    }
-  },
-  "exclusions": [
-    37,
-    38,
-    68,
-    72,
-    41,
-    42,
-    69
-  ],
-  "gaps": [
-    "Named containers, multi-node images, live register and multi-node acquisition, beta, unlocked-register mapping, draft bodies and ISO pairs remain open.",
-    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
-    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
-  ]
-}
-~~~
+See the [preceding scope](https://github.com/janhavelka/TEDS/blob/7f1cc97adcfa2e6d79c83fb7de185a982c7247a0/docs/reports/prompt_44.md) for the historical audit.
 
 ### Integrated storage review, phase c, 2026-12-30
 
@@ -1286,6 +1235,12 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
+Repeat the storage comparisons with both list layouts and the separate page subset.
+Use the [independent worksheet](inputs/node-list-v1.md) and check that
+a missing final page prevents publication.
+
+### Previous handoff
+
 Verify the wrapper closure commit and sync. Include this scope in
 the [local subset audit](prompt_67.md). Repeat the affected checks
 when a provider or storage path changes. Remote CI is deferred until
@@ -1309,7 +1264,7 @@ failure cases and the common replay.
 | 35 named portion | Permitted `virtual-container` specification and independent sample. Check truncated headers, conflicting metadata and exact export. |
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
 | 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings passed. The logical CLI passed at `0c123669`. Keep beta, unlocked-register mapping and draft bodies excluded. |
-| 37, 68 | Independent node list. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
+| 37, 68 | [Independent node list](inputs/node-list-v1.md) available for offline replay. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage. |
 | 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
 | 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `72704bd9`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
 | 41, 42, 69 | [33](prompt_33.md) supplies bridge edits. Independent mixed vectors for 41 remain missing. Require 40 and same-pin `driver-write` for execution and use [31](prompt_31.md) for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |

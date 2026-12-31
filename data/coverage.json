@@ -316,6 +316,21 @@
       ]
     },
     {
+      "id": "multi-node-mapping",
+      "status": "implemented_image_primitive",
+      "test": "tests/test_node_image.cpp",
+      "evidence": "docs/reports/inputs/node-list-v1.md",
+      "implementation": [
+        "include/TEDS/NodeImage.h",
+        "src/NodeImage.cpp",
+        "include/TEDS/StorageImage.h",
+        "src/StorageImage.cpp",
+        "src/BasicIdentity.cpp",
+        "src/BasicTEDS.cpp",
+        "src/BitStream.cpp"
+      ]
+    },
+    {
       "id": "legacy-draft-and-multi-node",
       "status": "planned"
     },

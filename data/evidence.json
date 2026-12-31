@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "f5993261c1c523c091c06f6d12a60aacaac142ce6f69947e30fd031d2448cd6e"
+      "review_sha256": "0c031abf95bf9abf1725b1fb550ab78ab49745b336256ed967c790047b6c0c8e"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -576,7 +576,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "077b10c9d894bfa93a7e636947e24ec83ba1f2cc6b0e8d02fabcc8f9c2e67d53"
+      "review_sha256": "12e74c8bd3c2659e0eef6a337c6a0fc191b6be3c076f8ad06747fb4a63215703"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +593,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "c7b7b93f7b294ffdc1c7a97049a0977b59d83823617a1ed945bf8e78304e5535"
+      "review_sha256": "fbdb5740f88449d2425eef945e1bc43d73247253e6f307114b3b9e96c63f6654"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +612,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "342178c8f1c56a9d075555cea64d6360e142569de929df68e17c2403642cf773"
+      "review_sha256": "2a533d813b67bde5ca799cd9b6c5a4df63477131768612344c49632cce16f256"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +629,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "31c57a1bb96c6045898f076567f1c73032cfb942c0db9651695b50658584b647"
+      "review_sha256": "beb13d0d089d47faa2213b4055e278f92dd0078eef86ce59683081c2bc1dad93"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9897,6 +9897,35 @@
     },
     {
       "edition": "Ieee1451_4_2004",
+      "role": "mapper",
+      "direction": "decode",
+      "feature": "multi-node-mapping",
+      "branch": "offline",
+      "coverage": "multi-node-mapping",
+      "source": "IEEE1451-4",
+      "locator": "4.1, 4.2.2, 5.2, 5.4, 6.2-6.4, Table 4 and Figures 2, 5-6",
+      "interpretation": "D035 counts other URNs and excludes the list tail. D036 checks every page of each ordinary member. Compare spans and copy all mapped bits without rounding.",
+      "applicability": "conditional",
+      "verification": "regression",
+      "supporting": [
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS offline worksheet v1",
+        "input": "Four and five listed URNs, two independent sensors and a separate page subset.",
+        "expected": "Five spans yield 1198 bits ending in 0xb67d. Separate pages 0 and 2 yield 496 bits.",
+        "negative": "Reject stale or crossed associations, cycles, corruption, short captures and conflicting spans.",
+        "revision": "7f1cc97adcfa2e6d79c83fb7de185a982c7247a0",
+        "permission": "MIT",
+        "test": "tests/test_node_image.cpp",
+        "fixture": "tests/fixtures/node-list-v1.json"
+      },
+      "review_sha256": "ef1524ccf0bd76f374bb2d00ad77097f39c5cf6e9b4b19b6b927a1ef440e5285"
+    },
+    {
+      "edition": "Ieee1451_4_2004",
       "role": "reader",
       "direction": "review",
       "feature": "legacy-draft-and-multi-node",
@@ -9904,13 +9933,13 @@
       "coverage": "legacy-draft-and-multi-node",
       "source": "IEEE1451-4",
       "locator": "4.2.2 and 6.3-6.4",
-      "interpretation": "Need independently ordered nodes and continuation boundaries.",
+      "interpretation": "Offline ordinary nodes have independent ordered images. Register-bearing members, live association and driver replay remain open.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "37b4da43d6b7957f7249dc569607e1831afde51d7f7ddf4b8ee1ca3d0fb416c8"
+      "review_sha256": "004d807e3814e04603390c7f24211a623304b7c090cd5f81af4f5c00294e69fd"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10966,7 +10995,7 @@
         "test": "tests/consumers.cmake",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "9b44d451e0c2aa8ec77c3bfb92e309a8c9516cabc39e2bf2d47102595cce0858"
+      "review_sha256": "fbfb6fcd4f2533d404fda465a9eb724c0295fe1b92ab317edf1c0250f37b310a"
     },
     {
       "edition": "project",

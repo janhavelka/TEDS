@@ -34,5 +34,6 @@ set(TEDS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/../src/DraftBasic.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/BasicIdentity.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/StorageImage.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../src/NodeImage.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/ReadSource.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/../src/Prefix.cpp")

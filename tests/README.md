@@ -1,5 +1,15 @@
 # Native test provenance
 
+## Offline node assembly
+
+Run `ctest --test-dir <build> -R teds_node_image --output-on-failure`.
+The [caller](test_node_image.cpp) uses literal images, URNs, spans and
+payloads from the [independent worksheet](fixtures/node-list-v1.json).
+Follow the [reproduction steps](../docs/reports/inputs/node-list-v1.md)
+to verify the two lists, fresh tails and separate selection. Corruption
+of excluded data must still fail whole-memory validation. The tests
+exercise no reader hardware or driver.
+
 ## Historical Basic
 
 Run `ctest --test-dir <build> -R teds_draft_basic --output-on-failure`.

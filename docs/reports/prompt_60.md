@@ -3,13 +3,18 @@
 | Field | Value |
 | --- | --- |
 | Stage | 60 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | f95408aa67227c0acd143eba0afba801e37e09d9 |
 | Outputs | `port-snapshot` |
-| Checks | PASS |
+| Checks | NOT RUN |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+Reopened on 2026-12-31 for [offline node assembly](prompt_37.md).
+The verified local portion below still covers the earlier snapshot path.
+It does not cover node assembly.
+Earlier results cover only the recorded revisions. Remote CI is deferred.
 
 ### Phase d, local acceptance, 2026-12-26
 
@@ -248,6 +253,13 @@ Following that review the local example prints the second port's actual
 returned voltage. Both host programs were rerun.
 
 ## Next action
+
+Integrate the offline plan and test complete and incomplete node sets
+after stage 37 acceptance.
+Use the [independent worksheet](inputs/node-list-v1.md) and check that
+a missing final page prevents publication.
+
+### Previous handoff
 
 Use this revision for the local snapshot evidence. Repeat the affected
 checks when the inputs below become available. Remote CI is deferred by
