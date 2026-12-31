@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "edition": "Ieee1451_4_2004",
+  "profile": "Whole1451_4",
+  "owner": 7,
+  "route": 2,
+  "epoch": 15,
+  "no_application_register": true,
+  "basic_fields": {
+    "A": [
+      4521,
+      12816,
+      11,
+      37,
+      6887591
+    ],
+    "X": [
+      2517,
+      377,
+      6,
+      9,
+      83
+    ],
+    "Y": [
+      1891,
+      275,
+      2,
+      33,
+      84
+    ]
+  },
+  "nodes": {
+    "L": {
+      "rom": "e710a233445566b8",
+      "region": 31,
+      "generation": 91,
+      "pages": [
+        "88010004e7954ac3d0187be8e70f6ee130f91289e73a33c505d06054e72448a1",
+        "b8f801049aa911d3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b"
+      ]
+    },
+    "A": {
+      "rom": "e7954ac3d0187be8",
+      "region": 32,
+      "generation": 94,
+      "pages": [
+        "e1a911846c95a718697196bbe0052a4f7499bee3082d52779cc1e60b30557a9f"
+      ]
+    },
+    "B": {
+      "rom": "e70f6ee130f91289",
+      "region": 33,
+      "generation": 97,
+      "pages": [
+        "8e040071bac30c569fe8317b84cd1660a9f23b458ed7206ab3fc054f98e12a74"
+      ]
+    },
+    "C": {
+      "rom": "e73a33c505d06054",
+      "region": 34,
+      "generation": 100,
+      "pages": [
+        "d30440aff14396e83a8ddf2174c6186bbd0f52a4f6489bed3f82d42679cb1d60"
+      ]
+    },
+    "D": {
+      "rom": "e72448a1f801049a",
+      "region": 35,
+      "generation": 103,
+      "pages": [
+        "a204802cc155ea7e13a438cd61f68a1fb044d96d02972bbc50e5790ea337c85c",
+        "2ef1851aaf43d468fd9126bb4fe074099e32c75bec8015aa3ed367f88cad7db6"
+      ]
+    },
+    "S": {
+      "rom": "e7bd16eee723ab5b",
+      "region": 36,
+      "generation": 106,
+      "pages": [
+        "7dffff83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8f"
+      ]
+    },
+    "X": {
+      "rom": "e78103020405e471",
+      "region": 37,
+      "generation": 109,
+      "pages": [
+        "63d5495ec0245300000f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d"
+      ]
+    },
+    "Y": {
+      "rom": "e75904050302904e",
+      "region": 38,
+      "generation": 112,
+      "pages": [
+        "6263c744408454000011365b80a5caef14395e83a8cdf2173c6186abd0f51a3f"
+      ]
+    }
+  },
+  "primary": {
+    "observed": [
+      "Y",
+      "D",
+      "C",
+      "X",
+      "A",
+      "L",
+      "B"
+    ],
+    "listed": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "count": 4,
+    "list_bits": 280,
+    "other_sensors": [
+      "X",
+      "Y"
+    ],
+    "fresh_list_pages": [
+      "88010004e7954ac3d0187be8e70f6ee130f91289e73a33c505d06054e72448a1",
+      "69f801049a000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  "skip": {
+    "observed": [
+      "Y",
+      "D",
+      "C",
+      "X",
+      "A",
+      "S",
+      "L",
+      "B"
+    ],
+    "listed": [
+      "S",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "count": 5,
+    "list_bits": 344,
+    "other_sensors": [
+      "X",
+      "Y"
+    ],
+    "list_pages": [
+      "4c010005e7bd16eee723ab5be7954ac3d0187be8e70f6ee130f91289e73a33c5",
+      "8705d06054e72448a1f801049aa911d3f81d42678cb1d6fb20456a8fb4d9fe23"
+    ],
+    "fresh_list_pages": [
+      "4c010005e7bd16eee723ab5be7954ac3d0187be8e70f6ee130f91289e73a33c5",
+      "ec05d06054e72448a1f801049a00000000000000000000000000000000000000"
+    ]
+  },
+  "assembly": {
+    "span_columns": [
+      "node",
+      "physical_bit",
+      "length_bits",
+      "logical_bit"
+    ],
+    "spans": [
+      [
+        "A",
+        8,
+        248,
+        0
+      ],
+      [
+        "B",
+        22,
+        234,
+        248
+      ],
+      [
+        "C",
+        22,
+        234,
+        482
+      ],
+      [
+        "D",
+        22,
+        234,
+        716
+      ],
+      [
+        "D",
+        264,
+        248,
+        950
+      ]
+    ],
+    "bits": 1198,
+    "hex": "a911846c95a718697196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e636b9f2d"
+  },
+  "separate_profile": {
+    "profile": "Non1451_4",
+    "node": "X",
+    "generation": 120,
+    "pages": [
+      "63d5495ec0245300000f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d",
+      "3c91b6db00254a6f94b9de03284d7297bce1062b50759abfe4092e53789dc2e7",
+      "481d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e73"
+    ],
+    "selected_pages": [
+      0,
+      2
+    ],
+    "bits": 496,
+    "hex": "d5495ec0245300000f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d1d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e73"
+  }
+}
