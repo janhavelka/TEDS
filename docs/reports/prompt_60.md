@@ -3,13 +3,47 @@
 | Field | Value |
 | --- | --- |
 | Stage | 60 |
-| Status | PARTIAL |
-| Revision | 81ace93095c92143727bc0848f6449e45cef4642 |
+| Status | COMPLETE |
+| Revision | 6bd4548de0531e9ef685e19185da36800d9f4e70 |
 | Outputs | `port-snapshot` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Offline snapshot acceptance, phase d, 2026-12-31
+
+**Accepted the host example at `6bd4548d`.** The wrapper verified main
+equal to origin/main. The title and three documentation paths match
+request `20261231-090714`. Receipt `20261231-091901-docs-45216` passed
+7/7 over `81ace930`. Clean acceptance `20261231-093325-acceptance-60196`
+passed 9/9 at `6bd4548d` before this documentation checkpoint.
+
+- The wrapper used the [GCC Release configuration](#delivery-and-focused-checks)
+  with MinGW GCC 15.1.0, CMake 4.0.1 and Ninja 1.12.1. The full build
+  and `ctest --test-dir B -C Release -j 4 --output-on-failure --no-tests=error`
+  passed 67/67, including both examples, the inspector comparison and
+  external clients. The offline example reported model 9029, serial
+  11259375, Chr5 code 18 and 84 free bytes. Git whitespace, eligibility,
+  repository validation, 822 prompt checks and repository regressions
+  passed with Python 3.12.10 for the scripts.
+- Repeated the [focused checks](#delivery-and-focused-checks) under
+  `port60-d-093325`. Clang 23.1.8 i686 Release and x86-64 ASan/UBSan
+  each passed 8/8. Both independent worksheets passed. The
+  [host archive](#archive-and-register-checks) passed all 152 member
+  checks and negative cases. Both packaged programs and the separate
+  caller without a template implementation passed. Defined symbols
+  confirmed the link boundaries. The host runner tests, version check
+  and Doxygen 1.13.2 passed.
+- Rechecked the [selected inputs](#inputs-and-selected-scope), including
+  all 16 peer paths and four licences. The producer comparisons and
+  consumer readiness matrix still apply. The stage 4 regression digest,
+  owner test, both worksheet hashes, revision 3 definition and three
+  stage 15 decode rows matched. PyMuPDF 1.27.2.2 confirmed the base
+  edition, imprint and [reviewed locators](#offline-snapshot-verification-phase-c-2026-12-31).
+  Corrections remain unverified. Python independently reproduced both
+  lists with original and fresh tails, the full 1198 bits and the
+  294-bit bridge across two data pages.
 
 ### Offline snapshot verification, phase c, 2026-12-31
 
@@ -17,7 +51,7 @@
 verified main equal to origin/main. The title and 17 paths match request
 `20261231-083706`. Receipt `20261231-085505-native-65512` passed 8/8,
 including 67/67 Release tests, on the phase b edits over `c3521c47`.
-Clean acceptance of the reopened stage is still pending.
+Clean acceptance was pending at that checkpoint.
 
 - Rechecked the [producer revisions and comparison pins](#inputs-and-selected-scope).
   Changes since those reviews match the phase b comparison. The stage 10
@@ -363,6 +397,30 @@ g++ @flags -Iinclude examples/port/local.cpp examples/port/Owner.cpp @raw -o "$w
 
 ## Review
 
+### Acceptance reviews, phase d, 2026-12-31
+
+Two fresh read-only reviewers checked `c3521c47..6bd4548d` in parallel.
+The lead rebuilt their standalone probes and the phase c probes with
+assertions enabled against [Owner.cpp](../../examples/port/Owner.cpp)
+and the acceptance library. All passed.
+
+- The node reviewer swept 0–1198 bits on both lists. All 2398 limits
+  preserved the full mapped image. Changing any of 88 binding fields
+  invalidated the old ticket. All 480 single-byte corruptions failed
+  integrity checks even at zero inspection bits. Source reuse preserved
+  the published copy. Reimport of erased inputs invalidated it.
+- The field reviewer checked seven paths for each of 414 bridge cases.
+  All 2898 passed, covering values and units, omitted decoding, short
+  closure, Basic at 73 bits and stops before bodies 40–42. No import
+  supplied display settings. The isolated two-file receiver rejected
+  replay, a previous session and an expired higher sequence. Its defined
+  symbols included neither TEDS nor a driver.
+
+The lead reread [60](../prompts/60_port-snapshot.md) against the full
+diff and verified the final-page, timeout, replacement, interrupted-write
+and independent-port cases. Neither review found a blocker. No source
+changes were required after acceptance.
+
 ### Independent snapshot reviews, phase c, 2026-12-31
 
 Two fresh read-only reviewers checked `c3521c47..81ace930` in parallel.
@@ -458,10 +516,9 @@ returned voltage. Both host programs were rerun.
 
 ## Next action
 
-In phase d verify the synchronized review checkpoint and the wrapper's
-clean acceptance receipt for the exact committed source. Recheck the
-integrated diff and focused evidence before closure. Stage 67 remains
-open. Remote CI is deferred by the owner until promptset end.
+Include this host evidence in the next [local subset review](prompt_67.md).
+Recheck physical bindings in stage 70 when available. Remote CI is
+deferred by the owner until promptset end. Release gates remain open.
 
 - This example selects only a single Template 33. Add other definitions
   only with the corresponding reviewed decode rows and consumer retests.

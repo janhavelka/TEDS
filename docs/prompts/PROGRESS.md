@@ -78,7 +78,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [57](57_embedded-examples.md) | Exercise bounded firmware consumers and measure resources | COMPLETE [report](../reports/prompt_57.md) |
 | [58](58_editor-evidence.md) | Verify bridge interoperability using independent editors | NOT_STARTED |
 | [59](59_editor-matrix.md) | Extend independent verification to every claimed template | NOT_STARTED |
-| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | PARTIAL [report](../reports/prompt_60.md) |
+| [60](60_port-snapshot.md) | Prepare immutable port snapshots for firmware owners | COMPLETE [report](../reports/prompt_60.md) |
 | [61](61_ci-foundation.md) | Verify integrated offline and optional consumer jobs | NOT_STARTED |
 | [78](78_bench-runner.md) | Build the campaign runner and read-only fixture firmware | BLOCKED [report](../reports/prompt_78.md) |
 | [79](79_bench-maintenance.md) | Implement scratch maintenance and rehearse interruption recovery | NOT_STARTED |
@@ -673,7 +673,14 @@ On 2026-12-31 [stage 60 phase c](../reports/prompt_60.md#offline-snapshot-verifi
 verified the synchronized change at `81ace930` and the phase b native
 receipt (67/67 tests). Two fresh independent reviews and all eight
 focused tests in each of three host builds passed without source repairs.
-Stage 60 awaits clean phase d acceptance. Stage 67 remains open.
+Clean acceptance was pending at that checkpoint.
+
+On 2026-12-31 [stage 60 acceptance](../reports/prompt_60.md#offline-snapshot-acceptance-phase-d-2026-12-31)
+passed 9/9 clean checks at `6bd4548d`, including 67 Release tests.
+Both independent reviews, the 32-bit and sanitizer runs and the
+packaged examples passed. The host scope covers offline node sets,
+ordinary identity, optional Template 33 and copied remote display facts.
+Stage 67 remains open. Product and release gates remain unmet.
 Remote CI is deferred until promptset end.
 
 ## External inputs
@@ -1052,6 +1059,9 @@ At `81ace930` the [phase c review](../reports/prompt_60.md#independent-snapshot-
 reverified the base edition, imprint, same locators and Table A.1.
 Both lists with original and fresh tails and the local bridge matched
 the independent worksheets.
+At `6bd4548d` [stage 60 acceptance](../reports/prompt_60.md#offline-snapshot-acceptance-phase-d-2026-12-31)
+reverified internal IEEE 1451.4-2004 access, imprint and those locators
+and reproduced the node, Basic and bridge expectations.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
