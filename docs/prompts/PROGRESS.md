@@ -651,7 +651,12 @@ On 2026-12-31 the [stage 44 node replay](../reports/prompt_44.md#node-replay-pha
 passed both focused checks over `d0bcf967`. Both lists yielded the expected
 1198 bits. The 496-bit subset also matched. The expanded storage test compares
 the worked prefix across sources and checks loss of the last page after
-planning. Review of the committed changes and clean acceptance remain open.
+planning. The [phase c review](../reports/prompt_44.md#node-review-phase-c-2026-12-31)
+at `2a8bedb9` found that a previous plan could mask missing spans.
+Each limit now needs fresh spans. All twelve truncations left every
+count zero and the output unchanged. Both focused checks passed and
+fresh reviewers verified the repairs. Clean acceptance remains open.
+Remote CI is deferred until promptset end.
 
 ## External inputs
 
@@ -1016,6 +1021,8 @@ On 2026-12-31 [stage 44](../reports/prompt_44.md#node-replay-phase-b-2026-12-31)
 reverified internal access to IEEE 1451.4-2004 at `d0bcf967`, including
 the node, register and draft locators. Reproduced the node and draft
 worksheets and verified both register sources and four image digests.
+Repeated these checks at `2a8bedb9` for the [independent review](../reports/prompt_44.md#independent-node-reviews-phase-c-2026-12-31).
+Confirmed Tables 2 and 3 on printed pages 11 and 12 respectively.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |

@@ -298,9 +298,10 @@ bool replayNodes(const fs::path& dir, bool skip) {
     RawFile file;
     NodeRequest r{edition, StorageProfile::Whole1451_4, bindings, count, seen, count,
                   nullptr, 0, count, count - 1, count + 1, 0};
-    NodeSpan plan[3]{};
     for (const auto limit : {64u, 73u, 74u}) {
         r.requiredBits = limit;
+        // Each call must publish its own spans, even when only the limit changes.
+        NodeSpan plan[3]{};
         const auto p = planNodeImage(r, plan, 3);
         REQUIRE(p.result.status == Status::Ok && p.spanCount == 3 && p.mappedBits == 730 &&
                 p.spareBits == 730 - limit && p.physicalBytes == (skip ? 160u : 128u) &&
@@ -326,7 +327,8 @@ bool replayNodes(const fs::path& dir, bool skip) {
             const auto prior = out;
             const auto bad = assembleNodeImage(r, plan, 3, {out.data(), out.size()}, 730);
             REQUIRE(bad.result.status == Status::Truncated && bad.observedIndex == 1 &&
-                    !bad.mappedBits && !bad.spanCount && out == prior);
+                    !bad.physicalBytes && !bad.listBits && !bad.spanCount &&
+                    !bad.mappedBits && !bad.spareBits && out == prior);
             seen[1].memory = files[1].original();
         }
     }

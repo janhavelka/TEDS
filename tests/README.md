@@ -144,9 +144,10 @@ S has FF FF and zero fill with checksum 02. Give A the worked first
 page above. D has selector 4 and zeros on its first page, then only
 the last payload bit set on its second. Its checksums are FC and 80.
 After removing 14 bits, D contributes 234 + 248 bits. Expect 730 bits
-in all, ending at bit 1 of byte 91. Check the three prefix limits
-against a saved logical file. With the plan retained, shorten D to
-32 or 63 bytes. Neither case may publish even the intact prefix.
+in all, ending at bit 1 of byte 91. Start with empty spans at each
+prefix limit and compare against a saved logical file. Retain each
+plan and shorten D to 32 or 63 bytes. Expect truncation at D with
+zero counts and unchanged output even though the prefix fits on A.
 Export each opaque source unchanged. No live node capture is involved.
 
 Selecting the [ordinary reader](#ordinary-driver-reads) also runs these

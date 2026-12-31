@@ -4,12 +4,68 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | d0bcf96718485dc24f2281c06986640c6cc3ddaa |
+| Revision | 2a8bedb9e155033fe3a4c320def81f122421ccc6 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Node review, phase c, 2026-12-31
+
+**Both focused checks passed** at `2a8bedb9` and the affected suites
+passed again with the [test repairs](#independent-node-reviews-phase-c-2026-12-31).
+The wrapper synchronized the title and five paths in request
+`20261231-073704`. Native receipt `20261231-074650-native-53012` passed
+8/8 checks including 67 tests on the phase b edits over `d0bcf967`.
+Clean acceptance of the repaired test remains pending.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "567c90311d95e6e082490f3e8f19291cb7a229f4e250fd5edd7d301b35d23f5c"}
+}
+~~~
+
+Rechecked all 13 prompts, seven subject reports, eight portion digests
+and six clean producer receipts. The proposed scope passed `check_audit`
+with both check digests and the same [six exclusions](#remaining-evidence).
+39 and 43 supply the required paths. No alternative or template rows
+apply. The [comparison pins](../prompts/SOURCE_MAP.md), four licenses
+and upstream differences matched [phase b](#focused-verification).
+All 65 files of the separate provider export matched `3085b322`.
+The five historical stage 40 target logs still show the same failure.
+
+PyMuPDF 1.27.2.2 confirmed the IEEE 1451.4-2004 base edition, imprint
+and [phase b locators](#node-replay-phase-b-2026-12-31) for internal
+review. Corrections remain unverified. Reproduced the [node worksheet](inputs/node-list-v1.md),
+six [draft pairs and 29 suffixes](inputs/draft-records-v1.md#independent-reproduction)
+and both worked lists. Verified both [register manuals and four image digests](inputs/ds2430a-v1.md).
+
+Repeated the [focused builds](#focused-verification) in fresh directories
+with the same options. Built `teds_port_tests` before running
+`ctest --test-dir B -R '^teds_port_snapshot$' --output-on-failure --no-tests=error`.
+
+- **storage-contract PASS.** Provider 8/8. Reader 20/20, region 5/5,
+  i686 7/7 and x86-64 ASan/UBSan 7/7 before and after the test changes.
+  The isolated caller repeated the [node comparisons](#node-comparisons).
+  Both 1198-bit lists and the 496-bit subset matched in RAM and files.
+  All 22 physical exports matched. Stale L or S, the 96 byte faults
+  and truncation after planning prevented assembly. Both simulated
+  ordinary profiles preserved the prior capture on late cancellation.
+  Both register images rebuilt exactly. The crossed pairs and 640 bit
+  flips failed. Eight of 263,169 observation pairs permitted assembly
+  and planning. The register guide and 414 bridge combinations plus
+  limits and invalid cases passed.
+- **raw-inspector PASS.** Both command suites and all 192 shorter
+  draft limits passed per build. The isolated inspector passed 71 file,
+  27 published selection and 40 cross-layout cases. The existing port
+  example passed. Stage 60 still owns node snapshot integration.
+- **Isolation PASS.** Verified 152 host archive members and built the
+  inspector from the 146 files outside adapters. All three header sets
+  and five clients passed, including 220 owner failures. Ninja and
+  `nm` confirmed [the earlier linkage results](#focused-results).
+  Doxygen 1.13.2, host runner and generated version checks passed.
+  Remote CI remains deferred until promptset end.
 
 ### Node replay, phase b, 2026-12-31
 
@@ -18,12 +74,6 @@
 The stage 37 closure commit matched the three documentation paths in
 request `20261231-071341`. Its clean acceptance receipt covers
 `93ae5cf0`. Review of the new test and clean acceptance remain pending.
-
-~~~verified-portions
-{
-  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "071ecc720a8e8aa93d924667ab27617fdaf0af133db439d2b4c2902102577984"}
-}
-~~~
 
 Checked the 13 subject prompts, seven reports and eight portion digests.
 The [six earlier subjects](#current-subjects-and-inputs) retain their
@@ -548,7 +598,7 @@ applies and the subjects publish no template rows. Excluded 73, 37, 38,
 | [43](prompt_43.md) `7603b20d` | Required raw inspector. test_inspector.py matches. The projection consumer in inspect.cpp matches `b39628a6`. |
 
 Reopened IEEE 1451.4-2004 internally with PyMuPDF 1.27.2.2. Confirmed
-the 14 December imprint, 5.1.1–2 and Tables 2–3 (pp. 10–11), 6.2.2
+the 14 December imprint, 5.1.1–2 and Tables 2–3 (pp. 10–12), 6.2.2
 (p. 16), 6.3.1 and Table 4 (pp. 18–19), 6.5 Figure 7 (p. 21),
 7.2.2 (p. 24) and Table A.1 (p. 126). Apply D036, D037 and D112.
 The bank order in 9.2.7 (p. 77) and informative Annex E (p. 328)
@@ -754,7 +804,7 @@ because none has a report. See [remaining evidence](#remaining-evidence).
 #### Sources and fixtures
 
 Reopened IEEE 1451.4-2004 internally with PyMuPDF 1.27.2.2. Verified
-5.1.1–2 and Tables 2–3 pp. 10–11, 6.2.2 p. 16, 6.3.1 pp. 18–19,
+5.1.1–2 and Tables 2–3 pp. 10–12, 6.2.2 p. 16, 6.3.1 pp. 18–19,
 6.5.1 p. 21, 7.2.2 p. 24 and Table A.1 p. 126. Corrections remain
 unverified. Internal review only. Applied D036, D037, D041, D054,
 D072–D074 and D092. Repacked the [worked example](#focused-checks)
@@ -1060,6 +1110,34 @@ describe the independent page construction.
 
 ## Review
 
+### Independent node reviews, phase c, 2026-12-31
+
+Two independent read-only reviewers examined `d0bcf967..2a8bedb9`
+in parallel. The source reviewer reproduced the bit layouts and found
+two citations that omitted p. 12. I checked the table headings and
+grids and corrected both references. Table 2 is on p. 11 and Table 3
+on p. 12.
+
+The consumer reviewer found that [replayNodes](../../tests/test_storage_routes.cpp)
+could reuse the preceding limit's spans. In two disposable builds I
+made `planNodeImage` return success and the correct counts without
+writing spans, once at 73 bits and once at 74. Both passed the old
+test. Each limit now starts with empty spans. Both faulty builds
+failed the span check.
+I also checked all five counts on failure against [NodeResult](../../include/TEDS/NodeImage.h).
+All twelve retained-plan truncations identified D, returned zero counts
+and preserved all 92 output bytes. Setting each count to one separately
+or changing the first output byte on failure tripped the new assertion.
+The unmodified mapper passed the rerun.
+
+Two fresh parallel reviewers rechecked the source and consumer changes
+over `2a8bedb9` and found no further issue. I reread the prompt and
+integrated diff and traced the two targeted reads through cleanup and
+the owner's final check. The caller maps the capture with the offline
+decoder. No template dispatch, program or lock command was reachable.
+The [DS24B33 staging caveat](prompt_40.md) remains. No production code
+changed or producer evidence was invalidated.
+
 ### Node reviews, phase b, 2026-12-31
 
 Two independent read-only reviews ran in parallel at `d0bcf967`.
@@ -1347,9 +1425,10 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Verify the wrapper commit and sync. Review the [node replay](#node-replay-phase-b-2026-12-31)
-and full audit scope independently on the committed changes. Repeat the
-focused checks before clean acceptance. Keep 60 and 67 open.
+Verify the wrapper commit, native receipt and sync. Require fresh clean
+acceptance on the committed test repair. Recheck the [phase c scope](#node-review-phase-c-2026-12-31)
+and repeat the independent reviews and focused tests before recording
+the audit scope. Keep 60, 67 and the [remaining gates](#remaining-evidence) open.
 
 ### Previous handoff
 
