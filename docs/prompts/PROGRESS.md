@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -629,6 +629,13 @@ The 47 subjects, 320 template rows and 32 exclusions matched phase b.
 Phase d needs clean acceptance. Remote CI is deferred to promptset
 end. Hardware and release gates remain open.
 
+On 2026-12-31 [stage 67 acceptance](../reports/prompt_67.md#draft-basic-acceptance-phase-d-2026-12-31)
+passed 9/9 clean checks and all four local audit checks at `42188468`.
+Two independent reviews confirmed 47 subjects, 320 template rows and
+32 exclusions. The audit covers explicit draft 0.9 raw Basic. Stage 40
+still lacks ESP qualification. Remote CI remains deferred to promptset
+end. Hardware and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -964,6 +971,13 @@ the storage and draft locators above, including the informative Annex I
 grid. Reproduced the six raw pairs and 29 suffixes. Both manual digests,
 all four image digests and the 65 provider files matched. No new fixture
 or redistribution rights.
+
+On 2026-12-31 at `42188468` the [stage 67 acceptance review](../reports/prompt_67.md#draft-basic-review-phase-d)
+reverified internal access to all 14 base publications with PyMuPDF
+1.27.2.2. Rechecked the IEEE 1451.4-2004 imprint and storage and draft
+locators above, including the grid on p. 378. Reproduced the six pairs
+and 29 suffixes. Both manual digests, all four image digests and 65
+provider files matched. Rights and fixture scope are unchanged.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
