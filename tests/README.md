@@ -50,12 +50,28 @@ CTest runs the local and remote examples and [test_port.py](test_port.py).
 The latter runs [the owner cases](test_port.cpp) and compares the output
 with the separate inspector. The first page is the synthetic projection
 vector below. The second has checksum FF, 30 zero bytes and a final 01.
-The sums are 768 and 256. At 64 meaningful bits only raw Basic is
-available. At 73 the ID fails at bit 66, field 6. At 74 and 77 ID 255
+The sums are 768 and 256. At 64 bits the raw prefix stops after Basic.
+At 73 the ID fails at bit 66, field 6. At 74 and 77 ID 255
 ends inspection at bit 74. Changing the last byte to 02 breaks page 1.
-Also check excessive extents and unsupported editions in combination.
+The independent ordinary identity remains available at 73 bits even
+though the prefix fails. Check excessive extents and unsupported editions in combination.
 An omitted bit count, zero and an explicit full length stay distinct.
 Unknown origin or layout codes leave the complete original opaque.
+
+Both [node lists](fixtures/node-list-v1.json) use separate expected and
+discovery orders. Check every original and compare both 1198-bit results
+with the worksheet and the inspector. Losing the final page prevents even
+a 64-bit inspection. Change the generation of each node in turn, including
+the list and skipped node. The second port stays current.
+
+The [bridge worksheet](fixtures/bridge-33-v1.json) supplies three full
+bridge records at 278, 294 and 320 bits. Cut the last bit or select an
+invalid measurand. Replace closure at 291 by selector 0 and ID 40 to stop
+at 301 without publishing any bridge fields. Check unused properties.
+The local example splits the 294-bit case at 248. D starts with selector
+4 followed by 46 remaining bits and zero fill. L lists A then D using the
+node worksheet URNs. The three page checksums in L, A, D order are
+9e, c4 and cb hex. The two data pages supply 248 + 234 bits.
 
 The owner scenarios inject transfer faults, replace the backend, change
 raw Basic while balancing the checksum, and keep a timed-out request

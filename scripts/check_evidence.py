@@ -677,16 +677,21 @@ def review_digests(root, docs, handoffs):
                             and item["status"] == "implemented_raw_only",
                             f"wrong projection inputs {key}")
                 elif cid == "port-snapshot":
-                    require(code == ["examples/port/Owner.cpp", "examples/port/Owner.h",
-                                     "examples/port/Remote.h", "examples/port/local.cpp",
-                                     "examples/port/remote.cpp", "include/TEDS/Projection.h",
-                                     "src/ReadSource.cpp", "src/Prefix.cpp", "src/BasicTEDS.cpp",
-                                     "src/BitStream.cpp", "src/StorageImage.cpp"]
-                            and vector["test"] == "tests/test_port.cpp"
-                            and item["status"] == "implemented_raw_only",
+                    require(code == coverage["runtime-binding-1451-4"]["implementation"]
+                            + ["examples/port/Owner.cpp", "examples/port/Owner.h",
+                               "examples/port/Remote.h", "examples/port/local.cpp",
+                               "examples/port/remote.cpp", "include/TEDS/Projection.h",
+                               "src/ReadSource.cpp", "src/Prefix.cpp", "include/TEDS/NodeImage.h",
+                               "src/NodeImage.cpp", "include/TEDS/StorageImage.h", "src/StorageImage.cpp",
+                               "src/SensorFields.h", "src/SensorRecord.h",
+                               "src/Bridge33.cpp", "src/Bridge33.h", "include/TEDS/Bridge33.h"]
+                            and vector["test"] == item["test"] == "tests/test_port.cpp"
+                            and item["status"] == "implemented",
                             f"wrong port inputs {key}")
                     prefixes += ("examples/port/",)
                     pin("tests/test_port.py", ("tests/",))
+                    pin("tests/fixtures/node-list-v1.json", ("tests/fixtures/",))
+                    pin("tests/fixtures/bridge-33-v1.json", ("tests/fixtures/",))
                 for path in code:
                     pin(path, prefixes)
                 if "src/BasicTEDS.cpp" in code:

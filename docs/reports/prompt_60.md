@@ -4,19 +4,158 @@
 | --- | --- |
 | Stage | 60 |
 | Status | PARTIAL |
-| Revision | f95408aa67227c0acd143eba0afba801e37e09d9 |
+| Revision | c3521c47ac19211a2ce3abb97392ce1c7a2c8115 |
 | Outputs | `port-snapshot` |
-| Checks | NOT RUN |
+| Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-31 for [offline node assembly](prompt_37.md).
-The verified local portion below still covers the earlier snapshot path.
-It does not cover node assembly.
-Earlier results cover only the recorded revisions. Remote CI is deferred.
+### Offline nodes and bridge import, phase b, 2026-12-31
+
+**PASS for focused host checks on the working diff over `c3521c47`.**
+The checkout and wrapper agreed on main and origin/main. The title
+and three files of stage 44 request `20261231-080112` match that commit.
+Documentation receipt `20261231-081144-docs-71540` passed 7/7 over
+`a6a94ce2`. Clean receipt `20261231-080112-acceptance-63312` covers
+stage 44 at `a6a94ce2` only. No acceptance or remote result for these edits.
+
+#### Inputs and selected scope
+
+- Rechecked [8](prompt_8.md) at `25cdde35`. Since then Basic and
+  Prefix share BasicLayout, StorageImage changed overlap handling
+  and added register support, and reader and boundary tests evolved.
+  ReadSource and BitStream match. The [43](prompt_43.md) inspector
+  at `7603b20d` gained [54](prompt_54.md) projection and draft
+  dispatch. The 43 inspector test, [35](prompt_35.md) raw file helper
+  at `1ba5b793` and 54 projection and test at `b39628a6` match.
+  No alternative or mandatory template gate applies. The owner and
+  port tests were unchanged since `f95408aa` before this diff.
+- [37](prompt_37.md) at `93ae5cf0` supplies the unchanged node API,
+  source, tests and [worksheet](inputs/node-list-v1.md). Compared
+  [44](prompt_44.md) at `a6a94ce2`, including its [730-bit replay](../../tests/test_storage_routes.cpp).
+  Checked the LF digest, eight URNs by polynomial division, checksums,
+  listed order, spans and Basic values in Python without TEDS. Both
+  original and fresh lists give 1198 bits ending in `0xb67d`. Rechecked
+  96 single-byte faults and the 496-bit subset. The port selects only
+  whole ordinary regions, excluding unrelated sensors.
+- [10](prompt_10.md) at `6a449979` supplies ordinary identity. Its
+  later BasicIdentity.cpp change concerns writing. Selected the three
+  [15](prompt_15.md) **decode** rows below for a single bridge.
+  [13](prompt_13.md) at `a289d809` supplies DecodedResult v1 through
+  [76](prompt_76.md) at `b1a85328` and the [14 review](prompt_14.md#schema-and-runtime-verdict)
+  at `f019370f`. The current [typed decoder](../../src/Bridge33.cpp)
+  uses [SingleRecord](../../src/SensorRecord.h) and RuntimeBinding.
+  Compared with `f019370f`, the shared measure path, descriptor and
+  selector implementations evolved. The single-record decode path,
+  bridge source, public header, test and fixture match. Reproduced
+  definition revision 3 SHA-256 `506e5a270bb96bccfcc9a7e37c9eb48c3fd9ff385524305a56007ba1475258a1`.
+- PyMuPDF 1.27.2.2 verified the owner-authorized IEEE 1451.4-2004
+  base edition and 14 December imprint internally. Checked 4.1,
+  4.2.2, 5.1, 5.2, 5.4, 6.2 through 6.5, 7.4.5.2.5, Tables 2–4, 9, A.10 and
+  A.22, Figures 2, 5 and 6 and A.5 pp. 215–223. Follow D035, D036,
+  D076 and D114. The [publisher listing](https://standards.ieee.org/ieee/1451.4/2168/)
+  and available base copy did not establish corrections. No publication
+  rights inferred. Only original synthetic MIT inputs were used in tests.
+- Read the 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+  MIT licences at the pins. Local upstream differences match [37](prompt_37.md#sources-and-dependencies).
+  AT21CS11 `4f5e20ce` changed AT21CS, Bus and BringupCli, TMP1x2
+  `04c73cdd` matched, TMP11x `49b8fb55` changed all four paths and
+  OneWireEEPROM `a3028803` changed the three documents. Compared
+  SensorCore 142–145, MachineCore ownership and FieldCore architecture,
+  manifest, generator and matrix inputs read-only. No selected product
+  pins, firmware edits, builds or adoption claims.
+
+~~~template-handoffs
+[
+  {"template":33,"branch":"precision-0","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-1","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"},
+  {"template":33,"branch":"precision-2","direction":"decode","producer":15,"revision":"f019370f63e6f15aa50d5c725ae58e992cfd3c76","fixture":"tests/fixtures/bridge-33-v1.json","sha256":"974f240bacde2026b9e72e119b4c9a0f00882eb693f5879f320f97ccb7cb3e72"}
+]
+~~~
+
+#### Delivery and focused checks
+
+[Owner](../../examples/port/Owner.cpp) checks the saved association and
+current port before import and publication and resolves the same live
+facts at use. It retains all originals, observation order, expected
+bindings, spans and logical bits. An incomplete list invalidates earlier
+tickets. Even a 64-bit inspection requires the last page. The caller
+keeps rejected captures. The [local application](../../examples/port/local.cpp)
+uses the [independently packed 294-bit example](../../tests/README.md#port-snapshots).
+Its three page sums were checked separately in Python by splitting the
+fixture at 248 bits and shifting the remainder by 14. The complete
+bridge consumes 294 of 482 mapped bits. The bridge's reported interval
+and date are fields of 33. No calibration template or permission follows.
+
+Windows, Python 3.12.10, CMake 4.0.1, Ninja 1.12.1. In separate
+`port60-b-083706` subdirectories B, ran the following from the checkout.
+
+~~~sh
+python -B tests/check_basic_vectors.py
+python -B tests/check_bridge_vectors.py
+cmake -S . -B B -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release -DTEDS_BUILD_TESTS=ON -DTEDS_BUILD_EXAMPLES=ON -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -Wconversion -Werror -fno-exceptions -fno-rtti"
+cmake --build B --target teds_port_tests teds_port teds_inspect teds_bridge_tests teds_node_tests teds_identity_tests teds_projection_tests teds_remote --parallel 4
+ctest --test-dir B --output-on-failure --no-tests=error -R "^teds_(identity|projection|node_image|bridge_33|inspector|local_port|remote_port|port_snapshot)$"
+~~~
+
+The worksheets passed for all 32 Chr5 codes and 414 bridge combinations.
+All eight tests passed with MinGW GCC 15.1.0, LLVM-MinGW Clang 23.1.8
+i686 Release with `-DTEDS_TEST_REQUIRE_32_BIT=ON`, and x86-64 Clang
+Debug with flags `-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-exceptions -fno-rtti`.
+Prepend the matching target's bin directory before LLVM's bin on PATH.
+The first i686 inspector launch failed with Windows 0xc000007b using
+the host runtime path. Both affected tests passed with the i686 path.
+
+The [tests](../../tests/test_port.cpp) cover both lists, lost or damaged
+pages, skipped generations, exact and absent lengths, source reuse,
+Basic warnings, all three full bridge precisions, omitted decoder,
+malformed selection, unused values and short closure. The
+[CLI comparison](../../tests/test_port.py) checks four paged prefixes,
+four mapping diagnostics and both full node images. The [readiness matrix](../consumer-integration.md#port-snapshot-readiness)
+keeps all product gates open.
+
+#### Archive and register checks
+
+- `python -B tests/test_distribution.py --host B/archive` verified
+  152 members and archive regressions. Configured the unpacked source
+  with the GCC Release options above and tests off. Built and ran
+  `teds_port` and `teds_remote`. Checked `nm -C --defined-only` on both.
+  The local example linked the node, Basic and bridge operations without
+  the CLI, calibration decoders or driver. The receiver had no TEDS or
+  driver symbols. A separate caller using the default owner passed a
+  manual declaration and a 74-bit ID 33 prefix with only Owner.cpp,
+  ReadSource, NodeImage, StorageImage, Prefix, BasicIdentity, BasicTEDS
+  and BitStream. It needed no template implementation.
+- `python -B tests/test_host_runner.py`, `python -B scripts/generate_version.py --check`
+  and Doxygen 1.13.2 with `tests/Doxyfile` and output in B/api passed.
+  No package paths changed.
+- Ran `tests/test_repository.py`'s `check_inventories` on a disposable
+  copy. The initial checker flagged the changed shared regression.
+  Refreshed the [stage 4](prompt_4.md) test digest after that check
+  passed. The [evidence register](../../data/evidence.json) retains
+  `84fb5285` for the original two-page fixture. The port review digest
+  now also covers both worksheets, the mapping and the selected runtime.
+  Only this claim changed. All 417 claims passed validation.
+  `python -B scripts/check_repository.py`, `python scripts/check_promptset.py --next`
+  and `git diff --check` passed. The checker still selects 60.
+  Full local regression and acceptance receipts remain with the wrapper.
+
+~~~verified-portions
+{
+  "local": {
+    "result": "PASS",
+    "path": "tests/test_port.cpp",
+    "sha256": "b8fa3c5ab7374b8b5267f5e5edea684c9d22b60ff56cb7216061424ba2743c37"
+  }
+}
+~~~
 
 ### Phase d, local acceptance, 2026-12-26
+
+This earlier acceptance covered only the original port example at
+`f95408aa67227c0acd143eba0afba801e37e09d9`. Its owner test LF SHA-256
+was `ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07`.
 
 The wrapper verified main equal to origin/main at `f95408aa`. The title
 and ten paths matched request `20261226-023704`. Native receipt
@@ -80,16 +219,6 @@ PASS covers the following focused checks on the working changes over
   and Doxygen with `tests/Doxyfile` and output under `$work/api`.
 - `python scripts/check_promptset.py --next` passed and selected 60.
   `git diff --check 46bac037` passed for the integrated change.
-
-~~~verified-portions
-{
-  "local": {
-    "result": "PASS",
-    "path": "tests/test_port.cpp",
-    "sha256": "ca55f598a7a1ee4d91e48e4bab620198230062e0d8ec234f96186698bc5dfc07"
-  }
-}
-~~~
 
 ### Phase b, 2026-12-26
 
@@ -197,6 +326,20 @@ g++ @flags -Iinclude examples/port/local.cpp examples/port/Owner.cpp @raw -o "$w
 
 ## Review
 
+### Phase b independent reviews, 2026-12-31
+
+Two fresh read-only reviewers ran in parallel on the implementation
+over `c3521c47`. Neither found a blocking defect. The node reviewer
+checked lifetime, bounds and invalidation. The lead reran the reviewer's
+separate probes for 480 shorter lengths, 480 byte changes and 88 binding
+changes. All passed. Clarified caller retention on failure and the
+permuted discovery order. The decode reviewer checked ordinary identity,
+bridge fields, isolation and policy. The lead repeated 3580 complete
+and shortened cases and three appended ID 40 stops. Added permanent
+regressions for unused fields and the stop at 301. Repeated the focused
+matrix above. Reread [60](../prompts/60_port-snapshot.md) against the
+integrated diff. The earlier reviews below apply only to their revisions.
+
 ### Phase d
 
 Two fresh read-only reviewers checked `46bac037..f95408aa` in parallel.
@@ -254,12 +397,25 @@ returned voltage. Both host programs were rerun.
 
 ## Next action
 
-Integrate the offline plan and test complete and incomplete node sets
-after stage 37 acceptance.
-Use the [independent worksheet](inputs/node-list-v1.md) and check that
-a missing final page prevents publication.
+Verify the wrapper's native receipt, commit and sync for this diff.
+Review the complete stage 60 change independently in phase c. Repeat
+the focused tests above and check the archive, link boundaries and
+evidence pins. Stage 67 remains open. Remote CI is deferred by the
+owner until promptset end.
 
-### Previous handoff
+- This example selects only a single Template 33. Add other definitions
+  only with the corresponding reviewed decode rows and consumer retests.
+  Calibration templates 40–42 lack published handoffs from 19–21.
+  An unsupported chain provides no settings. Retest named wrappers when
+  35 has a permitted specification and sample. Draft and register
+  layouts remain outside this example.
+- Stage 40 has simulated host reads and an outstanding ESP build failure.
+  Repeat live acquisition and recovery with qualified 40, 42, 68, 69 and
+  72 bindings, one reviewed driver and capability tests. No durable
+  journal, hardware, editor exchange, tagged dependencies, product
+  adoption or release checks are established here.
+
+### Previous handoff, 2026-12-26
 
 Use this revision for the local snapshot evidence. Repeat the affected
 checks when the inputs below become available. Remote CI is deferred by

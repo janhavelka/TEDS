@@ -664,6 +664,13 @@ subjects and eight verified portions. Six subjects remain excluded.
 Stage 40 still lacks ESP qualification. Stages 60 and 67 remain open.
 Remote CI is deferred until promptset end.
 
+On 2026-12-31 [stage 60 phase b](../reports/prompt_60.md#offline-nodes-and-bridge-import-phase-b-2026-12-31)
+passed eight focused tests in each of three host builds on edits over
+`c3521c47`. Both 1198-bit node sets, ordinary Basic and three Template 33
+decode rows passed. Two read-only reviews passed. Verify the wrapper
+receipt and synchronized change before phase c. Stage 67 remains open.
+Remote CI is deferred until promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1032,6 +1039,10 @@ Confirmed Tables 2 and 3 on printed pages 11 and 12 respectively.
 At `a6a94ce2` [stage 44 acceptance](../reports/prompt_44.md#node-acceptance-phase-d-2026-12-31)
 reverified the edition and locators, both worksheets, both register
 sources and all four image digests.
+At `c3521c47` on 2026-12-31 [stage 60](../reports/prompt_60.md#inputs-and-selected-scope)
+rechecked internal IEEE 1451.4-2004 access, the node locators above,
+6.5, 7.4.5.2.5, Tables 9, A.10 and A.22 and A.5 pp. 215–223. Reproduced
+the node, Basic and bridge worksheets for this host consumer.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |

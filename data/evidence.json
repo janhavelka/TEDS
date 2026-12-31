@@ -10949,8 +10949,8 @@
       "branch": "owner",
       "coverage": "port-snapshot",
       "source": "project",
-      "locator": "TEDS-D058, D075, D076, R028. IEEE 1451.4-2004 raw prefix and page checks per 6.2.2, 6.3.1, 6.5 and Tables 2, 3, 4 and A.1.",
-      "interpretation": "Serialized example owner, manual settings and copied remote display facts only. Raw captures remain diagnostic.",
+      "locator": "TEDS-D058, D075, D076, D114, R028. IEEE 1451.4-2004 4.2.2, 5.1-2, 5.4, 6.2-5, Tables 2-4, 9, A.1, A.10, A.22 and Figures 2, 5, 6.",
+      "interpretation": "Serialized host owner. Offline nodes, ordinary identity and optional Template 33 decode are diagnostic. Only manual settings supply copied display facts.",
       "applicability": "applicable",
       "verification": "regression",
       "supporting": [
@@ -10963,12 +10963,12 @@
         "revision": "84fb52858b3b739db81d45d6e912e66a15b9da93",
         "test": "tests/test_port.cpp",
         "fixture": "tests/test_port.cpp",
-        "input": "Two pages, 77 meaningful bits, raw Basic starting at 11 hex, template ID 255. Independent manual channels.",
-        "expected": "All 64 bytes retained, opaque after bit 74. One record per port, separate measurement and display handoff.",
+        "input": "Two pages, 77 meaningful bits, raw Basic starting at 11 hex, template ID 255. Independent manual channels. Node-list v1 and bridge-33 v1 worksheets.",
+        "expected": "All 64 bytes retained, opaque after bit 74. Both lists map all 1198 bits. Three bridge precisions decode through closure. One record per port, separate measurement and display handoff.",
         "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
         "permission": "MIT"
       },
-      "review_sha256": "4bd018d2e9f0f206a6820d2e21bac4e44b54f0111fbee3b91dc2cca138e1605e"
+      "review_sha256": "5d45eca09ad4340724e0c5c3147dd4baa9b9d3587aea60a97e4b88d762f0d813"
     },
     {
       "edition": "project",

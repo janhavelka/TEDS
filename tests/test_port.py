@@ -29,8 +29,6 @@ def main(owner, inspector):
                           raw["serialNumber"], raw.get("selector", 0), raw.get("templateId", 0),
                           int(raw.get("templateIdOutOfRange", False))]
             expected.append(" ".join(map(str, values)))
-        if observed != expected:
-            raise AssertionError((observed, expected))
         # Match the combined-fault cases in compareInspector as well.
         path.write_bytes(path.read_bytes()[:-1] + b"\x02")
         for layout, edition, bits, code, status in (
@@ -43,7 +41,23 @@ def main(owner, inspector):
                                  capture_output=True, timeout=15)
             if run.returncode != code or json.loads(run.stdout)["status"] != status:
                 raise AssertionError((code, status, run))
-        print("Passed port cases, four prefix comparisons and four mapping diagnostics.")
+        worksheet = Path(__file__).parent / "fixtures" / "node-list-v1.json"
+        image = json.loads(worksheet.read_bytes())["assembly"]
+        path.write_bytes(bytes.fromhex(image["hex"]))
+        run = subprocess.run([inspector, "inspect", "--source", str(path), "--synthetic",
+                              "--edition", "Ieee1451_4_2004", "--layout", "logical",
+                              "--bits", str(image["bits"])], capture_output=True, timeout=15)
+        row = json.loads(run.stdout)
+        if run.returncode != 4 or row["stop"] != "OtherSelector" or row["validBits"] != 1198:
+            raise AssertionError(run)
+        raw = row["raw"]
+        values = [row["validBits"], row["status"], row["consumedBits"], raw["manufacturerId"],
+                  raw["modelNumber"], raw["versionLetterCode"], raw["versionNumber"],
+                  raw["serialNumber"], raw["selector"], 0, 0]
+        expected.extend([" ".join(map(str, values)), image["hex"]] * 2)
+        if observed != expected:
+            raise AssertionError((observed, expected))
+        print("Passed port cases, four paged prefixes, four diagnostics and two node images.")
 
 
 if __name__ == "__main__":

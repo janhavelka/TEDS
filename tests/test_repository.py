@@ -541,7 +541,10 @@ def check_inventories(base):
         change(fixtures("raw-projection", "borrowed-original")[0], "supporting", [], "wrong fixture source")
         port = next(e for e in docs["data/coverage.json"]["entries"] if e["id"] == "port-snapshot")
         change(port, "implementation", port["implementation"][1:], "wrong port inputs")
-        change(port, "status", "implemented", "wrong port inputs")
+        change(port, "status", "implemented_raw_only", "wrong port inputs")
+        for source in ("src/NodeImage.cpp", "src/BasicIdentity.cpp", "src/Bridge33.cpp"):
+            change(port, "implementation", [p for p in port["implementation"] if p != source],
+                   "wrong port inputs")
         change(fixtures("port-snapshot", "owner")[0], "supporting", [], "wrong fixture source")
         check_evidence(base, docs, proofs)
         change(regression["vector"], "expected", "different", "stale evidence", "record-10")
@@ -601,23 +604,26 @@ def check_inventories(base):
         rejected("stale evidence", "record-10")
         code.write_bytes(original_code)
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
+        runtime_users = {runtime, extensions, sizing, editor, "port-snapshot"}
         for path, affected in (
                 ("tests/fixtures/ds2430a-v1.json", {"application-register-capture"}),
-                ("tests/fixtures/node-list-v1.json", {mapping}),
-                ("src/NodeImage.cpp", {mapping}),
+                ("tests/fixtures/node-list-v1.json", {mapping, "port-snapshot"}),
+                ("src/NodeImage.cpp", {mapping, "port-snapshot"}),
+                ("tests/fixtures/bridge-33-v1.json", {sizing, "port-snapshot"}),
+                ("src/Bridge33.cpp", {sizing, editor, "port-snapshot"}),
                 ("tests/test_node_image.cpp", {mapping}),
                 ("tests/fixtures/draft-records-v1.json", {"draft-basic-0-9"}),
                 ("src/DraftBasic.cpp", {"draft-basic-0-9"}),
                 ("tests/fixtures/basic-identity-v1.json", {"basic-identity-1451-4"}),
                 ("tests/check_basic_vectors.py", {"basic-identity-1451-4"}),
                 ("src/BasicIdentity.cpp", {"basic-identity-1451-4", "scalar-binding-1451-4",
-                                           selector, runtime, extensions, sizing, editor, mapping}),
-                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, runtime, extensions, sizing, editor}),
-                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, runtime, extensions, sizing, editor}),
-                ("src/SelectorBinding.cpp", {selector, runtime, extensions, sizing, editor}),
-                ("src/Descriptor.cpp", {"descriptor-runtime", runtime, extensions, sizing, editor}),
-                ("src/Descriptor.h", {"descriptor-runtime", selector, runtime, extensions, sizing, editor}),
-                ("src/RuntimeBinding.h", {runtime, extensions, sizing, editor}),
+                                           selector, *runtime_users, mapping}),
+                ("src/ScalarBinding.cpp", {"scalar-binding-1451-4", selector, *runtime_users}),
+                ("src/Sections.cpp", {"section-traversal", "descriptor-runtime", selector, *runtime_users}),
+                ("src/SelectorBinding.cpp", {selector, *runtime_users}),
+                ("src/Descriptor.cpp", {"descriptor-runtime", *runtime_users}),
+                ("src/Descriptor.h", {"descriptor-runtime", selector, *runtime_users}),
+                ("src/RuntimeBinding.h", runtime_users),
                 ("src/Voltage30.cpp", {extensions, sizing}),
                 ("tests/extension_vectors.py", {extensions, sizing}),
                 ("tests/test_extensions.cpp", {extensions}),
@@ -629,7 +635,7 @@ def check_inventories(base):
                 ("tests/fixtures/first-sensors-v1.json", {sizing}),
                 ("docs/reports/inputs/record-sizing-v1.md", {sizing}),
                 ("src/RecordStorage.cpp", {sizing}),
-                ("src/DescriptorChecks.h", {"descriptor-runtime", runtime, extensions, sizing, editor}),
+                ("src/DescriptorChecks.h", {"descriptor-runtime", *runtime_users}),
                 ("src/RecordEditor.cpp", {editor}),
                 ("src/RecordEditor.h", {editor}),
                 ("tests/test_edit.cpp", {editor}),

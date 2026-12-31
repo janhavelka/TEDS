@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+The [port example](examples/README.md#port-snapshots) now retains
+complete offline node sets, decodes ordinary Basic separately from raw
+inspection and optionally reports a complete Template 33 bridge.
+Missing pages and changed node bindings invalidate the whole port.
+
 Added [offline node assembly](include/TEDS/NodeImage.h) for ordinary
 IEEE 1451.4-2004 captures. Callers can check the plan before copying
 an unaligned logical image. A separate profile selects discontiguous pages.

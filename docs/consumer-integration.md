@@ -371,7 +371,7 @@ with synthetic inputs. All product gates below remain **unmet**.
 
 | Consumer path | Public demonstration | Required product evidence |
 | --- | --- | --- |
-| SensorCore 142 | Manual bridge declaration, declared import, one immutable observation per port and separate channel keys | Review a tagged TEDS release and resolved commit, licence, exact edition, supported branches and images from two named independent editors per supported template. Test the selected and omitted builds. |
+| SensorCore 142 | Manual profile, ordinary Basic and optional Template 33 import with one immutable observation per port and separate channel keys | Review a tagged TEDS release and resolved commit, licence, exact edition, supported branches and images from two named independent editors per supported template. Test the selected and omitted builds. |
 | SensorCore 143 | The simulated source reports failures and binding changes. | Select the actual board, backend and read-only line owner. Verify a tagged driver and resolved commit for both required chip profiles, timing, power and contention independently of TEDS. |
 | SensorCore 144 | Recheck connection, configuration, ROM, raw Basic, epoch and route. Reject late completions and unrelated samples. | Pin a tagged read adapter tested with the exact driver commit from 143. Repeat snapshot and discovery tests with two fresh full reads under one lease, target participation, cleanup, replacement and the actual acquisition workload. |
 | SensorCore 145 | Pending, unreadable and missing expected owner records prevent use after restart. | Verify registered identity, reviewed extension and layout, tagged writers, authorized maintenance, board power, wear, exact readback and interruption recovery for each geometry. |
@@ -389,14 +389,17 @@ Build each selected and omitted profile and compare final maps for
 duplicate providers or unwanted dependencies. Leave generated files
 to the generator. No consumer checkout was changed or built here.
 
-The [example owner](../examples/port/Owner.cpp) reads one synthetic
-capture through `readSnapshot`. Its complete raw copy survives workspace
-reuse. The [projection](reader-api.md#read-only-projection) supplies
-only raw evidence. The binding's expected identity is an owner input.
-A successful prefix may supply eight raw Basic bytes but no semantic
-identity. A valid manual declaration permits a display join only. The
-driver, persistent journal and reconciliation procedures above remain
-separate work. See the [stage report](reports/prompt_60.md) for retests.
+The [example owner](../examples/port/Owner.cpp) reads a single source
+through `readSnapshot` or imports a saved [node set](reader-api.md#offline-node-assembly).
+It checks each expected binding again at publication and use. Even a
+change to a skipped node invalidates all channel tickets on that port.
+The [projection](reader-api.md#read-only-projection) supplies raw evidence.
+Separate calls decode ordinary Basic and, when selected, one complete
+Template 33. The owner copies all reported values and retains the original
+regions across workspace reuse. A reported date or interval grants no
+calibration approval. Only a valid manual declaration permits a display
+join. Live node acquisition, persistence and reconciliation remain open.
+See the [stage report](reports/prompt_60.md) for retests.
 
 ### Adoption checklist
 

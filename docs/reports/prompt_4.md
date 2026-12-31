@@ -57,7 +57,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "9a26094e43dad19e58d30bea0315567a453f20c69917d9cd54b5402c9eb8d9b0"
+      "sha256": "af896a5bae6d5a569b18079e3a2bb870db97d61b6f6f839ba9304d741f2ddec6"
     }
   },
   "exclusions": [],
@@ -222,6 +222,11 @@ On 2026-12-31 [stage 37](prompt_37.md) repeated `check_inventories` on
 a disposable copy. The test digest now includes rejection of a substituted
 register worksheet, self-roundtrip and writer claim for offline node
 assembly. The earlier audit scope is unchanged.
+
+On 2026-12-31 [stage 60](prompt_60.md) repeated `check_inventories` on
+a disposable copy. The shared digest includes the owner dependency
+checks for the node and bridge worksheets, ordinary identity, mapping,
+runtime and Template 33. The earlier audit scope is unchanged.
 
 ### Subjects
 

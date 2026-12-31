@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 #include "Owner.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <type_traits>
 #include <utility>
 
@@ -215,7 +217,8 @@ void lifetime() {
     check(raw.selection->origin == Origin::SimulatedMemory && raw.binding.rom == memory.rom &&
           raw.rawBasic == memory.expectedBasic && raw.original == expected &&
           raw.size == expected.size() && raw.pagesMatched && !raw.manual &&
-          raw.identity == PropertyState::Unknown && raw.prefix.templateIdOutOfRange &&
+          raw.identity == PropertyState::Unknown && raw.basic && raw.basic->versionLetterWarning &&
+          raw.basic->versionLetter == ' ' && raw.prefix.templateIdOutOfRange &&
           raw.prefix.templateId == 255 && raw.prefix.consumedBits == 74 &&
           !displayUpdate(owner, token, sample, 1), "detached diagnostic after scratch scrub");
     auto multi = physical;
@@ -336,8 +339,9 @@ void compareInspector() {
         check(raw.pagesMatched && raw.selection->meaningfulBits == bits && raw.inspectionBits == bits &&
               raw.selection->edition == edition, "retained limits and integrity");
         if (bits == 73) {
-            check(!raw.rawBasic && raw.diagnostic.status == Status::Truncated &&
-                  raw.prefix.stop == PrefixStop::Uninspected, "no incomplete prefix");
+            check(raw.rawBasic == memory.expectedBasic && raw.basic &&
+                  raw.diagnostic.status == Status::Truncated &&
+                  raw.prefix.stop == PrefixStop::Uninspected, "complete Basic, no incomplete prefix");
             std::printf("%u Truncated %zu %zu\n", bits, raw.diagnostic.bitOffset, raw.diagnostic.index);
             continue;
         }
@@ -371,7 +375,7 @@ void compareInspector() {
     input.bytes.fill(0);
     input.bytes[0] = 2;
     const auto& special = run(State::Partial);
-    check(!special.rawBasic && !special.pagesMatched && special.prefix.consumedBits == 14 &&
+    check(!special.rawBasic && !special.basic && !special.pagesMatched && special.prefix.consumedBits == 14 &&
           !special.selection->meaningfulBits && special.inspectionBits == 512,
           "no invented Basic or declared length");
     import.meaningfulBits = 512;
@@ -398,6 +402,192 @@ void compareInspector() {
               "unknown input stays opaque");
     }
 }
+// Literal worksheet data in wire order. No encoder or device supplies expectations.
+Dump image(const char* hex) {
+    Dump out{};
+    const auto length = std::strlen(hex);
+    check(length % 2 == 0 && length / 2 <= out.size(), "fixture length");
+    const auto digit = [](char c) { return c >= 'a' ? c - 'a' + 10 : c - '0'; };
+    for (std::size_t i = 0; i < length; i += 2)
+        out[i / 2] = static_cast<std::uint8_t>(16 * digit(hex[i]) + digit(hex[i + 1]));
+    return out;
+}
+
+void bridgeRecords() {
+    // fixtures/bridge-33-v1.json, full bridge in each precision.
+    const Dump records[]{
+        image("d2c4f916b53ab59484100000000000007a44a04f7d8a3600c4c030a6622088d1160038"),
+        image("d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d1160038"),
+        image("d2c4f916b53ab59484100000000000007a4402000000060000ec28da001003c3988a8120465b00e0")
+    };
+    const std::size_t bits[]{278, 294, 320};
+    const double outputs[]{0.002, 0.002000025, 8388609.0 / 4294967296.0};
+    Owner selected(local, 2, decodeBridge33), raw(local, 1);
+    for (unsigned p = 0; p < 3; ++p) {
+        Input input;
+        input.bytes = records[p];
+        input.bytes.back() = 0xaf;
+        Selection s{Origin::Imported, Layout::Logical, edition, bits[p]};
+        check(raw.complete(raw.capture(s, input.source())) == State::UnsupportedTemplate &&
+              !result(raw, State::UnsupportedTemplate).bridge, "unselected bridge stays raw");
+        const auto id = selected.capture(s, input.source());
+        input.bytes.fill(0);
+        check(selected.complete(id) == State::Decoded, "selected complete record");
+        const auto& record = result(selected, State::Decoded);
+        check(record.bridge && record.bridge->requiredBits == bits[p] && record.basic &&
+              record.basic->versionLetter == 'H' && !record.basic->versionLetterWarning &&
+              record.original.back() == 0xaf && record.selection->origin == Origin::Imported &&
+              !record.nodes && !record.manual && !displayUpdate(selected, selected.ticket(1), sample, 1),
+              "complete declared record remains diagnostic after reuse");
+        const auto& v = record.bridge->values;
+        check(std::strcmp(record.bridge->physicalUnit, "N") == 0 && v.physicalMin == 0 &&
+              v.physicalMax == 1000 && v.precision == p && v.outputMin == 0 && v.outputMax &&
+              std::abs(*v.outputMax - outputs[p]) < 1e-14 && v.bridge == 2 && v.elementOhms == 350 &&
+              v.nominalVolts == 5 && v.minimumVolts == 2.5 && v.maximumVolts == 10 &&
+              v.calibrationDay == 789 && v.intervalDays == 365, "reported bridge properties");
+        input.bytes = records[p];
+        s.meaningfulBits = bits[p] - 1;
+        check(selected.complete(selected.capture(s, input.source())) == State::Truncated &&
+              !result(selected, State::Truncated).bridge, "closure one bit short");
+        s.meaningfulBits = bits[p];
+        input.bytes[9] = 0xb8;
+        check(selected.complete(selected.capture(s, input.source())) == State::Malformed &&
+              !result(selected, State::Malformed).bridge &&
+              result(selected, State::Malformed).diagnostic.bitOffset == 74, "bad measurand");
+    }
+    // Replace closure at bit 291 by selector 0 and ID 40. No calibration body is selected.
+    Input chained;
+    chained.bytes = image("d2c4f916b53ab59484100000000000007a44c1fd2ffea68a3600c4c030a6622088d116000005");
+    const Selection limit{Origin::Imported, Layout::Logical, edition, 301};
+    check(selected.complete(selected.capture(limit, chained.source())) == State::UnsupportedTemplate,
+          "unselected calibration");
+    const auto& stopped = result(selected, State::UnsupportedTemplate);
+    check(!stopped.bridge && stopped.basic && stopped.diagnostic.status == Status::UnsupportedContent &&
+          stopped.diagnostic.bitOffset == 301 && stopped.original == chained.bytes,
+          "no projection from an incomplete bridge chain");
+
+    Input unused;
+    unused.bytes = image("d2c4f916b53ab59484100000000000007a44fdfffffffffeffffffffffffffffffffffff3f");
+    check(selected.complete(selected.capture({Origin::Imported, Layout::Logical, edition, 294},
+                                              unused.source())) == State::Decoded, "unused properties");
+    const auto& missing = result(selected, State::Decoded).bridge;
+    check(missing && !missing->values.outputMin && !missing->values.elementOhms &&
+          !missing->values.maximumVolts && !missing->values.calibrationDay &&
+          !missing->values.intervalDays, "unused values stay absent");
+}
+
+void nodeImports(bool skip) {
+    // fixtures/node-list-v1.json. Exclude independent X and Y and observe S last.
+    const NodeBinding list{7,2,15,{0xe7,0x10,0xa2,0x33,0x44,0x55,0x66,0xb8},{31,91},64,true};
+    const NodeBinding a{7,2,15,{0xe7,0x95,0x4a,0xc3,0xd0,0x18,0x7b,0xe8},{32,94},32,true};
+    const NodeBinding b{7,2,15,{0xe7,0x0f,0x6e,0xe1,0x30,0xf9,0x12,0x89},{33,97},32,true};
+    const NodeBinding c{7,2,15,{0xe7,0x3a,0x33,0xc5,0x05,0xd0,0x60,0x54},{34,100},32,true};
+    const NodeBinding d{7,2,15,{0xe7,0x24,0x48,0xa1,0xf8,1,4,0x9a},{35,103},64,true};
+    const NodeBinding s{7,2,15,{0xe7,0xbd,0x16,0xee,0xe7,0x23,0xab,0x5b},{36,106},32,true};
+    auto header = skip ?
+        image("4c010005e7bd16eee723ab5be7954ac3d0187be8e70f6ee130f91289e73a33c5"
+              "8705d06054e72448a1f801049aa911d3f81d42678cb1d6fb20456a8fb4d9fe23") :
+        image("88010004e7954ac3d0187be8e70f6ee130f91289e73a33c505d06054e72448a1"
+              "b8f801049aa911d3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b");
+    auto first = image("e1a911846c95a718697196bbe0052a4f7499bee3082d52779cc1e60b30557a9f");
+    auto second = image("8e040071bac30c569fe8317b84cd1660a9f23b458ed7206ab3fc054f98e12a74");
+    auto third = image("d30440aff14396e83a8ddf2174c6186bbd0f52a4f6489bed3f82d42679cb1d60");
+    auto last = image("a204802cc155ea7e13a438cd61f68a1fb044d96d02972bbc50e5790ea337c85c"
+                      "2ef1851aaf43d468fd9126bb4fe074099e32c75bec8015aa3ed367f88cad7db6");
+    auto skipped = image("7dffff83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8f");
+    NodeCapture seen[]{{d,{last.data(),64}}, {c,{third.data(),32}}, {a,{first.data(),32}},
+                       {list,{header.data(),64}}, {b,{second.data(),32}}, {s,{skipped.data(),32}}};
+    const std::size_t count = skip ? 6 : 5;
+    Binding live{42,7,1,3,5,Journal::Closed,true,15,2};
+    live.nodes = {{list,c,d,a,b,s},count};
+    const auto saved = live;
+    Binding right = local;
+    right.port = 2;
+    Owner owner(live, 2, decodeBridge33), other(right, 1);
+    check(other.declare(bridge) == State::ValidDeclaration, "independent declaration");
+    const auto unaffected = other.ticket(1);
+    const auto run = [&](std::optional<std::size_t> limit) {
+        return owner.importNodes(saved, edition, seen, count, limit);
+    };
+    check(run({}) == State::Partial, "complete node set");
+    const auto old = owner.ticket(1);
+    const auto& record = result(owner, State::Partial);
+    check(record.nodes && record.pagesMatched && record.inspectionBits == 1198 &&
+          !record.selection->meaningfulBits && record.selection->origin == Origin::Imported &&
+          record.selection->layout == Layout::NodeList && record.selection->nodes == count &&
+          !record.binding.rom && !record.size && record.basic && record.basic->versionLetter == 'K' &&
+          owner.current(owner.ticket(2)) == &record && !displayUpdate(owner, old, sample, 1),
+          "shared node evidence without display authority");
+    const auto& n = *record.nodes;
+    check(n.mapping.mappedBits == 1198 && n.mapping.physicalBytes == (skip ? 256u : 224u) &&
+          n.mapping.listBits == (skip ? 344u : 280u) && n.mapping.spanCount == 5 &&
+          n.spans[0].observedIndex == 2 && n.spans[4].observedIndex == 0 &&
+          n.spans[4].logicalBit == 950 && n.spans[4].physicalBit == 264, "ordered plan");
+    const auto& p = record.prefix;
+    std::printf("1198 Ok %zu %u %u %u %u %u %u 0 0\n", p.consumedBits,
+                unsigned(p.basic.manufacturerId), unsigned(p.basic.modelNumber),
+                unsigned(p.basic.versionLetterCode), unsigned(p.basic.versionNumber),
+                unsigned(p.basic.serialNumber), unsigned(p.selector));
+    for (std::size_t i = 0; i < 150; ++i) std::printf("%02x", unsigned(n.logical[i]));
+    std::puts("");
+    std::size_t offset = 0;
+    for (std::size_t i = 0; i < count; ++i) {
+        check(n.observed[i].urn == seen[i].binding.urn &&
+              std::memcmp(n.originals.data() + offset, seen[i].memory.data, seen[i].memory.size) == 0,
+              "original capture in discovery order");
+        offset += seen[i].memory.size;
+    }
+    const auto absent = [&] {
+        return !owner.current(old) && !owner.current(owner.ticket(2)) && other.current(unaffected);
+    };
+    for (auto length : {32u, 63u}) {
+        seen[0].memory.size = length;
+        check(run(64) == State::IncompleteNodes && absent(), "no prefix after last page loss");
+    }
+    seen[0].memory.size = 64;
+    check(owner.importNodes(saved, edition, seen + 1, count - 1, 64) == State::IncompleteNodes &&
+          absent(), "missing final member");
+    check(run(1199) == State::IncompleteNodes && absent(), "no rounded guard bit");
+    check(owner.importNodes(saved, Edition::Ieee1451_0_2024, seen, count, 64) ==
+          State::UnsupportedEdition && absent(), "explicit node edition");
+    ++seen[0].binding.region.generation;
+    check(run(64) == State::IncompleteNodes && absent(), "stale capture");
+    --seen[0].binding.region.generation;
+    for (auto* byte : {&last.back(), &header.back(), &skipped[31]}) {
+        if (!skip && byte == &skipped[31]) continue;
+        *byte ^= 1;
+        check(run(64) == State::IntegrityFailure && absent(), "every selected page matters");
+        *byte ^= 1;
+    }
+    Input single;
+    const auto busy = owner.capture(physical, single.source());
+    check(run(64) == State::Busy && owner.complete(busy) == State::IncompleteNodes &&
+          !single.reads && absent(), "no single-source bypass or concurrent import");
+    check(run(0) == State::Truncated && result(owner, State::Truncated).inspectionBits == 0,
+          "explicit zero stays empty");
+    check(run(64) == State::Partial && result(owner, State::Partial).nodes->mapping.spareBits == 1134,
+          "short inspection retains full capacity");
+    for (std::size_t i = 0; i < count; ++i) {
+        live = saved;
+        check(run(1198) == State::Partial, "fresh association");
+        const auto current = owner.ticket(2);
+        ++live.nodes.expected[i].region.generation;
+        check(!owner.current(current) && run(64) == State::Replaced && absent(),
+              "list, data and skipped generations checked at use and publication");
+    }
+    live = saved;
+    live.journal = Journal::Pending;
+    check(run(64) == State::Quarantined && absent(), "pending node operation");
+    live = saved;
+    check(run(64) == State::Partial, "read before scratch reuse");
+    first.fill(0);
+    last.fill(0);
+    header.fill(0);
+    seen[0] = {};
+    const auto& copy = *result(owner, State::Partial).nodes;
+    check(copy.originals[63] == 0xb6 && copy.logical[149] == 0x2d &&
+          copy.observed[0].region.generation == 103, "detached captures and exact high guard");
+}
 } // namespace
 
 int main() {
@@ -409,4 +599,7 @@ int main() {
     recovery();
     failures();
     compareInspector();
+    bridgeRecords();
+    nodeImports(false);
+    nodeImports(true);
 }

@@ -7,7 +7,7 @@ int main() {
     using namespace demo;
     Binding left{42, 7, 1, 3, 5, Journal::Closed, true};
     Binding right{42, 7, 2, 1, 1, Journal::Closed, true};
-    Owner first(left, 2), second(right, 1);
+    Owner first(left, 2, teds::ieee1451_4::decodeBridge33), second(right, 1);
 
     // Configuration work, outside the sampling and control loops.
     const Profile bridge{-10, 10, -100, 100, 5000, 350, 9};
@@ -47,4 +47,42 @@ int main() {
     if (!raw || !raw->pagesMatched || raw->original != image) return 1;
     std::printf("Imported raw ID %u, stopped at bit %zu. No settings applied.\n",
                 unsigned(raw->prefix.templateId), raw->prefix.consumedBits);
+
+    // A separate offline declaration. The bridge crosses from A into D.
+    // Expected association comes from the owner, independently of discovery order.
+    using namespace teds::ieee1451_4;
+    ++left.configuration;
+    left.route = 2;
+    left.epoch = 15;
+    left.nodes.count = 3;
+    auto& expected = left.nodes.expected;
+    expected[0] = {7, 2, 15, {0xe7,0x10,0xa2,0x33,0x44,0x55,0x66,0xb8}, {31,91}, 32, true};
+    expected[1] = {7, 2, 15, {0xe7,0x95,0x4a,0xc3,0xd0,0x18,0x7b,0xe8}, {32,94}, 32, true};
+    expected[2] = {7, 2, 15, {0xe7,0x24,0x48,0xa1,0xf8,0x01,0x04,0x9a}, {35,103}, 32, true};
+    const Binding saved = left;
+    const Page32 list{0x9e,1,0,2,0xe7,0x95,0x4a,0xc3,0xd0,0x18,0x7b,0xe8,
+                      0xe7,0x24,0x48,0xa1,0xf8,1,4,0x9a};
+    const Page32 start{0xc4,0xd2,0xc4,0xf9,0x16,0xb5,0x3a,0xb5,0x94,0x84,0x10,0,0,0,0,0,
+                       0,0x7a,0x44,0xc1,0xfd,0x2f,0xfe,0xa6,0x8a,0x36,0,0xc4,0xc0,0x30,0xa6,0x62};
+    const Page32 tail{0xcb,4,0,8,0x62,0xb4,5,0,0x0e};
+    const NodeCapture seen[]{
+        {{7,2,15,{0xe7,0x24,0x48,0xa1,0xf8,1,4,0x9a},{35,103},32,true}, {tail.data(),32}},
+        {{7,2,15,{0xe7,0x10,0xa2,0x33,0x44,0x55,0x66,0xb8},{31,91},32,true}, {list.data(),32}},
+        {{7,2,15,{0xe7,0x95,0x4a,0xc3,0xd0,0x18,0x7b,0xe8},{32,94},32,true}, {start.data(),32}}
+    };
+    if (first.importNodes(saved, teds::Edition::Ieee1451_4_2004, seen, 3, 294) != State::Decoded)
+        return 1;
+    const auto* record = first.current(first.ticket(2));
+    if (!record || !record->bridge || !record->basic || !record->nodes ||
+        record->nodes->mapping.mappedBits != 482) return 1;
+    const auto& v = record->bridge->values;
+    if (!v.physicalMin || !v.physicalMax || !v.outputMin || !v.outputMax ||
+        !v.minimumVolts || !v.maximumVolts || !v.elementOhms || !v.intervalDays) return 1;
+    std::printf("Imported bridge, version %c, configuration %u, %g ohms, %g..%g %s, "
+                "%g..%.9g V/V, excitation %g..%g V, reported interval %u days.\n",
+                record->basic->versionLetter, v.bridge, *v.elementOhms, *v.physicalMin,
+                *v.physicalMax, record->bridge->physicalUnit, *v.outputMin, *v.outputMax,
+                *v.minimumVolts, *v.maximumVolts, *v.intervalDays);
+    ++expected[2].region.generation;
+    if (first.current(first.ticket(1)) || !second.current(b)) return 1;
 }

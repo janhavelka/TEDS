@@ -8,20 +8,61 @@ namespace {
 using namespace teds;
 using namespace teds::ieee1451_4;
 
+bool sameNode(const NodeBinding& a, const NodeBinding& b) {
+    return a.owner == b.owner && a.route == b.route && a.epoch == b.epoch &&
+           a.urn == b.urn && a.region.source == b.region.source &&
+           a.region.generation == b.region.generation && a.memoryBytes == b.memoryBytes &&
+           a.noApplicationRegister == b.noApplicationRegister;
+}
+
 bool same(const Binding& saved, const Binding& live) {
     return live.connected && saved.connected && live.session && live.connection &&
            live.configuration && saved.session == live.session && saved.module == live.module &&
            saved.port == live.port && saved.connection == live.connection &&
            saved.configuration == live.configuration && saved.epoch == live.epoch &&
            saved.route == live.route && saved.rom == live.rom &&
-           saved.expectedBasic == live.expectedBasic;
+           saved.expectedBasic == live.expectedBasic && saved.nodes.count == live.nodes.count &&
+           saved.nodes.count <= maxNodes &&
+           std::equal(saved.nodes.expected.begin(), saved.nodes.expected.begin() + saved.nodes.count,
+                      live.nodes.expected.begin(), sameNode);
 }
 
-State inspect(Snapshot& next, Bytes bytes) {
+State inspectLogical(Snapshot& next, Bytes original, Bits range, BridgeDecoder bridge) {
+    const auto edition = next.selection->edition;
+    RecordStamp stamp{next.binding.module, next.binding.port, next.revision};
+    RecordProjection projection;
+    next.diagnostic = {projection.bind(stamp, edition, original, range)};
+    if (next.diagnostic.status != Status::Ok) return State::Truncated;
+    next.inspectionBits = range.validBits;
+
+    // A cut inside the following selector or ID can still leave all 64 Basic bits.
+    BasicIdentity basic{};
+    if (decodeBasicIdentity(edition, range, basic).status == Status::Ok) {
+        next.basic = basic;
+        std::copy_n(range.bytes.data, Identity{}.size(), next.rawBasic.emplace().data());
+    }
+    next.diagnostic = projection.inspectPrefix(next.prefix);
+    if (next.diagnostic.status != Status::Ok) return State::Truncated;
+    next.identity = projection.current()->identity;
+    if (next.prefix.stop != PrefixStop::StandardTemplate) return State::Partial;
+    if (!bridge || next.prefix.templateId != 33) return State::UnsupportedTemplate;
+
+    Bridge33Record decoded{};
+    next.diagnostic = bridge(edition, range, decoded);
+    switch (next.diagnostic.status) {
+    case Status::Ok:
+        next.bridge = BridgeFacts{decoded.values, decoded.physicalUnit, decoded.requiredBits};
+        return State::Decoded;
+    case Status::Truncated: return State::Truncated;
+    case Status::UnsupportedContent: return State::UnsupportedTemplate;
+    default: return State::Malformed;
+    }
+}
+
+State inspect(Snapshot& next, Bytes bytes, BridgeDecoder bridge) {
     next.size = bytes.size;
     std::copy_n(bytes.data, bytes.size, next.original.data());
     const auto& input = *next.selection;
-    if (input.nodes != 1) return State::IncompleteNodes;
     if ((input.origin != Origin::Imported && input.origin != Origin::SimulatedMemory) ||
         (input.layout != Layout::Logical && input.layout != Layout::Pages)) {
         next.diagnostic = {Status::UnsupportedFormat};
@@ -50,23 +91,8 @@ State inspect(Snapshot& next, Bytes bytes) {
         next.pagesMatched = true;
     }
 
-    RecordStamp stamp{next.binding.module, next.binding.port, next.revision};
-    RecordProjection projection;
-    const Bits range{logical, input.meaningfulBits.value_or(logical.size * 8)};
-    next.diagnostic = {projection.bind(stamp, input.edition, bytes, range)};
-    if (next.diagnostic.status != Status::Ok) return State::Truncated;
-    next.inspectionBits = range.validBits;
-    next.diagnostic = projection.inspectPrefix(next.prefix);
-    if (next.diagnostic.status != Status::Ok) return State::Truncated;
-    const auto& view = *projection.current();
-    next.identity = view.identity;
-    if (view.rawIdentity.size) {
-        Identity basic{};
-        std::copy_n(view.rawIdentity.data, basic.size(), basic.data());
-        next.rawBasic = basic;
-    }
-    if (next.prefix.stop == PrefixStop::StandardTemplate) return State::UnsupportedTemplate;
-    return State::Partial;
+    return inspectLogical(next, bytes, {logical, input.meaningfulBits.value_or(logical.size * 8)},
+                          bridge);
 }
 
 State failure(ReadStatus status) {
@@ -104,6 +130,54 @@ State Owner::declare(Profile profile) {
     return publish(next);
 }
 
+State Owner::importNodes(const Binding& saved, Edition edition, const NodeCapture* observed,
+                         std::size_t count, std::optional<std::size_t> meaningfulBits) {
+    if (pending_ || revision_ == std::numeric_limits<Id>::max()) return State::Busy;
+    Snapshot next{};
+    next.revision = ++revision_;
+    next.binding = saved;
+    if (saved.journal != Journal::Closed || live_.journal != Journal::Closed)
+        return State::Quarantined;
+    if (!same(saved, live_)) return State::Replaced;
+    if (edition != Edition::Ieee1451_4_2004) return State::UnsupportedEdition;
+    if (count < 2 || count != saved.nodes.count) return State::IncompleteNodes;
+    const auto& list = saved.nodes.expected.front();
+    if (saved.rom || !saved.route || list.owner != saved.module ||
+        list.route != saved.route || list.epoch != saved.epoch) return State::UnsupportedProfile;
+
+    next.selection = Selection{Origin::Imported, Layout::NodeList, edition, meaningfulBits, count};
+    auto& nodes = next.nodes.emplace();
+    const NodeRequest request{edition, StorageProfile::Whole1451_4, saved.nodes.expected.data(),
+                              count, observed, count, nullptr, 0, maxNodes, maxNodes - 1,
+                              maxPages, meaningfulBits.value_or(0)};
+    auto& mapping = nodes.mapping;
+    mapping = planNodeImage(request, nodes.spans.data(), nodes.spans.size());
+    if (mapping.result.status == Status::Ok) {
+        mapping = assembleNodeImage(request, nodes.spans.data(), mapping.spanCount,
+                                    {nodes.logical.data(), nodes.logical.size()}, mapping.mappedBits);
+    }
+    switch (mapping.result.status) {
+    case Status::Ok: break;
+    case Status::ChecksumMismatch: return State::IntegrityFailure;
+    case Status::LimitExceeded:
+    case Status::UnsupportedContent:
+    case Status::UnsupportedFormat: return State::UnsupportedProfile;
+    default: return State::IncompleteNodes;
+    }
+
+    // Equal counts and the checked one-to-one binding cover every observation.
+    auto dst = nodes.originals.begin();
+    for (std::size_t i = 0; i < count; ++i) {
+        nodes.observed[i] = observed[i].binding;
+        dst = std::copy_n(observed[i].memory.data, observed[i].memory.size, dst);
+    }
+    next.pagesMatched = true;
+    const Bytes logical{nodes.logical.data(), (mapping.mappedBits + 7) / 8};
+    next.state = inspectLogical(next, {nodes.originals.data(), mapping.physicalBytes},
+                                {logical, meaningfulBits.value_or(mapping.mappedBits)}, bridge_);
+    return publish(next);
+}
+
 Id Owner::capture(Selection selection, ReadSource source) {
     if (pending_ || revision_ == std::numeric_limits<Id>::max() ||
         selection.origin == Origin::Manual) return 0;
@@ -111,6 +185,7 @@ Id Owner::capture(Selection selection, ReadSource source) {
     selection_ = selection;
     expired_ = false;
     pending_ = ++revision_;
+    if (started_.nodes.count || selection.nodes != 1) return pending_;
     struct Context {
         Owner& owner;
         ReadSource source;
@@ -157,10 +232,12 @@ State Owner::complete(Id request) {
     next.selection = selection_;
     if (expired_) {
         next.state = State::Timeout;
+    } else if (started_.nodes.count || selection_.nodes != 1) {
+        next.state = State::IncompleteNodes;
     } else if (status_ != ReadStatus::Ok) {
         next.state = failure(status_);
     } else {
-        next.state = inspect(next, {scratch_.data(), captured_});
+        next.state = inspect(next, {scratch_.data(), captured_}, bridge_);
     }
     scratch_.fill(0);
     pending_ = 0;

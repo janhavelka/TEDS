@@ -503,8 +503,31 @@ and capture or declaration. Never reuse earlier keys.
   worker reserves scratch until that completion, then clears it. Resolve
   a ticket with `current` each time. The pointer expires at the next owner
   operation or binding change. Check the state before using any field.
-  A failed transfer provides no bytes. A complete capture with a mapping
-  error retains its original bytes for diagnosis.
+  A failed transfer provides no bytes. A complete single-source capture
+  with a mapping error retains its original bytes for diagnosis.
+- For a saved ordinary Node-List, put the independent expected set in
+  `Binding::nodes`, list first. This example uses the module as the
+  capture owner, a nonzero route and epoch, and a separate URN per node.
+  Leave the single ROM absent. Pass the binding saved at capture time,
+  explicit edition, selected observations in discovery order and optional
+  meaningful length to `importNodes`. Exclude unrelated sensors.
+  The example accepts two to six nodes and at most eight whole pages in
+  total, including the list and skipped pages. Keep the inputs stable
+  during the call. A failed assembly invalidates old tickets and publishes
+  nothing. Keep the failed originals in the caller.
+- On success `nodes` owns the physical regions in observation order, the
+  bindings, the plan and all mapped bits. A shorter inspection limit
+  still requires every page. Update the live binding on every source
+  change, including skipped nodes. A single-source read cannot replace
+  a bound list. In the example 482 mapped bits contain a 294-bit bridge.
+- The raw prefix and ordinary Basic identity have separate results.
+  A complete Basic can survive a cut in the next ID. Check the letter
+  warning. Only an owner constructed with `decodeBridge33` attempts the
+  full single-bridge decode. `Decoded` supplies the reported units,
+  endpoints, excitation, bridge and maintenance fields. Preserve empty
+  optionals, unknown codes and nonfinite values. Check the original
+  for exact bits. Imports remain declarations. Only a manual profile can
+  supply display settings in this example.
 - [Remote.h](port/Remote.h) and `remote.cpp` also compile together with
   just C++17. The application supplies the expected session, port,
   generations, channel and calibration revision independently. Replace
