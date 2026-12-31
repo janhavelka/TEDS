@@ -4,12 +4,69 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | ff3cacdaa20fd2b0c5f4f4a0ef7ec8ff92f2d1f3 |
+| Revision | 9ff004a40eb58570642655469f6b07b3611c4333 |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Draft Basic audit, phase c, 2026-12-31
+
+**All four local checks passed at `9ff004a4`.** Both [independent
+reviews](#draft-basic-review-phase-c) confirmed the [claim limits](#current-claim-limits)
+and revised guides. Draft 0.9 support ends at the five raw Basic
+fields. The command line reads logical files with explicit framing.
+Only the C++ API also encodes those fields. Clean acceptance remains
+pending in phase d.
+
+The wrapper synchronized the title and seven paths in request
+`20261231-052204`. Verified main equal to origin/main. Native receipt
+`20261231-053507-native-53436` passed 8/8 checks including 66 tests
+on the working changes over `ff3cacda`.
+
+Rebuilt the [proposed scope](#scope-after-stage-73) from the 80 prompts
+and producer reports. It matched phase b byte for byte. Verified 47
+subjects, 24 nested references, 57 passing results in 43 files and
+32 exclusions. All 387 handoff references resolved to 160 pairs of
+decode and encode rows across seven fixtures. The 13 verified portions
+of eight blocked stages and the capacitive pair from 29 retain their
+limits. The four prerequisites have clean receipts at their reported
+revisions. The [nine retest limits](#scope-after-stage-29) still apply.
+
+| Required check | Reproduction at `9ff004a4` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) | PASS. Direct, file, fake owner and simulated driver routes agreed. Repeated 10,240 ordinary faults, 408 adapter comparisons and the [saved register replay](#register-sources-and-replay) with 640 faults, both crossed pairs and 263,169 observation pairs. |
+| [edition-verdict](prompt_55.md) | PASS. Repeated [16,968 inspector calls](#local-checks-after-stage-33), 86 register commands and both inspector suites. All ten unsupported editions refused interpretation. Both draft framings passed all 192 short limits and 1,024 suffix checks against the published controls. |
+| [packaging](prompt_56.md) | PASS. Installed CMake trials `bf3ba99d` without and `18a71d08` with the provider passed 26 and 29 clients, version and link checks. The reader refused missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) | PASS. Both ports, 70 snapshot cases and 49 source replacements with 11 controls passed. The separate draft caller below checks a completed read. Neither port interprets drafts or saved registers. |
+
+Repeated the [phase b focused checks](#local-checks-after-stage-73).
+GCC 15.1.0 Release passed 22/22 with the reader plus 2/2 with
+`ctest --test-dir DIR --output-on-failure --no-tests=error -R '^teds_record_(sizing|editor)$'`.
+The separate consumer test passed without the reader. Clang 23.1.8
+i686 Release and x86-64 Debug with ASan and UBSan passed 11/11 each.
+All twelve vector checks passed. Regenerated edit, sizing and extension
+inputs matched all three builds. Reproduced 184 TDL ID cuts and 972
+body cuts. Version verification and Doxygen 1.13.2 passed.
+
+`python -B tests/test_distribution.py --host DIR` passed archive
+regressions. The new host archive SHA-256 was
+`7a2b845a52a88b00981be0d122a53373753774adda1a56474577c0f1d8348753`.
+Built the unpacked core with examples on and tests off. All 20 examples
+ran. The three phase b archives matched their recorded digests and
+150 members each, including the component manifest serialization.
+Each passed 101 relative file links and 19 same-page links.
+
+Rechecked all 16 peer paths and four licences. The [phase b
+differences](#local-checks-after-stage-73) and five ESP failures at
+the reviewed provider remain unchanged. The ordinary GCC host
+observer repeated 56 raw and 24 bridge matches, 32 refusals without
+handoffs, 112 checksum failures and 448 simulated owner failures.
+Four matching profiles passed. Twelve mismatches and 32 length errors
+withheld output. Keep 40 and 78 blocked. No new target, rehearsal
+freeze, editor exchange, physical or product result. Remote CI remains
+deferred to promptset end. Stage 61 has no run to refresh.
 
 ### Draft Basic audit, phase b, 2026-12-31
 
@@ -5639,6 +5696,49 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Draft Basic review, phase c
+
+Two independent read-only reviewers ran concurrently on the [original
+prompt](../prompts/67_final-independent-audit.md), producer evidence and
+34 changed paths in `9c333043..9ff004a4`. Neither found a material
+defect or invalidated a consumer result. Rebuilt their three callers
+with assertions enabled using `g++ -std=c++17 -O2` against the fresh
+unpacked host archive.
+
+- **Source and requirements.** Rechecked the [IEEE locators](#draft-boundaries-and-replay)
+  and informative Annex I grid against D113. The [worksheet](inputs/draft-records-v1.md#independent-reproduction)
+  reproduced six pairs and 29 suffixes independently. For each 14-bit
+  value `i`, use Basic word `0xface07123d84c000 | i` and append 24 bits
+  holding `((i >> 8) % 4) + 4*(i % 256) + 1024*10597`, low bit first.
+  Both framings gave 32,768 exact draft read/write pairs with untouched
+  tails. The 32,768 published controls included 16,403 special stops.
+  No start value selected the revision.
+- **Implementation and callers.** The independent reviewer passed
+  153 CLI probes including conflicting selectors and file bounds.
+  Reproduced 16,384 raw patterns with `std::mt19937_64(0x43f058)`.
+  Use three draws per case for the Basic word, the low eight bits
+  of the fill value and the tail length modulo 129.
+  Alternate preamble and slice. Every serial overflow preserved the
+  destination. Appending `0xFA` to the [example with a preamble](../../examples/README.md#draft-09-basic-from-a-logical-file)
+  and varying the read chunk limit from 1 through 18 gave 86 source
+  changes including final checks. All preserved the previous view.
+  Each of 18 controls yielded manufacturer 2823, serial 19088743 and
+  an opaque suffix.
+
+Repeated the [phase b probes](#draft-basic-review-phase-b) and guide
+commands on the fresh archive. Only DraftBasic and BitStream linked
+into the draft caller. Omitting either broke its link. The published
+raw client linked Prefix, BasicTEDS and BitStream. The installed reader
+added ReadSource, StorageImage, Region, Reader, Driver and Memory.
+Disabled and remote clients linked neither library. Removing Bridge33
+or Voltage30 broke the selected client. The inspector shares the file
+reader and field printer. No copied parser, duplicate definition table
+or hidden SDK dependency found. No software repair required.
+
+Reread stage 67 against the integrated changes. `git diff --check`
+and the added links passed. `python scripts/check_promptset.py --next`
+validated 80 stages and selected 67 for clean acceptance.
+
 ### Draft Basic review, phase b
 
 Two independent read-only reviews ran concurrently at `ff3cacda`
@@ -8220,12 +8320,12 @@ do not cover every such input.
 
 ## Next action
 
-In phase c verify the wrapper receipt, commit and sync. Independently
-rebuild the [scope and handoffs](#scope-after-stage-73) from the producers.
-Repeat the [four checks](#local-checks-after-stage-73), [draft cases](#draft-boundaries-and-replay)
-and [register replay](#register-sources-and-replay) on committed source.
-Require clean acceptance in phase d. Repeat the audit on any new
-delivery, reviewed pin or changed evidence.
+In phase d verify the wrapper receipt, commit and sync. Require clean
+acceptance on that revision. Rebuild the [scope and handoffs](#scope-after-stage-73)
+from the producers and repeat the [four checks](#draft-basic-audit-phase-c-2026-12-31),
+[draft cases](#draft-boundaries-and-replay) and [register replay](#register-sources-and-replay).
+Record the accepted scope and handoffs only after verification.
+Repeat the audit on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and

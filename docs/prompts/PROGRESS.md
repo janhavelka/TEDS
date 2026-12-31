@@ -622,6 +622,13 @@ on that path. Two independent reviews found documentation gaps.
 Phase c must review the revised guides and evidence. Remote CI remains
 deferred to promptset end. Hardware and release gates remain open.
 
+On 2026-12-31 the [stage 67 independent review](../reports/prompt_67.md#draft-basic-audit-phase-c-2026-12-31)
+passed all four local checks at `9ff004a4`. Two concurrent reviewers
+confirmed the revised guides and the limits of draft 0.9 Basic.
+The 47 subjects, 320 template rows and 32 exclusions matched phase b.
+Phase d needs clean acceptance. Remote CI is deferred to promptset
+end. Hardware and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -949,6 +956,14 @@ reverified internal access to the 14 base publications with PyMuPDF
 Annex I p. 378. Reproduced all six [draft pairs and 29 suffixes](../reports/inputs/draft-records-v1.md#independent-reproduction).
 The [two manual and four image digests](../reports/inputs/ds2430a-v1.md)
 and all 65 provider files matched. Rights and fixture scope are unchanged.
+
+On 2026-12-31 at `9ff004a4` the [stage 67 review](../reports/prompt_67.md#draft-basic-review-phase-c)
+reopened all 14 base publications with PyMuPDF 1.27.2.2 under the same
+internal review permission. Rechecked the IEEE 1451.4-2004 imprint and
+the storage and draft locators above, including the informative Annex I
+grid. Reproduced the six raw pairs and 29 suffixes. Both manual digests,
+all four image digests and the 65 provider files matched. No new fixture
+or redistribution rights.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).
