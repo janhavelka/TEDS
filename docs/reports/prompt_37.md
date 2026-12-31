@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 37 |
 | Status | PARTIAL |
-| Revision | 7f1cc97adcfa2e6d79c83fb7de185a982c7247a0 |
+| Revision | 039c7a66fabc73879ff6caa35c1580598d04b319 |
 | Outputs | `multi-node-mapping` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -13,8 +13,8 @@
 
 ### Offline mapping, phase b, 2026-12-31
 
-The revision above is the synchronized **base**. The checks below cover
-the uncommitted changes over it. Request `20261231-062205` delivered
+The phase b checks covered edits over the synchronized base
+`7f1cc97adcfa2e6d79c83fb7de185a982c7247a0`. Request `20261231-062205` delivered
 the [worksheet](../../tests/fixtures/node-list-v1.json), provenance
 and input row over `1e4f0368`. At the base, `python scripts/check_repository.py`
 and `python scripts/check_promptset.py --next` passed and selected 37.
@@ -22,7 +22,7 @@ No alternative or template prerequisites apply.
 
 ~~~verified-portions
 {
-  "node-list": {"result": "PASS", "path": "tests/test_node_image.cpp", "sha256": "5872f55cdaf5060f6c2f4f2f0e2840fe21f010abcd794a99526f93c550284a1b"}
+  "node-list": {"result": "PASS", "path": "tests/test_node_image.cpp", "sha256": "34b6eb7c2c4ce129f2ddeabaf1810d4afe9c18913e407210043c62a8873bf450"}
 }
 ~~~
 
@@ -125,15 +125,63 @@ test supplied an invalid span as well as asking for 1199 bits. Split
 those probes to check insufficient input with a valid plan. Repeated
 the focused builds after hardening the count bounds. Reread the full
 prompt against the integrated changes, including manifest entries and
-the superseded audit blocks retained at the linked revisions. Full
-independent phase c review and clean acceptance remain open.
+the superseded audit blocks retained at the linked revisions.
+
+### Phase c independent review, 2026-12-31
+
+Reviewed `1e4f0368..039c7a66` on synchronized main. Request
+`20261231-063706` matched all 28 paths in the second commit. Native
+receipt `20261231-065335-native-56216` passed inventory, whitespace,
+configure, build, 67 tests including `teds_node_image` and
+`teds_consumers`, prompt and repository checks on **edits over
+7f1cc97a**. It does not establish clean acceptance. Rechecked the
+three producer revisions and the 16 comparison paths above. The
+page checks and first-selector meanings still match the reviewed
+baseline. The comparison revisions and differences were unchanged.
+
+Two independent read-only reviews ran in parallel on the committed diff.
+
+- The source reviewer checked the base edition and the locators above,
+  including raster Figures 2, 5 and 6. Figure 5 confirms two alignment
+  bits, an eight-bit count and 64-bit entries. D035 still governs count
+  interpretation and the list tail. Independent polynomial division,
+  page sums and low-first slicing agreed with both list layouts, fresh
+  tails, fields, spans and the separate selection. I repeated the source
+  checks with PyMuPDF 1.27.2.2 and the worksheet calculation with Python
+  3.12.10. Both layouts end with `0xb67d` at 1198 bits. Corrections
+  remain unverified.
+- The caller reviewer matched the literal captures and mapped bytes,
+  checked alias rejection, full-set verification, bounds, publication,
+  package entries and consumer isolation. I traced the same paths
+  through `arguments`, `verify` and `walk`. Under D114 the immutable
+  request supplies the associations for nodes with no output span.
+  Replacing both evidence sets together violates that contract.
+
+Both reviewers identified the same test gap. The previous tests changed
+the list node's epoch, the skipped node's route and a contributing
+node's generation. The [updated test](../../tests/test_node_image.cpp)
+over `039c7a66` changes only the observed generation of S and L in turn
+after planning.
+Each stale capture fails planning and assembly with `InvalidArgument`.
+Assembly with the saved spans identifies observation 5 or 6 respectively
+and leaves the guarded buffer unchanged. No production change was needed.
+
+Repeated the three [focused builds](#focused-checks) with the same flags
+and versions on the updated test. All passed. Rebuilt and ran the GCC
+255-link probe with assertions enabled. It passed. Two disposable GCC
+variants that ignored generation drift for source 31 or 36 separately
+each failed the new regression. Refreshed only the offline mapper claim
+digest and the verified test digest. All 417 claims passed
+`check_evidence`. Git whitespace checks passed and
+`python scripts/check_promptset.py --next` selected 37.
+Reread [prompt 37](../prompts/37_multi-node-mapping.md)
+against the integrated diff. Confirmed 44, 60 and 67 remain reopened.
 
 ## Next action
 
-Verify the wrapper commit, native receipt and main sync. Review the
-entire change against [prompt 37](../prompts/37_multi-node-mapping.md)
-and the [worksheet](inputs/node-list-v1.md) in phase c. Phase d needs
-a passing acceptance receipt for committed code. The new path requires
+Verify the phase c wrapper commit, native receipt and main sync. Phase d
+needs a passing clean acceptance receipt on that revision, including
+the offline example and regression suites. The new path requires
 [storage review](prompt_44.md), [port snapshot integration](prompt_60.md)
 and a [local subset review](prompt_67.md). Prior results remain historical.
 Stage 68 needs a qualified stage 40 driver and same-pin multi-node

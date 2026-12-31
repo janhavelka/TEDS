@@ -639,8 +639,11 @@ end. Hardware and release gates remain open.
 On 2026-12-31 [stage 37](../reports/prompt_37.md) checked offline assembly
 over `7f1cc97a`. Both list layouts and the separate profile passed focused
 GCC, i686 and sanitizer tests. Reopened 44, 60 and 67 for storage review,
-port snapshot integration and local subset review. Stage 37 still needs
-independent review and committed acceptance. Remote CI remains deferred.
+port snapshot integration and local subset review. At `039c7a66` both
+[independent reviews](../reports/prompt_37.md#phase-c-independent-review-2026-12-31)
+identified missing generation tests for the list and skipped nodes.
+The added regressions passed the same focused builds. Stage 37 awaits
+clean committed acceptance. Remote CI remains deferred.
 
 ## External inputs
 
@@ -994,8 +997,10 @@ report. A public comparison snapshot cannot supply `onewire-driver`.
 
 On 2026-12-31 [stage 37](../reports/prompt_37.md) rechecked internal access
 to IEEE 1451.4-2004 at `7f1cc97a` for 4.1, 4.2.2, 5.1–5.2, 5.4 and 6.2–6.4,
-Table 4 and Figures 2, 5 and 6. Corrections remain unverified. Reproduced
-the [node worksheet](../reports/inputs/node-list-v1.md) independently.
+Table 4 and Figures 2, 5 and 6. Rechecked those locators at `039c7a66`,
+including the raster labels for list alignment and field widths.
+Corrections remain unverified. Reproduced the
+[node worksheet](../reports/inputs/node-list-v1.md) independently.
 No new publication rights, driver or hardware evidence.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |

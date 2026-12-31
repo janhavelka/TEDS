@@ -261,6 +261,18 @@ void integrity() {
     Case c(true);
     Plan plan{};
     CHECK(planNodeImage(c.r, plan.data(), 5).result.status == Status::Ok);
+    // Neither S nor L contributes a span. Recheck both against the retained bindings.
+    for (auto index : {5u, 6u}) {
+        ++c.seen[index].binding.region.generation;
+        c.reject(Status::InvalidArgument);
+        Output out{};
+        out.fill(0x9b);
+        const auto before = out;
+        const auto bad = assembleNodeImage(c.r, plan.data(), plan.size(), {out.data(), out.size()}, 1198);
+        CHECK(bad.result.status == Status::InvalidArgument && bad.observedIndex == index);
+        CHECK(!bad.spanCount && !bad.mappedBits && out == before);
+        --c.seen[index].binding.region.generation;
+    }
     for (auto k : {D, L, S}) {
         const auto page = k == S ? 0u : 1u;
         for (std::size_t i = 32 * page; i < 32 * (page + 1); ++i) {
