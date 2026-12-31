@@ -683,6 +683,14 @@ ordinary identity, optional Template 33 and copied remote display facts.
 Stage 67 remains open. Product and release gates remain unmet.
 Remote CI is deferred until promptset end.
 
+On 2026-12-31 [stage 67 phase b](../reports/prompt_67.md#offline-node-audit-phase-b-2026-12-31)
+checked 48 subjects and 320 template handoffs over `10b30099`.
+All four local checks passed. Two concurrent reviews found one stale
+case 65 diagnostic. The plan and preflight now identify the missing
+adapter, driver evidence and bench integration. Case 65 stays disabled.
+Review the committed changes in phase c before clean acceptance.
+Remote CI remains deferred until promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1062,6 +1070,12 @@ the independent worksheets.
 At `6bd4548d` [stage 60 acceptance](../reports/prompt_60.md#offline-snapshot-acceptance-phase-d-2026-12-31)
 reverified internal IEEE 1451.4-2004 access, imprint and those locators
 and reproduced the node, Basic and bridge expectations.
+At `10b30099` the [stage 67 audit](../reports/prompt_67.md#node-sources-and-boundaries)
+reopened all 14 available base publications internally with PyMuPDF
+1.27.2.2. Verified the 2004 imprint and the node, bridge, register
+and draft locators. Reproduced the node and bridge inputs, and
+matched the two manual and four register image digests. IEEE
+21451-001-2017 remains unavailable.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |

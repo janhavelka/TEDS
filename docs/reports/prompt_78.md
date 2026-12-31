@@ -817,7 +817,10 @@ fixed configurations from source and packages, check target links for
 mutation paths and integrate the reviewed board and line owners. No
 qualified firmware, production authorization or live access.
 
-Case 65 needs an independent node-list image, 37, 68 and driver-multi.
+For case 65, [37](prompt_37.md) supplies the offline mapper and
+[independent worksheet](inputs/node-list-v1.md). The [stage 67 audit](prompt_67.md#node-and-port-review-phase-b)
+corrected the plan and preflight diagnostic. Case 65 still needs 68
+and driver-multi at the same reviewed driver revision.
 Then implement ordered region capture and generation checks through
 the adapter. Rehearse missing, reordered and replaced nodes without
 falling back to a shorter record. Independent sensors cannot supply

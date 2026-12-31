@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Corrected the offline bench plan and preflight for case 65. Saved node
+assembly is available. The case stays blocked on multi-region driver
+evidence, the adapter and bench integration. The [port example](examples/README.md#port-snapshots)
+shows which data survives a short record and when a missing page
+invalidates the entire snapshot.
+
 The [port example](examples/README.md#port-snapshots) now retains
 complete offline node sets, decodes ordinary Basic separately from raw
 inspection and optionally reports a complete Template 33 bridge.

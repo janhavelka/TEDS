@@ -59,6 +59,11 @@ class Runner(unittest.TestCase):
             self.assertTrue(set(item["requires"]).issubset(item["reports"]))
             for key in ("instruments", "holds", "excludes"):
                 self.assertTrue(item[key])
+        multi = plan["cases"][2]
+        self.assertIn(37, multi["reports"])
+        self.assertEqual(multi["blocked"],
+                         "missing stage 68 adapter, driver-multi evidence and bench integration")
+        self.assertEqual(self.cli(["preflight", "65"], 3)["blocked"], multi["blocked"])
         scratch = plan["cases"][-1]
         self.assertTrue({32, 33, 41, 43, 60}.issubset(scratch["reports"]))
         self.assertIn("before mutation", " ".join(scratch["holds"]))

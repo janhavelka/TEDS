@@ -9,8 +9,10 @@ and [Observation.cpp](Observation.cpp).
 
 Run `python scripts/hil.py plan` from the checkout root. It lists immediate
 prerequisites, supporting reports, instruments, exclusions and human holds.
-Cases 62 and 64 support offline fixture validation. Case 65 needs the
-multi-node mapper and tested adapter. Case 63 needs the separate
+Cases 62 and 64 support offline fixture validation. The [node mapper](../../include/TEDS/NodeImage.h)
+can assemble saved pages. Case 65 still needs a driver with verified
+multi-region reads, the stage 68 adapter and a rehearsal of ordered
+capture through that adapter. Case 63 needs the separate
 maintenance build and a completed 62. Neither can fall back to a single read.
 
 Save this synthetic Class 2 declaration in `build/fixture.json`.

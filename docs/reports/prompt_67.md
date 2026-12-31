@@ -4,16 +4,143 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 42188468a659ccdfe5d4d32b87d505b29055e0e8 |
+| Revision | 10b30099e878b5884b42a7d3625e8aa30f7b5037 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
-Reopened on 2026-12-31 for [offline node assembly](prompt_37.md).
-Repeat the local subset review after the updated storage and port snapshot checks.
-Earlier results cover only the recorded revisions. Remote CI is deferred.
+### Offline node audit, phase b, 2026-12-31
+
+**Local verdict.** A complete set of saved ordinary IEEE 1451.4-2004
+pages can supply one logical image. The [port example](../../examples/README.md#port-snapshots)
+can retain that image, report ordinary Basic and optionally decode one
+Template 33 bridge. A short meaningful length can leave Basic available.
+A missing final page prevents publication even at a 64-bit limit.
+Live multi-node acquisition remains unverified. The [case 65 correction](#node-and-port-review-phase-b)
+changes the explanation for refusing preflight. It enables no operation.
+
+The four [local checks](#local-checks-after-stage-60) passed on the
+working changes over `10b30099`. Review of the committed diff and clean
+acceptance are pending. Main matched origin/main, the three paths and
+title of request `20261231-093325` matched HEAD, and documentation receipt
+`20261231-094721-docs-14828` passed 7/7 over `6bd4548d`. The [stage 60](prompt_60.md)
+clean receipt `20261231-093325-acceptance-60196` passed 9/9 including
+67 native tests at that parent only.
+
+#### Scope after stage 60
+
+Rebuilt the proposed scope and template handoffs outside the checkout
+from the [80 prompts](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and current reports. Checked the [28 requirements](#current-claim-limits).
+Stages 44, 55, 56 and 60 have passing clean receipts at their recorded
+revisions. Stage 67 has no alternative or required template selection.
+
+- **48 subjects.** Since the [last accepted scope](#accepted-draft-basic-scope),
+  [37](prompt_37.md) joined and 4, 44 and 60 changed. This diff also
+  updates the [78 handoff](prompt_78.md#next-action). Verified ancestry,
+  unchanged producer prompts, 25 nested references and 58 passing results
+  in 44 files. All four minimum check files match their prerequisite
+  revisions. Of 14 references to later tests, only the [inventory regression](../../tests/test_repository.py)
+  changed since acceptance. It checks node fixture provenance and the
+  dependencies of both mapping and port claims.
+- **39 complete, eight blocked, one partial.** Retained the 13 verified
+  portions of 19–21, 24, 28, 35, 40 and 78. Clean receipts matched 39
+  subject revisions. Preserve the [nine retest limits](#scope-after-stage-29).
+  Overall results for 40 and 78 remain FAIL.
+- **320 handoffs.** Matched 390 references to 160 decode and encode
+  pairs across seven fixtures at the producers and locally. The three
+  new references in 60 select [15](prompt_15.md) at `f019370f`, Template
+  33 precision-0, precision-1 and precision-2, decode only. No new
+  producer rows. Checked all 19 definition digests and catalogue ranges
+  and 16 sensor budgets. The proposed scope passed `check_audit`.
+  `check_evidence` passed with 51 coverage entries and 417 claims
+  including 34 regressions, three builds, 56 gaps and four exclusions.
+- **31 exclusions.** No report for 22, 30, 34, 38, 41–42, 45–53,
+  58–59, 61–66, 68–72, 77 or 79–80. Only 73–76 and the host portion
+  of 78 contribute from 68–80. Checked all 15 publication source IDs,
+  11 edition tags and 20 common topics against the [inventory](../../data/standards.json)
+  and [edition matrix](prompt_55.md#edition-and-profile-exclusions).
+  No full publication codec, candidate qualification or release verdict.
+
+#### Node sources and boundaries
+
+PyMuPDF 1.27.2.2 confirmed 14 base publication identities and the
+14 December imprint of IEEE Std 1451.4-2004. Rechecked [node placement](inputs/node-list-v1.md#source-and-interpretation)
+under 4.1, 4.2.2, 5.1–5.2, 5.4 and 6.2–6.5, Figures 2, 5 and 6 and
+Tables 2–4. Rechecked 7.4.5.2.5, Tables 9, A.1, A.10 and A.22 and
+A.5 pp. 215–223 for [the bridge](prompt_60.md#inputs-and-selected-scope),
+the [register locators](#register-sources-and-replay) and [draft grid](#draft-boundaries-and-replay).
+IEEE 21451-001-2017 and approved corrections remain unverified.
+Internal access changes no redistribution rights.
+
+Python checked the [worksheet](inputs/node-list-v1.md) without TEDS.
+All eight URNs divided evenly by the specified polynomial. Page sums
+matched. Following each list with the original or zero-filled tail
+gave the same five spans of 248, 234, 234, 234 and 248 bits, ending
+in `0xb67d`. The list and skipped pages contribute no bits. Pages 0
+and 2 of the separate profile gave 496 bits. D035, D036 and D114
+exclude this selection from whole-memory assembly.
+
+Independently checked the three page sums in [local.cpp](../../examples/port/local.cpp).
+Join 248 bits from the start to the tail after its 14-bit selector.
+The first 294 of 482 bits matched the precision-1, configuration 2
+worksheet image. The remaining 188 bits were zero. The program reported
+350 ohms, 0 to 1000 N, 0 to 0.002000025 V/V, 2.5 to 10 V excitation
+and an interval of 365 days. No calibration association or settings follow.
+
+#### Local checks after stage 60
+
+| Required check and producer | Observed result |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `a6a94ce2` | PASS. Direct, file, fake owner and simulated driver routes agreed. The two 730-bit node layouts passed prefix and last-page tests. Repeated 10,240 ordinary faults, 408 adapter comparisons and the [register replay](#register-sources-and-replay), including 640 faults, both crossed pairs and 263,169 observation pairs. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Repeated [16,968 inspector calls](#local-checks-after-stage-33) with ten unsupported tags, [86 register commands](#local-checks-after-stage-44), 192 draft cuts and 1,024 suffix checks. Both inspector suites passed against the unpacked core. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. Installed CMake trials `5e38a907` without and `88b203be` with the reviewed provider passed 26 and 29 clients, version checks, link checks and refusals for missing, mismatched and modified providers. |
+| [consumer-handoff](prompt_60.md) `6bd4548d` | PASS. Both ports, four paged prefixes, four diagnostics, both 1198-bit images and 70 two-page snapshot cases passed. Repeated 49 source replacements and 11 controls. See the [fault and link checks](#node-and-port-review-phase-b). |
+
+Repeated the [stage 73 commands](#local-checks-after-stage-73) with
+`node_image`, `identity`, `bridge_33` and `projection` added to both
+filters and `local_port`, `remote_port` and `port_snapshot` added to
+Clang. Built the corresponding tests and port and inspector programs.
+MinGW GCC 15.1.0 Release passed 28/28 with the reader plus the installed
+consumer test without it. Clang 23.1.8 i686 Release and x86-64 Debug
+with ASan and UBSan passed 18/18 each. All twelve vector checks passed.
+Regenerated edit, sizing and extension inputs matched all three builds.
+Repeated 184 TDL ID cuts and 972 body cuts. Host runner checks, version
+verification and Doxygen passed.
+
+Repeated [distribution checks](../../tests/test_distribution.py) with
+the working guide and change log edits. All three archives passed 152
+member checks, rejection cases, 106 relative file links and 19 same-page
+links each. Ran all 20 host examples and both ports. Used PlatformIO
+6.1.19 on PATH with isolated core, platforms and packages directories.
+The native client installed the verified archive and ran. Used the IDF
+6.1.1 environment's Python for component packing only.
+
+| Local archive | SHA-256 |
+| --- | --- |
+| Host | `b9a236e44cefc7dbe56005f2f3dc3f6250c0762c612b98f8eb29928392ded9d5` |
+| PlatformIO Core 6.1.19 | `00168dc040de78e8c1cda17451ec6df63fd363cd516f69c3e7824064bdbd208e` |
+| ESP-IDF component manager 3.1.3 | `5c7223472efab534bb3e035922c0f1a71082cb31114c6a0de9a60f2db09c15bd` |
+
+Verified the 16 [comparison paths](../prompts/SOURCE_MAP.md) and four MIT
+notices. Against local origin/main, AT21CS.h, Bus.h and BringupCli.h
+changed at `4f5e20ce`, no TMP1x2 path at `04c73cdd`, all four TMP11x
+paths at `49b8fb55` and all three OneWireEEPROM documents at `a8e28f46`.
+All 65 files of the separate driver export matched `3085b322077fffb498471c98f0ff61a98af99f34`.
+Five retained reader build logs fail at Transport.cpp:566. The newer
+explicit type remains unqualified. No target, editor, physical or product
+result added. Remote CI is deferred until promptset end. Stage 61 has
+no run to refresh. See [remaining work](#next-action).
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_hil.py", "sha256": "d267fe84d28345b5941f85bfdf80ea5af83831cb059866fd3c01a0a9b73c69ff"}
+}
+~~~
+
+### Historical results through stage 73
 
 ### Draft Basic acceptance, phase d, 2026-12-31
 
@@ -957,20 +1084,22 @@ their prerequisite revisions.
 
 #### Current claim limits
 
-Updated for the [draft Basic audit](#draft-basic-audit-phase-b-2026-12-31).
+Updated for the [offline node audit](#offline-node-audit-phase-b-2026-12-31).
 The dated checks around this matrix retain their original scope.
 
 | Requirements | Local evidence and boundary |
 | --- | --- |
 | R001, R011, R024 | Driver-free C++17 core, files, callbacks, optional region and installed reader. The package checks below cover host clients. No candidate target result. |
 | R002, R003, R014 | Bounded 1–64 bit fields and raw Basic in both directions. [Ordinary identity](prompt_10.md) checks starts 17–16381 and warns on nonletters. Assignment, authenticity and admission remain external. |
-| R004, R005, R017, R021, R023 | Simple pages and the separate eight-byte register plus page checksum helper work both ways. The record writer requires ordinary memory and a declared range. [Saved register assembly and planning](prompt_36.md) require matching capture keys and confirmed lock evidence. No live pairing, locking or node assembly. |
+| R004, R005, R017, R021, R023 | Simple pages and the separate eight-byte register plus page checksum helper work both ways. The record writer requires ordinary memory and a declared range. [Saved register assembly and planning](prompt_36.md) require matching capture keys and confirmed lock evidence. No live pairing or locking. |
+| R004, R005, R007, R013, R017, R022, R023 | [Offline assembly](prompt_37.md) checks all bound ordinary pages and retains exact continuation bits. A separate single-region profile accepts ordered page indices. No register nodes, multi-node writer or live acquisition. |
 | R006, R007, R009, R018, R020 | [Prefix](../../src/Prefix.cpp) stops at 14, 64, 66 or 74 bits. Internal traversal requires selected definitions. Unknown extents stop it. [Extensions](#extension-field-replay) cover synthetic owners and associations only. |
 | R006, R008, R010 | [Field rules](prompt_74.md#scope-of-the-binding) and [template descriptions](../templates.md) apply per tested branch. Isolated 40–42 have local read and write tests. Sensor and calibration examples use Template 30 only. Six user TDL sources cover isolated bodies pending human review in 24. |
 | R012, R013, R016, R022 | Bounded reads, replacement checks and two equal captures under a simulated owner. No durable backup, programming, recovery or physical interface qualification. |
 | R003, R007, R009, R020 | [Draft 0.9](prompt_73.md) uses separate revision and framing arguments. Read and write five raw fields at bit 0 or after 64 ones. Keep trailing bits opaque. No letter interpretation, beta, template bodies or physical mapping. |
 | R015, R019, R026, R027 | Of 15 publications, 11 have edition tags. Only IEEE 1451.4-2004 enables published format operations. Keep the [edition and profile exclusions](prompt_55.md#edition-and-profile-exclusions), including all 20 common topics. No ISO parity, common envelope or class codec. |
-| R025, R028 | Raw files, 2004 prefix inspection, explicit draft Basic on logical files, exact export, expiring read-only projections and local and remote port examples. No CLI semantic identity, template decoding or edits. Named containers, semantic port projection and product adoption remain open. |
+| R025, R028 | Raw files, 2004 prefix inspection, explicit draft Basic on logical files, exact export and expiring read-only projections. No CLI semantic identity, template decoding or edits. Named containers remain open. |
+| R003, R014, R028 | [Local port](prompt_60.md) retains complete ordinary node sets, reports Basic independently of prefix success and optionally decodes one bridge. The remote receiver checks copied display facts. Only manual declarations supply settings. No product adoption. |
 
 | Producer | Template IDs | Branches with both decode and encode evidence per ID |
 | --- | --- | --- |
@@ -5762,6 +5891,64 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Node and port review, phase b
+
+Two fresh read-only reviewers worked in parallel at `10b30099` before
+the diagnostic and guide edits. Compared the [original prompt](../prompts/67_final-independent-audit.md)
+with the producers and the [consumer paths](../architecture.md#what-changes-together).
+
+- **Source and requirements.** The reviewer confirmed the edition and
+  locators, both list shapes, fresh tails, 96 checksum faults, the
+  separate selection, both storage replay layouts and closure and
+  configuration in nine bridge records. The 390 references matched the
+  producer rows. Reproduced the [list and bridge results](#node-sources-and-boundaries)
+  and the revision 3 definition digest. No source discrepancy found.
+- **Implementation and callers.** Rebuilt the reviewer's default owner
+  against the unpacked core with GCC, assertions enabled and a link
+  map. Permuted all six observations in the skip case. All 720 orders
+  preserved 256 original bytes in observation order and the same logical
+  image in list order. Each of 2,048 single-bit faults rejected the
+  import and expired previous tickets at a 64-bit limit.
+- **Consumer substitutions.** The default owner linked BasicIdentity,
+  BasicTEDS, BitStream, NodeImage, Prefix, ReadSource and StorageImage.
+  Selecting `decodeBridge33` added Bridge33, Descriptor, Scalar,
+  ScalarBinding, Sections and SelectorBinding. The raw prefix client
+  used only BasicTEDS, BitStream and Prefix. The remote client had no
+  TEDS or driver symbols. Link trials failed as expected without
+  Voltage30, Bridge33 or RecordStorage in callers requiring them.
+  Both simulated reader profiles use the same capture API. The owner
+  compares binding keys and delegates mapping and decoding. No copied
+  parser, duplicate definition table or hidden SDK dependency found.
+- **Port boundaries.** In a separate copy of the local example, reduced
+  the 294-bit limit to 293. The snapshot retained Basic and all 482
+  mapped bits without a bridge. With a 64-bit limit, every observed tail
+  size from 0 to 31 returned `IncompleteNodes`. Flipping bit zero in
+  each of the 96 bytes separately returned `IntegrityFailure`. Neither
+  failure published a snapshot. Restoring the original inputs decoded
+  the bridge. Added these [failure examples](../../examples/README.md#port-snapshots).
+  An older two-page probe failed because it expected no Basic at bit
+  73. Checked [the stage 60 test](../../tests/test_port.cpp) and
+  corrected the probe to require the exact eight Basic bytes, decoded
+  identity, uninspected prefix and truncation. All 70 cases passed.
+- **Case 65.** Reproduced the caller review's finding in
+  `python -B scripts/hil.py plan` and `python -B scripts/hil.py preflight 65`.
+  Both still reported missing node mapping. Added a failing regression
+  in [test_plan](../../tests/test_hil.py), then corrected the [reason](../../scripts/hil.py),
+  [bench guide](../../examples/onewire-bench/README.md) and [78 handoff](prompt_78.md#next-action).
+  The plan still requires 15, 68 and 80 and references 37. Preflight
+  still exits 3 with no admission or physical evidence. No change to
+  the driver, firmware, verified host portion or failed target results.
+
+After the repair `python -B -W error::ResourceWarning tests/test_hil.py`
+passed 12/12. Repeated CTest with `-R '^teds_(hil|bench_.*|consumers)$'`.
+GCC Release passed 11/11 with the reader. The core-only trial initially
+failed replay because only the library had been built. Built
+`teds_bench_decode` and repeated the same selection, 3/3 including
+installed trial `2f4f321e`. Four matching simulated profiles passed.
+Twelve profile mismatches and 32 length errors withheld output.
+Stage 78 stays blocked. No 79 maintenance path or 80 freeze exists.
+No independent editor, physical or downstream evidence was supplied.
+
 ### Draft Basic review, phase d
 
 Two fresh independent read-only reviews ran concurrently on the
@@ -8431,16 +8618,14 @@ do not cover every such input.
 
 ## Next action
 
-Repeat the local subset review after the updated storage and port snapshot checks.
-Use the [independent worksheet](inputs/node-list-v1.md) and check that
-a missing final page prevents publication.
-
-### Previous handoff
-
-Repeat the audit on any new delivery, reviewed pin or changed evidence.
-Rebuild the [scope and handoffs](#accepted-draft-basic-scope) from the
-producers and repeat the [four checks](#draft-basic-acceptance-phase-d-2026-12-31),
+In phase c verify the wrapper receipt, commit and synchronization.
+Review the full diff over `10b30099` with two fresh independent reviewers.
+Rebuild the [scope and handoffs](#scope-after-stage-60) including the
+updated 78 report. Repeat the [four checks](#local-checks-after-stage-60),
+[port and case 65 probes](#node-and-port-review-phase-b),
 [draft cases](#draft-boundaries-and-replay) and [register replay](#register-sources-and-replay).
+Require clean acceptance in phase d before recording the final scope.
+Repeat the audit on any new delivery, reviewed pin or changed evidence.
 Keep 40 blocked until a reviewed provider builds
 on both ESP compiler families. Follow
 its [retest procedure](prompt_40.md#next-action) before 70. Keep 71 and
@@ -8495,11 +8680,12 @@ Recheck affected consumers in producer order. Use
   and run `ctest --test-dir build -R teds_inspector --output-on-failure --no-tests=error`
   for POSIX aliases and interrupted output.
 - **Storage and interfaces.** Retain [36](prompt_36.md) for saved
-  captures. Use the [storage prerequisites](prompt_44.md#remaining-evidence)
-  for 37–38, 40–42, 68–69 and 72. Restore the missing IDF tool
-  before full activation. Test both profiles at a reviewed driver
+  captures and [37](prompt_37.md) for offline ordinary nodes.
+  Use the [storage prerequisites](prompt_44.md#remaining-evidence)
+  for 38, 40–42, 68–69 and 72. Recheck `esp-clangd` on the process
+  path before full IDF activation. Test both profiles at a reviewed driver
   revision. Repeat 56 and run 70 including the port cases. Live register
-  acquisition, multi-node, maintenance and recovery remain open.
+  acquisition, live node capture, maintenance and recovery remain open.
   Keep [73](prompt_73.md) limited to raw draft 0.9 Basic. For beta,
   letter semantics and each [Q014 body](inputs/draft-records-v1.md#teds-q014)
   require the permitted revision-specific definition and independent
@@ -8509,7 +8695,10 @@ Recheck affected consumers in producer order. Use
 - **Offline rehearsal.** Resume [78](prompt_78.md#next-action) on a
   compatible reviewed driver or new mapping inputs. Require board and
   line owners, fixed target links and the corresponding package checks.
-  Case 65 needs an independent node list, 37, 68 and driver-multi.
+  For case 65 use the [stage 37 worksheet](inputs/node-list-v1.md)
+  to test ordering through 68 with driver-multi, then rehearse
+  replacement and loss of the final page. Require a separate reader
+  capture for the physical case.
   For registers test 72 against 36 with driver-register at the same pin.
   Keep 63 disabled through 79. Require 80 to verify all four rehearsals
   and freeze the exact

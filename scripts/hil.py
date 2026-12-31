@@ -48,7 +48,7 @@ CASES = {
                     "check ordered ROMs and all generations through final transfer",
                     "capture independent sensors separately"],
              excludes=["joining independent sensors", "partial assembly", "programming"],
-             blocked="missing node mapping, adapter and driver-multi"),
+             blocked="missing stage 68 adapter, driver-multi evidence and bench integration"),
     63: dict(setup="optional-scratch", requires=[42, 62, 80],
              reports=[8, 14, 32, 33, 39, 40, 41, 42, 43, 60, 62, 80],
              instruments=["independent_reader", "program_voltage_monitor", "hold_timer"],

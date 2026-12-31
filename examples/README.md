@@ -520,6 +520,16 @@ and capture or declaration. Never reuse earlier keys.
   still requires every page. Update the live binding on every source
   change, including skipped nodes. A single-source read cannot replace
   a bound list. In the example 482 mapped bits contain a 294-bit bridge.
+  At 294 bits the local program reports a 350 ohm bridge, 0 to 1000 N
+  and a 365 day interval. To check the two failure paths in a copy of
+  [local.cpp](port/local.cpp), inspect the result of `importNodes`
+  before the program's success check.
+  - Pass 293 meaningful bits with all three pages present. Expect
+    `Truncated`. The current snapshot retains the originals and Basic
+    identity. It has no decoded bridge.
+  - Restore the original inputs, shorten the observed tail by one byte
+    and request only 64 bits. Keep its expected length at 32 bytes.
+    Expect `IncompleteNodes`. No ticket resolves to a snapshot for that port.
 - The raw prefix and ordinary Basic identity have separate results.
   A complete Basic can survive a cut in the next ID. Check the letter
   warning. Only an owner constructed with `decodeBridge33` attempts the
