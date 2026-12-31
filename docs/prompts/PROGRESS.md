@@ -615,6 +615,13 @@ Two independent reviews confirmed the host scope across six reports
 and seven verified portions. Seven subjects remain excluded. Stage 40
 still needs ESP qualification. Remote CI is deferred until promptset end.
 
+On 2026-12-31 the [stage 67 local review](../reports/prompt_67.md#draft-basic-audit-phase-b-2026-12-31)
+passed all four focused checks at `ff3cacda`. The 47 subjects now
+include explicit draft 0.9 raw Basic. The CLI reads logical files only
+on that path. Two independent reviews found documentation gaps.
+Phase c must review the revised guides and evidence. Remote CI remains
+deferred to promptset end. Hardware and release gates remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -934,6 +941,14 @@ reverified internal access to 14 base publications with PyMuPDF
 Rechecked the DS2430A Rev 3/26 status rules. Both manual and all four
 image digests matched. Raw FC and reader flag 1 remain distinct.
 All 65 provider files matched `3085b322`. Rights and scope are unchanged.
+
+On 2026-12-31 at `ff3cacda` the [draft Basic audit](../reports/prompt_67.md#draft-boundaries-and-replay)
+reverified internal access to the 14 base publications with PyMuPDF
+1.27.2.2. Rechecked IEEE 1451.4-2004, 5.1.1–2, 6.2.2, 6.3.1 Table 4,
+6.5, 7.2.2, 7.2.6 Table 5, 9.2.7, Table A.1, Annex E and informative
+Annex I p. 378. Reproduced all six [draft pairs and 29 suffixes](../reports/inputs/draft-records-v1.md#independent-reproduction).
+The [two manual and four image digests](../reports/inputs/ds2430a-v1.md)
+and all 65 provider files matched. Rights and fixture scope are unchanged.
 
 IEEE 21451-001-2017 remains unavailable for review.
 Corrections remain unverified. See [COMMON](COMMON.md).

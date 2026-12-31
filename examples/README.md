@@ -707,8 +707,21 @@ manufacturer 2823 and serial 19088743. Selecting `--edition Ieee1451_4_2004`
 in place of both historical options stops at bit 14 with code 16383
 and exits 4. Neither selection retries the other.
 
-Use `--framing slice` when Basic starts at bit zero. This consumes
-64 bits even when the file begins with ones. With either framing,
+Use `--framing slice` when Basic starts at bit zero. Compare the last
+eight bytes of this synthetic sample under both field layouts.
+
+```sh
+python -c "from pathlib import Path; Path('build-tools/slice.bin').open('xb').write(Path('build-tools/draft.bin').read_bytes()[8:])"
+./build-tools/teds_inspect inspect --source build-tools/slice.bin --layout logical --draft 0.9 --framing slice --synthetic
+./build-tools/teds_inspect inspect --source build-tools/slice.bin --layout logical --edition Ieee1451_4_2004 --synthetic
+```
+
+Both commands consume 64 bits and exit 0. Draft 0.9 reports raw
+manufacturer 2823 and serial 19088743. The 2004 prefix reports
+15111 and 9544371. Neither result identifies the source format.
+Keep the original file and the producer's selection for real captures.
+
+With either draft framing,
 JSON includes `draft` and `framing` and omits `edition`. Integrity stays
 `Unchecked`. Selected bits beyond Basic remain opaque and give
 `unsupportedContent` true with exit 4. No draft template or register

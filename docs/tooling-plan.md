@@ -28,6 +28,8 @@ does not change a single-configuration generator's build type.
 - [CMakeLists.txt](../CMakeLists.txt) owns native registration. CTest runs
   in the selected build with `--output-on-failure --no-tests=error`.
   It runs foundation, [identity](../tests/test_identity.cpp), reader,
+  [draft 0.9 Basic](../tests/test_draft_basic.cpp),
+  [saved register](../tests/test_application_register.cpp),
   projection, boundary, scalar, section, descriptor,
   [mixed-mode](../tests/test_mixed_audit.cpp) and
   [embedded example](../tests/test_embedded.cpp) tests. Native builds add
@@ -41,7 +43,12 @@ does not change a single-configuration generator's build type.
   [resistance and divider records](../tests/test_resistance_divider.cpp),
   [displacement and strain records](../tests/test_displacement_strain.cpp),
   [temperature records and omitted bodies](../tests/test_temperature.cpp),
+  [acceleration and force](../tests/test_dynamic_force.cpp),
+  [microphones](../tests/test_acoustic.cpp),
   [sensor chains](../tests/test_sensor_chain.cpp),
+  [synthetic extensions](../tests/test_extensions.cpp),
+  [record sizing](../tests/test_sizing.cpp),
+  [offline edits](../tests/test_edit.cpp),
   [Template 40 tables alone and after Template 30](../tests/test_calibration_table_40.cpp),
   [Template 41 nested counts and exact limits](../tests/test_polynomial_41.cpp),
   [Template 42 scales and unaligned continuation](../tests/test_frequency_42.cpp),
@@ -52,6 +59,7 @@ does not change a single-configuration generator's build type.
   [host files](../tests/test_raw_file.cpp), both port examples,
   the [snapshot comparison](../tests/test_port.py),
   [inspector command tests](../tests/test_inspector.py),
+  [draft file selection](../tests/test_draft_inspector.py),
   [offline runner checks](../tests/test_hil.py),
   [saved frame replay](../tests/test_bench_replay.py) and the
   [consumer matrix](../tests/consumers.cmake). Enabling the adapter adds
@@ -89,7 +97,7 @@ the rendered units, truncation, precision and failure contracts as well.
 ## Build inputs and consumers
 
 [The shared source list](../cmake/TEDSSources.cmake) sets `TEDS_INCLUDE_DIR`
-to the library's `include` and lists the 30 portable compilation units
+to the library's `include` and lists the 33 portable compilation units
 in `TEDS_SOURCES`. Include `<TEDS/TEDS.h>`. Portable targets require C++17. Tests, examples and
 installation default off. No chip driver or SDK headers are required.
 
@@ -148,7 +156,7 @@ full prerelease.
 
 ## Archive boundary
 
-D055 selects 144 paths including sixteen sensor APIs, three calibration APIs
+D055 selects 150 paths including sixteen sensor APIs, three calibration APIs
 and their examples. The six [bench files](../examples/onewire-bench/README.md)
 ship with the examples. The rehearsal runner and tests require the checkout.
 [`package_inventory`](../scripts/check_promptset.py)
@@ -160,8 +168,8 @@ after excluding `**/*`. The two manifests give the full path lists.
 | --- | ---: |
 | CHANGELOG.md, CMakeLists.txt, LICENSE, README.md, idf_component.yml, library.json | 6 |
 | Shared list and both config templates under cmake/ | 3 |
-| Public headers under include/TEDS/ | 26 |
-| Portable sources (30) and internal headers (31) under src/ | 61 |
+| Public headers under include/TEDS/ | 27 |
+| Portable sources (33) and internal headers (33) under src/ | 66 |
 | Consumer, host, ESP-IDF, port and bench examples including guides | 42 |
 | Under `adapters/onewire/` — `CMakeLists.txt`, `cmake/Provider.cmake`, `include/TEDS/onewire/Region.h`, `include/TEDS/onewire/Reader.h`, `src/Region.cpp` and `src/Reader.cpp` | 6 |
 
