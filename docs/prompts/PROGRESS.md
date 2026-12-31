@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -698,6 +698,14 @@ lengths passed. The proposed scope matched phase b. Case 65 stays
 disabled. Phase d needs clean acceptance on the synchronized commit.
 Remote CI remains deferred until promptset end.
 
+On 2026-12-31 [stage 67 acceptance](../reports/prompt_67.md#offline-node-acceptance-phase-d-2026-12-31)
+completed the local review at `3a610519`. Clean acceptance passed 9/9
+including 67 native tests. Both fresh reviews and all four local checks
+confirmed the scope of 48 subjects, 31 exclusions and 320 template rows.
+Stages 40 and 78 remain blocked. Case 65 stays disabled. Remote CI
+including 71 and 61 remains deferred to promptset end. Release gates
+remain open.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1087,6 +1095,11 @@ At `9e573003` the [stage 67 review](../reports/prompt_67.md#node-and-port-review
 reverified internal access to the 14 base editions with PyMuPDF,
 the IEEE 1451.4-2004 imprint and the same locators. Reproduced the
 node and bridge worksheets and checked both saved register captures.
+At `3a610519` the [stage 67 acceptance review](../reports/prompt_67.md#node-and-port-review-phase-d)
+reopened all 14 available base publications internally with PyMuPDF.
+Verified the 2004 imprint and the node, bridge, register and draft
+locators. Reproduced both lists with both tails, the separate page
+selection, the bridge and the two register observations.
 The scope and permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
