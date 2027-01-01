@@ -12,6 +12,8 @@
 ## Evidence
 
 On 2027-01-01 [stage 38](prompt_38.md) refreshed the shared test digest.
+Phase c also rechecked the stage 1 client with IEEE 1451.0-2024 as
+the unsupported edition and refreshed both walkthrough references.
 The register tests passed on a disposable copy with both permitted and rejected ISO routes. Historical acceptance remains at the revision above.
 
 Phase d, 2026-12-21. The foundation audit passed on the committed
@@ -35,7 +37,7 @@ codec, build or package path changed.
   "subjects": {
     "1": {
       "revision": "43c9ecb4aae3a82c8ff156cfe1fffc19ea99149c",
-      "sha256": "3acf95ed448733dceb43e348f4ff0ca2088d76233e1e9452583a420f10a916bc"
+      "sha256": "f0df6d004a78b964b197cca76c0cb621abbdeb86cd5d7c893b769c4eae0852b6"
     },
     "2": {
       "revision": "faa5b0433e747bd1b918038ccecd66e8b688bc6e",
@@ -50,7 +52,7 @@ codec, build or package path changed.
     "peer-api": {
       "result": "PASS",
       "path": "docs/reports/reader-walkthrough.md",
-      "sha256": "4d989629e6697a3dd019e8da062869890db60f3a79cf25a2b2dae6774be67db5"
+      "sha256": "7e4cbeff9ccee3e247e92c6a2e59d30813f103f52239079da87c70421c808e3c"
     },
     "host-runner": {
       "result": "PASS",

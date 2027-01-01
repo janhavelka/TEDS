@@ -18,6 +18,8 @@ that the retained capture still tests refusal without another read.
 `workedRoutes` now uses IEEE 1451.0-2024 for refusal and checks the
 paired ISO raw result separately. Refreshed the test and report digests.
 The 2026 ISO refusal observations below describe their original revisions.
+Phase c reran both suites and all four replay cases after strengthening
+the register refusal test and correcting the stage 1 walkthrough.
 
 On 2026-12-25 [stage 39](prompt_39.md) refreshed the three report and two
 test digests after the reader and boundary suites passed with explicit
@@ -40,11 +42,11 @@ for `workedRoutes` is included in `bit-boundaries` below.
     },
     "6": {
       "revision": "ce504f3c2614547c4c56709e74949be760b5f055",
-      "sha256": "be388223229ef69e70f06eaf1d3359b12affcb920e7b52c10838930333ec9be8"
+      "sha256": "7c5d31749b21c6dc255c0a98761c9ae8548ccfbd178e04fe6e3cc3d62a27b632"
     },
     "7": {
       "revision": "1aaf6465743465ef625c8bed8f3bd88098bad867",
-      "sha256": "72e2d3ad3c7c79b0fccd956fcc0199b5a9fa95b3cc0294b874025d21c196570b"
+      "sha256": "15a6efa166698fdb23bbb3a38d35c6778acbcaf966780b0e7e07aeda28297917"
     }
   },
   "checks": {
@@ -56,7 +58,7 @@ for `workedRoutes` is included in `bit-boundaries` below.
     "snapshot-faults": {
       "result": "PASS",
       "path": "tests/test_reader.cpp",
-      "sha256": "4a8df19d596f113e732f79c66c1f79a2f060acc0b386732de1af75a273e46f6e"
+      "sha256": "8c533d418213dd27e668e00861e616d027b868cdeb12dc1388ec4eb7cdf85776"
     },
     "raw-images": {
       "result": "PASS",

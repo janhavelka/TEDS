@@ -77,7 +77,8 @@ public:
 
     /// Inspect once and project directly from the raw IEEE 1451.4-2004
     /// prefix. InvalidArgument for a stale binding, UnsupportedFormat without
-    /// a logical mapping. Forward edition and truncation diagnostics unchanged.
+    /// a logical mapping. Projection returns UnsupportedEdition for any
+    /// other edition, including Iso21451_4_2010. Forward truncation unchanged.
     /// Failure preserves both outputs. No rounding or semantic validation.
     [[nodiscard]] CodecResult inspectPrefix(ieee1451_4::Prefix& prefix) noexcept {
         if (!current()) return {Status::InvalidArgument};

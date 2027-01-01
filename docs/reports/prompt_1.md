@@ -11,6 +11,11 @@
 
 ## Evidence
 
+On 2027-01-01 [stage 38](prompt_38.md) repeated the walkthrough after
+ISO raw dispatch changed. The refusal check now uses IEEE 1451.0-2024.
+The valid, short, long and corrupt files gave exits 0, 2, 2 and 3.
+The ISO refusal below applies to the historical revision.
+
 2026-12-20, phase d. Reviewed the five-file change from
 `2f59aa0f501c8244a3cdf49c1d7f68d3bd3deeb8` to the revision above on main.
 The [API comparison](../peer-api.md) and [synthetic replay](reader-walkthrough.md)
@@ -21,7 +26,7 @@ walkthrough. Local acceptance passed on the corrected revision above.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "docs/reports/reader-walkthrough.md", "sha256": "4d989629e6697a3dd019e8da062869890db60f3a79cf25a2b2dae6774be67db5"}
+  "local": {"result": "PASS", "path": "docs/reports/reader-walkthrough.md", "sha256": "7e4cbeff9ccee3e247e92c6a2e59d30813f103f52239079da87c70421c808e3c"}
 }
 ~~~
 

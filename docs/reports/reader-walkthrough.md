@@ -52,7 +52,7 @@ bool inspect(Bytes bytes) {
         p.basic.manufacturerId != 0x1234 || p.basic.modelNumber != 0x2345 ||
         p.basic.versionLetterCode != 0x12 || p.basic.versionNumber != 0x2A ||
         p.basic.serialNumber != 0xABCDEF) return false;
-    return inspectPrefixBits(Edition::Iso21451_4_2010, {bytes, 74}, p).status ==
+    return inspectPrefixBits(Edition::Ieee1451_0_2024, {bytes, 74}, p).status ==
            Status::UnsupportedEdition && p.templateId == 33;
 }
 

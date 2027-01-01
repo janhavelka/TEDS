@@ -384,13 +384,18 @@ void rejectUnpaired(Edition other, Bytes bytes) {
     Page32 page{};
     Payload31 payload{};
     Logical39 combined{};
+    page.fill(0x55);
+    combined.fill(0xaa);
+    const auto originalPage = page;
+    const auto originalCombined = combined;
     check(isOrdinaryManufacturerId(other, 17, ordinary) == Status::UnsupportedEdition && !ordinary &&
           checksum8(other, bytes, sum) == Status::UnsupportedEdition && sum == 42 &&
           checksum8Valid(other, bytes, valid) == Status::UnsupportedEdition && valid &&
           planPagedStorage(other, 1, 1, plan) == Status::UnsupportedEdition && !plan.fits &&
           encodeApplicationRegisterPage(other, app, payload, page).status == Status::UnsupportedEdition &&
           decodeApplicationRegisterImage(other, app, page, combined).status == Status::UnsupportedEdition &&
-          page == Page32{} && combined == Logical39{}, "unpaired helpers reject before inspecting data");
+          page == originalPage && combined == originalCombined,
+          "unpaired helpers reject before inspecting data");
 }
 
 void testPrefix() {

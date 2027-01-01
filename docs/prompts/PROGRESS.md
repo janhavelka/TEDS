@@ -710,8 +710,10 @@ On 2027-01-01 [stage 38](../reports/prompt_38.md) paired raw Basic,
 prefix and ordinary page operations on the working changes over
 `46dede15`. Both origins passed under both tags without template code.
 Reopened [44](../reports/prompt_44.md) and [67](../reports/prompt_67.md)
-for this additional subject. Independent phase c review and clean
-acceptance remain pending. Remote CI is deferred to promptset end.
+for this additional subject. Two independent phase c reviews covered
+`e39af926`. Corrected the stage 1 refusal example and projection comment,
+strengthened register refusal checks and reran the affected suites.
+Clean acceptance remains pending. Remote CI is deferred to promptset end.
 
 ## External inputs
 
@@ -1110,8 +1112,9 @@ selection, the bridge and the two register observations.
 On 2027-01-01 [stage 38](../reports/prompt_38.md) reverified the
 IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010 base editions internally
 with PyMuPDF 1.27.2.2. Compared the raw clauses, Tables 2–4 and A.1
-and reproduced both worksheet cases. The scope and permissions below
-are unchanged. Corrections remain unverified.
+and reproduced both worksheet cases. Phase c repeated these checks
+at `e39af926`, including all 512 single-bit changes. The scope and
+permissions below are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 38 |
 | Status | PARTIAL |
-| Revision | 46dede1596fa9ea103ced54b98be9993232f4db6 |
+| Revision | e39af9263064e6d6ded95f7627ed8f1734641bb5 |
 | Outputs | `iso-mixed-mode` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -20,14 +20,14 @@ the report digest was `fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b
 Verified the three subject reports, two test sources and replay. Since
 that review the shared Basic start and semantic identity were separated.
 Rechecked the raw routes and refreshed the shared file references in
-4–8 in producer order. The following pin includes the new test digests.
+4–8 in producer order. The current pin includes the phase c retests.
 
 ~~~verified-portions
 {"iso-mixed-vectors":{"result":"PASS","path":"tests/test_boundaries.cpp","sha256":"0ccd4f0177d67a49f9ce09ecf7a9a5acdf18910c524298d6c70775519d7d8218"}}
 ~~~
 
 ~~~parity-inputs
-{"8":{"revision":"25cdde3577223568bddbb1369bcfe7d421814306","sha256":"a64c2f05ef8ea326e1f5faadf77dd1a0d3717569d33a18af96ad056b80c9eb1e"}}
+{"8":{"revision":"25cdde3577223568bddbb1369bcfe7d421814306","sha256":"7ebd9df27e45b10ba021d940fb503e3053fc570d22cfba8fe056180130b4357b"}}
 ~~~
 
 ### Sources and limits
@@ -132,8 +132,9 @@ foreach ($suite in 'boundaries','reader') {
   with 420 claims. The 39 updated digests include three new ISO rows and
   a documentation change to the historical embedded build reference.
   No new embedded build is claimed.
-  The wrapper owns native Release, repository and prompt checks, commit
-  and sync. No receipt for these changes yet. Remote CI deferred by owner
+  Wrapper receipt `20270101-174349-native-53844` passed inventory, whitespace,
+  native build, 67 tests, prompt and repository checks on working changes
+  over `46dede15`. Clean acceptance remains pending. Remote CI deferred by owner
   to promptset end, including Linux sanitizer, Clang and 32-bit checks.
 
 ## Review
@@ -149,11 +150,52 @@ ambiguous selection guidance. Added both orders with exact 64/62-byte
 extents and clarified the public header. The revised boundary suite passed.
 Reopened [44](prompt_44.md) and [67](prompt_67.md) for the new subject.
 
+### Phase c independent review, 2027-01-01
+
+Two fresh parallel read-only reviews covered `46dede15..e39af926`.
+The source reviewer confirmed both base editions, printed locators,
+worksheet values, six cuts per origin, 512 single-bit failures and the
+stage 8 references. The consumer reviewer traced the public calls and
+their callers through identity, projection, definitions, storage and
+host consumers. Both page orders and byte and bit diagnostics agreed.
+Neither reviewer found unintended ISO access.
+
+Rechecked both editions with PyMuPDF and reproduced the worksheet with
+Python 3.12.10. Verified the 16 comparison paths and four licenses at
+the original pins. Compared with local tracking refs. Three AT21CS11
+paths, all four TMP11x paths and all three OneWireEEPROM paths differ.
+No sibling code adopted. The stage 8 prompt, replay, bit I/O and read
+source still match `25cdde35`. Rechecked the changed Basic, prefix,
+storage and test sources against their callers.
+
+Confirmed two consumer review findings. The projection comment now
+states that projection checks the edition itself. The reader test uses
+distinct nonzero page and logical output markers. Two temporary builds
+that cleared one output each before refusing ISO both failed that test.
+The lead also reproduced exit 3 in the [stage 1 client](reader-walkthrough.md#replay).
+It expected ISO refusal. The stage 8 replay borrows the port without
+calling that check. Changed the client to reject IEEE 1451.0-2024.
+The original, short, long and corrupt files returned 0, 2, 2 and 3.
+No library behavior changed in phase c.
+
+On the working changes over `e39af926`, the raw-only commands above
+passed for boundaries, reader, projection and all four replay cases.
+Repeated the 60 typed refusals with all core sources. To repeat the
+selector probe, generate `selector_vectors.inc` with
+`python -B tests/selector_vectors.py "$work/selector_vectors.inc"`.
+In a build-directory copy of [the selector suite](../../tests/test_selector_binding.cpp)
+set only `wrong` to `Edition::Iso21451_4_2010`. Use the raw flags and
+sources above with `-Isrc`, the build include directory and the
+SelectorBinding, Sections, ScalarBinding, Scalar and BasicIdentity
+sources. The probe passed. These extra probes run separately from CTest.
+Doxygen 1.13.2 passed. Refreshed seven register digests for the reader
+test and projection comment. Recomputed the stage 4 and 8 subject and
+check digests, the parity pin and the unchanged worksheet digest.
+
 ## Next action
 
-Review the committed diff and the refreshed stage 8 pin in phase c.
-Repeat the worksheet and raw-only checks, challenge every unpaired
-entry point and require clean wrapper acceptance in phase d. For any
+Require clean wrapper acceptance on the committed phase c changes
+in phase d. Verify the corrected client and both raw suites. For any
 expansion obtain independent pairs by operation and direction, then add
 the corresponding producer pins and handoffs. Recheck the base editions
 if a published correction becomes available. Hardware, remote CI and
