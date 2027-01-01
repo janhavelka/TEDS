@@ -1,0 +1,31 @@
+{
+  "producer": "TEDS paired raw inputs v1",
+  "license": "MIT",
+  "prefix_bits": 74,
+  "cases": [
+    {
+      "origin": "Ieee1451_4_2004",
+      "basic": [8426, 25936, 12, 22, 4875770],
+      "selector": 0,
+      "template_id": 30,
+      "prefix_hex": "ea20549959fa654a7800",
+      "page_hex": "8fea20549959fa654a7800000000000000000000000000000000000000000000"
+    },
+    {
+      "origin": "Iso21451_4_2010",
+      "basic": [5771, 14567, 19, 37, 9136421],
+      "selector": 0,
+      "template_id": 31,
+      "prefix_hex": "8bd6396e9625698b7c00",
+      "page_hex": "cd8bd6396e9625698b7c00000000000000000000000000000000000000000000"
+    }
+  ],
+  "truncated_prefix": [
+    {"bits": 13, "bitOffset": 0, "index": 0},
+    {"bits": 14, "bitOffset": 14, "index": 1},
+    {"bits": 63, "bitOffset": 40, "index": 4},
+    {"bits": 65, "bitOffset": 64, "index": 5},
+    {"bits": 66, "bitOffset": 66, "index": 6},
+    {"bits": 73, "bitOffset": 66, "index": 6}
+  ]
+}
