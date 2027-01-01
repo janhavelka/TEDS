@@ -24,6 +24,7 @@ using Logical39 = std::array<std::uint8_t, 39>;
 /// Empty input is invalid. Failure leaves valid unchanged. No bytes are dropped.
 [[nodiscard]] Status checksum8Valid(Edition edition, Bytes input, bool& valid) noexcept;
 
+/// For Ieee1451_4_2004 or Iso21451_4_2010.
 /// Decode one or more complete 32-byte pages into exactly 31 bytes each.
 /// Check all pages before copying. Truncated and ChecksumMismatch identify
 /// the zero-based page index and start bit in the supplied physical input.
@@ -33,6 +34,7 @@ using Logical39 = std::array<std::uint8_t, 39>;
 [[nodiscard]] CodecResult decodePagedImage(Edition edition, Bytes physical,
                                            Buffer destination, Bytes& logical) noexcept;
 
+/// For Ieee1451_4_2004 or Iso21451_4_2010.
 /// Encode one or more complete 31-byte blocks into 32 bytes each without padding.
 /// Truncated identifies the zero-based block index and start bit in the logical input.
 /// A short destination returns BufferTooSmall with both coordinates absent.
@@ -41,11 +43,13 @@ using Logical39 = std::array<std::uint8_t, 39>;
 [[nodiscard]] CodecResult encodePagedImage(Edition edition, Bytes logical,
                                            Buffer destination, Bytes& physical) noexcept;
 
+/// For Ieee1451_4_2004 or Iso21451_4_2010.
 /// Encode exactly one 31-byte block via encodePagedImage. No truncation or
 /// rounding. On failure page is unchanged.
 [[nodiscard]] CodecResult encodePage(Edition edition, const Payload31& payload,
                                      Page32& page) noexcept;
 
+/// For Ieee1451_4_2004 or Iso21451_4_2010.
 /// Decode exactly one 32-byte page via decodePagedImage. No truncation or
 /// rounding. On failure payload is unchanged.
 [[nodiscard]] CodecResult decodePage(Edition edition, const Page32& page,

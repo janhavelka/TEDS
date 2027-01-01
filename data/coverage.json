@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-30",
+  "as_of": "2027-01-01",
   "register": "data/evidence.json",
   "entries": [
     {
@@ -297,7 +297,22 @@
     },
     {
       "id": "21451-4-2010",
-      "status": "planned_normative_comparison_required"
+      "status": "planned_normative_review_required"
+    },
+    {
+      "id": "raw-21451-4",
+      "status": "implemented_raw_only",
+      "test": "tests/test_boundaries.cpp",
+      "evidence": "docs/reports/inputs/iso-mixed-v1.md",
+      "implementation": [
+        "include/TEDS/BasicTEDS.h",
+        "include/TEDS/Prefix.h",
+        "include/TEDS/StorageImage.h",
+        "src/BasicTEDS.cpp",
+        "src/Prefix.cpp",
+        "src/StorageImage.cpp",
+        "src/BitStream.cpp"
+      ]
     },
     {
       "id": "tdl-and-all-templates",

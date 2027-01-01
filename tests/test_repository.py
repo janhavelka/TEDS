@@ -450,6 +450,17 @@ def check_inventories(base):
         worked = fixtures("bit-limited-prefix", "worked-example")
         register = fixtures("application-register-ds2430a-single-node", "register")
         register_capture = fixtures("application-register-capture", "offline")[0]
+        # The validated register above includes three distinct ISO operations.
+        iso_prefix = fixtures("raw-21451-4", "prefix")[0]
+        change(iso_prefix, "direction", "decode-encode", "wrong ISO raw operation")
+        change(iso_prefix, "branch", "template", "wrong ISO raw operation")
+        change(iso_prefix, "supporting", [], "wrong fixture source")
+        change(iso_prefix["vector"], "fixture", "tests/fixtures/basic-identity-v1.json",
+               "wrong ISO raw inputs")
+        change(iso_prefix["vector"], "kind", "self-roundtrip", "wrong fixture source")
+        iso_prefix["source"] = "IEEE1451-4"
+        change(iso_prefix, "edition", "Ieee1451_4_2004", "wrong ISO raw operation")
+        iso_prefix["source"] = "ISO21451-4"
         mapping = "multi-node-mapping"
         nodes = fixtures(mapping, "offline")[0]
         change(nodes, "direction", "decode-encode", "wrong node mapping inputs")
@@ -606,6 +617,8 @@ def check_inventories(base):
         host, target, archive = "native-consumer-builds", "standalone-embedded-builds", "distribution-build"
         runtime_users = {runtime, extensions, sizing, editor, "port-snapshot"}
         for path, affected in (
+                ("tests/fixtures/iso-mixed-v1.json", {"raw-21451-4"}),
+                ("docs/reports/inputs/iso-mixed-v1.md", {"raw-21451-4"}),
                 ("tests/fixtures/ds2430a-v1.json", {"application-register-capture"}),
                 ("tests/fixtures/node-list-v1.json", {mapping, "port-snapshot"}),
                 ("src/NodeImage.cpp", {mapping, "port-snapshot"}),
@@ -652,7 +665,7 @@ def check_inventories(base):
                 ("tests/scalar_vectors.py", {"scalar-binding-1451-4"}),
                 ("tests/fixtures/scalar-binding-v1.json", {"scalar-binding-1451-4"}),
                 ("src/BasicLayout.h", {runtime, selector, extensions, sizing, editor, mapping, "basic-identity-1451-4",
-                                       "basic-raw-1451-4", "bit-limited-prefix",
+                                       "basic-raw-1451-4", "bit-limited-prefix", "raw-21451-4",
                                        "1451-4-2004-prefix", "host-inspector", "raw-projection", "port-snapshot"}),
                 ("examples/host/RawFile.cpp", {"raw-file-io", "host-inspector"}),
                 ("examples/host/RawFile.h", {"raw-file-io", "host-inspector"}),

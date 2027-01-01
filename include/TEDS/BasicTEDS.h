@@ -4,7 +4,9 @@
 #include "TEDS/Status.h"
 
 namespace teds {
-/// IEEE 1451.4 family. Only Ieee1451_4_2004 is supported.
+/// IEEE 1451.4 family. Keep the known edition with the original input.
+/// Operations limited to Ieee1451_4_2004 return UnsupportedEdition for
+/// Iso21451_4_2010. Only explicitly paired operations accept both tags.
 namespace ieee1451_4 {
 /// Exact 64-bit layout in field index order, including special patterns.
 /// Reading raw bits makes no claim about semantic validity or registration.
@@ -21,18 +23,21 @@ struct BasicRaw {
 [[nodiscard]] Status isOrdinaryManufacturerId(Edition edition, std::uint16_t id,
                                               bool& ordinary) noexcept;
 
-/// Decode the first eight logical bytes exactly. Short input returns Truncated.
+/// Decode the first eight logical bytes for Ieee1451_4_2004 or Iso21451_4_2010.
+/// Short input returns Truncated.
 /// On failure result is unchanged. Field indices run from 0 to 4.
 [[nodiscard]] CodecResult decodeBasicRaw(LogicalImage image, BasicRaw& result) noexcept;
 
-/// Decode the first 64 meaningful bits exactly. UnsupportedEdition takes
+/// Decode the first 64 meaningful bits for Ieee1451_4_2004 or Iso21451_4_2010.
+/// UnsupportedEdition takes
 /// precedence over InvalidArgument for a null pointer.
 /// A bit count beyond the backing bytes returns Truncated
 /// without a field location. Within the buffer, missing bits return Truncated
 /// at the incomplete field. Any failure leaves result unchanged.
 [[nodiscard]] CodecResult decodeBasicRaw(Edition edition, Bits input, BasicRaw& result) noexcept;
 
-/// Write exactly eight logical bytes, preserving any tail. Reject fields that
+/// Write exactly eight logical bytes for Ieee1451_4_2004 or Iso21451_4_2010.
+/// Preserve any tail. Reject fields that
 /// do not fit without rounding. Short output returns BufferTooSmall.
 /// On failure destination is unchanged. Field indices run from 0 to 4.
 [[nodiscard]] CodecResult encodeBasicRaw(Edition edition, const BasicRaw& fields,

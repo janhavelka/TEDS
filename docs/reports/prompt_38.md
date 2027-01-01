@@ -1,0 +1,160 @@
+# Prompt 38 — Review and implement ISO/IEC/IEEE 21451-4:2010
+
+| Field | Value |
+| --- | --- |
+| Stage | 38 |
+| Status | PARTIAL |
+| Revision | 46dede1596fa9ea103ced54b98be9993232f4db6 |
+| Outputs | `iso-mixed-mode` |
+| Checks | PASS |
+| Classes | source-review, host-test |
+
+## Evidence
+
+### Phase b, raw parity, 2027-01-01
+
+Focused checks passed on the working changes over synchronized `46dede15`.
+[Stage 8](prompt_8.md) supplies `audit-raw-foundation` at `25cdde35`.
+No alternative, template handoff or full codec verdict is used. At the base
+the report digest was `fbec9f6d8f78f23baa3a1df4748da54e3dcd2af87864fc1ce5c6a550b1afa5b0`.
+Verified the three subject reports, two test sources and replay. Since
+that review the shared Basic start and semantic identity were separated.
+Rechecked the raw routes and refreshed the shared file references in
+4–8 in producer order. The following pin includes the new test digests.
+
+~~~verified-portions
+{"iso-mixed-vectors":{"result":"PASS","path":"tests/test_boundaries.cpp","sha256":"0ccd4f0177d67a49f9ce09ecf7a9a5acdf18910c524298d6c70775519d7d8218"}}
+~~~
+
+~~~parity-inputs
+{"8":{"revision":"25cdde3577223568bddbb1369bcfe7d421814306","sha256":"a64c2f05ef8ea326e1f5faadf77dd1a0d3717569d33a18af96ad056b80c9eb1e"}}
+~~~
+
+### Sources and limits
+
+Checked the [publication tags](../../data/standards.json) and both
+authorized internal base copies using PyMuPDF 1.27.2.2. Verified the
+IEEE 1451.4-2004 imprint of 14 December 2004 and the ISO first edition
+of 2010-05-15. Rechecked the foreword and the relevant page bodies against
+[TEDS-S060](../audit-2026-12-16-standards.md). Fast-track adoption retains
+the printed locators and raw layouts below. Clause 2 dates ISO/IEC 10646-1
+to 2000 in place of 2002. Informative Annex N adds participants. Neither
+affects these numeric operations. Corrections remain unverified after
+local and publisher checks. See the [open Cor 1 question](inputs/tdl-user-v1.md#source-and-limits).
+No redistribution of publications or extracts.
+
+Both [independent inputs](inputs/iso-mixed-v1.md) are original MIT
+synthetic examples. Verified the [worksheet](../../tests/fixtures/iso-mixed-v1.json)
+SHA-256 `df85d61dec79474ec25bc90fbabb46f4caa9f0d63ebf84165598b46ca34b4b94`.
+Python 3.12.10 repeated shifted addition and low-bit-first concatenation
+for both origins, unpacked all seven fields, reproduced the six cuts
+and checked 256 single-bit changes per page. Sums 1137 and 1075 require
+8F and CD respectively. Balanced changes can pass. Neither origin is a
+device or editor capture.
+
+### Dispatch and responsibilities
+
+The [reader guide](../reader-api.md#iso-mixed-mode-raw-operations) lists
+the paired surface. [Boundary tests](../../tests/test_boundaries.cpp)
+run each origin under both exact tags. No edition is rewritten or inferred.
+The caller retains the original, label and extent alongside untagged results.
+
+| Both base editions | Public operation and guarded path | Paired check |
+| --- | --- | --- |
+| 5.1.1 Tables 2–3, pp. 10–12 | `decodeBasicRaw(LogicalImage)` bounds bytes and delegates to the bit overload. `checkInput` checks `supportsRawBasic` before the span. `encodeBasicRaw` checks the same pair and capacity before `writeBasic`. | `pairedPrefix` checks all five raw fields, eight written bytes, tail, short spans and serial overflow at 40/4. |
+| 6.3.1 Table 4, 6.5 Figure 7 and 6.5.1–2, 7.2.1–2, A.1 Table A.1, pp. 19, 21–24, 126 | `inspectPrefix` bounds bytes for `inspectPrefixBits`. `readBasicStart` uses `checkInput` and private `ordinaryId`. Only ordinary starts reach `decodeBasicRaw`. | `pairedPrefix` tests 16/17 and 16381/16382, stops at 14/64/66/74, IDs 30, 31 and 255, byte and bit truncations and impossible backing lengths. |
+| 5.1.2 and 6.2.2, pp. 11–12, 16 | `encodePage` and `decodePage` delegate to `encodePagedImage` and `decodePagedImage`. Both check `supportsOrdinaryPages` before processing data with private sum helpers. | `pairedPages` checks bytes, views and lengths in both page orders, incomplete and short writes, and checksum failure at 0/0 or 256/1 before any publication. |
+
+Every failure returns its own diagnostic and preserves all result fields,
+views and destination bytes. No template sections are committed on this path (D063).
+The [reader tests](../../tests/test_reader.cpp) keep the public
+`isOrdinaryManufacturerId`, `checksum8`, `checksum8Valid`,
+`planPagedStorage` and both register transforms closed under ISO.
+`inspectBasicSelector` guards identity decoding before the shared start.
+Identity writing and Chr5 retain independent checks. Projection inspection,
+host file interpretation, CLI, node and register assembly, port and adapter
+selection keep their own restrictions. Descriptor lookup retains the edition
+in the key. An unbound synthetic key can carry ISO. A definition with a
+wire ID width must still carry the IEEE tag. A plausible value cannot
+prove a label or justify retry.
+
+Table A.1 identifies IDs 25–43. Every ISO body in that range, later
+registrations, private definitions and user content remain opaque.
+No ISO semantic identity, scalar or selector binding, record traversal,
+TDL, extension, sizing, editing or special mapping is qualified.
+Keep all bits beyond the prefix. Electrical interface, access, programming,
+registration and calibration admission belong to other roles. No physical,
+interoperability or conformance claim.
+
+### Focused checks
+
+- Before enabling ISO, the new cases failed for each origin only with ISO
+  selected. After dispatch changes the same cases passed. MinGW GCC 15.1.0
+  built and ran `test_boundaries` and `test_reader` directly without
+  identity or template sources. Repeat for each suite as below from the
+  checkout, with a writable build directory in `$work`.
+
+~~~powershell
+$raw = 'src/BitStream.cpp','src/BasicTEDS.cpp','src/Prefix.cpp','src/StorageImage.cpp','src/ReadSource.cpp'
+$flags = '-std=c++17','-Wall','-Wextra','-Wpedantic','-Wconversion','-Werror','-fno-exceptions','-fno-rtti','-O2','-Iinclude'
+foreach ($suite in 'boundaries','reader') {
+    g++ @flags "tests/test_$suite.cpp" @raw -o "$work/$suite.exe"
+    if ($LASTEXITCODE) { throw "compile $suite" }
+    & "$work/$suite.exe"
+    if ($LASTEXITCODE) { throw "run $suite" }
+}
+~~~
+
+- Same flags and raw sources passed the four-case [stage 8 replay](raw-reader-replay.md#replay)
+  in place of the archive, projection and application-register tests.
+  Foundation and identity added `src/BasicIdentity.cpp`. Node tests also
+  added `src/NodeImage.cpp`. Raw file tests passed with `-Iexamples/host`
+  and `examples/host/RawFile.cpp` after correcting the include path.
+  Symlinks unavailable here. Repeat the file suite on POSIX.
+- A temporary consumer compiled against all core sources with the same
+  flags called measure, encode and decode for each of the 19 public template
+  IDs plus the three calibration workspace queries. With the ISO tag and
+  value-initialized remaining arguments all 60 returned
+  `UnsupportedEdition`. A temporary copy of `test_selector_binding.cpp`
+  using ISO as `wrong` also passed with the generated selector worksheet.
+  These rejection checks provide no template parity.
+- [Coverage](../../data/coverage.json) separates the three raw operations
+  from the full codec gap. [Register checks](../../scripts/check_evidence.py)
+  bind direction, both sources, implementation, literal fixture, worksheet
+  and test. `tests/test_repository.py` function `check_inventories` passed
+  in a disposable checkout, including wrong tag, direction, branch,
+  provenance and changed file cases. Doxygen 1.13.2 passed
+  `doxygen tests/Doxyfile`. No new package files or test targets.
+- Verified all 16 [comparison paths](../prompts/SOURCE_MAP.md) and four
+  MIT notices at their immutable pins. No peer code or dependency adopted.
+  The prompt checker selected 38 after adding the fixture portion and
+  correcting the report title encoding. The repository checker passed
+  with 420 claims. The 39 updated digests include three new ISO rows and
+  a documentation change to the historical embedded build reference.
+  No new embedded build is claimed.
+  The wrapper owns native Release, repository and prompt checks, commit
+  and sync. No receipt for these changes yet. Remote CI deferred by owner
+  to promptset end, including Linux sanitizer, Clang and 32-bit checks.
+
+## Review
+
+Reread [stage 38](../prompts/38_iso-mixed-mode.md) against the integrated
+diff. Two parallel read-only reviews over `46dede15` checked the source
+and worksheet independently and traced the C++ changes through consumers.
+Both found missing byte-overload failures. Added seven-byte Basic and
+nine-byte prefix checks at 40/4 and 66/6 with unchanged outputs.
+Reset the page before changing just the manufacturer. The implementation
+review also identified missing successful two-page order checks and
+ambiguous selection guidance. Added both orders with exact 64/62-byte
+extents and clarified the public header. The revised boundary suite passed.
+Reopened [44](prompt_44.md) and [67](prompt_67.md) for the new subject.
+
+## Next action
+
+Review the committed diff and the refreshed stage 8 pin in phase c.
+Repeat the worksheet and raw-only checks, challenge every unpaired
+entry point and require clean wrapper acceptance in phase d. For any
+expansion obtain independent pairs by operation and direction, then add
+the corresponding producer pins and handoffs. Recheck the base editions
+if a published correction becomes available. Hardware, remote CI and
+release gates remain open.

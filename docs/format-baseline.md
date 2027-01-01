@@ -13,10 +13,11 @@ needs independent images.
 ## Implemented primitives
 
 The core entry header is `TEDS/TEDS.h`. The current development API is not
-a frozen release contract. Published mixed-mode operations require
-`Edition::Ieee1451_4_2004` directly or in a `LogicalImage`. Other tags
-return `UnsupportedEdition`, including the ISO reprint pending parity
-tests. Bit I/O and transfers are independent of edition. Historical
+a frozen release contract. Select the publication explicitly. The [raw Basic,
+prefix and ordinary page calls](reader-api.md#iso-mixed-mode-raw-operations)
+accept both `Ieee1451_4_2004` and `Iso21451_4_2010`. Other published
+mixed-mode operations require the 2004 tag and return `UnsupportedEdition`
+for ISO. Bit I/O and transfers are independent of edition. Historical
 Basic uses a separate draft revision and explicit framing (D113).
 
 | API | Behavior |

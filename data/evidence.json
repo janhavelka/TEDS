@@ -421,7 +421,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "0c031abf95bf9abf1725b1fb550ab78ab49745b336256ed967c790047b6c0c8e"
+      "review_sha256": "ad1476c23bf840314dd1db4e0519ca673e575ad9188eccf6c0c3e6b815e13fa3"
     },
     {
       "edition": "Iso21451_4_2010",
@@ -432,13 +432,100 @@
       "coverage": "21451-4-2010",
       "source": "ISO21451-4",
       "locator": "Foreword and Clause 2, reprinted 5-7",
-      "interpretation": "Need paired valid and malformed captures and a separate reference review.",
+      "interpretation": "Only raw Basic, prefix and ordinary pages have synthetic pairs. Other operations need independent pairs, reference review and corrections checks.",
       "applicability": "unresolved",
       "verification": "gap",
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "b2da4f66dec1a76e53ac24c9f0afbc5c8ffe5e15aa67b4966c9bd55879f06e61"
+      "review_sha256": "c91b61ab033957cbde2686bd42db430f375674d36f877d9bce472014e9052e7a"
+    },
+    {
+      "edition": "Iso21451_4_2010",
+      "role": "codec",
+      "direction": "decode-encode",
+      "feature": "raw-21451-4",
+      "branch": "basic",
+      "coverage": "raw-21451-4",
+      "source": "ISO21451-4",
+      "locator": "5.1.1 Tables 2-3, 6.5",
+      "interpretation": "Exact raw fields, no Chr5 interpretation or assignment.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent IEEE and ISO worksheets v1",
+        "input": "Both origins under each explicit tag",
+        "expected": "First eight bytes match the five fields. Tail unchanged.",
+        "negative": "Seven bytes truncate at 40/4. Reject serial 16777216 at 40/4 and short output without coordinates.",
+        "revision": "46dede1596fa9ea103ced54b98be9993232f4db6",
+        "permission": "MIT",
+        "test": "tests/test_boundaries.cpp",
+        "fixture": "tests/fixtures/iso-mixed-v1.json"
+      },
+      "review_sha256": "ed9186d470bfb262bb9a638ce14017ba8a8f869e662db2e69e6e67b191c21822"
+    },
+    {
+      "edition": "Iso21451_4_2010",
+      "role": "reader",
+      "direction": "decode",
+      "feature": "raw-21451-4",
+      "branch": "prefix",
+      "coverage": "raw-21451-4",
+      "source": "ISO21451-4",
+      "locator": "6.3.1 Table 4, 6.5 Figure 7 and 6.5.1-2, 7.2.1-2, Table A.1",
+      "interpretation": "Stop at a special start, Basic, nonzero selector or raw standard ID. No template body.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent IEEE and ISO worksheets v1",
+        "input": "Both origins under each explicit tag",
+        "expected": "Stops at 14, 64, 66 or 74 bits. IDs 30 and 31.",
+        "negative": "Six truncated prefixes preserve the prior prefix. Excess backing declarations truncate without coordinates.",
+        "revision": "46dede1596fa9ea103ced54b98be9993232f4db6",
+        "permission": "MIT",
+        "test": "tests/test_boundaries.cpp",
+        "fixture": "tests/fixtures/iso-mixed-v1.json"
+      },
+      "review_sha256": "390b879fb8cadce36780447f98635f02dd7ba9d9af95238d9ef985382084c0f8"
+    },
+    {
+      "edition": "Iso21451_4_2010",
+      "role": "mapper",
+      "direction": "decode-encode",
+      "feature": "raw-21451-4",
+      "branch": "ordinary-pages",
+      "coverage": "raw-21451-4",
+      "source": "ISO21451-4",
+      "locator": "5.1.2, 6.2.2",
+      "interpretation": "Whole ordinary pages only. Validate every sum before exposing any payload.",
+      "applicability": "applicable",
+      "verification": "regression",
+      "supporting": [
+        "IEEE1451-4"
+      ],
+      "topics": [],
+      "vector": {
+        "kind": "synthetic",
+        "producer": "TEDS independent IEEE and ISO worksheets v1",
+        "input": "Both origins under each explicit tag",
+        "expected": "First octets 8f and cd. Preserve both payloads in order.",
+        "negative": "Bit zero flipped in the final octet fails at 0/0 or 256/1. No partial output on decode or short writes.",
+        "revision": "46dede1596fa9ea103ced54b98be9993232f4db6",
+        "permission": "MIT",
+        "test": "tests/test_boundaries.cpp",
+        "fixture": "tests/fixtures/iso-mixed-v1.json"
+      },
+      "review_sha256": "41331742fc53dd4a4cc54aad9f206d686c99c41389f3c346a9bc2bd1ba022c0b"
     },
     {
       "edition": "Ieee1451_5_2007",
@@ -576,7 +663,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "12e74c8bd3c2659e0eef6a337c6a0fc191b6be3c076f8ad06747fb4a63215703"
+      "review_sha256": "e047921cc73a79a207098931810efe1d43cfd2953d161c6521293208129fc63e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -593,7 +680,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "fbdb5740f88449d2425eef945e1bc43d73247253e6f307114b3b9e96c63f6654"
+      "review_sha256": "685ad2359e92fbfd4ce1d6ec3ccc7ab39fd0a1ccc0895fd10e2e93c1fbecffb1"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -612,7 +699,7 @@
       ],
       "topics": [],
       "vector": null,
-      "review_sha256": "2a533d813b67bde5ca799cd9b6c5a4df63477131768612344c49632cce16f256"
+      "review_sha256": "a10731682807005e25e3b4bc2916677538f8e5deacd59be070488547eeb7bc5b"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -629,7 +716,7 @@
       "supporting": [],
       "topics": [],
       "vector": null,
-      "review_sha256": "beb13d0d089d47faa2213b4055e278f92dd0078eef86ce59683081c2bc1dad93"
+      "review_sha256": "d8934377b62d5953c77d51d142701979f930feb76600d029c14b88b57c2a374a"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9922,7 +10009,7 @@
         "test": "tests/test_node_image.cpp",
         "fixture": "tests/fixtures/node-list-v1.json"
       },
-      "review_sha256": "09781ce8804e85730b8954bfe8b27cc202073add69089a737f20aad3f8902f4d"
+      "review_sha256": "11a56106d2f51fb1d5f0a836e8cf01efc4fe8f47780bd679e1fa4992fb303064"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -9983,7 +10070,7 @@
         "test": "tests/test_raw_file.cpp",
         "fixture": "tests/test_raw_file.cpp"
       },
-      "review_sha256": "4b45efc7279774324abbe2049d97db1047e3ac2e15ec1e1653a7bbbf0dfec714"
+      "review_sha256": "53a87f07d8d1214f71d5410c80a20678826d7e9c9631a9d8f69e16ccac5e1c63"
     },
     {
       "edition": "project",
@@ -10013,7 +10100,7 @@
         "test": "tests/test_inspector.py",
         "fixture": "tests/test_inspector.py"
       },
-      "review_sha256": "42422e449cd5ccba8cd860bc4f6ce4841e1fae1edae96c840b8c206e377ee1b4"
+      "review_sha256": "7e27ce63a33a8f6b80644c9d257416d173f09fca8a3d092995716b522f5a5b6f"
     },
     {
       "edition": "project",
@@ -10042,7 +10129,7 @@
         "test": "tests/test_projection.cpp",
         "fixture": "tests/test_projection.cpp"
       },
-      "review_sha256": "8d64e5bd395621bf5535097882888e39d72879c4f7347aa609c8c47af6bad916"
+      "review_sha256": "50fb6f6cc3cb347042bb55b1668f2068adfa3e060b1a09ae2e3982023d6ee868"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10283,7 +10370,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "1a4b13d6a36fb52426e6bdb09131bac6f4a5390f0f9b9742e88337f13d012205"
+      "review_sha256": "8895ba68d889afffd24e7d76711006c606dd772d5d845c3211ef0a53b4390204"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10310,7 +10397,7 @@
         "test": "tests/test_identity.cpp",
         "fixture": "tests/fixtures/basic-identity-v1.json"
       },
-      "review_sha256": "af51339cd25baa3e5b96cbb3543657e3f48a4b4468e56288f2a3035e92e295bc"
+      "review_sha256": "41572cc70445b78f0715385bd20559a2e9e831957e8e973d26fc9c6fdfda3d7c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10337,7 +10424,7 @@
         "test": "tests/test_scalar_binding.cpp",
         "fixture": "tests/fixtures/scalar-binding-v1.json"
       },
-      "review_sha256": "0cff78c9f27b08501821e6de7a2daf92f178130f42b9529101e21818689b19b0"
+      "review_sha256": "49372308238acfacf7e1eacdcba74a12323b164b6fd6c01efa3ad54c90dfa6ac"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10364,7 +10451,7 @@
         "test": "tests/test_selector_binding.cpp",
         "fixture": "tests/fixtures/selector-binding-v1.json"
       },
-      "review_sha256": "dad9868bc17d767d31fa019928433e7c9d1880a5c0032765c59cd1989fdddc01"
+      "review_sha256": "8ba8872c9ca61cb637d533dbddfb71f826a473f6740a832725d2e5ab29ac98af"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10391,7 +10478,7 @@
         "test": "tests/test_runtime_binding.cpp",
         "fixture": "tests/fixtures/runtime-binding-v1.json"
       },
-      "review_sha256": "0210ffe764e48618f1eec57813b5a4b943ff80c79608eb7ed9e5ccabf02d24bf"
+      "review_sha256": "0809596ee692e7fd685b61fb5761de754bf33b051f73d9b8ffd685629cab8c88"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10418,7 +10505,7 @@
         "test": "tests/test_extensions.cpp",
         "fixture": "tests/fixtures/extensions-user-data-v1.json"
       },
-      "review_sha256": "a4db47eaba11c2c56f35aa122d03ac8be8f5840795ec0b120f09645570236f8a"
+      "review_sha256": "8ee76a5f675db5b9e611b0c9f4309508984981d8f7d850376736ec99e96a3576"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10445,7 +10532,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "11926b4039a9d9607990594cc53e4b701d424a18abbc72e4a6fc85703e57c60c"
+      "review_sha256": "12356add5d090ac842abd043f2133225d28be13ac2c6cfdca76b37c2cc308dd5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10472,7 +10559,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "b888fe5a722efd91809314c286bf6fa2d70fc80df6502d9771fb9e8144b9bdc1"
+      "review_sha256": "c15a0e1e53021096b2c7b6ee5a00b977da8ef96af707ff35d2c9fbcf9ec2dbbb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10499,7 +10586,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/record-sizing-v1.json"
       },
-      "review_sha256": "5b05af76322dd38d74a8ac29c48890a99933ccb3670018904cfb78c868072c48"
+      "review_sha256": "5ec5842077b4140f5fd3be41ba5e1ed32e0d3c453ede14dfe0afd767f61c11b3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10526,7 +10613,7 @@
         "test": "tests/test_sizing.cpp",
         "fixture": "tests/fixtures/first-sensors-v1.json"
       },
-      "review_sha256": "e2c24191814d73380aca153bd89a927af85c2a78b1011c3e695276ee403efa49"
+      "review_sha256": "6241062868f043a7cc548e5d83d2a7c6ccea92810534ae76cb6ae66654a03ad3"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10553,7 +10640,7 @@
         "test": "tests/test_edit.cpp",
         "fixture": "tests/fixtures/record-edit-v1.json"
       },
-      "review_sha256": "53868d32be405f59eae6dd2424375241c0f2235915272cd99c1aa19c2581c29f"
+      "review_sha256": "d2853925559ca41a67e28ad7a97eb02ebb4256b91a5fbeb682a45200789035c5"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10580,7 +10667,7 @@
         "test": "tests/test_edit.cpp",
         "fixture": "tests/fixtures/record-edit-v1.json"
       },
-      "review_sha256": "7a167512795c133a31328267a5ac2c02c28285c0d63884263e23416a5ffa7dc6"
+      "review_sha256": "a2124c0c459e97dff2d8b9182574baf7b077c1a1d5997ce9e61d7bc59c0321cb"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10607,7 +10694,7 @@
         "test": "tests/test_edit.cpp",
         "fixture": "tests/fixtures/record-edit-v1.json"
       },
-      "review_sha256": "817f394d9fee9049d8270d738e3f86be2b5123464613c4de4bb01c9191172827"
+      "review_sha256": "2ebf409314663372a3ec04e230e722a0af47db52bf501dec04377fd512906855"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10634,7 +10721,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "e61d576fcb6720bbbfbb31bb243fedfe1ef6c9ea4e503f33452ab7767eb2f8f1"
+      "review_sha256": "494a4903872841ee0fe8b3dd61838833a7419c329e6c1ff7ff3a991c51c20387"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10661,7 +10748,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "7394d8a575c700458fac1248cd6a457a52ee39879f158378e57a4c50bd1eaa44"
+      "review_sha256": "465eb66d651f70c9638673dacdfe340dea1d7f9f7469be3ca40c0aff3fbde05e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10690,7 +10777,7 @@
         "test": "tests/test_foundation.cpp",
         "fixture": "tests/test_foundation.cpp"
       },
-      "review_sha256": "a736f8f79cd49259c92320fa268835d12bb726f0fa39cacfb41ccbc1003bcfd9"
+      "review_sha256": "27d46252e608fa77ab9025165817a00cb5367ba77daec553164fb733c0765215"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10748,7 +10835,7 @@
         "test": "tests/test_application_register.cpp",
         "fixture": "tests/fixtures/ds2430a-v1.json"
       },
-      "review_sha256": "9f87aaf80d217f95efa5552a733539170891cb5b5fafe21d89dd2e4703deb185"
+      "review_sha256": "e254cf329a6137a433510ccccc9d431e53005499a0837daaadc4c2f1ce0d746c"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10775,7 +10862,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "a6e2caa447a2ae566e5a58e4c417340f97358b7b454b5c694fc209f957502df4"
+      "review_sha256": "a282b49635bc412d462e2b30cb67ee585faaee484a30b43ebf704c98813c601b"
     },
     {
       "edition": "project",
@@ -10802,7 +10889,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "742d0e47f2edf4f2dc8e457eb03645949747cf2cba95d2cca9c3e8fd4897f92e"
+      "review_sha256": "35cfa0ae8a45f0db5e23340d4291e0a53b39c301cd33c9db8a580adb29afddf0"
     },
     {
       "edition": "project",
@@ -10829,7 +10916,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "25c3e7f1076a4d9fccccb4e573152451b1d5ef8335b3e38c78912864662a7e15"
+      "review_sha256": "d76de07dfbc042e82873d6fd11157515509f6f5cf66fc4ba53480a8520bcd33e"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10856,7 +10943,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "c6bd90263f8d26407dd6b567bd00c8eb66b7e057f4410ae44e0df12b4c38bacd"
+      "review_sha256": "5e487c39ab54db9981e35b8274e64975e251721cc3e34b411f8101035109f72d"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10883,7 +10970,7 @@
         "test": "tests/test_reader.cpp",
         "fixture": "tests/test_reader.cpp"
       },
-      "review_sha256": "14d0f8917d86ce41f06fd00f0b1b99ae3d35925a0654316d07933e72594e7488"
+      "review_sha256": "972a669691c28821ad57f305d10dc253de738d9e937408a4cefe17367baa7d54"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10910,7 +10997,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "bbe6f0d585c4797f4c69594fbe59a4760abd8a178ea69fc96f6f9a8d2d2491e1"
+      "review_sha256": "9b74141ee6d9735b6d63237c0919a0e22650f5c9d25e3d21c261d759fb221536"
     },
     {
       "edition": "Ieee1451_4_2004",
@@ -10939,7 +11026,7 @@
         "test": "tests/test_boundaries.cpp",
         "fixture": "tests/test_boundaries.cpp"
       },
-      "review_sha256": "500d1b043d718dc1234e34ae6b61632dcf64f253499fd48f40b481fdd31e4c87"
+      "review_sha256": "8b27562bb60ba837a6da0d3bca90b61c189a10b827405238aad26588a0c8c8e0"
     },
     {
       "edition": "project",
@@ -10968,7 +11055,7 @@
         "negative": "Reject changed bindings, interrupted transactions, timeout, incomplete nodes, invalid settings and stale remote updates.",
         "permission": "MIT"
       },
-      "review_sha256": "5d45eca09ad4340724e0c5c3147dd4baa9b9d3587aea60a97e4b88d762f0d813"
+      "review_sha256": "f0eb97c653a2de1e1edd580daa51e29917875f017e2301a408e0f89dc425afce"
     },
     {
       "edition": "project",
@@ -11022,7 +11109,7 @@
         "test": "examples/esp-idf/main/main.cpp",
         "fixture": "examples/consumer/src/InspectExample.h"
       },
-      "review_sha256": "905cbfe868a1fcce91eac3686aa78f9dc32d2aa50d39d590e6b42eec7ee21fdf"
+      "review_sha256": "2b46d4a4ea660aef0729abc80b1184b24e6c53396488106ef11466cb580fdd66"
     },
     {
       "edition": "project",

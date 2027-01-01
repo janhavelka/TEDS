@@ -15,8 +15,17 @@ constexpr unsigned widths[fieldCount]{detail::selectorBits, 15, 5, 6, 24};
 constexpr std::size_t basicBytes = detail::basicBits / 8;
 static_assert(offsets[4] + widths[4] == detail::basicBits);
 
+// Paired for raw Basic reads, writes and the prefix stop only.
+bool supportsRawBasic(Edition edition) noexcept {
+    return edition == Edition::Ieee1451_4_2004 || edition == Edition::Iso21451_4_2010;
+}
+
+bool ordinaryId(std::uint16_t id) noexcept {
+    return id >= 17u && id <= 16381u;
+}
+
 Status checkInput(Edition edition, Bits input) noexcept {
-    if (edition != Edition::Ieee1451_4_2004) return Status::UnsupportedEdition;
+    if (!supportsRawBasic(edition)) return Status::UnsupportedEdition;
     if (!input.bytes.data) return Status::InvalidArgument;
     if (input.validBits && (input.validBits - 1u) / 8u >= input.bytes.size)
         return Status::Truncated;
@@ -26,7 +35,7 @@ Status checkInput(Edition edition, Bits input) noexcept {
 
 Status isOrdinaryManufacturerId(Edition edition, std::uint16_t id, bool& ordinary) noexcept {
     if (edition != Edition::Ieee1451_4_2004) return Status::UnsupportedEdition;
-    ordinary = id >= 17u && id <= 16381u;
+    ordinary = ordinaryId(id);
     return Status::Ok;
 }
 
@@ -39,7 +48,8 @@ CodecResult detail::readBasicStart(Edition edition, Bits input, std::uint16_t& s
     const auto read = readUnsigned(input.bytes, 0, selectorBits, field);
     if (read != Status::Ok) return {read, 0, 0};
     selector = static_cast<std::uint16_t>(field);
-    return {isOrdinaryManufacturerId(edition, selector, ordinary)};
+    ordinary = ordinaryId(selector);
+    return {Status::Ok};
 }
 
 CodecResult detail::basicRangeError(std::size_t index) noexcept {
@@ -69,7 +79,7 @@ CodecResult decodeBasicRaw(Edition edition, Bits input, BasicRaw& result) noexce
 }
 
 CodecResult encodeBasicRaw(Edition edition, const BasicRaw& fields, Buffer destination) noexcept {
-    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
+    if (!supportsRawBasic(edition)) return {Status::UnsupportedEdition};
     if (!destination.data) return {Status::InvalidArgument};
     if (destination.size < basicBytes) return {Status::BufferTooSmall};
     return detail::writeBasic(fields, destination, true);

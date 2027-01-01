@@ -11,6 +11,14 @@
 
 ## Evidence
 
+On 2027-01-01 [stage 38](prompt_38.md) rechecked all three subjects,
+both changed suites and the unchanged [replay](raw-reader-replay.md)
+on the working diff over `46dede15`. The two independent reviews confirmed
+that the retained capture still tests refusal without another read.
+`workedRoutes` now uses IEEE 1451.0-2024 for refusal and checks the
+paired ISO raw result separately. Refreshed the test and report digests.
+The 2026 ISO refusal observations below describe their original revisions.
+
 On 2026-12-25 [stage 39](prompt_39.md) refreshed the three report and two
 test digests after the reader and boundary suites passed with explicit
 allocations and the shared fake. The raw operations, original vectors and
@@ -28,27 +36,27 @@ for `workedRoutes` is included in `bit-boundaries` below.
   "subjects": {
     "5": {
       "revision": "9bbbb8b5a89c194839db5f7c5e790b5371d7e74f",
-      "sha256": "84c539973bd306362a1b5e74401f3f35ff3c17fedf81603dc14b2b241acbf2a4"
+      "sha256": "868b923c7dd6e75550e432ddea601d6f9d3a338b24da3875ab3bbe479fb9e4d5"
     },
     "6": {
       "revision": "ce504f3c2614547c4c56709e74949be760b5f055",
-      "sha256": "ed3776adc80d6f346eddfd027566be8fb1f05ce1df94d2edae27968a7e2aa300"
+      "sha256": "be388223229ef69e70f06eaf1d3359b12affcb920e7b52c10838930333ec9be8"
     },
     "7": {
       "revision": "1aaf6465743465ef625c8bed8f3bd88098bad867",
-      "sha256": "a8dbd9280e6a4fa71d1fc38a104fb241406e3b6a552578e633271afabf3b5731"
+      "sha256": "72e2d3ad3c7c79b0fccd956fcc0199b5a9fa95b3cc0294b874025d21c196570b"
     }
   },
   "checks": {
     "bit-boundaries": {
       "result": "PASS",
       "path": "tests/test_boundaries.cpp",
-      "sha256": "365d2071866dae5bdec2f0313926582957dc78fd1e922d2c1debe4e733773d15"
+      "sha256": "0ccd4f0177d67a49f9ce09ecf7a9a5acdf18910c524298d6c70775519d7d8218"
     },
     "snapshot-faults": {
       "result": "PASS",
       "path": "tests/test_reader.cpp",
-      "sha256": "42425ac6bf1451288d56af966ccb082f3b86d322aeb82c649c97d24c2ce96a2a"
+      "sha256": "4a8df19d596f113e732f79c66c1f79a2f060acc0b386732de1af75a273e46f6e"
     },
     "raw-images": {
       "result": "PASS",

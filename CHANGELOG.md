@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+Added [ISO/IEC/IEEE 21451-4:2010](docs/reader-api.md#iso-mixed-mode-raw-operations)
+support for raw Basic reads and writes, prefix inspection and ordinary
+page encoding and decoding. Semantic identity, templates and special
+mappings remain limited to IEEE 1451.4-2004.
+
 Corrected the offline bench plan and preflight for case 65. Saved node
 assembly is available. The case stays blocked on multi-region driver
 evidence, the adapter and bench integration. The [port example](examples/README.md#port-snapshots)

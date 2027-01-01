@@ -542,6 +542,20 @@ The embedded claim covers compilation only.
 Check actual CTest registration and results separately. The client
 digests do not cover the root build configuration or workflow.
 
+## Paired raw editions
+
+`pairedRaw` in [test_boundaries.cpp](test_boundaries.cpp) uses the
+[literal worksheet pages](fixtures/iso-mixed-v1.json), fields and cuts.
+Follow the [independent calculations](../docs/reports/inputs/iso-mixed-v1.md)
+before changing either input. Run each origin under both tags. For two
+pages put the other page first. Compare all fields, the exact 62 and 64
+byte spans in both orders, and unchanged outputs on failure. Seven Basic
+bytes truncate at 40/4 and nine prefix bytes at 66/6. For an unknown ID
+set the last two prefix bytes to FC FF and stop at 74 with the range flag.
+`rejectUnpaired` in [test_reader.cpp](test_reader.cpp) keeps separate
+helper, capacity and register checks. The identity and projection suites
+verify that shared internals do not admit an unpaired edition.
+
 ## Boundary and independent checks
 
 [Boundary tests](test_boundaries.cpp) derive the first 74 bits of a worked

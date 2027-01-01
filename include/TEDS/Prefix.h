@@ -23,12 +23,12 @@ struct Prefix {
     bool templateIdOutOfRange{}; ///< True only for IDs outside Table A.1 (25..43).
 };
 
-/// Inspect IEEE 1451.4-2004 logical bytes without conversion or body parsing.
+/// Inspect Ieee1451_4_2004 or Iso21451_4_2010 logical bytes without body parsing.
 /// Incomplete fields return Truncated. Failures leave result unchanged.
 /// Field indices 0..4 follow BasicRaw, 5 is the selector and 6 the ID.
 [[nodiscard]] CodecResult inspectPrefix(LogicalImage image, Prefix& result) noexcept;
 
-/// Inspect only meaningful bits with the same exact fields and indices as inspectPrefix.
+/// Inspect only meaningful bits with the same editions, fields and indices as inspectPrefix.
 /// UnsupportedEdition takes precedence over InvalidArgument for a null pointer.
 /// A bit count beyond the backing bytes
 /// returns Truncated without a field location, even for an early stop. Within

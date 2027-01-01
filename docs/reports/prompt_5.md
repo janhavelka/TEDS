@@ -11,6 +11,9 @@
 
 ## Evidence
 
+On 2027-01-01 [stage 38](prompt_38.md) refreshed the shared test digest.
+The raw suite passed with paired ISO calls. The retained capture still rejects IEEE 1451.0-2024. Historical acceptance remains at the revision above.
+
 On 2026-12-25 [stage 39](prompt_39.md) rechecked the shared test after
 adding explicit allocation checks. The original size expectations remain.
 
@@ -72,7 +75,7 @@ Release tests for the preceding extent changes over `3412d061`.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "365d2071866dae5bdec2f0313926582957dc78fd1e922d2c1debe4e733773d15"}
+  "local": {"result": "PASS", "path": "tests/test_boundaries.cpp", "sha256": "0ccd4f0177d67a49f9ce09ecf7a9a5acdf18910c524298d6c70775519d7d8218"}
 }
 ~~~
 

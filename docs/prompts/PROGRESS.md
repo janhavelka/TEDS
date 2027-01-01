@@ -50,7 +50,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [36](36_legacy-storage.md) | Verify DS2430A application-register mapping and lock evidence | COMPLETE [report](../reports/prompt_36.md) |
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | COMPLETE [report](../reports/prompt_73.md) |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | COMPLETE [report](../reports/prompt_37.md) |
-| [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | NOT_STARTED |
+| [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | PARTIAL [report](../reports/prompt_38.md) |
 | [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | COMPLETE [report](../reports/prompt_39.md) |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | BLOCKED [report](../reports/prompt_40.md) |
 | [68](68_multi-node-adapter.md) | Capture multiple regions through one serialized owner | NOT_STARTED |
@@ -59,7 +59,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
 | [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | COMPLETE [report](../reports/prompt_43.md) |
-| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | COMPLETE [report](../reports/prompt_44.md) |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | PARTIAL [report](../reports/prompt_44.md) |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
 | [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
@@ -88,7 +88,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [64](64_hil-class-one.md) | Qualify Class 1 switching and identity isolation | NOT_STARTED |
 | [65](65_hil-multi-node.md) | Verify multi-node placement with an independent reader | NOT_STARTED |
 | [66](66_audit-hardware.md) | Review reader evidence and firmware readiness | NOT_STARTED |
-| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | COMPLETE [report](../reports/prompt_67.md) |
+| [67](67_final-independent-audit.md) | Review the tested subset and outstanding evidence | PARTIAL [report](../reports/prompt_67.md) |
 
 Rechecked [14](../reports/prompt_14.md) through [18](../reports/prompt_18.md)
 at `f019370f` on 2026-12-26. [67](../reports/prompt_67.md) covered that
@@ -706,6 +706,13 @@ Stages 40 and 78 remain blocked. Case 65 stays disabled. Remote CI
 including 71 and 61 remains deferred to promptset end. Release gates
 remain open.
 
+On 2027-01-01 [stage 38](../reports/prompt_38.md) paired raw Basic,
+prefix and ordinary page operations on the working changes over
+`46dede15`. Both origins passed under both tags without template code.
+Reopened [44](../reports/prompt_44.md) and [67](../reports/prompt_67.md)
+for this additional subject. Independent phase c review and clean
+acceptance remain pending. Remote CI is deferred to promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1100,7 +1107,11 @@ reopened all 14 available base publications internally with PyMuPDF.
 Verified the 2004 imprint and the node, bridge, register and draft
 locators. Reproduced both lists with both tails, the separate page
 selection, the bridge and the two register observations.
-The scope and permissions below are unchanged. Corrections remain unverified.
+On 2027-01-01 [stage 38](../reports/prompt_38.md) reverified the
+IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010 base editions internally
+with PyMuPDF 1.27.2.2. Compared the raw clauses, Tables 2–4 and A.1
+and reproduced both worksheet cases. The scope and permissions below
+are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

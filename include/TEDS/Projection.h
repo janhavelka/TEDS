@@ -82,6 +82,7 @@ public:
     [[nodiscard]] CodecResult inspectPrefix(ieee1451_4::Prefix& prefix) noexcept {
         if (!current()) return {Status::InvalidArgument};
         if (!view_.logical) return {Status::UnsupportedFormat};
+        if (view_.edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
         const auto result = ieee1451_4::inspectPrefixBits(view_.edition, *view_.logical, prefix);
         if (result.status != Status::Ok) return result;
         view_.inspectedBits = prefix.consumedBits;

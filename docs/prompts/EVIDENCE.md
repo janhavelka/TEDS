@@ -32,8 +32,8 @@ Stage 3 owns `data/evidence.json`, a versioned UTF-8 JSON register of claims.
 For template delivery, link its independent expectations to the
 [verified member rows](HANDOFFS.md#template-evidence).
 The validator accepts only the claims delivered so far. For example, it rejects a
-verified claim under any tag but `Ieee1451_4_2004`, a closed `REQUIRED_GAPS` row and a
-confirmed permission or correction. When a delivery or a confirmed input needs more,
+verified ISO mixed-mode claim outside the [three paired operations](../reports/prompt_38.md),
+a closed `REQUIRED_GAPS` row and a confirmed permission or correction. When a delivery or a confirmed input needs more,
 extend that rule in `scripts/check_evidence.py` or `scripts/check_repository.py` in the
 same change. Add an accepted and a rejected case to `tests/test_repository.py`. Never
 relabel an edition or drop a delivered claim to pass the check.

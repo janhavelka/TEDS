@@ -11,8 +11,9 @@ The [`TEDS::teds` source list](../cmake/TEDSSources.cmake) includes the
 [record traversal](#bound-records). Raw prefix callers
 can link without those bindings or the ordinary identity codec.
 The core supports bounded transfer, bit access, raw and ordinary Basic fields, page transforms,
-capacity and [partial prefix inspection](reader-api.md). The only supported
-published mixed-mode tag is 2004. The optional [draft 0.9 Basic](reader-api.md#draft-09-basic)
+capacity and [partial prefix inspection](reader-api.md). The [paired raw operations](reader-api.md#iso-mixed-mode-raw-operations)
+accept the ISO 2010 tag alongside IEEE 2004. Semantic dispatch and
+projection check the edition before calling shared raw readers. The optional [draft 0.9 Basic](reader-api.md#draft-09-basic)
 object uses bit I/O directly. It shares a provenance tag with saved captures
 and has no dependency on the register mapper or prefix reader.
 The development API can change

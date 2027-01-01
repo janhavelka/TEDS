@@ -45,9 +45,10 @@ Basic fields agree at all three limits.
 | 73 | `Truncated` at bit 66, field 6. Every prior output field survives. |
 | 74 | `StandardTemplate`, selector 0, ID 25, 74 bits consumed |
 
-The capture needs no edition. On the same snapshot both readers reject
-`Iso21451_4_2010` before the caller selects `Ieee1451_4_2004`. No extra
-read occurs. The [fixture calculation](../tests/README.md#boundary-and-independent-checks)
+The capture needs no edition. On the same snapshot both raw readers reject
+`Ieee1451_0_2024` and accept `Iso21451_4_2010` and `Ieee1451_4_2004`
+at 74 bits without another read. Separate [paired inputs](reports/inputs/iso-mixed-v1.md)
+test each edition as an independent origin. The [fixture calculation](../tests/README.md#boundary-and-independent-checks)
 covers a synthetic page and a partial prefix. No template body is decoded.
 
 [File tests](../tests/test_raw_file.cpp) repeat those three limits from

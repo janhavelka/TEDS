@@ -11,6 +11,11 @@ TEMPLATES = "data/templates-1451-4-2004.json"
 RECORDS = "data/records-1451-0-2024.json"
 KEY = ("edition", "role", "direction", "feature", "branch")
 MIXED = "Ieee1451_4_2004"
+ISO_RAW = {
+    "basic": ("codec", "decode-encode"),
+    "prefix": ("reader", "decode"),
+    "ordinary-pages": ("mapper", "decode-encode"),
+}
 COMMON = "Ieee1451_0_2024"
 RFID_SUPPLEMENT = "TEDS-REF-0057BECC27"
 # Minimum reviewed links, including unresolved and excluded obligations.
@@ -104,6 +109,7 @@ GAP_SOURCES = {
 
 # Independent of the stored digests. See tests/README.md and docs/format-baseline.md.
 FIXTURE_SOURCES = {
+    **{("raw-21451-4", branch): ("synthetic", "IEEE1451-4") for branch in ISO_RAW},
     ("basic-raw-1451-4", "raw"): ("synthetic", "IEEE-MMI-TUTORIAL"),
     ("draft-basic-0-9", "raw"): ("synthetic", "IEEE-TEMPLATES"),
     ("application-register-ds2430a-single-node", "register"): ("synthetic", "DS2430A"),
@@ -392,6 +398,10 @@ def review_digests(root, docs, handoffs):
                 covered.add(cid)
             if cid in codecs:
                 require(source == codecs[cid] and status == "gap", f"wrong codec reference {key}")
+            elif cid == "raw-21451-4":
+                require(edition == "Iso21451_4_2010" and source == "ISO21451-4"
+                        and status == "regression" and ISO_RAW.get(branch) == (role, direction),
+                        f"wrong ISO raw operation {key}")
             else:
                 expected_edition = "project" if cid in PROJECT_FEATURES else MIXED
                 require(edition == expected_edition, f"wrong coverage edition {key}")
@@ -489,6 +499,15 @@ def review_digests(root, docs, handoffs):
                 pin(vector["fixture"], ("examples/",))
                 for path in client:
                     pin(path, ("examples/", "tests/"))
+            elif cid == "raw-21451-4":
+                require(vector["test"] == item["test"] == "tests/test_boundaries.cpp"
+                        and vector["fixture"] == "tests/fixtures/iso-mixed-v1.json"
+                        and item.get("evidence") == "docs/reports/inputs/iso-mixed-v1.md"
+                        and item["status"] == "implemented_raw_only"
+                        and item["implementation"] == ["include/TEDS/BasicTEDS.h", "include/TEDS/Prefix.h",
+                            "include/TEDS/StorageImage.h", "src/BasicTEDS.cpp", "src/Prefix.cpp",
+                            "src/StorageImage.cpp", "src/BitStream.cpp"], f"wrong ISO raw inputs {key}")
+                pin(vector["fixture"], ("tests/fixtures/",))
             elif cid == "basic-identity-1451-4":
                 require(status == "regression" and branch == "ordinary" and direction == "decode-encode"
                         and vector["kind"] == "synthetic"

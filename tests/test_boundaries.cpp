@@ -106,7 +106,8 @@ void workedRoutes() {
 
     constexpr CodecResult ok{Status::Ok};
     constexpr CodecResult refused{Status::UnsupportedEdition};
-    checkWorkedExtent(Edition::Iso21451_4_2010, {captured, 74}, refused, refused);
+    checkWorkedExtent(Edition::Ieee1451_0_2024, {captured, 74}, refused, refused);
+    checkWorkedExtent(Edition::Iso21451_4_2010, {captured, 74}, ok, ok);
     for (const Bytes view : {Bytes{direct.data(), direct.size()}, captured, Bytes{mapped.data, direct.size()}}) {
         checkWorkedExtent(edition, {view, 64}, ok, ok);
         checkWorkedExtent(edition, {view, 73}, ok, {Status::Truncated, 66, 6});
@@ -115,6 +116,163 @@ void workedRoutes() {
     check(region.calls == 2 && region.bytes == workedBytes && scratch == workedBytes &&
           direct == workedBytes && page == original && std::equal(payload.begin(), payload.end(), original.begin() + 1),
           "edition change and inspection preserve originals without another read");
+}
+
+// Literal pages and fields from fixtures/iso-mixed-v1.json. Keep the producer
+// separate from the caller's selection, including on malformed inputs.
+struct RawCase {
+    Edition origin;
+    BasicRaw fields;
+    std::uint8_t id;
+    Page32 page;
+};
+
+void pairedPrefix(const RawCase& c, Edition tag) {
+    const Bytes bytes{c.page.data() + 1, 10};
+    constexpr Prefix marker{{9, 8, 7, 6, 5}, PrefixStop::OtherSelector, 66, 3, 222, true};
+    constexpr CodecResult ok{Status::Ok};
+    auto fields = marker.basic;
+    check(sameResult(decodeBasicRaw({tag, {bytes.data, 7}}, fields), {Status::Truncated, 40, 4}) &&
+          sameBasic(fields, marker.basic), "paired short byte Basic");
+    check(sameResult(decodeBasicRaw({tag, bytes}, fields), ok) && sameBasic(fields, c.fields),
+          "paired byte Basic");
+    fields = marker.basic;
+    check(sameResult(decodeBasicRaw(tag, {bytes, 64}, fields), ok) && sameBasic(fields, c.fields),
+          "paired bit Basic");
+    std::array<std::uint8_t, 9> output{};
+    output.fill(0x55);
+    const auto before = output;
+    auto invalid = c.fields;
+    invalid.serialNumber = 16777216;
+    check(sameResult(encodeBasicRaw(tag, invalid, {output.data(), 9}), {Status::OutOfRange, 40, 4}) &&
+          output == before, "paired serial overflow");
+    check(sameResult(encodeBasicRaw(tag, c.fields, {output.data(), 7}), {Status::BufferTooSmall}) &&
+          output == before, "paired short Basic destination");
+    check(sameResult(encodeBasicRaw(tag, c.fields, {output.data(), 9}), ok) &&
+          std::equal(output.begin(), output.begin() + 8, bytes.data) && output.back() == 0x55,
+          "paired Basic write and tail");
+
+    const auto inspect = [&](Bits input, CodecResult expected, Prefix result) {
+        auto p = marker;
+        check(sameResult(inspectPrefixBits(tag, input, p), expected) && samePrefix(p, result),
+              "paired prefix extent, fields and diagnostic");
+    };
+    const Prefix full{c.fields, PrefixStop::StandardTemplate, 74, 0, c.id};
+    auto p = marker;
+    check(sameResult(inspectPrefix({tag, {bytes.data, 9}}, p), {Status::Truncated, 66, 6}) &&
+          samePrefix(p, marker), "paired short byte prefix");
+    check(sameResult(inspectPrefix({tag, bytes}, p), ok) && samePrefix(p, full), "paired byte prefix");
+    inspect({bytes, 64}, ok, {c.fields, PrefixStop::BasicOnly, 64});
+    inspect({bytes, 74}, ok, full);
+    auto changed = c.page;
+    const Bytes modified{changed.data() + 1, 10};
+    changed[9] |= 1;
+    inspect({modified, 66}, ok, {c.fields, PrefixStop::OtherSelector, 66, 1});
+    changed[9] = 0xfc;
+    changed[10] = 0xff;
+    inspect({modified, 80}, ok, {c.fields, PrefixStop::StandardTemplate, 74, 0, 255, true});
+    changed = c.page;
+    constexpr std::uint16_t ids[]{16, 17, 16381, 16382};
+    for (auto id : ids) {
+        changed[1] = static_cast<std::uint8_t>(id);
+        changed[2] = static_cast<std::uint8_t>((changed[2] & 0xc0u) | (id >> 8));
+        if (id == 16 || id == 16382)
+            inspect({modified, 14}, ok, {{id}, PrefixStop::SpecialManufacturer, 14});
+        else
+            inspect({modified, 14}, {Status::Truncated, 14, 1}, marker);
+    }
+    struct Cut { std::size_t bits, offset, index; };
+    constexpr Cut cuts[]{{13, 0, 0}, {14, 14, 1}, {63, 40, 4}, {65, 64, 5},
+                         {66, 66, 6}, {73, 66, 6}};
+    for (auto cut : cuts) {
+        const CodecResult error{Status::Truncated, cut.offset, cut.index};
+        const Bits input{bytes, cut.bits};
+        inspect(input, error, marker);
+        fields = marker.basic;
+        check(sameResult(decodeBasicRaw(tag, input, fields), cut.bits < 64 ? error : ok) &&
+              sameBasic(fields, cut.bits < 64 ? marker.basic : c.fields), "paired Basic at prefix cut");
+    }
+    const Bits excessive{{bytes.data, 9}, 73};
+    inspect(excessive, {Status::Truncated}, marker);
+    fields = marker.basic;
+    check(sameResult(decodeBasicRaw(tag, excessive, fields), {Status::Truncated}) &&
+          sameBasic(fields, marker.basic), "paired excessive backing declaration");
+}
+
+void pairedPages(const RawCase& c, const Page32& first, Edition tag) {
+    constexpr CodecResult ok{Status::Ok};
+    Payload31 payload{};
+    std::copy_n(c.page.begin() + 1, payload.size(), payload.begin());
+    Page32 page{};
+    Payload31 decoded{};
+    check(sameResult(encodePage(tag, payload, page), ok) && page == c.page, "paired page encode");
+    check(sameResult(decodePage(tag, c.page, decoded), ok) && decoded == payload, "paired page decode");
+    page = c.page;
+    page.back() ^= 1;
+    decoded.fill(0xa5);
+    const auto previous = decoded;
+    check(sameResult(decodePage(tag, page, decoded), {Status::ChecksumMismatch, 0, 0}) &&
+          decoded == previous, "paired page checksum failure");
+
+    std::array<std::uint8_t, 64> image{};
+    std::array<std::uint8_t, 62> logical{};
+    std::copy(first.begin(), first.end(), image.begin());
+    std::copy(page.begin(), page.end(), image.begin() + 32);
+    logical.fill(0x55);
+    const auto untouched = logical;
+    Bytes view{payload.data(), 1};
+    const Buffer out{logical.data(), logical.size()};
+    check(sameResult(decodePagedImage(tag, {image.data(), 64}, out, view),
+                     {Status::ChecksumMismatch, 256, 1}) &&
+          logical == untouched && view.data == payload.data() && view.size == 1,
+          "paired second checksum preserves both blocks and view");
+    const auto original = image;
+    const Buffer dest{image.data(), image.size()};
+    check(sameResult(encodePagedImage(tag, {payload.data(), 30}, dest, view),
+                     {Status::Truncated, 0, 0}) &&
+          image == original && view.data == payload.data() && view.size == 1, "paired partial block");
+    check(sameResult(encodePagedImage(tag, {payload.data(), 31}, {image.data(), 31}, view),
+                     {Status::BufferTooSmall}) &&
+          image == original && view.data == payload.data() && view.size == 1, "paired short page");
+    image.fill(0x55);
+    check(sameResult(encodePagedImage(tag, {payload.data(), 31}, dest, view), ok) &&
+          view.data == image.data() && view.size == 32 &&
+          std::equal(c.page.begin(), c.page.end(), image.begin()) && image[32] == 0x55,
+          "paired physical extent");
+    check(sameResult(decodePagedImage(tag, {c.page.data(), 32}, out, view), ok) &&
+          view.data == logical.data() && view.size == 31 &&
+          std::equal(payload.begin(), payload.end(), logical.begin()) && logical[31] == 0x55,
+          "paired logical extent");
+
+    auto pair = original;
+    pair.back() ^= 1; // Restore the second worksheet page.
+    std::array<std::uint8_t, 62> expected{};
+    std::copy(first.begin() + 1, first.end(), expected.begin());
+    std::copy(payload.begin(), payload.end(), expected.begin() + 31);
+    check(sameResult(encodePagedImage(tag, {expected.data(), expected.size()}, dest, view), ok) &&
+          view.data == image.data() && view.size == 64 && image == pair, "paired page order");
+    check(sameResult(decodePagedImage(tag, {pair.data(), pair.size()}, out, view), ok) &&
+          view.data == logical.data() && view.size == 62 && logical == expected, "paired payload order");
+}
+
+void pairedRaw() {
+    constexpr RawCase cases[]{
+        {Edition::Ieee1451_4_2004, {8426, 25936, 12, 22, 4875770}, 30,
+         {0x8f, 0xea, 0x20, 0x54, 0x99, 0x59, 0xfa, 0x65, 0x4a, 0x78, 0x00}},
+        {Edition::Iso21451_4_2010, {5771, 14567, 19, 37, 9136421}, 31,
+         {0xcd, 0x8b, 0xd6, 0x39, 0x6e, 0x96, 0x25, 0x69, 0x8b, 0x7c, 0x00}}
+    };
+    for (unsigned i : {0u, 1u}) {
+        const auto& c = cases[i];
+        for (auto tag : {edition, Edition::Iso21451_4_2010}) {
+            const auto before = failures;
+            pairedPrefix(c, tag);
+            pairedPages(c, cases[1 - i].page, tag);
+            if (before != failures)
+                std::fprintf(stderr, "Raw origin %s, selected %s\n",
+                             c.origin == edition ? "IEEE" : "ISO", tag == edition ? "IEEE" : "ISO");
+        }
+    }
 }
 
 void prefixes() {
@@ -532,6 +690,7 @@ void packedBits() {
 } // namespace
 
 int main() {
+    pairedRaw();
     prefixes();
     workedRoutes();
     fuzzBoundaries();

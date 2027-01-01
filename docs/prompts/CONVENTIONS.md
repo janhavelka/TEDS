@@ -67,8 +67,8 @@ phrase “selector of descriptor” retains its original meaning.
 ## Public API and diagnostics
 
 - Require `Edition` on Basic fields, manufacturer classification, checksums,
-  mapping, sizing and inspection. Only `Ieee1451_4_2004` works today.
-  Reject other tags with `UnsupportedEdition` before reading input. Enable
+  mapping, sizing and inspection. See the [paired raw calls](../reader-api.md#iso-mixed-mode-raw-operations).
+  Reject unsupported tags with `UnsupportedEdition` before reading input. Enable
   a paired tag only after codec-specific parity tests (TEDS-D059).
   Generic bit operations and region transfers are edition independent.
 - Borrow input through `Bytes`, output through `Buffer` and meaningful bits

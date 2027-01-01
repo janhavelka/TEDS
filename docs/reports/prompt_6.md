@@ -11,6 +11,9 @@
 
 ## Evidence
 
+On 2027-01-01 [stage 38](prompt_38.md) refreshed the shared test digest.
+The reader suite passed after separating ISO dispatch. Callback and owner tests are unchanged. Historical acceptance remains at the revision above.
+
 On 2026-12-25 [stage 39](prompt_39.md) rechecked the shared test after
 sharing its device fake and checking explicit allocations. The original
 transfer and fault expectations remain.
@@ -71,7 +74,7 @@ was pending at this checkpoint. Phase c confirmed it passed.
 
 ~~~verified-portions
 {
-  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "42425ac6bf1451288d56af966ccb082f3b86d322aeb82c649c97d24c2ce96a2a"}
+  "local": {"result": "PASS", "path": "tests/test_reader.cpp", "sha256": "4a8df19d596f113e732f79c66c1f79a2f060acc0b386732de1af75a273e46f6e"}
 }
 ~~~
 

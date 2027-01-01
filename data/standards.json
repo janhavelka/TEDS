@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-16",
+  "as_of": "2027-01-01",
   "scope": "Published baselines and companions in the catalogue. Tags are project identifiers. The coverage ID refers to a full codec, never inferred from prefix support.",
   "entries": [
     {
@@ -65,7 +65,7 @@
       "role": "mixed-mode",
       "edition_tag": "Iso21451_4_2010",
       "full_codec": "21451-4-2010",
-      "scope": "Fast-track reprint of the 2004 edition; codec sharing open"
+      "scope": "Fast-track reprint of the 2004 edition. Paired raw Basic, prefix and ordinary pages only."
     },
     {
       "publication": "IEEE 1451.5-2007",

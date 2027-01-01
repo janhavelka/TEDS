@@ -11,6 +11,10 @@ namespace {
 constexpr std::size_t pageBytes = std::tuple_size<Page32>::value;
 constexpr std::size_t payloadBytes = std::tuple_size<Payload31>::value;
 
+bool supportsOrdinaryPages(Edition edition) noexcept {
+    return edition == Edition::Ieee1451_4_2004 || edition == Edition::Iso21451_4_2010;
+}
+
 std::uint8_t addBytes(const std::uint8_t* data, std::size_t size,
                       std::uint8_t sum = 0) noexcept {
     for (std::size_t i = 0; i < size; ++i)
@@ -64,7 +68,7 @@ CodecResult decodePage(Edition edition, const Page32& page, Payload31& payload) 
 }
 
 CodecResult decodePagedImage(Edition edition, Bytes physical, Buffer destination, Bytes& logical) noexcept {
-    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
+    if (!supportsOrdinaryPages(edition)) return {Status::UnsupportedEdition};
     if (!physical.data || !destination.data || !physical.size)
         return {Status::InvalidArgument};
     if (physical.size % pageBytes != 0u)
@@ -84,7 +88,7 @@ CodecResult decodePagedImage(Edition edition, Bytes physical, Buffer destination
 }
 
 CodecResult encodePagedImage(Edition edition, Bytes logical, Buffer destination, Bytes& physical) noexcept {
-    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
+    if (!supportsOrdinaryPages(edition)) return {Status::UnsupportedEdition};
     if (!logical.data || !destination.data || !logical.size)
         return {Status::InvalidArgument};
     if (logical.size % payloadBytes != 0u)

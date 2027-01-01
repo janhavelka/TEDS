@@ -45,6 +45,8 @@ Status encodeChr5(Edition edition, char character, std::uint8_t& code) noexcept 
 }
 
 CodecResult inspectBasicSelector(Edition edition, Bits input, BasicSelector& result) noexcept {
+    // The raw prefix also accepts ISO. Semantic dispatch requires its own pair.
+    if (edition != Edition::Ieee1451_4_2004) return {Status::UnsupportedEdition};
     std::uint16_t value{};
     bool ordinary{};
     const auto start = detail::readBasicStart(edition, input, value, ordinary);

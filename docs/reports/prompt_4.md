@@ -11,6 +11,9 @@
 
 ## Evidence
 
+On 2027-01-01 [stage 38](prompt_38.md) refreshed the shared test digest.
+The register tests passed on a disposable copy with both permitted and rejected ISO routes. Historical acceptance remains at the revision above.
+
 Phase d, 2026-12-21. The foundation audit passed on the committed
 split fixture repair. The three checks below cover the offline client,
 host runner and evidence register. The 65 product gaps remain open.
@@ -57,7 +60,7 @@ codec, build or package path changed.
     "evidence-register": {
       "result": "PASS",
       "path": "tests/test_repository.py",
-      "sha256": "af896a5bae6d5a569b18079e3a2bb870db97d61b6f6f839ba9304d741f2ddec6"
+      "sha256": "c4c693c8f803488350927c22537824a97e2b19c142d084d252cbafb2423a37ea"
     }
   },
   "exclusions": [],

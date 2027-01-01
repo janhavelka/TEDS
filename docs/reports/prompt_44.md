@@ -3,13 +3,17 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | COMPLETE |
+| Status | PARTIAL |
 | Revision | a6a94ce2a91a0d3af07e7b3825d4c6fc3c821401 |
 | Outputs | `audit-storage` |
-| Checks | PASS |
-| Classes | source-review, host-test |
+| Checks | NOT RUN |
+| Classes | None |
 
 ## Evidence
+
+Reopened on 2027-01-01 for [stage 38](prompt_38.md). The previous
+scope excluded ISO raw operations. Its acceptance and reviews below
+apply only to the recorded revisions. Current audit pending.
 
 ### Node acceptance, phase d, 2026-12-31
 
@@ -19,30 +23,6 @@ synchronized `a6a94ce2`, including 67 native tests, the offline example,
 repository checks and both Python regression suites. The title and five
 paths matched request `20261231-075204`. The earlier native receipt
 `20261231-080007-native-31456` passed 8/8 on the edits over `2a8bedb9`.
-
-~~~audit-scope
-{
-  "subjects": {
-    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
-    "36": {"revision": "08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8", "sha256": "25cc7c2e59b1d29a4175d61bc3a64fde1051a6819bf0eeab7a8e286fb7270d62"},
-    "73": {"revision": "fc2e570c678d0318569830d03ed5b1ff09880adc", "sha256": "0b0a639015dd2e6b944b650156204198b714b0e15595ca12878f0868c22f1b83"},
-    "37": {"revision": "93ae5cf0ac11bce7e865bfc6c2697accb409e518", "sha256": "800858d1b7fae958a7d916aebb2b717a190d2bff14c5e7001a818198879d2e02"},
-    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
-    "40": {"revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34", "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"},
-    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
-  },
-  "checks": {
-    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "567c90311d95e6e082490f3e8f19291cb7a229f4e250fd5edd7d301b35d23f5c"},
-    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
-  },
-  "exclusions": [38, 68, 72, 41, 42, 69],
-  "gaps": [
-    "Named containers, live register and multi-node acquisition, beta, unlocked-register mapping, draft bodies and ISO pairs remain open.",
-    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
-    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
-  ]
-}
-~~~
 
 Rechecked the 13 prompts, seven reports, eight verified portions and
 six clean producer receipts. The [six exclusions](#remaining-evidence)
@@ -1513,8 +1493,11 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Verify the wrapper's documentation commit and sync. Include the node
-path in [60](prompt_60.md) and the [local subset review](prompt_67.md).
+Include [paired ISO raw calls](prompt_38.md) and check the refreshed
+[raw foundation](prompt_8.md). Repeat storage and inspector checks with the new raw mapping and unchanged file gate.
+
+Require independent review and clean acceptance before refreshing the
+[local subset review](prompt_67.md).
 Repeat this audit and its failure cases for each new mapper or adapter.
 Remote CI remains deferred until promptset end.
 
@@ -1544,7 +1527,7 @@ failure cases and the common replay.
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
 | 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings and the logical CLI passed at `a6a94ce2`. Keep beta, unlocked-register mapping and draft bodies excluded. |
 | 68 | [Offline mapping](prompt_37.md) passed. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage during acquisition. Register-bearing members also need 72. |
-| 38 | Corrections review and independent ISO-labelled pairs. Compare success and failure per operation using both editions. |
+| 38 | Recheck the [paired raw inputs](inputs/iso-mixed-v1.md) and both tags. Corrections and other operations remain open. |
 | 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `a3028803`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
 | 41, 42, 69 | [33](prompt_33.md) supplies bridge edits. Independent mixed vectors for 41 remain missing. Require 40 and same-pin `driver-write` for execution and use [31](prompt_31.md) for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
 

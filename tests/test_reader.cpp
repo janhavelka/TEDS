@@ -373,49 +373,60 @@ void testRead() {
     }
 }
 
+// These public operations have no ISO pair, even when their internals
+// also serve the raw prefix or ordinary page transforms.
+void rejectUnpaired(Edition other, Bytes bytes) {
+    bool ordinary = false;
+    std::uint8_t sum = 42;
+    bool valid = true;
+    CapacityPlan plan{};
+    Application8 app{};
+    Page32 page{};
+    Payload31 payload{};
+    Logical39 combined{};
+    check(isOrdinaryManufacturerId(other, 17, ordinary) == Status::UnsupportedEdition && !ordinary &&
+          checksum8(other, bytes, sum) == Status::UnsupportedEdition && sum == 42 &&
+          checksum8Valid(other, bytes, valid) == Status::UnsupportedEdition && valid &&
+          planPagedStorage(other, 1, 1, plan) == Status::UnsupportedEdition && !plan.fits &&
+          encodeApplicationRegisterPage(other, app, payload, page).status == Status::UnsupportedEdition &&
+          decodeApplicationRegisterImage(other, app, page, combined).status == Status::UnsupportedEdition &&
+          page == Page32{} && combined == Logical39{}, "unpaired helpers reject before inspecting data");
+}
+
 void testPrefix() {
     constexpr auto edition = Edition::Ieee1451_4_2004;
     std::uint8_t raw[]{0x34,0x52,0xD1,0x48,0xAA,0xEF,0xCD,0xAB,0xFC,0xFF,0x84,0};
     Prefix p{};
     p.templateId = 99;
+    const Bytes bytes{raw, sizeof(raw)};
+    rejectUnpaired(Edition::Iso21451_4_2010, bytes);
     for (const auto other : {Edition::Unspecified, Edition::Ieee1451_0_2024,
              Edition::Ieee1451_0_2007, Edition::Iso21450_2010, Edition::Ieee1451_2_1997,
-             Edition::Iso21451_2_2010, Edition::Ieee1451_3_2003, Edition::Iso21451_4_2010,
+             Edition::Iso21451_2_2010, Edition::Ieee1451_3_2003,
              Edition::Ieee1451_5_2007, Edition::Ieee1451_7_2010, Edition::Iso21451_7_2011}) {
-        const Bytes bytes{raw, sizeof(raw)};
+        rejectUnpaired(other, bytes);
         const auto failure = inspectPrefix({other, bytes}, p);
         check(failure.status == Status::UnsupportedEdition && failure.bitOffset == CodecResult::absent &&
               failure.index == CodecResult::absent &&
               inspectPrefixBits(other, {bytes, 74}, p).status == Status::UnsupportedEdition &&
               p.templateId == 99, "no edition fallback");
         BasicRaw fields{123};
-        bool ordinary = false;
         Application8 app{};
         app.fill(0x55);
         const auto before = app;
-        check(isOrdinaryManufacturerId(other, 17, ordinary) == Status::UnsupportedEdition && !ordinary &&
-              decodeBasicRaw({other, bytes}, fields).status == Status::UnsupportedEdition &&
+        check(decodeBasicRaw({other, bytes}, fields).status == Status::UnsupportedEdition &&
               decodeBasicRaw(other, {bytes, 64}, fields).status == Status::UnsupportedEdition &&
               fields.manufacturerId == 123 &&
               encodeBasicRaw(other, fields, {app.data(), app.size()}).status == Status::UnsupportedEdition &&
               app == before, "Basic operations require the exact edition");
         Page32 page{};
         Payload31 payload{};
-        Logical39 combined{};
-        CapacityPlan plan{};
         Bytes view{};
-        std::uint8_t sum = 42;
-        bool valid = true;
-        check(checksum8(other, bytes, sum) == Status::UnsupportedEdition && sum == 42 &&
-              checksum8Valid(other, bytes, valid) == Status::UnsupportedEdition && valid &&
-              planPagedStorage(other, 1, 1, plan) == Status::UnsupportedEdition && !plan.fits &&
-              encodePage(other, payload, page).status == Status::UnsupportedEdition &&
+        check(encodePage(other, payload, page).status == Status::UnsupportedEdition &&
               decodePage(other, page, payload).status == Status::UnsupportedEdition &&
               encodePagedImage(other, {}, {}, view).status == Status::UnsupportedEdition &&
               decodePagedImage(other, {}, {}, view).status == Status::UnsupportedEdition &&
-              encodeApplicationRegisterPage(other, app, payload, page).status == Status::UnsupportedEdition &&
-              decodeApplicationRegisterImage(other, app, page, combined).status == Status::UnsupportedEdition &&
-              page == Page32{} && payload == Payload31{} && combined == Logical39{} && !view.data,
+              page == Page32{} && payload == Payload31{} && !view.data,
               "storage operations reject unsupported editions before inspecting data");
     }
     check(inspectPrefix({edition, {}}, p).status == Status::InvalidArgument, "null prefix");

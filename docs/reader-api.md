@@ -9,7 +9,7 @@ operates a bus, programs a chip, approves calibration or changes excitation.
 
 | Available data | Start here | Preserve |
 | --- | --- | --- |
-| Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 layout | Complete logical input, edition and origin |
+| Logical bytes with a known edition | `ieee1451_4::inspectPrefix` for the 2004 or ISO 2010 layout | Complete logical input, edition and origin |
 | Independently identified draft 0.9 logical bytes | [Inspect draft Basic](#draft-09-basic) | Original bytes, exact bit count, revision evidence and framing |
 | Logical input ending inside a byte | `inspectPrefixBits(edition, {bytes, validBits}, result)` | Number of meaningful bits, including the Basic fields |
 | Selected simple 32-byte pages | `decodePagedImage`, then inspect the logical result | Physical backup including checksum bytes |
@@ -391,11 +391,33 @@ stricter letter rule, validates every width and writes only the first
 eight bytes. Keep the original on any refusal. The raw writer remains
 available for exact reproduction.
 
+## ISO mixed-mode raw operations
+
+Use the edition established by the producer. Keep the original label and
+bytes with the result. For ISO/IEC/IEEE 21451-4:2010 use
+`Edition::Iso21451_4_2010`. These [paired calls](reports/prompt_38.md)
+also accept `Edition::Ieee1451_4_2004`.
+
+| Operation | Calls | Limit |
+| --- | --- | --- |
+| Raw Basic | Both `decodeBasicRaw` overloads and `encodeBasicRaw` | Five bit fields, including reserved values. No character conversion. |
+| Logical prefix | `inspectPrefix`, `inspectPrefixBits` | A raw ID never authorizes reading a body. Keep every bit beyond the stop. |
+| Ordinary pages | `decodePage`, `encodePage`, `decodePagedImage`, `encodePagedImage` | Whole 32-byte pages with a checksum and 31 payload bytes each. |
+
+For a saved ISO page, pass the ISO tag to `decodePagedImage`, then pass
+the same tag and the known meaningful bit count to `inspectPrefixBits`.
+The returned byte view carries no tag. Both calls preserve prior outputs
+on failure. A successful mapping can still be followed by a failed prefix.
+
+Standalone manufacturer classification, semantic identity, checksum helpers,
+capacity planning, register and node mappings, templates and projection
+inspection still reject the ISO tag. File interpretation and the CLI retain
+their own edition limits. Never retry under a different tag.
+
 ## Reading diagnostics
 
-Check `CodecResult::status` for Basic, prefix and page operations. Only
-`Edition::Ieee1451_4_2004` is enabled. The tag also selects manufacturer
-classification, checksum and capacity rules. A namespace cannot select it.
+Check `CodecResult::status` for Basic, prefix and page operations.
+A namespace cannot select the edition.
 Use `decodeBasicRaw({edition, bytes}, raw)` for whole bytes or
 `decodeBasicRaw(edition, {bytes, validBits}, raw)` for an exact bit limit.
 Use `encodeBasicRaw(edition, raw, destination)` for an exact eight-byte write.
@@ -474,8 +496,8 @@ bit offset, width in bits and value. They return `Status` directly.
   input and written output ranges with `InvalidArgument`. Adjacent ranges work.
   Empty checksum verification also returns `InvalidArgument` and leaves the
   boolean unchanged. An empty sum can still generate a checksum of zero.
-- `inspectPrefix` rejects every edition except `Ieee1451_4_2004`. That tag is an
-  assertion by the caller. A wrongly labelled dump can still look plausible.
+- `inspectPrefix` requires one of the [two explicit tags](#iso-mixed-mode-raw-operations).
+  The caller supplies the edition. A wrongly labelled dump can still look plausible.
   On failure ignore any previous output. For eight logical bytes it reports
   only what was available. It cannot determine whether a longer record was cut
   at that exact boundary.
