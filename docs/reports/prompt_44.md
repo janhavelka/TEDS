@@ -4,7 +4,7 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | ef9c77c133610107cea36864eed9b42a2552a4b2 |
+| Revision | 820a09fcd80d9d35f98a81c8c5cf77a49b2b750f |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -14,6 +14,46 @@
 Reopened on 2027-01-01 for [stage 38](prompt_38.md). The previous
 scope excluded ISO raw operations. Its acceptance and reviews below
 apply only to the recorded revisions.
+
+### Paired storage review, phase c, 2027-01-02
+
+**storage-contract and raw-inspector passed** at synchronized
+`820a09fc`. The five paths and title match request `20270102-110704`.
+Receipt `20270102-111845-native-50284` passed 8/8 checks including 67
+native tests on the working changes over `ef9c77c1`. Clean acceptance
+remains with phase d.
+
+Rechecked the 13 subjects, eight report digests, nine verified portions,
+seven clean producer receipts and both check digests against the proposed
+scope. The [five exclusions](#remaining-evidence) stand. Repeated the
+[base edition and fixture checks](#paired-storage-replay-phase-b-2027-01-02)
+with PyMuPDF 1.27.2.2, including both independent prefixes, six cuts,
+512 single-bit failures, node and draft worksheets and register digests.
+All 16 comparison paths and four licenses were accessible. Local
+OneWireEEPROM origin/main at `fb009489` retains the typed maximum.
+All 65 files used for simulation match `3085b322`. The five saved ESP
+failures still apply to that pin.
+
+A fresh Ninja configure stalled at the compiler ABI probe. CTest could
+not create logs in the previous build and Python could not write to its
+temporary test directory. Used a separate directory `44c-112205` and
+the matching [phase b builds](#storage-and-inspector-results).
+
+- Rebuilt both route callers and both inspectors directly with GNU
+  15.1.0 using the Release flags, includes and archives from
+  `ninja -C BUILD -t commands TARGET`. Rechecked all 146 isolated files.
+  Both routes passed. Each of the [four faults](#paired-replay-reviews-phase-b-2027-01-02)
+  failed at the retained-byte or export assertion as expected.
+- Ran the matching executables from CTestTestfile.cmake directly.
+  Provider 8/8, region 5/5, reader 16/16, i686 and ASan/UBSan 6/6
+  each passed, including fake owner and simulated driver failures.
+  The provider configuration and bench selection CMake scripts retain
+  phase b evidence only. Rechecked Ninja dependencies, link lines and
+  symbols and reran all 30,720 single-bit failures.
+- Called `exercise(executable, directory)` from test_inspector.py and
+  test_draft_inspector.py in separate writable directories. Both suites
+  passed on both builds, as did 60 paired inspections and ten exact
+  exports per build. All 30 ISO inspections per build stopped at mapping.
 
 ### Paired storage replay, phase b, 2027-01-02
 
@@ -1254,6 +1294,21 @@ describe the independent page construction.
 
 ## Review
 
+### Paired replay reviews, phase c, 2027-01-02
+
+Two fresh independent reviewers examined `ef9c77c1..820a09fc` in
+parallel. The source reviewer reproduced the seven fields, three page
+checksums and 15,360 single-bit failures before tag dispatch. The
+consumer reviewer checked cancellation, provenance, both ISO refusals,
+export through EOF and provider linkage. Neither found a defect.
+
+I traced both acquisitions through cleanup and the final owner check.
+Only a successful capture reaches the offline mapper. A damaged final
+page withholds the logical view while the original stays available.
+Each source exports 72 complete ordinary images before the next read.
+The ISO raw call uses the original bytes separately. No production
+change or producer reopening was needed.
+
 ### Paired replay reviews, phase b, 2027-01-02
 
 Two concurrent independent reviewers checked the original source
@@ -1609,10 +1664,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Verify the wrapper commit and sync. Independently review the complete
-change against [44](../prompts/44_audit-storage.md) in phase c. Repeat
-the paired replay and export faults, inspector refusals and isolation
-checks on committed source.
+In phase d verify the synchronized documentation commit and its clean
+acceptance receipt. Recheck the [44](../prompts/44_audit-storage.md)
+scope, focused results and exclusions before recording the verdict.
 
 Require independent review and clean acceptance before refreshing the
 [local subset review](prompt_67.md).

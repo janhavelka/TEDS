@@ -725,6 +725,12 @@ in the new export checks. Four fault probes and a fresh review pair
 confirmed the repair. Keep 44 PARTIAL for committed review and clean
 acceptance. Stage 67 stays open. Remote CI remains deferred.
 
+On 2027-01-02 [stage 44 phase c](../reports/prompt_44.md#paired-storage-review-phase-c-2027-01-02)
+passed both focused checks at `820a09fc`. Two independent reviews found
+no defect. Both rebuilt routes rejected the damaged logical images and
+preserved the raw exports. All four fault probes detected the injected
+errors. Keep 44 PARTIAL for clean phase d acceptance. Remote CI is deferred.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1132,6 +1138,11 @@ reverified both base editions internally at `ef9c77c1` with PyMuPDF
 1.27.2.2. Checked the raw, node, register and draft locators, both
 register sources and the independent worksheet calculations. No new
 redistribution, correction or device evidence.
+On 2027-01-02 [stage 44 phase c](../reports/prompt_44.md#paired-storage-review-phase-c-2027-01-02)
+reverified both base editions and the cited locators internally at
+`820a09fc` with PyMuPDF 1.27.2.2. Reproduced both paired raw origins,
+the node and draft worksheets and both register source checks. Rights
+and fixture scopes are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |
