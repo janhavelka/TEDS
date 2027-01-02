@@ -141,6 +141,17 @@ pages separate it from the final page with checksum FF and last byte 01.
 Changing only that byte to 02 must block both mappings at bit 768 or 3840.
 The raw capture and exact file export must still include the damaged byte.
 
+Repeat both sizes and the last-byte fault with each first page from the
+[paired raw worksheet](fixtures/iso-mixed-v1.json). Keep the origin in
+the dump path. For all three prefixes, select each edition explicitly.
+Compare direct, saved and captured bytes at the same limits. The raw
+page decoder accepts both tags. For ISO, check that file interpretation
+and bound capacity planning reject the request without changing outputs.
+Pass the original file bytes separately to the raw decoder with the same
+ISO tag. Expect IDs 25, 30 and 31 respectively at 74 bits. After each
+mapping attempt compare the retained original and export it to a new
+destination before selecting the next limit, tag or capture source.
+
 Replay the same first 39 logical bytes through the offline application
 register mapper. Save eight register bytes and one 32-byte page separately.
 The register sums to 250. Page bytes 1, 2 and 23 hold 64, FC and A5
@@ -167,7 +178,7 @@ zero counts and unchanged output even though the prefix fits on A.
 Export each opaque source unchanged. No live node capture is involved.
 
 Selecting the [ordinary reader](#ordinary-driver-reads) also runs these
-same four dumps through the pinned driver in `teds_storage_routes`.
+same twelve ordinary dumps through the pinned driver in `teds_storage_routes`.
 Cancel after the second full stream and check both targeted read results.
 The prior capture uses key 3 and the opposite size. Its binding, view,
 blank state and bytes must survive. Both driver profiles keep unknown

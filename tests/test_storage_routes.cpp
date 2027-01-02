@@ -21,23 +21,41 @@ constexpr auto edition = Edition::Ieee1451_4_2004;
 constexpr std::array<std::uint8_t, 10> worked{
     0x3D, 0x80, 0x11, 0x20, 0x08, 0x02, 0x02, 0x00, 0x64, 0xFC};
 
+struct Sample {
+    const char* origin;
+    std::array<std::uint8_t, 10> bytes;
+    BasicRaw fields;
+    std::uint8_t id, checksum, tail;
+};
+constexpr Sample original{"worked", worked, {61, 70, 1, 2, 514}, 25, 1, 0xA5};
+// The worksheet origin names the dump. It never selects a decoder.
+constexpr Sample samples[]{
+    original,
+    {"ieee", {0xea, 0x20, 0x54, 0x99, 0x59, 0xfa, 0x65, 0x4a, 0x78, 0},
+     {8426, 25936, 12, 22, 4875770}, 30, 0x8f, 0},
+    {"iso", {0x8b, 0xd6, 0x39, 0x6e, 0x96, 0x25, 0x69, 0x8b, 0x7c, 0},
+     {5771, 14567, 19, 37, 9136421}, 31, 0xcd, 0}
+};
+
 // Stop on failure so a failed transfer or mapping can never feed the next step.
 #define REQUIRE(test) do { if (!(test)) { \
     std::fprintf(stderr, "line %d: %s\n", __LINE__, #test); return false; \
 } } while (false)
 
-bool prefix(Bits input) {
+bool prefix(Bits input, const Sample& sample = original, Edition tag = edition) {
     Prefix p{};
-    const auto result = inspectPrefixBits(edition, input, p);
+    const auto result = inspectPrefixBits(tag, input, p);
     if (input.validBits == 73) {
         return result.status == Status::Truncated && result.bitOffset == 66 && result.index == 6 &&
                p.stop == PrefixStop::Uninspected;
     }
+    const auto& fields = sample.fields;
     return result.status == Status::Ok && p.consumedBits == input.validBits &&
-           p.basic.manufacturerId == 61 && p.basic.modelNumber == 70 &&
-           p.basic.versionLetterCode == 1 && p.basic.versionNumber == 2 && p.basic.serialNumber == 514 &&
-           (input.validBits == 64 ? p.stop == PrefixStop::BasicOnly :
-            p.stop == PrefixStop::StandardTemplate && p.selector == 0 && p.templateId == 25);
+           p.basic.manufacturerId == fields.manufacturerId && p.basic.modelNumber == fields.modelNumber &&
+           p.basic.versionLetterCode == fields.versionLetterCode && p.basic.versionNumber == fields.versionNumber &&
+           p.basic.serialNumber == fields.serialNumber && !p.templateIdOutOfRange && p.selector == 0 &&
+           (input.validBits == 64 ? p.stop == PrefixStop::BasicOnly && p.templateId == 0 :
+            p.stop == PrefixStop::StandardTemplate && p.templateId == sample.id);
 }
 
 #ifdef TEDS_TEST_ONEWIRE_READER
@@ -129,35 +147,68 @@ bool readDriver(bool large, Bytes pages, Buffer first, Buffer second, Capture& r
 }
 #endif
 
-bool compare(const fs::path& path, RawFile& file, const Capture& capture,
-             const std::array<std::uint8_t, 512>& pages, bool large, bool damaged) {
+bool exactExport(const RawFile& file, Bytes expected, const std::string& suffix = ".copy") {
+    auto copy = file.origin();
+    copy += suffix;
+    REQUIRE(file.exportOriginal(copy) == FileStatus::Ok);
+    std::ifstream input(copy, std::ios::binary);
+    for (std::size_t i = 0; i < expected.size; ++i) REQUIRE(input.get() == expected.data[i]);
+    return input.get() == EOF && input.eof() && !input.bad();
+}
+
+bool compare(const fs::path& path, const std::string& source, const Capture& capture,
+             const std::array<std::uint8_t, 512>& pages, bool large, bool damaged,
+             const Sample& sample, Edition tag) {
     const std::size_t size = large ? 512 : 128;
     const std::size_t bits = large ? 3968 : 992;
     std::array<std::uint8_t, 496> decoded{};
     decoded.fill(0xCC);
     const auto prior = decoded;
     std::array<std::uint8_t, 496> expected{};
-    std::copy(worked.begin(), worked.end(), expected.begin());
-    expected[30] = 0xA5;
+    const Bytes direct{sample.bytes.data(), sample.bytes.size()};
+    std::copy(sample.bytes.begin(), sample.bytes.end(), expected.begin());
+    expected[30] = sample.tail;
     expected[bits / 8 - 1] = 1;
-    Bytes logical{};
-    const auto mapped = decodePagedImage(edition, capture.bytes, {decoded.data(), decoded.size()}, logical);
+    RawFile file;
+    Bytes logical = direct;
+    const auto mapped = decodePagedImage(tag, capture.bytes, {decoded.data(), decoded.size()}, logical);
     for (const auto limit : {64u, 73u, 74u}) {
-        REQUIRE(file.read(path, size, {Layout::Paged, edition, limit}) == FileStatus::Ok);
+        REQUIRE(file.read(path, size, {Layout::Paged, tag, limit}) == FileStatus::Ok);
         REQUIRE(file.origin() == path && file.selection().validBits == limit &&
-                file.selection().layout == Layout::Paged && file.selection().edition == edition);
+                file.selection().layout == Layout::Paged && file.selection().edition == tag);
         REQUIRE(file.original().size == size &&
                 std::equal(pages.begin(), pages.begin() + size, file.original().data));
         // A missing copy must not inherit the previous limit's payload.
         auto saved = prior;
-        Bits view{};
-        const auto loaded = file.logical({saved.data(), saved.size()}, view);
+        Bits view{direct, 71};
+        const Buffer workspace{saved.data(), saved.size()};
+        auto loaded = file.logical(workspace, view);
+        if (tag == Edition::Iso21451_4_2010) {
+            // File interpretation and bound planning have no ISO pairing.
+            REQUIRE(loaded.status == Status::UnsupportedEdition && saved == prior &&
+                    view.bytes.data == direct.data && view.bytes.size == direct.size && view.validBits == 71);
+            Capacity c{{1, 2, 3, 4, true, 5, 6}, 7};
+            REQUIRE(capacity(tag, capture.source, limit, c) == Status::UnsupportedEdition &&
+                    c.plan.logicalBytes == 1 && c.plan.payloadBytes == 2 && c.plan.pagesRequired == 3 &&
+                    c.plan.freeWholeBytes == 4 && c.plan.fits && c.plan.freePartialBits == 5 &&
+                    c.plan.physicalBytesRequired == 6 && c.availableBits == 7);
+            // Independently apply the paired raw operation to the saved bytes.
+            loaded = decodePagedImage(tag, file.original(), workspace, view.bytes);
+            if (loaded.status == Status::Ok) view.validBits = limit;
+        }
+        // A later read would replace the retained image and hide any mutation.
+        REQUIRE(file.original().size == size &&
+                std::equal(pages.begin(), pages.begin() + size, file.original().data));
+        const auto suffix = source + (tag == edition ? "-ieee-" : "-iso-") + std::to_string(limit);
+        REQUIRE(exactExport(file, {pages.data(), size}, suffix));
         if (damaged) {
             for (const auto result : {mapped, loaded}) {
                 REQUIRE(result.status == Status::ChecksumMismatch && result.index == size / 32 - 1 &&
                         result.bitOffset == (size - 32) * 8);
             }
-            REQUIRE(!logical.data && !view.bytes.data && decoded == prior && saved == prior);
+            REQUIRE(logical.data == direct.data && logical.size == direct.size && decoded == prior &&
+                    view.bytes.data == direct.data && view.bytes.size == direct.size &&
+                    view.validBits == 71 && saved == prior);
             continue;
         }
         REQUIRE(mapped.status == Status::Ok && loaded.status == Status::Ok);
@@ -165,9 +216,11 @@ bool compare(const fs::path& path, RawFile& file, const Capture& capture,
                 logical.size == bits / 8 && view.bytes.size == logical.size && view.validBits == limit);
         REQUIRE(decoded == saved &&
                 std::equal(expected.begin(), expected.begin() + logical.size, decoded.begin()));
-        REQUIRE(prefix({{worked.data(), worked.size()}, limit}) && prefix(view) && prefix({logical, limit}));
+        REQUIRE(prefix({direct, limit}, sample, tag) && prefix(view, sample, tag) &&
+                prefix({logical, limit}, sample, tag));
+        if (tag != edition) continue;
         Capacity c{};
-        REQUIRE(capacity(edition, capture.source, limit, c) == Status::Ok && c.availableBits == bits &&
+        REQUIRE(capacity(tag, capture.source, limit, c) == Status::Ok && c.availableBits == bits &&
                 c.plan.fits && c.plan.physicalBytesRequired == 32 &&
                 c.plan.freeWholeBytes * 8 + c.plan.freePartialBits == bits - limit);
     }
@@ -179,15 +232,6 @@ bool save(const fs::path& path, Bytes bytes) {
     output.write(reinterpret_cast<const char*>(bytes.data), static_cast<std::streamsize>(bytes.size));
     output.close();
     return output.good();
-}
-
-bool exactExport(const RawFile& file, Bytes expected) {
-    auto copy = file.origin();
-    copy += ".copy";
-    REQUIRE(file.exportOriginal(copy) == FileStatus::Ok);
-    std::ifstream input(copy, std::ios::binary);
-    for (std::size_t i = 0; i < expected.size; ++i) REQUIRE(input.get() == expected.data[i]);
-    return input.get() == EOF && input.eof() && !input.bad();
 }
 
 bool rejectsView(const RawFile& file, Status expected) {
@@ -336,13 +380,13 @@ bool replayNodes(const fs::path& dir, bool skip) {
     return exactExport(file, direct);
 }
 
-bool replay(const fs::path& path, bool large, bool damaged) {
+bool replay(const fs::path& path, bool large, bool damaged, const Sample& sample) {
     const std::size_t size = large ? 512 : 128;
     // Independent first and last pages. No encoder or device supplies the oracle.
     std::array<std::uint8_t, 512> pages{};
-    pages[0] = 1;
-    std::copy(worked.begin(), worked.end(), pages.begin() + 1);
-    pages[31] = 0xA5;
+    pages[0] = sample.checksum;
+    std::copy(sample.bytes.begin(), sample.bytes.end(), pages.begin() + 1);
+    pages[31] = sample.tail;
     pages[size - 32] = 0xFF;
     pages[size - 1] = damaged ? 2 : 1;
     REQUIRE(save(path, {pages.data(), size}));
@@ -370,16 +414,29 @@ bool replay(const fs::path& path, bool large, bool damaged) {
             std::equal(pages.begin(), pages.begin() + size, b.begin()));
     REQUIRE(fake.freshReads == (large ? 80u : 20u) && fake.finishes == 2);
 
-    RawFile file;
-    REQUIRE(compare(path, file, capture, pages, large, damaged));
+    for (auto tag : {edition, Edition::Iso21451_4_2010})
+        REQUIRE(compare(path, ".owner", capture, pages, large, damaged, sample, tag));
 #ifdef TEDS_TEST_ONEWIRE_READER
     std::array<std::uint8_t, 512> first{}, second{};
     REQUIRE(readDriver(large, {pages.data(), size}, {first.data(), size}, {second.data(), size}, capture));
-    REQUIRE(compare(path, file, capture, pages, large, damaged));
+    for (auto tag : {edition, Edition::Iso21451_4_2010})
+        REQUIRE(compare(path, ".driver", capture, pages, large, damaged, sample, tag));
 #endif
-    REQUIRE(exactExport(file, {pages.data(), size}));
     REQUIRE(std::equal(pages.begin(), pages.begin() + size, a.begin()) &&
             std::equal(pages.begin(), pages.end(), fake.data.bytes.begin()));
+    return true;
+}
+
+bool replayOrdinary(const fs::path& dir) {
+    for (const auto& sample : samples) {
+        const auto folder = dir / sample.origin;
+        REQUIRE(fs::create_directory(folder));
+        for (bool large : {false, true}) {
+            const std::string name = large ? "large" : "small";
+            REQUIRE(replay(folder / name, large, false, sample));
+            REQUIRE(replay(folder / (name + "-bad"), large, true, sample));
+        }
+    }
     return true;
 }
 } // namespace
@@ -388,8 +445,7 @@ int main() {
     const fs::path dir = "teds-storage-routes";
     std::error_code error;
     if (!fs::create_directory(dir, error)) return 2;
-    const bool ok = replay(dir / "small", false, false) && replay(dir / "large", true, false) &&
-                    replay(dir / "small-bad", false, true) && replay(dir / "large-bad", true, true) &&
+    const bool ok = replayOrdinary(dir) &&
                     replayRegister(dir / "locked", false) && replayRegister(dir / "locked-bad", true) &&
                     replayNodes(dir / "list", false) && replayNodes(dir / "skip", true);
     fs::remove_all(dir, error);

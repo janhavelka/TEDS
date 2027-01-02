@@ -4,16 +4,114 @@
 | --- | --- |
 | Stage | 44 |
 | Status | PARTIAL |
-| Revision | a6a94ce2a91a0d3af07e7b3825d4c6fc3c821401 |
+| Revision | ef9c77c133610107cea36864eed9b42a2552a4b2 |
 | Outputs | `audit-storage` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
 Reopened on 2027-01-01 for [stage 38](prompt_38.md). The previous
 scope excluded ISO raw operations. Its acceptance and reviews below
-apply only to the recorded revisions. Current audit pending.
+apply only to the recorded revisions.
+
+### Paired storage replay, phase b, 2027-01-02
+
+**Both focused checks passed** on the working changes over synchronized
+`ef9c77c1`. The [route test](../../tests/test_storage_routes.cpp) and
+[fixture notes](../../tests/README.md#optional-region-contract) extend the previous
+audit. Production code is unchanged. The stage 38 closure matched the
+three paths and title in request `20270102-103704`. Its clean receipt
+`20270102-103704-acceptance-46200` covers `73436593` only.
+
+~~~verified-portions
+{
+  "local": {"result":"PASS","path":"tests/test_storage_routes.cpp","sha256":"16033822a0e6df489b557f5fd303a84ab7441f109ca99ae6d3daeac4a9d186d0"}
+}
+~~~
+
+Checked all 13 subject prompts, eight reports, nine verified portions
+and seven clean producer receipts. The [previous subjects](#node-replay-phase-b-2026-12-31)
+retain their scope. The two prerequisites are [39](prompt_39.md) at
+`d2dc4c1d` and [43](prompt_43.md) at `7603b20d`. No alternative or
+template handoff applies. [40](prompt_40.md) contributes host reads only.
+Its adapter and tests match `ea347de9`. The file helper, inspector,
+region and driver paths are unchanged since `a6a94ce2`. Stage 38 changed
+ordinary page and Basic dispatch. Rechecked its files at `73436593`,
+the [stage 8](prompt_8.md) report digest `7ebd9df2`, three subjects
+and three checks. The proposed scope passed `check_audit` for both
+checks with [68, 72, 41, 42 and 69 excluded](#remaining-evidence).
+
+Verified the IEEE 1451.4-2004 imprint of 14 December 2004 and the
+ISO/IEC/IEEE 21451-4:2010 first edition dated 2010-05-15 internally
+with PyMuPDF 1.27.2.2. Checked 5.1.1–2 Tables 2–3, 6.2.2, 6.3.1
+Table 4, 6.5 Figure 7, 7.2.1–2 and A.1 Table A.1 in both editions.
+Rechecked the IEEE [node and draft](#node-replay-phase-b-2026-12-31)
+and [register](#scope-and-inputs) locators. Corrections remain unverified.
+Python 3.12.10 reproduced the [paired worksheet](inputs/iso-mixed-v1.md)
+(`df85d61d`) by shifted addition and low-first concatenation, including
+all six cuts and 512 single-bit checksum failures. The two sums of
+1137 and 1075 require check bytes 8F and CD. These are synthetic inputs.
+
+#### Storage and inspector results
+
+Used fresh builds under `44b-110704` with the [commands and versions](#reproduction),
+[additional targets](#focused-results), [draft commands](#results-on-the-committed-cli)
+and [node filters](#focused-verification). Repeated the
+[raw builds](prompt_38.md#focused-checks) for boundaries, reader and
+the four-case replay without templates. All passed.
+
+- **storage-contract PASS.** Provider tests passed 8/8. After the
+  [export repair](#paired-replay-reviews-phase-b-2027-01-02) the reader
+  passed 20/20, region 5/5, i686 7/7 and x86-64 ASan/UBSan 7/7.
+  For each first page (01, 8F or CD), use the same zero middle pages
+  and FF final page. Replay 128 and 512 bytes intact and with the last
+  byte changed from 01 to 02. The fake owner and simulated DS2431 A2+
+  and original DS24B33 returned the original physical bytes. Late
+  cancellation preserved the previous capture after both full reads.
+  The region owner publishes only after matching reads, cleanup and
+  final checks. The caller maps with `decodePagedImage`. No template
+  dispatch, programming or lock command was reachable from these reads.
+- Under each tag RAM, saved and captured payloads agreed. At 64 bits
+  inspection ended after Basic. At 73 it failed at bit 66, field 6.
+  At 74 the raw IDs were 25, 30 and 31. IEEE plans retained 992 or
+  3968 bits. ISO file interpretation and bound planning returned
+  `UnsupportedEdition` with all outputs preserved. The separate raw call
+  took the original file bytes with the same ISO tag. Final-page damage
+  withheld the logical image at bit 768 or 3840. All 72 ordinary exports
+  per source matched. A separate installed-core caller flipped every
+  bit of each intact dump individually under each tag. All 30,720 calls
+  returned checksum failure at the affected page start and preserved
+  the input, prior view and destination.
+- Reproduced the [node worksheet](inputs/node-list-v1.md) and both
+  730-bit cases. Repeated the [RAM and file comparisons](#node-comparisons)
+  for 1198, 1198 and 496 bits, including 22 exports, stale bindings and
+  truncation after planning. Verified [both register sources and four
+  image digests](inputs/ds2430a-v1.md). Both 312-bit images and inverse
+  pages matched. Two crossed pairs and 640 bit flips failed. Only eight
+  of 263,169 observation pairs allowed assembly and planning. The register
+  guide and 414 bridge combinations plus limits and invalid cases passed.
+- **raw-inspector PASS.** Reproduced the [six draft pairs and 29
+  suffixes](inputs/draft-records-v1.md#independent-reproduction).
+  Both command suites, 192 short draft limits and the following 60
+  inspections and ten exports passed per build. For each worksheet
+  origin use its ten logical bytes and both intact and damaged sizes.
+  Inspect at 64, 73 and 74 bits under both tags. All 30 ISO calls exited
+  4 at mapping with unchecked integrity and no fields or capacity.
+  IEEE returned the expected values, truncation or checksum failure.
+  The isolated executable also passed 71 file, 27 selection and 40
+  cross-layout cases. [Port snapshot](prompt_60.md) passed separately
+  with the [reader build command](#node-review-phase-c-2026-12-31).
+- **Isolation PASS.** Verified 152 host archive members. Built the
+  inspector from the 146 files outside adapters. All three header sets
+  and five clients passed, including 220 owner failures. Ninja dependencies,
+  link lines and `nm` confirmed the [same isolation](#focused-results).
+  The 16 [comparison paths](../prompts/SOURCE_MAP.md) and four MIT
+  notices gave the [same difference counts](#focused-verification).
+  OneWireEEPROM local origin/main advanced to `e05c65dc`. All 65 files
+  of the separate export still match `3085b322077fffb498471c98f0ff61a98af99f34`.
+  The five existing target logs retain the [stage 40 failure](#remaining-evidence).
+  Doxygen 1.13.2, host runner and generated version checks passed.
 
 ### Node acceptance, phase d, 2026-12-31
 
@@ -1156,6 +1254,24 @@ describe the independent page construction.
 
 ## Review
 
+### Paired replay reviews, phase b, 2027-01-02
+
+Two concurrent independent reviewers checked the original source
+expectations and integrated callers over `ef9c77c1`. Both found the
+first test revision exported only after the ISO selection. Rereading
+the file could hide damage to the retained IEEE image. Reproduced
+four missed faults in disposable RawFile.cpp copies. Return WriteError
+for IEEE paged export, zero the last byte after failed IEEE mapping,
+zero it only at 73 bits, or zero it on ISO refusal at 73 bits on
+damaged dumps. All four passed the initial replay.
+
+The test now compares retained bytes and exports to a distinct path
+for each source, tag and limit before rereading. Each faulty copy
+now exits 1. Repeated the affected suites. A fresh concurrent pair
+independently verified the source expectations and the revised caller
+checks, including all 144 ordinary exports in the driver build.
+No further finding or producer invalidation.
+
 ### Final node reviews, phase d, 2026-12-31
 
 Two fresh independent reviewers examined `d0bcf967..a6a94ce2` in
@@ -1493,8 +1609,10 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-Include [paired ISO raw calls](prompt_38.md) and check the refreshed
-[raw foundation](prompt_8.md). Repeat storage and inspector checks with the new raw mapping and unchanged file gate.
+Verify the wrapper commit and sync. Independently review the complete
+change against [44](../prompts/44_audit-storage.md) in phase c. Repeat
+the paired replay and export faults, inspector refusals and isolation
+checks on committed source.
 
 Require independent review and clean acceptance before refreshing the
 [local subset review](prompt_67.md).
@@ -1527,8 +1645,8 @@ failure cases and the common replay.
 | 72 | [Offline mapping](prompt_36.md) passed. After 40, require `driver-register` at that pin. Cross-pair sources, vary lock evidence and interrupt between regions. |
 | 73 | [Draft 0.9 Basic](prompt_73.md) has independent pairs. Both library framings and the logical CLI passed at `a6a94ce2`. Keep beta, unlocked-register mapping and draft bodies excluded. |
 | 68 | [Offline mapping](prompt_37.md) passed. After 40 require `driver-multi` at the same pin. Replay ordered assembly, replacement and last-page damage during acquisition. Register-bearing members also need 72. |
-| 38 | Recheck the [paired raw inputs](inputs/iso-mixed-v1.md) and both tags. Corrections and other operations remain open. |
-| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `a3028803`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
+| 38 | [Paired raw inputs](inputs/iso-mixed-v1.md) passed under both tags. Corrections remain unverified. Require independent pairs and applicable producer pins before adding ISO planning, file interpretation, semantic or special mappings. |
+| 40 | Rechecked five [stage 40 logs](prompt_40.md#target-builds). At the reviewed pin Transport.cpp:566 mixes unsigned int and uint32_t in std::max. [10701de](https://github.com/janhavelka/OneWireEEPROM/commit/10701de37103af6d20d5ed204b5ff485d57f49dd) specifies the type, also seen at local upstream `a3028803` and `e05c65dc`. No new provider qualification or ESP run here. Review a corrected pin, rerun both host profiles, all four IDF targets and Arduino S3, then repeat this audit. |
 | 41, 42, 69 | [33](prompt_33.md) supplies bridge edits. Independent mixed vectors for 41 remain missing. Require 40 and same-pin `driver-write` for execution and use [31](prompt_31.md) for extensions. Repeat page ordering, torn copies, persistence loss, restart and explicit recovery on both sizes. |
 
 Repeat file and CLI suites on POSIX for symlinks and file-size limits.
