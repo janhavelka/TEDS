@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Stage | 44 |
-| Status | PARTIAL |
-| Revision | 820a09fcd80d9d35f98a81c8c5cf77a49b2b750f |
+| Status | COMPLETE |
+| Revision | 8a411681d3481e6a78debc151547840862fbde42 |
 | Outputs | `audit-storage` |
 | Checks | PASS |
 | Classes | source-review, host-test |
@@ -14,6 +14,97 @@
 Reopened on 2027-01-01 for [stage 38](prompt_38.md). The previous
 scope excluded ISO raw operations. Its acceptance and reviews below
 apply only to the recorded revisions.
+
+### Paired storage acceptance, phase d, 2027-01-02
+
+**The audit passed for offline storage and simulated ordinary reads.**
+Clean acceptance receipt `20270102-115204-acceptance-41128` passed 9/9
+checks on synchronized `8a411681`. Release CTest passed 67/67. The offline
+example, whitespace, eligibility, repository validation (6,287 links),
+822 prompt checks and repository regressions passed. The title and three
+paths match request `20270102-112205`. This receipt predates the closure
+update. Remote CI is deferred until promptset end.
+
+Rechecked all 13 prompts, eight subject reports, nine verified portions,
+seven clean producer receipts and both check digests. [39](prompt_39.md)
+and [43](prompt_43.md) supply the prerequisites. No alternative or template
+handoff applies. [35](prompt_35.md) contributes raw and logical files.
+[40](prompt_40.md) contributes host reads only. The [five exclusions](#remaining-evidence)
+have no delivered portions.
+
+~~~audit-scope
+{
+  "subjects": {
+    "35": {"revision": "1ba5b793d2022ba90760295c84c6a55369ca2f2d", "sha256": "e7789698e7548d21574701e854301e8bcc8bd817cb2d8be766efb648487fd29d"},
+    "36": {"revision": "08f7e5ba51db95e3d8782c0a0ec83e97616d2ce8", "sha256": "25cc7c2e59b1d29a4175d61bc3a64fde1051a6819bf0eeab7a8e286fb7270d62"},
+    "73": {"revision": "fc2e570c678d0318569830d03ed5b1ff09880adc", "sha256": "0b0a639015dd2e6b944b650156204198b714b0e15595ca12878f0868c22f1b83"},
+    "37": {"revision": "93ae5cf0ac11bce7e865bfc6c2697accb409e518", "sha256": "800858d1b7fae958a7d916aebb2b717a190d2bff14c5e7001a818198879d2e02"},
+    "38": {"revision": "73436593e347293f7a69089d24ca4978a5d24567", "sha256": "6d7bcdcc487e9f1272e6607232688d6229888e6bcd9324d2f41308f02adb6e17"},
+    "39": {"revision": "d2dc4c1d03f92b7d894a1d5b2f7c5d8fed86e972", "sha256": "0a5683b94183b3382d41112242d2710e8526e87fd4da5c4ba54b44263aa63c74"},
+    "40": {"revision": "daa0b49a74f91d171dc8e8dc4ef2ff3a85d09a34", "sha256": "3b8a98eff6758b0a434d0264c2b7e23cdd4b247772f7dd224a0329d08e225b5f"},
+    "43": {"revision": "7603b20da165f0a40ee17f3271726a1514db81c6", "sha256": "216741e234f8c1b55cc8414a0f2e1d465b7ed144c4962082b8e8879a04ee0b24"}
+  },
+  "checks": {
+    "storage-contract": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "16033822a0e6df489b557f5fd303a84ab7441f109ca99ae6d3daeac4a9d186d0"},
+    "raw-inspector": {"result": "PASS", "path": "tests/test_inspector.py", "sha256": "b37c6c95a7ca0c827a961139fd08c20a1c701c3a702fef1fc55a398a056acea2"}
+  },
+  "exclusions": [68, 72, 41, 42, 69],
+  "gaps": [
+    "Named containers, live register and multi-node acquisition, beta, unlocked-register mapping, draft bodies and unpaired ISO operations remain open.",
+    "Stage 40 host reads passed on the test bus. ESP builds fail at the pinned provider. No maintenance, durable transaction or hardware verdict.",
+    "POSIX-only file cases remain open. Remote CI is deferred by the owner until promptset end."
+  ]
+}
+~~~
+
+Rechecked both base editions and the [paired locators](inputs/iso-mixed-v1.md#editions-and-scope)
+with PyMuPDF 1.27.2.2, including the [IEEE node, register and draft
+references](#node-replay-phase-b-2026-12-31). Corrections remain unverified.
+Reproduced both independent prefixes, six cuts and 512 single-bit
+failures, both node lists, the separate selection, six draft pairs and
+29 suffixes. Both register sources and four image digests matched.
+
+Repeated the [phase b builds and commands](#storage-and-inspector-results)
+in fresh directories under `44d-115204` with the same tools. The
+[raw-only builds](prompt_38.md#focused-checks) passed boundaries, reader
+and all four replay cases.
+
+- **storage-contract PASS.** Provider 8/8, reader 20/20 including provider
+  configuration and bench selection, region 5/5, i686 Release 7/7 and
+  x86-64 ASan/UBSan 7/7. Both simulated devices preserved the previous
+  capture on late cancellation. All 12 ordinary dumps retained their
+  original bytes through 72 exports per source. For intact dumps the
+  direct, saved and captured prefixes agreed at 64, 73 and 74 bits
+  under both tags. Final-page damage blocked mapping at bit 768 or
+  3840. IEEE capacity stayed at 992 or 3968 bits. File interpretation
+  and bound planning returned `UnsupportedEdition` for ISO and preserved
+  all outputs. The separate ISO raw call used the saved bytes.
+  All 30,720 single-bit changes
+  across both tags failed at the affected page and preserved the
+  original, prior view and destination.
+- Repeated the [node comparisons](#node-comparisons) and 22 exports.
+  Both 312-bit register images and inverse pages matched. Two crossed
+  pairs and 640 bit flips failed. Only eight of 263,169 observation
+  pairs allowed assembly and planning. The register guide and 414
+  bridge combinations plus limits and invalid cases passed.
+- **raw-inspector PASS.** Both command suites, 192 short draft limits,
+  60 paired inspections and ten exact exports passed per build. All
+  30 ISO selections per build stopped before reporting fields or
+  capacity. The isolated inspector passed 71 file, 27 selection and
+  40 cross-layout cases. The separate port snapshot test passed.
+- **Isolation PASS.** Verified 152 host archive members and built the
+  inspector from the 146 files outside adapters. All three header
+  sets and five clients passed, including 220 owner failures. Ninja
+  dependencies, link lines and `nm` confirmed the [previous isolation
+  results](#focused-results). Doxygen 1.13.2, host runner and generated
+  version checks passed.
+
+All 16 [comparison files](../prompts/SOURCE_MAP.md) and four MIT notices
+were accessible. The [difference counts](#focused-verification) held.
+OneWireEEPROM local origin/main `b5eb10b3` retains the typed maximum.
+All 65 files used for simulation matched `3085b322077fffb498471c98f0ff61a98af99f34`.
+The five saved ESP failures still apply to that pin. No newer provider
+was qualified.
 
 ### Paired storage review, phase c, 2027-01-02
 
@@ -63,12 +154,6 @@ the matching [phase b builds](#storage-and-inspector-results).
 audit. Production code is unchanged. The stage 38 closure matched the
 three paths and title in request `20270102-103704`. Its clean receipt
 `20270102-103704-acceptance-46200` covers `73436593` only.
-
-~~~verified-portions
-{
-  "local": {"result":"PASS","path":"tests/test_storage_routes.cpp","sha256":"16033822a0e6df489b557f5fd303a84ab7441f109ca99ae6d3daeac4a9d186d0"}
-}
-~~~
 
 Checked all 13 subject prompts, eight reports, nine verified portions
 and seven clean producer receipts. The [previous subjects](#node-replay-phase-b-2026-12-31)
@@ -1294,6 +1379,24 @@ describe the independent page construction.
 
 ## Review
 
+### Final paired replay reviews, phase d, 2027-01-02
+
+Two fresh independent reviewers examined `ef9c77c1..8a411681` in
+parallel. The source reviewer reproduced the seven fields, checksum
+bytes 01, 8F and CD, capacities and final-page offsets 768 and 3840. The
+consumer reviewer checked cancellation, failed cleanup, replacement,
+ISO refusal, export through EOF and single-provider linkage. Both
+verified the scope and found no blocking defect.
+
+I traced publication through the final owner check and the offline
+page decoder. A damaged page leaves the complete raw capture available
+and withholds the logical view. No programming, locking or template
+dispatch was reachable through these reads. All [four injected file
+faults](#paired-replay-reviews-phase-b-2027-01-02) failed the expected
+assertions. The node replay also caught a changed destination and each
+of five nonzero counts on truncation. No source fix or producer
+reopening was needed.
+
 ### Paired replay reviews, phase c, 2027-01-02
 
 Two fresh independent reviewers examined `ef9c77c1..820a09fc` in
@@ -1664,14 +1767,9 @@ against the integrated diff. No producer evidence was invalidated.
 
 ## Next action
 
-In phase d verify the synchronized documentation commit and its clean
-acceptance receipt. Recheck the [44](../prompts/44_audit-storage.md)
-scope, focused results and exclusions before recording the verdict.
-
-Require independent review and clean acceptance before refreshing the
-[local subset review](prompt_67.md).
-Repeat this audit and its failure cases for each new mapper or adapter.
-Remote CI remains deferred until promptset end.
+Verify the wrapper's closure commit and synchronization. Refresh the
+[local subset audit](prompt_67.md) with this scope. Repeat the affected
+failure cases after each new mapper, adapter or provider change.
 
 ### Previous handoff
 

@@ -59,7 +59,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [42](42_onewire-write.md) | Execute and verify authorized ordinary-memory updates | NOT_STARTED |
 | [69](69_extension-recovery.md) | Exercise interrupted updates and explicit recovery | NOT_STARTED |
 | [43](43_host-inspector.md) | Deliver an offline inspector and bounded export tool | COMPLETE [report](../reports/prompt_43.md) |
-| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | PARTIAL [report](../reports/prompt_44.md) |
+| [44](44_audit-storage.md) | Review physical mappings and optional dependency isolation | COMPLETE [report](../reports/prompt_44.md) |
 | [70](70_audit-adapters.md) | Audit optional bindings and interruption recovery | NOT_STARTED |
 | [45](45_common-envelope.md) | Implement the shared IEEE 1451.0 envelope | NOT_STARTED |
 | [77](77_common-2024-topology.md) | Implement IEEE 1451.0-2024 class framing and module topology | NOT_STARTED |
@@ -731,6 +731,13 @@ no defect. Both rebuilt routes rejected the damaged logical images and
 preserved the raw exports. All four fault probes detected the injected
 errors. Keep 44 PARTIAL for clean phase d acceptance. Remote CI is deferred.
 
+On 2027-01-02 [stage 44 acceptance](../reports/prompt_44.md#paired-storage-acceptance-phase-d-2027-01-02)
+passed 9/9 local checks including 67 native tests at `8a411681`.
+Both concurrent reviews cleared the eight delivered subjects. Fresh
+provider, reader, region, i686 and sanitizer builds passed. Stage 40
+remains host-only. Stage 67 stays open for local review. Remote CI
+is deferred until promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1143,6 +1150,12 @@ reverified both base editions and the cited locators internally at
 `820a09fc` with PyMuPDF 1.27.2.2. Reproduced both paired raw origins,
 the node and draft worksheets and both register source checks. Rights
 and fixture scopes are unchanged. Corrections remain unverified.
+
+On 2027-01-02 [stage 44 acceptance](../reports/prompt_44.md#paired-storage-acceptance-phase-d-2027-01-02)
+rechecked IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010 internally
+with PyMuPDF 1.27.2.2 at `8a411681`. The paired raw, node, register
+and draft checks passed within their existing fixture scopes.
+Rights are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |
