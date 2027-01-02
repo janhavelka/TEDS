@@ -746,6 +746,12 @@ broken packaged link. All three archives passed after the repair.
 Keep 67 PARTIAL for committed review and clean acceptance. Remote CI
 including 71 and 61 is deferred until promptset end.
 
+On 2027-01-02 two parallel [stage 67 reviews](../reports/prompt_67.md#paired-projection-review)
+at `ec9a2c53` distinguished opaque ISO binding from unsupported
+projection prefix inspection. Corrected the report. The four focused
+checks passed using the phase b binaries and direct GCC retests.
+Keep 67 PARTIAL pending clean acceptance. Remote CI remains deferred.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1170,6 +1176,11 @@ reverified 14 publication identities internally with PyMuPDF 1.27.2.2
 at `7f0da21e`. Checked the IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010
 raw locators, both worksheet origins and 512 single-bit changes.
 Permissions and fixture scopes are unchanged. Corrections remain unverified.
+
+On 2027-01-02 [stage 67 phase c](../reports/prompt_67.md#paired-raw-review-phase-c-2027-01-02)
+rechecked the 14 publication identities and paired raw locators with
+PyMuPDF 1.27.2.2 at `ec9a2c53`. Both worksheets reproduced. No change
+to rights, fixtures or the open correction review.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

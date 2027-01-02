@@ -4,12 +4,51 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 7f0da21e3a7a513e2a20ebb596536943c2277984 |
+| Revision | ec9a2c53fb032763f09b57ff356b5c9e13c860cf |
 | Outputs | `tested-subset-review` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Paired raw review, phase c, 2027-01-02
+
+Verified synchronized `ec9a2c53` against the five paths and title in
+request `20270102-122205`. Receipt `20270102-123330-native-46084`
+passed eight checks including 67 tests on the working changes over
+`7f0da21e`. Clean acceptance remains pending.
+
+Rebuilt the [scope](#scope-after-stage-38) from producer reports.
+The proposed scope and handoffs matched phase b byte for byte,
+including 49 subjects, 30 exclusions and 320 template rows. Confirmed
+the four prerequisite receipts and 13 verified portions in eight
+blocked stages. The four local checks passed within these limits.
+
+- **Storage and editions.** Replayed the unchanged phase b reader
+  binaries. Region, register, node, identity, draft, reader, projection,
+  boundaries, raw file, storage routes and simulated OneWire reads
+  passed. The two inspector suites and [paired CLI cases](#local-checks-after-stage-38)
+  passed again on the same inputs. Each CLI build passed 60 inspections
+  and ten exports. The [projection correction](#paired-projection-review)
+  leaves raw dispatch unchanged.
+- **Packaging and consumers.** `python tests/test_distribution.py --host B`
+  verified 152 members and negative cases. Rechecked 108 file links and
+  22 local anchors in each of the [three archives](#paired-package-review).
+  Local and remote ports and the snapshot comparison passed.
+- **Method.** Ninja could not acquire its build lock. Stopped the
+  attempted rebuild and fresh configure. Used the phase b Release
+  library and executables after verifying no code or test changes.
+  CTest passed 13 selected cases. The port and two inspector Python
+  suites initially failed creating scratch files. Reran those scripts
+  with the same arguments and inherited build-directory permissions
+  for temporary directories. All three passed. No fresh CMake build
+  or target result claimed.
+
+Rechecked all 16 peer paths and four licenses. The 65 simulation
+files still match `3085b322`. Local OneWireEEPROM origin/main advanced
+to `3f9f06ad`, still unqualified. The five recorded ESP failures
+remain at the tested pin. Remote CI including 71 and 61 is deferred
+until promptset end. No physical or release evidence added.
 
 ### Paired raw audit, phase b, 2027-01-02
 
@@ -1348,7 +1387,7 @@ The dated checks around this matrix retain their original scope.
 | R006, R008, R010 | [Field rules](prompt_74.md#scope-of-the-binding) and [template descriptions](../templates.md) apply per tested branch. Isolated 40–42 have local read and write tests. Sensor and calibration examples use Template 30 only. Six user TDL sources cover isolated bodies pending human review in 24. |
 | R012, R013, R016, R022 | Bounded reads, replacement checks and two equal captures under a simulated owner. No durable backup, programming, recovery or physical interface qualification. |
 | R003, R007, R009, R020 | [Draft 0.9](prompt_73.md) uses separate revision and framing arguments. Read and write five raw fields at bit 0 or after 64 ones. Keep trailing bits opaque. No letter interpretation, beta, template bodies or physical mapping. |
-| R009, R015, R019, R026, R027 | Of 15 publications, 11 have edition tags. [ISO 21451-4:2010](prompt_38.md) shares only raw Basic, prefix inspection and ordinary page transforms with IEEE 1451.4-2004. Keep planning, standalone checksum helpers, special mappings, identity semantics, template bodies and projection IEEE-only. The [edition matrix](prompt_55.md#edition-and-profile-exclusions) still excludes all 20 common topics. No common envelope or class codec. |
+| R009, R015, R019, R026, R027 | Of 15 publications, 11 have edition tags. [ISO 21451-4:2010](prompt_38.md) shares only raw Basic, prefix inspection and ordinary page transforms with IEEE 1451.4-2004. Planning, standalone checksum helpers, special mappings, identity semantics, template bodies and prefix inspection through a projection remain IEEE-only. [Opaque binding](#paired-projection-review) accepts both tags. The [edition matrix](prompt_55.md#edition-and-profile-exclusions) still excludes all 20 common topics. No common envelope or class codec. |
 | R025, R028 | Raw files, 2004 prefix inspection, explicit draft Basic on logical files, exact export and expiring read-only projections. No CLI semantic identity, template decoding or edits. Named containers remain open. |
 | R003, R014, R028 | [Local port](prompt_60.md) retains complete ordinary node sets, reports Basic independently of prefix success and optionally decodes one bridge. The remote receiver checks copied display facts. Only manual declarations supply settings. No product adoption. |
 
@@ -6142,6 +6181,31 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Paired projection review
+
+Two fresh read-only reviewers independently examined the full
+`7f0da21e..ec9a2c53` diff in parallel. The source reviewer reproduced
+both worksheet origins, six cuts each and 512 checksum failures from
+the [paired locators](#paired-raw-reproduction). The caller reviewer
+checked error paths, link maps, archives and the packaged example.
+Both identified an overly broad exclusion in the claim matrix.
+
+Confirmed in [RecordProjection](../../include/TEDS/Projection.h) and
+the [projection test](../../tests/test_projection.cpp). Binding ISO
+retains the original for exact export, its tag and the supplied
+77-bit extent. With that mapping, `inspectPrefix` returns
+`UnsupportedEdition` and preserves the caller's prefix and opaque view.
+Corrected the matrix and review wording. No code change or invalidated
+consumer evidence.
+
+Recompiled the projection test, [paired sweep](#paired-raw-reproduction)
+and [example variants](../../examples/README.md#selecting-the-raw-edition)
+with GCC 15.1.0, C++17, exceptions and RTTI off, host archive headers
+and the phase b reader library. All three sweep counts matched.
+Both examples printed model 9029, serial 11259375 and code 18.
+IEEE reported 84 free bytes. ISO exited 1 without capacity and a
+separate check confirmed `UnsupportedEdition` from planning.
+
 ### Paired caller review
 
 Two fresh independent read-only reviewers worked in parallel on
@@ -6155,7 +6219,8 @@ working changes.
   [lead reproduction](#paired-raw-reproduction) agreed. The refreshed
   [stage 8](prompt_8.md) route test accepts ISO raw inspection and uses
   IEEE 1451.0-2024 for the negative control. Stage 55's
-  refusal still applies to projection and file interpretation.
+  refusal still applies to prefix inspection through a projection
+  and to file interpretation.
 - **Implementation and callers.** The reviewer found a broken packaged
   link. Reproduced the sole missing relative target in the 152-member
   inventory. The changelog linked to `docs/reader-api.md`, excluded by
@@ -8981,10 +9046,10 @@ do not cover every such input.
 
 ## Next action
 
-Review the committed diff from `7f0da21e` independently. Check the
-[paired limits](#paired-raw-reproduction), package links, all subject
-digests and the unchanged template union. Repeat the [four local checks](#local-checks-after-stage-38)
-and obtain clean acceptance before recording the final scope.
+Verify the committed [phase c correction](#paired-projection-review)
+and obtain clean local acceptance on the synchronized revision.
+Recheck the [scope](#scope-after-stage-38) and template union against
+that tree before recording the final verdict.
 
 Repeat the audit on any new delivery, reviewed pin or changed evidence.
 Rebuild the [scope and handoffs](#scope-after-stage-38) from
