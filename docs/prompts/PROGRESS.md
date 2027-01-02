@@ -50,7 +50,7 @@ owns 62–66. Those rows track evidence and never enter scheduled selection.
 | [36](36_legacy-storage.md) | Verify DS2430A application-register mapping and lock evidence | COMPLETE [report](../reports/prompt_36.md) |
 | [73](73_legacy-draft.md) | Resolve and test explicitly selected historical draft records | COMPLETE [report](../reports/prompt_73.md) |
 | [37](37_multi-node-mapping.md) | Implement bounded node lists and selected region mapping | COMPLETE [report](../reports/prompt_37.md) |
-| [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | PARTIAL [report](../reports/prompt_38.md) |
+| [38](38_iso-mixed-mode.md) | Review and implement ISO/IEC/IEEE 21451-4:2010 | COMPLETE [report](../reports/prompt_38.md) |
 | [39](39_storage-contract.md) | Define the optional region adapter using a fake owner | COMPLETE [report](../reports/prompt_39.md) |
 | [40](40_onewire-read.md) | Connect an optional OneWireEEPROM read adapter | BLOCKED [report](../reports/prompt_40.md) |
 | [68](68_multi-node-adapter.md) | Capture multiple regions through one serialized owner | NOT_STARTED |
@@ -713,7 +713,10 @@ Reopened [44](../reports/prompt_44.md) and [67](../reports/prompt_67.md)
 for this additional subject. Two independent phase c reviews covered
 `e39af926`. Corrected the stage 1 refusal example and projection comment,
 strengthened register refusal checks and reran the affected suites.
-Clean acceptance remains pending. Remote CI is deferred to promptset end.
+On 2027-01-02 clean acceptance passed on synchronized `73436593` (9/9
+checks, 67/67 native tests). Two fresh independent reviews confirmed
+the raw scope. The corrected client, raw suites, replay and ISO refusal
+probes passed. Remote CI is deferred to promptset end.
 
 ## External inputs
 
@@ -1113,8 +1116,10 @@ On 2027-01-01 [stage 38](../reports/prompt_38.md) reverified the
 IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010 base editions internally
 with PyMuPDF 1.27.2.2. Compared the raw clauses, Tables 2–4 and A.1
 and reproduced both worksheet cases. Phase c repeated these checks
-at `e39af926`, including all 512 single-bit changes. The scope and
-permissions below are unchanged. Corrections remain unverified.
+at `e39af926`, including all 512 single-bit changes. On 2027-01-02
+phase d rechecked both base editions and reproduced both independent
+inputs at `73436593`. The scope and permissions below are unchanged.
+Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

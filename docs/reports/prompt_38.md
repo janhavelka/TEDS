@@ -3,13 +3,38 @@
 | Field | Value |
 | --- | --- |
 | Stage | 38 |
-| Status | PARTIAL |
-| Revision | e39af9263064e6d6ded95f7627ed8f1734641bb5 |
+| Status | COMPLETE |
+| Revision | 73436593e347293f7a69089d24ca4978a5d24567 |
 | Outputs | `iso-mixed-mode` |
 | Checks | PASS |
 | Classes | source-review, host-test |
 
 ## Evidence
+
+### Phase d acceptance, 2027-01-02
+
+Accepted **raw Basic reads and writes, prefix inspection and ordinary
+page encoding and decoding** under both explicit tags. Stage 8 is the
+only parity input. No template handoff or full codec verdict applies.
+
+The 12 paths in request `20270101-174556` matched the phase c commit.
+Receipt `20270101-175254-native-39044` covered working changes over
+`e39af926`. Clean receipt `20270102-103704-acceptance-46200` passed
+9/9 checks on synchronized `73436593`, before this report update.
+The [Release commands](prompt_37.md#phase-d-acceptance-2026-12-31)
+and versions matched stage 37. CTest passed 67/67 including consumers.
+The offline example reported model 9029, serial 11259375, Chr5 code 18
+and 84 free bytes. Git whitespace, eligibility, repository validation
+(6,266 links), 822 prompt checks and repository regressions passed.
+
+Repeated the [raw builds](#focused-checks) with projection and no
+template sources. The corrected [client](reader-walkthrough.md#replay)
+returned 0 for the original, 2 for both wrong lengths and 3 for a
+corrupt last page. All four [replay cases](raw-reader-replay.md#replay)
+passed with the raw sources and again with the Release archive.
+The same archive passed the 60 ISO refusal checks and selector probe.
+`python -B tests/test_host_runner.py` and Doxygen 1.13.2 with
+`tests/Doxyfile` and a separate build output directory passed.
 
 ### Phase b, raw parity, 2027-01-01
 
@@ -134,7 +159,7 @@ foreach ($suite in 'boundaries','reader') {
   No new embedded build is claimed.
   Wrapper receipt `20270101-174349-native-53844` passed inventory, whitespace,
   native build, 67 tests, prompt and repository checks on working changes
-  over `46dede15`. Clean acceptance remains pending. Remote CI deferred by owner
+  over `46dede15`. Clean acceptance followed in phase d. Remote CI deferred by owner
   to promptset end, including Linux sanitizer, Clang and 32-bit checks.
 
 ## Review
@@ -192,11 +217,27 @@ Doxygen 1.13.2 passed. Refreshed seven register digests for the reader
 test and projection comment. Recomputed the stage 4 and 8 subject and
 check digests, the parity pin and the unchanged worksheet digest.
 
+### Phase d independent review, 2027-01-02
+
+Two fresh parallel reviews covered `46dede15..73436593`. The source
+reviewer compared the ten cited pages of both base editions and
+reconstructed both worksheet cases. The consumer reviewer traced the
+shared calls and separate edition checks through the public and host
+callers, including the phase c corrections. Neither found a blocker.
+
+Reread stage 38 against the full diff. Rechecked both editions with
+PyMuPDF 1.27.2.2, both independent calculations, all seven fields,
+six cuts per origin and 512 single-bit checksum failures. Verified the
+worksheet digest `df85d61d`, the stage 8 pin `7ebd9df2`, the stage 4
+and 8 subject and check digests and the boundary test pin. Verified
+the 16 comparison paths and four licenses from pinned Git objects.
+Tracking differences matched phase c. No sibling working files used.
+
 ## Next action
 
-Require clean wrapper acceptance on the committed phase c changes
-in phase d. Verify the corrected client and both raw suites. For any
-expansion obtain independent pairs by operation and direction, then add
-the corresponding producer pins and handoffs. Recheck the base editions
-if a published correction becomes available. Hardware, remote CI and
-release gates remain open.
+Include this raw scope in the reopened [storage review](prompt_44.md)
+and [local audit](prompt_67.md). Keep other ISO operations disabled
+until independent pairs, producer pins and applicable handoffs exist
+for each direction. Recheck published corrections when available.
+Repeat the file symlink cases on POSIX. Remote CI is deferred by the
+owner until promptset end. Hardware and release gates remain open.
