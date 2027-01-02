@@ -738,6 +738,14 @@ provider, reader, region, i686 and sanitizer builds passed. Stage 40
 remains host-only. Stage 67 stays open for local review. Remote CI
 is deferred until promptset end.
 
+On 2027-01-02 [stage 67 phase b](../reports/prompt_67.md#scope-after-stage-38)
+passed the four local checks over `7f0da21e`. Reviewed 49 subjects,
+13 verified portions of blocked stages and 320 template rows. Two
+concurrent reviews confirmed the raw ISO limits and identified a
+broken packaged link. All three archives passed after the repair.
+Keep 67 PARTIAL for committed review and clean acceptance. Remote CI
+including 71 and 61 is deferred until promptset end.
+
 ## External inputs
 
 Record the operator's current access to the exact edition or setup, right to
@@ -1156,6 +1164,12 @@ rechecked IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010 internally
 with PyMuPDF 1.27.2.2 at `8a411681`. The paired raw, node, register
 and draft checks passed within their existing fixture scopes.
 Rights are unchanged. Corrections remain unverified.
+
+On 2027-01-02 [stage 67](../reports/prompt_67.md#paired-raw-reproduction)
+reverified 14 publication identities internally with PyMuPDF 1.27.2.2
+at `7f0da21e`. Checked the IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010
+raw locators, both worksheet origins and 512 single-bit changes.
+Permissions and fixture scopes are unchanged. Corrections remain unverified.
 
 | Input | Exact access | Permitted use | Redistribution | Independent fixtures | Reference |
 | --- | --- | --- | --- | --- | --- |

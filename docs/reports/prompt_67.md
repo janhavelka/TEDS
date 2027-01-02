@@ -4,16 +4,154 @@
 | --- | --- |
 | Stage | 67 |
 | Status | PARTIAL |
-| Revision | 3a610519e5c1cf4b95ae928185ae8cdee82c93e1 |
+| Revision | 7f0da21e3a7a513e2a20ebb596536943c2277984 |
 | Outputs | `tested-subset-review` |
-| Checks | NOT RUN |
-| Classes | None |
+| Checks | PASS |
+| Classes | source-review, host-test |
 
 ## Evidence
 
+### Paired raw audit, phase b, 2027-01-02
+
+**Local verdict.** IEEE 1451.4-2004 and ISO/IEC/IEEE 21451-4:2010
+share raw Basic reads and writes, prefix inspection and ordinary
+page encoding and decoding. Keep the original edition, backing bytes
+and meaningful length. A recognized ID gives no ISO body semantics.
+The [claim matrix](#current-claim-limits) and [remaining work](#next-action)
+bound the other operations. All four focused checks passed. Committed
+review and clean acceptance remain pending.
+
+Verified synchronized `7f0da21e` against the title and three paths in
+request `20270102-115204`. The [stage 44](prompt_44.md) receipts
+`20270102-113004-docs-25460` and `20270102-115204-acceptance-41128`
+passed 7/7 at `820a09fc` and 9/9 including 67 tests at `8a411681`
+respectively. Neither covers this checkpoint. The only packaged edits
+over the base are the [example guide](../../examples/README.md#selecting-the-raw-edition)
+and [changelog](../../CHANGELOG.md). No runtime change.
+
+#### Scope after stage 38
+
+Rebuilt the proposed scope and handoff union in the build directory
+from the [sequence](../prompts/SEQUENCE.json), [handoffs](../prompts/HANDOFFS.md)
+and [reports](index.md). Checked all 80 prompt files, their outputs,
+dependencies and 28 requirements. Stage 67 has no alternative or required
+template selection. All four prerequisites have clean receipts at the
+revisions below.
+
+- **49 subjects, 30 exclusions.** Compared with the [last accepted
+  scope](#accepted-offline-node-scope), [38](prompt_38.md) joined and
+  1, 4–8 and 44 changed. Verified ancestry, unchanged producer prompts,
+  26 nested audit references, the stage 38 reference to [8](prompt_8.md)
+  and 59 passing results in 44 files. Each minimum check matches its
+  prerequisite revision. Of 16 references using later checks, eight
+  changed since the previous audit. They cover the [walkthrough](reader-walkthrough.md),
+  [boundaries](../../tests/test_boundaries.cpp), [reader](../../tests/test_reader.cpp)
+  and [evidence regressions](../../tests/test_repository.py).
+- **40 complete, eight blocked, one partial.** Clean receipts matched
+  40 subject revisions. Retain the [nine retest limits](#scope-after-stage-29)
+  and all 13 verified portions of 19–21, 24, 28, 35, 40 and 78.
+  The overall results for 40 and 78 remain FAIL. [29](prompt_29.md)
+  supplies only the capacitive pair. D067 still blocks the remainder.
+- **320 handoffs.** Matched 390 references to 160 branch pairs in seven
+  fixtures at their producer revisions and locally. No new template
+  row from raw parity. Stage 60 still uses only the three Template 33
+  decode rows from 15 at `f019370f`. Checked 19 definition digests and
+  ranges, 16 sensor budgets, 15 publication references, 11 edition tags
+  and 20 common topics. The proposed scope passed `check_audit`.
+  `check_evidence` passed for 52 coverage entries and 420 claims including
+  37 regressions, three builds, 56 gaps and four exclusions.
+- **No report** for 22, 30, 34, 41–42, 45–53, 58–59, 61–66, 68–72,
+  77 or 79–80. Of stages 68–80 only 73–76 and the host portion of
+  [78](prompt_78.md) contribute. No independent exchange, physical
+  campaign, candidate qualification or product adoption.
+
+#### Paired raw reproduction
+
+PyMuPDF 1.27.2.2 verified 14 base publication identities from the
+documents and metadata. Rechecked the 14 December 2004 IEEE imprint,
+ISO first edition of 2010-05-15 and the [paired locators](inputs/iso-mixed-v1.md#editions-and-scope)
+on printed pp. 10–12, 16, 19, 21–24 and 126 in both editions.
+IEEE 21451-001-2017 and approved corrections remain unverified.
+Internal access changes no redistribution rights.
+
+Python 3.12.10 independently reconstructed the two MIT [worksheet](../../tests/fixtures/iso-mixed-v1.json)
+prefixes. The offsets 0, 14, 29, 34 and 40 place manufacturer, model,
+letter code, version and serial under 5.1.1–2 and Tables 2–3.
+Selector and ID start at 64 and 66 under 6.5, Figure 7 and 7.2.1–2.
+The sums 1137 and 1075 require 8F and CD under 6.2.2. Both pages,
+six cuts per origin and 512 single-bit checksum failures matched.
+
+Rebuilt the [raw-only suites](prompt_38.md#focused-checks) and
+[four-case replay](raw-reader-replay.md#replay). A separate C++ caller
+using those five source files passed the following sweeps. Use each
+worksheet page with each explicit tag.
+
+| Change to the input | Observed result |
+| --- | --- |
+| Replace the low 14 bits with each value 0–16383 and offer 14 bits | 65,536 checks. Values 17–16381 needed the model at 14/1. All others stopped at 14 under 6.3.1 Table 4. |
+| Restore Basic. Set each two-bit selector and all 256 IDs, fill bits 74–79 with ones and vary the limit from 64 to 80 | 69,632 checks. Basic alone at 64, truncation at 64/5 for 65, nonzero selector stop at 66. With selector zero, limits 66–73 failed at 66/6 and preserved the prior result. At 74–80, stop at 74 and flag only IDs outside 25–43 (Table A.1). |
+| Flip each bit of the original page separately and decode into a payload filled with 55 hex | 1,024 checksum failures with the destination intact. |
+
+#### Local checks after stage 38
+
+| Required check and producer | Reproduction at `7f0da21e` |
+| --- | --- |
+| [storage-verdict](prompt_44.md) `8a411681` | PASS. [Routes](../../tests/test_storage_routes.cpp) compared direct, saved, fake owner and simulated driver data on 128 and 512 bytes. Both tags ran at 64, 73 and 74 bits. The raw mapper located final-page damage at 768 or 3840. ISO file interpretation and planning refused the tag. Repeated 10,240 ordinary faults, 408 adapter comparisons, both register inverses, 640 bit flips, two crossed pairs and 263,169 observation pairs. |
+| [edition-verdict](prompt_55.md) `06515c79` | PASS. Projection and both inspector suites passed. Replayed both worksheet prefixes as logical files and as intact and damaged ordinary dumps of each size at the same three limits. Per build, 60 inspections and ten exact exports passed. All 30 ISO selections stopped at mapping without fields or capacity. Repeated 192 draft cuts and 1,024 suffix checks. |
+| [packaging](prompt_56.md) `0e0011a1` | PASS. Installed CMake trials `75a29a75` without and `1f007ef9` with the provider passed 26 and 29 clients, version and link checks, including negative provider selection. The [archive retest](#paired-package-review) covers the guide repair. |
+| [consumer-handoff](prompt_60.md) `6bd4548d` | PASS. Both ports, four prefix comparisons, four diagnostics, both node images, 70 snapshot cases, 49 source replacements and 11 controls passed. The [caller review](#paired-caller-review) checks the limits and links. |
+
+Used fresh Ninja 1.12.1 builds with CMake 4.0.1 in `67b-122205`.
+Repeated the [adapter configuration](#local-checks-after-stage-60)
+with tests on, examples off and MinGW GCC 15.1.0 Release.
+`ctest --test-dir B --output-on-failure --no-tests=error -E '^teds_(foundation|embedded)$'`
+passed 58/58. Without the adapter, `-R '^teds_consumers$'` passed 1/1.
+The same focused Clang 23.1.8 i686 Release and x86-64 Debug ASan/UBSan
+selections passed 18/18 each. All twelve vector checks passed with the
+generator arguments from Ninja. Regenerated inputs matched, including
+edit, sizing and extension in all three builds. Reproduced 184 TDL ID
+cuts and 972 body cuts. Host runner, generated version and Doxygen
+1.13.2 checks passed.
+
+#### Paired package review
+
+Repeated [distribution checks](../../tests/test_distribution.py) after
+the guide repair using the [previous isolation procedure](#local-checks-after-stage-60).
+All three archives passed 152 member comparisons and the rejection
+cases. To repeat the link check, resolve each relative Markdown link
+against its enclosing archive directory, require a regular member and
+match any fragment against the destination headings. Each archive
+passed 108 file links and 22 same-page links. All 20 host examples
+and both ports ran from the unpacked core. PlatformIO on PATH installed
+the verified archive in the isolated native client and ran it. Used
+the IDF 6.1.1 Python environment for packing only.
+
+| Local archive with guide changes | SHA-256 |
+| --- | --- |
+| Host | `041f4c68882ae3576c3e509b939a77703e198847e88bedd41d581d6653d8704b` |
+| PlatformIO Core 6.1.19 | `2519b9f66c85274eed7bcfb2c6a2d414fcd014bcc99fb82a3dda9ed2516bfede` |
+| ESP-IDF component manager 3.1.3 | `a18b4228f6680d12f7b9443bef39624dae4bc44ec99560a153281228ffe4343a` |
+
+The [16 peer files](../prompts/SOURCE_MAP.md) and four MIT notices
+were accessible. The [prior differences](#local-checks-after-stage-60)
+held with OneWireEEPROM local origin/main now at `50c2f266`.
+It specifies the maximum type explicitly and remains unqualified.
+All 65 files used for simulation matched
+`3085b322077fffb498471c98f0ff61a98af99f34`. The five saved ESP reader
+builds failed at Transport.cpp:566 at that pin. No new target build.
+Remote CI is deferred until promptset end, including 71 and 61.
+
+~~~verified-portions
+{
+  "local": {"result": "PASS", "path": "tests/test_storage_routes.cpp", "sha256": "16033822a0e6df489b557f5fd303a84ab7441f109ca99ae6d3daeac4a9d186d0"}
+}
+~~~
+
+### Historical results through stage 60
+
 Reopened on 2027-01-01 for [stage 38](prompt_38.md). The previous
 scope excluded ISO raw operations. Its acceptance and reviews below
-apply only to the recorded revisions. Current audit pending.
+apply only to the recorded revisions.
 
 ### Offline node acceptance, phase d, 2026-12-31
 
@@ -1197,20 +1335,20 @@ their prerequisite revisions.
 
 #### Current claim limits
 
-Verified at [offline node acceptance](#offline-node-acceptance-phase-d-2026-12-31).
+Refreshed for the [paired raw audit](#scope-after-stage-38).
 The dated checks around this matrix retain their original scope.
 
 | Requirements | Local evidence and boundary |
 | --- | --- |
 | R001, R011, R024 | Driver-free C++17 core, files, callbacks, optional region and installed reader. The package checks below cover host clients. No candidate target result. |
-| R002, R003, R014 | Bounded 1–64 bit fields and raw Basic in both directions. [Ordinary identity](prompt_10.md) checks starts 17–16381 and warns on nonletters. Assignment, authenticity and admission remain external. |
+| R002, R003, R014 | Bounded 1–64 bit fields and raw Basic in both directions under both mixed-mode tags. IEEE 2004 [ordinary identity](prompt_10.md) checks starts 17–16381 and warns on nonletters. Assignment, authenticity and admission remain external. |
 | R004, R005, R017, R021, R023 | Simple pages and the separate eight-byte register plus page checksum helper work both ways. The record writer requires ordinary memory and a declared range. [Saved register assembly and planning](prompt_36.md) require matching capture keys and confirmed lock evidence. No live pairing or locking. |
 | R004, R005, R007, R013, R017, R022, R023 | [Offline assembly](prompt_37.md) checks all bound ordinary pages and retains exact continuation bits. A separate single-region profile accepts ordered page indices. No register nodes, multi-node writer or live acquisition. |
 | R006, R007, R009, R018, R020 | [Prefix](../../src/Prefix.cpp) stops at 14, 64, 66 or 74 bits. Internal traversal requires selected definitions. Unknown extents stop it. [Extensions](#extension-field-replay) cover synthetic owners and associations only. |
 | R006, R008, R010 | [Field rules](prompt_74.md#scope-of-the-binding) and [template descriptions](../templates.md) apply per tested branch. Isolated 40–42 have local read and write tests. Sensor and calibration examples use Template 30 only. Six user TDL sources cover isolated bodies pending human review in 24. |
 | R012, R013, R016, R022 | Bounded reads, replacement checks and two equal captures under a simulated owner. No durable backup, programming, recovery or physical interface qualification. |
 | R003, R007, R009, R020 | [Draft 0.9](prompt_73.md) uses separate revision and framing arguments. Read and write five raw fields at bit 0 or after 64 ones. Keep trailing bits opaque. No letter interpretation, beta, template bodies or physical mapping. |
-| R015, R019, R026, R027 | Of 15 publications, 11 have edition tags. Only IEEE 1451.4-2004 enables published format operations. Keep the [edition and profile exclusions](prompt_55.md#edition-and-profile-exclusions), including all 20 common topics. No ISO parity, common envelope or class codec. |
+| R009, R015, R019, R026, R027 | Of 15 publications, 11 have edition tags. [ISO 21451-4:2010](prompt_38.md) shares only raw Basic, prefix inspection and ordinary page transforms with IEEE 1451.4-2004. Keep planning, standalone checksum helpers, special mappings, identity semantics, template bodies and projection IEEE-only. The [edition matrix](prompt_55.md#edition-and-profile-exclusions) still excludes all 20 common topics. No common envelope or class codec. |
 | R025, R028 | Raw files, 2004 prefix inspection, explicit draft Basic on logical files, exact export and expiring read-only projections. No CLI semantic identity, template decoding or edits. Named containers remain open. |
 | R003, R014, R028 | [Local port](prompt_60.md) retains complete ordinary node sets, reports Basic independently of prefix success and optionally decodes one bridge. The remote receiver checks copied display facts. Only manual declarations supply settings. No product adoption. |
 
@@ -6004,6 +6142,44 @@ paths and stream names returned exit 2.
 
 ## Review
 
+### Paired caller review
+
+Two fresh independent read-only reviewers worked in parallel on
+`3a610519..7f0da21e` before the guide edits. Reread the [full
+prompt](../prompts/67_final-independent-audit.md) and compared the
+[consumer paths](../architecture.md#what-changes-together) with the
+working changes.
+
+- **Source and requirements.** The reviewer confirmed the paired
+  locators, both origins, six cuts and 512 checksum failures. The
+  [lead reproduction](#paired-raw-reproduction) agreed. The refreshed
+  [stage 8](prompt_8.md) route test accepts ISO raw inspection and uses
+  IEEE 1451.0-2024 for the negative control. Stage 55's
+  refusal still applies to projection and file interpretation.
+- **Implementation and callers.** The reviewer found a broken packaged
+  link. Reproduced the sole missing relative target in the 152-member
+  inventory. The changelog linked to `docs/reader-api.md`, excluded by
+  D055. Linked to the new packaged [edition example](../../examples/README.md#selecting-the-raw-edition)
+  and [rechecked all archives](#paired-package-review). Rebuilt
+  [basic.cpp](../../examples/host/basic.cpp) with only the tag changed.
+  Model 9029, serial 11259375 and code 18 matched. The ISO copy exited
+  1 before reporting capacity. A separate status check confirmed
+  `UnsupportedEdition`. IEEE reported 84 free bytes.
+- **Link and failure checks.** Repeated the [port probes](#node-and-port-review-phase-b)
+  and confirmed the same object sets and expected link failures without
+  Voltage30, RecordStorage or Bridge33. The edition example used only
+  BasicTEDS, BitStream and StorageImage. Across 295 port limits Basic
+  became available at 64 bits and the bridge at 294. All 32 short tails
+  and 96 damaged bytes blocked publication. Repeated 720 orders and
+  2,048 bit faults. No copied parser, duplicate definition table,
+  hidden driver dependency or runtime regression found.
+- **Offline rehearsal.** Repeated the [runner commands](#node-and-port-review-phase-c).
+  All 12 tests passed. Four simulated profiles matched and twelve
+  mismatches and 32 length errors withheld output. Case 65 preflight
+  exited 3 with admission and physical evidence false. Plan and
+  preflight both require 68, driver-multi and integration. Keep 63
+  disabled pending 79 and driver-write. No freeze or hardware action.
+
 ### Node and port review, phase d
 
 Two fresh read-only reviewers worked in parallel on `10b30099..3a610519`.
@@ -8805,12 +8981,14 @@ do not cover every such input.
 
 ## Next action
 
-Include [paired ISO raw calls](prompt_38.md) and check the refreshed
-[raw foundation](prompt_8.md). Rebuild the subject list and template union after stage 44. Repeat all four local checks.
+Review the committed diff from `7f0da21e` independently. Check the
+[paired limits](#paired-raw-reproduction), package links, all subject
+digests and the unchanged template union. Repeat the [four local checks](#local-checks-after-stage-38)
+and obtain clean acceptance before recording the final scope.
 
 Repeat the audit on any new delivery, reviewed pin or changed evidence.
-Rebuild the [scope and handoffs](#accepted-offline-node-scope) from
-the producers. Repeat the [four checks](#offline-node-acceptance-phase-d-2026-12-31),
+Rebuild the [scope and handoffs](#scope-after-stage-38) from
+the producers. Repeat the [four checks](#local-checks-after-stage-38),
 [port and case 65 probes](#node-and-port-review-phase-c),
 [draft cases](#draft-boundaries-and-replay) and [register replay](#register-sources-and-replay).
 Require fresh independent reviews and clean acceptance.
@@ -8855,8 +9033,10 @@ Recheck affected consumers in producer order. Use
   and an accepted envelope from 45.
   Repeat 18 and 32 on changed sensor inputs. Recheck oversized calibration
   sizing after 22 verifies pairings. Retain the [stage 33 edit pairs](inputs/record-edit-v1.md)
-  and authorized ranges. For 41 verify the logical grant against owner
-  policy and the physical diff separately. Revisit 30 and 34 with
+  and authorized ranges. For [41](../prompts/41_maintenance-plan.md)
+  obtain independent before and after images for the selected sensor,
+  mapped pages, checksums and changed bits. Verify the logical grant
+  against owner policy and the physical diff separately. Revisit 30 and 34 with
   their required inputs.
   For [production extensions](prompt_31.md#next-action) require the
   permitted definition, authority, assignment, revision, association

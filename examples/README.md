@@ -33,6 +33,26 @@ measured stack drops through entry to the print call of 9,568 bytes for
 voltage, 9,168 for current and 9,152 for bridge. These include the caller.
 Measure your own build before choosing a firmware task stack.
 
+## Selecting the raw edition
+
+The [basic example](host/basic.cpp) makes two independent calls. With
+`Ieee1451_4_2004`, it reads the raw fields and reports 84 free bytes.
+In a copy of the example, change only the edition to `Iso21451_4_2010`.
+The same eight bytes give the same model, serial and Chr5 code. The
+second call, `planPagedStorage`, returns `UnsupportedEdition`, so the
+example exits with code 1 before printing a capacity.
+
+For an ISO capture, keep the edition and meaningful bit count with the
+original bytes. Use `decodePagedImage` for complete ordinary pages and
+pass the resulting logical bytes and bit count to `inspectPrefixBits`.
+At a standard template ID the reader stops after 74 bits. Preserve the
+remaining bits even if the ID names a familiar sensor. Both editions
+also support `encodeBasicRaw` and `encodePagedImage`.
+
+The [offline inspector](#offline-inspector), [firmware projection](#bounded-firmware-inspection)
+and [port snapshots](#port-snapshots) do not interpret ISO captures.
+Never switch the tag to make a rejected operation succeed.
+
 ## Microphones
 
 Enable `TEDS_BUILD_EXAMPLES` and run each sensor example separately.
